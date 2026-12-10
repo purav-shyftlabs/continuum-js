@@ -1,0 +1,2008 @@
+[
+  {
+    "id": "session.provider-window.0000",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "memory",
+      "max_messages": 5,
+      "trim_count": 5,
+      "strategy": "sliding_window",
+      "n": 0,
+      "roles": [
+        "user",
+        "assistant"
+      ],
+      "limit": null
+    },
+    "expected": {
+      "contents": [],
+      "message_count": 0,
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "message limit: sliding window (LTRIM / del[:trim]) or SessionMessageLimitError"
+  },
+  {
+    "id": "session.provider-window.0001",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "memory",
+      "max_messages": 3,
+      "trim_count": 10,
+      "strategy": "sliding_window",
+      "n": 3,
+      "roles": [
+        "assistant",
+        "user",
+        "tool"
+      ],
+      "limit": 2
+    },
+    "expected": {
+      "contents": [
+        "m1",
+        "m2"
+      ],
+      "message_count": 3,
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "message limit: sliding window (LTRIM / del[:trim]) or SessionMessageLimitError"
+  },
+  {
+    "id": "session.provider-window.0002",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "max_messages": 2,
+      "trim_count": 3,
+      "strategy": "sliding_window",
+      "n": 19,
+      "roles": [
+        "user",
+        "assistant"
+      ],
+      "limit": 1
+    },
+    "expected": {
+      "contents": [
+        "m18"
+      ],
+      "message_count": 1,
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "message limit: sliding window (LTRIM / del[:trim]) or SessionMessageLimitError"
+  },
+  {
+    "id": "session.provider-window.0003",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "max_messages": 4,
+      "trim_count": 3,
+      "strategy": "sliding_window",
+      "n": 12,
+      "roles": [
+        "assistant",
+        "user",
+        "tool"
+      ],
+      "limit": null
+    },
+    "expected": {
+      "contents": [
+        "m9",
+        "m10",
+        "m11"
+      ],
+      "message_count": 3,
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "message limit: sliding window (LTRIM / del[:trim]) or SessionMessageLimitError"
+  },
+  {
+    "id": "session.provider-window.0004",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "max_messages": 8,
+      "trim_count": 2,
+      "strategy": "sliding_window",
+      "n": 3,
+      "roles": [
+        "user",
+        "assistant"
+      ],
+      "limit": 4
+    },
+    "expected": {
+      "contents": [
+        "m0",
+        "m1",
+        "m2"
+      ],
+      "message_count": 3,
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "message limit: sliding window (LTRIM / del[:trim]) or SessionMessageLimitError"
+  },
+  {
+    "id": "session.provider-window.0005",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "memory",
+      "max_messages": 1,
+      "trim_count": 3,
+      "strategy": "sliding_window",
+      "n": 9,
+      "roles": [
+        "assistant",
+        "user",
+        "tool"
+      ],
+      "limit": null
+    },
+    "expected": {
+      "contents": [
+        "m8"
+      ],
+      "message_count": 1,
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "message limit: sliding window (LTRIM / del[:trim]) or SessionMessageLimitError"
+  },
+  {
+    "id": "session.provider-window.0006",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "memory",
+      "max_messages": 3,
+      "trim_count": 1,
+      "strategy": "error",
+      "n": 10,
+      "roles": [
+        "assistant",
+        "user",
+        "tool"
+      ],
+      "limit": null
+    },
+    "expected": {
+      "contents": [
+        "m0",
+        "m1",
+        "m2"
+      ],
+      "message_count": 3,
+      "raised": {
+        "at": 3,
+        "error": "SessionMessageLimitError",
+        "message": "Session message limit exceeded: 3 >= 3"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "message limit: sliding window (LTRIM / del[:trim]) or SessionMessageLimitError"
+  },
+  {
+    "id": "session.provider-window.0007",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "max_messages": 1,
+      "trim_count": 10,
+      "strategy": "error",
+      "n": 14,
+      "roles": [
+        "user"
+      ],
+      "limit": 4
+    },
+    "expected": {
+      "contents": [
+        "m0"
+      ],
+      "message_count": 1,
+      "raised": {
+        "at": 1,
+        "error": "SessionMessageLimitError",
+        "message": "Session message limit exceeded: 1 >= 1"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "message limit: sliding window (LTRIM / del[:trim]) or SessionMessageLimitError"
+  },
+  {
+    "id": "session.provider-window.0008",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "memory",
+      "max_messages": 8,
+      "trim_count": 3,
+      "strategy": "error",
+      "n": 13,
+      "roles": [
+        "assistant",
+        "user",
+        "tool"
+      ],
+      "limit": 4
+    },
+    "expected": {
+      "contents": [
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7"
+      ],
+      "message_count": 8,
+      "raised": {
+        "at": 8,
+        "error": "SessionMessageLimitError",
+        "message": "Session message limit exceeded: 8 >= 8"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "message limit: sliding window (LTRIM / del[:trim]) or SessionMessageLimitError"
+  },
+  {
+    "id": "session.provider-window.0009",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "max_messages": 5,
+      "trim_count": 12,
+      "strategy": "error",
+      "n": 14,
+      "roles": [
+        "user",
+        "assistant"
+      ],
+      "limit": 4
+    },
+    "expected": {
+      "contents": [
+        "m0",
+        "m1",
+        "m2",
+        "m3",
+        "m4"
+      ],
+      "message_count": 5,
+      "raised": {
+        "at": 5,
+        "error": "SessionMessageLimitError",
+        "message": "Session message limit exceeded: 5 >= 5"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "message limit: sliding window (LTRIM / del[:trim]) or SessionMessageLimitError"
+  },
+  {
+    "id": "session.provider-window.0010",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "memory",
+      "max_messages": 2,
+      "trim_count": 3,
+      "strategy": "sliding_window",
+      "n": 9,
+      "roles": [
+        "user",
+        "assistant"
+      ],
+      "limit": null
+    },
+    "expected": {
+      "contents": [
+        "m8"
+      ],
+      "message_count": 1,
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "message limit: sliding window (LTRIM / del[:trim]) or SessionMessageLimitError"
+  },
+  {
+    "id": "session.provider-window.0011",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "max_messages": 6,
+      "trim_count": 5,
+      "strategy": "sliding_window",
+      "n": 17,
+      "roles": [
+        "assistant",
+        "user",
+        "tool"
+      ],
+      "limit": 2
+    },
+    "expected": {
+      "contents": [
+        "m16"
+      ],
+      "message_count": 2,
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "message limit: sliding window (LTRIM / del[:trim]) or SessionMessageLimitError"
+  },
+  {
+    "id": "session.provider-window.0012",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "max_messages": 3,
+      "trim_count": 0,
+      "strategy": "sliding_window",
+      "n": 13,
+      "roles": [
+        "user"
+      ],
+      "limit": null
+    },
+    "expected": {
+      "contents": [
+        "m0",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "m10",
+        "m11",
+        "m12"
+      ],
+      "message_count": 13,
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "message limit: sliding window (LTRIM / del[:trim]) or SessionMessageLimitError"
+  },
+  {
+    "id": "session.provider-window.0013",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "memory",
+      "max_messages": 5,
+      "trim_count": 0,
+      "strategy": "sliding_window",
+      "n": 0,
+      "roles": [
+        "user"
+      ],
+      "limit": 1
+    },
+    "expected": {
+      "contents": [],
+      "message_count": 0,
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "message limit: sliding window (LTRIM / del[:trim]) or SessionMessageLimitError"
+  },
+  {
+    "id": "session.provider-window.0014",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "max_messages": 4,
+      "trim_count": 1,
+      "strategy": "sliding_window",
+      "n": 20,
+      "roles": [
+        "user",
+        "assistant"
+      ],
+      "limit": 4
+    },
+    "expected": {
+      "contents": [
+        "m16",
+        "m17",
+        "m18",
+        "m19"
+      ],
+      "message_count": 4,
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "message limit: sliding window (LTRIM / del[:trim]) or SessionMessageLimitError"
+  },
+  {
+    "id": "session.provider-window.0015",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "max_messages": 5,
+      "trim_count": 2,
+      "strategy": "error",
+      "n": 20,
+      "roles": [
+        "user"
+      ],
+      "limit": null
+    },
+    "expected": {
+      "contents": [
+        "m0",
+        "m1",
+        "m2",
+        "m3",
+        "m4"
+      ],
+      "message_count": 5,
+      "raised": {
+        "at": 5,
+        "error": "SessionMessageLimitError",
+        "message": "Session message limit exceeded: 5 >= 5"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "message limit: sliding window (LTRIM / del[:trim]) or SessionMessageLimitError"
+  },
+  {
+    "id": "session.provider-window.0016",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "max_messages": 1,
+      "trim_count": 10,
+      "strategy": "sliding_window",
+      "n": 7,
+      "roles": [
+        "assistant",
+        "user",
+        "tool"
+      ],
+      "limit": 4
+    },
+    "expected": {
+      "contents": [],
+      "message_count": 1,
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "message limit: sliding window (LTRIM / del[:trim]) or SessionMessageLimitError"
+  },
+  {
+    "id": "session.provider-window.0017",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "memory",
+      "max_messages": 6,
+      "trim_count": 5,
+      "strategy": "sliding_window",
+      "n": 3,
+      "roles": [
+        "user"
+      ],
+      "limit": 4
+    },
+    "expected": {
+      "contents": [
+        "m0",
+        "m1",
+        "m2"
+      ],
+      "message_count": 3,
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "message limit: sliding window (LTRIM / del[:trim]) or SessionMessageLimitError"
+  },
+  {
+    "id": "session.provider-window.0018",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "max_messages": 6,
+      "trim_count": 5,
+      "strategy": "sliding_window",
+      "n": 20,
+      "roles": [
+        "user"
+      ],
+      "limit": 2
+    },
+    "expected": {
+      "contents": [
+        "m16",
+        "m17",
+        "m18",
+        "m19"
+      ],
+      "message_count": 5,
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "message limit: sliding window (LTRIM / del[:trim]) or SessionMessageLimitError"
+  },
+  {
+    "id": "session.provider-window.0019",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "memory",
+      "max_messages": 8,
+      "trim_count": 0,
+      "strategy": "sliding_window",
+      "n": 4,
+      "roles": [
+        "user",
+        "assistant"
+      ],
+      "limit": 1
+    },
+    "expected": {
+      "contents": [
+        "m2",
+        "m3"
+      ],
+      "message_count": 4,
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "message limit: sliding window (LTRIM / del[:trim]) or SessionMessageLimitError"
+  },
+  {
+    "id": "session.provider-window.0020",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "max_messages": 7,
+      "trim_count": 1,
+      "strategy": "sliding_window",
+      "n": 17,
+      "roles": [
+        "user",
+        "assistant"
+      ],
+      "limit": 1
+    },
+    "expected": {
+      "contents": [
+        "m16"
+      ],
+      "message_count": 7,
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "message limit: sliding window (LTRIM / del[:trim]) or SessionMessageLimitError"
+  },
+  {
+    "id": "session.provider-window.0021",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "memory",
+      "max_messages": 7,
+      "trim_count": 1,
+      "strategy": "error",
+      "n": 6,
+      "roles": [
+        "user"
+      ],
+      "limit": null
+    },
+    "expected": {
+      "contents": [
+        "m0",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5"
+      ],
+      "message_count": 6,
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "message limit: sliding window (LTRIM / del[:trim]) or SessionMessageLimitError"
+  },
+  {
+    "id": "session.provider-window.0022",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "memory",
+      "max_messages": 4,
+      "trim_count": 10,
+      "strategy": "sliding_window",
+      "n": 18,
+      "roles": [
+        "assistant",
+        "user",
+        "tool"
+      ],
+      "limit": 2
+    },
+    "expected": {
+      "contents": [
+        "m16",
+        "m17"
+      ],
+      "message_count": 2,
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "message limit: sliding window (LTRIM / del[:trim]) or SessionMessageLimitError"
+  },
+  {
+    "id": "session.provider-window.0023",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "memory",
+      "max_messages": 4,
+      "trim_count": 5,
+      "strategy": "sliding_window",
+      "n": 6,
+      "roles": [
+        "user",
+        "assistant"
+      ],
+      "limit": null
+    },
+    "expected": {
+      "contents": [
+        "m4",
+        "m5"
+      ],
+      "message_count": 2,
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "message limit: sliding window (LTRIM / del[:trim]) or SessionMessageLimitError"
+  },
+  {
+    "id": "session.provider-window.0024",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "max_messages": 7,
+      "trim_count": 5,
+      "strategy": "error",
+      "n": 1,
+      "roles": [
+        "assistant",
+        "user",
+        "tool"
+      ],
+      "limit": null
+    },
+    "expected": {
+      "contents": [
+        "m0"
+      ],
+      "message_count": 1,
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "message limit: sliding window (LTRIM / del[:trim]) or SessionMessageLimitError"
+  },
+  {
+    "id": "session.provider-window.0025",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "memory",
+      "max_messages": 8,
+      "trim_count": 1,
+      "strategy": "error",
+      "n": 11,
+      "roles": [
+        "assistant",
+        "user",
+        "tool"
+      ],
+      "limit": null
+    },
+    "expected": {
+      "contents": [
+        "m0",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7"
+      ],
+      "message_count": 8,
+      "raised": {
+        "at": 8,
+        "error": "SessionMessageLimitError",
+        "message": "Session message limit exceeded: 8 >= 8"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "message limit: sliding window (LTRIM / del[:trim]) or SessionMessageLimitError"
+  },
+  {
+    "id": "session.provider-window.0026",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "max_messages": 5,
+      "trim_count": 3,
+      "strategy": "sliding_window",
+      "n": 1,
+      "roles": [
+        "assistant",
+        "user",
+        "tool"
+      ],
+      "limit": 2
+    },
+    "expected": {
+      "contents": [],
+      "message_count": 1,
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "message limit: sliding window (LTRIM / del[:trim]) or SessionMessageLimitError"
+  },
+  {
+    "id": "session.provider-window.0027",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "max_messages": 5,
+      "trim_count": 5,
+      "strategy": "sliding_window",
+      "n": 13,
+      "roles": [
+        "user",
+        "assistant"
+      ],
+      "limit": null
+    },
+    "expected": {
+      "contents": [
+        "m10",
+        "m11",
+        "m12"
+      ],
+      "message_count": 3,
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "message limit: sliding window (LTRIM / del[:trim]) or SessionMessageLimitError"
+  },
+  {
+    "id": "session.provider-window.0028",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "max_messages": 4,
+      "trim_count": 0,
+      "strategy": "sliding_window",
+      "n": 1,
+      "roles": [
+        "assistant",
+        "user",
+        "tool"
+      ],
+      "limit": 4
+    },
+    "expected": {
+      "contents": [],
+      "message_count": 1,
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "message limit: sliding window (LTRIM / del[:trim]) or SessionMessageLimitError"
+  },
+  {
+    "id": "session.provider-window.0029",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "max_messages": 4,
+      "trim_count": 1,
+      "strategy": "sliding_window",
+      "n": 7,
+      "roles": [
+        "user",
+        "assistant"
+      ],
+      "limit": 4
+    },
+    "expected": {
+      "contents": [
+        "m4",
+        "m5",
+        "m6"
+      ],
+      "message_count": 4,
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "message limit: sliding window (LTRIM / del[:trim]) or SessionMessageLimitError"
+  },
+  {
+    "id": "session.provider-window.0030",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "memory",
+      "max_messages": 4,
+      "trim_count": 5,
+      "strategy": "sliding_window",
+      "n": 4,
+      "roles": [
+        "user"
+      ],
+      "limit": 2
+    },
+    "expected": {
+      "contents": [
+        "m0",
+        "m1",
+        "m2",
+        "m3"
+      ],
+      "message_count": 4,
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "message limit: sliding window (LTRIM / del[:trim]) or SessionMessageLimitError"
+  },
+  {
+    "id": "session.provider-window.0031",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "max_messages": 1,
+      "trim_count": 8,
+      "strategy": "error",
+      "n": 10,
+      "roles": [
+        "user",
+        "assistant"
+      ],
+      "limit": 2
+    },
+    "expected": {
+      "contents": [
+        "m0"
+      ],
+      "message_count": 1,
+      "raised": {
+        "at": 1,
+        "error": "SessionMessageLimitError",
+        "message": "Session message limit exceeded: 1 >= 1"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "message limit: sliding window (LTRIM / del[:trim]) or SessionMessageLimitError"
+  },
+  {
+    "id": "session.provider-window.0032",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "memory",
+      "max_messages": 7,
+      "trim_count": 5,
+      "strategy": "error",
+      "n": 2,
+      "roles": [
+        "user",
+        "assistant"
+      ],
+      "limit": null
+    },
+    "expected": {
+      "contents": [
+        "m0",
+        "m1"
+      ],
+      "message_count": 2,
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "message limit: sliding window (LTRIM / del[:trim]) or SessionMessageLimitError"
+  },
+  {
+    "id": "session.provider-window.0033",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "memory",
+      "max_messages": 5,
+      "trim_count": 10,
+      "strategy": "sliding_window",
+      "n": 0,
+      "roles": [
+        "assistant",
+        "user",
+        "tool"
+      ],
+      "limit": 2
+    },
+    "expected": {
+      "contents": [],
+      "message_count": 0,
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "message limit: sliding window (LTRIM / del[:trim]) or SessionMessageLimitError"
+  },
+  {
+    "id": "session.provider-window.0034",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "max_messages": 2,
+      "trim_count": 5,
+      "strategy": "error",
+      "n": 12,
+      "roles": [
+        "assistant",
+        "user",
+        "tool"
+      ],
+      "limit": 4
+    },
+    "expected": {
+      "contents": [
+        "m1"
+      ],
+      "message_count": 2,
+      "raised": {
+        "at": 2,
+        "error": "SessionMessageLimitError",
+        "message": "Session message limit exceeded: 2 >= 2"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "message limit: sliding window (LTRIM / del[:trim]) or SessionMessageLimitError"
+  },
+  {
+    "id": "session.provider-window.0035",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "memory",
+      "max_messages": 4,
+      "trim_count": 10,
+      "strategy": "sliding_window",
+      "n": 4,
+      "roles": [
+        "user",
+        "assistant"
+      ],
+      "limit": 1
+    },
+    "expected": {
+      "contents": [
+        "m2",
+        "m3"
+      ],
+      "message_count": 4,
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "message limit: sliding window (LTRIM / del[:trim]) or SessionMessageLimitError"
+  },
+  {
+    "id": "session.provider-window.0036",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "max_messages": 7,
+      "trim_count": 1,
+      "strategy": "sliding_window",
+      "n": 1,
+      "roles": [
+        "user"
+      ],
+      "limit": null
+    },
+    "expected": {
+      "contents": [
+        "m0"
+      ],
+      "message_count": 1,
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "message limit: sliding window (LTRIM / del[:trim]) or SessionMessageLimitError"
+  },
+  {
+    "id": "session.provider-window.0037",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "max_messages": 3,
+      "trim_count": 1,
+      "strategy": "sliding_window",
+      "n": 7,
+      "roles": [
+        "assistant",
+        "user",
+        "tool"
+      ],
+      "limit": null
+    },
+    "expected": {
+      "contents": [
+        "m4",
+        "m5",
+        "m6"
+      ],
+      "message_count": 3,
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "message limit: sliding window (LTRIM / del[:trim]) or SessionMessageLimitError"
+  },
+  {
+    "id": "session.provider-window.0038",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "memory",
+      "max_messages": 8,
+      "trim_count": 5,
+      "strategy": "sliding_window",
+      "n": 10,
+      "roles": [
+        "user"
+      ],
+      "limit": 1
+    },
+    "expected": {
+      "contents": [
+        "m8",
+        "m9"
+      ],
+      "message_count": 5,
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "message limit: sliding window (LTRIM / del[:trim]) or SessionMessageLimitError"
+  },
+  {
+    "id": "session.provider-window.0039",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "memory",
+      "max_messages": 2,
+      "trim_count": 2,
+      "strategy": "sliding_window",
+      "n": 1,
+      "roles": [
+        "user"
+      ],
+      "limit": 4
+    },
+    "expected": {
+      "contents": [
+        "m0"
+      ],
+      "message_count": 1,
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "message limit: sliding window (LTRIM / del[:trim]) or SessionMessageLimitError"
+  },
+  {
+    "id": "session.provider-window.0040",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "max_messages": 1,
+      "trim_count": 10,
+      "strategy": "sliding_window",
+      "n": 2,
+      "roles": [
+        "user"
+      ],
+      "limit": 4
+    },
+    "expected": {
+      "contents": [
+        "m1"
+      ],
+      "message_count": 1,
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "message limit: sliding window (LTRIM / del[:trim]) or SessionMessageLimitError"
+  },
+  {
+    "id": "session.provider-window.0041",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "max_messages": 8,
+      "trim_count": 2,
+      "strategy": "sliding_window",
+      "n": 1,
+      "roles": [
+        "user",
+        "assistant"
+      ],
+      "limit": 1
+    },
+    "expected": {
+      "contents": [
+        "m0"
+      ],
+      "message_count": 1,
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "message limit: sliding window (LTRIM / del[:trim]) or SessionMessageLimitError"
+  },
+  {
+    "id": "session.provider-window.0042",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "memory",
+      "max_messages": 4,
+      "trim_count": 0,
+      "strategy": "error",
+      "n": 2,
+      "roles": [
+        "user",
+        "assistant"
+      ],
+      "limit": 4
+    },
+    "expected": {
+      "contents": [
+        "m0",
+        "m1"
+      ],
+      "message_count": 2,
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "message limit: sliding window (LTRIM / del[:trim]) or SessionMessageLimitError"
+  },
+  {
+    "id": "session.provider-window.0043",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "max_messages": 3,
+      "trim_count": 0,
+      "strategy": "error",
+      "n": 0,
+      "roles": [
+        "user",
+        "assistant"
+      ],
+      "limit": 4
+    },
+    "expected": {
+      "contents": [],
+      "message_count": 0,
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "message limit: sliding window (LTRIM / del[:trim]) or SessionMessageLimitError"
+  },
+  {
+    "id": "session.provider-window.0044",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "memory",
+      "max_messages": 1,
+      "trim_count": 5,
+      "strategy": "error",
+      "n": 5,
+      "roles": [
+        "user",
+        "assistant"
+      ],
+      "limit": 1
+    },
+    "expected": {
+      "contents": [
+        "m0"
+      ],
+      "message_count": 1,
+      "raised": {
+        "at": 1,
+        "error": "SessionMessageLimitError",
+        "message": "Session message limit exceeded: 1 >= 1"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "message limit: sliding window (LTRIM / del[:trim]) or SessionMessageLimitError"
+  },
+  {
+    "id": "session.provider-window.0045",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "max_messages": 7,
+      "trim_count": 10,
+      "strategy": "sliding_window",
+      "n": 15,
+      "roles": [
+        "assistant",
+        "user",
+        "tool"
+      ],
+      "limit": 2
+    },
+    "expected": {
+      "contents": [],
+      "message_count": 1,
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "message limit: sliding window (LTRIM / del[:trim]) or SessionMessageLimitError"
+  },
+  {
+    "id": "session.provider-window.0046",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "memory",
+      "max_messages": 8,
+      "trim_count": 3,
+      "strategy": "sliding_window",
+      "n": 15,
+      "roles": [
+        "assistant",
+        "user",
+        "tool"
+      ],
+      "limit": null
+    },
+    "expected": {
+      "contents": [
+        "m9",
+        "m10",
+        "m11",
+        "m12",
+        "m13",
+        "m14"
+      ],
+      "message_count": 6,
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "message limit: sliding window (LTRIM / del[:trim]) or SessionMessageLimitError"
+  },
+  {
+    "id": "session.provider-window.0047",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "max_messages": 3,
+      "trim_count": 1,
+      "strategy": "sliding_window",
+      "n": 11,
+      "roles": [
+        "user",
+        "assistant"
+      ],
+      "limit": 2
+    },
+    "expected": {
+      "contents": [
+        "m8",
+        "m9",
+        "m10"
+      ],
+      "message_count": 3,
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "message limit: sliding window (LTRIM / del[:trim]) or SessionMessageLimitError"
+  },
+  {
+    "id": "session.provider-window.0048",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "max_messages": 2,
+      "trim_count": 6,
+      "strategy": "sliding_window",
+      "n": 0,
+      "roles": [
+        "assistant",
+        "user",
+        "tool"
+      ],
+      "limit": 1
+    },
+    "expected": {
+      "contents": [],
+      "message_count": 0,
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "message limit: sliding window (LTRIM / del[:trim]) or SessionMessageLimitError"
+  },
+  {
+    "id": "session.provider-window.0049",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "max_messages": 8,
+      "trim_count": 1,
+      "strategy": "error",
+      "n": 1,
+      "roles": [
+        "user",
+        "assistant"
+      ],
+      "limit": 4
+    },
+    "expected": {
+      "contents": [
+        "m0"
+      ],
+      "message_count": 1,
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "message limit: sliding window (LTRIM / del[:trim]) or SessionMessageLimitError"
+  },
+  {
+    "id": "session.provider-window.0050",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "memory",
+      "max_messages": 5,
+      "trim_count": 0,
+      "strategy": "sliding_window",
+      "n": 18,
+      "roles": [
+        "user"
+      ],
+      "limit": 4
+    },
+    "expected": {
+      "contents": [
+        "m10",
+        "m11",
+        "m12",
+        "m13",
+        "m14",
+        "m15",
+        "m16",
+        "m17"
+      ],
+      "message_count": 18,
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "message limit: sliding window (LTRIM / del[:trim]) or SessionMessageLimitError"
+  },
+  {
+    "id": "session.provider-window.0051",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "max_messages": 5,
+      "trim_count": 10,
+      "strategy": "sliding_window",
+      "n": 1,
+      "roles": [
+        "user",
+        "assistant"
+      ],
+      "limit": 2
+    },
+    "expected": {
+      "contents": [
+        "m0"
+      ],
+      "message_count": 1,
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "message limit: sliding window (LTRIM / del[:trim]) or SessionMessageLimitError"
+  },
+  {
+    "id": "session.provider-window.0052",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "max_messages": 6,
+      "trim_count": 0,
+      "strategy": "sliding_window",
+      "n": 7,
+      "roles": [
+        "assistant",
+        "user",
+        "tool"
+      ],
+      "limit": 1
+    },
+    "expected": {
+      "contents": [],
+      "message_count": 7,
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "message limit: sliding window (LTRIM / del[:trim]) or SessionMessageLimitError"
+  },
+  {
+    "id": "session.provider-window.0053",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "memory",
+      "max_messages": 6,
+      "trim_count": 10,
+      "strategy": "sliding_window",
+      "n": 12,
+      "roles": [
+        "assistant",
+        "user",
+        "tool"
+      ],
+      "limit": null
+    },
+    "expected": {
+      "contents": [
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "m10",
+        "m11"
+      ],
+      "message_count": 6,
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "message limit: sliding window (LTRIM / del[:trim]) or SessionMessageLimitError"
+  },
+  {
+    "id": "session.provider-window.0054",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "max_messages": 5,
+      "trim_count": 2,
+      "strategy": "sliding_window",
+      "n": 17,
+      "roles": [
+        "assistant",
+        "user",
+        "tool"
+      ],
+      "limit": null
+    },
+    "expected": {
+      "contents": [
+        "m12",
+        "m13",
+        "m14",
+        "m15",
+        "m16"
+      ],
+      "message_count": 5,
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "message limit: sliding window (LTRIM / del[:trim]) or SessionMessageLimitError"
+  },
+  {
+    "id": "session.provider-window.0055",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "max_messages": 3,
+      "trim_count": 0,
+      "strategy": "error",
+      "n": 1,
+      "roles": [
+        "user",
+        "assistant"
+      ],
+      "limit": null
+    },
+    "expected": {
+      "contents": [
+        "m0"
+      ],
+      "message_count": 1,
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "message limit: sliding window (LTRIM / del[:trim]) or SessionMessageLimitError"
+  },
+  {
+    "id": "session.provider-window.0056",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "max_messages": 7,
+      "trim_count": 5,
+      "strategy": "sliding_window",
+      "n": 14,
+      "roles": [
+        "user",
+        "assistant"
+      ],
+      "limit": null
+    },
+    "expected": {
+      "contents": [
+        "m10",
+        "m11",
+        "m12",
+        "m13"
+      ],
+      "message_count": 4,
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "message limit: sliding window (LTRIM / del[:trim]) or SessionMessageLimitError"
+  },
+  {
+    "id": "session.provider-window.0057",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "max_messages": 4,
+      "trim_count": 1,
+      "strategy": "error",
+      "n": 16,
+      "roles": [
+        "user"
+      ],
+      "limit": 1
+    },
+    "expected": {
+      "contents": [
+        "m2",
+        "m3"
+      ],
+      "message_count": 4,
+      "raised": {
+        "at": 4,
+        "error": "SessionMessageLimitError",
+        "message": "Session message limit exceeded: 4 >= 4"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "message limit: sliding window (LTRIM / del[:trim]) or SessionMessageLimitError"
+  },
+  {
+    "id": "session.provider-window.0058",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "memory",
+      "max_messages": 4,
+      "trim_count": 2,
+      "strategy": "error",
+      "n": 10,
+      "roles": [
+        "assistant",
+        "user",
+        "tool"
+      ],
+      "limit": 4
+    },
+    "expected": {
+      "contents": [
+        "m1",
+        "m2",
+        "m3"
+      ],
+      "message_count": 4,
+      "raised": {
+        "at": 4,
+        "error": "SessionMessageLimitError",
+        "message": "Session message limit exceeded: 4 >= 4"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "message limit: sliding window (LTRIM / del[:trim]) or SessionMessageLimitError"
+  },
+  {
+    "id": "session.provider-window.0059",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "memory",
+      "max_messages": 1,
+      "trim_count": 0,
+      "strategy": "sliding_window",
+      "n": 17,
+      "roles": [
+        "user",
+        "assistant"
+      ],
+      "limit": null
+    },
+    "expected": {
+      "contents": [
+        "m0",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "m10",
+        "m11",
+        "m12",
+        "m13",
+        "m14",
+        "m15",
+        "m16"
+      ],
+      "message_count": 17,
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "message limit: sliding window (LTRIM / del[:trim]) or SessionMessageLimitError"
+  }
+]

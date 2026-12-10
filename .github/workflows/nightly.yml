@@ -1,0 +1,161 @@
+# Nightly live checks with secrets (spec 08 §5.8). Jobs whose code has not landed yet skip their steps.
+name: Nightly
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nightly
+  cancel-in-progress: false
+
+jobs:
+  e2e-live:
+    name: e2e-live
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      CONTINUUM_CASSETTES: record
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: Re-record cassettes against the live providers
+        run: pnpm vitest run --project e2e
+      - name: Secret scan of the new cassettes
+        run: node scripts/conformance/scan-cassettes.ts
+      - name: Open a PR when a provider changed shape
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+        with:
+          add-paths: conformance/cassettes/**
+          branch: nightly/cassettes
+          base: dev
+          title: "test: re-recorded LLM cassettes (provider response shape changed)"
+          commit-message: "test: re-record LLM cassettes"
+          signoff: true
+          body: The nightly `e2e-live` job recorded cassettes that differ from the committed ones.
+
+  integration-full:
+    name: integration-full
+    runs-on: ubuntu-latest
+    env:
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: continuum up full (Langfuse, Temporal, Milvus)
+        # The CLI arrives with 04-WP7; until then the integration project runs without services.
+        if: hashFiles('packages/cli/package.json') != ''
+        run: node packages/cli/dist/bin.js up full
+      - run: pnpm vitest run --project integration
+      - if: always() && hashFiles('packages/cli/package.json') != ''
+        run: node packages/cli/dist/bin.js down -v
+
+  system-one-live:
+    name: system-one-live
+    runs-on: ${{ vars.LARGE_RUNNER || 'ubuntu-latest' }}
+    env:
+      TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY }}
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      SYSTEM_ONE_LIVE_LOCAL: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # The package arrives with plan 07; its live tests skip themselves when a key is missing.
+      - if: hashFiles('packages/system-one/package.json') != ''
+        run: pnpm vitest run --project integration --dir packages/system-one
+
+  interop-temporal:
+    name: Interop (with Temporal)
+    runs-on: ubuntu-latest
+    services:
+      redis:
+        image: redis:7
+        ports: ["6379:6379"]
+        options: --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 3s --health-retries 10
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: temporal
+          POSTGRES_PASSWORD: temporal
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 3s --health-retries 10
+      temporal:
+        image: temporalio/auto-setup:1.29.3
+        ports: ["7233:7233"]
+        env:
+          DB: postgres12
+          DB_PORT: "5432"
+          POSTGRES_USER: temporal
+          POSTGRES_PWD: temporal
+          POSTGRES_SEEDS: postgres
+    env:
+      REDIS_HOST: localhost
+      REDIS_PORT: "6379"
+      TEMPORAL_ADDRESS: localhost:7233
+      CONTINUUM_ALLOW_INSECURE: "1" # the Redis service has no password
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - id: py
+        run: echo "ref=$(sed -n 2p conformance/parity/PYTHON_VERSION)" >> "$GITHUB_OUTPUT" # line 1: version, line 2: commit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: shyftlabs/continuum
+          ref: ${{ steps.py.outputs.ref }}
+          path: reference/continuum-python
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+      - run: |
+          uv venv .cache/py --python 3.13
+          uv pip install --python .cache/py/bin/python -r reference/continuum-python/pyproject.toml --extra dev --extra temporal
+      - name: Redis round trip
+        run: |
+          out="$RUNNER_TEMP/interop"
+          .cache/py/bin/python conformance/interop/py-write.py "$out" "$GITHUB_RUN_ID"
+          for step in ts-verify ts-write; do
+            node "conformance/interop/$step.ts" "$out" || { rc=$?; [ "$rc" -eq 2 ] || exit "$rc"; echo "::notice::$step pending"; }
+          done
+          .cache/py/bin/python conformance/interop/py-verify.py "$out"
+      - name: Temporal mixed-worker run
+        # Python AgentWorkflow <-> TS activity worker; arrives with the temporal packages (plan 07).
+        if: hashFiles('conformance/interop/temporal/**') != ''
+        run: bash conformance/interop/temporal/run.sh

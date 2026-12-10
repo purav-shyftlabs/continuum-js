@@ -1,0 +1,243 @@
+{
+  "schema": "continuum-cassette/1",
+  "recorded_with": {
+    "sdk": "python",
+    "version": "2.1.0",
+    "at": "2026-12-10T18:57:42.048084+00:00",
+    "synthetic": true,
+    "note": "synthetic, re-record in nightly"
+  },
+  "interactions": [
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "system",
+              "content": "back\\slash gamma café 🙂"
+            },
+            {
+              "role": "user",
+              "content": "gamma x café 日本 weather in Oslo"
+            }
+          ],
+          "temperature": 0.7
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wfe45bf19a",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "naïve 42 café",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 16,
+            "completion_tokens": 5,
+            "total_tokens": 21
+          }
+        },
+        "sse": null
+      }
+    },
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "user",
+              "content": "The request:\ngamma x café 日本 weather in Oslo"
+            },
+            {
+              "role": "user",
+              "content": "naïve 42 café"
+            },
+            {
+              "role": "user",
+              "content": "Review the response above. Reply ONLY 'PASS' if it fully answers the request, or 'NEEDS IMPROVEMENT: <reason>' if not."
+            }
+          ],
+          "max_tokens": 4096,
+          "temperature": 0.7
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wfb6f72064",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "NEEDS IMPROVEMENT: alpha back\\slash hello q\"uote",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 16,
+            "completion_tokens": 5,
+            "total_tokens": 21
+          }
+        },
+        "sse": null
+      }
+    },
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "system",
+              "content": "back\\slash gamma café 🙂"
+            },
+            {
+              "role": "user",
+              "content": "gamma x café 日本 weather in Oslo\n\nPrevious attempt:\nnaïve 42 café\n\nFeedback: NEEDS IMPROVEMENT: alpha back\\slash hello q\"uote"
+            }
+          ],
+          "temperature": 0.7
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wf7e365c11",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "naïve beta",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 13,
+            "completion_tokens": 5,
+            "total_tokens": 18
+          }
+        },
+        "sse": null
+      }
+    }
+  ],
+  "call": {
+    "name": "reflection-02",
+    "pattern": "reflection",
+    "base": "reflection",
+    "input": "gamma x café 日本 weather in Oslo",
+    "agents": [
+      {
+        "name": "w0-a",
+        "instructions": "back\\slash gamma café 🙂"
+      },
+      {
+        "name": "w1-b",
+        "instructions": "x hello"
+      }
+    ],
+    "merge": "llm_summarize",
+    "pass_full_history": false,
+    "max_iterations": 1,
+    "max_reflections": 1,
+    "summarise": false,
+    "truncate_chars": 2000,
+    "replanning": true,
+    "max_steps": 4,
+    "fork_pick": 0.6528461796651845,
+    "fork_edit": "café",
+    "seed": "20261211:reflection:2",
+    "expected": {
+      "response": {
+        "content": "naïve beta",
+        "status": "success",
+        "error": null,
+        "turn_count": 1,
+        "agent_name": "wf-reflection",
+        "agents_used": [],
+        "usage": [
+          45,
+          15,
+          60
+        ],
+        "trace": "{\"completed_at\": \"<ts>\", \"created_at\": \"<ts>\", \"edit\": null, \"final_response\": \"naïve beta\", \"forked_from_step\": null, \"handoff_chain\": [], \"metrics\": {\"agents\": [\"w0-a\", \"wf-reflection\"], \"error_count\": 0, \"step_count\": 4, \"total_latency_ms\": 0, \"total_tokens\": 39, \"turn_count\": 1}, \"parent_run_id\": null, \"root_agent\": \"wf-reflection\", \"run_id\": \"<id>\", \"schema_version\": 2, \"status\": \"success\", \"steps\": [{\"agent_name\": \"wf-reflection\", \"agent_stack\": [\"wf-reflection\"], \"completion_tokens\": 0, \"data_labels\": [], \"decision\": {\"label\": \"w0-a\", \"stage\": 0}, \"error\": null, \"input\": null, \"kind\": \"workflow_step\", \"latency_ms\": 0, \"messages_snapshot\": null, \"output\": null, \"parent_id\": null, \"prompt_tokens\": 0, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s1\", \"total_tokens\": 0, \"turn\": 0}, {\"agent_name\": \"w0-a\", \"agent_stack\": [\"w0-a\"], \"completion_tokens\": 5, \"data_labels\": [], \"decision\": \"final_answer\", \"error\": null, \"input\": null, \"kind\": \"llm_call\", \"latency_ms\": 0, \"messages_snapshot\": [{\"content\": \"back\\\\slash gamma café 🙂\", \"role\": \"system\"}, {\"content\": \"gamma x café 日本 weather in Oslo\", \"role\": \"user\"}], \"output\": \"naïve 42 café\", \"parent_id\": null, \"prompt_tokens\": 16, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s2\", \"total_tokens\": 21, \"turn\": 1}, {\"agent_name\": \"wf-reflection\", \"agent_stack\": [\"wf-reflection\"], \"completion_tokens\": 0, \"data_labels\": [], \"decision\": {\"label\": \"w0-a\", \"stage\": 1}, \"error\": null, \"input\": null, \"kind\": \"workflow_step\", \"latency_ms\": 0, \"messages_snapshot\": null, \"output\": null, \"parent_id\": null, \"prompt_tokens\": 0, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s3\", \"total_tokens\": 0, \"turn\": 0}, {\"agent_name\": \"w0-a\", \"agent_stack\": [\"w0-a\"], \"completion_tokens\": 5, \"data_labels\": [], \"decision\": \"final_answer\", \"error\": null, \"input\": null, \"kind\": \"llm_call\", \"latency_ms\": 0, \"messages_snapshot\": [{\"content\": \"back\\\\slash gamma café 🙂\", \"role\": \"system\"}, {\"content\": \"gamma x café 日本 weather in Oslo\\n\\nPrevious attempt:\\nnaïve 42 café\\n\\nFeedback: NEEDS IMPROVEMENT: alpha back\\\\slash hello q\\\"uote\", \"role\": \"user\"}], \"output\": \"naïve beta\", \"parent_id\": null, \"prompt_tokens\": 13, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s4\", \"total_tokens\": 18, \"turn\": 1}], \"user_query\": \"gamma x café 日本 weather in Oslo\"}"
+      }
+    }
+  }
+}

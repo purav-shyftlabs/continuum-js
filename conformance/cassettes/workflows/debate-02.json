@@ -1,0 +1,362 @@
+{
+  "schema": "continuum-cassette/1",
+  "recorded_with": {
+    "sdk": "python",
+    "version": "2.1.0",
+    "at": "2026-12-10T18:57:42.149255+00:00",
+    "synthetic": true,
+    "note": "synthetic, re-record in nightly"
+  },
+  "interactions": [
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "system",
+              "content": "🙂 🙂 42 café 🙂"
+            },
+            {
+              "role": "user",
+              "content": "x alpha gamma 🙂 日本 travel"
+            }
+          ],
+          "temperature": 0.7
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wf87f76973",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "日本 back\\slash café café",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 12,
+            "completion_tokens": 5,
+            "total_tokens": 17
+          }
+        },
+        "sse": null
+      }
+    },
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "system",
+              "content": "café q\"uote gamma gamma"
+            },
+            {
+              "role": "user",
+              "content": "x alpha gamma 🙂 日本 travel"
+            }
+          ],
+          "temperature": 0.7
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wf60c0cfb8",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "hello alpha x back\\slash naïve back\\slash naïve beta x",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 15,
+            "completion_tokens": 5,
+            "total_tokens": 20
+          }
+        },
+        "sse": null
+      }
+    },
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "user",
+              "content": "You are summarising an argument that argues FOR a position.\n\nArgument:\n日本 back\\slash café café\n\nCompress this into 3-5 bullet points that capture the STRONGEST and most important points. Do not add new arguments. Do not editorialize. Each bullet should be 2-4 sentences capturing the main point and its supporting evidence."
+            }
+          ],
+          "max_tokens": 1000,
+          "temperature": 0.1
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wff6502f3a",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "gamma back\\slash back\\slash beta hello hello 42 q\"uote beta",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 13,
+            "completion_tokens": 5,
+            "total_tokens": 18
+          }
+        },
+        "sse": null
+      }
+    },
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "user",
+              "content": "You are summarising an argument that argues AGAINST a position.\n\nArgument:\nhello alpha x back\\slash naïve back\\slash naïve beta x\n\nCompress this into 3-5 bullet points that capture the STRONGEST and most important points. Do not add new arguments. Do not editorialize. Each bullet should be 2-4 sentences capturing the main point and its supporting evidence."
+            }
+          ],
+          "max_tokens": 1000,
+          "temperature": 0.1
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wf910b5b66",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "q\"uote q\"uote back\\slash",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 13,
+            "completion_tokens": 5,
+            "total_tokens": 18
+          }
+        },
+        "sse": null
+      }
+    },
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "system",
+              "content": "naïve alpha gamma 42 日本"
+            },
+            {
+              "role": "user",
+              "content": "Topic / Question:\nx alpha gamma 🙂 日本 travel\n\n--- Argument FOR (w0-b) ---\ngamma back\\slash back\\slash beta hello hello 42 q\"uote beta\n\n--- Argument AGAINST (w1-b) ---\nq\"uote q\"uote back\\slash\n\nBased on both arguments above, provide a balanced, actionable synthesis."
+            }
+          ],
+          "temperature": 0.7
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wf60b9755c",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "café hello 日本 beta 42 x beta hello 42",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 12,
+            "completion_tokens": 5,
+            "total_tokens": 17
+          }
+        },
+        "sse": null
+      }
+    }
+  ],
+  "call": {
+    "name": "debate-02",
+    "pattern": "debate",
+    "base": "debate",
+    "input": "x alpha gamma 🙂 日本 travel",
+    "agents": [
+      {
+        "name": "w0-b",
+        "instructions": "🙂 🙂 42 café 🙂"
+      },
+      {
+        "name": "w1-b",
+        "instructions": "café q\"uote gamma gamma"
+      },
+      {
+        "name": "w2-b",
+        "instructions": "naïve alpha gamma 42 日本"
+      }
+    ],
+    "merge": "structured",
+    "pass_full_history": false,
+    "max_iterations": 1,
+    "max_reflections": 2,
+    "summarise": true,
+    "truncate_chars": null,
+    "replanning": true,
+    "max_steps": 3,
+    "fork_pick": 0.49447397611764166,
+    "fork_edit": "42 naïve",
+    "seed": "20261211:debate:2",
+    "expected": {
+      "response": {
+        "content": "café hello 日本 beta 42 x beta hello 42",
+        "status": "success",
+        "error": null,
+        "turn_count": 3,
+        "agent_name": "wf-debate",
+        "agents_used": [
+          "w0-b",
+          "w1-b",
+          "w2-b"
+        ],
+        "usage": [
+          65,
+          25,
+          90
+        ],
+        "trace": "{\"completed_at\": \"<ts>\", \"created_at\": \"<ts>\", \"edit\": null, \"final_response\": \"café hello 日本 beta 42 x beta hello 42\", \"forked_from_step\": null, \"handoff_chain\": [], \"metrics\": {\"agents\": [\"w0-b\", \"w1-b\", \"w2-b\", \"wf-debate\"], \"error_count\": 0, \"step_count\": 6, \"total_latency_ms\": 0, \"total_tokens\": 54, \"turn_count\": 1}, \"parent_run_id\": null, \"root_agent\": \"wf-debate\", \"run_id\": \"<id>\", \"schema_version\": 2, \"status\": \"success\", \"steps\": [{\"agent_name\": \"wf-debate\", \"agent_stack\": [\"wf-debate\"], \"completion_tokens\": 0, \"data_labels\": [], \"decision\": {\"label\": \"w0-b (round 0)\", \"stage\": 0}, \"error\": null, \"input\": null, \"kind\": \"workflow_step\", \"latency_ms\": 0, \"messages_snapshot\": null, \"output\": null, \"parent_id\": null, \"prompt_tokens\": 0, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s1\", \"total_tokens\": 0, \"turn\": 0}, {\"agent_name\": \"w0-b\", \"agent_stack\": [\"wf-debate\", \"w0-b\"], \"completion_tokens\": 5, \"data_labels\": [], \"decision\": \"final_answer\", \"error\": null, \"input\": null, \"kind\": \"llm_call\", \"latency_ms\": 0, \"messages_snapshot\": [{\"content\": \"🙂 🙂 42 café 🙂\", \"role\": \"system\"}, {\"content\": \"x alpha gamma 🙂 日本 travel\", \"role\": \"user\"}], \"output\": \"日本 back\\\\slash café café\", \"parent_id\": null, \"prompt_tokens\": 12, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s2\", \"total_tokens\": 17, \"turn\": 1}, {\"agent_name\": \"wf-debate\", \"agent_stack\": [\"wf-debate\"], \"completion_tokens\": 0, \"data_labels\": [], \"decision\": {\"label\": \"w1-b (round 0)\", \"stage\": 1}, \"error\": null, \"input\": null, \"kind\": \"workflow_step\", \"latency_ms\": 0, \"messages_snapshot\": null, \"output\": null, \"parent_id\": null, \"prompt_tokens\": 0, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s3\", \"total_tokens\": 0, \"turn\": 0}, {\"agent_name\": \"w1-b\", \"agent_stack\": [\"wf-debate\", \"w1-b\"], \"completion_tokens\": 5, \"data_labels\": [], \"decision\": \"final_answer\", \"error\": null, \"input\": null, \"kind\": \"llm_call\", \"latency_ms\": 0, \"messages_snapshot\": [{\"content\": \"café q\\\"uote gamma gamma\", \"role\": \"system\"}, {\"content\": \"x alpha gamma 🙂 日本 travel\", \"role\": \"user\"}], \"output\": \"hello alpha x back\\\\slash naïve back\\\\slash naïve beta x\", \"parent_id\": null, \"prompt_tokens\": 15, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s4\", \"total_tokens\": 20, \"turn\": 1}, {\"agent_name\": \"wf-debate\", \"agent_stack\": [\"wf-debate\"], \"completion_tokens\": 0, \"data_labels\": [], \"decision\": {\"label\": \"w2-b\", \"stage\": 2}, \"error\": null, \"input\": null, \"kind\": \"workflow_step\", \"latency_ms\": 0, \"messages_snapshot\": null, \"output\": null, \"parent_id\": null, \"prompt_tokens\": 0, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s5\", \"total_tokens\": 0, \"turn\": 0}, {\"agent_name\": \"w2-b\", \"agent_stack\": [\"wf-debate\", \"w2-b\"], \"completion_tokens\": 5, \"data_labels\": [], \"decision\": \"final_answer\", \"error\": null, \"input\": null, \"kind\": \"llm_call\", \"latency_ms\": 0, \"messages_snapshot\": [{\"content\": \"naïve alpha gamma 42 日本\", \"role\": \"system\"}, {\"content\": \"Topic / Question:\\nx alpha gamma 🙂 日本 travel\\n\\n--- Argument FOR (w0-b) ---\\ngamma back\\\\slash back\\\\slash beta hello hello 42 q\\\"uote beta\\n\\n--- Argument AGAINST (w1-b) ---\\nq\\\"uote q\\\"uote back\\\\slash\\n\\nBased on both arguments above, provide a balanced, actionable synthesis.\", \"role\": \"user\"}], \"output\": \"café hello 日本 beta 42 x beta hello 42\", \"parent_id\": null, \"prompt_tokens\": 12, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s6\", \"total_tokens\": 17, \"turn\": 1}], \"user_query\": \"x alpha gamma 🙂 日本 travel\"}"
+      }
+    }
+  }
+}

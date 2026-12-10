@@ -1,0 +1,3881 @@
+[
+  {
+    "id": "handoff.approval.0000",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "get_*"
+      ],
+      "no_auto_approve_with_labels": [
+        "untrusted"
+      ],
+      "auto_approve_below": 0.902888678760952,
+      "tool_name": "get_x/y",
+      "data_labels": [
+        "pii"
+      ],
+      "p_risky": 0.995,
+      "model": "m/\u00fc",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "Classified risky: P(risky)=0.99 >= 0.902888678760952 (system_one:fake:m/\u00fc); no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0001",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "transfer_*",
+        "get_?eather"
+      ],
+      "no_auto_approve_with_labels": [],
+      "auto_approve_below": 1e-05,
+      "tool_name": "\u00fcber",
+      "data_labels": [
+        "a b",
+        "phi"
+      ],
+      "p_risky": 0.0999,
+      "model": "fake-1",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "'\u00fcber' is not in auto_approve_tools; no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0002",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "get_[!w]*"
+      ],
+      "no_auto_approve_with_labels": [],
+      "auto_approve_below": 0.1,
+      "tool_name": "get_",
+      "data_labels": [
+        "Zeta",
+        "\u00fcn\u00ef"
+      ],
+      "p_risky": 0.995,
+      "model": "fake-1",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "'get_' is not in auto_approve_tools; no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0003",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "[gs]et_*"
+      ],
+      "no_auto_approve_with_labels": [],
+      "auto_approve_below": 0.3333333333333333,
+      "tool_name": "\u00fcber",
+      "data_labels": [
+        "phi"
+      ],
+      "p_risky": 0.5339174822987603,
+      "model": "fake-1",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "'\u00fcber' is not in auto_approve_tools; no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0004",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "*"
+      ],
+      "no_auto_approve_with_labels": [],
+      "auto_approve_below": 0.1,
+      "tool_name": "get_",
+      "data_labels": [
+        "phi",
+        "untrusted",
+        "web_page"
+      ],
+      "p_risky": 0.005,
+      "model": "m/\u00fc",
+      "disabled": false
+    },
+    "expected": {
+      "approved": true,
+      "reviewer": "system_one:fake:m/\u00fc",
+      "reason": "P(risky)=0.01 < 0.1 (system_one:fake:m/\u00fc)",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0005",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "[gs]et_*"
+      ],
+      "no_auto_approve_with_labels": [
+        "*"
+      ],
+      "auto_approve_below": 0.1,
+      "tool_name": "send_email",
+      "data_labels": [],
+      "p_risky": 0.015,
+      "model": "fake-1",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "'send_email' is not in auto_approve_tools; no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0006",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "get_[!w]*"
+      ],
+      "no_auto_approve_with_labels": [
+        "untrusted"
+      ],
+      "auto_approve_below": 0.1,
+      "tool_name": "transfer_funds",
+      "data_labels": [
+        "Zeta",
+        "a b"
+      ],
+      "p_risky": 0.015,
+      "model": "fake-1",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "'transfer_funds' is not in auto_approve_tools; no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0007",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": "get_*",
+      "no_auto_approve_with_labels": [
+        "untrusted"
+      ],
+      "auto_approve_below": 0.9382777248812033,
+      "tool_name": "\u00fcber",
+      "data_labels": [
+        "Zeta"
+      ],
+      "p_risky": 0.005,
+      "model": "m/\u00fc",
+      "disabled": false
+    },
+    "expected": {
+      "error": "TypeError",
+      "message": "auto_approve_tools must be a collection of patterns, not a string"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0008",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "*"
+      ],
+      "no_auto_approve_with_labels": [],
+      "auto_approve_below": 0.3333333333333333,
+      "tool_name": "send_email",
+      "data_labels": [],
+      "p_risky": 0.0999,
+      "model": "m/\u00fc",
+      "disabled": true
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "System One is disabled (SYSTEM_ONE_DISABLED); no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0009",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": "get_*",
+      "no_auto_approve_with_labels": [
+        "*i*"
+      ],
+      "auto_approve_below": 0.25,
+      "tool_name": "get_",
+      "data_labels": [
+        "a b",
+        "pii"
+      ],
+      "p_risky": 0.1,
+      "model": "m/\u00fc",
+      "disabled": true
+    },
+    "expected": {
+      "error": "TypeError",
+      "message": "auto_approve_tools must be a collection of patterns, not a string"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0010",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "*"
+      ],
+      "no_auto_approve_with_labels": [
+        "web_*"
+      ],
+      "auto_approve_below": 0.25,
+      "tool_name": "get_weather",
+      "data_labels": [
+        "Zeta"
+      ],
+      "p_risky": 0.995,
+      "model": "fake-1",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "Classified risky: P(risky)=0.99 >= 0.25 (system_one:fake:fake-1); no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0011",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": "get_*",
+      "no_auto_approve_with_labels": [
+        "*i*"
+      ],
+      "auto_approve_below": -0.5,
+      "tool_name": "send_email",
+      "data_labels": [
+        "phi",
+        "pii",
+        "\ud83d\ude00"
+      ],
+      "p_risky": 0.0,
+      "model": "fake-1",
+      "disabled": true
+    },
+    "expected": {
+      "error": "TypeError",
+      "message": "auto_approve_tools must be a collection of patterns, not a string"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0012",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "transfer_*",
+        "get_?eather"
+      ],
+      "no_auto_approve_with_labels": [
+        "*"
+      ],
+      "auto_approve_below": 0.3333333333333333,
+      "tool_name": "send_email",
+      "data_labels": [
+        "web_page",
+        "\ud83d\ude00"
+      ],
+      "p_risky": 0.1,
+      "model": "fake-1",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "'send_email' is not in auto_approve_tools; no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0013",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "get_*"
+      ],
+      "no_auto_approve_with_labels": [
+        "*"
+      ],
+      "auto_approve_below": 0.1,
+      "tool_name": "get_weather",
+      "data_labels": [
+        "a b"
+      ],
+      "p_risky": 0.125,
+      "model": "fake-1",
+      "disabled": true
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "System One is disabled (SYSTEM_ONE_DISABLED); no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0014",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "transfer_*",
+        "get_?eather"
+      ],
+      "no_auto_approve_with_labels": [
+        "untrusted"
+      ],
+      "auto_approve_below": 0.1,
+      "tool_name": "\u00fcber",
+      "data_labels": [
+        "a b"
+      ],
+      "p_risky": 0.4567524857765811,
+      "model": "m/\u00fc",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "'\u00fcber' is not in auto_approve_tools; no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0015",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "transfer_*",
+        "get_?eather"
+      ],
+      "no_auto_approve_with_labels": [
+        "untrusted"
+      ],
+      "auto_approve_below": 0.25,
+      "tool_name": "send_email",
+      "data_labels": [
+        "web_page",
+        "\ud83d\ude00"
+      ],
+      "p_risky": 0.1,
+      "model": "m/\u00fc",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "'send_email' is not in auto_approve_tools; no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0016",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [],
+      "no_auto_approve_with_labels": [
+        "*i*"
+      ],
+      "auto_approve_below": 1e-05,
+      "tool_name": "transfer_funds",
+      "data_labels": [
+        "phi",
+        "web_page",
+        "\u00fcn\u00ef"
+      ],
+      "p_risky": 0.1,
+      "model": "m/\u00fc",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "'transfer_funds' is not in auto_approve_tools; no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0017",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "get_[!w]*"
+      ],
+      "no_auto_approve_with_labels": [
+        "*i*"
+      ],
+      "auto_approve_below": 0.25,
+      "tool_name": "get_",
+      "data_labels": [
+        "Zeta",
+        "untrusted"
+      ],
+      "p_risky": 0.0999,
+      "model": "fake-1",
+      "disabled": true
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "System One is disabled (SYSTEM_ONE_DISABLED); no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0018",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "get_*"
+      ],
+      "no_auto_approve_with_labels": [],
+      "auto_approve_below": 0.20197587261850902,
+      "tool_name": "\u00fcber",
+      "data_labels": [
+        "Zeta",
+        "phi"
+      ],
+      "p_risky": 0.015,
+      "model": "m/\u00fc",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "'\u00fcber' is not in auto_approve_tools; no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0019",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "[gs]et_*"
+      ],
+      "no_auto_approve_with_labels": [
+        "*i*"
+      ],
+      "auto_approve_below": 0.25,
+      "tool_name": "\u00fcber",
+      "data_labels": [
+        "a b"
+      ],
+      "p_risky": 0.032018584278839156,
+      "model": "fake-1",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "'\u00fcber' is not in auto_approve_tools; no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0020",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "get_[!w]*"
+      ],
+      "no_auto_approve_with_labels": [
+        "*"
+      ],
+      "auto_approve_below": 0.22555837078707108,
+      "tool_name": "get_",
+      "data_labels": [],
+      "p_risky": 0.5,
+      "model": "fake-1",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "'get_' is not in auto_approve_tools; no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0021",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [],
+      "no_auto_approve_with_labels": [
+        "*i*"
+      ],
+      "auto_approve_below": 1e-05,
+      "tool_name": "transfer_funds",
+      "data_labels": [],
+      "p_risky": 0.015,
+      "model": "m/\u00fc",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "'transfer_funds' is not in auto_approve_tools; no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0022",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "[gs]et_*"
+      ],
+      "no_auto_approve_with_labels": [
+        "*i*"
+      ],
+      "auto_approve_below": 0.1,
+      "tool_name": "get_",
+      "data_labels": [
+        "Zeta",
+        "\u00fcn\u00ef",
+        "\ud83d\ude00"
+      ],
+      "p_risky": 0.375,
+      "model": "m/\u00fc",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "Classified risky: P(risky)=0.38 >= 0.1 (system_one:fake:m/\u00fc); no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0023",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "*"
+      ],
+      "no_auto_approve_with_labels": [],
+      "auto_approve_below": 0.5,
+      "tool_name": "send_email",
+      "data_labels": [
+        "a b",
+        "web_"
+      ],
+      "p_risky": 0.8830533742321178,
+      "model": "m/\u00fc",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "Classified risky: P(risky)=0.88 >= 0.5 (system_one:fake:m/\u00fc); no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0024",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "get_[!w]*"
+      ],
+      "no_auto_approve_with_labels": [
+        "*"
+      ],
+      "auto_approve_below": 0.25,
+      "tool_name": "get_weather",
+      "data_labels": [
+        "Zeta"
+      ],
+      "p_risky": 0.015,
+      "model": "fake-1",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "'get_weather' is not in auto_approve_tools; no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0025",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [],
+      "no_auto_approve_with_labels": [
+        "*"
+      ],
+      "auto_approve_below": 0.3333333333333333,
+      "tool_name": "get_weather",
+      "data_labels": [
+        "a b",
+        "web_",
+        "web_page"
+      ],
+      "p_risky": 0.005,
+      "model": "fake-1",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "'get_weather' is not in auto_approve_tools; no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0026",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "[gs]et_*"
+      ],
+      "no_auto_approve_with_labels": [],
+      "auto_approve_below": 0.1,
+      "tool_name": "\u00fcber",
+      "data_labels": [
+        "Zeta",
+        "web_",
+        "\ud83d\ude00"
+      ],
+      "p_risky": 0.0999,
+      "model": "fake-1",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "'\u00fcber' is not in auto_approve_tools; no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0027",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "*"
+      ],
+      "no_auto_approve_with_labels": [
+        "*i*"
+      ],
+      "auto_approve_below": 0.5,
+      "tool_name": "send_email",
+      "data_labels": [],
+      "p_risky": 0.0201178208668647,
+      "model": "fake-1",
+      "disabled": false
+    },
+    "expected": {
+      "approved": true,
+      "reviewer": "system_one:fake:fake-1",
+      "reason": "P(risky)=0.02 < 0.5 (system_one:fake:fake-1)",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0028",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "transfer_*",
+        "get_?eather"
+      ],
+      "no_auto_approve_with_labels": [],
+      "auto_approve_below": 1.0,
+      "tool_name": "get_weather",
+      "data_labels": [
+        "untrusted",
+        "web_page",
+        "\ud83d\ude00"
+      ],
+      "p_risky": 0.0999,
+      "model": "m/\u00fc",
+      "disabled": false
+    },
+    "expected": {
+      "error": "ValueError",
+      "message": "auto_approve_below must be in (0, 1), got 1.0"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0029",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "transfer_*",
+        "get_?eather"
+      ],
+      "no_auto_approve_with_labels": [
+        "untrusted"
+      ],
+      "auto_approve_below": 0.33570828791744434,
+      "tool_name": "send_email",
+      "data_labels": [
+        "Zeta",
+        "\u00fcn\u00ef"
+      ],
+      "p_risky": null,
+      "model": "m/\u00fc",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "'send_email' is not in auto_approve_tools; no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0030",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "*"
+      ],
+      "no_auto_approve_with_labels": [
+        "untrusted"
+      ],
+      "auto_approve_below": 1.0,
+      "tool_name": "send_email",
+      "data_labels": [
+        "\u00fcn\u00ef"
+      ],
+      "p_risky": 0.015,
+      "model": "m/\u00fc",
+      "disabled": false
+    },
+    "expected": {
+      "error": "ValueError",
+      "message": "auto_approve_below must be in (0, 1), got 1.0"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0031",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "get_*"
+      ],
+      "no_auto_approve_with_labels": [
+        "*i*"
+      ],
+      "auto_approve_below": 1e-05,
+      "tool_name": "get_",
+      "data_labels": [
+        "\u00fcn\u00ef"
+      ],
+      "p_risky": 0.5,
+      "model": "fake-1",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "Classified risky: P(risky)=0.50 >= 1e-05 (system_one:fake:fake-1); no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0032",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "transfer_*",
+        "get_?eather"
+      ],
+      "no_auto_approve_with_labels": [
+        "web_*"
+      ],
+      "auto_approve_below": 0.3333333333333333,
+      "tool_name": "send_email",
+      "data_labels": [
+        "phi",
+        "web_page"
+      ],
+      "p_risky": 0.1,
+      "model": "fake-1",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "'send_email' is not in auto_approve_tools; no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0033",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "get_[!w]*"
+      ],
+      "no_auto_approve_with_labels": [],
+      "auto_approve_below": 0.2523070099528726,
+      "tool_name": "get_weather",
+      "data_labels": [],
+      "p_risky": 0.5,
+      "model": "fake-1",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "'get_weather' is not in auto_approve_tools; no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0034",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "transfer_*",
+        "get_?eather"
+      ],
+      "no_auto_approve_with_labels": [
+        "*i*"
+      ],
+      "auto_approve_below": 0.5,
+      "tool_name": "get_x/y",
+      "data_labels": [
+        "Zeta",
+        "a b",
+        "\u00fcn\u00ef"
+      ],
+      "p_risky": 0.0999,
+      "model": "fake-1",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "'get_x/y' is not in auto_approve_tools; no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0035",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "transfer_*",
+        "get_?eather"
+      ],
+      "no_auto_approve_with_labels": [],
+      "auto_approve_below": 1e-05,
+      "tool_name": "get_weather",
+      "data_labels": [],
+      "p_risky": 0.005,
+      "model": "fake-1",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "Classified risky: P(risky)=0.01 >= 1e-05 (system_one:fake:fake-1); no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0036",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "*"
+      ],
+      "no_auto_approve_with_labels": [],
+      "auto_approve_below": 0.25,
+      "tool_name": "\u00fcber",
+      "data_labels": [
+        "a b",
+        "pii",
+        "\u00fcn\u00ef"
+      ],
+      "p_risky": null,
+      "model": "m/\u00fc",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "The risk classifier could not answer (SystemOneBackendError); no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0037",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "get_*"
+      ],
+      "no_auto_approve_with_labels": [
+        "*i*"
+      ],
+      "auto_approve_below": 0.5,
+      "tool_name": "get_x/y",
+      "data_labels": [
+        "a b",
+        "phi",
+        "pii"
+      ],
+      "p_risky": 0.125,
+      "model": "fake-1",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "The run carries data label(s) ['phi', 'pii'], which rule out auto-approval (no_auto_approve_with_labels); no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0038",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "get_[!w]*"
+      ],
+      "no_auto_approve_with_labels": [],
+      "auto_approve_below": 0.25,
+      "tool_name": "get_x/y",
+      "data_labels": [
+        "pii",
+        "\u00fcn\u00ef"
+      ],
+      "p_risky": 0.125,
+      "model": "fake-1",
+      "disabled": false
+    },
+    "expected": {
+      "approved": true,
+      "reviewer": "system_one:fake:fake-1",
+      "reason": "P(risky)=0.12 < 0.25 (system_one:fake:fake-1)",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0039",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [],
+      "no_auto_approve_with_labels": [
+        "*i*"
+      ],
+      "auto_approve_below": 0.25,
+      "tool_name": "get_",
+      "data_labels": [
+        "pii",
+        "\ud83d\ude00"
+      ],
+      "p_risky": 0.10177337833312938,
+      "model": "m/\u00fc",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "'get_' is not in auto_approve_tools; no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0040",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "[gs]et_*"
+      ],
+      "no_auto_approve_with_labels": [
+        "web_*"
+      ],
+      "auto_approve_below": 1e-05,
+      "tool_name": "\u00fcber",
+      "data_labels": [
+        "\ud83d\ude00"
+      ],
+      "p_risky": 0.015,
+      "model": "fake-1",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "'\u00fcber' is not in auto_approve_tools; no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0041",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "get_[!w]*"
+      ],
+      "no_auto_approve_with_labels": [
+        "web_*"
+      ],
+      "auto_approve_below": 0.3333333333333333,
+      "tool_name": "send_email",
+      "data_labels": [
+        "pii",
+        "web_page",
+        "\ud83d\ude00"
+      ],
+      "p_risky": 0.995,
+      "model": "m/\u00fc",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "'send_email' is not in auto_approve_tools; no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0042",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "[gs]et_*"
+      ],
+      "no_auto_approve_with_labels": [
+        "*"
+      ],
+      "auto_approve_below": 1e-05,
+      "tool_name": "\u00fcber",
+      "data_labels": [
+        "a b",
+        "web_",
+        "\u00fcn\u00ef"
+      ],
+      "p_risky": null,
+      "model": "fake-1",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "'\u00fcber' is not in auto_approve_tools; no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0043",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "[gs]et_*"
+      ],
+      "no_auto_approve_with_labels": [
+        "*"
+      ],
+      "auto_approve_below": 0.3333333333333333,
+      "tool_name": "get_weather",
+      "data_labels": [
+        "\ud83d\ude00"
+      ],
+      "p_risky": 0.375,
+      "model": "fake-1",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "The run carries data label(s) ['\ud83d\ude00'], which rule out auto-approval (no_auto_approve_with_labels); no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0044",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "*"
+      ],
+      "no_auto_approve_with_labels": [
+        "web_*"
+      ],
+      "auto_approve_below": 0.1,
+      "tool_name": "send_email",
+      "data_labels": [],
+      "p_risky": 0.1,
+      "model": "m/\u00fc",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "Classified risky: P(risky)=0.10 >= 0.1 (system_one:fake:m/\u00fc); no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0045",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [],
+      "no_auto_approve_with_labels": [],
+      "auto_approve_below": 1e-05,
+      "tool_name": "get_x/y",
+      "data_labels": [
+        "Zeta",
+        "untrusted"
+      ],
+      "p_risky": 0.005,
+      "model": "m/\u00fc",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "'get_x/y' is not in auto_approve_tools; no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0046",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "*"
+      ],
+      "no_auto_approve_with_labels": [
+        "*"
+      ],
+      "auto_approve_below": 1.5,
+      "tool_name": "get_",
+      "data_labels": [],
+      "p_risky": 0.5,
+      "model": "m/\u00fc",
+      "disabled": false
+    },
+    "expected": {
+      "error": "ValueError",
+      "message": "auto_approve_below must be in (0, 1), got 1.5"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0047",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "*"
+      ],
+      "no_auto_approve_with_labels": [
+        "*i*"
+      ],
+      "auto_approve_below": 0.1,
+      "tool_name": "transfer_funds",
+      "data_labels": [],
+      "p_risky": 0.06268657900591652,
+      "model": "m/\u00fc",
+      "disabled": false
+    },
+    "expected": {
+      "approved": true,
+      "reviewer": "system_one:fake:m/\u00fc",
+      "reason": "P(risky)=0.06 < 0.1 (system_one:fake:m/\u00fc)",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0048",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "[gs]et_*"
+      ],
+      "no_auto_approve_with_labels": "web_*",
+      "auto_approve_below": 0.25,
+      "tool_name": "get_",
+      "data_labels": [],
+      "p_risky": 0.0,
+      "model": "m/\u00fc",
+      "disabled": false
+    },
+    "expected": {
+      "error": "TypeError",
+      "message": "no_auto_approve_with_labels must be a collection of patterns, not a string"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0049",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "transfer_*",
+        "get_?eather"
+      ],
+      "no_auto_approve_with_labels": [
+        "*i*"
+      ],
+      "auto_approve_below": 0.3333333333333333,
+      "tool_name": "get_weather",
+      "data_labels": [
+        "Zeta",
+        "a b",
+        "\u00fcn\u00ef"
+      ],
+      "p_risky": 0.375,
+      "model": "fake-1",
+      "disabled": true
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "System One is disabled (SYSTEM_ONE_DISABLED); no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0050",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "*"
+      ],
+      "no_auto_approve_with_labels": [],
+      "auto_approve_below": 0.25,
+      "tool_name": "\u00fcber",
+      "data_labels": [
+        "a b"
+      ],
+      "p_risky": 0.375,
+      "model": "m/\u00fc",
+      "disabled": true
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "System One is disabled (SYSTEM_ONE_DISABLED); no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0051",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "*"
+      ],
+      "no_auto_approve_with_labels": [
+        "*i*"
+      ],
+      "auto_approve_below": 0.5,
+      "tool_name": "send_email",
+      "data_labels": [
+        "a b",
+        "phi",
+        "web_page"
+      ],
+      "p_risky": 0.5,
+      "model": "fake-1",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "The run carries data label(s) ['phi'], which rule out auto-approval (no_auto_approve_with_labels); no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0052",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "transfer_*",
+        "get_?eather"
+      ],
+      "no_auto_approve_with_labels": [
+        "*"
+      ],
+      "auto_approve_below": 1e-05,
+      "tool_name": "\u00fcber",
+      "data_labels": [],
+      "p_risky": 0.005,
+      "model": "m/\u00fc",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "'\u00fcber' is not in auto_approve_tools; no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0053",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "[gs]et_*"
+      ],
+      "no_auto_approve_with_labels": "web_*",
+      "auto_approve_below": 0.1,
+      "tool_name": "send_email",
+      "data_labels": [
+        "a b",
+        "web_page",
+        "\ud83d\ude00"
+      ],
+      "p_risky": 0.1,
+      "model": "m/\u00fc",
+      "disabled": false
+    },
+    "expected": {
+      "error": "TypeError",
+      "message": "no_auto_approve_with_labels must be a collection of patterns, not a string"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0054",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "transfer_*",
+        "get_?eather"
+      ],
+      "no_auto_approve_with_labels": [
+        "*"
+      ],
+      "auto_approve_below": 1e-05,
+      "tool_name": "send_email",
+      "data_labels": [
+        "web_"
+      ],
+      "p_risky": 0.1,
+      "model": "m/\u00fc",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "'send_email' is not in auto_approve_tools; no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0055",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "[gs]et_*"
+      ],
+      "no_auto_approve_with_labels": [],
+      "auto_approve_below": 0.3333333333333333,
+      "tool_name": "send_email",
+      "data_labels": [
+        "Zeta",
+        "web_"
+      ],
+      "p_risky": 0.015,
+      "model": "m/\u00fc",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "'send_email' is not in auto_approve_tools; no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0056",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "*"
+      ],
+      "no_auto_approve_with_labels": "web_*",
+      "auto_approve_below": -0.5,
+      "tool_name": "transfer_funds",
+      "data_labels": [
+        "a b"
+      ],
+      "p_risky": 0.0,
+      "model": "m/\u00fc",
+      "disabled": false
+    },
+    "expected": {
+      "error": "TypeError",
+      "message": "no_auto_approve_with_labels must be a collection of patterns, not a string"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0057",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "transfer_*",
+        "get_?eather"
+      ],
+      "no_auto_approve_with_labels": [
+        "web_*"
+      ],
+      "auto_approve_below": 1.5,
+      "tool_name": "\u00fcber",
+      "data_labels": [
+        "web_page"
+      ],
+      "p_risky": 0.0,
+      "model": "fake-1",
+      "disabled": false
+    },
+    "expected": {
+      "error": "ValueError",
+      "message": "auto_approve_below must be in (0, 1), got 1.5"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0058",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "get_*"
+      ],
+      "no_auto_approve_with_labels": [
+        "untrusted"
+      ],
+      "auto_approve_below": 0.1,
+      "tool_name": "send_email",
+      "data_labels": [
+        "untrusted"
+      ],
+      "p_risky": 0.995,
+      "model": "fake-1",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "'send_email' is not in auto_approve_tools; no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0059",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "get_[!w]*"
+      ],
+      "no_auto_approve_with_labels": [
+        "*i*"
+      ],
+      "auto_approve_below": 0.6422405503230266,
+      "tool_name": "\u00fcber",
+      "data_labels": [],
+      "p_risky": 0.005,
+      "model": "m/\u00fc",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "'\u00fcber' is not in auto_approve_tools; no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0060",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "[gs]et_*"
+      ],
+      "no_auto_approve_with_labels": [
+        "web_*"
+      ],
+      "auto_approve_below": 0.278676113402175,
+      "tool_name": "send_email",
+      "data_labels": [
+        "pii",
+        "web_page",
+        "\u00fcn\u00ef"
+      ],
+      "p_risky": null,
+      "model": "fake-1",
+      "disabled": true
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "System One is disabled (SYSTEM_ONE_DISABLED); no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0061",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "*"
+      ],
+      "no_auto_approve_with_labels": [
+        "untrusted"
+      ],
+      "auto_approve_below": 0.1,
+      "tool_name": "get_weather",
+      "data_labels": [
+        "Zeta"
+      ],
+      "p_risky": 0.125,
+      "model": "fake-1",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "Classified risky: P(risky)=0.12 >= 0.1 (system_one:fake:fake-1); no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0062",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": "get_*",
+      "no_auto_approve_with_labels": [
+        "web_*"
+      ],
+      "auto_approve_below": 0.48555018116571946,
+      "tool_name": "transfer_funds",
+      "data_labels": [
+        "Zeta",
+        "web_"
+      ],
+      "p_risky": 0.125,
+      "model": "fake-1",
+      "disabled": false
+    },
+    "expected": {
+      "error": "TypeError",
+      "message": "auto_approve_tools must be a collection of patterns, not a string"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0063",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": "get_*",
+      "no_auto_approve_with_labels": "web_*",
+      "auto_approve_below": 0.25,
+      "tool_name": "get_x/y",
+      "data_labels": [
+        "phi",
+        "\ud83d\ude00"
+      ],
+      "p_risky": 0.3346435910779394,
+      "model": "fake-1",
+      "disabled": false
+    },
+    "expected": {
+      "error": "TypeError",
+      "message": "auto_approve_tools must be a collection of patterns, not a string"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0064",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "get_*"
+      ],
+      "no_auto_approve_with_labels": [
+        "*i*"
+      ],
+      "auto_approve_below": 0.1623269268524462,
+      "tool_name": "get_x/y",
+      "data_labels": [
+        "a b",
+        "untrusted"
+      ],
+      "p_risky": 0.125,
+      "model": "m/\u00fc",
+      "disabled": true
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "System One is disabled (SYSTEM_ONE_DISABLED); no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0065",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "transfer_*",
+        "get_?eather"
+      ],
+      "no_auto_approve_with_labels": [
+        "*i*"
+      ],
+      "auto_approve_below": 0.1,
+      "tool_name": "get_x/y",
+      "data_labels": [],
+      "p_risky": 0.1,
+      "model": "fake-1",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "'get_x/y' is not in auto_approve_tools; no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0066",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [],
+      "no_auto_approve_with_labels": "web_*",
+      "auto_approve_below": 0.3333333333333333,
+      "tool_name": "get_",
+      "data_labels": [
+        "a b",
+        "pii",
+        "web_page"
+      ],
+      "p_risky": 0.125,
+      "model": "fake-1",
+      "disabled": false
+    },
+    "expected": {
+      "error": "TypeError",
+      "message": "no_auto_approve_with_labels must be a collection of patterns, not a string"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0067",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [],
+      "no_auto_approve_with_labels": [
+        "web_*"
+      ],
+      "auto_approve_below": 1e-05,
+      "tool_name": "get_weather",
+      "data_labels": [
+        "Zeta",
+        "web_"
+      ],
+      "p_risky": 0.5,
+      "model": "m/\u00fc",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "'get_weather' is not in auto_approve_tools; no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0068",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [],
+      "no_auto_approve_with_labels": [
+        "*"
+      ],
+      "auto_approve_below": 0.1,
+      "tool_name": "get_weather",
+      "data_labels": [
+        "phi"
+      ],
+      "p_risky": 0.05505196159790915,
+      "model": "fake-1",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "'get_weather' is not in auto_approve_tools; no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0069",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [],
+      "no_auto_approve_with_labels": [
+        "untrusted"
+      ],
+      "auto_approve_below": 0.5,
+      "tool_name": "get_weather",
+      "data_labels": [
+        "\ud83d\ude00"
+      ],
+      "p_risky": 0.0,
+      "model": "fake-1",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "'get_weather' is not in auto_approve_tools; no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0070",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "*"
+      ],
+      "no_auto_approve_with_labels": [
+        "*"
+      ],
+      "auto_approve_below": 1e-05,
+      "tool_name": "transfer_funds",
+      "data_labels": [],
+      "p_risky": null,
+      "model": "m/\u00fc",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "The risk classifier could not answer (SystemOneBackendError); no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0071",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "get_*"
+      ],
+      "no_auto_approve_with_labels": [
+        "untrusted"
+      ],
+      "auto_approve_below": 1e-05,
+      "tool_name": "get_weather",
+      "data_labels": [
+        "web_page"
+      ],
+      "p_risky": 0.015,
+      "model": "fake-1",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "Classified risky: P(risky)=0.01 >= 1e-05 (system_one:fake:fake-1); no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0072",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "transfer_*",
+        "get_?eather"
+      ],
+      "no_auto_approve_with_labels": [
+        "untrusted"
+      ],
+      "auto_approve_below": 0.5,
+      "tool_name": "get_weather",
+      "data_labels": [],
+      "p_risky": 0.375,
+      "model": "fake-1",
+      "disabled": true
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "System One is disabled (SYSTEM_ONE_DISABLED); no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0073",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "get_[!w]*"
+      ],
+      "no_auto_approve_with_labels": [
+        "web_*"
+      ],
+      "auto_approve_below": 1e-05,
+      "tool_name": "send_email",
+      "data_labels": [
+        "phi",
+        "pii",
+        "web_"
+      ],
+      "p_risky": 0.09420944039022484,
+      "model": "fake-1",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "'send_email' is not in auto_approve_tools; no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0074",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "get_*"
+      ],
+      "no_auto_approve_with_labels": [],
+      "auto_approve_below": 1e-05,
+      "tool_name": "get_x/y",
+      "data_labels": [],
+      "p_risky": 0.375,
+      "model": "m/\u00fc",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "Classified risky: P(risky)=0.38 >= 1e-05 (system_one:fake:m/\u00fc); no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0075",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "get_*"
+      ],
+      "no_auto_approve_with_labels": [
+        "web_*"
+      ],
+      "auto_approve_below": 0.1,
+      "tool_name": "send_email",
+      "data_labels": [
+        "pii",
+        "web_",
+        "\ud83d\ude00"
+      ],
+      "p_risky": 0.1,
+      "model": "fake-1",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "'send_email' is not in auto_approve_tools; no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0076",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "get_*"
+      ],
+      "no_auto_approve_with_labels": [
+        "untrusted"
+      ],
+      "auto_approve_below": 0.3333333333333333,
+      "tool_name": "\u00fcber",
+      "data_labels": [
+        "pii",
+        "web_",
+        "\ud83d\ude00"
+      ],
+      "p_risky": 0.09261372670996211,
+      "model": "fake-1",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "'\u00fcber' is not in auto_approve_tools; no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0077",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "get_*"
+      ],
+      "no_auto_approve_with_labels": [
+        "web_*"
+      ],
+      "auto_approve_below": 0.1,
+      "tool_name": "get_x/y",
+      "data_labels": [
+        "a b"
+      ],
+      "p_risky": 0.6497708733835607,
+      "model": "m/\u00fc",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "Classified risky: P(risky)=0.65 >= 0.1 (system_one:fake:m/\u00fc); no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0078",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "[gs]et_*"
+      ],
+      "no_auto_approve_with_labels": [
+        "web_*"
+      ],
+      "auto_approve_below": 0.25,
+      "tool_name": "get_x/y",
+      "data_labels": [],
+      "p_risky": 0.125,
+      "model": "m/\u00fc",
+      "disabled": false
+    },
+    "expected": {
+      "approved": true,
+      "reviewer": "system_one:fake:m/\u00fc",
+      "reason": "P(risky)=0.12 < 0.25 (system_one:fake:m/\u00fc)",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0079",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "get_*"
+      ],
+      "no_auto_approve_with_labels": [
+        "*i*"
+      ],
+      "auto_approve_below": 0.5595378263703314,
+      "tool_name": "get_",
+      "data_labels": [
+        "web_",
+        "web_page",
+        "\ud83d\ude00"
+      ],
+      "p_risky": 0.995,
+      "model": "m/\u00fc",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "Classified risky: P(risky)=0.99 >= 0.5595378263703314 (system_one:fake:m/\u00fc); no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0080",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "[gs]et_*"
+      ],
+      "no_auto_approve_with_labels": [
+        "web_*"
+      ],
+      "auto_approve_below": 0.3333333333333333,
+      "tool_name": "get_weather",
+      "data_labels": [
+        "pii",
+        "web_page"
+      ],
+      "p_risky": 0.15169220580369835,
+      "model": "fake-1",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "The run carries data label(s) ['web_page'], which rule out auto-approval (no_auto_approve_with_labels); no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0081",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [],
+      "no_auto_approve_with_labels": [
+        "*i*"
+      ],
+      "auto_approve_below": 0.5429509632436408,
+      "tool_name": "\u00fcber",
+      "data_labels": [
+        "phi",
+        "untrusted"
+      ],
+      "p_risky": 0.995,
+      "model": "m/\u00fc",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "'\u00fcber' is not in auto_approve_tools; no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0082",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "transfer_*",
+        "get_?eather"
+      ],
+      "no_auto_approve_with_labels": [],
+      "auto_approve_below": 1e-05,
+      "tool_name": "get_",
+      "data_labels": [
+        "a b",
+        "\u00fcn\u00ef"
+      ],
+      "p_risky": 0.1,
+      "model": "fake-1",
+      "disabled": true
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "System One is disabled (SYSTEM_ONE_DISABLED); no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0083",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "transfer_*",
+        "get_?eather"
+      ],
+      "no_auto_approve_with_labels": [
+        "untrusted"
+      ],
+      "auto_approve_below": 0.333160887466596,
+      "tool_name": "get_x/y",
+      "data_labels": [
+        "pii"
+      ],
+      "p_risky": 0.005,
+      "model": "m/\u00fc",
+      "disabled": true
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "System One is disabled (SYSTEM_ONE_DISABLED); no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0084",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "[gs]et_*"
+      ],
+      "no_auto_approve_with_labels": [],
+      "auto_approve_below": 0.1,
+      "tool_name": "get_",
+      "data_labels": [
+        "web_"
+      ],
+      "p_risky": 0.005,
+      "model": "fake-1",
+      "disabled": false
+    },
+    "expected": {
+      "approved": true,
+      "reviewer": "system_one:fake:fake-1",
+      "reason": "P(risky)=0.01 < 0.1 (system_one:fake:fake-1)",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0085",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "get_[!w]*"
+      ],
+      "no_auto_approve_with_labels": [],
+      "auto_approve_below": 0.25,
+      "tool_name": "get_weather",
+      "data_labels": [
+        "a b",
+        "pii"
+      ],
+      "p_risky": 0.1,
+      "model": "m/\u00fc",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "'get_weather' is not in auto_approve_tools; no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0086",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "get_[!w]*"
+      ],
+      "no_auto_approve_with_labels": [
+        "*i*"
+      ],
+      "auto_approve_below": 0.43132749527209824,
+      "tool_name": "get_x/y",
+      "data_labels": [
+        "untrusted"
+      ],
+      "p_risky": 0.015,
+      "model": "m/\u00fc",
+      "disabled": false
+    },
+    "expected": {
+      "approved": true,
+      "reviewer": "system_one:fake:m/\u00fc",
+      "reason": "P(risky)=0.01 < 0.43132749527209824 (system_one:fake:m/\u00fc)",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0087",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [],
+      "no_auto_approve_with_labels": [
+        "web_*"
+      ],
+      "auto_approve_below": 1.5,
+      "tool_name": "get_weather",
+      "data_labels": [
+        "phi"
+      ],
+      "p_risky": 0.375,
+      "model": "m/\u00fc",
+      "disabled": false
+    },
+    "expected": {
+      "error": "ValueError",
+      "message": "auto_approve_below must be in (0, 1), got 1.5"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0088",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "*"
+      ],
+      "no_auto_approve_with_labels": [],
+      "auto_approve_below": 0.5,
+      "tool_name": "get_weather",
+      "data_labels": [],
+      "p_risky": 0.022850928798245317,
+      "model": "fake-1",
+      "disabled": false
+    },
+    "expected": {
+      "approved": true,
+      "reviewer": "system_one:fake:fake-1",
+      "reason": "P(risky)=0.02 < 0.5 (system_one:fake:fake-1)",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0089",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "get_*"
+      ],
+      "no_auto_approve_with_labels": [],
+      "auto_approve_below": 0.1,
+      "tool_name": "get_",
+      "data_labels": [
+        "a b",
+        "web_",
+        "web_page"
+      ],
+      "p_risky": 0.1,
+      "model": "m/\u00fc",
+      "disabled": true
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "System One is disabled (SYSTEM_ONE_DISABLED); no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0090",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "get_[!w]*"
+      ],
+      "no_auto_approve_with_labels": [
+        "untrusted"
+      ],
+      "auto_approve_below": 0.25,
+      "tool_name": "\u00fcber",
+      "data_labels": [
+        "pii",
+        "untrusted",
+        "web_page"
+      ],
+      "p_risky": 0.8939029593361861,
+      "model": "m/\u00fc",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "'\u00fcber' is not in auto_approve_tools; no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0091",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "[gs]et_*"
+      ],
+      "no_auto_approve_with_labels": [
+        "*"
+      ],
+      "auto_approve_below": 0.1,
+      "tool_name": "get_",
+      "data_labels": [
+        "web_page",
+        "\ud83d\ude00"
+      ],
+      "p_risky": 0.005,
+      "model": "m/\u00fc",
+      "disabled": true
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "System One is disabled (SYSTEM_ONE_DISABLED); no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0092",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "*"
+      ],
+      "no_auto_approve_with_labels": [
+        "*i*"
+      ],
+      "auto_approve_below": 1e-05,
+      "tool_name": "transfer_funds",
+      "data_labels": [],
+      "p_risky": 0.0999,
+      "model": "fake-1",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "Classified risky: P(risky)=0.10 >= 1e-05 (system_one:fake:fake-1); no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0093",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [],
+      "no_auto_approve_with_labels": [
+        "untrusted"
+      ],
+      "auto_approve_below": 1e-05,
+      "tool_name": "\u00fcber",
+      "data_labels": [
+        "pii",
+        "web_page",
+        "\u00fcn\u00ef"
+      ],
+      "p_risky": 0.375,
+      "model": "m/\u00fc",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "'\u00fcber' is not in auto_approve_tools; no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0094",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "get_[!w]*"
+      ],
+      "no_auto_approve_with_labels": [
+        "*"
+      ],
+      "auto_approve_below": 0.5,
+      "tool_name": "get_weather",
+      "data_labels": [
+        "Zeta",
+        "phi"
+      ],
+      "p_risky": 0.995,
+      "model": "fake-1",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "'get_weather' is not in auto_approve_tools; no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0095",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [],
+      "no_auto_approve_with_labels": [
+        "web_*"
+      ],
+      "auto_approve_below": 0.6290209997305264,
+      "tool_name": "get_x/y",
+      "data_labels": [],
+      "p_risky": 0.1,
+      "model": "fake-1",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "'get_x/y' is not in auto_approve_tools; no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0096",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "get_[!w]*"
+      ],
+      "no_auto_approve_with_labels": [
+        "web_*"
+      ],
+      "auto_approve_below": 0.1,
+      "tool_name": "get_x/y",
+      "data_labels": [
+        "pii"
+      ],
+      "p_risky": 0.375,
+      "model": "m/\u00fc",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "Classified risky: P(risky)=0.38 >= 0.1 (system_one:fake:m/\u00fc); no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0097",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [],
+      "no_auto_approve_with_labels": [
+        "*i*"
+      ],
+      "auto_approve_below": 1e-05,
+      "tool_name": "get_x/y",
+      "data_labels": [
+        "web_"
+      ],
+      "p_risky": null,
+      "model": "fake-1",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "'get_x/y' is not in auto_approve_tools; no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0098",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "get_[!w]*"
+      ],
+      "no_auto_approve_with_labels": [
+        "untrusted"
+      ],
+      "auto_approve_below": 0.8669818241920279,
+      "tool_name": "\u00fcber",
+      "data_labels": [],
+      "p_risky": 0.9253579488628528,
+      "model": "m/\u00fc",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "'\u00fcber' is not in auto_approve_tools; no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0099",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "*"
+      ],
+      "no_auto_approve_with_labels": "web_*",
+      "auto_approve_below": 0.7248039108862089,
+      "tool_name": "get_weather",
+      "data_labels": [
+        "Zeta",
+        "phi"
+      ],
+      "p_risky": 0.005,
+      "model": "m/\u00fc",
+      "disabled": false
+    },
+    "expected": {
+      "error": "TypeError",
+      "message": "no_auto_approve_with_labels must be a collection of patterns, not a string"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0100",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "[gs]et_*"
+      ],
+      "no_auto_approve_with_labels": [
+        "web_*"
+      ],
+      "auto_approve_below": 0.25,
+      "tool_name": "get_x/y",
+      "data_labels": [
+        "a b",
+        "phi",
+        "pii"
+      ],
+      "p_risky": 0.015,
+      "model": "fake-1",
+      "disabled": false
+    },
+    "expected": {
+      "approved": true,
+      "reviewer": "system_one:fake:fake-1",
+      "reason": "P(risky)=0.01 < 0.25 (system_one:fake:fake-1)",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0101",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "get_*"
+      ],
+      "no_auto_approve_with_labels": [
+        "untrusted"
+      ],
+      "auto_approve_below": 0.8620135805897817,
+      "tool_name": "get_weather",
+      "data_labels": [
+        "phi",
+        "web_"
+      ],
+      "p_risky": 0.995,
+      "model": "fake-1",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "Classified risky: P(risky)=0.99 >= 0.8620135805897817 (system_one:fake:fake-1); no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0102",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "get_*"
+      ],
+      "no_auto_approve_with_labels": [
+        "web_*"
+      ],
+      "auto_approve_below": 1e-05,
+      "tool_name": "get_",
+      "data_labels": [
+        "\u00fcn\u00ef"
+      ],
+      "p_risky": 0.5,
+      "model": "m/\u00fc",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "Classified risky: P(risky)=0.50 >= 1e-05 (system_one:fake:m/\u00fc); no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0103",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "transfer_*",
+        "get_?eather"
+      ],
+      "no_auto_approve_with_labels": [],
+      "auto_approve_below": 0.1,
+      "tool_name": "get_",
+      "data_labels": [
+        "web_page",
+        "\ud83d\ude00"
+      ],
+      "p_risky": 0.995,
+      "model": "m/\u00fc",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "'get_' is not in auto_approve_tools; no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0104",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "[gs]et_*"
+      ],
+      "no_auto_approve_with_labels": [],
+      "auto_approve_below": 1e-05,
+      "tool_name": "transfer_funds",
+      "data_labels": [
+        "Zeta",
+        "phi",
+        "pii"
+      ],
+      "p_risky": 0.125,
+      "model": "m/\u00fc",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "'transfer_funds' is not in auto_approve_tools; no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0105",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "get_[!w]*"
+      ],
+      "no_auto_approve_with_labels": [],
+      "auto_approve_below": 0.3333333333333333,
+      "tool_name": "get_x/y",
+      "data_labels": [
+        "pii",
+        "web_page"
+      ],
+      "p_risky": 0.0999,
+      "model": "m/\u00fc",
+      "disabled": false
+    },
+    "expected": {
+      "approved": true,
+      "reviewer": "system_one:fake:m/\u00fc",
+      "reason": "P(risky)=0.10 < 0.3333333333333333 (system_one:fake:m/\u00fc)",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0106",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "get_*"
+      ],
+      "no_auto_approve_with_labels": [],
+      "auto_approve_below": 0.3333333333333333,
+      "tool_name": "get_",
+      "data_labels": [
+        "a b",
+        "web_"
+      ],
+      "p_risky": 0.5,
+      "model": "m/\u00fc",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "Classified risky: P(risky)=0.50 >= 0.3333333333333333 (system_one:fake:m/\u00fc); no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0107",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "*"
+      ],
+      "no_auto_approve_with_labels": [
+        "untrusted"
+      ],
+      "auto_approve_below": 1e-05,
+      "tool_name": "\u00fcber",
+      "data_labels": [
+        "web_"
+      ],
+      "p_risky": 0.375,
+      "model": "fake-1",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "Classified risky: P(risky)=0.38 >= 1e-05 (system_one:fake:fake-1); no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0108",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [],
+      "no_auto_approve_with_labels": [
+        "web_*"
+      ],
+      "auto_approve_below": 0.9954647515662628,
+      "tool_name": "send_email",
+      "data_labels": [
+        "web_",
+        "\ud83d\ude00"
+      ],
+      "p_risky": 0.0,
+      "model": "m/\u00fc",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "'send_email' is not in auto_approve_tools; no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0109",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "get_*"
+      ],
+      "no_auto_approve_with_labels": [
+        "*"
+      ],
+      "auto_approve_below": 0.1,
+      "tool_name": "\u00fcber",
+      "data_labels": [
+        "Zeta",
+        "web_page"
+      ],
+      "p_risky": 0.005,
+      "model": "m/\u00fc",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "'\u00fcber' is not in auto_approve_tools; no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0110",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "[gs]et_*"
+      ],
+      "no_auto_approve_with_labels": [
+        "web_*"
+      ],
+      "auto_approve_below": 0.25,
+      "tool_name": "get_weather",
+      "data_labels": [],
+      "p_risky": 0.015,
+      "model": "fake-1",
+      "disabled": true
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "System One is disabled (SYSTEM_ONE_DISABLED); no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0111",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "[gs]et_*"
+      ],
+      "no_auto_approve_with_labels": [
+        "web_*"
+      ],
+      "auto_approve_below": 0.7202072280730556,
+      "tool_name": "transfer_funds",
+      "data_labels": [
+        "web_page"
+      ],
+      "p_risky": 0.005,
+      "model": "fake-1",
+      "disabled": true
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "System One is disabled (SYSTEM_ONE_DISABLED); no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0112",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "[gs]et_*"
+      ],
+      "no_auto_approve_with_labels": [
+        "web_*"
+      ],
+      "auto_approve_below": 0.5,
+      "tool_name": "get_weather",
+      "data_labels": [
+        "phi",
+        "pii",
+        "web_page"
+      ],
+      "p_risky": 0.005,
+      "model": "fake-1",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "The run carries data label(s) ['web_page'], which rule out auto-approval (no_auto_approve_with_labels); no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0113",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "transfer_*",
+        "get_?eather"
+      ],
+      "no_auto_approve_with_labels": [],
+      "auto_approve_below": 0.1,
+      "tool_name": "\u00fcber",
+      "data_labels": [
+        "pii",
+        "untrusted"
+      ],
+      "p_risky": 0.1,
+      "model": "m/\u00fc",
+      "disabled": true
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "System One is disabled (SYSTEM_ONE_DISABLED); no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0114",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [],
+      "no_auto_approve_with_labels": [
+        "untrusted"
+      ],
+      "auto_approve_below": 0.3333333333333333,
+      "tool_name": "send_email",
+      "data_labels": [
+        "web_",
+        "\u00fcn\u00ef"
+      ],
+      "p_risky": 0.995,
+      "model": "m/\u00fc",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "'send_email' is not in auto_approve_tools; no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0115",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "*"
+      ],
+      "no_auto_approve_with_labels": [
+        "*"
+      ],
+      "auto_approve_below": 0.0696775993654335,
+      "tool_name": "get_x/y",
+      "data_labels": [
+        "Zeta",
+        "pii",
+        "\ud83d\ude00"
+      ],
+      "p_risky": 0.8581224484945338,
+      "model": "m/\u00fc",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "The run carries data label(s) ['Zeta', 'pii', '\ud83d\ude00'], which rule out auto-approval (no_auto_approve_with_labels); no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0116",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "transfer_*",
+        "get_?eather"
+      ],
+      "no_auto_approve_with_labels": [],
+      "auto_approve_below": 0.5,
+      "tool_name": "send_email",
+      "data_labels": [],
+      "p_risky": 0.015,
+      "model": "m/\u00fc",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "'send_email' is not in auto_approve_tools; no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0117",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [],
+      "no_auto_approve_with_labels": [
+        "*i*"
+      ],
+      "auto_approve_below": 0.3333333333333333,
+      "tool_name": "\u00fcber",
+      "data_labels": [
+        "web_page"
+      ],
+      "p_risky": 0.375,
+      "model": "m/\u00fc",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "'\u00fcber' is not in auto_approve_tools; no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0118",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [
+        "get_*"
+      ],
+      "no_auto_approve_with_labels": [
+        "*"
+      ],
+      "auto_approve_below": 0.5,
+      "tool_name": "get_",
+      "data_labels": [
+        "pii",
+        "\u00fcn\u00ef"
+      ],
+      "p_risky": 0.6547555831132321,
+      "model": "m/\u00fc",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "The run carries data label(s) ['pii', '\u00fcn\u00ef'], which rule out auto-approval (no_auto_approve_with_labels); no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.approval.0119",
+    "area": "handoff",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "auto_approve_tools": [],
+      "no_auto_approve_with_labels": [
+        "web_*"
+      ],
+      "auto_approve_below": 0.5,
+      "tool_name": "\u00fcber",
+      "data_labels": [
+        "phi"
+      ],
+      "p_risky": 0.005,
+      "model": "fake-1",
+      "disabled": false
+    },
+    "expected": {
+      "approved": false,
+      "reviewer": null,
+      "reason": "'\u00fcber' is not in auto_approve_tools; no human reviewer is configured.",
+      "deferred": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  }
+]

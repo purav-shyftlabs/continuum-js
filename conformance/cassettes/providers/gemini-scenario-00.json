@@ -1,0 +1,110 @@
+{
+  "schema": "continuum-cassette/1",
+  "recorded_with": {
+    "sdk": "python",
+    "version": "2.1.0",
+    "at": "2026-12-10T07:27:50.208962+00:00",
+    "synthetic": true,
+    "note": "synthetic, re-record in nightly"
+  },
+  "interactions": [
+    {
+      "provider": "gemini",
+      "request": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gemini-2.5-flash-lite",
+          "stream": true,
+          "messages": [
+            {
+              "role": "user",
+              "content": "What is 2+2?"
+            },
+            {
+              "role": "assistant",
+              "content": "line\nbreak"
+            },
+            {
+              "role": "user",
+              "content": "quote \"x\" \\ back"
+            }
+          ],
+          "max_tokens": 64,
+          "stop": "END",
+          "temperature": 0.7
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream"
+        },
+        "body": null,
+        "sse": [
+          "data: {\"id\": \"chatcmpl-669402da8538b631\", \"object\": \"chat.completion.chunk\", \"created\": 1765880728, \"model\": \"gemini-2.5-flash-lite\", \"choices\": [{\"index\": 0, \"delta\": {\"role\": \"assistant\", \"content\": \"\"}, \"logprobs\": null, \"finish_reason\": null}]}",
+          "data: {\"id\": \"chatcmpl-669402da8538b631\", \"object\": \"chat.completion.chunk\", \"created\": 1765880728, \"model\": \"gemini-2.5-flash-lite\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \"\\ud83d\\ude42 caf\\u00e9 caf\\u00e9 4 x 4 ok\"}, \"logprobs\": null, \"finish_reason\": null}]}",
+          "data: {\"id\": \"chatcmpl-669402da8538b631\", \"object\": \"chat.completion.chunk\", \"created\": 1765880728, \"model\": \"gemini-2.5-flash-lite\", \"choices\": [{\"index\": 0, \"delta\": {}, \"logprobs\": null, \"finish_reason\": \"stop\"}]}",
+          "data: [DONE]"
+        ]
+      }
+    }
+  ],
+  "call": {
+    "provider": "gemini",
+    "provider_options": {},
+    "kind": "astream",
+    "messages": [
+      {
+        "role": "user",
+        "content": "What is 2+2?"
+      },
+      {
+        "role": "assistant",
+        "content": "line\nbreak"
+      },
+      {
+        "role": "user",
+        "content": "quote \"x\" \\ back"
+      }
+    ],
+    "config": {
+      "model": "google/gemini-2.5-flash-lite",
+      "temperature": 0.7,
+      "max_tokens": 64,
+      "stop": "END"
+    },
+    "tools": null,
+    "tool_choice": null,
+    "expected": [
+      {
+        "id": "chatcmpl-669402da8538b631",
+        "model": "gemini-2.5-flash-lite",
+        "content": "🙂 café café 4 x 4 ok",
+        "role": null,
+        "tool_calls": null,
+        "finish_reason": null,
+        "is_finished": false
+      },
+      {
+        "id": null,
+        "model": null,
+        "content": null,
+        "role": null,
+        "tool_calls": null,
+        "finish_reason": "stop",
+        "is_finished": true
+      }
+    ]
+  }
+}

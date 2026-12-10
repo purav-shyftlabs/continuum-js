@@ -1,0 +1,165 @@
+{
+  "schema": "continuum-cassette/1",
+  "recorded_with": {
+    "sdk": "python",
+    "version": "2.1.0",
+    "at": "2026-12-10T07:27:50.149918+00:00",
+    "synthetic": true,
+    "note": "synthetic, re-record in nightly"
+  },
+  "interactions": [
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "user",
+              "content": "日本語で"
+            }
+          ],
+          "stop": [
+            "END",
+            "STOP"
+          ],
+          "temperature": 0.7,
+          "tool_choice": "required",
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "tool_search_0",
+                "description": "日本語で",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "p0": {
+                      "type": "number"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "top_p": 0.9
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-012f09ff4150285a",
+          "object": "chat.completion",
+          "created": 1765418837,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": null,
+                "refusal": null,
+                "tool_calls": [
+                  {
+                    "id": "call_9be1221e28b2",
+                    "type": "function",
+                    "function": {
+                      "name": "tool_search_0",
+                      "arguments": "{\"p0\": 5.913}"
+                    }
+                  }
+                ]
+              },
+              "logprobs": null,
+              "finish_reason": "tool_calls"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 56,
+            "completion_tokens": 118,
+            "total_tokens": 174
+          },
+          "system_fingerprint": "fp_cassette"
+        },
+        "sse": null
+      }
+    }
+  ],
+  "call": {
+    "provider": "openai",
+    "provider_options": {},
+    "kind": "acomplete",
+    "messages": [
+      {
+        "role": "user",
+        "content": "日本語で"
+      }
+    ],
+    "config": {
+      "model": "gpt-4o-mini",
+      "temperature": 0.7,
+      "max_tokens": null,
+      "top_p": 0.9,
+      "stop": [
+        "END",
+        "STOP"
+      ]
+    },
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "tool_search_0",
+          "description": "日本語で",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "p0": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "tool_choice": "required",
+    "expected": {
+      "id": "chatcmpl-012f09ff4150285a",
+      "model": "gpt-4o-mini",
+      "content": null,
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_9be1221e28b2",
+          "type": "function",
+          "function": {
+            "name": "tool_search_0",
+            "arguments": "{\"p0\": 5.913}"
+          }
+        }
+      ],
+      "function_call": null,
+      "usage": {
+        "prompt_tokens": 56,
+        "completion_tokens": 118,
+        "total_tokens": 174
+      },
+      "finish_reason": "tool_calls"
+    }
+  }
+}

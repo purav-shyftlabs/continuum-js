@@ -1,0 +1,5402 @@
+[
+  {
+    "id": "workflow-iterative.reflection.0000",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "c_3",
+      "model": "worker-model",
+      "temperature": null,
+      "max_reflections": 1,
+      "reflection_model": "critic-model",
+      "reflection_temperature": null,
+      "reflection_max_tokens": null,
+      "verdict_mode": "llm",
+      "threshold": 0.5,
+      "critique_prompt": "Reply PASS if it names the capital.",
+      "replies": [
+        {
+          "raise": "worker down"
+        },
+        "",
+        {
+          "raise": "worker down"
+        },
+        "draft",
+        null
+      ],
+      "llm_replies": [
+        {
+          "content": "PASS",
+          "usage": [
+            5,
+            1,
+            6
+          ]
+        },
+        "  \n",
+        {
+          "content": "PASS",
+          "usage": [
+            5,
+            1,
+            6
+          ]
+        },
+        {
+          "raise": "down"
+        },
+        "Passable"
+      ],
+      "pass_llm": true,
+      "s1": true,
+      "p": 0.2,
+      "disabled": true,
+      "input": "?",
+      "session_id": "sess-1",
+      "trace": true,
+      "memory": false
+    },
+    "expected": {
+      "error": {
+        "error": "RuntimeError",
+        "message": "worker down"
+      },
+      "calls": [
+        {
+          "agent": "c_3",
+          "input": "?",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [],
+      "turns": [],
+      "persisted": 0,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "reflector",
+        "user_query": "?",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "reflector",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "reflector"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "c_3"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.reflection.0001",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "b-2",
+      "model": "m2",
+      "temperature": 0.2,
+      "max_reflections": 0,
+      "reflection_model": "critic-model",
+      "reflection_temperature": 0.9,
+      "reflection_max_tokens": null,
+      "verdict_mode": "llm",
+      "threshold": 0.5,
+      "critique_prompt": "Reply PASS if it names the capital.",
+      "replies": [
+        {
+          "raise": "worker down"
+        },
+        null,
+        {
+          "raise": "worker down"
+        },
+        null,
+        "M\u2000\u70d8\u205f\u2004\u9461\u1913"
+      ],
+      "llm_replies": [
+        "PASS",
+        "**PASS**",
+        "**PASS**",
+        "  \n",
+        {
+          "raise": "down"
+        }
+      ],
+      "pass_llm": true,
+      "s1": false,
+      "p": 0.95,
+      "disabled": true,
+      "input": "\udb8a\udf36\fx;\u2028:\ub781\udbd5\ude82",
+      "session_id": null,
+      "trace": true,
+      "memory": false
+    },
+    "expected": {
+      "error": {
+        "error": "RuntimeError",
+        "message": "worker down"
+      },
+      "calls": [
+        {
+          "agent": "b-2",
+          "input": "\udb8a\udf36\fx;\u2028:\ub781\udbd5\ude82",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [],
+      "turns": [],
+      "persisted": 0,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "reflector",
+        "user_query": "\udb8a\udf36\fx;\u2028:\ub781\udbd5\ude82",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "reflector",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "reflector"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "b-2"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.reflection.0002",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "c_3",
+      "model": "m2",
+      "temperature": 0.2,
+      "max_reflections": 1,
+      "reflection_model": "critic-model",
+      "reflection_temperature": null,
+      "reflection_max_tokens": null,
+      "verdict_mode": "llm",
+      "threshold": 0.5,
+      "critique_prompt": null,
+      "replies": [
+        null,
+        "",
+        "",
+        "",
+        ""
+      ],
+      "llm_replies": [
+        {
+          "content": "PASS",
+          "usage": [
+            5,
+            1,
+            6
+          ]
+        },
+        "",
+        "**PASS**",
+        "PASS",
+        {
+          "content": "NEEDS IMPROVEMENT: more",
+          "usage": [
+            7,
+            3,
+            10
+          ]
+        }
+      ],
+      "pass_llm": true,
+      "s1": false,
+      "p": 0.6,
+      "disabled": false,
+      "input": "\u99f6\u67ea\ub79d7",
+      "session_id": "sess-1",
+      "trace": false,
+      "memory": false
+    },
+    "expected": {
+      "value": {
+        "content": null,
+        "agent_name": "reflector",
+        "status": "success",
+        "run_id": "run-1",
+        "turn_count": 1,
+        "agents_used": [],
+        "usage": [
+          8,
+          3,
+          11
+        ]
+      },
+      "calls": [
+        {
+          "agent": "c_3",
+          "input": "\u99f6\u67ea\ub79d7",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "The request:\n\u99f6\u67ea\ub79d7"
+            },
+            {
+              "role": "user",
+              "content": null
+            },
+            {
+              "role": "user",
+              "content": "Review the response above. Reply ONLY 'PASS' if it fully answers the request, or 'NEEDS IMPROVEMENT: <reason>' if not."
+            }
+          ],
+          "model": "critic-model",
+          "temperature": 0.2,
+          "max_tokens": 4096,
+          "auto_session": false
+        }
+      ],
+      "turns": [
+        [
+          "sess-1",
+          "\u99f6\u67ea\ub79d7",
+          "",
+          null
+        ]
+      ],
+      "persisted": 0,
+      "trace": null,
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.reflection.0003",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "reviewer",
+      "model": "m2",
+      "temperature": 0.2,
+      "max_reflections": 2,
+      "reflection_model": "critic-model",
+      "reflection_temperature": 0.9,
+      "reflection_max_tokens": 400,
+      "verdict_mode": "system_one_classifier",
+      "threshold": 0.9,
+      "critique_prompt": "Reply PASS if it names the capital.",
+      "replies": [
+        {
+          "raise": "worker down"
+        },
+        {
+          "raise": "worker down"
+        },
+        null,
+        {
+          "error": "breaker",
+          "content": "prose"
+        },
+        null
+      ],
+      "llm_replies": [
+        {
+          "raise": "down"
+        },
+        "PASS",
+        "NEEDS IMPROVEMENT: )\u007fY\u202f\u4afa",
+        "Passable",
+        "NEEDS IMPROVEMENT: \ud822\uddf9O"
+      ],
+      "pass_llm": false,
+      "s1": true,
+      "p": 0.6,
+      "disabled": false,
+      "input": "F\u01c5\u0000;\ua0af\u4e2d@\u92d8\u52e5|\udb81\ude794",
+      "session_id": "",
+      "trace": true,
+      "memory": false
+    },
+    "expected": {
+      "error": {
+        "error": "RuntimeError",
+        "message": "worker down"
+      },
+      "calls": [
+        {
+          "agent": "reviewer",
+          "input": "F\u01c5\u0000;\ua0af\u4e2d@\u92d8\u52e5|\udb81\ude794",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [],
+      "turns": [],
+      "persisted": 0,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "reflector",
+        "user_query": "F\u01c5\u0000;\ua0af\u4e2d@\u92d8\u52e5|\udb81\ude794",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "reflector",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "reflector"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "reviewer"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.reflection.0004",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "reviewer",
+      "model": "worker-model",
+      "temperature": 0.2,
+      "max_reflections": 0,
+      "reflection_model": "critic-model",
+      "reflection_temperature": 0.9,
+      "reflection_max_tokens": 400,
+      "verdict_mode": "system_one_classifier",
+      "threshold": 0.5,
+      "critique_prompt": null,
+      "replies": [
+        "\u200b",
+        "\udbcd\udde0\u2692D'\u00a0f",
+        "",
+        "draft",
+        "draft"
+      ],
+      "llm_replies": [
+        {
+          "raise": "down"
+        },
+        "",
+        {
+          "raise": "down"
+        },
+        null,
+        {
+          "content": "PASS",
+          "usage": [
+            5,
+            1,
+            6
+          ]
+        }
+      ],
+      "pass_llm": true,
+      "s1": true,
+      "p": null,
+      "disabled": false,
+      "input": "M\udbd2\udc00\udb40\udc01\u8c3dZ\udb84\udf1d3\ufeff!#",
+      "session_id": null,
+      "trace": true,
+      "memory": false
+    },
+    "expected": {
+      "value": {
+        "content": "\u200b",
+        "agent_name": "reflector",
+        "status": "success",
+        "run_id": "run-1",
+        "turn_count": 1,
+        "agents_used": [],
+        "usage": [
+          3,
+          2,
+          5
+        ]
+      },
+      "calls": [
+        {
+          "agent": "reviewer",
+          "input": "M\udbd2\udc00\udb40\udc01\u8c3dZ\udb84\udf1d3\ufeff!#",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [],
+      "turns": [],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "reflector",
+        "user_query": "M\udbd2\udc00\udb40\udc01\u8c3dZ\udb84\udf1d3\ufeff!#",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "reflector",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "reflector"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "reviewer"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "reviewer",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "reviewer"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "\u200b",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "M\udbd2\udc00\udb40\udc01\u8c3dZ\udb84\udf1d3\ufeff!#"
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.reflection.0005",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "reviewer",
+      "model": "worker-model",
+      "temperature": 0.7,
+      "max_reflections": 3,
+      "reflection_model": null,
+      "reflection_temperature": null,
+      "reflection_max_tokens": null,
+      "verdict_mode": "llm",
+      "threshold": 0.5,
+      "critique_prompt": null,
+      "replies": [
+        "",
+        "",
+        "draft",
+        {
+          "error": "breaker",
+          "content": "prose"
+        },
+        null
+      ],
+      "llm_replies": [
+        "**PASS**",
+        "",
+        {
+          "content": "PASS",
+          "usage": [
+            5,
+            1,
+            6
+          ]
+        },
+        {
+          "content": "PASS",
+          "usage": [
+            5,
+            1,
+            6
+          ]
+        },
+        "**PASS**"
+      ],
+      "pass_llm": true,
+      "s1": false,
+      "p": null,
+      "disabled": false,
+      "input": "\u00ad\ud885\uded2\u001fB\ud821\udd28\u13a07\u2005",
+      "session_id": null,
+      "trace": true,
+      "memory": false
+    },
+    "expected": {
+      "value": {
+        "content": "",
+        "agent_name": "reflector",
+        "status": "success",
+        "run_id": "run-1",
+        "turn_count": 1,
+        "agents_used": [],
+        "usage": [
+          3,
+          2,
+          5
+        ]
+      },
+      "calls": [
+        {
+          "agent": "reviewer",
+          "input": "\u00ad\ud885\uded2\u001fB\ud821\udd28\u13a07\u2005",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "The request:\n\u00ad\ud885\uded2\u001fB\ud821\udd28\u13a07\u2005"
+            },
+            {
+              "role": "user",
+              "content": ""
+            },
+            {
+              "role": "user",
+              "content": "Review the response above. Reply ONLY 'PASS' if it fully answers the request, or 'NEEDS IMPROVEMENT: <reason>' if not."
+            }
+          ],
+          "model": "worker-model",
+          "temperature": 0.7,
+          "max_tokens": 4096,
+          "auto_session": false
+        }
+      ],
+      "turns": [],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "reflector",
+        "user_query": "\u00ad\ud885\uded2\u001fB\ud821\udd28\u13a07\u2005",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "reflector",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "reflector"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "reviewer"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "reviewer",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "reviewer"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\u00ad\ud885\uded2\u001fB\ud821\udd28\u13a07\u2005"
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.reflection.0006",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "a",
+      "model": "m2",
+      "temperature": 0.2,
+      "max_reflections": 2,
+      "reflection_model": null,
+      "reflection_temperature": null,
+      "reflection_max_tokens": null,
+      "verdict_mode": "system_one_classifier",
+      "threshold": 0.9,
+      "critique_prompt": "Reply PASS if it names the capital.",
+      "replies": [
+        {
+          "error": "breaker",
+          "content": "prose"
+        },
+        "",
+        " ~\udb83\udf649\u4c6e\u0130",
+        null,
+        {
+          "raise": "worker down"
+        }
+      ],
+      "llm_replies": [
+        {
+          "raise": "down"
+        },
+        {
+          "raise": "down"
+        },
+        {
+          "content": "PASS",
+          "usage": [
+            5,
+            1,
+            6
+          ]
+        },
+        {
+          "content": "PASS",
+          "usage": [
+            5,
+            1,
+            6
+          ]
+        },
+        {
+          "content": "PASS",
+          "usage": [
+            5,
+            1,
+            6
+          ]
+        }
+      ],
+      "pass_llm": true,
+      "s1": true,
+      "p": 0.2,
+      "disabled": false,
+      "input": "\"O\u4f8d\u5c3b\u674fS\u2004\udb40\udc01Qx\ud81e\udf67",
+      "session_id": "",
+      "trace": false,
+      "memory": true
+    },
+    "expected": {
+      "value": {
+        "content": "prose",
+        "agent_name": "reflector",
+        "status": "error",
+        "run_id": "run-1",
+        "turn_count": 0,
+        "agents_used": [],
+        "usage": [
+          0,
+          0,
+          0
+        ]
+      },
+      "calls": [
+        {
+          "agent": "a",
+          "input": "\"O\u4f8d\u5c3b\u674fS\u2004\udb40\udc01Qx\ud81e\udf67",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [],
+      "turns": [],
+      "persisted": 0,
+      "trace": null,
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.reflection.0007",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "b-2",
+      "model": "worker-model",
+      "temperature": null,
+      "max_reflections": 1,
+      "reflection_model": "critic-model",
+      "reflection_temperature": 0.9,
+      "reflection_max_tokens": null,
+      "verdict_mode": "llm",
+      "threshold": 0.9,
+      "critique_prompt": null,
+      "replies": [
+        {
+          "raise": "worker down"
+        },
+        "",
+        "",
+        {
+          "raise": "worker down"
+        },
+        {
+          "raise": "worker down"
+        }
+      ],
+      "llm_replies": [
+        "NEEDS IMPROVEMENT: \ud83c\udf6f",
+        {
+          "raise": "down"
+        },
+        {
+          "content": "PASS",
+          "usage": [
+            5,
+            1,
+            6
+          ]
+        },
+        "PASS",
+        null
+      ],
+      "pass_llm": true,
+      "s1": false,
+      "p": 0.2,
+      "disabled": false,
+      "input": "'f\uab70\u3153\ud853\udf46",
+      "session_id": "sess-1",
+      "trace": false,
+      "memory": false
+    },
+    "expected": {
+      "error": {
+        "error": "RuntimeError",
+        "message": "worker down"
+      },
+      "calls": [
+        {
+          "agent": "b-2",
+          "input": "'f\uab70\u3153\ud853\udf46",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [],
+      "turns": [],
+      "persisted": 0,
+      "trace": null,
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.reflection.0008",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "a",
+      "model": "worker-model",
+      "temperature": 0.7,
+      "max_reflections": 2,
+      "reflection_model": null,
+      "reflection_temperature": 0.9,
+      "reflection_max_tokens": null,
+      "verdict_mode": "system_one_classifier",
+      "threshold": 0.9,
+      "critique_prompt": "Reply PASS if it names the capital.",
+      "replies": [
+        "",
+        "",
+        null,
+        "\ua52b\udbe1\udca2\u13b0\"\u2004",
+        {
+          "raise": "worker down"
+        }
+      ],
+      "llm_replies": [
+        {
+          "content": "PASS",
+          "usage": [
+            5,
+            1,
+            6
+          ]
+        },
+        "NEEDS IMPROVEMENT: \u2000\udbe8\udc5b",
+        {
+          "content": "PASS",
+          "usage": [
+            5,
+            1,
+            6
+          ]
+        },
+        {
+          "content": "NEEDS IMPROVEMENT: more",
+          "usage": [
+            7,
+            3,
+            10
+          ]
+        },
+        null
+      ],
+      "pass_llm": true,
+      "s1": true,
+      "p": 0.6,
+      "disabled": false,
+      "input": "U\u2006\udb40\udc01z\ue51a3\u0085\u2003c",
+      "session_id": "",
+      "trace": true,
+      "memory": true
+    },
+    "expected": {
+      "value": {
+        "content": "",
+        "agent_name": "reflector",
+        "status": "success",
+        "run_id": "run-1",
+        "turn_count": 1,
+        "agents_used": [],
+        "usage": [
+          8,
+          3,
+          11
+        ]
+      },
+      "calls": [
+        {
+          "agent": "a",
+          "input": "U\u2006\udb40\udc01z\ue51a3\u0085\u2003c",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "The request:\nU\u2006\udb40\udc01z\ue51a3\u0085\u2003c"
+            },
+            {
+              "role": "user",
+              "content": ""
+            },
+            {
+              "role": "user",
+              "content": "Reply PASS if it names the capital."
+            }
+          ],
+          "model": "worker-model",
+          "temperature": 0.9,
+          "max_tokens": 4096,
+          "auto_session": false
+        }
+      ],
+      "turns": [],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "reflector",
+        "user_query": "U\u2006\udb40\udc01z\ue51a3\u0085\u2003c",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "reflector",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "reflector"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "a"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "a",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "a"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "U\u2006\udb40\udc01z\ue51a3\u0085\u2003c"
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "states": [
+        {
+          "request": "U\u2006\udb40\udc01z\ue51a3\u0085\u2003c",
+          "draft": "",
+          "review_criteria": "Reply PASS if it names the capital."
+        }
+      ],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.reflection.0009",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "writer",
+      "model": "m2",
+      "temperature": 0.2,
+      "max_reflections": 2,
+      "reflection_model": "critic-model",
+      "reflection_temperature": null,
+      "reflection_max_tokens": null,
+      "verdict_mode": "system_one_classifier",
+      "threshold": 0.9,
+      "critique_prompt": "Reply PASS if it names the capital.",
+      "replies": [
+        "/U\u200a\ue000",
+        "draft",
+        null,
+        {
+          "error": "breaker",
+          "content": "prose"
+        },
+        "draft"
+      ],
+      "llm_replies": [
+        {
+          "content": "PASS",
+          "usage": [
+            5,
+            1,
+            6
+          ]
+        },
+        "",
+        {
+          "content": "PASS",
+          "usage": [
+            5,
+            1,
+            6
+          ]
+        },
+        {
+          "content": "NEEDS IMPROVEMENT: more",
+          "usage": [
+            7,
+            3,
+            10
+          ]
+        },
+        {
+          "content": "NEEDS IMPROVEMENT: more",
+          "usage": [
+            7,
+            3,
+            10
+          ]
+        }
+      ],
+      "pass_llm": true,
+      "s1": true,
+      "p": 0.2,
+      "disabled": false,
+      "input": "\u0085\u7440\ud0b7\u4fa8",
+      "session_id": "",
+      "trace": true,
+      "memory": false
+    },
+    "expected": {
+      "value": {
+        "content": "/U\u200a\ue000",
+        "agent_name": "reflector",
+        "status": "success",
+        "run_id": "run-1",
+        "turn_count": 1,
+        "agents_used": [],
+        "usage": [
+          8,
+          3,
+          11
+        ]
+      },
+      "calls": [
+        {
+          "agent": "writer",
+          "input": "\u0085\u7440\ud0b7\u4fa8",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "The request:\n\u0085\u7440\ud0b7\u4fa8"
+            },
+            {
+              "role": "user",
+              "content": "/U\u200a\ue000"
+            },
+            {
+              "role": "user",
+              "content": "Reply PASS if it names the capital."
+            }
+          ],
+          "model": "critic-model",
+          "temperature": 0.2,
+          "max_tokens": 4096,
+          "auto_session": false
+        }
+      ],
+      "turns": [],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "reflector",
+        "user_query": "\u0085\u7440\ud0b7\u4fa8",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "reflector",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "reflector"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "writer"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "writer",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "writer"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "/U\u200a\ue000",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\u0085\u7440\ud0b7\u4fa8"
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "states": [
+        {
+          "request": "\u0085\u7440\ud0b7\u4fa8",
+          "draft": "/U\u200a\ue000",
+          "review_criteria": "Reply PASS if it names the capital."
+        }
+      ],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.reflection.0010",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "writer",
+      "model": "m2",
+      "temperature": 0.7,
+      "max_reflections": 3,
+      "reflection_model": null,
+      "reflection_temperature": 0.9,
+      "reflection_max_tokens": 400,
+      "verdict_mode": "llm",
+      "threshold": 0.9,
+      "critique_prompt": null,
+      "replies": [
+        "",
+        "\ud81d\udf8a:?\udba4\udc19[\uedc9\ucf19\u2028M",
+        null,
+        "\u19c3m\f|\ua1ce\u0085\u5f79\rC\ue8ef",
+        ""
+      ],
+      "llm_replies": [
+        "",
+        "NEEDS IMPROVEMENT: {\u217a\udbff\udfffhj:\u01c5",
+        "Passable",
+        "NEEDS IMPROVEMENT: ",
+        ""
+      ],
+      "pass_llm": true,
+      "s1": false,
+      "p": 0.6,
+      "disabled": false,
+      "input": "\u8df5} iH\u2029",
+      "session_id": "sess-1",
+      "trace": false,
+      "memory": true
+    },
+    "expected": {
+      "value": {
+        "content": "",
+        "agent_name": "reflector",
+        "status": "success",
+        "run_id": "run-1",
+        "turn_count": 1,
+        "agents_used": [],
+        "usage": [
+          3,
+          2,
+          5
+        ]
+      },
+      "calls": [
+        {
+          "agent": "writer",
+          "input": "\u8df5} iH\u2029",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "The request:\n\u8df5} iH\u2029"
+            },
+            {
+              "role": "user",
+              "content": ""
+            },
+            {
+              "role": "user",
+              "content": "Review the response above. Reply ONLY 'PASS' if it fully answers the request, or 'NEEDS IMPROVEMENT: <reason>' if not."
+            }
+          ],
+          "model": "m2",
+          "temperature": 0.9,
+          "max_tokens": 400,
+          "auto_session": false
+        }
+      ],
+      "turns": [
+        [
+          "sess-1",
+          "\u8df5} iH\u2029",
+          "",
+          "mem"
+        ]
+      ],
+      "persisted": 0,
+      "trace": null,
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.reflection.0011",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "reviewer",
+      "model": "worker-model",
+      "temperature": null,
+      "max_reflections": 3,
+      "reflection_model": null,
+      "reflection_temperature": 0.9,
+      "reflection_max_tokens": null,
+      "verdict_mode": "llm",
+      "threshold": 0.9,
+      "critique_prompt": "Reply PASS if it names the capital.",
+      "replies": [
+        "\u00c5",
+        "draft",
+        {
+          "error": "breaker",
+          "content": "prose"
+        },
+        "\u3000 \u202f\u200a",
+        {
+          "error": "breaker",
+          "content": "prose"
+        }
+      ],
+      "llm_replies": [
+        "NEEDS IMPROVEMENT: \ud83d\ude00",
+        "**PASS**",
+        "PASS",
+        {
+          "content": "PASS",
+          "usage": [
+            5,
+            1,
+            6
+          ]
+        },
+        "  \n"
+      ],
+      "pass_llm": true,
+      "s1": false,
+      "p": 0.2,
+      "disabled": false,
+      "input": "\r\ue1ac\u4e2dSk\uefc7c\u2002u",
+      "session_id": null,
+      "trace": false,
+      "memory": true
+    },
+    "expected": {
+      "value": {
+        "content": "draft",
+        "agent_name": "reflector",
+        "status": "success",
+        "run_id": "run-1",
+        "turn_count": 1,
+        "agents_used": [],
+        "usage": [
+          6,
+          4,
+          10
+        ]
+      },
+      "calls": [
+        {
+          "agent": "reviewer",
+          "input": "\r\ue1ac\u4e2dSk\uefc7c\u2002u",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "reviewer",
+          "input": "\r\ue1ac\u4e2dSk\uefc7c\u2002u\n\nPrevious attempt:\n\u00c5\n\nFeedback: NEEDS IMPROVEMENT: \ud83d\ude00",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "The request:\n\r\ue1ac\u4e2dSk\uefc7c\u2002u"
+            },
+            {
+              "role": "user",
+              "content": "\u00c5"
+            },
+            {
+              "role": "user",
+              "content": "Reply PASS if it names the capital."
+            }
+          ],
+          "model": "worker-model",
+          "temperature": 0.9,
+          "max_tokens": 4096,
+          "auto_session": false
+        },
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "The request:\n\r\ue1ac\u4e2dSk\uefc7c\u2002u"
+            },
+            {
+              "role": "user",
+              "content": "draft"
+            },
+            {
+              "role": "user",
+              "content": "Reply PASS if it names the capital."
+            }
+          ],
+          "model": "worker-model",
+          "temperature": 0.9,
+          "max_tokens": 4096,
+          "auto_session": false
+        }
+      ],
+      "turns": [],
+      "persisted": 0,
+      "trace": null,
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.reflection.0012",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "writer",
+      "model": "worker-model",
+      "temperature": null,
+      "max_reflections": 1,
+      "reflection_model": "critic-model",
+      "reflection_temperature": null,
+      "reflection_max_tokens": 400,
+      "verdict_mode": "llm",
+      "threshold": 0.5,
+      "critique_prompt": "Reply PASS if it names the capital.",
+      "replies": [
+        "\ud84d\udc53\u2007:`\uf50a^\udbef\ude8b\u56f3a\ud885\udffd",
+        "draft",
+        "",
+        {
+          "raise": "worker down"
+        },
+        null
+      ],
+      "llm_replies": [
+        "**PASS**",
+        "PASS",
+        "Passable",
+        "**PASS**",
+        "PASS"
+      ],
+      "pass_llm": true,
+      "s1": false,
+      "p": null,
+      "disabled": false,
+      "input": "4",
+      "session_id": "",
+      "trace": false,
+      "memory": false
+    },
+    "expected": {
+      "value": {
+        "content": "\ud84d\udc53\u2007:`\uf50a^\udbef\ude8b\u56f3a\ud885\udffd",
+        "agent_name": "reflector",
+        "status": "success",
+        "run_id": "run-1",
+        "turn_count": 1,
+        "agents_used": [],
+        "usage": [
+          3,
+          2,
+          5
+        ]
+      },
+      "calls": [
+        {
+          "agent": "writer",
+          "input": "4",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "The request:\n4"
+            },
+            {
+              "role": "user",
+              "content": "\ud84d\udc53\u2007:`\uf50a^\udbef\ude8b\u56f3a\ud885\udffd"
+            },
+            {
+              "role": "user",
+              "content": "Reply PASS if it names the capital."
+            }
+          ],
+          "model": "critic-model",
+          "temperature": null,
+          "max_tokens": 400,
+          "auto_session": false
+        }
+      ],
+      "turns": [],
+      "persisted": 0,
+      "trace": null,
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.reflection.0013",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "c_3",
+      "model": "m2",
+      "temperature": 0.7,
+      "max_reflections": 3,
+      "reflection_model": null,
+      "reflection_temperature": null,
+      "reflection_max_tokens": null,
+      "verdict_mode": "system_one_classifier",
+      "threshold": 0.5,
+      "critique_prompt": "",
+      "replies": [
+        "draft",
+        {
+          "error": "breaker",
+          "content": "prose"
+        },
+        "",
+        "m",
+        null
+      ],
+      "llm_replies": [
+        {
+          "content": "NEEDS IMPROVEMENT: more",
+          "usage": [
+            7,
+            3,
+            10
+          ]
+        },
+        {
+          "content": "NEEDS IMPROVEMENT: more",
+          "usage": [
+            7,
+            3,
+            10
+          ]
+        },
+        "**PASS**",
+        {
+          "content": "PASS",
+          "usage": [
+            5,
+            1,
+            6
+          ]
+        },
+        "Passable"
+      ],
+      "pass_llm": false,
+      "s1": true,
+      "p": 0.6,
+      "disabled": false,
+      "input": "\ufe9b\u001f\"-<n\u4a73l\u00ad\ud801\udc00\u3e99/\u202f",
+      "session_id": null,
+      "trace": true,
+      "memory": true
+    },
+    "expected": {
+      "value": {
+        "content": "draft",
+        "agent_name": "reflector",
+        "status": "success",
+        "run_id": "run-1",
+        "turn_count": 1,
+        "agents_used": [],
+        "usage": [
+          3,
+          2,
+          5
+        ]
+      },
+      "calls": [
+        {
+          "agent": "c_3",
+          "input": "\ufe9b\u001f\"-<n\u4a73l\u00ad\ud801\udc00\u3e99/\u202f",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [],
+      "turns": [],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "reflector",
+        "user_query": "\ufe9b\u001f\"-<n\u4a73l\u00ad\ud801\udc00\u3e99/\u202f",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "reflector",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "reflector"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "c_3"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "c_3",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "c_3"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "draft",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\ufe9b\u001f\"-<n\u4a73l\u00ad\ud801\udc00\u3e99/\u202f"
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "states": [
+        {
+          "request": "\ufe9b\u001f\"-<n\u4a73l\u00ad\ud801\udc00\u3e99/\u202f",
+          "draft": "draft"
+        }
+      ],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.reflection.0014",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "a",
+      "model": "m2",
+      "temperature": null,
+      "max_reflections": 1,
+      "reflection_model": null,
+      "reflection_temperature": null,
+      "reflection_max_tokens": null,
+      "verdict_mode": "llm",
+      "threshold": 0.9,
+      "critique_prompt": null,
+      "replies": [
+        null,
+        {
+          "error": "breaker",
+          "content": "prose"
+        },
+        {
+          "raise": "worker down"
+        },
+        null,
+        {
+          "raise": "worker down"
+        }
+      ],
+      "llm_replies": [
+        {
+          "content": "PASS",
+          "usage": [
+            5,
+            1,
+            6
+          ]
+        },
+        {
+          "raise": "down"
+        },
+        null,
+        "**PASS**",
+        null
+      ],
+      "pass_llm": true,
+      "s1": false,
+      "p": 0.2,
+      "disabled": false,
+      "input": "e\uf255\udba1\ude88\u833d\uf952g\udbc7\udcabS\\~\u202fe\ud83d\ude00\ud854\udcd1D",
+      "session_id": "",
+      "trace": true,
+      "memory": true
+    },
+    "expected": {
+      "value": {
+        "content": null,
+        "agent_name": "reflector",
+        "status": "success",
+        "run_id": "run-1",
+        "turn_count": 1,
+        "agents_used": [],
+        "usage": [
+          8,
+          3,
+          11
+        ]
+      },
+      "calls": [
+        {
+          "agent": "a",
+          "input": "e\uf255\udba1\ude88\u833d\uf952g\udbc7\udcabS\\~\u202fe\ud83d\ude00\ud854\udcd1D",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "The request:\ne\uf255\udba1\ude88\u833d\uf952g\udbc7\udcabS\\~\u202fe\ud83d\ude00\ud854\udcd1D"
+            },
+            {
+              "role": "user",
+              "content": null
+            },
+            {
+              "role": "user",
+              "content": "Review the response above. Reply ONLY 'PASS' if it fully answers the request, or 'NEEDS IMPROVEMENT: <reason>' if not."
+            }
+          ],
+          "model": "m2",
+          "temperature": null,
+          "max_tokens": 4096,
+          "auto_session": false
+        }
+      ],
+      "turns": [],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "reflector",
+        "user_query": "e\uf255\udba1\ude88\u833d\uf952g\udbc7\udcabS\\~\u202fe\ud83d\ude00\ud854\udcd1D",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "reflector",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "reflector"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "a"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "a",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "a"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "e\uf255\udba1\ude88\u833d\uf952g\udbc7\udcabS\\~\u202fe\ud83d\ude00\ud854\udcd1D"
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.reflection.0015",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "reviewer",
+      "model": "worker-model",
+      "temperature": 0.7,
+      "max_reflections": 1,
+      "reflection_model": "critic-model",
+      "reflection_temperature": null,
+      "reflection_max_tokens": null,
+      "verdict_mode": "llm",
+      "threshold": 0.5,
+      "critique_prompt": "",
+      "replies": [
+        {
+          "error": "breaker",
+          "content": "prose"
+        },
+        "draft",
+        null,
+        null,
+        null
+      ],
+      "llm_replies": [
+        {
+          "raise": "down"
+        },
+        "  \n",
+        "Passable",
+        "PASS",
+        "**PASS**"
+      ],
+      "pass_llm": true,
+      "s1": false,
+      "p": null,
+      "disabled": false,
+      "input": "h\ue000",
+      "session_id": "",
+      "trace": false,
+      "memory": true
+    },
+    "expected": {
+      "value": {
+        "content": "prose",
+        "agent_name": "reflector",
+        "status": "error",
+        "run_id": "run-1",
+        "turn_count": 0,
+        "agents_used": [],
+        "usage": [
+          0,
+          0,
+          0
+        ]
+      },
+      "calls": [
+        {
+          "agent": "reviewer",
+          "input": "h\ue000",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [],
+      "turns": [],
+      "persisted": 0,
+      "trace": null,
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.reflection.0016",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "writer",
+      "model": "worker-model",
+      "temperature": 0.7,
+      "max_reflections": 2,
+      "reflection_model": null,
+      "reflection_temperature": null,
+      "reflection_max_tokens": null,
+      "verdict_mode": "llm",
+      "threshold": 0.9,
+      "critique_prompt": "Reply PASS if it names the capital.",
+      "replies": [
+        "draft",
+        null,
+        "\t\u0200\ud859\ude20[\udbba\udca6",
+        {
+          "raise": "worker down"
+        },
+        {
+          "raise": "worker down"
+        }
+      ],
+      "llm_replies": [
+        "",
+        {
+          "content": "NEEDS IMPROVEMENT: more",
+          "usage": [
+            7,
+            3,
+            10
+          ]
+        },
+        {
+          "raise": "down"
+        },
+        {
+          "content": "PASS",
+          "usage": [
+            5,
+            1,
+            6
+          ]
+        },
+        ""
+      ],
+      "pass_llm": true,
+      "s1": true,
+      "p": 0.95,
+      "disabled": false,
+      "input": "\ud843\udfcf\u45a1\ud801\udc00",
+      "session_id": "sess-1",
+      "trace": false,
+      "memory": false
+    },
+    "expected": {
+      "value": {
+        "content": "draft",
+        "agent_name": "reflector",
+        "status": "success",
+        "run_id": "run-1",
+        "turn_count": 1,
+        "agents_used": [],
+        "usage": [
+          3,
+          2,
+          5
+        ]
+      },
+      "calls": [
+        {
+          "agent": "writer",
+          "input": "\ud843\udfcf\u45a1\ud801\udc00",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "The request:\n\ud843\udfcf\u45a1\ud801\udc00"
+            },
+            {
+              "role": "user",
+              "content": "draft"
+            },
+            {
+              "role": "user",
+              "content": "Reply PASS if it names the capital."
+            }
+          ],
+          "model": "worker-model",
+          "temperature": 0.7,
+          "max_tokens": 4096,
+          "auto_session": false
+        }
+      ],
+      "turns": [
+        [
+          "sess-1",
+          "\ud843\udfcf\u45a1\ud801\udc00",
+          "draft",
+          null
+        ]
+      ],
+      "persisted": 0,
+      "trace": null,
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.reflection.0017",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "c_3",
+      "model": "worker-model",
+      "temperature": null,
+      "max_reflections": 1,
+      "reflection_model": "critic-model",
+      "reflection_temperature": null,
+      "reflection_max_tokens": 400,
+      "verdict_mode": "llm",
+      "threshold": 0.9,
+      "critique_prompt": "",
+      "replies": [
+        {
+          "raise": "worker down"
+        },
+        null,
+        "",
+        "draft",
+        ""
+      ],
+      "llm_replies": [
+        "NEEDS IMPROVEMENT: 9\u2008\r\u20a7\u2002Kl",
+        "**PASS**",
+        "NEEDS IMPROVEMENT: \u205f",
+        "NEEDS IMPROVEMENT: \ud848\ude34\u4c45\u1c47",
+        null
+      ],
+      "pass_llm": true,
+      "s1": false,
+      "p": 0.6,
+      "disabled": false,
+      "input": "\ud682$\u011e\u2008[",
+      "session_id": "",
+      "trace": true,
+      "memory": true
+    },
+    "expected": {
+      "error": {
+        "error": "RuntimeError",
+        "message": "worker down"
+      },
+      "calls": [
+        {
+          "agent": "c_3",
+          "input": "\ud682$\u011e\u2008[",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [],
+      "turns": [],
+      "persisted": 0,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "reflector",
+        "user_query": "\ud682$\u011e\u2008[",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "reflector",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "reflector"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "c_3"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.reflection.0018",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "c_3",
+      "model": "worker-model",
+      "temperature": 0.7,
+      "max_reflections": 0,
+      "reflection_model": null,
+      "reflection_temperature": null,
+      "reflection_max_tokens": null,
+      "verdict_mode": "llm",
+      "threshold": 0.9,
+      "critique_prompt": "",
+      "replies": [
+        "4u\ua5d3$u_\r\udb9c\ude2e\ubb3e\u2001",
+        "draft",
+        "6",
+        null,
+        {
+          "raise": "worker down"
+        }
+      ],
+      "llm_replies": [
+        null,
+        null,
+        {
+          "raise": "down"
+        },
+        "NEEDS IMPROVEMENT: \u001f\ud874\udc71?\u6b53 \u1a62\ud884\udea6u",
+        "NEEDS IMPROVEMENT: \u2003\uecc8"
+      ],
+      "pass_llm": true,
+      "s1": false,
+      "p": 0.2,
+      "disabled": false,
+      "input": "J\u8298\ufb01",
+      "session_id": null,
+      "trace": true,
+      "memory": false
+    },
+    "expected": {
+      "value": {
+        "content": "4u\ua5d3$u_\r\udb9c\ude2e\ubb3e\u2001",
+        "agent_name": "reflector",
+        "status": "success",
+        "run_id": "run-1",
+        "turn_count": 1,
+        "agents_used": [],
+        "usage": [
+          3,
+          2,
+          5
+        ]
+      },
+      "calls": [
+        {
+          "agent": "c_3",
+          "input": "J\u8298\ufb01",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [],
+      "turns": [],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "reflector",
+        "user_query": "J\u8298\ufb01",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "reflector",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "reflector"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "c_3"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "c_3",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "c_3"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "4u\ua5d3$u_\r\udb9c\ude2e\ubb3e\u2001",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "J\u8298\ufb01"
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.reflection.0019",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "writer",
+      "model": "worker-model",
+      "temperature": 0.7,
+      "max_reflections": 3,
+      "reflection_model": null,
+      "reflection_temperature": 0.9,
+      "reflection_max_tokens": 400,
+      "verdict_mode": "llm",
+      "threshold": 0.9,
+      "critique_prompt": null,
+      "replies": [
+        null,
+        "draft",
+        "draft",
+        "",
+        {
+          "error": "breaker",
+          "content": "prose"
+        }
+      ],
+      "llm_replies": [
+        "Passable",
+        null,
+        "NEEDS IMPROVEMENT: 9\udbb6\udd18\u334a]",
+        {
+          "raise": "down"
+        },
+        {
+          "content": "NEEDS IMPROVEMENT: more",
+          "usage": [
+            7,
+            3,
+            10
+          ]
+        }
+      ],
+      "pass_llm": true,
+      "s1": false,
+      "p": 0.95,
+      "disabled": false,
+      "input": "\u1ea8Q\udba5\udce4\u202f\ue791",
+      "session_id": "sess-1",
+      "trace": true,
+      "memory": false
+    },
+    "expected": {
+      "value": {
+        "content": "draft",
+        "agent_name": "reflector",
+        "status": "success",
+        "run_id": "run-1",
+        "turn_count": 1,
+        "agents_used": [],
+        "usage": [
+          6,
+          4,
+          10
+        ]
+      },
+      "calls": [
+        {
+          "agent": "writer",
+          "input": "\u1ea8Q\udba5\udce4\u202f\ue791",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "writer",
+          "input": "\u1ea8Q\udba5\udce4\u202f\ue791\n\nPrevious attempt:\nNone\n\nFeedback: Passable",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "The request:\n\u1ea8Q\udba5\udce4\u202f\ue791"
+            },
+            {
+              "role": "user",
+              "content": null
+            },
+            {
+              "role": "user",
+              "content": "Review the response above. Reply ONLY 'PASS' if it fully answers the request, or 'NEEDS IMPROVEMENT: <reason>' if not."
+            }
+          ],
+          "model": "worker-model",
+          "temperature": 0.9,
+          "max_tokens": 400,
+          "auto_session": false
+        },
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "The request:\n\u1ea8Q\udba5\udce4\u202f\ue791"
+            },
+            {
+              "role": "user",
+              "content": "draft"
+            },
+            {
+              "role": "user",
+              "content": "Review the response above. Reply ONLY 'PASS' if it fully answers the request, or 'NEEDS IMPROVEMENT: <reason>' if not."
+            }
+          ],
+          "model": "worker-model",
+          "temperature": 0.9,
+          "max_tokens": 400,
+          "auto_session": false
+        }
+      ],
+      "turns": [
+        [
+          "sess-1",
+          "\u1ea8Q\udba5\udce4\u202f\ue791",
+          "draft",
+          null
+        ]
+      ],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "reflector",
+        "user_query": "\u1ea8Q\udba5\udce4\u202f\ue791",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "reflector",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "reflector"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "writer"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "writer",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "writer"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\u1ea8Q\udba5\udce4\u202f\ue791"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "workflow_step",
+            "agent_name": "reflector",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "reflector"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 1,
+              "label": "writer"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "llm_call",
+            "agent_name": "writer",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "writer"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "draft",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\u1ea8Q\udba5\udce4\u202f\ue791\n\nPrevious attempt:\nNone\n\nFeedback: Passable"
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.reflection.0020",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "reviewer",
+      "model": "worker-model",
+      "temperature": 0.2,
+      "max_reflections": 0,
+      "reflection_model": null,
+      "reflection_temperature": 0.9,
+      "reflection_max_tokens": 400,
+      "verdict_mode": "llm",
+      "threshold": 0.5,
+      "critique_prompt": "",
+      "replies": [
+        {
+          "raise": "worker down"
+        },
+        {
+          "raise": "worker down"
+        },
+        null,
+        "Q1\u9389\u0085,\u2005\f\uae81\u38f2\u001e",
+        "\u3cb2V\ud840\udfaeT\u2029,"
+      ],
+      "llm_replies": [
+        null,
+        "",
+        {
+          "raise": "down"
+        },
+        "Passable",
+        "  \n"
+      ],
+      "pass_llm": true,
+      "s1": false,
+      "p": 0.95,
+      "disabled": false,
+      "input": "\u9985$&\ud86e\udfae5\ufb01\t\u001f\u0840\ud835\udd18 \udbbb\udf07e\u3000",
+      "session_id": null,
+      "trace": true,
+      "memory": false
+    },
+    "expected": {
+      "error": {
+        "error": "RuntimeError",
+        "message": "worker down"
+      },
+      "calls": [
+        {
+          "agent": "reviewer",
+          "input": "\u9985$&\ud86e\udfae5\ufb01\t\u001f\u0840\ud835\udd18 \udbbb\udf07e\u3000",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [],
+      "turns": [],
+      "persisted": 0,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "reflector",
+        "user_query": "\u9985$&\ud86e\udfae5\ufb01\t\u001f\u0840\ud835\udd18 \udbbb\udf07e\u3000",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "reflector",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "reflector"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "reviewer"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.reflection.0021",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "a",
+      "model": "worker-model",
+      "temperature": 0.2,
+      "max_reflections": 0,
+      "reflection_model": null,
+      "reflection_temperature": null,
+      "reflection_max_tokens": 400,
+      "verdict_mode": "llm",
+      "threshold": 0.9,
+      "critique_prompt": null,
+      "replies": [
+        {
+          "error": "breaker",
+          "content": "prose"
+        },
+        "draft",
+        "",
+        "",
+        "#\tiK\uc7c2H\u00ad\u2006\u205fp"
+      ],
+      "llm_replies": [
+        null,
+        {
+          "raise": "down"
+        },
+        {
+          "content": "PASS",
+          "usage": [
+            5,
+            1,
+            6
+          ]
+        },
+        {
+          "raise": "down"
+        },
+        "NEEDS IMPROVEMENT: 3\udbdc\udf5a8"
+      ],
+      "pass_llm": true,
+      "s1": false,
+      "p": 0.2,
+      "disabled": false,
+      "input": "\u2003\u2000",
+      "session_id": "",
+      "trace": false,
+      "memory": true
+    },
+    "expected": {
+      "value": {
+        "content": "prose",
+        "agent_name": "reflector",
+        "status": "error",
+        "run_id": "run-1",
+        "turn_count": 0,
+        "agents_used": [],
+        "usage": [
+          0,
+          0,
+          0
+        ]
+      },
+      "calls": [
+        {
+          "agent": "a",
+          "input": "\u2003\u2000",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [],
+      "turns": [],
+      "persisted": 0,
+      "trace": null,
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.reflection.0022",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "a",
+      "model": "worker-model",
+      "temperature": null,
+      "max_reflections": 3,
+      "reflection_model": null,
+      "reflection_temperature": null,
+      "reflection_max_tokens": 400,
+      "verdict_mode": "system_one_classifier",
+      "threshold": 0.5,
+      "critique_prompt": "Reply PASS if it names the capital.",
+      "replies": [
+        {
+          "error": "breaker",
+          "content": "prose"
+        },
+        "\u0000\u2005\"Tt\udbd9\udf65\u1d30\u2006\u205fE",
+        "draft",
+        "",
+        null
+      ],
+      "llm_replies": [
+        {
+          "content": "PASS",
+          "usage": [
+            5,
+            1,
+            6
+          ]
+        },
+        "",
+        {
+          "content": "NEEDS IMPROVEMENT: more",
+          "usage": [
+            7,
+            3,
+            10
+          ]
+        },
+        "**PASS**",
+        "Passable"
+      ],
+      "pass_llm": true,
+      "s1": true,
+      "p": 0.95,
+      "disabled": false,
+      "input": "\n\u2029\ud86c\udc08\u00e9\u4f32\udb81\udcf6$",
+      "session_id": "sess-1",
+      "trace": false,
+      "memory": false
+    },
+    "expected": {
+      "value": {
+        "content": "prose",
+        "agent_name": "reflector",
+        "status": "error",
+        "run_id": "run-1",
+        "turn_count": 0,
+        "agents_used": [],
+        "usage": [
+          0,
+          0,
+          0
+        ]
+      },
+      "calls": [
+        {
+          "agent": "a",
+          "input": "\n\u2029\ud86c\udc08\u00e9\u4f32\udb81\udcf6$",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [],
+      "turns": [],
+      "persisted": 0,
+      "trace": null,
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.reflection.0023",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "a",
+      "model": "m2",
+      "temperature": 0.2,
+      "max_reflections": 0,
+      "reflection_model": "critic-model",
+      "reflection_temperature": null,
+      "reflection_max_tokens": 400,
+      "verdict_mode": "system_one_classifier",
+      "threshold": 0.5,
+      "critique_prompt": "",
+      "replies": [
+        null,
+        {
+          "raise": "worker down"
+        },
+        "\u4e2d\u00e9",
+        "",
+        "D\u2028SV\u5be8TO\uacb3\u2004\u3bae"
+      ],
+      "llm_replies": [
+        {
+          "content": "NEEDS IMPROVEMENT: more",
+          "usage": [
+            7,
+            3,
+            10
+          ]
+        },
+        "Passable",
+        null,
+        "Passable",
+        "**PASS**"
+      ],
+      "pass_llm": true,
+      "s1": true,
+      "p": 0.2,
+      "disabled": false,
+      "input": "k\u202f",
+      "session_id": "sess-1",
+      "trace": true,
+      "memory": true
+    },
+    "expected": {
+      "value": {
+        "content": null,
+        "agent_name": "reflector",
+        "status": "success",
+        "run_id": "run-1",
+        "turn_count": 1,
+        "agents_used": [],
+        "usage": [
+          3,
+          2,
+          5
+        ]
+      },
+      "calls": [
+        {
+          "agent": "a",
+          "input": "k\u202f",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [],
+      "turns": [
+        [
+          "sess-1",
+          "k\u202f",
+          "",
+          "mem"
+        ]
+      ],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "reflector",
+        "user_query": "k\u202f",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "reflector",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "reflector"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "a"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "a",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "a"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "k\u202f"
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.reflection.0024",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "c_3",
+      "model": "worker-model",
+      "temperature": null,
+      "max_reflections": 2,
+      "reflection_model": null,
+      "reflection_temperature": null,
+      "reflection_max_tokens": null,
+      "verdict_mode": "llm",
+      "threshold": 0.9,
+      "critique_prompt": null,
+      "replies": [
+        {
+          "raise": "worker down"
+        },
+        {
+          "raise": "worker down"
+        },
+        {
+          "error": "breaker",
+          "content": "prose"
+        },
+        null,
+        "draft"
+      ],
+      "llm_replies": [
+        null,
+        "Passable",
+        {
+          "content": "NEEDS IMPROVEMENT: more",
+          "usage": [
+            7,
+            3,
+            10
+          ]
+        },
+        "  \n",
+        {
+          "raise": "down"
+        }
+      ],
+      "pass_llm": false,
+      "s1": false,
+      "p": 0.6,
+      "disabled": false,
+      "input": "e\u001c\u684a\u8172\u000b\udbdb\uddf9!Z\u0149\u6a70,\u001c\u3000\u1476",
+      "session_id": "sess-1",
+      "trace": true,
+      "memory": false
+    },
+    "expected": {
+      "error": {
+        "error": "RuntimeError",
+        "message": "worker down"
+      },
+      "calls": [
+        {
+          "agent": "c_3",
+          "input": "e\u001c\u684a\u8172\u000b\udbdb\uddf9!Z\u0149\u6a70,\u001c\u3000\u1476",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [],
+      "turns": [],
+      "persisted": 0,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "reflector",
+        "user_query": "e\u001c\u684a\u8172\u000b\udbdb\uddf9!Z\u0149\u6a70,\u001c\u3000\u1476",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "reflector",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "reflector"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "c_3"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.reflection.0025",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "a",
+      "model": "m2",
+      "temperature": 0.7,
+      "max_reflections": 3,
+      "reflection_model": "critic-model",
+      "reflection_temperature": null,
+      "reflection_max_tokens": null,
+      "verdict_mode": "system_one_classifier",
+      "threshold": 0.5,
+      "critique_prompt": null,
+      "replies": [
+        "",
+        {
+          "raise": "worker down"
+        },
+        null,
+        {
+          "error": "breaker",
+          "content": "prose"
+        },
+        null
+      ],
+      "llm_replies": [
+        "**PASS**",
+        "**PASS**",
+        null,
+        "Passable",
+        {
+          "raise": "down"
+        }
+      ],
+      "pass_llm": true,
+      "s1": true,
+      "p": 0.95,
+      "disabled": false,
+      "input": "\u49f8!\uab70\uc677y\u9d4a\u00a0\u2028\ud883\udd4a.\u1680\udbd9\udf8f",
+      "session_id": "sess-1",
+      "trace": false,
+      "memory": true
+    },
+    "expected": {
+      "value": {
+        "content": "",
+        "agent_name": "reflector",
+        "status": "success",
+        "run_id": "run-1",
+        "turn_count": 1,
+        "agents_used": [],
+        "usage": [
+          3,
+          2,
+          5
+        ]
+      },
+      "calls": [
+        {
+          "agent": "a",
+          "input": "\u49f8!\uab70\uc677y\u9d4a\u00a0\u2028\ud883\udd4a.\u1680\udbd9\udf8f",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [],
+      "turns": [
+        [
+          "sess-1",
+          "\u49f8!\uab70\uc677y\u9d4a\u00a0\u2028\ud883\udd4a.\u1680\udbd9\udf8f",
+          "",
+          "mem"
+        ]
+      ],
+      "persisted": 0,
+      "trace": null,
+      "states": [
+        {
+          "request": "\u49f8!\uab70\uc677y\u9d4a\u00a0\u2028\ud883\udd4a.\u1680\udbd9\udf8f",
+          "draft": ""
+        }
+      ],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.reflection.0026",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "a",
+      "model": "m2",
+      "temperature": 0.7,
+      "max_reflections": 2,
+      "reflection_model": null,
+      "reflection_temperature": null,
+      "reflection_max_tokens": 400,
+      "verdict_mode": "system_one_classifier",
+      "threshold": 0.9,
+      "critique_prompt": null,
+      "replies": [
+        {
+          "raise": "worker down"
+        },
+        {
+          "error": "breaker",
+          "content": "prose"
+        },
+        "draft",
+        {
+          "error": "breaker",
+          "content": "prose"
+        },
+        "draft"
+      ],
+      "llm_replies": [
+        {
+          "content": "PASS",
+          "usage": [
+            5,
+            1,
+            6
+          ]
+        },
+        "Passable",
+        null,
+        {
+          "raise": "down"
+        },
+        {
+          "content": "PASS",
+          "usage": [
+            5,
+            1,
+            6
+          ]
+        }
+      ],
+      "pass_llm": false,
+      "s1": true,
+      "p": 0.2,
+      "disabled": false,
+      "input": "6\u8781\u200a\u1680",
+      "session_id": null,
+      "trace": false,
+      "memory": true
+    },
+    "expected": {
+      "error": {
+        "error": "RuntimeError",
+        "message": "worker down"
+      },
+      "calls": [
+        {
+          "agent": "a",
+          "input": "6\u8781\u200a\u1680",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [],
+      "turns": [],
+      "persisted": 0,
+      "trace": null,
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.reflection.0027",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "writer",
+      "model": "m2",
+      "temperature": null,
+      "max_reflections": 3,
+      "reflection_model": null,
+      "reflection_temperature": 0.9,
+      "reflection_max_tokens": 400,
+      "verdict_mode": "llm",
+      "threshold": 0.9,
+      "critique_prompt": null,
+      "replies": [
+        {
+          "raise": "worker down"
+        },
+        "draft",
+        {
+          "raise": "worker down"
+        },
+        "\u2007,Z\u3000\ud862\udc20",
+        null
+      ],
+      "llm_replies": [
+        "NEEDS IMPROVEMENT: 1",
+        {
+          "raise": "down"
+        },
+        "Passable",
+        {
+          "content": "NEEDS IMPROVEMENT: more",
+          "usage": [
+            7,
+            3,
+            10
+          ]
+        },
+        null
+      ],
+      "pass_llm": true,
+      "s1": false,
+      "p": 0.95,
+      "disabled": false,
+      "input": "\u0085\u0e43\ud85e\uddf1\udb9e\udfb8\u2003Q\u0000?)OxO\u2005",
+      "session_id": null,
+      "trace": true,
+      "memory": false
+    },
+    "expected": {
+      "error": {
+        "error": "RuntimeError",
+        "message": "worker down"
+      },
+      "calls": [
+        {
+          "agent": "writer",
+          "input": "\u0085\u0e43\ud85e\uddf1\udb9e\udfb8\u2003Q\u0000?)OxO\u2005",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [],
+      "turns": [],
+      "persisted": 0,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "reflector",
+        "user_query": "\u0085\u0e43\ud85e\uddf1\udb9e\udfb8\u2003Q\u0000?)OxO\u2005",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "reflector",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "reflector"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "writer"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.reflection.0028",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "b-2",
+      "model": "m2",
+      "temperature": 0.7,
+      "max_reflections": 1,
+      "reflection_model": null,
+      "reflection_temperature": null,
+      "reflection_max_tokens": 400,
+      "verdict_mode": "system_one_classifier",
+      "threshold": 0.5,
+      "critique_prompt": null,
+      "replies": [
+        null,
+        "",
+        "draft",
+        "",
+        ""
+      ],
+      "llm_replies": [
+        "**PASS**",
+        {
+          "content": "NEEDS IMPROVEMENT: more",
+          "usage": [
+            7,
+            3,
+            10
+          ]
+        },
+        null,
+        "",
+        null
+      ],
+      "pass_llm": true,
+      "s1": true,
+      "p": 0.2,
+      "disabled": false,
+      "input": "\u780d\u200a\u001cF\u2000d\u7f52\u9ac5#q\udbfd\udd14\r\u2002",
+      "session_id": null,
+      "trace": true,
+      "memory": false
+    },
+    "expected": {
+      "value": {
+        "content": null,
+        "agent_name": "reflector",
+        "status": "success",
+        "run_id": "run-1",
+        "turn_count": 1,
+        "agents_used": [],
+        "usage": [
+          3,
+          2,
+          5
+        ]
+      },
+      "calls": [
+        {
+          "agent": "b-2",
+          "input": "\u780d\u200a\u001cF\u2000d\u7f52\u9ac5#q\udbfd\udd14\r\u2002",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "The request:\n\u780d\u200a\u001cF\u2000d\u7f52\u9ac5#q\udbfd\udd14\r\u2002"
+            },
+            {
+              "role": "user",
+              "content": null
+            },
+            {
+              "role": "user",
+              "content": "Review the response above. Reply ONLY 'PASS' if it fully answers the request, or 'NEEDS IMPROVEMENT: <reason>' if not."
+            }
+          ],
+          "model": "m2",
+          "temperature": 0.7,
+          "max_tokens": 400,
+          "auto_session": false
+        }
+      ],
+      "turns": [],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "reflector",
+        "user_query": "\u780d\u200a\u001cF\u2000d\u7f52\u9ac5#q\udbfd\udd14\r\u2002",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "reflector",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "reflector"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "b-2"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "b-2",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "b-2"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\u780d\u200a\u001cF\u2000d\u7f52\u9ac5#q\udbfd\udd14\r\u2002"
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "states": [
+        {
+          "request": "\u780d\u200a\u001cF\u2000d\u7f52\u9ac5#q\udbfd\udd14\r\u2002",
+          "draft": ""
+        }
+      ],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.reflection.0029",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "c_3",
+      "model": "m2",
+      "temperature": 0.7,
+      "max_reflections": 3,
+      "reflection_model": null,
+      "reflection_temperature": 0.9,
+      "reflection_max_tokens": 400,
+      "verdict_mode": "system_one_classifier",
+      "threshold": 0.9,
+      "critique_prompt": null,
+      "replies": [
+        "",
+        {
+          "raise": "worker down"
+        },
+        null,
+        "draft",
+        {
+          "raise": "worker down"
+        }
+      ],
+      "llm_replies": [
+        null,
+        null,
+        "",
+        null,
+        "Passable"
+      ],
+      "pass_llm": true,
+      "s1": true,
+      "p": 0.95,
+      "disabled": false,
+      "input": "\ub229D\t\u2378O\u87c2lC%",
+      "session_id": null,
+      "trace": true,
+      "memory": false
+    },
+    "expected": {
+      "value": {
+        "content": "",
+        "agent_name": "reflector",
+        "status": "success",
+        "run_id": "run-1",
+        "turn_count": 1,
+        "agents_used": [],
+        "usage": [
+          3,
+          2,
+          5
+        ]
+      },
+      "calls": [
+        {
+          "agent": "c_3",
+          "input": "\ub229D\t\u2378O\u87c2lC%",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [],
+      "turns": [],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "reflector",
+        "user_query": "\ub229D\t\u2378O\u87c2lC%",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "reflector",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "reflector"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "c_3"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "c_3",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "c_3"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\ub229D\t\u2378O\u87c2lC%"
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "states": [
+        {
+          "request": "\ub229D\t\u2378O\u87c2lC%",
+          "draft": ""
+        }
+      ],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.reflection.0030",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "reviewer",
+      "model": "m2",
+      "temperature": null,
+      "max_reflections": 2,
+      "reflection_model": null,
+      "reflection_temperature": null,
+      "reflection_max_tokens": 400,
+      "verdict_mode": "llm",
+      "threshold": 0.5,
+      "critique_prompt": "Reply PASS if it names the capital.",
+      "replies": [
+        "",
+        {
+          "raise": "worker down"
+        },
+        "l\ud84e\udcc2\u200a\u88f0\u2996\udbee\udfbb\u2028\ud882\udd42\ud1beM",
+        {
+          "error": "breaker",
+          "content": "prose"
+        },
+        {
+          "raise": "worker down"
+        }
+      ],
+      "llm_replies": [
+        {
+          "raise": "down"
+        },
+        "  \n",
+        null,
+        null,
+        {
+          "raise": "down"
+        }
+      ],
+      "pass_llm": true,
+      "s1": false,
+      "p": null,
+      "disabled": false,
+      "input": "",
+      "session_id": "sess-1",
+      "trace": true,
+      "memory": false
+    },
+    "expected": {
+      "value": {
+        "content": "",
+        "agent_name": "reflector",
+        "status": "success",
+        "run_id": "run-1",
+        "turn_count": 1,
+        "agents_used": [],
+        "usage": [
+          3,
+          2,
+          5
+        ]
+      },
+      "calls": [
+        {
+          "agent": "reviewer",
+          "input": "",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": ""
+            },
+            {
+              "role": "user",
+              "content": "Reply PASS if it names the capital."
+            }
+          ],
+          "model": "m2",
+          "temperature": null,
+          "max_tokens": 400,
+          "auto_session": false
+        }
+      ],
+      "turns": [
+        [
+          "sess-1",
+          "",
+          "",
+          null
+        ]
+      ],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "reflector",
+        "user_query": "",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "reflector",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "reflector"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "reviewer"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "reviewer",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "reviewer"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": ""
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.reflection.0031",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "c_3",
+      "model": "m2",
+      "temperature": 0.7,
+      "max_reflections": 1,
+      "reflection_model": null,
+      "reflection_temperature": 0.9,
+      "reflection_max_tokens": null,
+      "verdict_mode": "llm",
+      "threshold": 0.9,
+      "critique_prompt": null,
+      "replies": [
+        "draft",
+        "draft",
+        {
+          "error": "breaker",
+          "content": "prose"
+        },
+        "",
+        {
+          "error": "breaker",
+          "content": "prose"
+        }
+      ],
+      "llm_replies": [
+        {
+          "raise": "down"
+        },
+        {
+          "content": "PASS",
+          "usage": [
+            5,
+            1,
+            6
+          ]
+        },
+        {
+          "content": "NEEDS IMPROVEMENT: more",
+          "usage": [
+            7,
+            3,
+            10
+          ]
+        },
+        {
+          "content": "PASS",
+          "usage": [
+            5,
+            1,
+            6
+          ]
+        },
+        "NEEDS IMPROVEMENT: \u200b\u7b55\ufb01\u200a4A\u91da"
+      ],
+      "pass_llm": true,
+      "s1": true,
+      "p": 0.2,
+      "disabled": false,
+      "input": "\u0000^",
+      "session_id": "sess-1",
+      "trace": true,
+      "memory": false
+    },
+    "expected": {
+      "value": {
+        "content": "draft",
+        "agent_name": "reflector",
+        "status": "success",
+        "run_id": "run-1",
+        "turn_count": 1,
+        "agents_used": [],
+        "usage": [
+          3,
+          2,
+          5
+        ]
+      },
+      "calls": [
+        {
+          "agent": "c_3",
+          "input": "\u0000^",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "The request:\n\u0000^"
+            },
+            {
+              "role": "user",
+              "content": "draft"
+            },
+            {
+              "role": "user",
+              "content": "Review the response above. Reply ONLY 'PASS' if it fully answers the request, or 'NEEDS IMPROVEMENT: <reason>' if not."
+            }
+          ],
+          "model": "m2",
+          "temperature": 0.9,
+          "max_tokens": 4096,
+          "auto_session": false
+        }
+      ],
+      "turns": [
+        [
+          "sess-1",
+          "\u0000^",
+          "draft",
+          null
+        ]
+      ],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "reflector",
+        "user_query": "\u0000^",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "reflector",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "reflector"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "c_3"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "c_3",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "c_3"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "draft",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\u0000^"
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.reflection.0032",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "c_3",
+      "model": "worker-model",
+      "temperature": null,
+      "max_reflections": 1,
+      "reflection_model": null,
+      "reflection_temperature": null,
+      "reflection_max_tokens": null,
+      "verdict_mode": "system_one_classifier",
+      "threshold": 0.9,
+      "critique_prompt": null,
+      "replies": [
+        {
+          "raise": "worker down"
+        },
+        {
+          "error": "breaker",
+          "content": "prose"
+        },
+        "\u00a0\t",
+        {
+          "raise": "worker down"
+        },
+        {
+          "error": "breaker",
+          "content": "prose"
+        }
+      ],
+      "llm_replies": [
+        "",
+        {
+          "content": "PASS",
+          "usage": [
+            5,
+            1,
+            6
+          ]
+        },
+        null,
+        {
+          "raise": "down"
+        },
+        {
+          "content": "PASS",
+          "usage": [
+            5,
+            1,
+            6
+          ]
+        }
+      ],
+      "pass_llm": true,
+      "s1": true,
+      "p": null,
+      "disabled": true,
+      "input": "\u200b;\u2029\u1680\ufb01\udb8c\udf30{\\\u001b",
+      "session_id": "",
+      "trace": true,
+      "memory": false
+    },
+    "expected": {
+      "error": {
+        "error": "RuntimeError",
+        "message": "worker down"
+      },
+      "calls": [
+        {
+          "agent": "c_3",
+          "input": "\u200b;\u2029\u1680\ufb01\udb8c\udf30{\\\u001b",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [],
+      "turns": [],
+      "persisted": 0,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "reflector",
+        "user_query": "\u200b;\u2029\u1680\ufb01\udb8c\udf30{\\\u001b",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "reflector",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "reflector"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "c_3"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.reflection.0033",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "writer",
+      "model": "worker-model",
+      "temperature": 0.2,
+      "max_reflections": 0,
+      "reflection_model": null,
+      "reflection_temperature": null,
+      "reflection_max_tokens": 400,
+      "verdict_mode": "system_one_classifier",
+      "threshold": 0.5,
+      "critique_prompt": "",
+      "replies": [
+        "",
+        null,
+        {
+          "raise": "worker down"
+        },
+        {
+          "error": "breaker",
+          "content": "prose"
+        },
+        "R\u2028\u60fa\ue17f\u507dJ9dt\u890f"
+      ],
+      "llm_replies": [
+        {
+          "content": "PASS",
+          "usage": [
+            5,
+            1,
+            6
+          ]
+        },
+        "",
+        null,
+        "Passable",
+        "Passable"
+      ],
+      "pass_llm": true,
+      "s1": true,
+      "p": 0.95,
+      "disabled": true,
+      "input": "\ud81e\udf80K\u0085\u2005\ud886\udce4\ua3a2\udb81\udc40T\ufb01\ucb27d\u2ced",
+      "session_id": "sess-1",
+      "trace": true,
+      "memory": false
+    },
+    "expected": {
+      "value": {
+        "content": "",
+        "agent_name": "reflector",
+        "status": "success",
+        "run_id": "run-1",
+        "turn_count": 1,
+        "agents_used": [],
+        "usage": [
+          3,
+          2,
+          5
+        ]
+      },
+      "calls": [
+        {
+          "agent": "writer",
+          "input": "\ud81e\udf80K\u0085\u2005\ud886\udce4\ua3a2\udb81\udc40T\ufb01\ucb27d\u2ced",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [],
+      "turns": [
+        [
+          "sess-1",
+          "\ud81e\udf80K\u0085\u2005\ud886\udce4\ua3a2\udb81\udc40T\ufb01\ucb27d\u2ced",
+          "",
+          null
+        ]
+      ],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "reflector",
+        "user_query": "\ud81e\udf80K\u0085\u2005\ud886\udce4\ua3a2\udb81\udc40T\ufb01\ucb27d\u2ced",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "reflector",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "reflector"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "writer"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "writer",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "writer"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\ud81e\udf80K\u0085\u2005\ud886\udce4\ua3a2\udb81\udc40T\ufb01\ucb27d\u2ced"
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.reflection.0034",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "a",
+      "model": "m2",
+      "temperature": 0.7,
+      "max_reflections": 0,
+      "reflection_model": null,
+      "reflection_temperature": 0.9,
+      "reflection_max_tokens": null,
+      "verdict_mode": "llm",
+      "threshold": 0.9,
+      "critique_prompt": null,
+      "replies": [
+        {
+          "raise": "worker down"
+        },
+        "draft",
+        {
+          "raise": "worker down"
+        },
+        "draft",
+        "\u552a=\u9845"
+      ],
+      "llm_replies": [
+        {
+          "content": "PASS",
+          "usage": [
+            5,
+            1,
+            6
+          ]
+        },
+        {
+          "content": "NEEDS IMPROVEMENT: more",
+          "usage": [
+            7,
+            3,
+            10
+          ]
+        },
+        "NEEDS IMPROVEMENT: \uc84f\u2004c\u0d6fK\u52eb\u2029\r",
+        {
+          "content": "NEEDS IMPROVEMENT: more",
+          "usage": [
+            7,
+            3,
+            10
+          ]
+        },
+        "**PASS**"
+      ],
+      "pass_llm": true,
+      "s1": false,
+      "p": 0.95,
+      "disabled": false,
+      "input": "",
+      "session_id": "",
+      "trace": true,
+      "memory": false
+    },
+    "expected": {
+      "error": {
+        "error": "RuntimeError",
+        "message": "worker down"
+      },
+      "calls": [
+        {
+          "agent": "a",
+          "input": "",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [],
+      "turns": [],
+      "persisted": 0,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "reflector",
+        "user_query": "",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "reflector",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "reflector"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "a"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.reflection.0035",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "c_3",
+      "model": "worker-model",
+      "temperature": null,
+      "max_reflections": 2,
+      "reflection_model": "critic-model",
+      "reflection_temperature": 0.9,
+      "reflection_max_tokens": null,
+      "verdict_mode": "llm",
+      "threshold": 0.9,
+      "critique_prompt": null,
+      "replies": [
+        "\udb88\ude89\uaec6\ub954i\u2002n\ue019\u854c",
+        "draft",
+        "draft",
+        "draft",
+        ""
+      ],
+      "llm_replies": [
+        "PASS",
+        {
+          "content": "PASS",
+          "usage": [
+            5,
+            1,
+            6
+          ]
+        },
+        {
+          "raise": "down"
+        },
+        "NEEDS IMPROVEMENT: \ud81f\udc98\u3000\ud874\udc3b\u200b\u001e",
+        {
+          "raise": "down"
+        }
+      ],
+      "pass_llm": true,
+      "s1": true,
+      "p": null,
+      "disabled": true,
+      "input": "",
+      "session_id": "",
+      "trace": true,
+      "memory": false
+    },
+    "expected": {
+      "value": {
+        "content": "\udb88\ude89\uaec6\ub954i\u2002n\ue019\u854c",
+        "agent_name": "reflector",
+        "status": "success",
+        "run_id": "run-1",
+        "turn_count": 1,
+        "agents_used": [],
+        "usage": [
+          3,
+          2,
+          5
+        ]
+      },
+      "calls": [
+        {
+          "agent": "c_3",
+          "input": "",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "\udb88\ude89\uaec6\ub954i\u2002n\ue019\u854c"
+            },
+            {
+              "role": "user",
+              "content": "Review the response above. Reply ONLY 'PASS' if it fully answers the request, or 'NEEDS IMPROVEMENT: <reason>' if not."
+            }
+          ],
+          "model": "critic-model",
+          "temperature": 0.9,
+          "max_tokens": 4096,
+          "auto_session": false
+        }
+      ],
+      "turns": [],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "reflector",
+        "user_query": "",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "reflector",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "reflector"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "c_3"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "c_3",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "c_3"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "\udb88\ude89\uaec6\ub954i\u2002n\ue019\u854c",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": ""
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.reflection.0036",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "reviewer",
+      "model": "worker-model",
+      "temperature": null,
+      "max_reflections": 2,
+      "reflection_model": "critic-model",
+      "reflection_temperature": 0.9,
+      "reflection_max_tokens": 400,
+      "verdict_mode": "llm",
+      "threshold": 0.5,
+      "critique_prompt": "Reply PASS if it names the capital.",
+      "replies": [
+        {
+          "raise": "worker down"
+        },
+        "",
+        {
+          "raise": "worker down"
+        },
+        "",
+        "draft"
+      ],
+      "llm_replies": [
+        "PASS",
+        {
+          "raise": "down"
+        },
+        "PASS",
+        "**PASS**",
+        "NEEDS IMPROVEMENT: P"
+      ],
+      "pass_llm": true,
+      "s1": false,
+      "p": 0.95,
+      "disabled": false,
+      "input": "y,\u95034]\udba7\udde0\u5862n",
+      "session_id": null,
+      "trace": true,
+      "memory": false
+    },
+    "expected": {
+      "error": {
+        "error": "RuntimeError",
+        "message": "worker down"
+      },
+      "calls": [
+        {
+          "agent": "reviewer",
+          "input": "y,\u95034]\udba7\udde0\u5862n",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [],
+      "turns": [],
+      "persisted": 0,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "reflector",
+        "user_query": "y,\u95034]\udba7\udde0\u5862n",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "reflector",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "reflector"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "reviewer"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.reflection.0037",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "writer",
+      "model": "m2",
+      "temperature": null,
+      "max_reflections": 3,
+      "reflection_model": "critic-model",
+      "reflection_temperature": null,
+      "reflection_max_tokens": null,
+      "verdict_mode": "system_one_classifier",
+      "threshold": 0.9,
+      "critique_prompt": null,
+      "replies": [
+        "draft",
+        "draft",
+        null,
+        "\u00c5\u0833k\u0e54",
+        null
+      ],
+      "llm_replies": [
+        "",
+        {
+          "content": "NEEDS IMPROVEMENT: more",
+          "usage": [
+            7,
+            3,
+            10
+          ]
+        },
+        "NEEDS IMPROVEMENT: \u0130\u2028\u2029\u5a31\u00a0h",
+        {
+          "raise": "down"
+        },
+        {
+          "content": "NEEDS IMPROVEMENT: more",
+          "usage": [
+            7,
+            3,
+            10
+          ]
+        }
+      ],
+      "pass_llm": true,
+      "s1": true,
+      "p": 0.2,
+      "disabled": true,
+      "input": "E\ud871\udf40c",
+      "session_id": null,
+      "trace": true,
+      "memory": false
+    },
+    "expected": {
+      "value": {
+        "content": "draft",
+        "agent_name": "reflector",
+        "status": "success",
+        "run_id": "run-1",
+        "turn_count": 1,
+        "agents_used": [],
+        "usage": [
+          3,
+          2,
+          5
+        ]
+      },
+      "calls": [
+        {
+          "agent": "writer",
+          "input": "E\ud871\udf40c",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "The request:\nE\ud871\udf40c"
+            },
+            {
+              "role": "user",
+              "content": "draft"
+            },
+            {
+              "role": "user",
+              "content": "Review the response above. Reply ONLY 'PASS' if it fully answers the request, or 'NEEDS IMPROVEMENT: <reason>' if not."
+            }
+          ],
+          "model": "critic-model",
+          "temperature": null,
+          "max_tokens": 4096,
+          "auto_session": false
+        }
+      ],
+      "turns": [],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "reflector",
+        "user_query": "E\ud871\udf40c",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "reflector",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "reflector"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "writer"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "writer",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "writer"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "draft",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "E\ud871\udf40c"
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.reflection.0038",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "writer",
+      "model": "worker-model",
+      "temperature": 0.2,
+      "max_reflections": 3,
+      "reflection_model": "critic-model",
+      "reflection_temperature": 0.9,
+      "reflection_max_tokens": null,
+      "verdict_mode": "system_one_classifier",
+      "threshold": 0.9,
+      "critique_prompt": null,
+      "replies": [
+        {
+          "raise": "worker down"
+        },
+        {
+          "error": "breaker",
+          "content": "prose"
+        },
+        {
+          "error": "breaker",
+          "content": "prose"
+        },
+        "s\u0000\udb8c\ude9f\ud801\udc00",
+        ""
+      ],
+      "llm_replies": [
+        "  \n",
+        {
+          "content": "PASS",
+          "usage": [
+            5,
+            1,
+            6
+          ]
+        },
+        "**PASS**",
+        "Passable",
+        {
+          "raise": "down"
+        }
+      ],
+      "pass_llm": true,
+      "s1": true,
+      "p": 0.2,
+      "disabled": false,
+      "input": "\u7248\udba6\udf59\u2006\u5068\\\u3000\u43375\ud84d\ude5a\"\u4e2d\udb87\udfddJ",
+      "session_id": "",
+      "trace": true,
+      "memory": false
+    },
+    "expected": {
+      "error": {
+        "error": "RuntimeError",
+        "message": "worker down"
+      },
+      "calls": [
+        {
+          "agent": "writer",
+          "input": "\u7248\udba6\udf59\u2006\u5068\\\u3000\u43375\ud84d\ude5a\"\u4e2d\udb87\udfddJ",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [],
+      "turns": [],
+      "persisted": 0,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "reflector",
+        "user_query": "\u7248\udba6\udf59\u2006\u5068\\\u3000\u43375\ud84d\ude5a\"\u4e2d\udb87\udfddJ",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "reflector",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "reflector"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "writer"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.reflection.0039",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "a",
+      "model": "m2",
+      "temperature": 0.2,
+      "max_reflections": 1,
+      "reflection_model": null,
+      "reflection_temperature": null,
+      "reflection_max_tokens": 400,
+      "verdict_mode": "llm",
+      "threshold": 0.5,
+      "critique_prompt": "Reply PASS if it names the capital.",
+      "replies": [
+        "draft",
+        "draft",
+        null,
+        null,
+        "\u670b\u09f53"
+      ],
+      "llm_replies": [
+        "",
+        "Passable",
+        "  \n",
+        {
+          "content": "PASS",
+          "usage": [
+            5,
+            1,
+            6
+          ]
+        },
+        "Passable"
+      ],
+      "pass_llm": true,
+      "s1": false,
+      "p": null,
+      "disabled": false,
+      "input": "3\u2007\u1e9e\ud881\udd58\u1680\t\u8d6a\u55e4\udbfd\udf15p\u9aed\u2722\ud820\udf44\u3000\u07dc",
+      "session_id": null,
+      "trace": true,
+      "memory": true
+    },
+    "expected": {
+      "value": {
+        "content": "draft",
+        "agent_name": "reflector",
+        "status": "success",
+        "run_id": "run-1",
+        "turn_count": 1,
+        "agents_used": [],
+        "usage": [
+          3,
+          2,
+          5
+        ]
+      },
+      "calls": [
+        {
+          "agent": "a",
+          "input": "3\u2007\u1e9e\ud881\udd58\u1680\t\u8d6a\u55e4\udbfd\udf15p\u9aed\u2722\ud820\udf44\u3000\u07dc",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "The request:\n3\u2007\u1e9e\ud881\udd58\u1680\t\u8d6a\u55e4\udbfd\udf15p\u9aed\u2722\ud820\udf44\u3000\u07dc"
+            },
+            {
+              "role": "user",
+              "content": "draft"
+            },
+            {
+              "role": "user",
+              "content": "Reply PASS if it names the capital."
+            }
+          ],
+          "model": "m2",
+          "temperature": 0.2,
+          "max_tokens": 400,
+          "auto_session": false
+        }
+      ],
+      "turns": [],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "reflector",
+        "user_query": "3\u2007\u1e9e\ud881\udd58\u1680\t\u8d6a\u55e4\udbfd\udf15p\u9aed\u2722\ud820\udf44\u3000\u07dc",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "reflector",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "reflector"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "a"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "a",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "a"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "draft",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "3\u2007\u1e9e\ud881\udd58\u1680\t\u8d6a\u55e4\udbfd\udf15p\u9aed\u2722\ud820\udf44\u3000\u07dc"
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  }
+]

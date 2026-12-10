@@ -1,0 +1,101 @@
+{
+  "schema": "continuum-cassette/1",
+  "recorded_with": {
+    "sdk": "python",
+    "version": "2.1.0",
+    "at": "2026-12-10T07:27:50.162667+00:00",
+    "synthetic": true,
+    "note": "synthetic, re-record in nightly"
+  },
+  "interactions": [
+    {
+      "provider": "anthropic",
+      "request": {
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "max_tokens": 4096,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Reply with one word"
+            }
+          ],
+          "model": "claude-haiku-4-5",
+          "system": "🙂"
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "msg_44b6c2a81d09e133",
+          "type": "message",
+          "role": "assistant",
+          "model": "claude-haiku-4-5",
+          "content": [
+            {
+              "type": "text",
+              "text": "4"
+            }
+          ],
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "usage": {
+            "input_tokens": 349,
+            "output_tokens": 59
+          }
+        },
+        "sse": null
+      }
+    }
+  ],
+  "call": {
+    "provider": "anthropic",
+    "provider_options": {},
+    "kind": "acomplete",
+    "messages": [
+      {
+        "role": "system",
+        "content": "🙂"
+      },
+      {
+        "role": "user",
+        "content": "Reply with one word"
+      }
+    ],
+    "config": {
+      "model": "anthropic/claude-haiku-4-5",
+      "temperature": null,
+      "max_tokens": null
+    },
+    "tools": null,
+    "tool_choice": null,
+    "expected": {
+      "id": "msg_44b6c2a81d09e133",
+      "model": "anthropic/claude-haiku-4-5",
+      "content": "4",
+      "role": "assistant",
+      "tool_calls": null,
+      "function_call": null,
+      "usage": {
+        "prompt_tokens": 349,
+        "completion_tokens": 59,
+        "total_tokens": 408
+      },
+      "finish_reason": "stop"
+    }
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "name": "@continuum/connectors",
+  "version": "0.0.0",
+  "description": "Continuum connectors: one interface (enabled, configured, mode, connect, aping, describe) and a registry for Redis, the vector store, Temporal and Langfuse.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shyftlabs/continuum-ts.git",
+    "directory": "packages/connectors"
+  },
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22.12"
+  },
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./redis": {
+      "import": {
+        "types": "./dist/redis.d.ts",
+        "default": "./dist/redis.js"
+      },
+      "require": {
+        "types": "./dist/redis.d.cts",
+        "default": "./dist/redis.cjs"
+      }
+    },
+    "./vector-store": {
+      "import": {
+        "types": "./dist/vector-store.d.ts",
+        "default": "./dist/vector-store.js"
+      },
+      "require": {
+        "types": "./dist/vector-store.d.cts",
+        "default": "./dist/vector-store.cjs"
+      }
+    },
+    "./temporal": {
+      "import": {
+        "types": "./dist/temporal.d.ts",
+        "default": "./dist/temporal.js"
+      },
+      "require": {
+        "types": "./dist/temporal.d.cts",
+        "default": "./dist/temporal.cjs"
+      }
+    },
+    "./langfuse": {
+      "import": {
+        "types": "./dist/langfuse.d.ts",
+        "default": "./dist/langfuse.js"
+      },
+      "require": {
+        "types": "./dist/langfuse.d.cts",
+        "default": "./dist/langfuse.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "typesVersions": {
+    "*": {
+      "redis": [
+        "./dist/redis.d.cts"
+      ],
+      "vector-store": [
+        "./dist/vector-store.d.cts"
+      ],
+      "temporal": [
+        "./dist/temporal.d.cts"
+      ],
+      "langfuse": [
+        "./dist/langfuse.d.cts"
+      ]
+    }
+  },
+  "files": [
+    "dist",
+    "assets",
+    "LICENSE",
+    "NOTICE",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --project unit --dir test"
+  },
+  "dependencies": {
+    "@continuum/core": "workspace:*",
+    "@continuum/observability": "workspace:*",
+    "@continuum/session": "workspace:*",
+    "@continuum/temporal": "workspace:*"
+  },
+  "peerDependencies": {
+    "@qdrant/js-client-rest": ">=1.9.0",
+    "@temporalio/client": ">=1.11.0",
+    "ioredis": ">=5.0.0",
+    "langfuse": ">=3.38.0 <4"
+  },
+  "peerDependenciesMeta": {
+    "@qdrant/js-client-rest": {
+      "optional": true
+    },
+    "@temporalio/client": {
+      "optional": true
+    },
+    "@zilliz/milvus2-sdk-node": {
+      "optional": true
+    },
+    "ioredis": {
+      "optional": true
+    },
+    "langfuse": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@qdrant/js-client-rest": "1.20.0",
+    "@temporalio/client": "1.26.0",
+    "fast-check": "4.11.0",
+    "ioredis": "5.11.1",
+    "langfuse": "3.39.2"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

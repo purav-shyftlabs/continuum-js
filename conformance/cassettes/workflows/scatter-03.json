@@ -1,0 +1,304 @@
+{
+  "schema": "continuum-cassette/1",
+  "recorded_with": {
+    "sdk": "python",
+    "version": "2.1.0",
+    "at": "2026-12-10T18:57:42.130519+00:00",
+    "synthetic": true,
+    "note": "synthetic, re-record in nightly"
+  },
+  "interactions": [
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Split this task into exactly 3 short sub-tasks, one per agent.\n\nTask: gamma beta hello café menu\n\nAgents: w0-b, w1-c, w2-a\n\nRules:\n- Each sub-task is a single sentence\n- No overlap — each covers a distinct item or aspect\n- Return ONLY a JSON array of 3 strings\n\nExample: [\"Sub-task 1\", \"Sub-task 2\", \"Sub-task 3\"]"
+            }
+          ],
+          "max_tokens": 1200,
+          "temperature": 0.2
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wf2bc50087",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "[\"42 hello\", \"café\", \"alpha\"]",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 11,
+            "completion_tokens": 5,
+            "total_tokens": 16
+          }
+        },
+        "sse": null
+      }
+    },
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "system",
+              "content": "café café 42 🙂"
+            },
+            {
+              "role": "user",
+              "content": "42 hello"
+            }
+          ],
+          "temperature": 0.7
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wf56548d90",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "gamma back\\slash café q\"uote back\\slash gamma alpha café back\\slash",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 14,
+            "completion_tokens": 5,
+            "total_tokens": 19
+          }
+        },
+        "sse": null
+      }
+    },
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "system",
+              "content": "alpha"
+            },
+            {
+              "role": "user",
+              "content": "café"
+            }
+          ],
+          "temperature": 0.7
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wf3f5878f8",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "naïve x 42",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 13,
+            "completion_tokens": 5,
+            "total_tokens": 18
+          }
+        },
+        "sse": null
+      }
+    },
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "system",
+              "content": "back\\slash"
+            },
+            {
+              "role": "user",
+              "content": "alpha"
+            }
+          ],
+          "temperature": 0.7
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wf6e336835",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "42 beta hello 42",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 12,
+            "completion_tokens": 5,
+            "total_tokens": 17
+          }
+        },
+        "sse": null
+      }
+    }
+  ],
+  "call": {
+    "name": "scatter-03",
+    "pattern": "scatter",
+    "base": "scatter",
+    "input": "gamma beta hello café menu",
+    "agents": [
+      {
+        "name": "w0-b",
+        "instructions": "café café 42 🙂"
+      },
+      {
+        "name": "w1-c",
+        "instructions": "alpha"
+      },
+      {
+        "name": "w2-a",
+        "instructions": "back\\slash"
+      }
+    ],
+    "merge": "structured",
+    "pass_full_history": false,
+    "max_iterations": 2,
+    "max_reflections": 1,
+    "summarise": true,
+    "truncate_chars": null,
+    "replanning": true,
+    "max_steps": 2,
+    "fork_pick": 0.5382276578256319,
+    "fork_edit": "back\\slash beta gamma",
+    "seed": "20261211:scatter:3",
+    "expected": {
+      "response": {
+        "content": "{\n  \"w0-b\": \"gamma back\\\\slash caf\\u00e9 q\\\"uote back\\\\slash gamma alpha caf\\u00e9 back\\\\slash\",\n  \"w1-c\": \"na\\u00efve x 42\",\n  \"w2-a\": \"42 beta hello 42\"\n}",
+        "status": "success",
+        "error": null,
+        "turn_count": 0,
+        "agent_name": "wf-scatter",
+        "agents_used": [
+          "w0-b",
+          "w1-c",
+          "w2-a"
+        ],
+        "usage": [
+          39,
+          15,
+          54
+        ],
+        "trace": "{\"completed_at\": \"<ts>\", \"created_at\": \"<ts>\", \"edit\": null, \"final_response\": \"{\\n  \\\"w0-b\\\": \\\"gamma back\\\\\\\\slash caf\\\\u00e9 q\\\\\\\"uote back\\\\\\\\slash gamma alpha caf\\\\u00e9 back\\\\\\\\slash\\\",\\n  \\\"w1-c\\\": \\\"na\\\\u00efve x 42\\\",\\n  \\\"w2-a\\\": \\\"42 beta hello 42\\\"\\n}\", \"forked_from_step\": null, \"handoff_chain\": [], \"metrics\": {\"agents\": [\"w0-b\", \"w1-c\", \"w2-a\", \"wf-scatter\"], \"error_count\": 0, \"step_count\": 8, \"total_latency_ms\": 0, \"total_tokens\": 54, \"turn_count\": 1}, \"parent_run_id\": null, \"root_agent\": \"wf-scatter\", \"run_id\": \"<id>\", \"schema_version\": 2, \"status\": \"success\", \"steps\": [{\"agent_name\": \"wf-scatter\", \"agent_stack\": [\"wf-scatter\"], \"completion_tokens\": 0, \"data_labels\": [], \"decision\": {\"label\": \"w0-b\", \"stage\": 0}, \"error\": null, \"input\": null, \"kind\": \"workflow_step\", \"latency_ms\": 0, \"messages_snapshot\": null, \"output\": null, \"parent_id\": null, \"prompt_tokens\": 0, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s1\", \"total_tokens\": 0, \"turn\": 0}, {\"agent_name\": \"w0-b\", \"agent_stack\": [\"wf-scatter\", \"w0-b\"], \"completion_tokens\": 5, \"data_labels\": [], \"decision\": \"final_answer\", \"error\": null, \"input\": null, \"kind\": \"llm_call\", \"latency_ms\": 0, \"messages_snapshot\": [{\"content\": \"café café 42 🙂\", \"role\": \"system\"}, {\"content\": \"42 hello\", \"role\": \"user\"}], \"output\": \"gamma back\\\\slash café q\\\"uote back\\\\slash gamma alpha café back\\\\slash\", \"parent_id\": null, \"prompt_tokens\": 14, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s2\", \"total_tokens\": 19, \"turn\": 1}, {\"agent_name\": \"wf-scatter\", \"agent_stack\": [\"wf-scatter\"], \"completion_tokens\": 0, \"data_labels\": [], \"decision\": {\"label\": \"w1-c\", \"stage\": 1}, \"error\": null, \"input\": null, \"kind\": \"workflow_step\", \"latency_ms\": 0, \"messages_snapshot\": null, \"output\": null, \"parent_id\": null, \"prompt_tokens\": 0, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s3\", \"total_tokens\": 0, \"turn\": 0}, {\"agent_name\": \"w1-c\", \"agent_stack\": [\"wf-scatter\", \"w1-c\"], \"completion_tokens\": 5, \"data_labels\": [], \"decision\": \"final_answer\", \"error\": null, \"input\": null, \"kind\": \"llm_call\", \"latency_ms\": 0, \"messages_snapshot\": [{\"content\": \"alpha\", \"role\": \"system\"}, {\"content\": \"café\", \"role\": \"user\"}], \"output\": \"naïve x 42\", \"parent_id\": null, \"prompt_tokens\": 13, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s4\", \"total_tokens\": 18, \"turn\": 1}, {\"agent_name\": \"wf-scatter\", \"agent_stack\": [\"wf-scatter\"], \"completion_tokens\": 0, \"data_labels\": [], \"decision\": {\"label\": \"w2-a\", \"stage\": 2}, \"error\": null, \"input\": null, \"kind\": \"workflow_step\", \"latency_ms\": 0, \"messages_snapshot\": null, \"output\": null, \"parent_id\": null, \"prompt_tokens\": 0, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s5\", \"total_tokens\": 0, \"turn\": 0}, {\"agent_name\": \"w2-a\", \"agent_stack\": [\"wf-scatter\", \"w2-a\"], \"completion_tokens\": 5, \"data_labels\": [], \"decision\": \"final_answer\", \"error\": null, \"input\": null, \"kind\": \"llm_call\", \"latency_ms\": 0, \"messages_snapshot\": [{\"content\": \"back\\\\slash\", \"role\": \"system\"}, {\"content\": \"alpha\", \"role\": \"user\"}], \"output\": \"42 beta hello 42\", \"parent_id\": null, \"prompt_tokens\": 12, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s6\", \"total_tokens\": 17, \"turn\": 1}, {\"agent_name\": \"wf-scatter\", \"agent_stack\": [\"wf-scatter\"], \"completion_tokens\": 0, \"data_labels\": [], \"decision\": {\"label\": \"gather\", \"stage\": 3}, \"error\": null, \"input\": null, \"kind\": \"workflow_step\", \"latency_ms\": 0, \"messages_snapshot\": null, \"output\": null, \"parent_id\": null, \"prompt_tokens\": 0, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s7\", \"total_tokens\": 0, \"turn\": 0}, {\"agent_name\": \"wf-scatter\", \"agent_stack\": [\"wf-scatter\"], \"completion_tokens\": 0, \"data_labels\": [], \"decision\": {\"merge_strategy\": \"structured\"}, \"error\": null, \"input\": null, \"kind\": \"llm_call\", \"latency_ms\": 0, \"messages_snapshot\": null, \"output\": \"{\\n  \\\"w0-b\\\": \\\"gamma back\\\\\\\\slash caf\\\\u00e9 q\\\\\\\"uote back\\\\\\\\slash gamma alpha caf\\\\u00e9 back\\\\\\\\slash\\\",\\n  \\\"w1-c\\\": \\\"na\\\\u00efve x 42\\\",\\n  \\\"w2-a\\\": \\\"42 beta hello 42\\\"\\n}\", \"parent_id\": null, \"prompt_tokens\": 0, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s8\", \"total_tokens\": 0, \"turn\": 0}], \"user_query\": \"gamma beta hello café menu\"}"
+      }
+    }
+  }
+}

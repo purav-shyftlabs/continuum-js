@@ -1,0 +1,30 @@
+# Changelog
+
+All notable changes to Continuum for TypeScript are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and Continuum adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+Entries come from changesets (`pnpm changeset`). Each changeset summary starts with a section tag
+(`[Security]`, `[Added]`, `[Changed]`, `[Fixed]`, `[Deprecated]`, `[Removed]`, `[Known limits]`), and the
+release groups them here under `## [x.y.z] — YYYY-MM-DD`. Breaking entries carry the `BREAKING:` prefix.
+Per-package changelogs live in each package's `CHANGELOG.md`.
+
+History before the TS port: see the Python
+[CHANGELOG](https://github.com/shyftlabs/continuum/blob/main/CHANGELOG.md) (0.2.0 → 2.1.0). This
+changelog starts with the port of Python Continuum 2.1.0.
+
+## [Unreleased]
+
+### Added
+- Monorepo skeleton: pnpm workspace, strict TypeScript, Biome, tsup (ESM + CJS), Vitest, changesets
+  (pre mode `alpha`), typedoc, and an empty `@continuum/core` package.
+- Port of Python Continuum 2.1.0, wire-compatible with it: `@continuum/core`, `runtime`, `llm`,
+  `llm-openai`, `llm-anthropic`, `headroom`, `memory`, `memory-mem0`, `session`, `session-redis`,
+  `observability`, `trace`, `tools`, `connectors`, `system-one`, `temporal`, `agent`, `cli`,
+  `evaluation`, and the umbrella `@continuum/continuum`.
+- Docs: root README, `docs/` index, developer guide, installation, core, features and versioning pages.
+
+### Known limits
+- The Laya System One backends (`laya:`, `laya-mlx:`) and Headroom's in-process mode are not ported.
+- RAGAS has no JS port: `RagasEvaluator` maps its metrics to deepeval metrics, so scores differ.

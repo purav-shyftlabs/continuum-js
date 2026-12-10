@@ -1,0 +1,119 @@
+{
+  "schema": "continuum-cassette/1",
+  "recorded_with": {
+    "sdk": "python",
+    "version": "2.1.0",
+    "at": "2026-12-10T07:27:50.233454+00:00",
+    "synthetic": true,
+    "note": "synthetic, re-record in nightly"
+  },
+  "interactions": [
+    {
+      "provider": "gemini",
+      "request": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gemini-2.5-pro",
+          "stream": true,
+          "messages": [
+            {
+              "role": "system",
+              "content": "Reply with one word"
+            },
+            {
+              "role": "user",
+              "content": "café ☕ naïve"
+            }
+          ],
+          "temperature": 0.0
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream"
+        },
+        "body": null,
+        "sse": [
+          "data: {\"id\": \"chatcmpl-f178d631240c2ddb\", \"object\": \"chat.completion.chunk\", \"created\": 1765039273, \"model\": \"gemini-2.5-pro\", \"choices\": [{\"index\": 0, \"delta\": {\"role\": \"assistant\", \"content\": \"\"}, \"logprobs\": null, \"finish_reason\": null}]}",
+          "data: {\"id\": \"chatcmpl-f178d631240c2ddb\", \"object\": \"chat.completion.chunk\", \"created\": 1765039273, \"model\": \"gemini-2.5-pro\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \"alpha \"}, \"logprobs\": null, \"finish_reason\": null}]}",
+          "data: {\"id\": \"chatcmpl-f178d631240c2ddb\", \"object\": \"chat.completion.chunk\", \"created\": 1765039273, \"model\": \"gemini-2.5-pro\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \"x na\\u00efve caf\\u00e9 be\"}, \"logprobs\": null, \"finish_reason\": null}]}",
+          "data: {\"id\": \"chatcmpl-f178d631240c2ddb\", \"object\": \"chat.completion.chunk\", \"created\": 1765039273, \"model\": \"gemini-2.5-pro\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \"ta delta x hello\"}, \"logprobs\": null, \"finish_reason\": null}]}",
+          "data: {\"id\": \"chatcmpl-f178d631240c2ddb\", \"object\": \"chat.completion.chunk\", \"created\": 1765039273, \"model\": \"gemini-2.5-pro\", \"choices\": [{\"index\": 0, \"delta\": {}, \"logprobs\": null, \"finish_reason\": \"stop\"}]}",
+          "data: [DONE]"
+        ]
+      }
+    }
+  ],
+  "call": {
+    "provider": "gemini",
+    "provider_options": {},
+    "kind": "astream",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Reply with one word"
+      },
+      {
+        "role": "user",
+        "content": "café ☕ naïve"
+      }
+    ],
+    "config": {
+      "model": "gemini/gemini-2.5-pro",
+      "temperature": 0.0,
+      "max_tokens": null
+    },
+    "tools": null,
+    "tool_choice": null,
+    "expected": [
+      {
+        "id": "chatcmpl-f178d631240c2ddb",
+        "model": "gemini-2.5-pro",
+        "content": "alpha ",
+        "role": null,
+        "tool_calls": null,
+        "finish_reason": null,
+        "is_finished": false
+      },
+      {
+        "id": "chatcmpl-f178d631240c2ddb",
+        "model": "gemini-2.5-pro",
+        "content": "x naïve café be",
+        "role": null,
+        "tool_calls": null,
+        "finish_reason": null,
+        "is_finished": false
+      },
+      {
+        "id": "chatcmpl-f178d631240c2ddb",
+        "model": "gemini-2.5-pro",
+        "content": "ta delta x hello",
+        "role": null,
+        "tool_calls": null,
+        "finish_reason": null,
+        "is_finished": false
+      },
+      {
+        "id": null,
+        "model": null,
+        "content": null,
+        "role": null,
+        "tool_calls": null,
+        "finish_reason": "stop",
+        "is_finished": true
+      }
+    ]
+  }
+}

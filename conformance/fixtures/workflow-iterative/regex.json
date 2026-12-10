@@ -1,0 +1,4502 @@
+[
+  {
+    "id": "workflow-iterative.regex.0000",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "patterns": [
+        "(?P<n>o)(?P=n)",
+        "a{}",
+        "\\d{2,}",
+        "[\\w-]+@",
+        "(?i)stop|done",
+        "o{2}"
+      ],
+      "subjects": [
+        "{\"status\": \"done\"}",
+        "\u00e91c\u36f8\u202f",
+        "a{1,\udbc6\udc5c%#",
+        "\u001c",
+        "a{}\udb9e\ude21\u0130\ueb62",
+        "_@K\udbb6\udec0\udbe0\udfc9",
+        "(?i)stop|done"
+      ]
+    },
+    "expected": {
+      "search": [
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false
+        ],
+        [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      ],
+      "splitlines": [
+        [
+          "{\"status\": \"done\"}"
+        ],
+        [
+          "\u00e91c\u36f8\u202f"
+        ],
+        [
+          "a{1,\udbc6\udc5c%#"
+        ],
+        [
+          ""
+        ],
+        [
+          "a{}\udb9e\ude21\u0130\ueb62"
+        ],
+        [
+          "_@K\udbb6\udec0\udbe0\udfc9"
+        ],
+        [
+          "(?i)stop|done"
+        ]
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.regex.0001",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "patterns": [
+        "(?x) o  k  # comment",
+        "(?m)^b$",
+        "\u00e9\\b",
+        "done]",
+        "\\[DONE]",
+        "\\d{2,}"
+      ],
+      "subjects": [
+        "{\"status\": \"done\"}",
+        "a\nb",
+        "a-b@",
+        "x}}",
+        "x\n",
+        "aab\ucabe",
+        "\\[DONE]"
+      ]
+    },
+    "expected": {
+      "search": [
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      ],
+      "splitlines": [
+        [
+          "{\"status\": \"done\"}"
+        ],
+        [
+          "a",
+          "b"
+        ],
+        [
+          "a-b@"
+        ],
+        [
+          "x}}"
+        ],
+        [
+          "x"
+        ],
+        [
+          "aab\ucabe"
+        ],
+        [
+          "\\[DONE]"
+        ]
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.regex.0002",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "patterns": [
+        "a{,2}b",
+        "\\W",
+        "(?i)stop|done",
+        "x}",
+        "x\\Z",
+        "{\"status\": \"done\"}"
+      ],
+      "subjects": [
+        "x",
+        "\u00e9",
+        "  ",
+        "{\"status\": \"done\"}\udbaf\udf3eC\uffff\u00c5",
+        "\u001c",
+        "Done",
+        "x}"
+      ]
+    },
+    "expected": {
+      "search": [
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          true,
+          true,
+          true,
+          false,
+          true
+        ],
+        [
+          false,
+          false,
+          false,
+          true,
+          false,
+          true,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false
+        ]
+      ],
+      "splitlines": [
+        [
+          "x"
+        ],
+        [
+          "\u00e9"
+        ],
+        [
+          "  "
+        ],
+        [
+          "{\"status\": \"done\"}\udbaf\udf3eC\uffff\u00c5"
+        ],
+        [
+          ""
+        ],
+        [
+          "Done"
+        ],
+        [
+          "x}"
+        ]
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.regex.0003",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "patterns": [
+        "\\w+",
+        "\u00e9\\b",
+        "\\d{2,}",
+        "\\W",
+        "(?s)a.b",
+        "a{,2}b"
+      ],
+      "subjects": [
+        "[DONE]\u4b10!",
+        "\u00e91",
+        "Done\u00e9@\u001b",
+        "{\"status\": \"done\"}",
+        "a{}",
+        "Done",
+        "\\w+"
+      ]
+    },
+    "expected": {
+      "search": [
+        [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          true,
+          true,
+          true,
+          false,
+          true
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      ],
+      "splitlines": [
+        [
+          "[DONE]\u4b10!"
+        ],
+        [
+          "\u00e91"
+        ],
+        [
+          "Done\u00e9@\u001b"
+        ],
+        [
+          "{\"status\": \"done\"}"
+        ],
+        [
+          "a{}"
+        ],
+        [
+          "Done"
+        ],
+        [
+          "\\w+"
+        ]
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.regex.0004",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "patterns": [
+        "\\B\\w",
+        "(?i)Ok",
+        "x}+",
+        "\\[DONE]",
+        "x$",
+        "(?P<n>o)(?P=n)"
+      ],
+      "subjects": [
+        "OK\np",
+        "ooK",
+        "\u0663\u0664'",
+        "x}}\u0007",
+        "\u3000",
+        "\u0663\u0664",
+        "(?P<n>o)(?P=n)"
+      ]
+    },
+    "expected": {
+      "search": [
+        [
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          false
+        ],
+        [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      ],
+      "splitlines": [
+        [
+          "OK",
+          "p"
+        ],
+        [
+          "ooK"
+        ],
+        [
+          "\u0663\u0664'"
+        ],
+        [
+          "x}}\u0007"
+        ],
+        [
+          "\u3000"
+        ],
+        [
+          "\u0663\u0664"
+        ],
+        [
+          "(?P<n>o)(?P=n)"
+        ]
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.regex.0005",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "patterns": [
+        "\\d{2,}",
+        "\\[DONE]",
+        "\\s+",
+        "(?x) o  k  # comment",
+        "x$",
+        "\\D\\S"
+      ],
+      "subjects": [
+        "a{}",
+        "a\nb\udb93\ude74\u7b92\ud835\udd18",
+        "a\u00e9b",
+        "  ",
+        "aabb\uf18a\ufb00",
+        "[DONE]",
+        "\\[DONE]"
+      ]
+    },
+    "expected": {
+      "search": [
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true
+        ],
+        [
+          false,
+          true,
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true
+        ]
+      ],
+      "splitlines": [
+        [
+          "a{}"
+        ],
+        [
+          "a",
+          "b\udb93\ude74\u7b92\ud835\udd18"
+        ],
+        [
+          "a\u00e9b"
+        ],
+        [
+          "  "
+        ],
+        [
+          "aabb\uf18a\ufb00"
+        ],
+        [
+          "[DONE]"
+        ],
+        [
+          "\\[DONE]"
+        ]
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.regex.0006",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "patterns": [
+        "a{1,",
+        "[\\w-]+@",
+        "\u00e9\\b",
+        "(?P<n>o)(?P=n)",
+        "[^\\d\\s]",
+        "a{,2}b"
+      ],
+      "subjects": [
+        "Done",
+        "a\u00e9b",
+        "\u3000",
+        "x\n4Tj\ud801\udd36",
+        "a\r\nb\u2028c\u0085",
+        "{\"status\": \"done\"}o\u2002\u6b91",
+        "[\\w-]+@"
+      ]
+    },
+    "expected": {
+      "search": [
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false
+        ]
+      ],
+      "splitlines": [
+        [
+          "Done"
+        ],
+        [
+          "a\u00e9b"
+        ],
+        [
+          "\u3000"
+        ],
+        [
+          "x",
+          "4Tj\ud801\udd36"
+        ],
+        [
+          "a",
+          "b",
+          "c"
+        ],
+        [
+          "{\"status\": \"done\"}o\u2002\u6b91"
+        ],
+        [
+          "[\\w-]+@"
+        ]
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.regex.0007",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "patterns": [
+        "[]a]",
+        "(?i)Ok",
+        "a.b",
+        "[\\w-]+@",
+        "\\B\\w",
+        "x$"
+      ],
+      "subjects": [
+        "\u00e91",
+        "\ufeffi!&\udbbd\udc0b",
+        "\u00e91\u2004",
+        "a\u00e9b",
+        "\u3000",
+        "a\u00e9b\u2003",
+        "[]a]"
+      ]
+    },
+    "expected": {
+      "search": [
+        [
+          false,
+          false,
+          false,
+          true,
+          false,
+          true,
+          true
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          true,
+          false,
+          true,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          true,
+          true,
+          false,
+          true,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      ],
+      "splitlines": [
+        [
+          "\u00e91"
+        ],
+        [
+          "\ufeffi!&\udbbd\udc0b"
+        ],
+        [
+          "\u00e91\u2004"
+        ],
+        [
+          "a\u00e9b"
+        ],
+        [
+          "\u3000"
+        ],
+        [
+          "a\u00e9b\u2003"
+        ],
+        [
+          "[]a]"
+        ]
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.regex.0008",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "patterns": [
+        "(?s)a.b",
+        "\\B\\w",
+        "\\W",
+        "a{,2}b",
+        "x$",
+        "\\[DONE]"
+      ],
+      "subjects": [
+        "x",
+        "\u3000",
+        "[DONE]",
+        "a-b@",
+        "a{1,\udbc2\udc6e\uc8c3",
+        "\u00e91",
+        "\\W"
+      ]
+    },
+    "expected": {
+      "search": [
+        [
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false
+        ],
+        [
+          false,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true
+        ],
+        [
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false
+        ]
+      ],
+      "splitlines": [
+        [
+          "x"
+        ],
+        [
+          "\u3000"
+        ],
+        [
+          "[DONE]"
+        ],
+        [
+          "a-b@"
+        ],
+        [
+          "a{1,\udbc2\udc6e\uc8c3"
+        ],
+        [
+          "\u00e91"
+        ],
+        [
+          "\\W"
+        ]
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.regex.0009",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "patterns": [
+        "(?x) o  k  # comment",
+        "(?i)Ok",
+        "\\Ax",
+        "\\s+",
+        "x}+",
+        "\\d{2,}"
+      ],
+      "subjects": [
+        "ok",
+        "_<\ud847\udc76\u2008\ud87e\udd0b",
+        "oo\u8fa1",
+        "{\"status\": \"done\"}\u5902B\u200a\u00e9",
+        "a-b@",
+        "a-b@\ud84f\udf25y\u0000",
+        "(?i)Ok"
+      ]
+    },
+    "expected": {
+      "search": [
+        [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          true,
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      ],
+      "splitlines": [
+        [
+          "ok"
+        ],
+        [
+          "_<\ud847\udc76\u2008\ud87e\udd0b"
+        ],
+        [
+          "oo\u8fa1"
+        ],
+        [
+          "{\"status\": \"done\"}\u5902B\u200a\u00e9"
+        ],
+        [
+          "a-b@"
+        ],
+        [
+          "a-b@\ud84f\udf25y\u0000"
+        ],
+        [
+          "(?i)Ok"
+        ]
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.regex.0010",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "patterns": [
+        "\u00e9\\b",
+        "^\\d+$",
+        "a{1,",
+        "a{,2}b",
+        "\\D\\S",
+        "\\W"
+      ],
+      "subjects": [
+        "_J\u2028",
+        "OK\n+{tm",
+        "{\"status\": \"done\"}\uc252\u6ee9K",
+        "aab",
+        "Done",
+        "x\n",
+        "^\\d+$"
+      ]
+    },
+    "expected": {
+      "search": [
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true
+        ]
+      ],
+      "splitlines": [
+        [
+          "_J"
+        ],
+        [
+          "OK",
+          "+{tm"
+        ],
+        [
+          "{\"status\": \"done\"}\uc252\u6ee9K"
+        ],
+        [
+          "aab"
+        ],
+        [
+          "Done"
+        ],
+        [
+          "x"
+        ],
+        [
+          "^\\d+$"
+        ]
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.regex.0011",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "patterns": [
+        "[]a]",
+        "\\B\\w",
+        "a{}",
+        "\\Ax",
+        "[\\w-]+@",
+        "x}+"
+      ],
+      "subjects": [
+        "  ",
+        "aab",
+        "x?\udbc2\udca4x\u1e56",
+        "Done\uffff$\udbd3\udc2b\uaae6",
+        "a{1,.8\u00e9",
+        "OK\n)",
+        "\\B\\w"
+      ]
+    },
+    "expected": {
+      "search": [
+        [
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false
+        ],
+        [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      ],
+      "splitlines": [
+        [
+          "  "
+        ],
+        [
+          "aab"
+        ],
+        [
+          "x?\udbc2\udca4x\u1e56"
+        ],
+        [
+          "Done\uffff$\udbd3\udc2b\uaae6"
+        ],
+        [
+          "a{1,.8\u00e9"
+        ],
+        [
+          "OK",
+          ")"
+        ],
+        [
+          "\\B\\w"
+        ]
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.regex.0012",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "patterns": [
+        "x\\Z",
+        "a{}",
+        "\\[DONE]",
+        "\\s+",
+        "o{2}",
+        "(?i)Ok"
+      ],
+      "subjects": [
+        "ok",
+        "[DONE]",
+        "_",
+        "Done",
+        "a{1,",
+        "\ufeff\u9caf",
+        "\\s+"
+      ]
+    },
+    "expected": {
+      "search": [
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      ],
+      "splitlines": [
+        [
+          "ok"
+        ],
+        [
+          "[DONE]"
+        ],
+        [
+          "_"
+        ],
+        [
+          "Done"
+        ],
+        [
+          "a{1,"
+        ],
+        [
+          "\ufeff\u9caf"
+        ],
+        [
+          "\\s+"
+        ]
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.regex.0013",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "patterns": [
+        "x}",
+        "^\\d+$",
+        "a{,2}b",
+        "\\W",
+        "(?P<n>o)(?P=n)",
+        "(?i)stop|done"
+      ],
+      "subjects": [
+        "\u3000",
+        "a\r\nb\u2028c\u0085",
+        "x}}",
+        "ok",
+        "\u0663\u0664\u001c",
+        "Done |\u2009:",
+        "x}"
+      ]
+    },
+    "expected": {
+      "search": [
+        [
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          true
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false
+        ]
+      ],
+      "splitlines": [
+        [
+          "\u3000"
+        ],
+        [
+          "a",
+          "b",
+          "c"
+        ],
+        [
+          "x}}"
+        ],
+        [
+          "ok"
+        ],
+        [
+          "\u0663\u0664"
+        ],
+        [
+          "Done |\u2009:"
+        ],
+        [
+          "x}"
+        ]
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.regex.0014",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "patterns": [
+        "[]a]",
+        "\\bok\\b",
+        "\\w+",
+        "\u00e9\\b",
+        "a{1,",
+        "\\[DONE]"
+      ],
+      "subjects": [
+        "\ufeff",
+        "a\u00e9b",
+        "OK\n\u1b9f",
+        "  ",
+        "x\ni\udbc5\ude92\"",
+        "x\n\udba4\udc03",
+        "\u00e9\\b"
+      ]
+    },
+    "expected": {
+      "search": [
+        [
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      ],
+      "splitlines": [
+        [
+          "\ufeff"
+        ],
+        [
+          "a\u00e9b"
+        ],
+        [
+          "OK",
+          "\u1b9f"
+        ],
+        [
+          "  "
+        ],
+        [
+          "x",
+          "i\udbc5\ude92\""
+        ],
+        [
+          "x",
+          "\udba4\udc03"
+        ],
+        [
+          "\u00e9\\b"
+        ]
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.regex.0015",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "patterns": [
+        "a{1,",
+        "x}+",
+        "o{1,}",
+        "[^\\d\\s]",
+        "\\bok\\b",
+        "[]a]"
+      ],
+      "subjects": [
+        "\u00e91",
+        "\u00e9",
+        "\ufeff",
+        "\u001c\u2004\ufb01\udbba\udd9aC",
+        "Done\uc987",
+        "Done",
+        "\\bok\\b"
+      ]
+    },
+    "expected": {
+      "search": [
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      ],
+      "splitlines": [
+        [
+          "\u00e91"
+        ],
+        [
+          "\u00e9"
+        ],
+        [
+          "\ufeff"
+        ],
+        [
+          "",
+          "\u2004\ufb01\udbba\udd9aC"
+        ],
+        [
+          "Done\uc987"
+        ],
+        [
+          "Done"
+        ],
+        [
+          "\\bok\\b"
+        ]
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.regex.0016",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "patterns": [
+        "\u00e9\\b",
+        "(?i)Ok",
+        "\\s+",
+        "x}+",
+        "{\"status\": \"done\"}",
+        "a{1,"
+      ],
+      "subjects": [
+        "OK\n~W",
+        "  \udb40\udc01",
+        "a\r\nb\u2028c\u0085",
+        "\ufeff",
+        "[DONE]h\udba2\udc3a}b",
+        "\u001c",
+        "\u00e9\\b"
+      ]
+    },
+    "expected": {
+      "search": [
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      ],
+      "splitlines": [
+        [
+          "OK",
+          "~W"
+        ],
+        [
+          "  \udb40\udc01"
+        ],
+        [
+          "a",
+          "b",
+          "c"
+        ],
+        [
+          "\ufeff"
+        ],
+        [
+          "[DONE]h\udba2\udc3a}b"
+        ],
+        [
+          ""
+        ],
+        [
+          "\u00e9\\b"
+        ]
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.regex.0017",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "patterns": [
+        "[^\\d\\s]",
+        "^\\d+$",
+        "x\\Z",
+        "\\B\\w",
+        "(?m)^b$",
+        "\\W"
+      ],
+      "subjects": [
+        "x",
+        "stop",
+        "x\n\u000b\ud82c\udcb6",
+        "a-b@",
+        "x",
+        "aab",
+        "^\\d+$"
+      ]
+    },
+    "expected": {
+      "search": [
+        [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false
+        ],
+        [
+          false,
+          true,
+          false,
+          false,
+          false,
+          true,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          true
+        ]
+      ],
+      "splitlines": [
+        [
+          "x"
+        ],
+        [
+          "stop"
+        ],
+        [
+          "x",
+          "",
+          "\ud82c\udcb6"
+        ],
+        [
+          "a-b@"
+        ],
+        [
+          "x"
+        ],
+        [
+          "aab"
+        ],
+        [
+          "^\\d+$"
+        ]
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.regex.0018",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "patterns": [
+        "\\W",
+        "o{1,}",
+        "[^\\d\\s]",
+        "a.b",
+        "o{2}",
+        "\\w+"
+      ],
+      "subjects": [
+        "OK\n",
+        "x\u2002\u2001\ud86d\udc92",
+        "a\r\nb\u2028c\u0085",
+        "x",
+        "[DONE]",
+        "\u00e91",
+        "o{1,}"
+      ]
+    },
+    "expected": {
+      "search": [
+        [
+          true,
+          true,
+          true,
+          false,
+          true,
+          false,
+          true
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      ],
+      "splitlines": [
+        [
+          "OK"
+        ],
+        [
+          "x\u2002\u2001\ud86d\udc92"
+        ],
+        [
+          "a",
+          "b",
+          "c"
+        ],
+        [
+          "x"
+        ],
+        [
+          "[DONE]"
+        ],
+        [
+          "\u00e91"
+        ],
+        [
+          "o{1,}"
+        ]
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.regex.0019",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "patterns": [
+        "\\[DONE]",
+        "(?s)a.b",
+        "(?x) o  k  # comment",
+        "o{2}",
+        "(?i)Ok",
+        "\\-"
+      ],
+      "subjects": [
+        "a\r\nb\u2028c\u0085G\u22f9",
+        "stop",
+        "\u00e9\u2005\u0d7e\uc578",
+        "x\n",
+        "a\r\nb\u2028c\u0085\u13a0\u00a0",
+        "OK\nr(\udba1\udd76",
+        "o{2}"
+      ]
+    },
+    "expected": {
+      "search": [
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      ],
+      "splitlines": [
+        [
+          "a",
+          "b",
+          "c",
+          "G\u22f9"
+        ],
+        [
+          "stop"
+        ],
+        [
+          "\u00e9\u2005\u0d7e\uc578"
+        ],
+        [
+          "x"
+        ],
+        [
+          "a",
+          "b",
+          "c",
+          "\u13a0\u00a0"
+        ],
+        [
+          "OK",
+          "r(\udba1\udd76"
+        ],
+        [
+          "o{2}"
+        ]
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.regex.0020",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "patterns": [
+        "\\D\\S",
+        "\\B\\w",
+        "x\\Z",
+        "x$",
+        "a.b",
+        "\\w+"
+      ],
+      "subjects": [
+        "x}}",
+        "a\u00e9b\u2029\ue229\u2b16",
+        "\u001c\ud82f\udc871",
+        "_",
+        "a{1,",
+        "a{}",
+        "\\B\\w"
+      ]
+    },
+    "expected": {
+      "search": [
+        [
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        [
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      ],
+      "splitlines": [
+        [
+          "x}}"
+        ],
+        [
+          "a\u00e9b",
+          "\ue229\u2b16"
+        ],
+        [
+          "",
+          "\ud82f\udc871"
+        ],
+        [
+          "_"
+        ],
+        [
+          "a{1,"
+        ],
+        [
+          "a{}"
+        ],
+        [
+          "\\B\\w"
+        ]
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.regex.0021",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "patterns": [
+        "o{2}",
+        "\\w+",
+        "\\D\\S",
+        "[^\\d\\s]",
+        "\\Ax",
+        "\\d{2,}"
+      ],
+      "subjects": [
+        "\u001c",
+        "[DONE]~\u1680i\ufbb7",
+        "stop&[",
+        "aab(\u813d",
+        "{\"status\": \"done\"}",
+        "a{}\ud862\udd1d\\",
+        "\\d{2,}"
+      ]
+    },
+    "expected": {
+      "search": [
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      ],
+      "splitlines": [
+        [
+          ""
+        ],
+        [
+          "[DONE]~\u1680i\ufbb7"
+        ],
+        [
+          "stop&["
+        ],
+        [
+          "aab(\u813d"
+        ],
+        [
+          "{\"status\": \"done\"}"
+        ],
+        [
+          "a{}\ud862\udd1d\\"
+        ],
+        [
+          "\\d{2,}"
+        ]
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.regex.0022",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "patterns": [
+        "(?i)Ok",
+        "a{1,",
+        "(?i)stop|done",
+        "\\[DONE]",
+        "x\\Z",
+        "\\D\\S"
+      ],
+      "subjects": [
+        "_",
+        "ok\u200a\u841a\u00e9",
+        "aab",
+        "a\nb",
+        "a\nb",
+        "a\r\nb\u2028c\u0085",
+        "\\D\\S"
+      ]
+    },
+    "expected": {
+      "search": [
+        [
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      ],
+      "splitlines": [
+        [
+          "_"
+        ],
+        [
+          "ok\u200a\u841a\u00e9"
+        ],
+        [
+          "aab"
+        ],
+        [
+          "a",
+          "b"
+        ],
+        [
+          "a",
+          "b"
+        ],
+        [
+          "a",
+          "b",
+          "c"
+        ],
+        [
+          "\\D\\S"
+        ]
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.regex.0023",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "patterns": [
+        "\u00e9\\b",
+        "{\"status\": \"done\"}",
+        "x\\Z",
+        "x}",
+        "a{1,",
+        "\\d{2,}"
+      ],
+      "subjects": [
+        "a{}\ud84d\ude278\u7249\u00a0",
+        "a{}",
+        "a\nb",
+        "\u00e9\ud836\udcb8^\ud85f\udde5",
+        "Done",
+        "a{1,\ud87a\ude72\uc533Ed",
+        "x\\Z"
+      ]
+    },
+    "expected": {
+      "search": [
+        [
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      ],
+      "splitlines": [
+        [
+          "a{}\ud84d\ude278\u7249\u00a0"
+        ],
+        [
+          "a{}"
+        ],
+        [
+          "a",
+          "b"
+        ],
+        [
+          "\u00e9\ud836\udcb8^\ud85f\udde5"
+        ],
+        [
+          "Done"
+        ],
+        [
+          "a{1,\ud87a\ude72\uc533Ed"
+        ],
+        [
+          "x\\Z"
+        ]
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.regex.0024",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "patterns": [
+        "a{1,",
+        "\\bok\\b",
+        "o{1,}",
+        "\u00e9\\b",
+        "(?i)stop|done",
+        "{\"status\": \"done\"}"
+      ],
+      "subjects": [
+        "Done\ud81f\udfd6",
+        "Done\u2028baj",
+        "\ufeff\u0445\ub2bb",
+        "ok\u2029 \u00c5\ueef3",
+        "_\ub0b0\u9daa\t",
+        "\u001c\uffff a",
+        "\\bok\\b"
+      ]
+    },
+    "expected": {
+      "search": [
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        [
+          true,
+          true,
+          false,
+          true,
+          false,
+          false,
+          true
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      ],
+      "splitlines": [
+        [
+          "Done\ud81f\udfd6"
+        ],
+        [
+          "Done",
+          "baj"
+        ],
+        [
+          "\ufeff\u0445\ub2bb"
+        ],
+        [
+          "ok",
+          " \u00c5\ueef3"
+        ],
+        [
+          "_\ub0b0\u9daa\t"
+        ],
+        [
+          "",
+          "\uffff a"
+        ],
+        [
+          "\\bok\\b"
+        ]
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.regex.0025",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "patterns": [
+        "[]a]",
+        "a{}",
+        "(?m)^b$",
+        "(?i)stop|done",
+        "(?s)a.b",
+        "x$"
+      ],
+      "subjects": [
+        "\u3000",
+        "abx\n\u001c",
+        "a{}",
+        "a{1,",
+        "stop",
+        "a\nb",
+        "[]a]"
+      ]
+    },
+    "expected": {
+      "search": [
+        [
+          false,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        [
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      ],
+      "splitlines": [
+        [
+          "\u3000"
+        ],
+        [
+          "abx",
+          ""
+        ],
+        [
+          "a{}"
+        ],
+        [
+          "a{1,"
+        ],
+        [
+          "stop"
+        ],
+        [
+          "a",
+          "b"
+        ],
+        [
+          "[]a]"
+        ]
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.regex.0026",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "patterns": [
+        "^\\d+$",
+        "x}",
+        "done]",
+        "(?i)stop|done",
+        "\\Ax",
+        "o{2}"
+      ],
+      "subjects": [
+        "\u00e91",
+        "\u3000\u200a\u000b",
+        "{\"status\": \"done\"}",
+        "OK\n",
+        "_\u202f8",
+        "x}}\uc738\u95e5\udb86\udd97",
+        "(?i)stop|done"
+      ]
+    },
+    "expected": {
+      "search": [
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          true
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      ],
+      "splitlines": [
+        [
+          "\u00e91"
+        ],
+        [
+          "\u3000\u200a"
+        ],
+        [
+          "{\"status\": \"done\"}"
+        ],
+        [
+          "OK"
+        ],
+        [
+          "_\u202f8"
+        ],
+        [
+          "x}}\uc738\u95e5\udb86\udd97"
+        ],
+        [
+          "(?i)stop|done"
+        ]
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.regex.0027",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "patterns": [
+        "\\-",
+        "\\[DONE]",
+        "\\d{2,}",
+        "x}+",
+        "\\bok\\b",
+        "\\B\\w"
+      ],
+      "subjects": [
+        "\u00e9",
+        "\u0663\u0664",
+        "a{}P\u3000V",
+        "\u001c",
+        "[DONE]\u001f0\u001f",
+        "x}}\u51cf\u0130\u2000<",
+        "\\B\\w"
+      ]
+    },
+    "expected": {
+      "search": [
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false
+        ],
+        [
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          true,
+          false,
+          false,
+          true,
+          true,
+          false
+        ]
+      ],
+      "splitlines": [
+        [
+          "\u00e9"
+        ],
+        [
+          "\u0663\u0664"
+        ],
+        [
+          "a{}P\u3000V"
+        ],
+        [
+          ""
+        ],
+        [
+          "[DONE]\u001f0\u001f"
+        ],
+        [
+          "x}}\u51cf\u0130\u2000<"
+        ],
+        [
+          "\\B\\w"
+        ]
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.regex.0028",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "patterns": [
+        "\\d{2,}",
+        "a{1,",
+        "a{,2}b",
+        "[^\\d\\s]",
+        "\\-",
+        "(?i)stop|done"
+      ],
+      "subjects": [
+        "stop",
+        "a{}",
+        "  ",
+        "\u001c",
+        "Done",
+        "stop\ue8e1\u8342",
+        "[^\\d\\s]"
+      ]
+    },
+    "expected": {
+      "search": [
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false
+        ]
+      ],
+      "splitlines": [
+        [
+          "stop"
+        ],
+        [
+          "a{}"
+        ],
+        [
+          "  "
+        ],
+        [
+          ""
+        ],
+        [
+          "Done"
+        ],
+        [
+          "stop\ue8e1\u8342"
+        ],
+        [
+          "[^\\d\\s]"
+        ]
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.regex.0029",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "patterns": [
+        "\\-",
+        "(?x) o  k  # comment",
+        "\\[DONE]",
+        "a{1,",
+        "a.b",
+        "x$"
+      ],
+      "subjects": [
+        "x\ud86c\udd28\ud84d\udfe0V",
+        "a\r\nb\u2028c\u0085\u2006%\u2006",
+        "a\u00e9b\u001d\ud856\udea8",
+        "x",
+        "x\t\ue613\u82a2;",
+        "x}}\ufeff\u84ef\u68ff\u2005",
+        "a.b"
+      ]
+    },
+    "expected": {
+      "search": [
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          true
+        ],
+        [
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false
+        ]
+      ],
+      "splitlines": [
+        [
+          "x\ud86c\udd28\ud84d\udfe0V"
+        ],
+        [
+          "a",
+          "b",
+          "c",
+          "\u2006%\u2006"
+        ],
+        [
+          "a\u00e9b",
+          "\ud856\udea8"
+        ],
+        [
+          "x"
+        ],
+        [
+          "x\t\ue613\u82a2;"
+        ],
+        [
+          "x}}\ufeff\u84ef\u68ff\u2005"
+        ],
+        [
+          "a.b"
+        ]
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.regex.0030",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "patterns": [
+        "\\w+",
+        "{\"status\": \"done\"}",
+        "\\B\\w",
+        "a{}",
+        "[\\w-]+@",
+        "x}+"
+      ],
+      "subjects": [
+        "ok",
+        "a\r\nb\u2028c\u0085,b\u0085\u001f",
+        "_F\udbe1\udd9d",
+        "a-b@",
+        "\u001c",
+        "\ufeff\u51a5\u3000",
+        "\\B\\w"
+      ]
+    },
+    "expected": {
+      "search": [
+        [
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      ],
+      "splitlines": [
+        [
+          "ok"
+        ],
+        [
+          "a",
+          "b",
+          "c",
+          ",b",
+          "\u001f"
+        ],
+        [
+          "_F\udbe1\udd9d"
+        ],
+        [
+          "a-b@"
+        ],
+        [
+          ""
+        ],
+        [
+          "\ufeff\u51a5\u3000"
+        ],
+        [
+          "\\B\\w"
+        ]
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.regex.0031",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "patterns": [
+        "[]a]",
+        "done]",
+        "a{,2}b",
+        "(?x) o  k  # comment",
+        "\\w+",
+        "a{1,"
+      ],
+      "subjects": [
+        "  ",
+        "\u3000",
+        "Done\u7a30\u000b",
+        "{\"status\": \"done\"}\u2028\uffff\u2029",
+        "\u00e91\u50b5\u001f\u7fda",
+        "a\u00e9b\u007f",
+        "a{,2}b"
+      ]
+    },
+    "expected": {
+      "search": [
+        [
+          false,
+          false,
+          false,
+          true,
+          false,
+          true,
+          true
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      ],
+      "splitlines": [
+        [
+          "  "
+        ],
+        [
+          "\u3000"
+        ],
+        [
+          "Done\u7a30"
+        ],
+        [
+          "{\"status\": \"done\"}",
+          "\uffff"
+        ],
+        [
+          "\u00e91\u50b5\u001f\u7fda"
+        ],
+        [
+          "a\u00e9b\u007f"
+        ],
+        [
+          "a{,2}b"
+        ]
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.regex.0032",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "patterns": [
+        "\\W",
+        "[^\\d\\s]",
+        "(?i)stop|done",
+        "(?i)Ok",
+        "\\d{2,}",
+        "a{}"
+      ],
+      "subjects": [
+        "a{1,",
+        "aab",
+        "  2r\ud83d\ude00",
+        "a\u00e9b",
+        "OK\n4",
+        "x}}",
+        "[^\\d\\s]"
+      ]
+    },
+    "expected": {
+      "search": [
+        [
+          true,
+          false,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      ],
+      "splitlines": [
+        [
+          "a{1,"
+        ],
+        [
+          "aab"
+        ],
+        [
+          "  2r\ud83d\ude00"
+        ],
+        [
+          "a\u00e9b"
+        ],
+        [
+          "OK",
+          "4"
+        ],
+        [
+          "x}}"
+        ],
+        [
+          "[^\\d\\s]"
+        ]
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.regex.0033",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "patterns": [
+        "\\Ax",
+        "\\W",
+        "o{2}",
+        "\\-",
+        "[]a]",
+        "(?P<n>o)(?P=n)"
+      ],
+      "subjects": [
+        "a{}\"\u8bb5!",
+        "stop\r\udb89\ude63",
+        "stop",
+        "OK\n\u57e4E",
+        "ok",
+        "OK\n",
+        "o{2}"
+      ]
+    },
+    "expected": {
+      "search": [
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          true,
+          true,
+          false,
+          true,
+          false,
+          true,
+          true
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      ],
+      "splitlines": [
+        [
+          "a{}\"\u8bb5!"
+        ],
+        [
+          "stop",
+          "\udb89\ude63"
+        ],
+        [
+          "stop"
+        ],
+        [
+          "OK",
+          "\u57e4E"
+        ],
+        [
+          "ok"
+        ],
+        [
+          "OK"
+        ],
+        [
+          "o{2}"
+        ]
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.regex.0034",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "patterns": [
+        "x}+",
+        "done]",
+        "\\-",
+        "\\D\\S",
+        "(?i)Ok",
+        "a.b"
+      ],
+      "subjects": [
+        "_",
+        "x",
+        "aab\ud4e9(/)",
+        "a\r\nb\u2028c\u0085",
+        "a-b@\f\uffff",
+        "aab",
+        "done]"
+      ]
+    },
+    "expected": {
+      "search": [
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          true,
+          false,
+          true,
+          true,
+          false
+        ]
+      ],
+      "splitlines": [
+        [
+          "_"
+        ],
+        [
+          "x"
+        ],
+        [
+          "aab\ud4e9(/)"
+        ],
+        [
+          "a",
+          "b",
+          "c"
+        ],
+        [
+          "a-b@",
+          "\uffff"
+        ],
+        [
+          "aab"
+        ],
+        [
+          "done]"
+        ]
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.regex.0035",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "patterns": [
+        "a{,2}b",
+        "a.b",
+        "a{}",
+        "\\D\\S",
+        "[^\\d\\s]",
+        "\u00e9\\b"
+      ],
+      "subjects": [
+        "ab\udb8e\ude65\ue9564\u205f",
+        "[DONE]$#K",
+        "a-b@\"\udb40\udc01\u2029&",
+        "Done",
+        "a\r\nb\u2028c\u0085\u205f\n\u3000",
+        "{\"status\": \"done\"}\u00e9\u00a0Y",
+        "a{}"
+      ]
+    },
+    "expected": {
+      "search": [
+        [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false
+        ]
+      ],
+      "splitlines": [
+        [
+          "ab\udb8e\ude65\ue9564\u205f"
+        ],
+        [
+          "[DONE]$#K"
+        ],
+        [
+          "a-b@\"\udb40\udc01",
+          "&"
+        ],
+        [
+          "Done"
+        ],
+        [
+          "a",
+          "b",
+          "c",
+          "\u205f",
+          "\u3000"
+        ],
+        [
+          "{\"status\": \"done\"}\u00e9\u00a0Y"
+        ],
+        [
+          "a{}"
+        ]
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.regex.0036",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "patterns": [
+        "\\-",
+        "(?x) o  k  # comment",
+        "\\w+",
+        "\u00e9\\b",
+        "x\\Z",
+        "(?P<n>o)(?P=n)"
+      ],
+      "subjects": [
+        "a-b@|^\udbe3\ude87\u2586",
+        "\u00e9",
+        "ab",
+        "\u0663\u0664\t\u4999",
+        "a{}",
+        "a{}",
+        "(?P<n>o)(?P=n)"
+      ]
+    },
+    "expected": {
+      "search": [
+        [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      ],
+      "splitlines": [
+        [
+          "a-b@|^\udbe3\ude87\u2586"
+        ],
+        [
+          "\u00e9"
+        ],
+        [
+          "ab"
+        ],
+        [
+          "\u0663\u0664\t\u4999"
+        ],
+        [
+          "a{}"
+        ],
+        [
+          "a{}"
+        ],
+        [
+          "(?P<n>o)(?P=n)"
+        ]
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.regex.0037",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "patterns": [
+        "[]a]",
+        "(?i)stop|done",
+        "(?s)a.b",
+        "\\bok\\b",
+        "[^\\d\\s]",
+        "o{1,}"
+      ],
+      "subjects": [
+        "a-b@",
+        "a\u00e9b",
+        "a{}",
+        "ok",
+        "\u00e9",
+        "OK\n",
+        "[]a]"
+      ]
+    },
+    "expected": {
+      "search": [
+        [
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          true
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false
+        ]
+      ],
+      "splitlines": [
+        [
+          "a-b@"
+        ],
+        [
+          "a\u00e9b"
+        ],
+        [
+          "a{}"
+        ],
+        [
+          "ok"
+        ],
+        [
+          "\u00e9"
+        ],
+        [
+          "OK"
+        ],
+        [
+          "[]a]"
+        ]
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.regex.0038",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "patterns": [
+        "\\[DONE]",
+        "(?i)stop|done",
+        "o{2}",
+        "\\B\\w",
+        "[^\\d\\s]",
+        "\\Ax"
+      ],
+      "subjects": [
+        "\u00e91",
+        "\u3000",
+        "a{1,\u007f\uf274\ud853\udfe5",
+        "ok::\u205f",
+        "OK\n",
+        "\ufeff\ub10aH",
+        "\\Ax"
+      ]
+    },
+    "expected": {
+      "search": [
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      ],
+      "splitlines": [
+        [
+          "\u00e91"
+        ],
+        [
+          "\u3000"
+        ],
+        [
+          "a{1,\u007f\uf274\ud853\udfe5"
+        ],
+        [
+          "ok::\u205f"
+        ],
+        [
+          "OK"
+        ],
+        [
+          "\ufeff\ub10aH"
+        ],
+        [
+          "\\Ax"
+        ]
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.regex.0039",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "patterns": [
+        "a{,2}b",
+        "^\\d+$",
+        "(?i)Ok",
+        "\\D\\S",
+        "\\-",
+        "x}+"
+      ],
+      "subjects": [
+        "  ",
+        "x\u000b",
+        "_",
+        "[DONE]",
+        "\u00e91",
+        "{\"status\": \"done\"}_",
+        "(?i)Ok"
+      ]
+    },
+    "expected": {
+      "search": [
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        [
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      ],
+      "splitlines": [
+        [
+          "  "
+        ],
+        [
+          "x"
+        ],
+        [
+          "_"
+        ],
+        [
+          "[DONE]"
+        ],
+        [
+          "\u00e91"
+        ],
+        [
+          "{\"status\": \"done\"}_"
+        ],
+        [
+          "(?i)Ok"
+        ]
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  }
+]

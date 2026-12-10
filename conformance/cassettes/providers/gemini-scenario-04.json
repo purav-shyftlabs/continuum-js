@@ -1,0 +1,129 @@
+{
+  "schema": "continuum-cassette/1",
+  "recorded_with": {
+    "sdk": "python",
+    "version": "2.1.0",
+    "at": "2026-12-10T07:27:50.241655+00:00",
+    "synthetic": true,
+    "note": "synthetic, re-record in nightly"
+  },
+  "interactions": [
+    {
+      "provider": "gemini",
+      "request": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gemini-2.5-pro",
+          "stream": true,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Reply with one word"
+            },
+            {
+              "role": "assistant",
+              "content": "line\nbreak"
+            },
+            {
+              "role": "user",
+              "content": "🙂"
+            }
+          ],
+          "temperature": 0.7,
+          "top_p": 0.5
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream"
+        },
+        "body": null,
+        "sse": [
+          "data: {\"id\": \"chatcmpl-aad0b1beed88eb1f\", \"object\": \"chat.completion.chunk\", \"created\": 1765234091, \"model\": \"gemini-2.5-pro\", \"choices\": [{\"index\": 0, \"delta\": {\"role\": \"assistant\", \"content\": \"\"}, \"logprobs\": null, \"finish_reason\": null}]}",
+          "data: {\"id\": \"chatcmpl-aad0b1beed88eb1f\", \"object\": \"chat.completion.chunk\", \"created\": 1765234091, \"model\": \"gemini-2.5-pro\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \"\\ud83d\\ude42 \"}, \"logprobs\": null, \"finish_reason\": null}]}",
+          "data: {\"id\": \"chatcmpl-aad0b1beed88eb1f\", \"object\": \"chat.completion.chunk\", \"created\": 1765234091, \"model\": \"gemini-2.5-pro\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \"do\"}, \"logprobs\": null, \"finish_reason\": null}]}",
+          "data: {\"id\": \"chatcmpl-aad0b1beed88eb1f\", \"object\": \"chat.completion.chunk\", \"created\": 1765234091, \"model\": \"gemini-2.5-pro\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \"ne\"}, \"logprobs\": null, \"finish_reason\": null}]}",
+          "data: {\"id\": \"chatcmpl-aad0b1beed88eb1f\", \"object\": \"chat.completion.chunk\", \"created\": 1765234091, \"model\": \"gemini-2.5-pro\", \"choices\": [{\"index\": 0, \"delta\": {}, \"logprobs\": null, \"finish_reason\": \"stop\"}]}",
+          "data: [DONE]"
+        ]
+      }
+    }
+  ],
+  "call": {
+    "provider": "gemini",
+    "provider_options": {},
+    "kind": "astream",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Reply with one word"
+      },
+      {
+        "role": "assistant",
+        "content": "line\nbreak"
+      },
+      {
+        "role": "user",
+        "content": "🙂"
+      }
+    ],
+    "config": {
+      "model": "gemini/gemini-2.5-pro",
+      "temperature": 0.7,
+      "max_tokens": null,
+      "top_p": 0.5
+    },
+    "tools": null,
+    "tool_choice": null,
+    "expected": [
+      {
+        "id": "chatcmpl-aad0b1beed88eb1f",
+        "model": "gemini-2.5-pro",
+        "content": "🙂 ",
+        "role": null,
+        "tool_calls": null,
+        "finish_reason": null,
+        "is_finished": false
+      },
+      {
+        "id": "chatcmpl-aad0b1beed88eb1f",
+        "model": "gemini-2.5-pro",
+        "content": "do",
+        "role": null,
+        "tool_calls": null,
+        "finish_reason": null,
+        "is_finished": false
+      },
+      {
+        "id": "chatcmpl-aad0b1beed88eb1f",
+        "model": "gemini-2.5-pro",
+        "content": "ne",
+        "role": null,
+        "tool_calls": null,
+        "finish_reason": null,
+        "is_finished": false
+      },
+      {
+        "id": null,
+        "model": null,
+        "content": null,
+        "role": null,
+        "tool_calls": null,
+        "finish_reason": "stop",
+        "is_finished": true
+      }
+    ]
+  }
+}

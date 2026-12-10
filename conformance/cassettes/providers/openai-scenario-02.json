@@ -1,0 +1,111 @@
+{
+  "schema": "continuum-cassette/1",
+  "recorded_with": {
+    "sdk": "python",
+    "version": "2.1.0",
+    "at": "2026-12-10T07:27:50.145849+00:00",
+    "synthetic": true,
+    "note": "synthetic, re-record in nightly"
+  },
+  "interactions": [
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-5-mini",
+          "messages": [
+            {
+              "role": "system",
+              "content": "quote \"x\" \\ back"
+            },
+            {
+              "role": "user",
+              "content": "café ☕ naïve"
+            }
+          ],
+          "max_completion_tokens": 64
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-c1ebf5af5e40e042",
+          "object": "chat.completion",
+          "created": 1765865044,
+          "model": "gpt-5-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "日本",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 387,
+            "completion_tokens": 189,
+            "total_tokens": 576
+          },
+          "system_fingerprint": "fp_cassette"
+        },
+        "sse": null
+      }
+    }
+  ],
+  "call": {
+    "provider": "openai",
+    "provider_options": {},
+    "kind": "acomplete",
+    "messages": [
+      {
+        "role": "system",
+        "content": "quote \"x\" \\ back"
+      },
+      {
+        "role": "user",
+        "content": "café ☕ naïve"
+      }
+    ],
+    "config": {
+      "model": "gpt-5-mini",
+      "temperature": 0.0,
+      "max_tokens": 64,
+      "stop": "END"
+    },
+    "tools": null,
+    "tool_choice": null,
+    "expected": {
+      "id": "chatcmpl-c1ebf5af5e40e042",
+      "model": "gpt-5-mini",
+      "content": "日本",
+      "role": "assistant",
+      "tool_calls": null,
+      "function_call": null,
+      "usage": {
+        "prompt_tokens": 387,
+        "completion_tokens": 189,
+        "total_tokens": 576
+      },
+      "finish_reason": "stop"
+    }
+  }
+}

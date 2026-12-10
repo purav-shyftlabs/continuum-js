@@ -1,0 +1,97 @@
+{
+  "name": "@continuum/temporal",
+  "version": "0.0.0",
+  "description": "Continuum Temporal integration: workflow payload types, config, errors and the agent registry (./types works anywhere); workflows, activities and worker (Node only).",
+  "type": "module",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shyftlabs/continuum-ts.git",
+    "directory": "packages/temporal"
+  },
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22.12"
+  },
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./types": {
+      "import": {
+        "types": "./dist/types/index.d.ts",
+        "default": "./dist/types/index.js"
+      },
+      "require": {
+        "types": "./dist/types/index.d.cts",
+        "default": "./dist/types/index.cjs"
+      }
+    },
+    "./workflows": {
+      "import": {
+        "types": "./dist/workflows/index.d.ts",
+        "default": "./dist/workflows/index.js"
+      },
+      "require": {
+        "types": "./dist/workflows/index.d.cts",
+        "default": "./dist/workflows/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "typesVersions": {
+    "*": {
+      "types": [
+        "./dist/types/index.d.cts"
+      ],
+      "workflows": [
+        "./dist/workflows/index.d.cts"
+      ]
+    }
+  },
+  "files": [
+    "dist",
+    "assets",
+    "LICENSE",
+    "NOTICE",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --project unit --dir test"
+  },
+  "dependencies": {
+    "@continuum/core": "workspace:*",
+    "@continuum/tools": "workspace:*",
+    "zod": "~3.23.8"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "peerDependencies": {
+    "@temporalio/activity": ">=1.27.0 <2",
+    "@temporalio/client": ">=1.27.0 <2",
+    "@temporalio/worker": ">=1.27.0 <2",
+    "@temporalio/workflow": ">=1.27.0 <2"
+  },
+  "devDependencies": {
+    "@temporalio/activity": "1.27.0",
+    "@temporalio/client": "1.27.0",
+    "@temporalio/common": "1.27.0",
+    "@temporalio/testing": "1.27.0",
+    "@temporalio/worker": "1.27.0",
+    "@temporalio/workflow": "1.27.0"
+  }
+}

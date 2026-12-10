@@ -1,0 +1,172 @@
+{
+  "schema": "continuum-cassette/1",
+  "recorded_with": {
+    "sdk": "python",
+    "version": "2.1.0",
+    "at": "2026-12-10T07:27:50.264811+00:00",
+    "synthetic": true,
+    "note": "synthetic, re-record in nightly"
+  },
+  "interactions": [
+    {
+      "provider": "gateway",
+      "request": {
+        "method": "POST",
+        "url": "https://gateway.example.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "openai/gpt-4o",
+          "stream": true,
+          "messages": [
+            {
+              "role": "user",
+              "content": "🙂"
+            }
+          ],
+          "max_tokens": 64,
+          "stop": [
+            "END",
+            "STOP"
+          ],
+          "tool_choice": "auto",
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "tool_search_0",
+                "description": "Reply with one word",
+                "parameters": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "tool_lookup_1",
+                "description": "Reply with one word",
+                "parameters": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            }
+          ],
+          "top_p": 0.9
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream"
+        },
+        "body": null,
+        "sse": [
+          "data: {\"id\": \"chatcmpl-35f1ed9516203687\", \"object\": \"chat.completion.chunk\", \"created\": 1765255428, \"model\": \"openai/gpt-4o\", \"choices\": [{\"index\": 0, \"delta\": {\"role\": \"assistant\", \"content\": \"\"}, \"logprobs\": null, \"finish_reason\": null}]}",
+          "data: {\"id\": \"chatcmpl-35f1ed9516203687\", \"object\": \"chat.completion.chunk\", \"created\": 1765255428, \"model\": \"openai/gpt-4o\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \"alph\"}, \"logprobs\": null, \"finish_reason\": null}]}",
+          "data: {\"id\": \"chatcmpl-35f1ed9516203687\", \"object\": \"chat.completion.chunk\", \"created\": 1765255428, \"model\": \"openai/gpt-4o\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \"a\"}, \"logprobs\": null, \"finish_reason\": null}]}",
+          "data: {\"id\": \"chatcmpl-35f1ed9516203687\", \"object\": \"chat.completion.chunk\", \"created\": 1765255428, \"model\": \"openai/gpt-4o\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \" na\\u00efve gamma \\ud83d\\ude42\"}, \"logprobs\": null, \"finish_reason\": null}]}",
+          "data: {\"id\": \"chatcmpl-35f1ed9516203687\", \"object\": \"chat.completion.chunk\", \"created\": 1765255428, \"model\": \"openai/gpt-4o\", \"choices\": [{\"index\": 0, \"delta\": {}, \"logprobs\": null, \"finish_reason\": \"stop\"}]}",
+          "data: [DONE]"
+        ]
+      }
+    }
+  ],
+  "call": {
+    "provider": "gateway",
+    "provider_options": {
+      "gateway_url": "https://gateway.example.com/v1",
+      "router_mode": "modest"
+    },
+    "kind": "astream",
+    "messages": [
+      {
+        "role": "user",
+        "content": "🙂"
+      }
+    ],
+    "config": {
+      "model": "openai/gpt-4o",
+      "temperature": 0.7,
+      "max_tokens": 64,
+      "top_p": 0.9,
+      "stop": [
+        "END",
+        "STOP"
+      ]
+    },
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "tool_search_0",
+          "description": "Reply with one word",
+          "parameters": {
+            "type": "object",
+            "properties": {}
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "tool_lookup_1",
+          "description": "Reply with one word",
+          "parameters": {
+            "type": "object",
+            "properties": {}
+          }
+        }
+      }
+    ],
+    "tool_choice": "auto",
+    "expected": [
+      {
+        "id": "chatcmpl-35f1ed9516203687",
+        "model": "openai/gpt-4o",
+        "content": "alph",
+        "role": null,
+        "tool_calls": null,
+        "finish_reason": null,
+        "is_finished": false
+      },
+      {
+        "id": "chatcmpl-35f1ed9516203687",
+        "model": "openai/gpt-4o",
+        "content": "a",
+        "role": null,
+        "tool_calls": null,
+        "finish_reason": null,
+        "is_finished": false
+      },
+      {
+        "id": "chatcmpl-35f1ed9516203687",
+        "model": "openai/gpt-4o",
+        "content": " naïve gamma 🙂",
+        "role": null,
+        "tool_calls": null,
+        "finish_reason": null,
+        "is_finished": false
+      },
+      {
+        "id": null,
+        "model": null,
+        "content": null,
+        "role": null,
+        "tool_calls": null,
+        "finish_reason": "stop",
+        "is_finished": true
+      }
+    ]
+  }
+}

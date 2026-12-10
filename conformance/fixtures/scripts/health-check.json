@@ -1,0 +1,719 @@
+[
+  {
+    "id": "scripts.health-check.0000",
+    "area": "scripts",
+    "kind": "evaluate",
+    "compare": "regex",
+    "input": {
+      "argv": [],
+      "env": {
+        "SESSION_ENABLED": "false",
+        "MEMORY_ENABLED": "false",
+        "TEMPORAL_ENABLED": "false",
+        "VECTOR_STORE_PROVIDER": "qdrant",
+        "LANGFUSE_ENABLED": "true",
+        "DEFAULT_LLM_MODEL": "gemini/gemini-2.5-flash"
+      }
+    },
+    "expected": "^\n============================================================\n  \ud83c\udfe5 Orchestrator SDK Health Check\n============================================================\n\n  Status: \u26a0\ufe0f DEGRADED\n  Time:   [0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}\n  Latency: -?[0-9]+(\\.[0-9]+)?(e[-+]?[0-9]+)?ms total\n\n  --------------------------------------------------------\n  SERVICE        \u2502 STATUS     \u2502   LATENCY \u2502 MESSAGE\n  --------------------------------------------------------\n  \u2705 REDIS        \u2502 HEALTHY    \u2502 +[0-9.]+ms \u2502 Redis disabled \\(SESSION_ENABLED=false\\)\n  \u2705 QDRANT       \u2502 HEALTHY    \u2502 +[0-9.]+ms \u2502 Qdrant disabled \\(MEMORY_ENABLED=false\\)\n  \u26a0\ufe0f LANGFUSE     \u2502 DEGRADED   \u2502 +[0-9.]+ms \u2502 Langfuse credentials not configured\n  \u26a0\ufe0f LLM          \u2502 DEGRADED   \u2502 +[0-9.]+ms \u2502 No LLM API keys configured\n  \u2705 TEMPORAL     \u2502 HEALTHY    \u2502 +[0-9.]+ms \u2502 Temporal disabled \\(TEMPORAL_ENABLED=false\\)\n  \u2705 SESSION_PERSISTENCE \u2502 HEALTHY    \u2502 +[0-9.]+ms \u2502 Sessions disabled \\(SESSION_ENABLED=false\\)\n  --------------------------------------------------------\n\n  Summary: 4 healthy, 2 degraded, 0 unhealthy\n\n  \u26a0\ufe0f  Some services degraded \\(non-critical\\)\n\n<exit 0>$",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "stdout, then <exit N>; SDK log lines are not part of it"
+  },
+  {
+    "id": "scripts.health-check.0001",
+    "area": "scripts",
+    "kind": "evaluate",
+    "compare": "regex",
+    "input": {
+      "argv": [
+        "-s",
+        "vector_store",
+        "-j",
+        "-t",
+        "2.5"
+      ],
+      "env": {
+        "SESSION_ENABLED": "false",
+        "MEMORY_ENABLED": "false",
+        "TEMPORAL_ENABLED": "false",
+        "VECTOR_STORE_PROVIDER": "milvus",
+        "LANGFUSE_ENABLED": "true",
+        "DEFAULT_LLM_MODEL": "gpt-4o-mini",
+        "ANTHROPIC_API_KEY": "test-6fba9e56"
+      }
+    },
+    "expected": "^\\{\n  \"status\": \"healthy\",\n  \"total_latency_ms\": -?[0-9]+(\\.[0-9]+)?(e[-+]?[0-9]+)?,\n  \"checked_at\": \"[^\"]*\",\n  \"checks\": \\{\n    \"milvus\": \\{\n      \"name\": \"milvus\",\n      \"status\": \"healthy\",\n      \"message\": \"Milvus disabled \\(MEMORY_ENABLED=false\\)\",\n      \"latency_ms\": -?[0-9]+(\\.[0-9]+)?(e[-+]?[0-9]+)?,\n      \"details\": \\{\n        \"enabled\": false\n      \\},\n      \"checked_at\": \"[^\"]*\"\n    \\}\n  \\}\n\\}\n  \u2705 All checks passed!\n\n<exit 0>$",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "stdout, then <exit N>; SDK log lines are not part of it"
+  },
+  {
+    "id": "scripts.health-check.0002",
+    "area": "scripts",
+    "kind": "evaluate",
+    "compare": "regex",
+    "input": {
+      "argv": [
+        "-s",
+        "redis",
+        "-v"
+      ],
+      "env": {
+        "SESSION_ENABLED": "false",
+        "MEMORY_ENABLED": "false",
+        "TEMPORAL_ENABLED": "false",
+        "VECTOR_STORE_PROVIDER": "milvus",
+        "LANGFUSE_ENABLED": "false",
+        "DEFAULT_LLM_MODEL": "claude-haiku-4-5-20251001",
+        "ANTHROPIC_API_KEY": "test-cbfaeadf"
+      }
+    },
+    "expected": "^\n============================================================\n  \ud83c\udfe5 Orchestrator SDK Health Check\n============================================================\n\n  Status: \u2705 HEALTHY\n  Time:   [0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}\n  Latency: -?[0-9]+(\\.[0-9]+)?(e[-+]?[0-9]+)?ms total\n\n  --------------------------------------------------------\n  SERVICE        \u2502 STATUS     \u2502   LATENCY \u2502 MESSAGE\n  --------------------------------------------------------\n  \u2705 REDIS        \u2502 HEALTHY    \u2502 +[0-9.]+ms \u2502 Redis disabled \\(SESSION_ENABLED=false\\)\n  --------------------------------------------------------\n\n  Summary: 1 healthy, 0 degraded, 0 unhealthy\n\n  \u2705 All checks passed!\n\n<exit 0>$",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "stdout, then <exit N>; SDK log lines are not part of it"
+  },
+  {
+    "id": "scripts.health-check.0003",
+    "area": "scripts",
+    "kind": "evaluate",
+    "compare": "regex",
+    "input": {
+      "argv": [
+        "-q"
+      ],
+      "env": {
+        "SESSION_ENABLED": "false",
+        "MEMORY_ENABLED": "false",
+        "TEMPORAL_ENABLED": "false",
+        "VECTOR_STORE_PROVIDER": "milvus",
+        "LANGFUSE_ENABLED": "false",
+        "DEFAULT_LLM_MODEL": "claude-haiku-4-5-20251001",
+        "AZURE_API_KEY": "test-a44d4a5a"
+      }
+    },
+    "expected": "^<exit 0>$",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "stdout, then <exit N>; SDK log lines are not part of it"
+  },
+  {
+    "id": "scripts.health-check.0004",
+    "area": "scripts",
+    "kind": "evaluate",
+    "compare": "regex",
+    "input": {
+      "argv": [
+        "-j",
+        "-v",
+        "-q",
+        "-t",
+        "1e1"
+      ],
+      "env": {
+        "SESSION_ENABLED": "true",
+        "MEMORY_ENABLED": "false",
+        "TEMPORAL_ENABLED": "false",
+        "VECTOR_STORE_PROVIDER": "qdrant",
+        "LANGFUSE_ENABLED": "false",
+        "DEFAULT_LLM_MODEL": "gpt-4o-mini",
+        "SESSION_REDIS_HOST": "127.0.0.1",
+        "SESSION_REDIS_PORT": "1",
+        "OPENAI_API_KEY": "test-25fffa35",
+        "GEMINI_API_KEY": "test-c99a16d3"
+      }
+    },
+    "expected": "^\\{\n  \"status\": \"unhealthy\",\n  \"total_latency_ms\": -?[0-9]+(\\.[0-9]+)?(e[-+]?[0-9]+)?,\n  \"checked_at\": \"[^\"]*\",\n  \"checks\": \\{\n    \"redis\": \\{\n      \"name\": \"redis\",\n      \"status\": \"unhealthy\",\n      \"message\": \"[^\\n]*\",\n      \"latency_ms\": -?[0-9]+(\\.[0-9]+)?(e[-+]?[0-9]+)?,\n      \"details\": (\\{\\}|\\{[\\s\\S]*?\\n      \\}),\n      \"checked_at\": \"[^\"]*\"\n    \\},\n    \"qdrant\": \\{\n      \"name\": \"qdrant\",\n      \"status\": \"healthy\",\n      \"message\": \"Qdrant disabled \\(MEMORY_ENABLED=false\\)\",\n      \"latency_ms\": -?[0-9]+(\\.[0-9]+)?(e[-+]?[0-9]+)?,\n      \"details\": \\{\n        \"enabled\": false\n      \\},\n      \"checked_at\": \"[^\"]*\"\n    \\},\n    \"langfuse\": \\{\n      \"name\": \"langfuse\",\n      \"status\": \"healthy\",\n      \"message\": \"Langfuse disabled \\(LANGFUSE_ENABLED=false\\)\",\n      \"latency_ms\": -?[0-9]+(\\.[0-9]+)?(e[-+]?[0-9]+)?,\n      \"details\": \\{\n        \"enabled\": false\n      \\},\n      \"checked_at\": \"[^\"]*\"\n    \\},\n    \"llm\": \\{\n      \"name\": \"llm\",\n      \"status\": \"healthy\",\n      \"message\": \"LLM configured with model: gpt-4o-mini\",\n      \"latency_ms\": -?[0-9]+(\\.[0-9]+)?(e[-+]?[0-9]+)?,\n      \"details\": \\{\n        \"default_model\": \"gpt-4o-mini\",\n        \"openai\": true,\n        \"anthropic\": false,\n        \"gemini\": true,\n        \"azure\": false,\n        \"max_tokens\": 128000\n      \\},\n      \"checked_at\": \"[^\"]*\"\n    \\},\n    \"temporal\": \\{\n      \"name\": \"temporal\",\n      \"status\": \"healthy\",\n      \"message\": \"Temporal disabled \\(TEMPORAL_ENABLED=false\\)\",\n      \"latency_ms\": -?[0-9]+(\\.[0-9]+)?(e[-+]?[0-9]+)?,\n      \"details\": \\{\n        \"enabled\": false\n      \\},\n      \"checked_at\": \"[^\"]*\"\n    \\},\n    \"session_persistence\": \\{\n      \"name\": \"session_persistence\",\n      \"status\": \"healthy\",\n      \"message\": \"Session client not initialized yet\",\n      \"latency_ms\": -?[0-9]+(\\.[0-9]+)?(e[-+]?[0-9]+)?,\n      \"details\": \\{\n        \"enabled\": true,\n        \"persistence_degraded\": false,\n        \"initialized\": false\n      \\},\n      \"checked_at\": \"[^\"]*\"\n    \\}\n  \\}\n\\}\n<exit 1>$",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "stdout, then <exit N>; SDK log lines are not part of it"
+  },
+  {
+    "id": "scripts.health-check.0005",
+    "area": "scripts",
+    "kind": "evaluate",
+    "compare": "regex",
+    "input": {
+      "argv": [
+        "-s",
+        "bogus",
+        "-v"
+      ],
+      "env": {
+        "SESSION_ENABLED": "false",
+        "MEMORY_ENABLED": "false",
+        "TEMPORAL_ENABLED": "false",
+        "VECTOR_STORE_PROVIDER": "qdrant",
+        "LANGFUSE_ENABLED": "false",
+        "DEFAULT_LLM_MODEL": "azure/gpt-4o",
+        "ANTHROPIC_API_KEY": "test-0b4fdc75",
+        "GEMINI_API_KEY": "test-94e3dd0e"
+      }
+    },
+    "expected": "^<exit 2>$",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "stdout, then <exit N>; SDK log lines are not part of it"
+  },
+  {
+    "id": "scripts.health-check.0006",
+    "area": "scripts",
+    "kind": "evaluate",
+    "compare": "regex",
+    "input": {
+      "argv": [],
+      "env": {
+        "SESSION_ENABLED": "false",
+        "MEMORY_ENABLED": "false",
+        "TEMPORAL_ENABLED": "false",
+        "VECTOR_STORE_PROVIDER": "qdrant",
+        "LANGFUSE_ENABLED": "true",
+        "DEFAULT_LLM_MODEL": "gpt-4o-mini",
+        "AZURE_API_KEY": "test-9d4abd80"
+      }
+    },
+    "expected": "^\n============================================================\n  \ud83c\udfe5 Orchestrator SDK Health Check\n============================================================\n\n  Status: \u26a0\ufe0f DEGRADED\n  Time:   [0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}\n  Latency: -?[0-9]+(\\.[0-9]+)?(e[-+]?[0-9]+)?ms total\n\n  --------------------------------------------------------\n  SERVICE        \u2502 STATUS     \u2502   LATENCY \u2502 MESSAGE\n  --------------------------------------------------------\n  \u2705 REDIS        \u2502 HEALTHY    \u2502 +[0-9.]+ms \u2502 Redis disabled \\(SESSION_ENABLED=false\\)\n  \u2705 QDRANT       \u2502 HEALTHY    \u2502 +[0-9.]+ms \u2502 Qdrant disabled \\(MEMORY_ENABLED=false\\)\n  \u26a0\ufe0f LANGFUSE     \u2502 DEGRADED   \u2502 +[0-9.]+ms \u2502 Langfuse credentials not configured\n  \u2705 LLM          \u2502 HEALTHY    \u2502 +[0-9.]+ms \u2502 LLM configured with model: gpt-4o-mini\n  \u2705 TEMPORAL     \u2502 HEALTHY    \u2502 +[0-9.]+ms \u2502 Temporal disabled \\(TEMPORAL_ENABLED=false\\)\n  \u2705 SESSION_PERSISTENCE \u2502 HEALTHY    \u2502 +[0-9.]+ms \u2502 Sessions disabled \\(SESSION_ENABLED=false\\)\n  --------------------------------------------------------\n\n  Summary: 5 healthy, 1 degraded, 0 unhealthy\n\n  \u26a0\ufe0f  Some services degraded \\(non-critical\\)\n\n<exit 0>$",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "stdout, then <exit N>; SDK log lines are not part of it"
+  },
+  {
+    "id": "scripts.health-check.0007",
+    "area": "scripts",
+    "kind": "evaluate",
+    "compare": "regex",
+    "input": {
+      "argv": [
+        "-j",
+        "-q",
+        "-t",
+        "1"
+      ],
+      "env": {
+        "SESSION_ENABLED": "false",
+        "MEMORY_ENABLED": "false",
+        "TEMPORAL_ENABLED": "false",
+        "VECTOR_STORE_PROVIDER": "milvus",
+        "LANGFUSE_ENABLED": "false",
+        "DEFAULT_LLM_MODEL": "claude-haiku-4-5-20251001"
+      }
+    },
+    "expected": "^\\{\n  \"status\": \"degraded\",\n  \"total_latency_ms\": -?[0-9]+(\\.[0-9]+)?(e[-+]?[0-9]+)?,\n  \"checked_at\": \"[^\"]*\",\n  \"checks\": \\{\n    \"redis\": \\{\n      \"name\": \"redis\",\n      \"status\": \"healthy\",\n      \"message\": \"[^\\n]*\",\n      \"latency_ms\": -?[0-9]+(\\.[0-9]+)?(e[-+]?[0-9]+)?,\n      \"details\": (\\{\\}|\\{[\\s\\S]*?\\n      \\}),\n      \"checked_at\": \"[^\"]*\"\n    \\},\n    \"milvus\": \\{\n      \"name\": \"milvus\",\n      \"status\": \"healthy\",\n      \"message\": \"Milvus disabled \\(MEMORY_ENABLED=false\\)\",\n      \"latency_ms\": -?[0-9]+(\\.[0-9]+)?(e[-+]?[0-9]+)?,\n      \"details\": \\{\n        \"enabled\": false\n      \\},\n      \"checked_at\": \"[^\"]*\"\n    \\},\n    \"langfuse\": \\{\n      \"name\": \"langfuse\",\n      \"status\": \"healthy\",\n      \"message\": \"Langfuse disabled \\(LANGFUSE_ENABLED=false\\)\",\n      \"latency_ms\": -?[0-9]+(\\.[0-9]+)?(e[-+]?[0-9]+)?,\n      \"details\": \\{\n        \"enabled\": false\n      \\},\n      \"checked_at\": \"[^\"]*\"\n    \\},\n    \"llm\": \\{\n      \"name\": \"llm\",\n      \"status\": \"degraded\",\n      \"message\": \"No LLM API keys configured\",\n      \"latency_ms\": -?[0-9]+(\\.[0-9]+)?(e[-+]?[0-9]+)?,\n      \"details\": \\{\n        \"openai\": false,\n        \"anthropic\": false,\n        \"gemini\": false,\n        \"azure\": false\n      \\},\n      \"checked_at\": \"[^\"]*\"\n    \\},\n    \"temporal\": \\{\n      \"name\": \"temporal\",\n      \"status\": \"healthy\",\n      \"message\": \"Temporal disabled \\(TEMPORAL_ENABLED=false\\)\",\n      \"latency_ms\": -?[0-9]+(\\.[0-9]+)?(e[-+]?[0-9]+)?,\n      \"details\": \\{\n        \"enabled\": false\n      \\},\n      \"checked_at\": \"[^\"]*\"\n    \\},\n    \"session_persistence\": \\{\n      \"name\": \"session_persistence\",\n      \"status\": \"healthy\",\n      \"message\": \"Sessions disabled \\(SESSION_ENABLED=false\\)\",\n      \"latency_ms\": -?[0-9]+(\\.[0-9]+)?(e[-+]?[0-9]+)?,\n      \"details\": \\{\n        \"enabled\": false,\n        \"persistence_degraded\": false\n      \\},\n      \"checked_at\": \"[^\"]*\"\n    \\}\n  \\}\n\\}\n<exit 0>$",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "stdout, then <exit N>; SDK log lines are not part of it"
+  },
+  {
+    "id": "scripts.health-check.0008",
+    "area": "scripts",
+    "kind": "evaluate",
+    "compare": "regex",
+    "input": {
+      "argv": [
+        "-s",
+        "bogus",
+        "-v"
+      ],
+      "env": {
+        "SESSION_ENABLED": "true",
+        "MEMORY_ENABLED": "false",
+        "TEMPORAL_ENABLED": "false",
+        "VECTOR_STORE_PROVIDER": "qdrant",
+        "LANGFUSE_ENABLED": "false",
+        "DEFAULT_LLM_MODEL": "gemini/gemini-2.5-flash",
+        "SESSION_REDIS_HOST": "127.0.0.1",
+        "SESSION_REDIS_PORT": "1",
+        "AZURE_API_KEY": "test-37b88aa3"
+      }
+    },
+    "expected": "^<exit 2>$",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "stdout, then <exit N>; SDK log lines are not part of it"
+  },
+  {
+    "id": "scripts.health-check.0009",
+    "area": "scripts",
+    "kind": "evaluate",
+    "compare": "regex",
+    "input": {
+      "argv": [
+        "-s",
+        "milvus",
+        "-j",
+        "-v",
+        "-q",
+        "-t",
+        "1e1"
+      ],
+      "env": {
+        "SESSION_ENABLED": "true",
+        "MEMORY_ENABLED": "false",
+        "TEMPORAL_ENABLED": "false",
+        "VECTOR_STORE_PROVIDER": "milvus",
+        "LANGFUSE_ENABLED": "true",
+        "DEFAULT_LLM_MODEL": "claude-haiku-4-5-20251001",
+        "SESSION_REDIS_HOST": "127.0.0.1",
+        "SESSION_REDIS_PORT": "1",
+        "ANTHROPIC_API_KEY": "test-c73a48a1"
+      }
+    },
+    "expected": "^\\{\n  \"status\": \"healthy\",\n  \"total_latency_ms\": -?[0-9]+(\\.[0-9]+)?(e[-+]?[0-9]+)?,\n  \"checked_at\": \"[^\"]*\",\n  \"checks\": \\{\n    \"milvus\": \\{\n      \"name\": \"milvus\",\n      \"status\": \"healthy\",\n      \"message\": \"Milvus disabled \\(MEMORY_ENABLED=false\\)\",\n      \"latency_ms\": -?[0-9]+(\\.[0-9]+)?(e[-+]?[0-9]+)?,\n      \"details\": \\{\n        \"enabled\": false\n      \\},\n      \"checked_at\": \"[^\"]*\"\n    \\}\n  \\}\n\\}\n<exit 0>$",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "stdout, then <exit N>; SDK log lines are not part of it"
+  },
+  {
+    "id": "scripts.health-check.0010",
+    "area": "scripts",
+    "kind": "evaluate",
+    "compare": "regex",
+    "input": {
+      "argv": [
+        "-j"
+      ],
+      "env": {
+        "SESSION_ENABLED": "true",
+        "MEMORY_ENABLED": "false",
+        "TEMPORAL_ENABLED": "false",
+        "VECTOR_STORE_PROVIDER": "qdrant",
+        "LANGFUSE_ENABLED": "true",
+        "DEFAULT_LLM_MODEL": "gpt-4o-mini",
+        "SESSION_REDIS_HOST": "127.0.0.1",
+        "SESSION_REDIS_PORT": "1"
+      }
+    },
+    "expected": "^\\{\n  \"status\": \"unhealthy\",\n  \"total_latency_ms\": -?[0-9]+(\\.[0-9]+)?(e[-+]?[0-9]+)?,\n  \"checked_at\": \"[^\"]*\",\n  \"checks\": \\{\n    \"redis\": \\{\n      \"name\": \"redis\",\n      \"status\": \"unhealthy\",\n      \"message\": \"[^\\n]*\",\n      \"latency_ms\": -?[0-9]+(\\.[0-9]+)?(e[-+]?[0-9]+)?,\n      \"details\": (\\{\\}|\\{[\\s\\S]*?\\n      \\}),\n      \"checked_at\": \"[^\"]*\"\n    \\},\n    \"qdrant\": \\{\n      \"name\": \"qdrant\",\n      \"status\": \"healthy\",\n      \"message\": \"Qdrant disabled \\(MEMORY_ENABLED=false\\)\",\n      \"latency_ms\": -?[0-9]+(\\.[0-9]+)?(e[-+]?[0-9]+)?,\n      \"details\": \\{\n        \"enabled\": false\n      \\},\n      \"checked_at\": \"[^\"]*\"\n    \\},\n    \"langfuse\": \\{\n      \"name\": \"langfuse\",\n      \"status\": \"degraded\",\n      \"message\": \"Langfuse credentials not configured\",\n      \"latency_ms\": -?[0-9]+(\\.[0-9]+)?(e[-+]?[0-9]+)?,\n      \"details\": \\{\n        \"enabled\": true,\n        \"configured\": false\n      \\},\n      \"checked_at\": \"[^\"]*\"\n    \\},\n    \"llm\": \\{\n      \"name\": \"llm\",\n      \"status\": \"degraded\",\n      \"message\": \"No LLM API keys configured\",\n      \"latency_ms\": -?[0-9]+(\\.[0-9]+)?(e[-+]?[0-9]+)?,\n      \"details\": \\{\n        \"openai\": false,\n        \"anthropic\": false,\n        \"gemini\": false,\n        \"azure\": false\n      \\},\n      \"checked_at\": \"[^\"]*\"\n    \\},\n    \"temporal\": \\{\n      \"name\": \"temporal\",\n      \"status\": \"healthy\",\n      \"message\": \"Temporal disabled \\(TEMPORAL_ENABLED=false\\)\",\n      \"latency_ms\": -?[0-9]+(\\.[0-9]+)?(e[-+]?[0-9]+)?,\n      \"details\": \\{\n        \"enabled\": false\n      \\},\n      \"checked_at\": \"[^\"]*\"\n    \\},\n    \"session_persistence\": \\{\n      \"name\": \"session_persistence\",\n      \"status\": \"healthy\",\n      \"message\": \"Session client not initialized yet\",\n      \"latency_ms\": -?[0-9]+(\\.[0-9]+)?(e[-+]?[0-9]+)?,\n      \"details\": \\{\n        \"enabled\": true,\n        \"persistence_degraded\": false,\n        \"initialized\": false\n      \\},\n      \"checked_at\": \"[^\"]*\"\n    \\}\n  \\}\n\\}\n  \u274c Health check failed!\n\n<exit 1>$",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "stdout, then <exit N>; SDK log lines are not part of it"
+  },
+  {
+    "id": "scripts.health-check.0011",
+    "area": "scripts",
+    "kind": "evaluate",
+    "compare": "regex",
+    "input": {
+      "argv": [
+        "-j"
+      ],
+      "env": {
+        "SESSION_ENABLED": "true",
+        "MEMORY_ENABLED": "false",
+        "TEMPORAL_ENABLED": "false",
+        "VECTOR_STORE_PROVIDER": "qdrant",
+        "LANGFUSE_ENABLED": "false",
+        "DEFAULT_LLM_MODEL": "claude-haiku-4-5-20251001",
+        "SESSION_REDIS_HOST": "127.0.0.1",
+        "SESSION_REDIS_PORT": "1",
+        "OPENAI_API_KEY": "test-73784c5f"
+      }
+    },
+    "expected": "^\\{\n  \"status\": \"unhealthy\",\n  \"total_latency_ms\": -?[0-9]+(\\.[0-9]+)?(e[-+]?[0-9]+)?,\n  \"checked_at\": \"[^\"]*\",\n  \"checks\": \\{\n    \"redis\": \\{\n      \"name\": \"redis\",\n      \"status\": \"unhealthy\",\n      \"message\": \"[^\\n]*\",\n      \"latency_ms\": -?[0-9]+(\\.[0-9]+)?(e[-+]?[0-9]+)?,\n      \"details\": (\\{\\}|\\{[\\s\\S]*?\\n      \\}),\n      \"checked_at\": \"[^\"]*\"\n    \\},\n    \"qdrant\": \\{\n      \"name\": \"qdrant\",\n      \"status\": \"healthy\",\n      \"message\": \"Qdrant disabled \\(MEMORY_ENABLED=false\\)\",\n      \"latency_ms\": -?[0-9]+(\\.[0-9]+)?(e[-+]?[0-9]+)?,\n      \"details\": \\{\n        \"enabled\": false\n      \\},\n      \"checked_at\": \"[^\"]*\"\n    \\},\n    \"langfuse\": \\{\n      \"name\": \"langfuse\",\n      \"status\": \"healthy\",\n      \"message\": \"Langfuse disabled \\(LANGFUSE_ENABLED=false\\)\",\n      \"latency_ms\": -?[0-9]+(\\.[0-9]+)?(e[-+]?[0-9]+)?,\n      \"details\": \\{\n        \"enabled\": false\n      \\},\n      \"checked_at\": \"[^\"]*\"\n    \\},\n    \"llm\": \\{\n      \"name\": \"llm\",\n      \"status\": \"healthy\",\n      \"message\": \"LLM configured with model: claude-haiku-4-5-20251001\",\n      \"latency_ms\": -?[0-9]+(\\.[0-9]+)?(e[-+]?[0-9]+)?,\n      \"details\": \\{\n        \"default_model\": \"claude-haiku-4-5-20251001\",\n        \"openai\": true,\n        \"anthropic\": false,\n        \"gemini\": false,\n        \"azure\": false,\n        \"max_tokens\": 200000\n      \\},\n      \"checked_at\": \"[^\"]*\"\n    \\},\n    \"temporal\": \\{\n      \"name\": \"temporal\",\n      \"status\": \"healthy\",\n      \"message\": \"Temporal disabled \\(TEMPORAL_ENABLED=false\\)\",\n      \"latency_ms\": -?[0-9]+(\\.[0-9]+)?(e[-+]?[0-9]+)?,\n      \"details\": \\{\n        \"enabled\": false\n      \\},\n      \"checked_at\": \"[^\"]*\"\n    \\},\n    \"session_persistence\": \\{\n      \"name\": \"session_persistence\",\n      \"status\": \"healthy\",\n      \"message\": \"Session client not initialized yet\",\n      \"latency_ms\": -?[0-9]+(\\.[0-9]+)?(e[-+]?[0-9]+)?,\n      \"details\": \\{\n        \"enabled\": true,\n        \"persistence_degraded\": false,\n        \"initialized\": false\n      \\},\n      \"checked_at\": \"[^\"]*\"\n    \\}\n  \\}\n\\}\n  \u274c Health check failed!\n\n<exit 1>$",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "stdout, then <exit N>; SDK log lines are not part of it"
+  },
+  {
+    "id": "scripts.health-check.0012",
+    "area": "scripts",
+    "kind": "evaluate",
+    "compare": "regex",
+    "input": {
+      "argv": [
+        "-s",
+        "milvus",
+        "-j",
+        "-t",
+        "2.5"
+      ],
+      "env": {
+        "SESSION_ENABLED": "true",
+        "MEMORY_ENABLED": "false",
+        "TEMPORAL_ENABLED": "false",
+        "VECTOR_STORE_PROVIDER": "milvus",
+        "LANGFUSE_ENABLED": "false",
+        "DEFAULT_LLM_MODEL": "gemini/gemini-2.5-flash",
+        "SESSION_REDIS_HOST": "127.0.0.1",
+        "SESSION_REDIS_PORT": "1",
+        "OPENAI_API_KEY": "test-720b8344",
+        "ANTHROPIC_API_KEY": "test-688db942"
+      }
+    },
+    "expected": "^\\{\n  \"status\": \"healthy\",\n  \"total_latency_ms\": -?[0-9]+(\\.[0-9]+)?(e[-+]?[0-9]+)?,\n  \"checked_at\": \"[^\"]*\",\n  \"checks\": \\{\n    \"milvus\": \\{\n      \"name\": \"milvus\",\n      \"status\": \"healthy\",\n      \"message\": \"Milvus disabled \\(MEMORY_ENABLED=false\\)\",\n      \"latency_ms\": -?[0-9]+(\\.[0-9]+)?(e[-+]?[0-9]+)?,\n      \"details\": \\{\n        \"enabled\": false\n      \\},\n      \"checked_at\": \"[^\"]*\"\n    \\}\n  \\}\n\\}\n  \u2705 All checks passed!\n\n<exit 0>$",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "stdout, then <exit N>; SDK log lines are not part of it"
+  },
+  {
+    "id": "scripts.health-check.0013",
+    "area": "scripts",
+    "kind": "evaluate",
+    "compare": "regex",
+    "input": {
+      "argv": [],
+      "env": {
+        "SESSION_ENABLED": "true",
+        "MEMORY_ENABLED": "false",
+        "TEMPORAL_ENABLED": "false",
+        "VECTOR_STORE_PROVIDER": "qdrant",
+        "LANGFUSE_ENABLED": "true",
+        "DEFAULT_LLM_MODEL": "azure/gpt-4o",
+        "SESSION_REDIS_HOST": "127.0.0.1",
+        "SESSION_REDIS_PORT": "1",
+        "OPENAI_API_KEY": "test-066cebe4",
+        "ANTHROPIC_API_KEY": "test-c95de4b3"
+      }
+    },
+    "expected": "^\n============================================================\n  \ud83c\udfe5 Orchestrator SDK Health Check\n============================================================\n\n  Status: \u274c UNHEALTHY\n  Time:   [0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}\n  Latency: -?[0-9]+(\\.[0-9]+)?(e[-+]?[0-9]+)?ms total\n\n  --------------------------------------------------------\n  SERVICE        \u2502 STATUS     \u2502   LATENCY \u2502 MESSAGE\n  --------------------------------------------------------\n  \u274c REDIS        \u2502 UNHEALTHY  \u2502 +[0-9.]+ms \u2502 [^\\n]*(\\n     \u2514\u2500 [^\\n]*)*\n  \u2705 QDRANT       \u2502 HEALTHY    \u2502 +[0-9.]+ms \u2502 Qdrant disabled \\(MEMORY_ENABLED=false\\)\n  \u26a0\ufe0f LANGFUSE     \u2502 DEGRADED   \u2502 +[0-9.]+ms \u2502 Langfuse credentials not configured\n  \u2705 LLM          \u2502 HEALTHY    \u2502 +[0-9.]+ms \u2502 LLM configured with model: azure/gpt-4o\n  \u2705 TEMPORAL     \u2502 HEALTHY    \u2502 +[0-9.]+ms \u2502 Temporal disabled \\(TEMPORAL_ENABLED=false\\)\n  \u2705 SESSION_PERSISTENCE \u2502 HEALTHY    \u2502 +[0-9.]+ms \u2502 Session client not initialized yet\n  --------------------------------------------------------\n\n  Summary: 4 healthy, 1 degraded, 1 unhealthy\n\n  \ud83d\udca1 Recommendations:\n\n  REDIS:\n  \u2022 Check if Redis is running: docker ps \\| grep redis\n  \u2022 Verify SESSION_REDIS_HOST and SESSION_REDIS_PORT in \\.env\n  \u2022 Test connection: redis-cli -h <host> -p <port> ping\n\n  \u274c Health check failed!\n\n<exit 1>$",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "stdout, then <exit N>; SDK log lines are not part of it"
+  },
+  {
+    "id": "scripts.health-check.0014",
+    "area": "scripts",
+    "kind": "evaluate",
+    "compare": "regex",
+    "input": {
+      "argv": [
+        "-v",
+        "-t",
+        "2.5"
+      ],
+      "env": {
+        "SESSION_ENABLED": "false",
+        "MEMORY_ENABLED": "false",
+        "TEMPORAL_ENABLED": "false",
+        "VECTOR_STORE_PROVIDER": "milvus",
+        "LANGFUSE_ENABLED": "true",
+        "DEFAULT_LLM_MODEL": "gpt-4o-mini",
+        "AZURE_API_KEY": "test-a8071053"
+      }
+    },
+    "expected": "^\n============================================================\n  \ud83c\udfe5 Orchestrator SDK Health Check\n============================================================\n\n  Status: \u26a0\ufe0f DEGRADED\n  Time:   [0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}\n  Latency: -?[0-9]+(\\.[0-9]+)?(e[-+]?[0-9]+)?ms total\n\n  --------------------------------------------------------\n  SERVICE        \u2502 STATUS     \u2502   LATENCY \u2502 MESSAGE\n  --------------------------------------------------------\n  \u2705 REDIS        \u2502 HEALTHY    \u2502 +[0-9.]+ms \u2502 Redis disabled \\(SESSION_ENABLED=false\\)\n  \u2705 MILVUS       \u2502 HEALTHY    \u2502 +[0-9.]+ms \u2502 Milvus disabled \\(MEMORY_ENABLED=false\\)\n  \u26a0\ufe0f LANGFUSE     \u2502 DEGRADED   \u2502 +[0-9.]+ms \u2502 Langfuse credentials not configured\n  \u2705 LLM          \u2502 HEALTHY    \u2502 +[0-9.]+ms \u2502 LLM configured with model: gpt-4o-mini\n     \u2514\u2500 default_model: gpt-4o-mini\n     \u2514\u2500 openai: False\n     \u2514\u2500 anthropic: False\n     \u2514\u2500 gemini: False\n     \u2514\u2500 azure: True\n     \u2514\u2500 max_tokens: 128000\n  \u2705 TEMPORAL     \u2502 HEALTHY    \u2502 +[0-9.]+ms \u2502 Temporal disabled \\(TEMPORAL_ENABLED=false\\)\n  \u2705 SESSION_PERSISTENCE \u2502 HEALTHY    \u2502 +[0-9.]+ms \u2502 Sessions disabled \\(SESSION_ENABLED=false\\)\n     \u2514\u2500 persistence_degraded: False\n  --------------------------------------------------------\n\n  Summary: 5 healthy, 1 degraded, 0 unhealthy\n\n  \u26a0\ufe0f  Some services degraded \\(non-critical\\)\n\n<exit 0>$",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "stdout, then <exit N>; SDK log lines are not part of it"
+  },
+  {
+    "id": "scripts.health-check.0015",
+    "area": "scripts",
+    "kind": "evaluate",
+    "compare": "regex",
+    "input": {
+      "argv": [
+        "-s",
+        "milvus",
+        "-j",
+        "-v",
+        "-q",
+        "-t",
+        "1e1"
+      ],
+      "env": {
+        "SESSION_ENABLED": "false",
+        "MEMORY_ENABLED": "false",
+        "TEMPORAL_ENABLED": "false",
+        "VECTOR_STORE_PROVIDER": "qdrant",
+        "LANGFUSE_ENABLED": "true",
+        "DEFAULT_LLM_MODEL": "claude-haiku-4-5-20251001",
+        "ANTHROPIC_API_KEY": "test-c7910290"
+      }
+    },
+    "expected": "^\\{\n  \"status\": \"healthy\",\n  \"total_latency_ms\": -?[0-9]+(\\.[0-9]+)?(e[-+]?[0-9]+)?,\n  \"checked_at\": \"[^\"]*\",\n  \"checks\": \\{\n    \"milvus\": \\{\n      \"name\": \"milvus\",\n      \"status\": \"healthy\",\n      \"message\": \"Milvus disabled \\(MEMORY_ENABLED=false\\)\",\n      \"latency_ms\": -?[0-9]+(\\.[0-9]+)?(e[-+]?[0-9]+)?,\n      \"details\": \\{\n        \"enabled\": false\n      \\},\n      \"checked_at\": \"[^\"]*\"\n    \\}\n  \\}\n\\}\n<exit 0>$",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "stdout, then <exit N>; SDK log lines are not part of it"
+  },
+  {
+    "id": "scripts.health-check.0016",
+    "area": "scripts",
+    "kind": "evaluate",
+    "compare": "regex",
+    "input": {
+      "argv": [
+        "-j",
+        "-v"
+      ],
+      "env": {
+        "SESSION_ENABLED": "true",
+        "MEMORY_ENABLED": "false",
+        "TEMPORAL_ENABLED": "false",
+        "VECTOR_STORE_PROVIDER": "qdrant",
+        "LANGFUSE_ENABLED": "true",
+        "DEFAULT_LLM_MODEL": "azure/gpt-4o",
+        "SESSION_REDIS_HOST": "127.0.0.1",
+        "SESSION_REDIS_PORT": "1",
+        "GEMINI_API_KEY": "test-6ac56a25"
+      }
+    },
+    "expected": "^\\{\n  \"status\": \"unhealthy\",\n  \"total_latency_ms\": -?[0-9]+(\\.[0-9]+)?(e[-+]?[0-9]+)?,\n  \"checked_at\": \"[^\"]*\",\n  \"checks\": \\{\n    \"redis\": \\{\n      \"name\": \"redis\",\n      \"status\": \"unhealthy\",\n      \"message\": \"[^\\n]*\",\n      \"latency_ms\": -?[0-9]+(\\.[0-9]+)?(e[-+]?[0-9]+)?,\n      \"details\": (\\{\\}|\\{[\\s\\S]*?\\n      \\}),\n      \"checked_at\": \"[^\"]*\"\n    \\},\n    \"qdrant\": \\{\n      \"name\": \"qdrant\",\n      \"status\": \"healthy\",\n      \"message\": \"Qdrant disabled \\(MEMORY_ENABLED=false\\)\",\n      \"latency_ms\": -?[0-9]+(\\.[0-9]+)?(e[-+]?[0-9]+)?,\n      \"details\": \\{\n        \"enabled\": false\n      \\},\n      \"checked_at\": \"[^\"]*\"\n    \\},\n    \"langfuse\": \\{\n      \"name\": \"langfuse\",\n      \"status\": \"degraded\",\n      \"message\": \"Langfuse credentials not configured\",\n      \"latency_ms\": -?[0-9]+(\\.[0-9]+)?(e[-+]?[0-9]+)?,\n      \"details\": \\{\n        \"enabled\": true,\n        \"configured\": false\n      \\},\n      \"checked_at\": \"[^\"]*\"\n    \\},\n    \"llm\": \\{\n      \"name\": \"llm\",\n      \"status\": \"healthy\",\n      \"message\": \"LLM configured with model: azure/gpt-4o\",\n      \"latency_ms\": -?[0-9]+(\\.[0-9]+)?(e[-+]?[0-9]+)?,\n      \"details\": \\{\n        \"default_model\": \"azure/gpt-4o\",\n        \"openai\": false,\n        \"anthropic\": false,\n        \"gemini\": true,\n        \"azure\": false,\n        \"max_tokens\": 128000\n      \\},\n      \"checked_at\": \"[^\"]*\"\n    \\},\n    \"temporal\": \\{\n      \"name\": \"temporal\",\n      \"status\": \"healthy\",\n      \"message\": \"Temporal disabled \\(TEMPORAL_ENABLED=false\\)\",\n      \"latency_ms\": -?[0-9]+(\\.[0-9]+)?(e[-+]?[0-9]+)?,\n      \"details\": \\{\n        \"enabled\": false\n      \\},\n      \"checked_at\": \"[^\"]*\"\n    \\},\n    \"session_persistence\": \\{\n      \"name\": \"session_persistence\",\n      \"status\": \"healthy\",\n      \"message\": \"Session client not initialized yet\",\n      \"latency_ms\": -?[0-9]+(\\.[0-9]+)?(e[-+]?[0-9]+)?,\n      \"details\": \\{\n        \"enabled\": true,\n        \"persistence_degraded\": false,\n        \"initialized\": false\n      \\},\n      \"checked_at\": \"[^\"]*\"\n    \\}\n  \\}\n\\}\n  \u274c Health check failed!\n\n<exit 1>$",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "stdout, then <exit N>; SDK log lines are not part of it"
+  },
+  {
+    "id": "scripts.health-check.0017",
+    "area": "scripts",
+    "kind": "evaluate",
+    "compare": "regex",
+    "input": {
+      "argv": [
+        "-v",
+        "-q",
+        "-t",
+        "1"
+      ],
+      "env": {
+        "SESSION_ENABLED": "false",
+        "MEMORY_ENABLED": "false",
+        "TEMPORAL_ENABLED": "false",
+        "VECTOR_STORE_PROVIDER": "milvus",
+        "LANGFUSE_ENABLED": "false",
+        "DEFAULT_LLM_MODEL": "azure/gpt-4o",
+        "ANTHROPIC_API_KEY": "test-e6d902cd",
+        "AZURE_API_KEY": "test-a4e44e9d"
+      }
+    },
+    "expected": "^<exit 0>$",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "stdout, then <exit N>; SDK log lines are not part of it"
+  },
+  {
+    "id": "scripts.health-check.0018",
+    "area": "scripts",
+    "kind": "evaluate",
+    "compare": "regex",
+    "input": {
+      "argv": [
+        "-v",
+        "-t",
+        "2.5"
+      ],
+      "env": {
+        "SESSION_ENABLED": "false",
+        "MEMORY_ENABLED": "false",
+        "TEMPORAL_ENABLED": "false",
+        "VECTOR_STORE_PROVIDER": "milvus",
+        "LANGFUSE_ENABLED": "true",
+        "DEFAULT_LLM_MODEL": "gpt-4o-mini",
+        "AZURE_API_KEY": "test-7a842648"
+      }
+    },
+    "expected": "^\n============================================================\n  \ud83c\udfe5 Orchestrator SDK Health Check\n============================================================\n\n  Status: \u26a0\ufe0f DEGRADED\n  Time:   [0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}\n  Latency: -?[0-9]+(\\.[0-9]+)?(e[-+]?[0-9]+)?ms total\n\n  --------------------------------------------------------\n  SERVICE        \u2502 STATUS     \u2502   LATENCY \u2502 MESSAGE\n  --------------------------------------------------------\n  \u2705 REDIS        \u2502 HEALTHY    \u2502 +[0-9.]+ms \u2502 Redis disabled \\(SESSION_ENABLED=false\\)\n  \u2705 MILVUS       \u2502 HEALTHY    \u2502 +[0-9.]+ms \u2502 Milvus disabled \\(MEMORY_ENABLED=false\\)\n  \u26a0\ufe0f LANGFUSE     \u2502 DEGRADED   \u2502 +[0-9.]+ms \u2502 Langfuse credentials not configured\n  \u2705 LLM          \u2502 HEALTHY    \u2502 +[0-9.]+ms \u2502 LLM configured with model: gpt-4o-mini\n     \u2514\u2500 default_model: gpt-4o-mini\n     \u2514\u2500 openai: False\n     \u2514\u2500 anthropic: False\n     \u2514\u2500 gemini: False\n     \u2514\u2500 azure: True\n     \u2514\u2500 max_tokens: 128000\n  \u2705 TEMPORAL     \u2502 HEALTHY    \u2502 +[0-9.]+ms \u2502 Temporal disabled \\(TEMPORAL_ENABLED=false\\)\n  \u2705 SESSION_PERSISTENCE \u2502 HEALTHY    \u2502 +[0-9.]+ms \u2502 Sessions disabled \\(SESSION_ENABLED=false\\)\n     \u2514\u2500 persistence_degraded: False\n  --------------------------------------------------------\n\n  Summary: 5 healthy, 1 degraded, 0 unhealthy\n\n  \u26a0\ufe0f  Some services degraded \\(non-critical\\)\n\n<exit 0>$",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "stdout, then <exit N>; SDK log lines are not part of it"
+  },
+  {
+    "id": "scripts.health-check.0019",
+    "area": "scripts",
+    "kind": "evaluate",
+    "compare": "regex",
+    "input": {
+      "argv": [
+        "-j",
+        "-v",
+        "-q",
+        "-t",
+        "2.5"
+      ],
+      "env": {
+        "SESSION_ENABLED": "true",
+        "MEMORY_ENABLED": "false",
+        "TEMPORAL_ENABLED": "false",
+        "VECTOR_STORE_PROVIDER": "milvus",
+        "LANGFUSE_ENABLED": "false",
+        "DEFAULT_LLM_MODEL": "gpt-4o-mini",
+        "SESSION_REDIS_HOST": "127.0.0.1",
+        "SESSION_REDIS_PORT": "1"
+      }
+    },
+    "expected": "^\\{\n  \"status\": \"unhealthy\",\n  \"total_latency_ms\": -?[0-9]+(\\.[0-9]+)?(e[-+]?[0-9]+)?,\n  \"checked_at\": \"[^\"]*\",\n  \"checks\": \\{\n    \"redis\": \\{\n      \"name\": \"redis\",\n      \"status\": \"unhealthy\",\n      \"message\": \"[^\\n]*\",\n      \"latency_ms\": -?[0-9]+(\\.[0-9]+)?(e[-+]?[0-9]+)?,\n      \"details\": (\\{\\}|\\{[\\s\\S]*?\\n      \\}),\n      \"checked_at\": \"[^\"]*\"\n    \\},\n    \"milvus\": \\{\n      \"name\": \"milvus\",\n      \"status\": \"healthy\",\n      \"message\": \"Milvus disabled \\(MEMORY_ENABLED=false\\)\",\n      \"latency_ms\": -?[0-9]+(\\.[0-9]+)?(e[-+]?[0-9]+)?,\n      \"details\": \\{\n        \"enabled\": false\n      \\},\n      \"checked_at\": \"[^\"]*\"\n    \\},\n    \"langfuse\": \\{\n      \"name\": \"langfuse\",\n      \"status\": \"healthy\",\n      \"message\": \"Langfuse disabled \\(LANGFUSE_ENABLED=false\\)\",\n      \"latency_ms\": -?[0-9]+(\\.[0-9]+)?(e[-+]?[0-9]+)?,\n      \"details\": \\{\n        \"enabled\": false\n      \\},\n      \"checked_at\": \"[^\"]*\"\n    \\},\n    \"llm\": \\{\n      \"name\": \"llm\",\n      \"status\": \"degraded\",\n      \"message\": \"No LLM API keys configured\",\n      \"latency_ms\": -?[0-9]+(\\.[0-9]+)?(e[-+]?[0-9]+)?,\n      \"details\": \\{\n        \"openai\": false,\n        \"anthropic\": false,\n        \"gemini\": false,\n        \"azure\": false\n      \\},\n      \"checked_at\": \"[^\"]*\"\n    \\},\n    \"temporal\": \\{\n      \"name\": \"temporal\",\n      \"status\": \"healthy\",\n      \"message\": \"Temporal disabled \\(TEMPORAL_ENABLED=false\\)\",\n      \"latency_ms\": -?[0-9]+(\\.[0-9]+)?(e[-+]?[0-9]+)?,\n      \"details\": \\{\n        \"enabled\": false\n      \\},\n      \"checked_at\": \"[^\"]*\"\n    \\},\n    \"session_persistence\": \\{\n      \"name\": \"session_persistence\",\n      \"status\": \"healthy\",\n      \"message\": \"Session client not initialized yet\",\n      \"latency_ms\": -?[0-9]+(\\.[0-9]+)?(e[-+]?[0-9]+)?,\n      \"details\": \\{\n        \"enabled\": true,\n        \"persistence_degraded\": false,\n        \"initialized\": false\n      \\},\n      \"checked_at\": \"[^\"]*\"\n    \\}\n  \\}\n\\}\n<exit 1>$",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "stdout, then <exit N>; SDK log lines are not part of it"
+  },
+  {
+    "id": "scripts.health-check.0020",
+    "area": "scripts",
+    "kind": "evaluate",
+    "compare": "regex",
+    "input": {
+      "argv": [
+        "-s",
+        "vector_store",
+        "-v",
+        "-t",
+        "1e1"
+      ],
+      "env": {
+        "SESSION_ENABLED": "true",
+        "MEMORY_ENABLED": "false",
+        "TEMPORAL_ENABLED": "false",
+        "VECTOR_STORE_PROVIDER": "milvus",
+        "LANGFUSE_ENABLED": "true",
+        "DEFAULT_LLM_MODEL": "claude-haiku-4-5-20251001",
+        "SESSION_REDIS_HOST": "127.0.0.1",
+        "SESSION_REDIS_PORT": "1",
+        "AZURE_API_KEY": "test-5980c57c"
+      }
+    },
+    "expected": "^\n============================================================\n  \ud83c\udfe5 Orchestrator SDK Health Check\n============================================================\n\n  Status: \u2705 HEALTHY\n  Time:   [0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}\n  Latency: -?[0-9]+(\\.[0-9]+)?(e[-+]?[0-9]+)?ms total\n\n  --------------------------------------------------------\n  SERVICE        \u2502 STATUS     \u2502   LATENCY \u2502 MESSAGE\n  --------------------------------------------------------\n  \u2705 MILVUS       \u2502 HEALTHY    \u2502 +[0-9.]+ms \u2502 Milvus disabled \\(MEMORY_ENABLED=false\\)\n  --------------------------------------------------------\n\n  Summary: 1 healthy, 0 degraded, 0 unhealthy\n\n  \u2705 All checks passed!\n\n<exit 0>$",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "stdout, then <exit N>; SDK log lines are not part of it"
+  },
+  {
+    "id": "scripts.health-check.0021",
+    "area": "scripts",
+    "kind": "evaluate",
+    "compare": "regex",
+    "input": {
+      "argv": [
+        "-v",
+        "-q"
+      ],
+      "env": {
+        "SESSION_ENABLED": "false",
+        "MEMORY_ENABLED": "false",
+        "TEMPORAL_ENABLED": "false",
+        "VECTOR_STORE_PROVIDER": "qdrant",
+        "LANGFUSE_ENABLED": "false",
+        "DEFAULT_LLM_MODEL": "azure/gpt-4o",
+        "OPENAI_API_KEY": "test-142c41f2",
+        "ANTHROPIC_API_KEY": "test-c6c74f53",
+        "GEMINI_API_KEY": "test-49a38062"
+      }
+    },
+    "expected": "^<exit 0>$",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "stdout, then <exit N>; SDK log lines are not part of it"
+  },
+  {
+    "id": "scripts.health-check.0022",
+    "area": "scripts",
+    "kind": "evaluate",
+    "compare": "regex",
+    "input": {
+      "argv": [
+        "-s",
+        "qdrant",
+        "-j"
+      ],
+      "env": {
+        "SESSION_ENABLED": "false",
+        "MEMORY_ENABLED": "false",
+        "TEMPORAL_ENABLED": "false",
+        "VECTOR_STORE_PROVIDER": "qdrant",
+        "LANGFUSE_ENABLED": "true",
+        "DEFAULT_LLM_MODEL": "azure/gpt-4o",
+        "OPENAI_API_KEY": "test-812b121b"
+      }
+    },
+    "expected": "^\\{\n  \"status\": \"healthy\",\n  \"total_latency_ms\": -?[0-9]+(\\.[0-9]+)?(e[-+]?[0-9]+)?,\n  \"checked_at\": \"[^\"]*\",\n  \"checks\": \\{\n    \"qdrant\": \\{\n      \"name\": \"qdrant\",\n      \"status\": \"healthy\",\n      \"message\": \"Qdrant disabled \\(MEMORY_ENABLED=false\\)\",\n      \"latency_ms\": -?[0-9]+(\\.[0-9]+)?(e[-+]?[0-9]+)?,\n      \"details\": \\{\n        \"enabled\": false\n      \\},\n      \"checked_at\": \"[^\"]*\"\n    \\}\n  \\}\n\\}\n  \u2705 All checks passed!\n\n<exit 0>$",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "stdout, then <exit N>; SDK log lines are not part of it"
+  },
+  {
+    "id": "scripts.health-check.0023",
+    "area": "scripts",
+    "kind": "evaluate",
+    "compare": "regex",
+    "input": {
+      "argv": [
+        "-q"
+      ],
+      "env": {
+        "SESSION_ENABLED": "false",
+        "MEMORY_ENABLED": "false",
+        "TEMPORAL_ENABLED": "false",
+        "VECTOR_STORE_PROVIDER": "qdrant",
+        "LANGFUSE_ENABLED": "false",
+        "DEFAULT_LLM_MODEL": "gemini/gemini-2.5-flash",
+        "ANTHROPIC_API_KEY": "test-fd427b8d"
+      }
+    },
+    "expected": "^<exit 0>$",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "stdout, then <exit N>; SDK log lines are not part of it"
+  }
+]

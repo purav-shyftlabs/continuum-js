@@ -1,0 +1,423 @@
+{
+  "schema": "continuum-cassette/1",
+  "recorded_with": {
+    "sdk": "python",
+    "version": "2.1.0",
+    "at": "2026-12-10T18:57:42.077022+00:00",
+    "synthetic": true,
+    "note": "synthetic, re-record in nightly"
+  },
+  "interactions": [
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "system",
+              "content": "x café"
+            },
+            {
+              "role": "user",
+              "content": "x q\"uote café café menu"
+            }
+          ],
+          "temperature": 0.7
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wfae9489c5",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "🙂 42 café alpha beta hello",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 15,
+            "completion_tokens": 5,
+            "total_tokens": 20
+          }
+        },
+        "sse": null
+      }
+    },
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "user",
+              "content": "You are a quality supervisor evaluating step 1 output from agent 'w0-c'.\n\nOriginal task:\nx q\"uote café café menu\n\nAgent output:\n🙂 42 café alpha beta hello\n\nScore the output on a scale of 0.0 to 1.0:\n  0.0–0.4 = poor (missing key content, off-topic, or incomplete)\n  0.5–0.6 = acceptable (covers basics but lacks depth)\n  0.7–0.9 = good (thorough and relevant)\n  1.0     = excellent (comprehensive, precise, well-structured)\n\nReply in this exact format (two lines):\nSCORE: <number>\nFEEDBACK: <one sentence explaining what is missing or why it passed>"
+            }
+          ],
+          "max_tokens": 4096,
+          "temperature": 0.1
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wf0ccc24bf",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "SCORE: 0.95\nFEEDBACK: 🙂 hello hello",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 10,
+            "completion_tokens": 5,
+            "total_tokens": 15
+          }
+        },
+        "sse": null
+      }
+    },
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "system",
+              "content": "back\\slash café back\\slash beta 日本"
+            },
+            {
+              "role": "system",
+              "content": "Prior pipeline steps in this request:\nw0-c: 🙂 42 café alpha beta hello"
+            },
+            {
+              "role": "user",
+              "content": "🙂 42 café alpha beta hello"
+            }
+          ],
+          "temperature": 0.7
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wf137c896a",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "naïve naïve",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 14,
+            "completion_tokens": 5,
+            "total_tokens": 19
+          }
+        },
+        "sse": null
+      }
+    },
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "user",
+              "content": "You are a quality supervisor evaluating step 2 output from agent 'w1-c'.\n\nOriginal task:\n🙂 42 café alpha beta hello\n\nAgent output:\nnaïve naïve\n\nScore the output on a scale of 0.0 to 1.0:\n  0.0–0.4 = poor (missing key content, off-topic, or incomplete)\n  0.5–0.6 = acceptable (covers basics but lacks depth)\n  0.7–0.9 = good (thorough and relevant)\n  1.0     = excellent (comprehensive, precise, well-structured)\n\nReply in this exact format (two lines):\nSCORE: <number>\nFEEDBACK: <one sentence explaining what is missing or why it passed>"
+            }
+          ],
+          "max_tokens": 4096,
+          "temperature": 0.1
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wfa8726497",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "SCORE: 0.2\nFEEDBACK: 日本 x gamma",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 13,
+            "completion_tokens": 5,
+            "total_tokens": 18
+          }
+        },
+        "sse": null
+      }
+    },
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "system",
+              "content": "back\\slash café back\\slash beta 日本"
+            },
+            {
+              "role": "system",
+              "content": "Prior pipeline steps in this request:\nw0-c: 🙂 42 café alpha beta hello"
+            },
+            {
+              "role": "user",
+              "content": "🙂 42 café alpha beta hello\n\nPrevious attempt output:\nnaïve naïve\n\nQuality feedback: 日本 x gamma\n\nPlease improve your response based on this feedback."
+            }
+          ],
+          "temperature": 0.7
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wf26b1b9fa",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "x 42 alpha gamma 日本 x naïve 🙂 x",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 13,
+            "completion_tokens": 5,
+            "total_tokens": 18
+          }
+        },
+        "sse": null
+      }
+    },
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "user",
+              "content": "You are a quality supervisor evaluating step 2 output from agent 'w1-c'.\n\nOriginal task:\n🙂 42 café alpha beta hello\n\nAgent output:\nx 42 alpha gamma 日本 x naïve 🙂 x\n\nScore the output on a scale of 0.0 to 1.0:\n  0.0–0.4 = poor (missing key content, off-topic, or incomplete)\n  0.5–0.6 = acceptable (covers basics but lacks depth)\n  0.7–0.9 = good (thorough and relevant)\n  1.0     = excellent (comprehensive, precise, well-structured)\n\nReply in this exact format (two lines):\nSCORE: <number>\nFEEDBACK: <one sentence explaining what is missing or why it passed>"
+            }
+          ],
+          "max_tokens": 4096,
+          "temperature": 0.1
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wfbb52dd13",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "SCORE: 0.8\nFEEDBACK: q\"uote",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 16,
+            "completion_tokens": 5,
+            "total_tokens": 21
+          }
+        },
+        "sse": null
+      }
+    }
+  ],
+  "call": {
+    "name": "supervised-01",
+    "pattern": "supervised",
+    "base": "supervised",
+    "input": "x q\"uote café café menu",
+    "agents": [
+      {
+        "name": "w0-c",
+        "instructions": "x café"
+      },
+      {
+        "name": "w1-c",
+        "instructions": "back\\slash café back\\slash beta 日本"
+      }
+    ],
+    "merge": "structured",
+    "pass_full_history": true,
+    "max_iterations": 2,
+    "max_reflections": 2,
+    "summarise": false,
+    "truncate_chars": 2000,
+    "replanning": false,
+    "max_steps": 4,
+    "fork_pick": 0.28074765581027417,
+    "fork_edit": "gamma",
+    "seed": "20261211:supervised:1",
+    "expected": {
+      "response": {
+        "content": "x 42 alpha gamma 日本 x naïve 🙂 x",
+        "status": "success",
+        "error": null,
+        "turn_count": 2,
+        "agent_name": "wf-supervised",
+        "agents_used": [
+          "w0-c",
+          "w1-c"
+        ],
+        "usage": [
+          81,
+          30,
+          111
+        ],
+        "trace": "{\"completed_at\": \"<ts>\", \"created_at\": \"<ts>\", \"edit\": null, \"final_response\": \"x 42 alpha gamma 日本 x naïve 🙂 x\", \"forked_from_step\": null, \"handoff_chain\": [], \"metrics\": {\"agents\": [\"w0-c\", \"w1-c\", \"wf-supervised\"], \"error_count\": 0, \"step_count\": 5, \"total_latency_ms\": 0, \"total_tokens\": 57, \"turn_count\": 1}, \"parent_run_id\": null, \"root_agent\": \"wf-supervised\", \"run_id\": \"<id>\", \"schema_version\": 2, \"status\": \"success\", \"steps\": [{\"agent_name\": \"wf-supervised\", \"agent_stack\": [\"wf-supervised\"], \"completion_tokens\": 0, \"data_labels\": [], \"decision\": {\"label\": \"w0-c\", \"stage\": 0}, \"error\": null, \"input\": null, \"kind\": \"workflow_step\", \"latency_ms\": 0, \"messages_snapshot\": null, \"output\": null, \"parent_id\": null, \"prompt_tokens\": 0, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s1\", \"total_tokens\": 0, \"turn\": 0}, {\"agent_name\": \"w0-c\", \"agent_stack\": [\"w0-c\"], \"completion_tokens\": 5, \"data_labels\": [], \"decision\": \"final_answer\", \"error\": null, \"input\": null, \"kind\": \"llm_call\", \"latency_ms\": 0, \"messages_snapshot\": [{\"content\": \"x café\", \"role\": \"system\"}, {\"content\": \"x q\\\"uote café café menu\", \"role\": \"user\"}], \"output\": \"🙂 42 café alpha beta hello\", \"parent_id\": null, \"prompt_tokens\": 15, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s2\", \"total_tokens\": 20, \"turn\": 1}, {\"agent_name\": \"wf-supervised\", \"agent_stack\": [\"wf-supervised\"], \"completion_tokens\": 0, \"data_labels\": [], \"decision\": {\"label\": \"w1-c\", \"stage\": 1}, \"error\": null, \"input\": null, \"kind\": \"workflow_step\", \"latency_ms\": 0, \"messages_snapshot\": null, \"output\": null, \"parent_id\": null, \"prompt_tokens\": 0, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s3\", \"total_tokens\": 0, \"turn\": 0}, {\"agent_name\": \"w1-c\", \"agent_stack\": [\"w1-c\"], \"completion_tokens\": 5, \"data_labels\": [], \"decision\": \"final_answer\", \"error\": null, \"input\": null, \"kind\": \"llm_call\", \"latency_ms\": 0, \"messages_snapshot\": [{\"content\": \"back\\\\slash café back\\\\slash beta 日本\", \"role\": \"system\"}, {\"content\": \"Prior pipeline steps in this request:\\nw0-c: 🙂 42 café alpha beta hello\", \"role\": \"system\"}, {\"content\": \"🙂 42 café alpha beta hello\", \"role\": \"user\"}], \"output\": \"naïve naïve\", \"parent_id\": null, \"prompt_tokens\": 14, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s4\", \"total_tokens\": 19, \"turn\": 1}, {\"agent_name\": \"w1-c\", \"agent_stack\": [\"w1-c\"], \"completion_tokens\": 5, \"data_labels\": [], \"decision\": \"final_answer\", \"error\": null, \"input\": null, \"kind\": \"llm_call\", \"latency_ms\": 0, \"messages_snapshot\": [{\"content\": \"back\\\\slash café back\\\\slash beta 日本\", \"role\": \"system\"}, {\"content\": \"Prior pipeline steps in this request:\\nw0-c: 🙂 42 café alpha beta hello\", \"role\": \"system\"}, {\"content\": \"🙂 42 café alpha beta hello\\n\\nPrevious attempt output:\\nnaïve naïve\\n\\nQuality feedback: 日本 x gamma\\n\\nPlease improve your response based on this feedback.\", \"role\": \"user\"}], \"output\": \"x 42 alpha gamma 日本 x naïve 🙂 x\", \"parent_id\": null, \"prompt_tokens\": 13, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s5\", \"total_tokens\": 18, \"turn\": 1}], \"user_query\": \"x q\\\"uote café café menu\"}"
+      }
+    }
+  }
+}

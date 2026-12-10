@@ -1,0 +1,7534 @@
+[
+  {
+    "id": "workflow.forkable.0000",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "trace": {
+        "run_id": "t",
+        "root_agent": "pipe",
+        "schema_version": 2,
+        "user_query": "",
+        "final_response": "",
+        "status": "success",
+        "handoff_chain": [],
+        "created_at": "2026-01-01T00:00:00+00:00",
+        "completed_at": null,
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "llm_call",
+            "agent_name": "writer",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": true,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": ""
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "a",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "llm_call",
+            "agent_name": "writer",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": true,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [
+              {
+                "role": "system",
+                "content": "s"
+              },
+              {
+                "role": "user",
+                "content": "u"
+              },
+              {
+                "role": "assistant",
+                "content": "a"
+              }
+            ],
+            "data_labels": []
+          }
+        ],
+        "metrics": {
+          "step_count": 3,
+          "turn_count": 0,
+          "total_tokens": 0,
+          "total_latency_ms": 0,
+          "error_count": 0,
+          "agents": [
+            "a",
+            "writer"
+          ]
+        }
+      },
+      "override": {
+        "append": {
+          "role": "user",
+          "content": "app"
+        }
+      },
+      "stages": [
+        0,
+        1,
+        2,
+        5
+      ]
+    },
+    "expected": {
+      "step_stage": [
+        [
+          "s1",
+          0
+        ],
+        [
+          "s2",
+          1
+        ],
+        [
+          "s3",
+          2
+        ]
+      ],
+      "stage_first": [
+        [
+          0,
+          "s1"
+        ],
+        [
+          1,
+          "s2"
+        ],
+        [
+          2,
+          "s3"
+        ]
+      ],
+      "branch_outputs": [
+        [
+          0,
+          "True"
+        ],
+        [
+          2,
+          "True"
+        ]
+      ],
+      "resumed": [
+        "app",
+        "app",
+        "app",
+        "app"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.forkable.0001",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "trace": {
+        "run_id": "t",
+        "root_agent": "pipe",
+        "schema_version": 2,
+        "user_query": "",
+        "final_response": "",
+        "status": "success",
+        "handoff_chain": [],
+        "created_at": "2026-01-01T00:00:00+00:00",
+        "completed_at": null,
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "llm_call",
+            "agent_name": "reviewer",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": true,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [],
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "reviewer",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "llm_call",
+            "agent_name": "a",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": [
+              "a"
+            ],
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [],
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "llm_call",
+            "agent_name": "intake",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": {
+              "k": 1
+            },
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [],
+            "data_labels": []
+          },
+          {
+            "step_id": "s5",
+            "kind": "llm_call",
+            "agent_name": "writer",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": [
+              "a"
+            ],
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [],
+            "data_labels": []
+          },
+          {
+            "step_id": "s6",
+            "kind": "llm_call",
+            "agent_name": "reviewer",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": {
+              "k": 1
+            },
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s7",
+            "kind": "llm_call",
+            "agent_name": "intake",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": 7,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\u0378\u2002\udbfa\ude45\ufb01\ue685"
+              }
+            ],
+            "data_labels": []
+          }
+        ],
+        "metrics": {
+          "step_count": 7,
+          "turn_count": 0,
+          "total_tokens": 0,
+          "total_latency_ms": 0,
+          "error_count": 0,
+          "agents": [
+            "a",
+            "intake",
+            "reviewer",
+            "writer"
+          ]
+        }
+      },
+      "override": {
+        "append": {
+          "role": "user",
+          "content": "app"
+        }
+      },
+      "stages": [
+        0,
+        1,
+        2,
+        5
+      ]
+    },
+    "expected": {
+      "step_stage": [
+        [
+          "s1",
+          0
+        ],
+        [
+          "s2",
+          0
+        ],
+        [
+          "s3",
+          1
+        ],
+        [
+          "s4",
+          2
+        ],
+        [
+          "s5",
+          3
+        ],
+        [
+          "s6",
+          4
+        ],
+        [
+          "s7",
+          5
+        ]
+      ],
+      "stage_first": [
+        [
+          0,
+          "s1"
+        ],
+        [
+          1,
+          "s3"
+        ],
+        [
+          2,
+          "s4"
+        ],
+        [
+          3,
+          "s5"
+        ],
+        [
+          4,
+          "s6"
+        ],
+        [
+          5,
+          "s7"
+        ]
+      ],
+      "branch_outputs": [
+        [
+          0,
+          "True"
+        ],
+        [
+          1,
+          "['a']"
+        ],
+        [
+          2,
+          "{'k': 1}"
+        ],
+        [
+          3,
+          "['a']"
+        ],
+        [
+          4,
+          "{'k': 1}"
+        ],
+        [
+          5,
+          "7"
+        ]
+      ],
+      "resumed": [
+        "app",
+        "app",
+        "app",
+        "app"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.forkable.0002",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "trace": {
+        "run_id": "t",
+        "root_agent": "pipe",
+        "schema_version": 2,
+        "user_query": "",
+        "final_response": "",
+        "status": "success",
+        "handoff_chain": [],
+        "created_at": "2026-01-01T00:00:00+00:00",
+        "completed_at": null,
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "llm_call",
+            "agent_name": "reviewer",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\\"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "a",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": "2\u4cb4",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": ""
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "llm_call",
+            "agent_name": "writer",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [],
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "llm_call",
+            "agent_name": "intake",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": {
+              "k": 1
+            },
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [],
+            "data_labels": []
+          },
+          {
+            "step_id": "s5",
+            "kind": "llm_call",
+            "agent_name": "writer",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": true,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [
+              {
+                "role": "system",
+                "content": "s"
+              },
+              {
+                "role": "user",
+                "content": 3
+              },
+              {
+                "role": "assistant",
+                "content": "a"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s6",
+            "kind": "llm_call",
+            "agent_name": "a",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": [
+              "a"
+            ],
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [],
+            "data_labels": []
+          },
+          {
+            "step_id": "s7",
+            "kind": "llm_call",
+            "agent_name": "writer",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [],
+            "data_labels": []
+          },
+          {
+            "step_id": "s8",
+            "kind": "llm_call",
+            "agent_name": "intake",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": [
+              "a"
+            ],
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [],
+            "data_labels": []
+          }
+        ],
+        "metrics": {
+          "step_count": 8,
+          "turn_count": 0,
+          "total_tokens": 0,
+          "total_latency_ms": 0,
+          "error_count": 0,
+          "agents": [
+            "a",
+            "intake",
+            "reviewer",
+            "writer"
+          ]
+        }
+      },
+      "override": {
+        "replace_last_user": ""
+      },
+      "stages": [
+        0,
+        1,
+        2,
+        5
+      ]
+    },
+    "expected": {
+      "step_stage": [
+        [
+          "s1",
+          0
+        ],
+        [
+          "s2",
+          1
+        ],
+        [
+          "s3",
+          2
+        ],
+        [
+          "s4",
+          3
+        ],
+        [
+          "s5",
+          4
+        ],
+        [
+          "s6",
+          5
+        ],
+        [
+          "s7",
+          6
+        ],
+        [
+          "s8",
+          7
+        ]
+      ],
+      "stage_first": [
+        [
+          0,
+          "s1"
+        ],
+        [
+          1,
+          "s2"
+        ],
+        [
+          2,
+          "s3"
+        ],
+        [
+          3,
+          "s4"
+        ],
+        [
+          4,
+          "s5"
+        ],
+        [
+          5,
+          "s6"
+        ],
+        [
+          6,
+          "s7"
+        ],
+        [
+          7,
+          "s8"
+        ]
+      ],
+      "branch_outputs": [
+        [
+          1,
+          "2\u4cb4"
+        ],
+        [
+          3,
+          "{'k': 1}"
+        ],
+        [
+          4,
+          "True"
+        ],
+        [
+          5,
+          "['a']"
+        ],
+        [
+          7,
+          "['a']"
+        ]
+      ],
+      "resumed": [
+        "",
+        "",
+        "fallback",
+        "fallback"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.forkable.0003",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "trace": {
+        "run_id": "t",
+        "root_agent": "pipe",
+        "schema_version": 2,
+        "user_query": "n\u53b0\t\ub5cd\ud820\udd64M",
+        "final_response": "",
+        "status": "success",
+        "handoff_chain": [],
+        "created_at": "2026-01-01T00:00:00+00:00",
+        "completed_at": null,
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "steps": [],
+        "metrics": {
+          "step_count": 0,
+          "turn_count": 0,
+          "total_tokens": 0,
+          "total_latency_ms": 0,
+          "error_count": 0,
+          "agents": []
+        }
+      },
+      "override": {},
+      "stages": [
+        0,
+        1,
+        2,
+        5
+      ]
+    },
+    "expected": {
+      "step_stage": [],
+      "stage_first": [],
+      "branch_outputs": [],
+      "resumed": [
+        "fallback",
+        "fallback",
+        "fallback",
+        "fallback"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.forkable.0004",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "trace": {
+        "run_id": "t",
+        "root_agent": "pipe",
+        "schema_version": 2,
+        "user_query": "",
+        "final_response": "",
+        "status": "success",
+        "handoff_chain": [],
+        "created_at": "2026-01-01T00:00:00+00:00",
+        "completed_at": null,
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "llm_call",
+            "agent_name": "reviewer",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": [
+              "a"
+            ],
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [
+              {
+                "role": "system",
+                "content": "s"
+              },
+              {
+                "role": "user",
+                "content": null
+              },
+              {
+                "role": "assistant",
+                "content": "a"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "intake",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [
+              {
+                "role": "system",
+                "content": "s"
+              },
+              {
+                "role": "user",
+                "content": 3
+              },
+              {
+                "role": "assistant",
+                "content": "a"
+              }
+            ],
+            "data_labels": []
+          }
+        ],
+        "metrics": {
+          "step_count": 2,
+          "turn_count": 0,
+          "total_tokens": 0,
+          "total_latency_ms": 0,
+          "error_count": 0,
+          "agents": [
+            "intake",
+            "reviewer"
+          ]
+        }
+      },
+      "override": null,
+      "stages": [
+        0,
+        1,
+        2,
+        5
+      ]
+    },
+    "expected": {
+      "step_stage": [
+        [
+          "s1",
+          0
+        ],
+        [
+          "s2",
+          1
+        ]
+      ],
+      "stage_first": [
+        [
+          0,
+          "s1"
+        ],
+        [
+          1,
+          "s2"
+        ]
+      ],
+      "branch_outputs": [
+        [
+          0,
+          "['a']"
+        ]
+      ],
+      "resumed": [
+        "None",
+        "3",
+        "fallback",
+        "fallback"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.forkable.0005",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "trace": {
+        "run_id": "t",
+        "root_agent": "pipe",
+        "schema_version": 2,
+        "user_query": "M\udb9f\uddafFP",
+        "final_response": "",
+        "status": "success",
+        "handoff_chain": [],
+        "created_at": "2026-01-01T00:00:00+00:00",
+        "completed_at": null,
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "x"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ],
+        "metrics": {
+          "step_count": 1,
+          "turn_count": 0,
+          "total_tokens": 0,
+          "total_latency_ms": 0,
+          "error_count": 0,
+          "agents": [
+            "pipe"
+          ]
+        }
+      },
+      "override": {
+        "system": "S"
+      },
+      "stages": [
+        0,
+        1,
+        2,
+        5
+      ]
+    },
+    "expected": {
+      "step_stage": [
+        [
+          "s1",
+          0
+        ]
+      ],
+      "stage_first": [],
+      "branch_outputs": [],
+      "resumed": [
+        "fallback",
+        "fallback",
+        "fallback",
+        "fallback"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.forkable.0006",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "trace": {
+        "run_id": "t",
+        "root_agent": "pipe",
+        "schema_version": 2,
+        "user_query": "",
+        "final_response": "",
+        "status": "success",
+        "handoff_chain": [],
+        "created_at": "2026-01-01T00:00:00+00:00",
+        "completed_at": null,
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "llm_call",
+            "agent_name": "a",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": {
+              "label": "y"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "llm_call",
+            "agent_name": "intake",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": true,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [
+              {
+                "role": "system",
+                "content": "s"
+              },
+              {
+                "role": "user",
+                "content": 3
+              },
+              {
+                "role": "assistant",
+                "content": "a"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "x"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s5",
+            "kind": "llm_call",
+            "agent_name": "a",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ],
+        "metrics": {
+          "step_count": 5,
+          "turn_count": 0,
+          "total_tokens": 0,
+          "total_latency_ms": 0,
+          "error_count": 0,
+          "agents": [
+            "a",
+            "intake",
+            "pipe"
+          ]
+        }
+      },
+      "override": {},
+      "stages": [
+        0,
+        1,
+        2,
+        5
+      ]
+    },
+    "expected": {
+      "step_stage": [
+        [
+          "s1",
+          0
+        ],
+        [
+          "s2",
+          0
+        ],
+        [
+          "s3",
+          0
+        ],
+        [
+          "s4",
+          0
+        ],
+        [
+          "s5",
+          0
+        ]
+      ],
+      "stage_first": [
+        [
+          0,
+          "s1"
+        ]
+      ],
+      "branch_outputs": [
+        [
+          0,
+          "True"
+        ]
+      ],
+      "resumed": [
+        "fallback",
+        "fallback",
+        "fallback",
+        "fallback"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.forkable.0007",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "trace": {
+        "run_id": "t",
+        "root_agent": "pipe",
+        "schema_version": 2,
+        "user_query": "\u0000\ud835\udd18\u001c",
+        "final_response": "",
+        "status": "success",
+        "handoff_chain": [],
+        "created_at": "2026-01-01T00:00:00+00:00",
+        "completed_at": null,
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "llm_call",
+            "agent_name": "writer",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [],
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "a",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": true,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "llm_call",
+            "agent_name": "a",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": [
+              "a"
+            ],
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [
+              {
+                "role": "system",
+                "content": "s"
+              },
+              {
+                "role": "user",
+                "content": 3
+              },
+              {
+                "role": "assistant",
+                "content": "a"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "llm_call",
+            "agent_name": "reviewer",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": "\u001c<\u447b&N",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [
+              {
+                "role": "system",
+                "content": "s"
+              },
+              {
+                "role": "user",
+                "content": "u"
+              },
+              {
+                "role": "assistant",
+                "content": "a"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s5",
+            "kind": "llm_call",
+            "agent_name": "intake",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": [
+              "a"
+            ],
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [],
+            "data_labels": []
+          }
+        ],
+        "metrics": {
+          "step_count": 5,
+          "turn_count": 0,
+          "total_tokens": 0,
+          "total_latency_ms": 0,
+          "error_count": 0,
+          "agents": [
+            "a",
+            "intake",
+            "reviewer",
+            "writer"
+          ]
+        }
+      },
+      "override": {
+        "append": {
+          "role": "user",
+          "content": "app"
+        }
+      },
+      "stages": [
+        0,
+        1,
+        2,
+        5
+      ]
+    },
+    "expected": {
+      "step_stage": [
+        [
+          "s1",
+          0
+        ],
+        [
+          "s2",
+          1
+        ],
+        [
+          "s3",
+          1
+        ],
+        [
+          "s4",
+          2
+        ],
+        [
+          "s5",
+          3
+        ]
+      ],
+      "stage_first": [
+        [
+          0,
+          "s1"
+        ],
+        [
+          1,
+          "s2"
+        ],
+        [
+          2,
+          "s4"
+        ],
+        [
+          3,
+          "s5"
+        ]
+      ],
+      "branch_outputs": [
+        [
+          1,
+          "['a']"
+        ],
+        [
+          2,
+          "\u001c<\u447b&N"
+        ],
+        [
+          3,
+          "['a']"
+        ]
+      ],
+      "resumed": [
+        "app",
+        "app",
+        "app",
+        "app"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.forkable.0008",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "trace": {
+        "run_id": "t",
+        "root_agent": "pipe",
+        "schema_version": 2,
+        "user_query": "0",
+        "final_response": "",
+        "status": "success",
+        "handoff_chain": [],
+        "created_at": "2026-01-01T00:00:00+00:00",
+        "completed_at": null,
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "llm_call",
+            "agent_name": "reviewer",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": [
+              "a"
+            ],
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "reviewer",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": [],
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "llm_call",
+            "agent_name": "intake",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\u000b\uab70%j"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s5",
+            "kind": "llm_call",
+            "agent_name": "reviewer",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": "\u1680\u6c00\u59b1\u4783\ud808\ude0d\u3329",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s6",
+            "kind": "llm_call",
+            "agent_name": "writer",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [
+              {
+                "role": "system",
+                "content": "s"
+              },
+              {
+                "role": "user",
+                "content": null
+              },
+              {
+                "role": "assistant",
+                "content": "a"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s7",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s8",
+            "kind": "llm_call",
+            "agent_name": "writer",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": "\udbbf\udc57\udbbc\udf82\ubc4e\udba0\udf96\ud87a\ude24",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [],
+            "data_labels": []
+          }
+        ],
+        "metrics": {
+          "step_count": 8,
+          "turn_count": 0,
+          "total_tokens": 0,
+          "total_latency_ms": 0,
+          "error_count": 0,
+          "agents": [
+            "intake",
+            "pipe",
+            "reviewer",
+            "writer"
+          ]
+        }
+      },
+      "override": {
+        "replace_last_user": "\u04caL\u5e5e "
+      },
+      "stages": [
+        0,
+        1,
+        2,
+        5
+      ]
+    },
+    "expected": {
+      "step_stage": [
+        [
+          "s1",
+          0
+        ],
+        [
+          "s2",
+          0
+        ],
+        [
+          "s3",
+          0
+        ],
+        [
+          "s4",
+          0
+        ],
+        [
+          "s5",
+          0
+        ],
+        [
+          "s6",
+          0
+        ],
+        [
+          "s7",
+          0
+        ],
+        [
+          "s8",
+          0
+        ]
+      ],
+      "stage_first": [
+        [
+          0,
+          "s1"
+        ]
+      ],
+      "branch_outputs": [
+        [
+          0,
+          "\udbbf\udc57\udbbc\udf82\ubc4e\udba0\udf96\ud87a\ude24"
+        ]
+      ],
+      "resumed": [
+        "fallback",
+        "fallback",
+        "fallback",
+        "fallback"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.forkable.0009",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "trace": {
+        "run_id": "t",
+        "root_agent": "pipe",
+        "schema_version": 2,
+        "user_query": "\\\udbee\uddc3D",
+        "final_response": "",
+        "status": "success",
+        "handoff_chain": [],
+        "created_at": "2026-01-01T00:00:00+00:00",
+        "completed_at": null,
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "llm_call",
+            "agent_name": "reviewer",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": [],
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "#\u692b\u001fM\uce80u"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "writer",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [
+              {
+                "role": "system",
+                "content": "s"
+              },
+              {
+                "role": "user",
+                "content": "u"
+              },
+              {
+                "role": "assistant",
+                "content": "a"
+              }
+            ],
+            "data_labels": []
+          }
+        ],
+        "metrics": {
+          "step_count": 2,
+          "turn_count": 0,
+          "total_tokens": 0,
+          "total_latency_ms": 0,
+          "error_count": 0,
+          "agents": [
+            "reviewer",
+            "writer"
+          ]
+        }
+      },
+      "override": {},
+      "stages": [
+        0,
+        1,
+        2,
+        5
+      ]
+    },
+    "expected": {
+      "step_stage": [
+        [
+          "s1",
+          0
+        ],
+        [
+          "s2",
+          1
+        ]
+      ],
+      "stage_first": [
+        [
+          0,
+          "s1"
+        ],
+        [
+          1,
+          "s2"
+        ]
+      ],
+      "branch_outputs": [],
+      "resumed": [
+        "#\u692b\u001fM\uce80u",
+        "u",
+        "fallback",
+        "fallback"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.forkable.0010",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "trace": {
+        "run_id": "t",
+        "root_agent": "pipe",
+        "schema_version": 2,
+        "user_query": "\uad5e\ucfa9",
+        "final_response": "",
+        "status": "success",
+        "handoff_chain": [],
+        "created_at": "2026-01-01T00:00:00+00:00",
+        "completed_at": null,
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "llm_call",
+            "agent_name": "reviewer",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "@p'\u00df\u62b6"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ],
+        "metrics": {
+          "step_count": 2,
+          "turn_count": 0,
+          "total_tokens": 0,
+          "total_latency_ms": 0,
+          "error_count": 0,
+          "agents": [
+            "pipe",
+            "reviewer"
+          ]
+        }
+      },
+      "override": {
+        "replace_last_user": "\u2000\u136a"
+      },
+      "stages": [
+        0,
+        1,
+        2,
+        5
+      ]
+    },
+    "expected": {
+      "step_stage": [
+        [
+          "s1",
+          0
+        ],
+        [
+          "s2",
+          0
+        ]
+      ],
+      "stage_first": [
+        [
+          0,
+          "s1"
+        ]
+      ],
+      "branch_outputs": [],
+      "resumed": [
+        "\u2000\u136a",
+        "fallback",
+        "fallback",
+        "fallback"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.forkable.0011",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "trace": {
+        "run_id": "t",
+        "root_agent": "pipe",
+        "schema_version": 2,
+        "user_query": "\f\\j4\uc887Elv",
+        "final_response": "",
+        "status": "success",
+        "handoff_chain": [],
+        "created_at": "2026-01-01T00:00:00+00:00",
+        "completed_at": null,
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "llm_call",
+            "agent_name": "intake",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": ".\ua12e\u3000!\udbc6\udd7b\ud835\udd18"
+              }
+            ],
+            "data_labels": []
+          }
+        ],
+        "metrics": {
+          "step_count": 1,
+          "turn_count": 0,
+          "total_tokens": 0,
+          "total_latency_ms": 0,
+          "error_count": 0,
+          "agents": [
+            "intake"
+          ]
+        }
+      },
+      "override": null,
+      "stages": [
+        0,
+        1,
+        2,
+        5
+      ]
+    },
+    "expected": {
+      "step_stage": [
+        [
+          "s1",
+          0
+        ]
+      ],
+      "stage_first": [
+        [
+          0,
+          "s1"
+        ]
+      ],
+      "branch_outputs": [],
+      "resumed": [
+        ".\ua12e\u3000!\udbc6\udd7b\ud835\udd18",
+        "fallback",
+        "fallback",
+        "fallback"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.forkable.0012",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "trace": {
+        "run_id": "t",
+        "root_agent": "pipe",
+        "schema_version": 2,
+        "user_query": "G\u0a16",
+        "final_response": "",
+        "status": "success",
+        "handoff_chain": [],
+        "created_at": "2026-01-01T00:00:00+00:00",
+        "completed_at": null,
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "x"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ],
+        "metrics": {
+          "step_count": 1,
+          "turn_count": 0,
+          "total_tokens": 0,
+          "total_latency_ms": 0,
+          "error_count": 0,
+          "agents": [
+            "pipe"
+          ]
+        }
+      },
+      "override": {
+        "append": {
+          "role": "user",
+          "content": "app"
+        }
+      },
+      "stages": [
+        0,
+        1,
+        2,
+        5
+      ]
+    },
+    "expected": {
+      "step_stage": [
+        [
+          "s1",
+          0
+        ]
+      ],
+      "stage_first": [],
+      "branch_outputs": [],
+      "resumed": [
+        "app",
+        "app",
+        "app",
+        "app"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.forkable.0013",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "trace": {
+        "run_id": "t",
+        "root_agent": "pipe",
+        "schema_version": 2,
+        "user_query": "\f9\u00e9\u7f07\u200b",
+        "final_response": "",
+        "status": "success",
+        "handoff_chain": [],
+        "created_at": "2026-01-01T00:00:00+00:00",
+        "completed_at": null,
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": "z",
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "llm_call",
+            "agent_name": "intake",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": [
+              "a"
+            ],
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ],
+        "metrics": {
+          "step_count": 3,
+          "turn_count": 0,
+          "total_tokens": 0,
+          "total_latency_ms": 0,
+          "error_count": 0,
+          "agents": [
+            "intake",
+            "pipe"
+          ]
+        }
+      },
+      "override": null,
+      "stages": [
+        0,
+        1,
+        2,
+        5
+      ]
+    },
+    "expected": {
+      "step_stage": [
+        [
+          "s1",
+          0
+        ],
+        [
+          "s2",
+          0
+        ],
+        [
+          "s3",
+          0
+        ]
+      ],
+      "stage_first": [
+        [
+          0,
+          "s3"
+        ]
+      ],
+      "branch_outputs": [
+        [
+          0,
+          "['a']"
+        ]
+      ],
+      "resumed": [
+        "fallback",
+        "fallback",
+        "fallback",
+        "fallback"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.forkable.0014",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "trace": {
+        "run_id": "t",
+        "root_agent": "pipe",
+        "schema_version": 2,
+        "user_query": "\"E9\nw\u55efM\uad60",
+        "final_response": "",
+        "status": "success",
+        "handoff_chain": [],
+        "created_at": "2026-01-01T00:00:00+00:00",
+        "completed_at": null,
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "llm_call",
+            "agent_name": "writer",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": "I\u001d\u3734,\u687f\ud873\udfd7",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [
+              {
+                "role": "system",
+                "content": "s"
+              },
+              {
+                "role": "user",
+                "content": 3
+              },
+              {
+                "role": "assistant",
+                "content": "a"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "a",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": "\u5970t\udbba\udf5e\u4c42_\u2bd7",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": "z",
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "x"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s5",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": {
+              "stage": 1,
+              "label": "x"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s6",
+            "kind": "llm_call",
+            "agent_name": "a",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": {
+              "k": 1
+            },
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [],
+            "data_labels": []
+          },
+          {
+            "step_id": "s7",
+            "kind": "llm_call",
+            "agent_name": "reviewer",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": {
+              "k": 1
+            },
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [
+              {
+                "role": "system",
+                "content": "s"
+              },
+              {
+                "role": "user",
+                "content": null
+              },
+              {
+                "role": "assistant",
+                "content": "a"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s8",
+            "kind": "llm_call",
+            "agent_name": "a",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": [],
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\u3368N\ud34a\ub4e9"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s9",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ],
+        "metrics": {
+          "step_count": 9,
+          "turn_count": 0,
+          "total_tokens": 0,
+          "total_latency_ms": 0,
+          "error_count": 0,
+          "agents": [
+            "a",
+            "pipe",
+            "reviewer",
+            "writer"
+          ]
+        }
+      },
+      "override": {
+        "system": "S"
+      },
+      "stages": [
+        0,
+        1,
+        2,
+        5
+      ]
+    },
+    "expected": {
+      "step_stage": [
+        [
+          "s1",
+          0
+        ],
+        [
+          "s2",
+          0
+        ],
+        [
+          "s3",
+          0
+        ],
+        [
+          "s4",
+          0
+        ],
+        [
+          "s5",
+          1
+        ],
+        [
+          "s6",
+          1
+        ],
+        [
+          "s7",
+          1
+        ],
+        [
+          "s8",
+          1
+        ],
+        [
+          "s9",
+          1
+        ]
+      ],
+      "stage_first": [
+        [
+          0,
+          "s1"
+        ],
+        [
+          1,
+          "s6"
+        ]
+      ],
+      "branch_outputs": [
+        [
+          0,
+          "\u5970t\udbba\udf5e\u4c42_\u2bd7"
+        ],
+        [
+          1,
+          "{'k': 1}"
+        ]
+      ],
+      "resumed": [
+        "3",
+        "fallback",
+        "fallback",
+        "fallback"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.forkable.0015",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "trace": {
+        "run_id": "t",
+        "root_agent": "pipe",
+        "schema_version": 2,
+        "user_query": "d",
+        "final_response": "",
+        "status": "success",
+        "handoff_chain": [],
+        "created_at": "2026-01-01T00:00:00+00:00",
+        "completed_at": null,
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "llm_call",
+            "agent_name": "a",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": true,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "x"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ],
+        "metrics": {
+          "step_count": 2,
+          "turn_count": 0,
+          "total_tokens": 0,
+          "total_latency_ms": 0,
+          "error_count": 0,
+          "agents": [
+            "a",
+            "pipe"
+          ]
+        }
+      },
+      "override": null,
+      "stages": [
+        0,
+        1,
+        2,
+        5
+      ]
+    },
+    "expected": {
+      "step_stage": [
+        [
+          "s1",
+          0
+        ],
+        [
+          "s2",
+          0
+        ]
+      ],
+      "stage_first": [
+        [
+          0,
+          "s1"
+        ]
+      ],
+      "branch_outputs": [
+        [
+          0,
+          "True"
+        ]
+      ],
+      "resumed": [
+        "fallback",
+        "fallback",
+        "fallback",
+        "fallback"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.forkable.0016",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "trace": {
+        "run_id": "t",
+        "root_agent": "pipe",
+        "schema_version": 2,
+        "user_query": "",
+        "final_response": "",
+        "status": "success",
+        "handoff_chain": [],
+        "created_at": "2026-01-01T00:00:00+00:00",
+        "completed_at": null,
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "llm_call",
+            "agent_name": "a",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": 7,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\u03a3\ud821\udd7f"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": "z",
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "llm_call",
+            "agent_name": "intake",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": {
+              "k": 1
+            },
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\u03c2"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "llm_call",
+            "agent_name": "a",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "(\uf048C"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s5",
+            "kind": "llm_call",
+            "agent_name": "intake",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": {
+              "k": 1
+            },
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s6",
+            "kind": "llm_call",
+            "agent_name": "a",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": {
+              "k": 1
+            },
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\ud043"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s7",
+            "kind": "llm_call",
+            "agent_name": "reviewer",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ],
+        "metrics": {
+          "step_count": 7,
+          "turn_count": 0,
+          "total_tokens": 0,
+          "total_latency_ms": 0,
+          "error_count": 0,
+          "agents": [
+            "a",
+            "intake",
+            "pipe",
+            "reviewer"
+          ]
+        }
+      },
+      "override": null,
+      "stages": [
+        0,
+        1,
+        2,
+        5
+      ]
+    },
+    "expected": {
+      "step_stage": [
+        [
+          "s1",
+          0
+        ],
+        [
+          "s2",
+          0
+        ],
+        [
+          "s3",
+          0
+        ],
+        [
+          "s4",
+          0
+        ],
+        [
+          "s5",
+          0
+        ],
+        [
+          "s6",
+          0
+        ],
+        [
+          "s7",
+          0
+        ]
+      ],
+      "stage_first": [
+        [
+          0,
+          "s1"
+        ]
+      ],
+      "branch_outputs": [
+        [
+          0,
+          "{'k': 1}"
+        ]
+      ],
+      "resumed": [
+        "\u03a3\ud821\udd7f",
+        "fallback",
+        "fallback",
+        "fallback"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.forkable.0017",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "trace": {
+        "run_id": "t",
+        "root_agent": "pipe",
+        "schema_version": 2,
+        "user_query": "\u200bY\u7f95\udbf1\ude6e\udbed\udf41J",
+        "final_response": "",
+        "status": "success",
+        "handoff_chain": [],
+        "created_at": "2026-01-01T00:00:00+00:00",
+        "completed_at": null,
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "steps": [],
+        "metrics": {
+          "step_count": 0,
+          "turn_count": 0,
+          "total_tokens": 0,
+          "total_latency_ms": 0,
+          "error_count": 0,
+          "agents": []
+        }
+      },
+      "override": {},
+      "stages": [
+        0,
+        1,
+        2,
+        5
+      ]
+    },
+    "expected": {
+      "step_stage": [],
+      "stage_first": [],
+      "branch_outputs": [],
+      "resumed": [
+        "fallback",
+        "fallback",
+        "fallback",
+        "fallback"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.forkable.0018",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "trace": {
+        "run_id": "t",
+        "root_agent": "pipe",
+        "schema_version": 2,
+        "user_query": "\u2deb(H\u720f",
+        "final_response": "",
+        "status": "success",
+        "handoff_chain": [],
+        "created_at": "2026-01-01T00:00:00+00:00",
+        "completed_at": null,
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "llm_call",
+            "agent_name": "reviewer",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": 7,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [],
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "a",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": {
+              "k": 1
+            },
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": ""
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": "z",
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s5",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": {
+              "stage": 2,
+              "label": "x"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s6",
+            "kind": "llm_call",
+            "agent_name": "writer",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": "\udb82\uddde\udbd4\udf95\udb88\udcc8\u2002c\ud81e\uddc1",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [
+              {
+                "role": "system",
+                "content": "s"
+              },
+              {
+                "role": "user",
+                "content": null
+              },
+              {
+                "role": "assistant",
+                "content": "a"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s7",
+            "kind": "llm_call",
+            "agent_name": "intake",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [],
+            "data_labels": []
+          }
+        ],
+        "metrics": {
+          "step_count": 7,
+          "turn_count": 0,
+          "total_tokens": 0,
+          "total_latency_ms": 0,
+          "error_count": 0,
+          "agents": [
+            "a",
+            "intake",
+            "pipe",
+            "reviewer",
+            "writer"
+          ]
+        }
+      },
+      "override": {},
+      "stages": [
+        0,
+        1,
+        2,
+        5
+      ]
+    },
+    "expected": {
+      "step_stage": [
+        [
+          "s1",
+          0
+        ],
+        [
+          "s2",
+          0
+        ],
+        [
+          "s3",
+          0
+        ],
+        [
+          "s4",
+          0
+        ],
+        [
+          "s5",
+          2
+        ],
+        [
+          "s6",
+          2
+        ],
+        [
+          "s7",
+          2
+        ]
+      ],
+      "stage_first": [
+        [
+          0,
+          "s1"
+        ],
+        [
+          2,
+          "s6"
+        ]
+      ],
+      "branch_outputs": [
+        [
+          0,
+          "{'k': 1}"
+        ],
+        [
+          2,
+          "\udb82\uddde\udbd4\udf95\udb88\udcc8\u2002c\ud81e\uddc1"
+        ]
+      ],
+      "resumed": [
+        "fallback",
+        "fallback",
+        "None",
+        "fallback"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.forkable.0019",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "trace": {
+        "run_id": "t",
+        "root_agent": "pipe",
+        "schema_version": 2,
+        "user_query": "f\u200b\u2000\ub409",
+        "final_response": "",
+        "status": "success",
+        "handoff_chain": [],
+        "created_at": "2026-01-01T00:00:00+00:00",
+        "completed_at": null,
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "llm_call",
+            "agent_name": "a",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": true,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [],
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "x"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ],
+        "metrics": {
+          "step_count": 2,
+          "turn_count": 0,
+          "total_tokens": 0,
+          "total_latency_ms": 0,
+          "error_count": 0,
+          "agents": [
+            "a",
+            "pipe"
+          ]
+        }
+      },
+      "override": {
+        "replace_last_user": "\u9e85"
+      },
+      "stages": [
+        0,
+        1,
+        2,
+        5
+      ]
+    },
+    "expected": {
+      "step_stage": [
+        [
+          "s1",
+          0
+        ],
+        [
+          "s2",
+          0
+        ]
+      ],
+      "stage_first": [
+        [
+          0,
+          "s1"
+        ]
+      ],
+      "branch_outputs": [
+        [
+          0,
+          "True"
+        ]
+      ],
+      "resumed": [
+        "fallback",
+        "fallback",
+        "fallback",
+        "fallback"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.forkable.0020",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "trace": {
+        "run_id": "t",
+        "root_agent": "pipe",
+        "schema_version": 2,
+        "user_query": "\u0085H8|j",
+        "final_response": "",
+        "status": "success",
+        "handoff_chain": [],
+        "created_at": "2026-01-01T00:00:00+00:00",
+        "completed_at": null,
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "llm_call",
+            "agent_name": "a",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": [
+              "a"
+            ],
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [
+              {
+                "role": "system",
+                "content": "s"
+              },
+              {
+                "role": "user",
+                "content": "u"
+              },
+              {
+                "role": "assistant",
+                "content": "a"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "reviewer",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": "\u820d\u30f9\u1391\u2001k^",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [
+              {
+                "role": "system",
+                "content": "s"
+              },
+              {
+                "role": "user",
+                "content": null
+              },
+              {
+                "role": "assistant",
+                "content": "a"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "llm_call",
+            "agent_name": "intake",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": "\uf99e\udbda\udf2e\udbfc\udfe6 \u202f\ud801\udc00",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ],
+        "metrics": {
+          "step_count": 3,
+          "turn_count": 0,
+          "total_tokens": 0,
+          "total_latency_ms": 0,
+          "error_count": 0,
+          "agents": [
+            "a",
+            "intake",
+            "reviewer"
+          ]
+        }
+      },
+      "override": null,
+      "stages": [
+        0,
+        1,
+        2,
+        5
+      ]
+    },
+    "expected": {
+      "step_stage": [
+        [
+          "s1",
+          0
+        ],
+        [
+          "s2",
+          1
+        ],
+        [
+          "s3",
+          2
+        ]
+      ],
+      "stage_first": [
+        [
+          0,
+          "s1"
+        ],
+        [
+          1,
+          "s2"
+        ],
+        [
+          2,
+          "s3"
+        ]
+      ],
+      "branch_outputs": [
+        [
+          0,
+          "['a']"
+        ],
+        [
+          1,
+          "\u820d\u30f9\u1391\u2001k^"
+        ],
+        [
+          2,
+          "\uf99e\udbda\udf2e\udbfc\udfe6 \u202f\ud801\udc00"
+        ]
+      ],
+      "resumed": [
+        "u",
+        "None",
+        "fallback",
+        "fallback"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.forkable.0021",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "trace": {
+        "run_id": "t",
+        "root_agent": "pipe",
+        "schema_version": 2,
+        "user_query": "\uffff\u2001\u200bj\u01c5\ue5db7\u8c24",
+        "final_response": "",
+        "status": "success",
+        "handoff_chain": [],
+        "created_at": "2026-01-01T00:00:00+00:00",
+        "completed_at": null,
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "llm_call",
+            "agent_name": "reviewer",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": [],
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [],
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "reviewer",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": "z",
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "llm_call",
+            "agent_name": "reviewer",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s5",
+            "kind": "llm_call",
+            "agent_name": "a",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": {
+              "k": 1
+            },
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s6",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": {
+              "stage": 2,
+              "label": "x"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s7",
+            "kind": "llm_call",
+            "agent_name": "reviewer",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": "\u0378\ud85d\udf31\uefd6\uab70\u2007",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [
+              {
+                "role": "system",
+                "content": "s"
+              },
+              {
+                "role": "user",
+                "content": null
+              },
+              {
+                "role": "assistant",
+                "content": "a"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s8",
+            "kind": "llm_call",
+            "agent_name": "intake",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": [],
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [],
+            "data_labels": []
+          },
+          {
+            "step_id": "s9",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": {
+              "label": "y"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ],
+        "metrics": {
+          "step_count": 9,
+          "turn_count": 0,
+          "total_tokens": 0,
+          "total_latency_ms": 0,
+          "error_count": 0,
+          "agents": [
+            "a",
+            "intake",
+            "pipe",
+            "reviewer"
+          ]
+        }
+      },
+      "override": {
+        "system": "S"
+      },
+      "stages": [
+        0,
+        1,
+        2,
+        5
+      ]
+    },
+    "expected": {
+      "step_stage": [
+        [
+          "s1",
+          0
+        ],
+        [
+          "s2",
+          0
+        ],
+        [
+          "s3",
+          0
+        ],
+        [
+          "s4",
+          0
+        ],
+        [
+          "s5",
+          0
+        ],
+        [
+          "s6",
+          2
+        ],
+        [
+          "s7",
+          2
+        ],
+        [
+          "s8",
+          2
+        ],
+        [
+          "s9",
+          2
+        ]
+      ],
+      "stage_first": [
+        [
+          0,
+          "s1"
+        ],
+        [
+          2,
+          "s7"
+        ]
+      ],
+      "branch_outputs": [
+        [
+          0,
+          "{'k': 1}"
+        ],
+        [
+          2,
+          "\u0378\ud85d\udf31\uefd6\uab70\u2007"
+        ]
+      ],
+      "resumed": [
+        "fallback",
+        "fallback",
+        "None",
+        "fallback"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.forkable.0022",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "trace": {
+        "run_id": "t",
+        "root_agent": "pipe",
+        "schema_version": 2,
+        "user_query": "{Xt\u001b26",
+        "final_response": "",
+        "status": "success",
+        "handoff_chain": [],
+        "created_at": "2026-01-01T00:00:00+00:00",
+        "completed_at": null,
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "llm_call",
+            "agent_name": "reviewer",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": [],
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ],
+        "metrics": {
+          "step_count": 1,
+          "turn_count": 0,
+          "total_tokens": 0,
+          "total_latency_ms": 0,
+          "error_count": 0,
+          "agents": [
+            "reviewer"
+          ]
+        }
+      },
+      "override": {
+        "system": "S"
+      },
+      "stages": [
+        0,
+        1,
+        2,
+        5
+      ]
+    },
+    "expected": {
+      "step_stage": [
+        [
+          "s1",
+          0
+        ]
+      ],
+      "stage_first": [
+        [
+          0,
+          "s1"
+        ]
+      ],
+      "branch_outputs": [],
+      "resumed": [
+        "fallback",
+        "fallback",
+        "fallback",
+        "fallback"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.forkable.0023",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "trace": {
+        "run_id": "t",
+        "root_agent": "pipe",
+        "schema_version": 2,
+        "user_query": " \u062c\udbd3\udc21\udbff\udfffl\u1871L",
+        "final_response": "",
+        "status": "success",
+        "handoff_chain": [],
+        "created_at": "2026-01-01T00:00:00+00:00",
+        "completed_at": null,
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "steps": [],
+        "metrics": {
+          "step_count": 0,
+          "turn_count": 0,
+          "total_tokens": 0,
+          "total_latency_ms": 0,
+          "error_count": 0,
+          "agents": []
+        }
+      },
+      "override": {
+        "system": "S"
+      },
+      "stages": [
+        0,
+        1,
+        2,
+        5
+      ]
+    },
+    "expected": {
+      "step_stage": [],
+      "stage_first": [],
+      "branch_outputs": [],
+      "resumed": [
+        "fallback",
+        "fallback",
+        "fallback",
+        "fallback"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.forkable.0024",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "trace": {
+        "run_id": "t",
+        "root_agent": "pipe",
+        "schema_version": 2,
+        "user_query": "\u001f",
+        "final_response": "",
+        "status": "success",
+        "handoff_chain": [],
+        "created_at": "2026-01-01T00:00:00+00:00",
+        "completed_at": null,
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "steps": [],
+        "metrics": {
+          "step_count": 0,
+          "turn_count": 0,
+          "total_tokens": 0,
+          "total_latency_ms": 0,
+          "error_count": 0,
+          "agents": []
+        }
+      },
+      "override": {},
+      "stages": [
+        0,
+        1,
+        2,
+        5
+      ]
+    },
+    "expected": {
+      "step_stage": [],
+      "stage_first": [],
+      "branch_outputs": [],
+      "resumed": [
+        "fallback",
+        "fallback",
+        "fallback",
+        "fallback"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.forkable.0025",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "trace": {
+        "run_id": "t",
+        "root_agent": "pipe",
+        "schema_version": 2,
+        "user_query": "j\ue54a\u202f\u7bc3Q\u01c5\udbfe\udc49",
+        "final_response": "",
+        "status": "success",
+        "handoff_chain": [],
+        "created_at": "2026-01-01T00:00:00+00:00",
+        "completed_at": null,
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "steps": [],
+        "metrics": {
+          "step_count": 0,
+          "turn_count": 0,
+          "total_tokens": 0,
+          "total_latency_ms": 0,
+          "error_count": 0,
+          "agents": []
+        }
+      },
+      "override": {},
+      "stages": [
+        0,
+        1,
+        2,
+        5
+      ]
+    },
+    "expected": {
+      "step_stage": [],
+      "stage_first": [],
+      "branch_outputs": [],
+      "resumed": [
+        "fallback",
+        "fallback",
+        "fallback",
+        "fallback"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.forkable.0026",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "trace": {
+        "run_id": "t",
+        "root_agent": "pipe",
+        "schema_version": 2,
+        "user_query": "\u00001b",
+        "final_response": "",
+        "status": "success",
+        "handoff_chain": [],
+        "created_at": "2026-01-01T00:00:00+00:00",
+        "completed_at": null,
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "llm_call",
+            "agent_name": "a",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": [
+              "a"
+            ],
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": ""
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "a",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": 7,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "llm_call",
+            "agent_name": "a",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "llm_call",
+            "agent_name": "a",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [
+              {
+                "role": "system",
+                "content": "s"
+              },
+              {
+                "role": "user",
+                "content": null
+              },
+              {
+                "role": "assistant",
+                "content": "a"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s5",
+            "kind": "llm_call",
+            "agent_name": "intake",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": [
+              "a"
+            ],
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\ue949"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s6",
+            "kind": "llm_call",
+            "agent_name": "intake",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": {
+              "k": 1
+            },
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s7",
+            "kind": "llm_call",
+            "agent_name": "intake",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": [
+              "a"
+            ],
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "hh"
+              }
+            ],
+            "data_labels": []
+          }
+        ],
+        "metrics": {
+          "step_count": 7,
+          "turn_count": 0,
+          "total_tokens": 0,
+          "total_latency_ms": 0,
+          "error_count": 0,
+          "agents": [
+            "a",
+            "intake"
+          ]
+        }
+      },
+      "override": {},
+      "stages": [
+        0,
+        1,
+        2,
+        5
+      ]
+    },
+    "expected": {
+      "step_stage": [
+        [
+          "s1",
+          0
+        ],
+        [
+          "s2",
+          0
+        ],
+        [
+          "s3",
+          0
+        ],
+        [
+          "s4",
+          0
+        ],
+        [
+          "s5",
+          1
+        ],
+        [
+          "s6",
+          1
+        ],
+        [
+          "s7",
+          1
+        ]
+      ],
+      "stage_first": [
+        [
+          0,
+          "s1"
+        ],
+        [
+          1,
+          "s5"
+        ]
+      ],
+      "branch_outputs": [
+        [
+          0,
+          "7"
+        ],
+        [
+          1,
+          "['a']"
+        ]
+      ],
+      "resumed": [
+        "",
+        "\ue949",
+        "fallback",
+        "fallback"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.forkable.0027",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "trace": {
+        "run_id": "t",
+        "root_agent": "pipe",
+        "schema_version": 2,
+        "user_query": "\u1e9e\ud2a8\u0149",
+        "final_response": "",
+        "status": "success",
+        "handoff_chain": [],
+        "created_at": "2026-01-01T00:00:00+00:00",
+        "completed_at": null,
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "llm_call",
+            "agent_name": "a",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": 7,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [
+              {
+                "role": "system",
+                "content": "s"
+              },
+              {
+                "role": "user",
+                "content": 3
+              },
+              {
+                "role": "assistant",
+                "content": "a"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "a",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "llm_call",
+            "agent_name": "intake",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": "'\uc25e\u001f\u5d44\u4630",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\\\ueaaa"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "llm_call",
+            "agent_name": "reviewer",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s5",
+            "kind": "llm_call",
+            "agent_name": "a",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": 7,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [
+              {
+                "role": "system",
+                "content": "s"
+              },
+              {
+                "role": "user",
+                "content": null
+              },
+              {
+                "role": "assistant",
+                "content": "a"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s6",
+            "kind": "llm_call",
+            "agent_name": "reviewer",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": [
+              "a"
+            ],
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\f(\udbfe\uddff2"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s7",
+            "kind": "llm_call",
+            "agent_name": "writer",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": [
+              "a"
+            ],
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [],
+            "data_labels": []
+          },
+          {
+            "step_id": "s8",
+            "kind": "llm_call",
+            "agent_name": "writer",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": true,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "/\u8f03j5?\u0149"
+              }
+            ],
+            "data_labels": []
+          }
+        ],
+        "metrics": {
+          "step_count": 8,
+          "turn_count": 0,
+          "total_tokens": 0,
+          "total_latency_ms": 0,
+          "error_count": 0,
+          "agents": [
+            "a",
+            "intake",
+            "reviewer",
+            "writer"
+          ]
+        }
+      },
+      "override": null,
+      "stages": [
+        0,
+        1,
+        2,
+        5
+      ]
+    },
+    "expected": {
+      "step_stage": [
+        [
+          "s1",
+          0
+        ],
+        [
+          "s2",
+          0
+        ],
+        [
+          "s3",
+          1
+        ],
+        [
+          "s4",
+          2
+        ],
+        [
+          "s5",
+          3
+        ],
+        [
+          "s6",
+          4
+        ],
+        [
+          "s7",
+          5
+        ],
+        [
+          "s8",
+          5
+        ]
+      ],
+      "stage_first": [
+        [
+          0,
+          "s1"
+        ],
+        [
+          1,
+          "s3"
+        ],
+        [
+          2,
+          "s4"
+        ],
+        [
+          3,
+          "s5"
+        ],
+        [
+          4,
+          "s6"
+        ],
+        [
+          5,
+          "s7"
+        ]
+      ],
+      "branch_outputs": [
+        [
+          0,
+          "7"
+        ],
+        [
+          1,
+          "'\uc25e\u001f\u5d44\u4630"
+        ],
+        [
+          3,
+          "7"
+        ],
+        [
+          4,
+          "['a']"
+        ],
+        [
+          5,
+          "True"
+        ]
+      ],
+      "resumed": [
+        "3",
+        "\\\ueaaa",
+        "fallback",
+        "fallback"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.forkable.0028",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "trace": {
+        "run_id": "t",
+        "root_agent": "pipe",
+        "schema_version": 2,
+        "user_query": "\ucc9a\u001c\u001c",
+        "final_response": "",
+        "status": "success",
+        "handoff_chain": [],
+        "created_at": "2026-01-01T00:00:00+00:00",
+        "completed_at": null,
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "llm_call",
+            "agent_name": "writer",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": true,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [
+              {
+                "role": "system",
+                "content": "s"
+              },
+              {
+                "role": "user",
+                "content": 3
+              },
+              {
+                "role": "assistant",
+                "content": "a"
+              }
+            ],
+            "data_labels": []
+          }
+        ],
+        "metrics": {
+          "step_count": 1,
+          "turn_count": 0,
+          "total_tokens": 0,
+          "total_latency_ms": 0,
+          "error_count": 0,
+          "agents": [
+            "writer"
+          ]
+        }
+      },
+      "override": {},
+      "stages": [
+        0,
+        1,
+        2,
+        5
+      ]
+    },
+    "expected": {
+      "step_stage": [
+        [
+          "s1",
+          0
+        ]
+      ],
+      "stage_first": [
+        [
+          0,
+          "s1"
+        ]
+      ],
+      "branch_outputs": [
+        [
+          0,
+          "True"
+        ]
+      ],
+      "resumed": [
+        "3",
+        "fallback",
+        "fallback",
+        "fallback"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.forkable.0029",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "trace": {
+        "run_id": "t",
+        "root_agent": "pipe",
+        "schema_version": 2,
+        "user_query": "J\u06e7",
+        "final_response": "",
+        "status": "success",
+        "handoff_chain": [],
+        "created_at": "2026-01-01T00:00:00+00:00",
+        "completed_at": null,
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "llm_call",
+            "agent_name": "a",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": {
+              "k": 1
+            },
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [
+              {
+                "role": "system",
+                "content": "s"
+              },
+              {
+                "role": "user",
+                "content": "u"
+              },
+              {
+                "role": "assistant",
+                "content": "a"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "a",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "llm_call",
+            "agent_name": "intake",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": "\ud85d\udeb3\uaf0c",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "llm_call",
+            "agent_name": "reviewer",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": [],
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\ud863\udda6d\u001cz"
+              }
+            ],
+            "data_labels": []
+          }
+        ],
+        "metrics": {
+          "step_count": 4,
+          "turn_count": 0,
+          "total_tokens": 0,
+          "total_latency_ms": 0,
+          "error_count": 0,
+          "agents": [
+            "a",
+            "intake",
+            "reviewer"
+          ]
+        }
+      },
+      "override": null,
+      "stages": [
+        0,
+        1,
+        2,
+        5
+      ]
+    },
+    "expected": {
+      "step_stage": [
+        [
+          "s1",
+          0
+        ],
+        [
+          "s2",
+          0
+        ],
+        [
+          "s3",
+          1
+        ],
+        [
+          "s4",
+          2
+        ]
+      ],
+      "stage_first": [
+        [
+          0,
+          "s1"
+        ],
+        [
+          1,
+          "s3"
+        ],
+        [
+          2,
+          "s4"
+        ]
+      ],
+      "branch_outputs": [
+        [
+          0,
+          "{'k': 1}"
+        ],
+        [
+          1,
+          "\ud85d\udeb3\uaf0c"
+        ]
+      ],
+      "resumed": [
+        "u",
+        "fallback",
+        "\ud863\udda6d\u001cz",
+        "fallback"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.forkable.0030",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "trace": {
+        "run_id": "t",
+        "root_agent": "pipe",
+        "schema_version": 2,
+        "user_query": "\ud822\udfe8L\u8735",
+        "final_response": "",
+        "status": "success",
+        "handoff_chain": [],
+        "created_at": "2026-01-01T00:00:00+00:00",
+        "completed_at": null,
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "llm_call",
+            "agent_name": "writer",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": [],
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\ucf70'+\udb40\udc01"
+              }
+            ],
+            "data_labels": []
+          }
+        ],
+        "metrics": {
+          "step_count": 1,
+          "turn_count": 0,
+          "total_tokens": 0,
+          "total_latency_ms": 0,
+          "error_count": 0,
+          "agents": [
+            "writer"
+          ]
+        }
+      },
+      "override": null,
+      "stages": [
+        0,
+        1,
+        2,
+        5
+      ]
+    },
+    "expected": {
+      "step_stage": [
+        [
+          "s1",
+          0
+        ]
+      ],
+      "stage_first": [
+        [
+          0,
+          "s1"
+        ]
+      ],
+      "branch_outputs": [],
+      "resumed": [
+        "\ucf70'+\udb40\udc01",
+        "fallback",
+        "fallback",
+        "fallback"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.forkable.0031",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "trace": {
+        "run_id": "t",
+        "root_agent": "pipe",
+        "schema_version": 2,
+        "user_query": "\u007f\u00adb\f",
+        "final_response": "",
+        "status": "success",
+        "handoff_chain": [],
+        "created_at": "2026-01-01T00:00:00+00:00",
+        "completed_at": null,
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "x"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ],
+        "metrics": {
+          "step_count": 2,
+          "turn_count": 0,
+          "total_tokens": 0,
+          "total_latency_ms": 0,
+          "error_count": 0,
+          "agents": [
+            "pipe"
+          ]
+        }
+      },
+      "override": {
+        "system": "S"
+      },
+      "stages": [
+        0,
+        1,
+        2,
+        5
+      ]
+    },
+    "expected": {
+      "step_stage": [
+        [
+          "s1",
+          0
+        ],
+        [
+          "s2",
+          0
+        ]
+      ],
+      "stage_first": [],
+      "branch_outputs": [],
+      "resumed": [
+        "fallback",
+        "fallback",
+        "fallback",
+        "fallback"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.forkable.0032",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "trace": {
+        "run_id": "t",
+        "root_agent": "pipe",
+        "schema_version": 2,
+        "user_query": "\u00df\u2001O\uffff\u2004\u679f",
+        "final_response": "",
+        "status": "success",
+        "handoff_chain": [],
+        "created_at": "2026-01-01T00:00:00+00:00",
+        "completed_at": null,
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "llm_call",
+            "agent_name": "writer",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": 7,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [
+              {
+                "role": "system",
+                "content": "s"
+              },
+              {
+                "role": "user",
+                "content": null
+              },
+              {
+                "role": "assistant",
+                "content": "a"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "a",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": [],
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "llm_call",
+            "agent_name": "writer",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": [
+              "a"
+            ],
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\u00df4E\ub5db"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "llm_call",
+            "agent_name": "a",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [
+              {
+                "role": "system",
+                "content": "s"
+              },
+              {
+                "role": "user",
+                "content": "u"
+              },
+              {
+                "role": "assistant",
+                "content": "a"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s5",
+            "kind": "llm_call",
+            "agent_name": "writer",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": [],
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [],
+            "data_labels": []
+          },
+          {
+            "step_id": "s6",
+            "kind": "llm_call",
+            "agent_name": "a",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": [],
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ],
+        "metrics": {
+          "step_count": 6,
+          "turn_count": 0,
+          "total_tokens": 0,
+          "total_latency_ms": 0,
+          "error_count": 0,
+          "agents": [
+            "a",
+            "writer"
+          ]
+        }
+      },
+      "override": {
+        "replace_last_user": "\u3062\u92b3\u001f\u1680\u001c"
+      },
+      "stages": [
+        0,
+        1,
+        2,
+        5
+      ]
+    },
+    "expected": {
+      "step_stage": [
+        [
+          "s1",
+          0
+        ],
+        [
+          "s2",
+          1
+        ],
+        [
+          "s3",
+          2
+        ],
+        [
+          "s4",
+          3
+        ],
+        [
+          "s5",
+          4
+        ],
+        [
+          "s6",
+          5
+        ]
+      ],
+      "stage_first": [
+        [
+          0,
+          "s1"
+        ],
+        [
+          1,
+          "s2"
+        ],
+        [
+          2,
+          "s3"
+        ],
+        [
+          3,
+          "s4"
+        ],
+        [
+          4,
+          "s5"
+        ],
+        [
+          5,
+          "s6"
+        ]
+      ],
+      "branch_outputs": [
+        [
+          0,
+          "7"
+        ],
+        [
+          2,
+          "['a']"
+        ]
+      ],
+      "resumed": [
+        "\u3062\u92b3\u001f\u1680\u001c",
+        "fallback",
+        "\u3062\u92b3\u001f\u1680\u001c",
+        "fallback"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.forkable.0033",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "trace": {
+        "run_id": "t",
+        "root_agent": "pipe",
+        "schema_version": 2,
+        "user_query": "b\u0130\u1b00Y>\u526f\u9be8\ud868\udddf",
+        "final_response": "",
+        "status": "success",
+        "handoff_chain": [],
+        "created_at": "2026-01-01T00:00:00+00:00",
+        "completed_at": null,
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": {
+              "label": "y"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ],
+        "metrics": {
+          "step_count": 1,
+          "turn_count": 0,
+          "total_tokens": 0,
+          "total_latency_ms": 0,
+          "error_count": 0,
+          "agents": [
+            "pipe"
+          ]
+        }
+      },
+      "override": null,
+      "stages": [
+        0,
+        1,
+        2,
+        5
+      ]
+    },
+    "expected": {
+      "step_stage": [
+        [
+          "s1",
+          0
+        ]
+      ],
+      "stage_first": [],
+      "branch_outputs": [],
+      "resumed": [
+        "fallback",
+        "fallback",
+        "fallback",
+        "fallback"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.forkable.0034",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "trace": {
+        "run_id": "t",
+        "root_agent": "pipe",
+        "schema_version": 2,
+        "user_query": "\uadda~\uffff\ud82f\udc88,",
+        "final_response": "",
+        "status": "success",
+        "handoff_chain": [],
+        "created_at": "2026-01-01T00:00:00+00:00",
+        "completed_at": null,
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "x"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "reviewer",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": [
+              "a"
+            ],
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "llm_call",
+            "agent_name": "reviewer",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": {
+              "k": 1
+            },
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "XL"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "llm_call",
+            "agent_name": "writer",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": "!\ud865\udc40\u72f0!\u202f",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s5",
+            "kind": "llm_call",
+            "agent_name": "a",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": true,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [
+              {
+                "role": "system",
+                "content": "s"
+              },
+              {
+                "role": "user",
+                "content": "u"
+              },
+              {
+                "role": "assistant",
+                "content": "a"
+              }
+            ],
+            "data_labels": []
+          }
+        ],
+        "metrics": {
+          "step_count": 5,
+          "turn_count": 0,
+          "total_tokens": 0,
+          "total_latency_ms": 0,
+          "error_count": 0,
+          "agents": [
+            "a",
+            "pipe",
+            "reviewer",
+            "writer"
+          ]
+        }
+      },
+      "override": {
+        "replace_last_user": ""
+      },
+      "stages": [
+        0,
+        1,
+        2,
+        5
+      ]
+    },
+    "expected": {
+      "step_stage": [
+        [
+          "s1",
+          0
+        ],
+        [
+          "s2",
+          0
+        ],
+        [
+          "s3",
+          0
+        ],
+        [
+          "s4",
+          0
+        ],
+        [
+          "s5",
+          0
+        ]
+      ],
+      "stage_first": [
+        [
+          0,
+          "s2"
+        ]
+      ],
+      "branch_outputs": [
+        [
+          0,
+          "True"
+        ]
+      ],
+      "resumed": [
+        "fallback",
+        "fallback",
+        "fallback",
+        "fallback"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.forkable.0035",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "trace": {
+        "run_id": "t",
+        "root_agent": "pipe",
+        "schema_version": 2,
+        "user_query": "\u200adJ\uaa21\u0007",
+        "final_response": "",
+        "status": "success",
+        "handoff_chain": [],
+        "created_at": "2026-01-01T00:00:00+00:00",
+        "completed_at": null,
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "llm_call",
+            "agent_name": "writer",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": 7,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\u2007\\\u85ee"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "intake",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": 7,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": "z",
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s5",
+            "kind": "llm_call",
+            "agent_name": "reviewer",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": 7,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [],
+            "data_labels": []
+          },
+          {
+            "step_id": "s6",
+            "kind": "llm_call",
+            "agent_name": "intake",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": " \u00df\ud858\udee7\ued56\ub950"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s7",
+            "kind": "llm_call",
+            "agent_name": "reviewer",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [
+              {
+                "role": "system",
+                "content": "s"
+              },
+              {
+                "role": "user",
+                "content": "u"
+              },
+              {
+                "role": "assistant",
+                "content": "a"
+              }
+            ],
+            "data_labels": []
+          }
+        ],
+        "metrics": {
+          "step_count": 7,
+          "turn_count": 0,
+          "total_tokens": 0,
+          "total_latency_ms": 0,
+          "error_count": 0,
+          "agents": [
+            "intake",
+            "pipe",
+            "reviewer",
+            "writer"
+          ]
+        }
+      },
+      "override": null,
+      "stages": [
+        0,
+        1,
+        2,
+        5
+      ]
+    },
+    "expected": {
+      "step_stage": [
+        [
+          "s1",
+          0
+        ],
+        [
+          "s2",
+          0
+        ],
+        [
+          "s3",
+          0
+        ],
+        [
+          "s4",
+          0
+        ],
+        [
+          "s5",
+          0
+        ],
+        [
+          "s6",
+          0
+        ],
+        [
+          "s7",
+          0
+        ]
+      ],
+      "stage_first": [
+        [
+          0,
+          "s1"
+        ]
+      ],
+      "branch_outputs": [
+        [
+          0,
+          "7"
+        ]
+      ],
+      "resumed": [
+        "\u2007\\\u85ee",
+        "fallback",
+        "fallback",
+        "fallback"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.forkable.0036",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "trace": {
+        "run_id": "t",
+        "root_agent": "pipe",
+        "schema_version": 2,
+        "user_query": "\u30a0\u3e693\uf025Zv`\u00e9",
+        "final_response": "",
+        "status": "success",
+        "handoff_chain": [],
+        "created_at": "2026-01-01T00:00:00+00:00",
+        "completed_at": null,
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "llm_call",
+            "agent_name": "intake",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": {
+              "k": 1
+            },
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [
+              {
+                "role": "system",
+                "content": "s"
+              },
+              {
+                "role": "user",
+                "content": null
+              },
+              {
+                "role": "assistant",
+                "content": "a"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": {
+              "label": "y"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "llm_call",
+            "agent_name": "reviewer",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\ue000\"]"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "llm_call",
+            "agent_name": "intake",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": [
+              "a"
+            ],
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s5",
+            "kind": "llm_call",
+            "agent_name": "reviewer",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [
+              {
+                "role": "system",
+                "content": "s"
+              },
+              {
+                "role": "user",
+                "content": 3
+              },
+              {
+                "role": "assistant",
+                "content": "a"
+              }
+            ],
+            "data_labels": []
+          }
+        ],
+        "metrics": {
+          "step_count": 5,
+          "turn_count": 0,
+          "total_tokens": 0,
+          "total_latency_ms": 0,
+          "error_count": 0,
+          "agents": [
+            "intake",
+            "pipe",
+            "reviewer"
+          ]
+        }
+      },
+      "override": {
+        "system": "S"
+      },
+      "stages": [
+        0,
+        1,
+        2,
+        5
+      ]
+    },
+    "expected": {
+      "step_stage": [
+        [
+          "s1",
+          0
+        ],
+        [
+          "s2",
+          0
+        ],
+        [
+          "s3",
+          0
+        ],
+        [
+          "s4",
+          0
+        ],
+        [
+          "s5",
+          0
+        ]
+      ],
+      "stage_first": [
+        [
+          0,
+          "s1"
+        ]
+      ],
+      "branch_outputs": [
+        [
+          0,
+          "['a']"
+        ]
+      ],
+      "resumed": [
+        "None",
+        "fallback",
+        "fallback",
+        "fallback"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.forkable.0037",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "trace": {
+        "run_id": "t",
+        "root_agent": "pipe",
+        "schema_version": 2,
+        "user_query": "\ud835\udd18c@",
+        "final_response": "",
+        "status": "success",
+        "handoff_chain": [],
+        "created_at": "2026-01-01T00:00:00+00:00",
+        "completed_at": null,
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": "z",
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "a",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": "\ud847\udef0",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [
+              {
+                "role": "system",
+                "content": "s"
+              },
+              {
+                "role": "user",
+                "content": "u"
+              },
+              {
+                "role": "assistant",
+                "content": "a"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ],
+        "metrics": {
+          "step_count": 4,
+          "turn_count": 0,
+          "total_tokens": 0,
+          "total_latency_ms": 0,
+          "error_count": 0,
+          "agents": [
+            "a",
+            "pipe"
+          ]
+        }
+      },
+      "override": {
+        "append": {
+          "role": "user",
+          "content": "app"
+        }
+      },
+      "stages": [
+        0,
+        1,
+        2,
+        5
+      ]
+    },
+    "expected": {
+      "step_stage": [
+        [
+          "s1",
+          0
+        ],
+        [
+          "s2",
+          0
+        ],
+        [
+          "s3",
+          0
+        ],
+        [
+          "s4",
+          0
+        ]
+      ],
+      "stage_first": [
+        [
+          0,
+          "s2"
+        ]
+      ],
+      "branch_outputs": [
+        [
+          0,
+          "\ud847\udef0"
+        ]
+      ],
+      "resumed": [
+        "app",
+        "app",
+        "app",
+        "app"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.forkable.0038",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "trace": {
+        "run_id": "t",
+        "root_agent": "pipe",
+        "schema_version": 2,
+        "user_query": "\f=\ud81c\ude403\u2029)\ueb69\u2028",
+        "final_response": "",
+        "status": "success",
+        "handoff_chain": [],
+        "created_at": "2026-01-01T00:00:00+00:00",
+        "completed_at": null,
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "llm_call",
+            "agent_name": "reviewer",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": "\ud84c\udd56\udbbe\udd74\u2028R\ud888\udd56",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [
+              {
+                "role": "system",
+                "content": "s"
+              },
+              {
+                "role": "user",
+                "content": null
+              },
+              {
+                "role": "assistant",
+                "content": "a"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "a",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": {
+              "k": 1
+            },
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "llm_call",
+            "agent_name": "writer",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": "JV\u2551\rx\u200a",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [
+              {
+                "role": "system",
+                "content": "s"
+              },
+              {
+                "role": "user",
+                "content": "u"
+              },
+              {
+                "role": "assistant",
+                "content": "a"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "llm_call",
+            "agent_name": "a",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": 7,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\u0085\u311b"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s5",
+            "kind": "llm_call",
+            "agent_name": "intake",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s6",
+            "kind": "llm_call",
+            "agent_name": "a",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": [],
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": ""
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s7",
+            "kind": "llm_call",
+            "agent_name": "a",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": "a\u2005U\udba4\ude78\ud84d\udf65\u96e0",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ],
+        "metrics": {
+          "step_count": 7,
+          "turn_count": 0,
+          "total_tokens": 0,
+          "total_latency_ms": 0,
+          "error_count": 0,
+          "agents": [
+            "a",
+            "intake",
+            "reviewer",
+            "writer"
+          ]
+        }
+      },
+      "override": {
+        "system": "S"
+      },
+      "stages": [
+        0,
+        1,
+        2,
+        5
+      ]
+    },
+    "expected": {
+      "step_stage": [
+        [
+          "s1",
+          0
+        ],
+        [
+          "s2",
+          1
+        ],
+        [
+          "s3",
+          2
+        ],
+        [
+          "s4",
+          3
+        ],
+        [
+          "s5",
+          4
+        ],
+        [
+          "s6",
+          5
+        ],
+        [
+          "s7",
+          5
+        ]
+      ],
+      "stage_first": [
+        [
+          0,
+          "s1"
+        ],
+        [
+          1,
+          "s2"
+        ],
+        [
+          2,
+          "s3"
+        ],
+        [
+          3,
+          "s4"
+        ],
+        [
+          4,
+          "s5"
+        ],
+        [
+          5,
+          "s6"
+        ]
+      ],
+      "branch_outputs": [
+        [
+          0,
+          "\ud84c\udd56\udbbe\udd74\u2028R\ud888\udd56"
+        ],
+        [
+          1,
+          "{'k': 1}"
+        ],
+        [
+          2,
+          "JV\u2551\rx\u200a"
+        ],
+        [
+          3,
+          "7"
+        ],
+        [
+          5,
+          "a\u2005U\udba4\ude78\ud84d\udf65\u96e0"
+        ]
+      ],
+      "resumed": [
+        "None",
+        "fallback",
+        "u",
+        ""
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.forkable.0039",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "trace": {
+        "run_id": "t",
+        "root_agent": "pipe",
+        "schema_version": 2,
+        "user_query": "\uffff/\ud835\uddaf\ufb01",
+        "final_response": "",
+        "status": "success",
+        "handoff_chain": [],
+        "created_at": "2026-01-01T00:00:00+00:00",
+        "completed_at": null,
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "llm_call",
+            "agent_name": "a",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": true,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "reviewer",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": [],
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [
+              {
+                "role": "system",
+                "content": "s"
+              },
+              {
+                "role": "user",
+                "content": null
+              },
+              {
+                "role": "assistant",
+                "content": "a"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "llm_call",
+            "agent_name": "intake",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": [],
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\uf7f8:k\u4c3d"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "llm_call",
+            "agent_name": "intake",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [],
+            "input": null,
+            "decision": null,
+            "rationale": null,
+            "output": [],
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "span_id": null,
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ],
+        "metrics": {
+          "step_count": 4,
+          "turn_count": 0,
+          "total_tokens": 0,
+          "total_latency_ms": 0,
+          "error_count": 0,
+          "agents": [
+            "a",
+            "intake",
+            "reviewer"
+          ]
+        }
+      },
+      "override": {
+        "replace_last_user": "fe\u0130\ud801\udc00"
+      },
+      "stages": [
+        0,
+        1,
+        2,
+        5
+      ]
+    },
+    "expected": {
+      "step_stage": [
+        [
+          "s1",
+          0
+        ],
+        [
+          "s2",
+          1
+        ],
+        [
+          "s3",
+          2
+        ],
+        [
+          "s4",
+          2
+        ]
+      ],
+      "stage_first": [
+        [
+          0,
+          "s1"
+        ],
+        [
+          1,
+          "s2"
+        ],
+        [
+          2,
+          "s3"
+        ]
+      ],
+      "branch_outputs": [
+        [
+          0,
+          "True"
+        ]
+      ],
+      "resumed": [
+        "fallback",
+        "fe\u0130\ud801\udc00",
+        "fe\u0130\ud801\udc00",
+        "fallback"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  }
+]

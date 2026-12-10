@@ -1,0 +1,293 @@
+{
+  "schema": "continuum-cassette/1",
+  "recorded_with": {
+    "sdk": "python",
+    "version": "2.1.0",
+    "at": "2026-12-10T18:57:42.024840+00:00",
+    "synthetic": true,
+    "note": "synthetic, re-record in nightly"
+  },
+  "interactions": [
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "system",
+              "content": "café hello"
+            },
+            {
+              "role": "user",
+              "content": "日本 42 weather in Oslo"
+            }
+          ],
+          "temperature": 0.7
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wf9f0f9d7c",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "x naïve x x back\\slash",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 11,
+            "completion_tokens": 5,
+            "total_tokens": 16
+          }
+        },
+        "sse": null
+      }
+    },
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Is the task complete? Respond with 'COMPLETE' if done, or 'CONTINUE' if more work is needed.\n\nOriginal task:\n日本 42 weather in Oslo\n\nRecent iterations:\nIteration 1: x naïve x x back\\slash...\n\nCurrent output:\nx naïve x x back\\slash\n\nIs the task complete? Respond with exactly 'COMPLETE' or 'CONTINUE':"
+            }
+          ],
+          "max_tokens": 4096,
+          "temperature": 0.1
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wf628db0c7",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "CONTINUE",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 11,
+            "completion_tokens": 5,
+            "total_tokens": 16
+          }
+        },
+        "sse": null
+      }
+    },
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "system",
+              "content": "café hello"
+            },
+            {
+              "role": "user",
+              "content": "Original task: 日本 42 weather in Oslo\n\nPrevious output (iteration 1):\nx naïve x x back\\slash\n\nPlease continue improving or refining the output. If the task is complete, indicate completion."
+            }
+          ],
+          "temperature": 0.7
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wf61c2ce08",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "x 🙂 x",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 15,
+            "completion_tokens": 5,
+            "total_tokens": 20
+          }
+        },
+        "sse": null
+      }
+    },
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Is the task complete? Respond with 'COMPLETE' if done, or 'CONTINUE' if more work is needed.\n\nOriginal task:\n日本 42 weather in Oslo\n\nRecent iterations:\nIteration 1: x naïve x x back\\slash...\nIteration 2: x 🙂 x...\n\nCurrent output:\nx 🙂 x\n\nIs the task complete? Respond with exactly 'COMPLETE' or 'CONTINUE':"
+            }
+          ],
+          "max_tokens": 4096,
+          "temperature": 0.1
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wf628db0c7",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "CONTINUE",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 11,
+            "completion_tokens": 5,
+            "total_tokens": 16
+          }
+        },
+        "sse": null
+      }
+    }
+  ],
+  "call": {
+    "name": "loop-02",
+    "pattern": "loop",
+    "base": "loop",
+    "input": "日本 42 weather in Oslo",
+    "agents": [
+      {
+        "name": "w0-c",
+        "instructions": "café hello"
+      },
+      {
+        "name": "w1-a",
+        "instructions": "back\\slash alpha"
+      }
+    ],
+    "merge": "llm_summarize",
+    "pass_full_history": true,
+    "max_iterations": 2,
+    "max_reflections": 2,
+    "summarise": false,
+    "truncate_chars": 8,
+    "replanning": true,
+    "max_steps": 3,
+    "fork_pick": 0.42698291081922624,
+    "fork_edit": "🙂 gamma",
+    "seed": "20261211:loop:2",
+    "expected": {
+      "response": {
+        "content": "x 🙂 x",
+        "status": "success",
+        "error": null,
+        "turn_count": 2,
+        "agent_name": "wf-loop",
+        "agents_used": [],
+        "usage": [
+          26,
+          10,
+          36
+        ],
+        "trace": "{\"completed_at\": \"<ts>\", \"created_at\": \"<ts>\", \"edit\": null, \"final_response\": \"x 🙂 x\", \"forked_from_step\": null, \"handoff_chain\": [], \"metrics\": {\"agents\": [\"w0-c\", \"wf-loop\"], \"error_count\": 0, \"step_count\": 4, \"total_latency_ms\": 0, \"total_tokens\": 36, \"turn_count\": 1}, \"parent_run_id\": null, \"root_agent\": \"wf-loop\", \"run_id\": \"<id>\", \"schema_version\": 2, \"status\": \"success\", \"steps\": [{\"agent_name\": \"wf-loop\", \"agent_stack\": [\"wf-loop\"], \"completion_tokens\": 0, \"data_labels\": [], \"decision\": {\"label\": \"w0-c\", \"stage\": 0}, \"error\": null, \"input\": null, \"kind\": \"workflow_step\", \"latency_ms\": 0, \"messages_snapshot\": null, \"output\": null, \"parent_id\": null, \"prompt_tokens\": 0, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s1\", \"total_tokens\": 0, \"turn\": 0}, {\"agent_name\": \"w0-c\", \"agent_stack\": [\"w0-c\"], \"completion_tokens\": 5, \"data_labels\": [], \"decision\": \"final_answer\", \"error\": null, \"input\": null, \"kind\": \"llm_call\", \"latency_ms\": 0, \"messages_snapshot\": [{\"content\": \"café hello\", \"role\": \"system\"}, {\"content\": \"日本 42 weather in Oslo\", \"role\": \"user\"}], \"output\": \"x naïve x x back\\\\slash\", \"parent_id\": null, \"prompt_tokens\": 11, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s2\", \"total_tokens\": 16, \"turn\": 1}, {\"agent_name\": \"wf-loop\", \"agent_stack\": [\"wf-loop\"], \"completion_tokens\": 0, \"data_labels\": [], \"decision\": {\"label\": \"w0-c\", \"stage\": 1}, \"error\": null, \"input\": null, \"kind\": \"workflow_step\", \"latency_ms\": 0, \"messages_snapshot\": null, \"output\": null, \"parent_id\": null, \"prompt_tokens\": 0, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s3\", \"total_tokens\": 0, \"turn\": 0}, {\"agent_name\": \"w0-c\", \"agent_stack\": [\"w0-c\"], \"completion_tokens\": 5, \"data_labels\": [], \"decision\": \"final_answer\", \"error\": null, \"input\": null, \"kind\": \"llm_call\", \"latency_ms\": 0, \"messages_snapshot\": [{\"content\": \"café hello\", \"role\": \"system\"}, {\"content\": \"Original task: 日本 42 weather in Oslo\\n\\nPrevious output (iteration 1):\\nx naïve x x back\\\\slash\\n\\nPlease continue improving or refining the output. If the task is complete, indicate completion.\", \"role\": \"user\"}], \"output\": \"x 🙂 x\", \"parent_id\": null, \"prompt_tokens\": 15, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s4\", \"total_tokens\": 20, \"turn\": 1}], \"user_query\": \"日本 42 weather in Oslo\"}"
+      }
+    }
+  }
+}

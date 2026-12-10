@@ -1,0 +1,162 @@
+{
+  "schema": "continuum-cassette/1",
+  "recorded_with": {
+    "sdk": "python",
+    "version": "2.1.0",
+    "at": "2026-12-10T07:27:50.251160+00:00",
+    "synthetic": true,
+    "note": "synthetic, re-record in nightly"
+  },
+  "interactions": [
+    {
+      "provider": "gateway",
+      "request": {
+        "method": "POST",
+        "url": "https://gateway.example.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "auto/mid",
+          "stream": true,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Reply with one word"
+            }
+          ],
+          "max_tokens": 64,
+          "tool_choice": "auto",
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "tool_add_0",
+                "description": "line\nbreak",
+                "parameters": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "tool_add_1",
+                "description": "café ☕ naïve",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "p0": {
+                      "type": "number"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "top_p": 0.5
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream"
+        },
+        "body": null,
+        "sse": [
+          "data: {\"id\": \"chatcmpl-5b0134a9ce7fec0a\", \"object\": \"chat.completion.chunk\", \"created\": 1765682731, \"model\": \"auto/mid\", \"choices\": [{\"index\": 0, \"delta\": {\"role\": \"assistant\", \"content\": \"\"}, \"logprobs\": null, \"finish_reason\": null}]}",
+          "data: {\"id\": \"chatcmpl-5b0134a9ce7fec0a\", \"object\": \"chat.completion.chunk\", \"created\": 1765682731, \"model\": \"auto/mid\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \"ok c\"}, \"logprobs\": null, \"finish_reason\": null}]}",
+          "data: {\"id\": \"chatcmpl-5b0134a9ce7fec0a\", \"object\": \"chat.completion.chunk\", \"created\": 1765682731, \"model\": \"auto/mid\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \"af\\u00e9\"}, \"logprobs\": null, \"finish_reason\": null}]}",
+          "data: {\"id\": \"chatcmpl-5b0134a9ce7fec0a\", \"object\": \"chat.completion.chunk\", \"created\": 1765682731, \"model\": \"auto/mid\", \"choices\": [{\"index\": 0, \"delta\": {}, \"logprobs\": null, \"finish_reason\": \"stop\"}]}",
+          "data: [DONE]"
+        ]
+      }
+    }
+  ],
+  "call": {
+    "provider": "gateway",
+    "provider_options": {
+      "gateway_url": "https://gateway.example.com/v1",
+      "router_mode": "modest"
+    },
+    "kind": "astream",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Reply with one word"
+      }
+    ],
+    "config": {
+      "model": "gpt-4o-mini",
+      "temperature": 0.7,
+      "max_tokens": 64,
+      "top_p": 0.5
+    },
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "tool_add_0",
+          "description": "line\nbreak",
+          "parameters": {
+            "type": "object",
+            "properties": {}
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "tool_add_1",
+          "description": "café ☕ naïve",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "p0": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "tool_choice": "auto",
+    "expected": [
+      {
+        "id": "chatcmpl-5b0134a9ce7fec0a",
+        "model": "auto/mid",
+        "content": "ok c",
+        "role": null,
+        "tool_calls": null,
+        "finish_reason": null,
+        "is_finished": false
+      },
+      {
+        "id": "chatcmpl-5b0134a9ce7fec0a",
+        "model": "auto/mid",
+        "content": "afé",
+        "role": null,
+        "tool_calls": null,
+        "finish_reason": null,
+        "is_finished": false
+      },
+      {
+        "id": null,
+        "model": null,
+        "content": null,
+        "role": null,
+        "tool_calls": null,
+        "finish_reason": "stop",
+        "is_finished": true
+      }
+    ]
+  }
+}

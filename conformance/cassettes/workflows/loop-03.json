@@ -1,0 +1,174 @@
+{
+  "schema": "continuum-cassette/1",
+  "recorded_with": {
+    "sdk": "python",
+    "version": "2.1.0",
+    "at": "2026-12-10T18:57:42.032692+00:00",
+    "synthetic": true,
+    "note": "synthetic, re-record in nightly"
+  },
+  "interactions": [
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "system",
+              "content": "hello café alpha hello alpha"
+            },
+            {
+              "role": "user",
+              "content": "back\\slash alpha project"
+            }
+          ],
+          "temperature": 0.7
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wf9e3c5ce0",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "back\\slash 🙂",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 15,
+            "completion_tokens": 5,
+            "total_tokens": 20
+          }
+        },
+        "sse": null
+      }
+    },
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Is the task complete? Respond with 'COMPLETE' if done, or 'CONTINUE' if more work is needed.\n\nOriginal task:\nback\\slash alpha project\n\nRecent iterations:\nIteration 1: back\\slash 🙂...\n\nCurrent output:\nback\\slash 🙂\n\nIs the task complete? Respond with exactly 'COMPLETE' or 'CONTINUE':"
+            }
+          ],
+          "max_tokens": 4096,
+          "temperature": 0.1
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wf6b6432a8",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "**COMPLETE**",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 15,
+            "completion_tokens": 5,
+            "total_tokens": 20
+          }
+        },
+        "sse": null
+      }
+    }
+  ],
+  "call": {
+    "name": "loop-03",
+    "pattern": "loop",
+    "base": "loop",
+    "input": "back\\slash alpha project",
+    "agents": [
+      {
+        "name": "w0-b",
+        "instructions": "hello café alpha hello alpha"
+      },
+      {
+        "name": "w1-b",
+        "instructions": "42"
+      }
+    ],
+    "merge": "llm_summarize",
+    "pass_full_history": true,
+    "max_iterations": 1,
+    "max_reflections": 1,
+    "summarise": false,
+    "truncate_chars": null,
+    "replanning": true,
+    "max_steps": 4,
+    "fork_pick": 0.7947635255926466,
+    "fork_edit": "q\"uote q\"uote",
+    "seed": "20261211:loop:3",
+    "expected": {
+      "response": {
+        "content": "back\\slash 🙂",
+        "status": "success",
+        "error": null,
+        "turn_count": 1,
+        "agent_name": "wf-loop",
+        "agents_used": [],
+        "usage": [
+          15,
+          5,
+          20
+        ],
+        "trace": "{\"completed_at\": \"<ts>\", \"created_at\": \"<ts>\", \"edit\": null, \"final_response\": \"back\\\\slash 🙂\", \"forked_from_step\": null, \"handoff_chain\": [], \"metrics\": {\"agents\": [\"w0-b\", \"wf-loop\"], \"error_count\": 0, \"step_count\": 2, \"total_latency_ms\": 0, \"total_tokens\": 20, \"turn_count\": 1}, \"parent_run_id\": null, \"root_agent\": \"wf-loop\", \"run_id\": \"<id>\", \"schema_version\": 2, \"status\": \"success\", \"steps\": [{\"agent_name\": \"wf-loop\", \"agent_stack\": [\"wf-loop\"], \"completion_tokens\": 0, \"data_labels\": [], \"decision\": {\"label\": \"w0-b\", \"stage\": 0}, \"error\": null, \"input\": null, \"kind\": \"workflow_step\", \"latency_ms\": 0, \"messages_snapshot\": null, \"output\": null, \"parent_id\": null, \"prompt_tokens\": 0, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s1\", \"total_tokens\": 0, \"turn\": 0}, {\"agent_name\": \"w0-b\", \"agent_stack\": [\"w0-b\"], \"completion_tokens\": 5, \"data_labels\": [], \"decision\": \"final_answer\", \"error\": null, \"input\": null, \"kind\": \"llm_call\", \"latency_ms\": 0, \"messages_snapshot\": [{\"content\": \"hello café alpha hello alpha\", \"role\": \"system\"}, {\"content\": \"back\\\\slash alpha project\", \"role\": \"user\"}], \"output\": \"back\\\\slash 🙂\", \"parent_id\": null, \"prompt_tokens\": 15, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s2\", \"total_tokens\": 20, \"turn\": 1}], \"user_query\": \"back\\\\slash alpha project\"}"
+      }
+    }
+  }
+}

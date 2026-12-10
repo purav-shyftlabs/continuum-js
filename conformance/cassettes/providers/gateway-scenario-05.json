@@ -1,0 +1,191 @@
+{
+  "schema": "continuum-cassette/1",
+  "recorded_with": {
+    "sdk": "python",
+    "version": "2.1.0",
+    "at": "2026-12-10T07:27:50.269044+00:00",
+    "synthetic": true,
+    "note": "synthetic, re-record in nightly"
+  },
+  "interactions": [
+    {
+      "provider": "gateway",
+      "request": {
+        "method": "POST",
+        "url": "https://gateway.example.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "auto/cheap",
+          "messages": [
+            {
+              "role": "user",
+              "content": "line\nbreak"
+            }
+          ],
+          "tool_choice": {
+            "type": "function",
+            "function": {
+              "name": "tool_lookup_0"
+            }
+          },
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "tool_lookup_0",
+                "description": "Reply with one word",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "p0": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "tool_search_1",
+                "description": "🙂",
+                "parameters": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            }
+          ],
+          "top_p": 0.5
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-31c327bc35df20c9",
+          "object": "chat.completion",
+          "created": 1765551210,
+          "model": "auto/cheap",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": null,
+                "refusal": null,
+                "tool_calls": [
+                  {
+                    "id": "call_000ab69370e2",
+                    "type": "function",
+                    "function": {
+                      "name": "tool_lookup_0",
+                      "arguments": "{\"p0\": 293}"
+                    }
+                  }
+                ]
+              },
+              "logprobs": null,
+              "finish_reason": "tool_calls"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 721,
+            "completion_tokens": 114,
+            "total_tokens": 835
+          },
+          "system_fingerprint": "fp_cassette"
+        },
+        "sse": null
+      }
+    }
+  ],
+  "call": {
+    "provider": "gateway",
+    "provider_options": {
+      "gateway_url": "https://gateway.example.com/v1",
+      "router_mode": null
+    },
+    "kind": "acomplete",
+    "messages": [
+      {
+        "role": "user",
+        "content": "line\nbreak"
+      }
+    ],
+    "config": {
+      "model": "auto/cheap",
+      "temperature": 0.0,
+      "max_tokens": null,
+      "top_p": 0.5
+    },
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "tool_lookup_0",
+          "description": "Reply with one word",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "p0": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "tool_search_1",
+          "description": "🙂",
+          "parameters": {
+            "type": "object",
+            "properties": {}
+          }
+        }
+      }
+    ],
+    "tool_choice": {
+      "type": "function",
+      "function": {
+        "name": "tool_lookup_0"
+      }
+    },
+    "expected": {
+      "id": "chatcmpl-31c327bc35df20c9",
+      "model": "auto/cheap",
+      "content": null,
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_000ab69370e2",
+          "type": "function",
+          "function": {
+            "name": "tool_lookup_0",
+            "arguments": "{\"p0\": 293}"
+          }
+        }
+      ],
+      "function_call": null,
+      "usage": {
+        "prompt_tokens": 721,
+        "completion_tokens": 114,
+        "total_tokens": 835
+      },
+      "finish_reason": "tool_calls"
+    }
+  }
+}

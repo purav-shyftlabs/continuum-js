@@ -1,0 +1,312 @@
+{
+  "schema": "continuum-cassette/1",
+  "recorded_with": {
+    "sdk": "python",
+    "version": "2.1.0",
+    "at": "2026-12-10T18:57:42.272062+00:00",
+    "synthetic": true,
+    "note": "synthetic, re-record in nightly"
+  },
+  "interactions": [
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "user",
+              "content": "You are a planning agent. Break down the following goal into ordered steps.\n\nGoal: 42 🙂 🙂 billing refund\n\nOutput a JSON object with this exact format:\n{\n  \"steps\": [\n    {\"step_id\": \"1\", \"instruction\": \"<what to do in this step>\"},\n    ...\n  ]\n}\n\nRules:\n- Maximum 1 steps\n- Each step's output becomes the next step's input\n- If the goal produces a document or content piece across multiple steps, the LAST step must combine all previous outputs into the final complete result\n- Output only valid JSON, nothing else"
+            }
+          ],
+          "max_tokens": 2000,
+          "temperature": 0.2
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wf19541b63",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "```json\n{\"steps\": [{\"step_id\": \"1\", \"instruction\": \"q\\\"uote naïve\"}, {\"step_id\": \"2\", \"instruction\": \"naïve\"}]}\n```",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 13,
+            "completion_tokens": 5,
+            "total_tokens": 18
+          }
+        },
+        "sse": null
+      }
+    },
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "system",
+              "content": "café 42"
+            },
+            {
+              "role": "user",
+              "content": "q\"uote naïve\n\nInput:\n42 🙂 🙂 billing refund"
+            }
+          ],
+          "temperature": 0.7
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wfea23cb91",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "naïve beta hello",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 12,
+            "completion_tokens": 5,
+            "total_tokens": 17
+          }
+        },
+        "sse": null
+      }
+    },
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Goal: 42 🙂 🙂 billing refund\n\nLast step output: naïve beta hello\n\nRemaining planned steps:\n  2:  — naïve\n\nDoes the remaining plan still make sense given the last output?\nReply ONLY with \"CONTINUE\" if valid, or a JSON object if replanning needed:\n  {\"steps\": [{\"step_id\": \"...\", \"instruction\": \"...\"}]}"
+            }
+          ],
+          "max_tokens": 1500,
+          "temperature": 0.2
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wf0e445bfe",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "```json\n{\"steps\": [{\"step_id\": \"1\", \"instruction\": \"back\\\\slash café\"}, {\"step_id\": \"2\", \"instruction\": \"gamma\"}]}\n```",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 16,
+            "completion_tokens": 5,
+            "total_tokens": 21
+          }
+        },
+        "sse": null
+      }
+    },
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "system",
+              "content": "café 42"
+            },
+            {
+              "role": "user",
+              "content": "q\"uote naïve\n\nInput:\n🙂 alpha"
+            }
+          ],
+          "temperature": 0.7
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wf7cce7e1f",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "gamma 🙂 alpha gamma café naïve",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 12,
+            "completion_tokens": 5,
+            "total_tokens": 17
+          }
+        },
+        "sse": null
+      }
+    }
+  ],
+  "call": {
+    "name": "fork-03",
+    "pattern": "fork",
+    "base": "planner_single",
+    "input": "42 🙂 🙂 billing refund",
+    "agents": [
+      {
+        "name": "w0-a",
+        "instructions": "café 42"
+      },
+      {
+        "name": "w1-b",
+        "instructions": "café q\"uote"
+      }
+    ],
+    "merge": "structured",
+    "pass_full_history": true,
+    "max_iterations": 1,
+    "max_reflections": 1,
+    "summarise": false,
+    "truncate_chars": 2000,
+    "replanning": true,
+    "max_steps": 1,
+    "fork_pick": 0.16023602588949415,
+    "fork_edit": "🙂 alpha",
+    "seed": "20261211:fork:3",
+    "expected": {
+      "response": {
+        "content": "naïve beta hello",
+        "status": "success",
+        "error": null,
+        "turn_count": 1,
+        "agent_name": "wf-planner_single",
+        "agents_used": [
+          "w0-a"
+        ],
+        "usage": [
+          41,
+          15,
+          56
+        ],
+        "trace": "{\"completed_at\": \"<ts>\", \"created_at\": \"<ts>\", \"edit\": null, \"final_response\": \"naïve beta hello\", \"forked_from_step\": null, \"handoff_chain\": [], \"metrics\": {\"agents\": [\"w0-a\", \"wf-planner_single\"], \"error_count\": 0, \"step_count\": 3, \"total_latency_ms\": 0, \"total_tokens\": 17, \"turn_count\": 1}, \"parent_run_id\": null, \"root_agent\": \"wf-planner_single\", \"run_id\": \"<id>\", \"schema_version\": 2, \"status\": \"success\", \"steps\": [{\"agent_name\": \"wf-planner_single\", \"agent_stack\": [\"wf-planner_single\"], \"completion_tokens\": 0, \"data_labels\": [], \"decision\": {\"label\": \"plan\", \"plan\": [{\"instruction\": \"q\\\"uote naïve\", \"step_id\": \"1\"}, {\"instruction\": \"naïve\", \"step_id\": \"2\"}], \"stage\": 0}, \"error\": null, \"input\": null, \"kind\": \"workflow_step\", \"latency_ms\": 0, \"messages_snapshot\": null, \"output\": null, \"parent_id\": null, \"prompt_tokens\": 0, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s1\", \"total_tokens\": 0, \"turn\": 0}, {\"agent_name\": \"wf-planner_single\", \"agent_stack\": [\"wf-planner_single\"], \"completion_tokens\": 0, \"data_labels\": [], \"decision\": {\"label\": \"w0-a\", \"stage\": 1}, \"error\": null, \"input\": null, \"kind\": \"workflow_step\", \"latency_ms\": 0, \"messages_snapshot\": null, \"output\": null, \"parent_id\": null, \"prompt_tokens\": 0, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s2\", \"total_tokens\": 0, \"turn\": 0}, {\"agent_name\": \"w0-a\", \"agent_stack\": [\"w0-a\"], \"completion_tokens\": 5, \"data_labels\": [], \"decision\": \"final_answer\", \"error\": null, \"input\": null, \"kind\": \"llm_call\", \"latency_ms\": 0, \"messages_snapshot\": [{\"content\": \"café 42\", \"role\": \"system\"}, {\"content\": \"q\\\"uote naïve\\n\\nInput:\\n42 🙂 🙂 billing refund\", \"role\": \"user\"}], \"output\": \"naïve beta hello\", \"parent_id\": null, \"prompt_tokens\": 12, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s3\", \"total_tokens\": 17, \"turn\": 1}], \"user_query\": \"42 🙂 🙂 billing refund\"}"
+      },
+      "fork": {
+        "from_step": "s3",
+        "content": "gamma 🙂 alpha gamma café naïve",
+        "status": "success",
+        "error": null,
+        "turn_count": 1,
+        "agent_name": "wf-planner_single",
+        "agents_used": [
+          "w0-a"
+        ],
+        "usage": [
+          12,
+          5,
+          17
+        ],
+        "trace": "{\"completed_at\": \"<ts>\", \"created_at\": \"<ts>\", \"edit\": {\"override\": {\"replace_last_user\": \"🙂 alpha\"}, \"stage\": 1}, \"final_response\": \"gamma 🙂 alpha gamma café naïve\", \"forked_from_step\": \"s3\", \"handoff_chain\": [], \"metrics\": {\"agents\": [\"w0-a\", \"wf-planner_single\"], \"error_count\": 0, \"step_count\": 3, \"total_latency_ms\": 0, \"total_tokens\": 17, \"turn_count\": 1}, \"parent_run_id\": \"<id>\", \"root_agent\": \"wf-planner_single\", \"run_id\": \"<id>\", \"schema_version\": 2, \"status\": \"success\", \"steps\": [{\"agent_name\": \"wf-planner_single\", \"agent_stack\": [\"wf-planner_single\"], \"completion_tokens\": 0, \"data_labels\": [], \"decision\": {\"label\": \"plan\", \"plan\": [{\"instruction\": \"q\\\"uote naïve\", \"step_id\": \"1\"}, {\"instruction\": \"naïve\", \"step_id\": \"2\"}], \"stage\": 0}, \"error\": null, \"input\": null, \"kind\": \"workflow_step\", \"latency_ms\": 0, \"messages_snapshot\": null, \"output\": null, \"parent_id\": null, \"prompt_tokens\": 0, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s1\", \"total_tokens\": 0, \"turn\": 0}, {\"agent_name\": \"wf-planner_single\", \"agent_stack\": [\"wf-planner_single\"], \"completion_tokens\": 0, \"data_labels\": [], \"decision\": {\"label\": \"w0-a\", \"stage\": 1}, \"error\": null, \"input\": null, \"kind\": \"workflow_step\", \"latency_ms\": 0, \"messages_snapshot\": null, \"output\": null, \"parent_id\": null, \"prompt_tokens\": 0, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s2\", \"total_tokens\": 0, \"turn\": 0}, {\"agent_name\": \"w0-a\", \"agent_stack\": [\"w0-a\"], \"completion_tokens\": 5, \"data_labels\": [], \"decision\": \"final_answer\", \"error\": null, \"input\": null, \"kind\": \"llm_call\", \"latency_ms\": 0, \"messages_snapshot\": [{\"content\": \"café 42\", \"role\": \"system\"}, {\"content\": \"q\\\"uote naïve\\n\\nInput:\\n🙂 alpha\", \"role\": \"user\"}], \"output\": \"gamma 🙂 alpha gamma café naïve\", \"parent_id\": null, \"prompt_tokens\": 12, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s3\", \"total_tokens\": 17, \"turn\": 1}], \"user_query\": \"42 🙂 🙂 billing refund\"}"
+      }
+    }
+  }
+}

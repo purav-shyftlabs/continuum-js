@@ -1,0 +1,6935 @@
+[
+  {
+    "id": "tools.validate-arguments.0000",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {}
+      },
+      "arguments": {},
+      "tool_name": "k\u833a\ue6ad\u001b"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0001",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {}
+      },
+      "arguments": {
+        "Cw\ud803\udf33\ud85e\udf49": {}
+      },
+      "tool_name": ""
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '' received unknown argument(s): Cw\ud803\udf33\ud85e\udf49. Accepted: (none)"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0002",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object"
+      },
+      "arguments": {
+        "\udbf5\udd19": {},
+        ">": 0.0001,
+        "\u0130\uc745X\u4fcf\u001e": "\u001e\u00df\u9b72X\u71de"
+      },
+      "tool_name": "\udb40\udc01\udbff\udfff\ud843\udc64!D"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0003",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object"
+      },
+      "arguments": {
+        "\\\ud882\udc900r": []
+      },
+      "tool_name": "/\uf6e5"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0004",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\u3000\u55a3k": {
+            "enum": [
+              null
+            ]
+          },
+          "\u705fR\n": {
+            "type": "array"
+          },
+          "K\u0b43\ud85b\udf1f\u2005": {},
+          "\ua0da\\%\u3619\u43e6": {
+            "type": "number"
+          }
+        },
+        "additionalProperties": true
+      },
+      "arguments": {
+        "\u3000\u55a3k": {
+          "k": 1
+        },
+        "K\u0b43\ud85b\udf1f\u2005": -7,
+        "\ua0da\\%\u3619\u43e6": {},
+        "": -14
+      },
+      "tool_name": "\\\u2002\\\u72aa"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\\\u2002\\\u72aa' argument '\u3000\u55a3k' must be one of None, got {'k': 1}"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0005",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\ud6c7": {
+            "type": "uuid"
+          },
+          "\u0149\udbf4\ude69m\u0085\u202f\uee29": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "\ud6c7",
+          "\u0149\udbf4\ude69m\u0085\u202f\uee29"
+        ]
+      },
+      "arguments": {
+        "\u0149\udbf4\ude69m\u0085\u202f\uee29": true
+      },
+      "tool_name": "\ub221"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\ub221' is missing required argument(s): \ud6c7"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0006",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\u3f60": {
+            "type": "array"
+          },
+          "N\u7ed4\u2717\ub229\u2005": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": 1
+      },
+      "arguments": {
+        "\u3f60": -29,
+        "N\u7ed4\u2717\ub229\u2005": true
+      },
+      "tool_name": "3\u859c"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '3\u859c' argument '\u3f60' must be array, got int"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0007",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "g\u24f2\r": {
+            "type": "uuid"
+          }
+        },
+        "required": [
+          "g\u24f2\r"
+        ],
+        "additionalProperties": 1
+      },
+      "arguments": {},
+      "tool_name": ""
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '' is missing required argument(s): g\u24f2\r"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0008",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\u47ff\u43df\udbd0\uddd1\u03c2": {
+            "type": [
+              "boolean",
+              "array"
+            ]
+          },
+          "": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      },
+      "arguments": {
+        "\u47ff\u43df\udbd0\uddd1\u03c2": false,
+        "": [
+          1,
+          true
+        ],
+        "\u0377\u0876": []
+      },
+      "tool_name": "c\u001bN"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool 'c\u001bN' argument '' must be string, got list"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0009",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "arguments": 7.095999905421181e-06,
+      "tool_name": "\uebb6\u8cd8\ufeff\u05c6p\u25dc"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\uebb6\u8cd8\ufeff\u05c6p\u25dc' expects an object of arguments, got float"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0010",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\ud836\udd64": {
+            "enum": [
+              [],
+              314.9248046875,
+              1
+            ]
+          },
+          "u\u8f0d\u61b4": {}
+        },
+        "required": [
+          "u\u8f0d\u61b4",
+          "\ud836\udd64"
+        ]
+      },
+      "arguments": {},
+      "tool_name": ""
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '' is missing required argument(s): u\u8f0d\u61b4, \ud836\udd64"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0011",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object"
+      },
+      "arguments": {},
+      "tool_name": "\u001f\u2002\u7dbf\uf972"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0012",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\u2000\ufcc8W\udbbc\udd91\u92893": {},
+          "": {
+            "type": "string"
+          },
+          ".": {},
+          "wl\ud7b6=\u472d\u0130": {
+            "type": "number"
+          }
+        },
+        "required": [
+          ".",
+          "wl\ud7b6=\u472d\u0130",
+          "",
+          "\u2000\ufcc8W\udbbc\udd91\u92893"
+        ]
+      },
+      "arguments": {
+        "\u2000\ufcc8W\udbbc\udd91\u92893": 0.00013019758586821297,
+        "": true,
+        ".": {
+          "k": 1
+        },
+        "wl\ud7b6=\u472d\u0130": true
+      },
+      "tool_name": "\u6232"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\u6232' argument '' must be string, got bool"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0013",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "i\u2f75": {
+            "type": [
+              "number",
+              "boolean"
+            ]
+          }
+        },
+        "required": [
+          "i\u2f75"
+        ]
+      },
+      "arguments": {
+        "i\u2f75": 1
+      },
+      "tool_name": "3\uc471\u007f"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0014",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {}
+      },
+      "arguments": {},
+      "tool_name": "\uf6a5\u001f\u5d05\u7f06"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0015",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\ueca3\u200a!\u3000\n": {
+            "type": "boolean"
+          },
+          "x\uab70\u2004\ud83d\ude00\u75b6\ud845\udc0e": {
+            "enum": [
+              true
+            ]
+          }
+        },
+        "required": [
+          "\ueca3\u200a!\u3000\n"
+        ],
+        "additionalProperties": 1
+      },
+      "arguments": {
+        "x\uab70\u2004\ud83d\ude00\u75b6\ud845\udc0e": {},
+        "": null
+      },
+      "tool_name": "\u6dff\uf118\u3000\u205f\udbb5\ude62"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\u6dff\uf118\u3000\u205f\udbb5\ude62' is missing required argument(s): \ueca3\u200a!\u3000\n"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0016",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\u0bb6(": {
+            "enum": [
+              {
+                "k": 1
+              },
+              false
+            ]
+          },
+          "": {
+            "type": "null"
+          },
+          "\u8c13.": {
+            "type": "uuid"
+          }
+        },
+        "required": [
+          ""
+        ]
+      },
+      "arguments": {
+        "\u0bb6(": {},
+        "": 1,
+        "\u8c13.": {}
+      },
+      "tool_name": "\u7690\ud879\udd9b\ub360\udbff\udfff"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\u7690\ud879\udd9b\ub360\udbff\udfff' argument '\u0bb6(' must be one of {'k': 1}, False, got {}"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0017",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "Z\u0130": {
+            "enum": [
+              15,
+              {}
+            ]
+          },
+          "\u001f\ud85d\udc47\u202f\u78d7\ud835\udd18": {
+            "type": "string"
+          },
+          "\u44f7(": {
+            "type": [
+              "array",
+              "number"
+            ]
+          }
+        }
+      },
+      "arguments": {
+        "Z\u0130": true,
+        "\u001f\ud85d\udc47\u202f\u78d7\ud835\udd18": false,
+        "\u44f7(": []
+      },
+      "tool_name": "\uf281\\"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\uf281\\' argument 'Z\u0130' must be one of 15, {}, got True"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0018",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\udbc6\uddf1\u6bcc\u2000\ua0d5": {
+            "type": [
+              "uuid",
+              "string"
+            ]
+          },
+          "\u001b0\udbc3\udd4eur\u3eac": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "arguments": {
+        "\udbc6\uddf1\u6bcc\u2000\ua0d5": null,
+        "\u001b0\udbc3\udd4eur\u3eac": ""
+      },
+      "tool_name": "\udbdb\udd95"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0019",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\u0085}\u44fd&": {
+            "enum": [
+              {},
+              [
+                2,
+                true
+              ]
+            ]
+          }
+        },
+        "required": [
+          "\u0085}\u44fd&"
+        ]
+      },
+      "arguments": {
+        "\u0085}\u44fd&": 1
+      },
+      "tool_name": "\ud835\udd18\udbbd\udfcc\u000b\u22de\u1748"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\ud835\udd18\udbbd\udfcc\u000b\u22de\u1748' argument '\u0085}\u44fd&' must be one of {}, [2, True], got 1"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0020",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\u03c2\ud883\udd2cO\u6244": {
+            "type": "null",
+            "enum": [
+              [],
+              false
+            ]
+          },
+          "b": {},
+          "\ud84e\udfb3\u00e9": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "\u03c2\ud883\udd2cO\u6244",
+          "b",
+          "\ud84e\udfb3\u00e9"
+        ]
+      },
+      "arguments": null,
+      "tool_name": ""
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '' expects an object of arguments, got NoneType"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0021",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\u202f\u30003{\u3000\"": {
+            "type": "number"
+          },
+          "\u001b\ufb01": {
+            "type": [
+              "number",
+              "object"
+            ]
+          },
+          "\ub0a9%": {
+            "type": "integer",
+            "enum": [
+              true,
+              7400.404236625462
+            ]
+          }
+        },
+        "required": [
+          "\ub0a9%",
+          "\u202f\u30003{\u3000\"",
+          "\u001b\ufb01"
+        ],
+        "additionalProperties": false
+      },
+      "arguments": {
+        "\u202f\u30003{\u3000\"": 1,
+        "\ub0a9%": []
+      },
+      "tool_name": ""
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '' is missing required argument(s): \u001b\ufb01"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0022",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "{G[\u7a66\u4381": {
+            "type": "boolean"
+          },
+          "v\"\uead4P": {},
+          "{\uc13e\u00a0\u5c50\udbc3\ude5d>": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "v\"\uead4P",
+          "{G[\u7a66\u4381",
+          "{\uc13e\u00a0\u5c50\udbc3\ude5d>"
+        ]
+      },
+      "arguments": {
+        "{G[\u7a66\u4381": null,
+        "{\uc13e\u00a0\u5c50\udbc3\ude5d>": true
+      },
+      "tool_name": ""
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '' is missing required argument(s): v\"\uead4P"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0023",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {}
+      },
+      "arguments": {},
+      "tool_name": "\udb94\ude12\u1a49\ud83d\ude00J\u2001"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0024",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "I=\ubbc14\u1680": {
+            "type": [
+              "object",
+              "number"
+            ]
+          },
+          "\u5af0\fW": {
+            "type": "integer"
+          },
+          "\f{\ue69d": {
+            "type": "object",
+            "enum": [
+              {},
+              false
+            ]
+          }
+        },
+        "additionalProperties": 1
+      },
+      "arguments": {
+        "\u5af0\fW": 0,
+        "\f{\ue69d": -33
+      },
+      "tool_name": "\u03c2\ud870\udc89x\u001c]\u274b"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\u03c2\ud870\udc89x\u001c]\u274b' argument '\f{\ue69d' must be object, got int"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0025",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\uaa64\u212f\u2028R": {
+            "enum": [
+              6
+            ]
+          },
+          "": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "",
+          "\uaa64\u212f\u2028R"
+        ]
+      },
+      "arguments": {
+        "\uaa64\u212f\u2028R": false,
+        "": {}
+      },
+      "tool_name": "\ue4c7J\ufeff"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\ue4c7J\ufeff' argument '\uaa64\u212f\u2028R' must be one of 6, got False"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0026",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "}\u000b\udbed\uddb3\udbfb\udd53": {
+            "type": "string"
+          },
+          "\tD": {
+            "type": "string"
+          },
+          "": {
+            "type": "integer",
+            "enum": [
+              [
+                3,
+                true
+              ],
+              true
+            ]
+          },
+          "8\u00c5": {
+            "type": "array",
+            "enum": [
+              0,
+              285.16317043678043
+            ]
+          }
+        }
+      },
+      "arguments": {
+        "}\u000b\udbed\uddb3\udbfb\udd53": -37303.75,
+        "\tD": false,
+        "": true,
+        "8\u00c5": 2.5e-308
+      },
+      "tool_name": "A_"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool 'A_' argument '}\u000b\udbed\uddb3\udbfb\udd53' must be string, got float"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0027",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "9\u5e18\u1680e": {
+            "type": [
+              "array",
+              "boolean"
+            ]
+          },
+          "T\u4f33a\u71e4\u5694": {}
+        }
+      },
+      "arguments": {
+        "9\u5e18\u1680e": 0,
+        "T\u4f33a\u71e4\u5694": {
+          "k": 1
+        }
+      },
+      "tool_name": ":\udba4\udd9f\u001f \ubd4b7"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool ':\udba4\udd9f\u001f \ubd4b7' argument '9\u5e18\u1680e' must be array/boolean, got int"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0028",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "l": {},
+          "": {
+            "type": "null"
+          },
+          "\udbc6\udec0r": {
+            "type": "uuid",
+            "enum": [
+              [],
+              true
+            ]
+          }
+        },
+        "additionalProperties": true
+      },
+      "arguments": {
+        "l": true,
+        "": []
+      },
+      "tool_name": "\udb85\uddc1\u001f\nD\uffff"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\udb85\uddc1\u001f\nD\uffff' argument '' must be null, got list"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0029",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\u2004J\u1c03": {
+            "type": "boolean",
+            "enum": [
+              [
+                0,
+                true
+              ],
+              []
+            ]
+          },
+          "0\udbf4\ude9d\uf6d2\u99d8\u0085\ud835\udd18": {}
+        },
+        "required": [
+          "0\udbf4\ude9d\uf6d2\u99d8\u0085\ud835\udd18",
+          "\u2004J\u1c03"
+        ]
+      },
+      "arguments": null,
+      "tool_name": "\ubc01\u7dff\udbc8\uddc6}"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\ubc01\u7dff\udbc8\uddc6}' expects an object of arguments, got NoneType"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0030",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {}
+      },
+      "arguments": {},
+      "tool_name": ""
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0031",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {}
+      },
+      "arguments": {
+        "\n\udb89\udce8\u0378Y": {}
+      },
+      "tool_name": "+\u6e10\u2380"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '+\u6e10\u2380' received unknown argument(s): \n\udb89\udce8\u0378Y. Accepted: (none)"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0032",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "N\u202f.;\u00c5": {
+            "enum": [
+              "\ue000",
+              null
+            ]
+          },
+          "r": {
+            "enum": [
+              {
+                "k": 1
+              },
+              {
+                "k": 1
+              },
+              "L\ud823\udc4c"
+            ]
+          }
+        },
+        "required": [
+          "N\u202f.;\u00c5",
+          "r"
+        ],
+        "additionalProperties": 1
+      },
+      "arguments": "\u5c151x",
+      "tool_name": "qP"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool 'qP' expects an object of arguments, got str"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0033",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {}
+      },
+      "arguments": {},
+      "tool_name": "t\u2028\udbae\udf5d"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0034",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\u001b": {
+            "type": [
+              "null",
+              "boolean"
+            ]
+          },
+          "": {},
+          "$": {
+            "type": "string"
+          },
+          "\r;\u200b\u00e9": {
+            "type": "uuid",
+            "enum": [
+              null,
+              {}
+            ]
+          }
+        },
+        "required": [
+          "",
+          "\r;\u200b\u00e9"
+        ]
+      },
+      "arguments": {
+        "\u001b": 1,
+        "": ")\u20001",
+        "$": {},
+        "\r;\u200b\u00e9": [
+          0,
+          true
+        ]
+      },
+      "tool_name": "\u2029)\u01c5<P"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\u2029)\u01c5<P' argument '\u001b' must be null/boolean, got int"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0035",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\u1680\udb8f\udfb8\u001d": {
+            "type": "integer"
+          },
+          "\ud865\udef1\udbcc\udd78\u7063P\u449e": {
+            "type": [
+              "string",
+              "uuid"
+            ]
+          },
+          "V\u6489\u92f4\udb87\udee5": {}
+        }
+      },
+      "arguments": {
+        "\u1680\udb8f\udfb8\u001d": -30,
+        "\ud865\udef1\udbcc\udd78\u7063P\u449e": 4.793893472806519e-09,
+        "V\u6489\u92f4\udb87\udee5": 2.1493915095324633e-07
+      },
+      "tool_name": "\u1ba7\u43e9\u3e01"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\u1ba7\u43e9\u3e01' argument '\ud865\udef1\udbcc\udd78\u7063P\u449e' must be string/uuid, got float"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0036",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "i\u205f\ue000\u001d": {
+            "type": "object"
+          },
+          "\u2028\u2a7f\udbfc\udd33b\u00c5": {
+            "type": [
+              "integer",
+              "number"
+            ]
+          },
+          "V{\ud873\udec7": {
+            "type": [
+              "null",
+              "uuid"
+            ]
+          }
+        },
+        "required": [
+          "V{\ud873\udec7",
+          "i\u205f\ue000\u001d",
+          "\u2028\u2a7f\udbfc\udd33b\u00c5"
+        ]
+      },
+      "arguments": {
+        "i\u205f\ue000\u001d": null,
+        "V{\ud873\udec7": ""
+      },
+      "tool_name": ""
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '' is missing required argument(s): \u2028\u2a7f\udbfc\udd33b\u00c5"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0037",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\u55db\udbad\udc06j\ucaa8|\u2028": {
+            "type": "number"
+          }
+        }
+      },
+      "arguments": {
+        "\u55db\udbad\udc06j\ucaa8|\u2028": "i\u00c5u"
+      },
+      "tool_name": "'\u6b91\u001cx"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool ''\u6b91\u001cx' argument '\u55db\udbad\udc06j\ucaa8|\u2028' must be number, got str"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0038",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\u6dd7": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "\u6dd7"
+        ],
+        "additionalProperties": 1
+      },
+      "arguments": {},
+      "tool_name": "\"v\uc67c\fQ"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\"v\uc67c\fQ' is missing required argument(s): \u6dd7"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0039",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "required": [
+          "",
+          "?\u72e7'\u1680F"
+        ],
+        "additionalProperties": 1
+      },
+      "arguments": {
+        "?\u72e7'\u1680F": true
+      },
+      "tool_name": "k\ud86e\udf8c"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool 'k\ud86e\udf8c' is missing required argument(s): "
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0040",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "additionalProperties": false
+      },
+      "arguments": {},
+      "tool_name": "K"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0041",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\u766d3R": {
+            "type": [
+              "number",
+              "object"
+            ]
+          }
+        },
+        "required": [
+          "\u766d3R"
+        ]
+      },
+      "arguments": 0,
+      "tool_name": ""
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '' expects an object of arguments, got int"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0042",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object"
+      },
+      "arguments": null,
+      "tool_name": "\ufac3\u205f2\ue05a\u6b86n"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\ufac3\u205f2\ue05a\u6b86n' expects an object of arguments, got NoneType"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0043",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {}
+      },
+      "arguments": -27,
+      "tool_name": "\udbf2\ude01\"M"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\udbf2\ude01\"M' expects an object of arguments, got int"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0044",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\ud85a\udf8b\u001f": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "\ud85a\udf8b\u001f"
+        ]
+      },
+      "arguments": {
+        "\ud85a\udf8b\u001f": {},
+        "\u24fb|\ud83c\udc69\\\r": false
+      },
+      "tool_name": "\u0130\uafe3:ox"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\u0130\uafe3:ox' received unknown argument(s): \u24fb|\ud83c\udc69\\\r. Accepted: \ud85a\udf8b\u001f"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0045",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\u200a": {
+            "type": "uuid"
+          },
+          "\uf88b\u200a9\u202ft": {
+            "type": "null"
+          },
+          "\u4cd4\"8\u0149": {}
+        },
+        "additionalProperties": false
+      },
+      "arguments": {
+        "\u200a": {},
+        "\uf88b\u200a9\u202ft": [],
+        "\u4cd4\"8\u0149": false
+      },
+      "tool_name": "\ufe92\ua0e0\u9f7eU\uab70"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\ufe92\ua0e0\u9f7eU\uab70' argument '\uf88b\u200a9\u202ft' must be null, got list"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0046",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\u3e25\udbb6\udca6^>": {
+            "type": "string"
+          },
+          "\u97dff\ub48bp\u0007": {
+            "enum": [
+              "T\uaa65"
+            ]
+          },
+          "": {}
+        }
+      },
+      "arguments": {
+        "\u3e25\udbb6\udca6^>": {},
+        "\u97dff\ub48bp\u0007": {},
+        "": 1
+      },
+      "tool_name": "X\u00ad"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool 'X\u00ad' argument '\u3e25\udbb6\udca6^>' must be string, got dict"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0047",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {}
+      },
+      "arguments": {},
+      "tool_name": ""
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0048",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\u2000\u13a0ZT": {
+            "type": "string"
+          },
+          "\u8639\u0007\u200b\u5563": {},
+          "\u001c\u9fa5\u9ccd": {
+            "type": "object"
+          },
+          ")\u3000\u1680\u557c\ufee8G": {
+            "type": "uuid",
+            "enum": [
+              {
+                "k": 1
+              },
+              1
+            ]
+          }
+        }
+      },
+      "arguments": {
+        "\u2000\u13a0ZT": 0,
+        "\u8639\u0007\u200b\u5563": [
+          3,
+          true
+        ],
+        ")\u3000\u1680\u557c\ufee8G": 0
+      },
+      "tool_name": "N\u2511"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool 'N\u2511' argument '\u2000\u13a0ZT' must be string, got int"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0049",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object"
+      },
+      "arguments": {},
+      "tool_name": "\u2000\uab84"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0050",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\uaebc": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "\uaebc"
+        ],
+        "additionalProperties": true
+      },
+      "arguments": 1,
+      "tool_name": ""
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '' expects an object of arguments, got int"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0051",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "additionalProperties": 1
+      },
+      "arguments": {
+        "{\uc98c\udbc8\udc25?": "d",
+        "": null,
+        "$": 1e-05,
+        "|0\udba8\udc3d": 737004.6194399642
+      },
+      "tool_name": ""
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0052",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          ";\udb88\uded1": {
+            "type": "number"
+          },
+          "Wlt": {},
+          "": {},
+          "\u0149\u2005": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "",
+          ";\udb88\uded1",
+          "Wlt",
+          "\u0149\u2005"
+        ]
+      },
+      "arguments": {
+        ";\udb88\uded1": 1,
+        "Wlt": {
+          "k": 1
+        },
+        "": false,
+        "\u0149\u2005": {
+          "k": 1
+        }
+      },
+      "tool_name": "\u691fq\u860b*"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0053",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\ud848\udc34\u00df)\u200a'\udb9c\udc70": {
+            "type": "boolean"
+          },
+          "\u7d31 ": {
+            "enum": [
+              0,
+              "\u200bvQ\udbc5\udcc1",
+              false
+            ]
+          },
+          "\udbe1\ude72\u5de1b0": {
+            "type": "string",
+            "enum": [
+              [
+                1,
+                true
+              ],
+              []
+            ]
+          }
+        }
+      },
+      "arguments": {
+        "\ud848\udc34\u00df)\u200a'\udb9c\udc70": [],
+        "\udbe1\ude72\u5de1b0": -14
+      },
+      "tool_name": "\ud835\udd18\udbb1\udcba1\u564b\u2029#"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\ud835\udd18\udbb1\udcba1\u564b\u2029#' argument '\ud848\udc34\u00df)\u200a'\udb9c\udc70' must be boolean, got list"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0054",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object"
+      },
+      "arguments": {},
+      "tool_name": "s\u0149"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0055",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\u000b": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "\u000b"
+        ]
+      },
+      "arguments": {
+        "\u000b": null
+      },
+      "tool_name": "\udbbd\udfc1\u288c\f"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0056",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "required": [
+          "Y",
+          "\u8e79p\ud86c\udfc2",
+          "{\ua1bf'\u202f\uc93b"
+        ]
+      },
+      "arguments": {
+        "Y": 1,
+        "{\ua1bf'\u202f\uc93b": -48
+      },
+      "tool_name": "\ub8e6\u7177"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\ub8e6\u7177' is missing required argument(s): \u8e79p\ud86c\udfc2"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0057",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": true
+      },
+      "arguments": {},
+      "tool_name": "Q6E\u007f"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0058",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "": {},
+          "\udbfd\udc57d\udbe8\udf79": {},
+          "\u2c25\udbe5\udd75)\u5277\u2028": {
+            "type": "null"
+          }
+        },
+        "additionalProperties": false
+      },
+      "arguments": {
+        "\udbfd\udc57d\udbe8\udf79": 0,
+        "\u2c25\udbe5\udd75)\u5277\u2028": {}
+      },
+      "tool_name": "\udb8c\udebc\ud876\udcf87"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\udb8c\udebc\ud876\udcf87' argument '\u2c25\udbe5\udd75)\u5277\u2028' must be null, got dict"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0059",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\udbcf\udd7f\ua355\uab70": {
+            "type": [
+              "integer",
+              "array"
+            ]
+          },
+          "\u3000\u001b\ud822\udc53g": {
+            "enum": [
+              -36
+            ]
+          },
+          "\u03c2\u0007\u41e4\u9400": {}
+        },
+        "required": [
+          "\udbcf\udd7f\ua355\uab70",
+          "\u03c2\u0007\u41e4\u9400"
+        ]
+      },
+      "arguments": {
+        "\udbcf\udd7f\ua355\uab70": 1,
+        "\u3000\u001b\ud822\udc53g": {
+          "k": 1
+        },
+        "\u03c2\u0007\u41e4\u9400": -32,
+        "\udba9\udf2e": {
+          "k": 1
+        }
+      },
+      "tool_name": "\ue144"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\ue144' received unknown argument(s): \udba9\udf2e. Accepted: \u03c2\u0007\u41e4\u9400, \u3000\u001b\ud822\udc53g, \udbcf\udd7f\ua355\uab70"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0060",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "": {
+            "type": "object"
+          },
+          "\u52d7\u305ce": {
+            "type": [
+              "number",
+              "integer"
+            ]
+          },
+          "\u04ab\udba6\udc9d\u200a\u007f\u0000F": {
+            "type": "array"
+          }
+        },
+        "required": [
+          "",
+          "\u04ab\udba6\udc9d\u200a\u007f\u0000F",
+          "\u52d7\u305ce"
+        ]
+      },
+      "arguments": {
+        "": {},
+        "\u04ab\udba6\udc9d\u200a\u007f\u0000F": -18
+      },
+      "tool_name": "\u000b\ud887\ude7f"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\u000b\ud887\ude7f' is missing required argument(s): \u52d7\u305ce"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0061",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\u36342": {
+            "type": "number",
+            "enum": [
+              "<R\u0085",
+              true
+            ]
+          },
+          "": {
+            "type": "string"
+          },
+          "{\u00df": {
+            "type": "string"
+          },
+          "\u36c9\u2000rf{": {}
+        }
+      },
+      "arguments": {
+        "\u36c9\u2000rf{": "\ud83d\ude00'\uf531\u8c1f"
+      },
+      "tool_name": ""
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0062",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\u205f\u4632[": {
+            "type": "uuid",
+            "enum": [
+              0,
+              {}
+            ]
+          }
+        },
+        "required": [
+          "\u205f\u4632["
+        ]
+      },
+      "arguments": null,
+      "tool_name": "\udbd0\udf11#>\ufb01\u021b-"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\udbd0\udf11#>\ufb01\u021b-' expects an object of arguments, got NoneType"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0063",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\tK\u614a\u2a9c": {},
+          "\u9fc2\f0@\u0000": {
+            "type": "integer"
+          },
+          "\n<i\ud871\udf08\ud882\uddf6}": {}
+        },
+        "required": [
+          "\n<i\ud871\udf08\ud882\uddf6}",
+          "\u9fc2\f0@\u0000",
+          "\tK\u614a\u2a9c"
+        ],
+        "additionalProperties": true
+      },
+      "arguments": {
+        "\tK\u614a\u2a9c": 1,
+        "\n<i\ud871\udf08\ud882\uddf6}": 0
+      },
+      "tool_name": "\udb40\udc01c"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\udb40\udc01c' is missing required argument(s): \u9fc2\f0@\u0000"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0064",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "C": {},
+          "": {
+            "type": "array",
+            "enum": [
+              [
+                2,
+                true
+              ],
+              43.876281796326566
+            ]
+          },
+          "\u4442\u523c\u2cbfd": {
+            "type": "integer",
+            "enum": [
+              -26434452771703.688,
+              {}
+            ]
+          }
+        },
+        "required": [
+          ""
+        ]
+      },
+      "arguments": {
+        "C": [
+          3,
+          true
+        ],
+        "": null
+      },
+      "tool_name": "&R\u45b7N\u200a"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '&R\u45b7N\u200a' argument '' must be array, got NoneType"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0065",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {}
+      },
+      "arguments": {},
+      "tool_name": "<\u2004\r\u7194\udbee\udecf\u6fe2"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0066",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\ud85c\udc93\ue000\u5b18\ua411": {
+            "type": "uuid",
+            "enum": [
+              [],
+              [
+                1,
+                true
+              ]
+            ]
+          }
+        },
+        "required": [
+          "\ud85c\udc93\ue000\u5b18\ua411"
+        ]
+      },
+      "arguments": {
+        "\ud85c\udc93\ue000\u5b18\ua411": []
+      },
+      "tool_name": "\uc5af7\udbf0\udf53\u1680\u0000\ue000"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0067",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          ")ka": {
+            "type": "integer"
+          },
+          "\u2005\u2001\u001f`": {},
+          "\udb9c\udfff[": {
+            "enum": [
+              false,
+              0,
+              1
+            ]
+          },
+          "\ud801\udc00": {
+            "type": [
+              "string",
+              "number"
+            ]
+          }
+        }
+      },
+      "arguments": {
+        ")ka": true,
+        "\ud801\udc00": false
+      },
+      "tool_name": ")a\u001e\u13a0\udb40\udc01"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool ')a\u001e\u13a0\udb40\udc01' argument ')ka' must be integer, got bool"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0068",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\r\ufb01\u2005|\ud847\ude13\u01c5": {
+            "type": "uuid",
+            "enum": [
+              false,
+              {}
+            ]
+          },
+          ".\udba3\udf51}\udb88\ude98 ": {},
+          "\u000bnY\ufeff\udb98\udd20": {
+            "type": "number",
+            "enum": [
+              29,
+              1
+            ]
+          }
+        }
+      },
+      "arguments": {
+        "\r\ufb01\u2005|\ud847\ude13\u01c5": true,
+        "\u000bnY\ufeff\udb98\udd20": "\u7d60\u0aa2\u97da"
+      },
+      "tool_name": ""
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '' argument '\r\ufb01\u2005|\ud847\ude13\u01c5' must be one of False, {}, got True"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0069",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\"\u9078\u3128\ud2a5": {
+            "type": "integer"
+          },
+          "": {
+            "type": [
+              "string",
+              "uuid"
+            ],
+            "enum": [
+              true,
+              true
+            ]
+          },
+          "\u0be6\u1840\ua202\udb97\udc7c\ucd20": {
+            "type": "string",
+            "enum": [
+              {
+                "k": 1
+              },
+              ";"
+            ]
+          },
+          "\u00a0l\ub50e": {
+            "enum": [
+              -607.764375804948,
+              {},
+              0.1
+            ]
+          }
+        },
+        "required": [
+          "",
+          "\"\u9078\u3128\ud2a5"
+        ]
+      },
+      "arguments": {
+        "\"\u9078\u3128\ud2a5": false,
+        "": {},
+        "\u0be6\u1840\ua202\udb97\udc7c\ucd20": -4
+      },
+      "tool_name": "\udb98\udde2&"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\udb98\udde2&' argument '\"\u9078\u3128\ud2a5' must be integer, got bool"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0070",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": true
+      },
+      "arguments": {
+        "J\u4e2d\u1f92\u001b\u20a7": [
+          0,
+          true
+        ]
+      },
+      "tool_name": "\udbc1\udea0\u0007\u1721;."
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0071",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {}
+      },
+      "arguments": {},
+      "tool_name": "\u2000T"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0072",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "k'R\ufeff`6": {
+            "enum": [
+              "Q\u087f\udbfb\udd9c\u2028",
+              1,
+              -16
+            ]
+          },
+          "@\ud874\udd49": {
+            "type": "boolean"
+          }
+        }
+      },
+      "arguments": {
+        "k'R\ufeff`6": [
+          1,
+          true
+        ],
+        "@\ud874\udd49": -909.1561376879123
+      },
+      "tool_name": ""
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '' argument 'k'R\ufeff`6' must be one of 'Q\u087f\\U0010ed9c\\u2028', 1, -16, got [1, True]"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0073",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\ud86c\ude6aog\ub304'\u0130": {},
+          "\r\u2029": {
+            "type": "number"
+          },
+          "m\u6488\u001c|\ud808\udced\u13a0": {
+            "type": [
+              "null",
+              "boolean"
+            ]
+          }
+        },
+        "required": [
+          "\r\u2029"
+        ]
+      },
+      "arguments": {
+        "\ud86c\ude6aog\ub304'\u0130": -19,
+        "\r\u2029": [],
+        "m\u6488\u001c|\ud808\udced\u13a0": 0
+      },
+      "tool_name": "\udb9f\udfb2\udb92\udf29f\u47c1\u2029;"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\udb9f\udfb2\udb92\udf29f\u47c1\u2029;' argument '\r\u2029' must be number, got list"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0074",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "required": [
+          "#\u287fbl"
+        ],
+        "additionalProperties": 1
+      },
+      "arguments": {},
+      "tool_name": "\u2028\u001bi\u0007KD"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\u2028\u001bi\u0007KD' is missing required argument(s): #\u287fbl"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0075",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {}
+      },
+      "arguments": {},
+      "tool_name": "\u13a0\udbbb\udebb\udb91\udf2a4"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0076",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\uc6cb,": {
+            "type": "integer"
+          },
+          "\"\u0000": {}
+        },
+        "required": [
+          "\uc6cb,"
+        ]
+      },
+      "arguments": {
+        "\uc6cb,": 322136.5575140124,
+        "\"\u0000": 4.029827034705624e-07
+      },
+      "tool_name": "\udbf0\udf7e\u6f78"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\udbf0\udf7e\u6f78' argument '\uc6cb,' must be integer, got float"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0077",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          ">\ud841\udebbf\ud83d\ude00": {
+            "type": [
+              "number",
+              "integer"
+            ],
+            "enum": [
+              null,
+              {}
+            ]
+          },
+          "": {
+            "type": "uuid"
+          }
+        },
+        "required": [
+          ">\ud841\udebbf\ud83d\ude00"
+        ]
+      },
+      "arguments": {
+        ">\ud841\udebbf\ud83d\ude00": {},
+        "": 0
+      },
+      "tool_name": "\u202f\u001c\u001bQy"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\u202f\u001c\u001bQy' argument '>\ud841\udebbf\ud83d\ude00' must be number/integer, got dict"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0078",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "additionalProperties": 1
+      },
+      "arguments": {},
+      "tool_name": "\udbf2\udc0a\t\udb83\udfb9"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0079",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\udbf4\udf65\ub400n'\ue7d9Z": {
+            "type": "null"
+          },
+          "\uf13b[a*\ud85b\uddc96": {
+            "type": "integer"
+          },
+          "\u202fKO": {
+            "enum": [
+              0
+            ]
+          }
+        }
+      },
+      "arguments": {
+        "\uf13b[a*\ud85b\uddc96": "q\u2000\u2f81p\u1824",
+        "\u202fKO": {}
+      },
+      "tool_name": "\u2008&\u6965\uaa54"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\u2008&\u6965\uaa54' argument '\uf13b[a*\ud85b\uddc96' must be integer, got str"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0080",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "": {},
+          "\ud801\udc00@\u2423": {
+            "type": "null"
+          },
+          "\udb40\udc01\u202fK\u8670\u202f\\": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "\udb40\udc01\u202fK\u8670\u202f\\",
+          "\ud801\udc00@\u2423"
+        ]
+      },
+      "arguments": {
+        "k": 1
+      },
+      "tool_name": "\uab70\ub604CM"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\uab70\ub604CM' is missing required argument(s): \ud801\udc00@\u2423, \udb40\udc01\u202fK\u8670\u202f\\"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0081",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "": {
+            "type": "uuid"
+          }
+        }
+      },
+      "arguments": {
+        "": 1
+      },
+      "tool_name": ""
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0082",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "": {
+            "enum": [
+              [
+                3,
+                true
+              ],
+              {
+                "k": 1
+              }
+            ]
+          },
+          "\udb9e\udc03\uf674\u7d3f\ufb01\u03c2'": {},
+          "\u5916\u87e7\udba8\ude70[e": {
+            "type": [
+              "integer",
+              "number"
+            ]
+          },
+          "[\ua981\u034c{": {}
+        },
+        "required": [
+          "[\ua981\u034c{",
+          "\u5916\u87e7\udba8\ude70[e",
+          "\udb9e\udc03\uf674\u7d3f\ufb01\u03c2'"
+        ]
+      },
+      "arguments": {
+        "\udb9e\udc03\uf674\u7d3f\ufb01\u03c2'": "\udb80\ude32",
+        "\u5916\u87e7\udba8\ude70[e": 1,
+        "[\ua981\u034c{": 1
+      },
+      "tool_name": "\udb9b\udd48"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0083",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "required": [
+          ""
+        ]
+      },
+      "arguments": {
+        "": null
+      },
+      "tool_name": "x\ud801\udc00\udbeb\uddef\u3000D\u4ade"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0084",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\u000b\u2009": {}
+        }
+      },
+      "arguments": {
+        "\u000b\u2009": -0.009856123995312839
+      },
+      "tool_name": "\udbd4\udea9\u30d08\u13a0"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0085",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "@m<": {
+            "type": "uuid"
+          }
+        },
+        "required": [
+          "@m<"
+        ]
+      },
+      "arguments": null,
+      "tool_name": "3"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '3' expects an object of arguments, got NoneType"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0086",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "required": [
+          "+\u59ab\u2029\udbac\udcca"
+        ]
+      },
+      "arguments": {
+        "\u4cba\ufb01v#K\u36d2": 1,
+        "+\u59ab\u2029\udbac\udcca": "\ud835\udd18\ufe20\u00e9\u001ceC"
+      },
+      "tool_name": "\ue3c9"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0087",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\ucf90I\udbbf\uddb5": {
+            "type": "string"
+          },
+          "2\u202f": {},
+          "\ud859\ude37\uab70\ud841\ude8f\ufb01\u228b": {
+            "enum": [
+              false,
+              false
+            ]
+          }
+        },
+        "required": [
+          "\ud859\ude37\uab70\ud841\ude8f\ufb01\u228b",
+          "\ucf90I\udbbf\uddb5"
+        ]
+      },
+      "arguments": {
+        "\ucf90I\udbbf\uddb5": true,
+        "2\u202f": [
+          0,
+          true
+        ],
+        "\ud859\ude37\uab70\ud841\ude8f\ufb01\u228b": 0
+      },
+      "tool_name": "\u87d9\u4976\u1680"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\u87d9\u4976\u1680' argument '\ucf90I\udbbf\uddb5' must be string, got bool"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0088",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "": {
+            "type": "uuid"
+          },
+          "\u2008R\u1680\ud84e\udccc": {
+            "type": [
+              "array",
+              "number"
+            ]
+          },
+          ";\u0149\ud5bb\u3459": {
+            "type": [
+              "null",
+              "boolean"
+            ]
+          },
+          "\u2028\uf73b\udbec\udd4dm/\u2944": {
+            "type": [
+              "object",
+              "integer"
+            ],
+            "enum": [
+              [
+                3,
+                true
+              ],
+              1
+            ]
+          }
+        },
+        "required": [
+          "",
+          ";\u0149\ud5bb\u3459",
+          "\u2028\uf73b\udbec\udd4dm/\u2944",
+          "\u2008R\u1680\ud84e\udccc"
+        ]
+      },
+      "arguments": {
+        "": false,
+        ";\u0149\ud5bb\u3459": 1,
+        "\u2028\uf73b\udbec\udd4dm/\u2944": "Af\to+\u3000"
+      },
+      "tool_name": ""
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '' is missing required argument(s): \u2008R\u1680\ud84e\udccc"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0089",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "x\u788d2\u0e2c": {
+            "type": [
+              "number",
+              "boolean"
+            ]
+          },
+          "\u649b%5\u0007": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "\u84c8\u007f\t\uffff": {
+            "type": "string"
+          },
+          "\u205f\uffff\u001b": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "\u205f\uffff\u001b",
+          "x\u788d2\u0e2c",
+          "\u84c8\u007f\t\uffff",
+          "\u649b%5\u0007"
+        ]
+      },
+      "arguments": {
+        "x\u788d2\u0e2c": 50,
+        "\u84c8\u007f\t\uffff": {
+          "k": 1
+        },
+        "\u205f\uffff\u001b": 12
+      },
+      "tool_name": "X\u6c05\ud84b\udca7x"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool 'X\u6c05\ud84b\udca7x' is missing required argument(s): \u649b%5\u0007"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0090",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\udbc8\udd40|": {
+            "type": [
+              "string",
+              "uuid"
+            ]
+          },
+          "\ufb015\u6686<\u82d2J": {
+            "type": "number",
+            "enum": [
+              0,
+              false
+            ]
+          },
+          "(\u9f34Qs\uf622": {
+            "type": [
+              "uuid",
+              "boolean"
+            ]
+          },
+          ")k_\ud768\u001d": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "(\u9f34Qs\uf622",
+          ")k_\ud768\u001d",
+          "\ufb015\u6686<\u82d2J",
+          "\udbc8\udd40|"
+        ]
+      },
+      "arguments": 0,
+      "tool_name": ""
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '' expects an object of arguments, got int"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0091",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\ufeff": {},
+          "": {
+            "type": "number"
+          },
+          "b": {
+            "type": [
+              "array",
+              "integer"
+            ]
+          }
+        },
+        "required": [
+          "\ufeff"
+        ]
+      },
+      "arguments": {
+        "\ufeff": false,
+        "": {
+          "k": 1
+        },
+        "b": 1,
+        "\u3200S": ""
+      },
+      "tool_name": "\u00e9J\udbfe\udfc3\u7ae7"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\u00e9J\udbfe\udfc3\u7ae7' received unknown argument(s): \u3200S. Accepted: , b, \ufeff"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0092",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\u9b4f\u1ec9": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "",
+          "\u9b4f\u1ec9"
+        ]
+      },
+      "arguments": {
+        "\u9b4f\u1ec9": true,
+        "": [
+          2,
+          true
+        ]
+      },
+      "tool_name": "\uccac\f"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\uccac\f' argument '\u9b4f\u1ec9' must be string/null, got bool"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0093",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "C!\u7f05S\u6e45": {
+            "type": "uuid"
+          },
+          "": {
+            "type": "array"
+          }
+        },
+        "additionalProperties": false
+      },
+      "arguments": {
+        "C!\u7f05S\u6e45": [
+          0,
+          true
+        ],
+        "": {
+          "k": 1
+        }
+      },
+      "tool_name": "\ud87e\uddd6\ud588u"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\ud87e\uddd6\ud588u' argument '' must be array, got dict"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0094",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "zZ": {
+            "type": "uuid"
+          },
+          "\u2000\ufb01\u2029\u0f37": {
+            "enum": [
+              [
+                3,
+                true
+              ],
+              1,
+              0
+            ]
+          }
+        },
+        "required": [
+          "\u2000\ufb01\u2029\u0f37",
+          "zZ"
+        ]
+      },
+      "arguments": {
+        "\u2000\ufb01\u2029\u0f37": []
+      },
+      "tool_name": " c\u45b9>h"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool ' c\u45b9>h' is missing required argument(s): zZ"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0095",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\u0378\u0085*\ufeff": {
+            "type": "uuid",
+            "enum": [
+              [],
+              0
+            ]
+          }
+        },
+        "required": [
+          "\u0378\u0085*\ufeff"
+        ]
+      },
+      "arguments": {
+        "\u0378\u0085*\ufeff": [
+          2,
+          true
+        ]
+      },
+      "tool_name": ""
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '' argument '\u0378\u0085*\ufeff' must be one of [], 0, got [2, True]"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0096",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {}
+      },
+      "arguments": -48,
+      "tool_name": "\u6ff7\udbe9\udfb4 v"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\u6ff7\udbe9\udfb4 v' expects an object of arguments, got int"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0097",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {}
+      },
+      "arguments": {},
+      "tool_name": "^\u00a0\udbc7\ude58\ubdde\udbd5\udf8a"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0098",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\udbff\udfff\u0085h": {
+            "type": "number"
+          },
+          "": {
+            "type": "integer"
+          },
+          "\udbd2\udfd0#o": {}
+        }
+      },
+      "arguments": {
+        "\udbff\udfff\u0085h": -32,
+        "": 740.6959535217804,
+        "\udbd2\udfd0#o": 31,
+        "f ": true
+      },
+      "tool_name": "\u0000\u00c5\ubb64"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\u0000\u00c5\ubb64' received unknown argument(s): f . Accepted: , \udbd2\udfd0#o, \udbff\udfff\u0085h"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0099",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\u7824\u8002Xx;8": {
+            "type": "uuid"
+          }
+        }
+      },
+      "arguments": {
+        "\u7824\u8002Xx;8": []
+      },
+      "tool_name": "9\u1e9e~"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0100",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object"
+      },
+      "arguments": {
+        "'\uab70": 1
+      },
+      "tool_name": "?\u9486"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0101",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\uffff": {
+            "type": "uuid"
+          },
+          " \u00a0>": {},
+          "^\u06b6\uf04d": {
+            "type": "null"
+          }
+        }
+      },
+      "arguments": {
+        "\uffff": 0,
+        " \u00a0>": "\u6920\u2001S\u2003",
+        "^\u06b6\uf04d": {
+          "k": 1
+        }
+      },
+      "tool_name": "\u9680"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\u9680' argument '^\u06b6\uf04d' must be null, got dict"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0102",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "2\u00ad\u2028": {
+            "type": "number",
+            "enum": [
+              0,
+              []
+            ]
+          },
+          "\ud801\udc00-\uc16a\u0000": {
+            "type": "number",
+            "enum": [
+              -49,
+              [
+                2,
+                true
+              ]
+            ]
+          },
+          "\"\u2003\u001e\udbb2\udda0": {
+            "type": "object",
+            "enum": [
+              14,
+              1
+            ]
+          }
+        },
+        "required": [
+          "\"\u2003\u001e\udbb2\udda0"
+        ]
+      },
+      "arguments": {
+        "2\u00ad\u2028": null,
+        "\ud801\udc00-\uc16a\u0000": [],
+        "\"\u2003\u001e\udbb2\udda0": true
+      },
+      "tool_name": "^\u9311\u463c\u0b16\ud851\udf6e"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '^\u9311\u463c\u0b16\ud851\udf6e' argument '\ud801\udc00-\uc16a\u0000' must be number, got list"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0103",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "o": {
+            "type": "uuid",
+            "enum": [
+              [],
+              true
+            ]
+          },
+          "\ud883\udd2c": {}
+        },
+        "required": [
+          "\ud883\udd2c"
+        ]
+      },
+      "arguments": {
+        "\ud883\udd2c": 11,
+        "j\udb91\udf9b\u3fd6\udb9c\udfc9\udbec\udfbd": {
+          "k": 1
+        }
+      },
+      "tool_name": "\t\u007f\u00df"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\t\u007f\u00df' received unknown argument(s): j\udb91\udf9b\u3fd6\udb9c\udfc9\udbec\udfbd. Accepted: o, \ud883\udd2c"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0104",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "required": [
+          "<\\J\u126f\ufeff\u2006"
+        ]
+      },
+      "arguments": {
+        "<\\J\u126f\ufeff\u2006": 1
+      },
+      "tool_name": "h"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0105",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\u771f \u000b `": {},
+          "\ud811\udde8\u0ea7": {
+            "type": "array"
+          }
+        }
+      },
+      "arguments": {
+        "\u771f \u000b `": null,
+        "\ud811\udde8\u0ea7": false
+      },
+      "tool_name": "\u904d\ub297S\u2009\ub703\u200a"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\u904d\ub297S\u2009\ub703\u200a' argument '\ud811\udde8\u0ea7' must be array, got bool"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0106",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": true
+      },
+      "arguments": {},
+      "tool_name": "z+\u00e9\u48a0\ua76e"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0107",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "required": [
+          "\uf19a",
+          ""
+        ]
+      },
+      "arguments": {
+        "\uf19a": false
+      },
+      "tool_name": "\u00dfb\u200aW"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\u00dfb\u200aW' is missing required argument(s): "
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0108",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\u2004w\u3000\ud82c\udcc8": {
+            "type": "array"
+          }
+        },
+        "required": [
+          "\u2004w\u3000\ud82c\udcc8"
+        ]
+      },
+      "arguments": {
+        "\u2004w\u3000\ud82c\udcc8": 48
+      },
+      "tool_name": ""
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '' argument '\u2004w\u3000\ud82c\udcc8' must be array, got int"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0109",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {}
+      },
+      "arguments": {
+        "k": 1
+      },
+      "tool_name": "J\u001f\u0007\u0130"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool 'J\u001f\u0007\u0130' received unknown argument(s): k. Accepted: (none)"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0110",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {}
+      },
+      "arguments": {},
+      "tool_name": "6U\ua498\u2005"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0111",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "0K\ud81e\udf92\u7fe6\\": {
+            "enum": [
+              {},
+              -46,
+              false
+            ]
+          },
+          "\ud822\udc1b\u001f\udbee\udee7\r": {},
+          "\u946b": {
+            "type": [
+              "boolean",
+              "uuid"
+            ],
+            "enum": [
+              null,
+              0
+            ]
+          },
+          "{\udbca\udfb3\u03a3": {
+            "type": [
+              "boolean",
+              "number"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "arguments": 637.8642722860059,
+      "tool_name": "\ubfc3\u1680P\u00e9\u5c6e\udb9d\udf3f"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\ubfc3\u1680P\u00e9\u5c6e\udb9d\udf3f' expects an object of arguments, got float"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0112",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object"
+      },
+      "arguments": "\udbd4\udcf0\u9c81&\t\u0149\u13a0",
+      "tool_name": "/\f\ud85d\udf59k"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '/\f\ud85d\udf59k' expects an object of arguments, got str"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0113",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "arguments": {
+        "\ue339": -49
+      },
+      "tool_name": ""
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0114",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\u001b3-\u001d": {
+            "type": [
+              "object",
+              "boolean"
+            ]
+          },
+          "T": {
+            "type": "array"
+          },
+          "\u001f\f": {
+            "type": "object"
+          },
+          "\u2000\ua137\u4e2d\u5d46\u202f": {
+            "type": "string"
+          }
+        }
+      },
+      "arguments": {
+        "\u001b3-\u001d": 0,
+        "T": null,
+        "\u001f\f": {},
+        "46Z": true
+      },
+      "tool_name": "\ufeffVQQRu"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\ufeffVQQRu' received unknown argument(s): 46Z. Accepted: \u001b3-\u001d, \u001f\f, T, \u2000\ua137\u4e2d\u5d46\u202f"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0115",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "2j\ue5067": {
+            "type": "null"
+          },
+          "\u9519": {
+            "type": "number",
+            "enum": [
+              1,
+              [
+                3,
+                true
+              ]
+            ]
+          }
+        },
+        "required": [
+          "2j\ue5067",
+          "\u9519"
+        ]
+      },
+      "arguments": {
+        "2j\ue5067": true,
+        "\u9519": true
+      },
+      "tool_name": "\udbee\udd67\u1680v\uebe0"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\udbee\udd67\u1680v\uebe0' argument '2j\ue5067' must be null, got bool"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0116",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "": {
+            "type": "array"
+          },
+          "n\u95c3\ud801\udc00\uaba4\u067e": {},
+          "\u0085\u80b2\u210ek\u0e17": {
+            "type": "boolean"
+          },
+          "J\ud81c\udf93\udbf2\ude6d#": {}
+        }
+      },
+      "arguments": {
+        "": 9,
+        "n\u95c3\ud801\udc00\uaba4\u067e": 0,
+        "\u0085\u80b2\u210ek\u0e17": [],
+        "J\ud81c\udf93\udbf2\ude6d#": [
+          0,
+          true
+        ]
+      },
+      "tool_name": "\uab70b"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\uab70b' argument '' must be array, got int"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0117",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {}
+      },
+      "arguments": {},
+      "tool_name": ""
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0118",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {}
+      },
+      "arguments": {},
+      "tool_name": "`\u00a0\uc0ed\u6046"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0119",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "arguments": {},
+      "tool_name": ""
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0120",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\r\u0007\u1d22": {},
+          "P": {
+            "type": [
+              "uuid",
+              "boolean"
+            ]
+          }
+        },
+        "required": [
+          "\r\u0007\u1d22",
+          "P"
+        ],
+        "additionalProperties": true
+      },
+      "arguments": {
+        "\r\u0007\u1d22": 24,
+        "P": [
+          1,
+          true
+        ]
+      },
+      "tool_name": "#\r\u7756"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '#\r\u7756' argument 'P' must be uuid/boolean, got list"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0121",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object"
+      },
+      "arguments": -498.41868938634826,
+      "tool_name": ""
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '' expects an object of arguments, got float"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0122",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "required": [
+          "tc\udb85\udd8c,\u00e9",
+          "\ud83d\ude00\u00c5\u00ad\"\u2003\t",
+          "\u2008\\"
+        ]
+      },
+      "arguments": {
+        "\ud83d\ude00\u00c5\u00ad\"\u2003\t": true,
+        "\u2008\\": 5.098296264711737e-06,
+        "\u0000`\udb85\udf64R'\u1680": 1
+      },
+      "tool_name": "\uf72fep\ud884\udcb2\u574c"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\uf72fep\ud884\udcb2\u574c' is missing required argument(s): tc\udb85\udd8c,\u00e9"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0123",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "": {
+            "type": "integer"
+          },
+          "\u3000\u205f\u3ef2": {
+            "type": "object"
+          },
+          "\u61b4` ": {
+            "type": "array",
+            "enum": [
+              1,
+              false
+            ]
+          }
+        }
+      },
+      "arguments": {
+        "": true,
+        "\u3000\u205f\u3ef2": [
+          1,
+          true
+        ],
+        "\u61b4` ": [
+          3,
+          true
+        ]
+      },
+      "tool_name": "jE\ud84c\udefej\u1624"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool 'jE\ud84c\udefej\u1624' argument '' must be integer, got bool"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0124",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {}
+      },
+      "arguments": {},
+      "tool_name": ""
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0125",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "+\u1111(\u1680>\u066c": {
+            "type": "object"
+          },
+          "": {},
+          "\u0085": {
+            "type": [
+              "number",
+              "object"
+            ]
+          },
+          "K\u890du,S": {
+            "type": [
+              "null",
+              "object"
+            ]
+          }
+        }
+      },
+      "arguments": {
+        "+\u1111(\u1680>\u066c": [],
+        "K\u890du,S": [],
+        "\ud840\ude9a\udba5\udd33b\ua6b9": {}
+      },
+      "tool_name": "C\"\u001c7\u001e\ud868\ude6f"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool 'C\"\u001c7\u001e\ud868\ude6f' received unknown argument(s): \ud840\ude9a\udba5\udd33b\ua6b9. Accepted: , +\u1111(\u1680>\u066c, K\u890du,S, \u0085"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0126",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object"
+      },
+      "arguments": {
+        "\u27d1\"": true,
+        "{!\u9c9eg": [],
+        "\udbb5\udc1d\ud851\udf72 \u200ayO": true,
+        "\udbaa\uddf5\u200a\u4cfdy": [
+          1,
+          true
+        ]
+      },
+      "tool_name": "\udb9f\ude62P\t>\u200a\u0085"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0127",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\u0085\u20030\ucb4c'": {
+            "type": "uuid"
+          },
+          "\u584d\u349e": {
+            "type": [
+              "array",
+              "object"
+            ]
+          },
+          "\u2005\u342f\u205f\u1fd3{\ud4f5": {},
+          "\ua9a2\u2007[\u46af0\u2008": {
+            "enum": [
+              false,
+              [],
+              null
+            ]
+          }
+        },
+        "required": [
+          "\u0085\u20030\ucb4c'"
+        ],
+        "additionalProperties": 1
+      },
+      "arguments": {
+        "\u0085\u20030\ucb4c'": true,
+        "\u584d\u349e": [],
+        "\u2005\u342f\u205f\u1fd3{\ud4f5": [
+          0,
+          true
+        ]
+      },
+      "tool_name": "\u497c\n\u989b\u2004\u2c325"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0128",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\u0007\u200b\u200a\ud801\udc00\\": {
+            "type": [
+              "string",
+              "uuid"
+            ]
+          },
+          "\u001f\u2af0\u200a)\u00a0": {
+            "type": "object"
+          },
+          "\u633b": {
+            "type": [
+              "array",
+              "integer"
+            ],
+            "enum": [
+              [
+                1,
+                true
+              ],
+              -1425.013671875
+            ]
+          },
+          "\u4366\u4e2d\ueb8a\udb8a\uddd7": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "\u633b",
+          "\u001f\u2af0\u200a)\u00a0",
+          "\u4366\u4e2d\ueb8a\udb8a\uddd7"
+        ]
+      },
+      "arguments": {
+        "\u633b": -43,
+        "\u4366\u4e2d\ueb8a\udb8a\uddd7": {
+          "k": 1
+        }
+      },
+      "tool_name": "\f\u200b;"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\f\u200b;' is missing required argument(s): \u001f\u2af0\u200a)\u00a0"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0129",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\u61f7\ue89c\u202fd\u0085\u200b": {},
+          "\u0007e\u00a0\n.": {}
+        },
+        "required": [
+          "\u0007e\u00a0\n."
+        ]
+      },
+      "arguments": {
+        "\u61f7\ue89c\u202fd\u0085\u200b": 0
+      },
+      "tool_name": "\u4b05\u001d"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\u4b05\u001d' is missing required argument(s): \u0007e\u00a0\n."
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0130",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object"
+      },
+      "arguments": {},
+      "tool_name": "\u7ffa\uc56e\u0dda\ud1a1"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0131",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\ud86c\ude1e": {
+            "type": "array"
+          },
+          "\u3000\u4d40": {
+            "type": "uuid"
+          }
+        },
+        "required": [
+          "\u3000\u4d40"
+        ]
+      },
+      "arguments": {
+        "\u3000\u4d40": -532.962890625
+      },
+      "tool_name": "2A@\ucea1\u2029"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0132",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\u2006": {
+            "type": "null"
+          },
+          "\udbb6\udcb4\uf7e7d\u00df": {
+            "type": [
+              "integer",
+              "number"
+            ]
+          },
+          "`\u200a": {
+            "type": "boolean"
+          },
+          "": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "",
+          "`\u200a",
+          "\udbb6\udcb4\uf7e7d\u00df"
+        ],
+        "additionalProperties": true
+      },
+      "arguments": {
+        "\u2006": 0,
+        "\udbb6\udcb4\uf7e7d\u00df": 1,
+        "`\u200a": false,
+        "": 61503172.45770021,
+        "N)": []
+      },
+      "tool_name": "\u000b"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\u000b' argument '\u2006' must be null, got int"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0133",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {}
+      },
+      "arguments": {},
+      "tool_name": "\u00c5\u001d"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0134",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "Vb\u2029\u200a": {
+            "type": [
+              "object",
+              "number"
+            ]
+          },
+          "\ud3c4(\udb99\udd03\u1680\u9ba0!": {
+            "type": [
+              "array",
+              "integer"
+            ]
+          }
+        }
+      },
+      "arguments": {
+        "Vb\u2029\u200a": 0,
+        "\ud3c4(\udb99\udd03\u1680\u9ba0!": "\udbc8\udd6d",
+        "\u8a9f\u1680\u20012=\ub13e": [
+          3,
+          true
+        ]
+      },
+      "tool_name": "\u9040\ucfea\u2006\t\t"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\u9040\ucfea\u2006\t\t' received unknown argument(s): \u8a9f\u1680\u20012=\ub13e. Accepted: Vb\u2029\u200a, \ud3c4(\udb99\udd03\u1680\u9ba0!"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0135",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "": {
+            "type": [
+              "array",
+              "uuid"
+            ],
+            "enum": [
+              {
+                "k": 1
+              },
+              1
+            ]
+          },
+          "\u2007\"": {
+            "type": "uuid",
+            "enum": [
+              "WKe6i\udbbb\ude7f",
+              {}
+            ]
+          },
+          "_(\u4739\udbd0\ude86": {
+            "type": "null"
+          }
+        },
+        "required": [
+          ""
+        ]
+      },
+      "arguments": {
+        "": false,
+        "_(\u4739\udbd0\ude86": 1,
+        "\uccda\udbf9\uded7\ud801\udc00\u0139\t": [
+          0,
+          true
+        ]
+      },
+      "tool_name": "\u4e2d\u853a\ub5df\ud835\udd18"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\u4e2d\u853a\ub5df\ud835\udd18' received unknown argument(s): \uccda\udbf9\uded7\ud801\udc00\u0139\t. Accepted: , _(\u4739\udbd0\ude86, \u2007\""
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0136",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "additionalProperties": false
+      },
+      "arguments": {
+        "T": 1
+      },
+      "tool_name": "LE"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0137",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {}
+      },
+      "arguments": {
+        "": 1
+      },
+      "tool_name": "\u63c5\udbff\udfff\u5fb8m\ud84e\udc40"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\u63c5\udbff\udfff\u5fb8m\ud84e\udc40' received unknown argument(s): . Accepted: (none)"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0138",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "^\ud86e\udcfd": {
+            "type": "string",
+            "enum": [
+              653.8562975893187,
+              "\udbd7\udc1e"
+            ]
+          },
+          "": {
+            "type": "string"
+          }
+        }
+      },
+      "arguments": {
+        "^\ud86e\udcfd": false,
+        "": [
+          1,
+          true
+        ]
+      },
+      "tool_name": "\ucc6b%\u202f"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\ucc6b%\u202f' argument '^\ud86e\udcfd' must be string, got bool"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0139",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {}
+      },
+      "arguments": {},
+      "tool_name": "j\u2000"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0140",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\u0085\ue056": {
+            "type": "uuid"
+          },
+          "\u2004\u1a16": {
+            "type": "string"
+          },
+          "\ucec0\udb8b\udd3e\u2008\u58db": {}
+        },
+        "required": [
+          "\ucec0\udb8b\udd3e\u2008\u58db",
+          "\u0085\ue056",
+          "\u2004\u1a16"
+        ]
+      },
+      "arguments": {
+        "\u0085\ue056": [
+          1,
+          true
+        ],
+        "\u2004\u1a16": [],
+        "\ucec0\udb8b\udd3e\u2008\u58db": 0
+      },
+      "tool_name": "\u001e\ub87d\ud86a\ude5f="
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\u001e\ub87d\ud86a\ude5f=' argument '\u2004\u1a16' must be string, got list"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0141",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {}
+      },
+      "arguments": {},
+      "tool_name": ""
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0142",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\u949f\u56f7\ufeff": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "enum": [
+              50,
+              [
+                3,
+                true
+              ]
+            ]
+          }
+        },
+        "required": [
+          "\u949f\u56f7\ufeff"
+        ]
+      },
+      "arguments": 1,
+      "tool_name": "\u202f\u2008"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\u202f\u2008' expects an object of arguments, got int"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0143",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\u00adZ": {
+            "type": "string"
+          },
+          "": {
+            "enum": [
+              0,
+              33,
+              {}
+            ]
+          }
+        }
+      },
+      "arguments": {
+        "\u00adZ": [],
+        "": 422.0863645811364
+      },
+      "tool_name": "A 5\u0085\u9d6a"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool 'A 5\u0085\u9d6a' argument '\u00adZ' must be string, got list"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0144",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\udbe0\ude52\u2002": {
+            "type": "string"
+          },
+          "\ud883\ude4b]g\u7c7a\ud847\udc45": {
+            "type": "string"
+          }
+        }
+      },
+      "arguments": {
+        "\udbe0\ude52\u2002": false
+      },
+      "tool_name": "I\u3000)\u202f"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool 'I\u3000)\u202f' argument '\udbe0\ude52\u2002' must be string, got bool"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0145",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\uc0d7&": {
+            "enum": [
+              "^\udbd9\ude66\u001eBM\ud806\udf00",
+              1
+            ]
+          },
+          "=,4K ": {
+            "enum": [
+              true
+            ]
+          },
+          "\r\udbbd\udd25\u6a38\u13a0\u2029": {
+            "type": [
+              "uuid",
+              "integer"
+            ]
+          }
+        },
+        "required": [
+          "\r\udbbd\udd25\u6a38\u13a0\u2029",
+          "=,4K "
+        ]
+      },
+      "arguments": {
+        "=,4K ": [
+          0,
+          true
+        ],
+        "\r\udbbd\udd25\u6a38\u13a0\u2029": []
+      },
+      "tool_name": "\u6590"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\u6590' argument '=,4K ' must be one of True, got [0, True]"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0146",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "]\u1967": {
+            "enum": [
+              1,
+              {}
+            ]
+          }
+        },
+        "required": [
+          "]\u1967"
+        ]
+      },
+      "arguments": {
+        "]\u1967": null
+      },
+      "tool_name": "6X"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '6X' argument ']\u1967' must be one of 1, {}, got None"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0147",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "required": [
+          "\uab70"
+        ]
+      },
+      "arguments": {
+        "yg\r": {},
+        "\uab70": true
+      },
+      "tool_name": "\ufe78"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0148",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {}
+      },
+      "arguments": {},
+      "tool_name": "\ud81b\ude75\u001cv\u2009\u001f"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0149",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {}
+      },
+      "arguments": {
+        "": 3
+      },
+      "tool_name": "\uaa00 2z\u200b\ud883\udca9"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\uaa00 2z\u200b\ud883\udca9' received unknown argument(s): . Accepted: (none)"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0150",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\ud81a\udd4a\u000bj\ud881\udcb8b\u2a7f": {
+            "type": "object"
+          },
+          "": {},
+          "\ud861\udd99q": {
+            "type": [
+              "boolean",
+              "array"
+            ]
+          }
+        },
+        "additionalProperties": true
+      },
+      "arguments": {
+        "\ud81a\udd4a\u000bj\ud881\udcb8b\u2a7f": "",
+        "": {},
+        "\ud861\udd99q": "\n\ue27a\ua6e1\u00a0"
+      },
+      "tool_name": "\u2000uYU\ud860\udd17"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\u2000uYU\ud860\udd17' argument '\ud81a\udd4a\u000bj\ud881\udcb8b\u2a7f' must be object, got str"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0151",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\u8b67": {
+            "enum": [
+              {}
+            ]
+          }
+        },
+        "required": [
+          "\u8b67"
+        ]
+      },
+      "arguments": null,
+      "tool_name": ""
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '' expects an object of arguments, got NoneType"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0152",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": true
+      },
+      "arguments": {
+        "\u0137\u001c\u3000\u001c": [
+          2,
+          true
+        ]
+      },
+      "tool_name": "\u63b2"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0153",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\u00c5\u623f^\udbad\udfa0": {
+            "type": "object"
+          },
+          "a\u952c\r": {}
+        },
+        "additionalProperties": false
+      },
+      "arguments": {
+        "\u00c5\u623f^\udbad\udfa0": 0,
+        "a\u952c\r": 0
+      },
+      "tool_name": "\u7e94t"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\u7e94t' argument '\u00c5\u623f^\udbad\udfa0' must be object, got int"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0154",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\ufeff#\u001bez": {
+            "type": "boolean"
+          },
+          "\udba1\udf076\udb81\udfa8\u00e9t": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "\ufeff#\u001bez"
+        ]
+      },
+      "arguments": {
+        "\ufeff#\u001bez": null,
+        "\udba1\udf076\udb81\udfa8\u00e9t": 0.04852753012211219
+      },
+      "tool_name": "d\udb8b\ude71c(\u2005"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool 'd\udb8b\ude71c(\u2005' argument '\ufeff#\u001bez' must be boolean, got NoneType"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0155",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\u0085$\u202f\u2028>\u732a": {
+            "type": "uuid"
+          },
+          "\u202f\nY\ud86b\udfc9!;": {
+            "type": [
+              "integer",
+              "object"
+            ],
+            "enum": [
+              [],
+              1
+            ]
+          }
+        },
+        "required": [
+          "\u202f\nY\ud86b\udfc9!;",
+          "\u0085$\u202f\u2028>\u732a"
+        ]
+      },
+      "arguments": {
+        "\u0085$\u202f\u2028>\u732a": [],
+        "\u202f\nY\ud86b\udfc9!;": [
+          0,
+          true
+        ]
+      },
+      "tool_name": "\ud835\udd18\u200b"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\ud835\udd18\u200b' argument '\u202f\nY\ud86b\udfc9!;' must be integer/object, got list"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0156",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\t": {
+            "type": "integer"
+          },
+          "u0\n\r\u200a\ufeff": {
+            "type": [
+              "uuid",
+              "integer"
+            ],
+            "enum": [
+              0,
+              "\u1b85\u61df"
+            ]
+          },
+          "\u4fff\u1680": {
+            "type": "boolean"
+          }
+        }
+      },
+      "arguments": {
+        "\t": [
+          0,
+          true
+        ],
+        "u0\n\r\u200a\ufeff": 0,
+        "\u4fff\u1680": null
+      },
+      "tool_name": "]\u03a3\ua136\u881a"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool ']\u03a3\ua136\u881a' argument '\t' must be integer, got list"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0157",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "arguments": {},
+      "tool_name": "\u2c91\u18b5\ua364\u2007\ud83d\udf12\udb95\uddf0"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0158",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "required": [
+          "\ud835\udd18\u20294"
+        ]
+      },
+      "arguments": {
+        "\ud835\udd18\u20294": {},
+        "\u6e50": true,
+        "goD\u2000\u1558": 1
+      },
+      "tool_name": "~\\"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0159",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "": {
+            "type": "string"
+          },
+          "\u6874\u2006\ua3b2\f": {
+            "type": "array"
+          },
+          "+\uc2d2b\u6523\ub9ad": {
+            "type": "array",
+            "enum": [
+              0,
+              [
+                2,
+                true
+              ]
+            ]
+          }
+        }
+      },
+      "arguments": {
+        "+\uc2d2b\u6523\ub9ad": null
+      },
+      "tool_name": ""
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0160",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\ud821\udc1a\udb8a\udc7a\uab70Q": {
+            "type": "uuid"
+          },
+          "\u0085\ue0ae\u00a0)": {
+            "enum": [
+              [],
+              null
+            ]
+          },
+          "Wd\u73b0%\u00c5": {
+            "type": [
+              "string",
+              "uuid"
+            ]
+          },
+          "6\ud801\udc00\u202f\u001c\u2001": {
+            "type": "object"
+          }
+        }
+      },
+      "arguments": {
+        "\ud821\udc1a\udb8a\udc7a\uab70Q": {
+          "k": 1
+        },
+        "\u0085\ue0ae\u00a0)": {},
+        "Wd\u73b0%\u00c5": {},
+        "6\ud801\udc00\u202f\u001c\u2001": {},
+        "K\u2001\u0378\u0130\u001c": true
+      },
+      "tool_name": "Fq\u205f\ue11f\u2029\udbff\udfff"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool 'Fq\u205f\ue11f\u2029\udbff\udfff' received unknown argument(s): K\u2001\u0378\u0130\u001c. Accepted: 6\ud801\udc00\u202f\u001c\u2001, Wd\u73b0%\u00c5, \u0085\ue0ae\u00a0), \ud821\udc1a\udb8a\udc7a\uab70Q"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0161",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": true
+      },
+      "arguments": {},
+      "tool_name": "\n\udbec\udf76\u001dw"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0162",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\u06be\udb81\udf32&\udbd5\ude0a": {
+            "type": [
+              "boolean",
+              "number"
+            ],
+            "enum": [
+              [],
+              false
+            ]
+          }
+        }
+      },
+      "arguments": {
+        "\u06be\udb81\udf32&\udbd5\ude0a": [
+          2,
+          true
+        ],
+        "": 0.39648617600766445
+      },
+      "tool_name": "\u7aab{u\uf0e8p>"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\u7aab{u\uf0e8p>' received unknown argument(s): . Accepted: \u06be\udb81\udf32&\udbd5\ude0a"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0163",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {}
+      },
+      "arguments": {
+        "K\u007f": {}
+      },
+      "tool_name": ""
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '' received unknown argument(s): K\u007f. Accepted: (none)"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0164",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\u001d|": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "\u001d|"
+        ]
+      },
+      "arguments": {
+        "\u001d|": 0
+      },
+      "tool_name": "\r\u001f9\u202f"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0165",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\udbff\uddc0.\u2003": {
+            "type": "string"
+          },
+          "\u00e9\u2009\ud84f\ude33&": {},
+          "": {
+            "type": "object",
+            "enum": [
+              false,
+              1
+            ]
+          }
+        },
+        "required": [
+          "\u00e9\u2009\ud84f\ude33&"
+        ]
+      },
+      "arguments": {
+        "\udbff\uddc0.\u2003": {
+          "k": 1
+        },
+        "\u00e9\u2009\ud84f\ude33&": {},
+        "": 7081.3203125
+      },
+      "tool_name": "\ud804\udef1\"t$\u15a2"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\ud804\udef1\"t$\u15a2' argument '\udbff\uddc0.\u2003' must be string, got dict"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0166",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {}
+      },
+      "arguments": {
+        "!": [
+          3,
+          true
+        ]
+      },
+      "tool_name": "\u001d\u001c\u00a0\ud885\udd35\u2028\u28ed"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\u001d\u001c\u00a0\ud885\udd35\u2028\u28ed' received unknown argument(s): !. Accepted: (none)"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0167",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\u001d\u2008\u13a0q": {
+            "enum": [
+              0
+            ]
+          }
+        },
+        "required": [
+          "\u001d\u2008\u13a0q"
+        ],
+        "additionalProperties": 1
+      },
+      "arguments": {
+        "\u001d\u2008\u13a0q": [
+          2,
+          true
+        ]
+      },
+      "tool_name": ">\ud854\uddea\ufd2a"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '>\ud854\uddea\ufd2a' argument '\u001d\u2008\u13a0q' must be one of 0, got [2, True]"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0168",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\u2592\uffff\u8ad8\u5287\u2006": {
+            "enum": [
+              {
+                "k": 1
+              }
+            ]
+          },
+          "\u2007\u69bf0\ud81d\udf18\u0ac1": {
+            "type": [
+              "string",
+              "object"
+            ]
+          },
+          "\ufcf0\u2640?": {
+            "type": "number"
+          },
+          "": {}
+        },
+        "required": [
+          "\ufcf0\u2640?",
+          "\u2592\uffff\u8ad8\u5287\u2006"
+        ]
+      },
+      "arguments": {
+        "\u2592\uffff\u8ad8\u5287\u2006": 1,
+        "\u2007\u69bf0\ud81d\udf18\u0ac1": "\ud801\udc00",
+        "\ufcf0\u2640?": true,
+        "": "~\n"
+      },
+      "tool_name": "\uf694\u71f3"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\uf694\u71f3' argument '\u2592\uffff\u8ad8\u5287\u2006' must be one of {'k': 1}, got 1"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0169",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "iR\t8": {
+            "type": "integer",
+            "enum": [
+              {
+                "k": 1
+              },
+              "\ue000\udbf0\ude2d\u20007a\ud0fe"
+            ]
+          },
+          "": {
+            "type": "string"
+          },
+          "[<NA\u200a": {
+            "enum": [
+              0,
+              true
+            ]
+          },
+          "F\u2028'@\ud83c\udc53\u2ac0": {
+            "type": [
+              "boolean",
+              "object"
+            ]
+          }
+        },
+        "required": [
+          "F\u2028'@\ud83c\udc53\u2ac0",
+          "iR\t8",
+          "",
+          "[<NA\u200a"
+        ],
+        "additionalProperties": false
+      },
+      "arguments": {
+        "iR\t8": ";\u2000\ua3dc",
+        "": 0.03078312105265939,
+        "[<NA\u200a": {},
+        "F\u2028'@\ud83c\udc53\u2ac0": 1,
+        "\u1d49\u00a0\uf243\u03a3\u9326": 1
+      },
+      "tool_name": "\u200a\u045fW8\u001c"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\u200a\u045fW8\u001c' received unknown argument(s): \u1d49\u00a0\uf243\u03a3\u9326. Accepted: , F\u2028'@\ud83c\udc53\u2ac0, [<NA\u200a, iR\t8"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0170",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\u48ac\uaec3\u2007\u205fH,": {
+            "enum": [
+              [
+                2,
+                true
+              ],
+              0
+            ]
+          },
+          "\u5409\ue8e1": {
+            "type": [
+              "object",
+              "string"
+            ],
+            "enum": [
+              [],
+              "\ud836\udd78R\ufa14"
+            ]
+          },
+          "\u13a08\r\u001d\u78c8w": {
+            "type": "array"
+          },
+          "r;\n\udbba\ude35\udbdc\ude94": {
+            "enum": [
+              0
+            ]
+          }
+        },
+        "required": [
+          "\u48ac\uaec3\u2007\u205fH,"
+        ]
+      },
+      "arguments": {
+        "\u48ac\uaec3\u2007\u205fH,": 0,
+        "r;\n\udbba\ude35\udbdc\ude94": 0,
+        "\u13a0\u2982D\t": "8"
+      },
+      "tool_name": "\u202f"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\u202f' received unknown argument(s): \u13a0\u2982D\t. Accepted: r;\n\udbba\ude35\udbdc\ude94, \u13a08\r\u001d\u78c8w, \u48ac\uaec3\u2007\u205fH,, \u5409\ue8e1"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0171",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "'r}9\ue32d\u205f": {},
+          "i": {}
+        },
+        "required": [
+          "i",
+          "'r}9\ue32d\u205f"
+        ],
+        "additionalProperties": false
+      },
+      "arguments": {
+        "'r}9\ue32d\u205f": 0,
+        "i": 1
+      },
+      "tool_name": "\u1ea1\ua5ff\udbd5\udeef\u00e9"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0172",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\u5957\uab70\udbdd\udc44Q": {
+            "type": [
+              "array",
+              "string"
+            ]
+          },
+          "": {
+            "enum": [
+              1
+            ]
+          }
+        }
+      },
+      "arguments": {
+        "k": 1
+      },
+      "tool_name": "\udbe1\udc79=G:"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\udbe1\udc79=G:' received unknown argument(s): k. Accepted: , \u5957\uab70\udbdd\udc44Q"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0173",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {}
+      },
+      "arguments": {},
+      "tool_name": "P\udbd4\udc44\u68a0"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0174",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "~Q\ue000 ": {
+            "type": [
+              "null",
+              "boolean"
+            ]
+          },
+          ",:\uc5b7": {
+            "type": [
+              "boolean",
+              "array"
+            ]
+          },
+          "": {
+            "enum": [
+              [
+                2,
+                true
+              ]
+            ]
+          },
+          "h\u2fcf\udbbe\udf67\n": {
+            "enum": [
+              [
+                3,
+                true
+              ],
+              []
+            ]
+          }
+        },
+        "required": [
+          "h\u2fcf\udbbe\udf67\n",
+          "~Q\ue000 "
+        ]
+      },
+      "arguments": {
+        "~Q\ue000 ": {},
+        "h\u2fcf\udbbe\udf67\n": [
+          0,
+          true
+        ]
+      },
+      "tool_name": "\ufb01b \u1680\ud835\udd18"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\ufb01b \u1680\ud835\udd18' argument '~Q\ue000 ' must be null/boolean, got dict"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0175",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {}
+      },
+      "arguments": {},
+      "tool_name": "9\")\u2028\u200bD"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0176",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {}
+      },
+      "arguments": {
+        "\u18ef\udbda\uddc3M\u3000": -0.8263252994591934
+      },
+      "tool_name": "\u0378\ud807\udd68\uae84"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\u0378\ud807\udd68\uae84' received unknown argument(s): \u18ef\udbda\uddc3M\u3000. Accepted: (none)"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0177",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\u001b": {
+            "type": [
+              "null",
+              "uuid"
+            ]
+          },
+          "\u2005\udbac\udfc4m'J": {
+            "type": "uuid"
+          }
+        },
+        "required": [
+          "\u001b"
+        ]
+      },
+      "arguments": {
+        "\u2005\udbac\udfc4m'J": 1
+      },
+      "tool_name": "J"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool 'J' is missing required argument(s): \u001b"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0178",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\r": {
+            "type": "null"
+          },
+          "": {
+            "type": "object"
+          },
+          "2\ud871\ude86": {
+            "type": "integer",
+            "enum": [
+              [],
+              [
+                1,
+                true
+              ]
+            ]
+          }
+        },
+        "required": [
+          "",
+          "\r"
+        ]
+      },
+      "arguments": {
+        "\r": false,
+        "": "\u3de5\u085b\u2006lx",
+        "2\ud871\ude86": {
+          "k": 1
+        }
+      },
+      "tool_name": "@\u4f34\ud882\udf35\ue178"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '@\u4f34\ud882\udf35\ue178' argument '\r' must be null, got bool"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0179",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\u03c2\u2652\udbc2\udf06f;f": {
+            "type": [
+              "uuid",
+              "boolean"
+            ]
+          },
+          "L\ub27c\ub53bP\u20036": {
+            "type": "number",
+            "enum": [
+              false,
+              []
+            ]
+          },
+          "t0": {}
+        },
+        "required": [
+          "\u03c2\u2652\udbc2\udf06f;f",
+          "t0",
+          "L\ub27c\ub53bP\u20036"
+        ]
+      },
+      "arguments": {
+        "\u03c2\u2652\udbc2\udf06f;f": [],
+        "L\ub27c\ub53bP\u20036": {},
+        "t0": []
+      },
+      "tool_name": "\u03c2[\u57bb\ub11f"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\u03c2[\u57bb\ub11f' argument '\u03c2\u2652\udbc2\udf06f;f' must be uuid/boolean, got list"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0180",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\u2029\u001c\u61f4 ": {
+            "enum": [
+              44,
+              false
+            ]
+          },
+          "7w<D\u9da8": {
+            "type": "boolean"
+          },
+          "p\udb91\udf71\udbb5\uded5\u2006\u001d\ud850\ude60": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "7w<D\u9da8",
+          "p\udb91\udf71\udbb5\uded5\u2006\u001d\ud850\ude60"
+        ]
+      },
+      "arguments": true,
+      "tool_name": ""
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '' expects an object of arguments, got bool"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0181",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\u7e38\u202f\u16803": {
+            "type": "integer",
+            "enum": [
+              "\ue477",
+              null
+            ]
+          },
+          "\u03a3\udb84\udf5a\u0007\udbab\udcfe\udbf2\ude1b\u205f": {
+            "type": "integer"
+          },
+          "\uf58e": {
+            "type": "object",
+            "enum": [
+              [
+                2,
+                true
+              ],
+              "\n\u0e39\u0085"
+            ]
+          },
+          "\udba4\udeea\ud83d\ude00\uea91\u03a3": {
+            "enum": [
+              0
+            ]
+          }
+        },
+        "required": [
+          "\u03a3\udb84\udf5a\u0007\udbab\udcfe\udbf2\ude1b\u205f",
+          "\uf58e"
+        ]
+      },
+      "arguments": {
+        "\u7e38\u202f\u16803": 33,
+        "\u03a3\udb84\udf5a\u0007\udbab\udcfe\udbf2\ude1b\u205f": {},
+        "\uf58e": [
+          0,
+          true
+        ]
+      },
+      "tool_name": "E\u8b6a\udbb9\uddd0\u3000/"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool 'E\u8b6a\udbb9\uddd0\u3000/' argument '\u7e38\u202f\u16803' must be one of '\\ue477', None, got 33"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0182",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\u0000K\ucd80kO": {
+            "type": "uuid"
+          },
+          "K": {
+            "type": "object",
+            "enum": [
+              0,
+              null
+            ]
+          },
+          "": {},
+          "w\u205f\u1680\ufd2d\ud884\udf9e": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          ""
+        ]
+      },
+      "arguments": {
+        "\u0000K\ucd80kO": 109523880565363.11,
+        "K": {},
+        "": 1
+      },
+      "tool_name": "?\uc40b\u0085\u3192"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '?\uc40b\u0085\u3192' argument 'K' must be one of 0, None, got {}"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0183",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\ud835\udd03L\udb88\udcdc\ud885\udd39\\": {},
+          "N\u00a0;\u15fd\u69ea\u001f": {},
+          "q\uf920": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "N\u00a0;\u15fd\u69ea\u001f",
+          "\ud835\udd03L\udb88\udcdc\ud885\udd39\\",
+          "q\uf920"
+        ]
+      },
+      "arguments": {
+        "\ud835\udd03L\udb88\udcdc\ud885\udd39\\": [],
+        "N\u00a0;\u15fd\u69ea\u001f": {
+          "k": 1
+        },
+        "q\uf920": 253.1832113607286,
+        "\u4e2dR\ud882\ude59`\u88c0": {}
+      },
+      "tool_name": "\uac93"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\uac93' received unknown argument(s): \u4e2dR\ud882\ude59`\u88c0. Accepted: N\u00a0;\u15fd\u69ea\u001f, q\uf920, \ud835\udd03L\udb88\udcdc\ud885\udd39\\"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0184",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "&\u2000w": {
+            "type": "uuid"
+          }
+        }
+      },
+      "arguments": {
+        "&\u2000w": -24
+      },
+      "tool_name": "}ULU"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0185",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {}
+      },
+      "arguments": [],
+      "tool_name": "d"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool 'd' expects an object of arguments, got list"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0186",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "": {
+            "type": [
+              "number",
+              "array"
+            ]
+          }
+        },
+        "required": [
+          ""
+        ]
+      },
+      "arguments": null,
+      "tool_name": "-\u653d"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '-\u653d' expects an object of arguments, got NoneType"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0187",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {}
+      },
+      "arguments": {
+        "\ud882\udee3\u5c62\u1c5f\u0149\u0e4e": 0
+      },
+      "tool_name": ""
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '' received unknown argument(s): \ud882\udee3\u5c62\u1c5f\u0149\u0e4e. Accepted: (none)"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0188",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {}
+      },
+      "arguments": {
+        "\u3c969": {
+          "k": 1
+        }
+      },
+      "tool_name": "\u001fk\u44d3\u0085\uacb7Z"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\u001fk\u44d3\u0085\uacb7Z' received unknown argument(s): \u3c969. Accepted: (none)"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0189",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": 1
+      },
+      "arguments": {},
+      "tool_name": "\u2305z\u8126D\u200a"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0190",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "required": [
+          "\u2029\u4445"
+        ]
+      },
+      "arguments": {
+        "\u2029\u4445": 223.56278108767424,
+        ">\u3000": null
+      },
+      "tool_name": ""
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0191",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          " _\udbcb\udffaq\udbd9\ude43\u5cee": {
+            "type": "object"
+          },
+          "\ud86d\udf76Z0": {
+            "type": [
+              "null",
+              "array"
+            ]
+          },
+          "": {
+            "type": "null",
+            "enum": [
+              [],
+              {
+                "k": 1
+              }
+            ]
+          }
+        },
+        "required": [
+          " _\udbcb\udffaq\udbd9\ude43\u5cee"
+        ]
+      },
+      "arguments": {
+        " _\udbcb\udffaq\udbd9\ude43\u5cee": 0,
+        "\ud86d\udf76Z0": [
+          3,
+          true
+        ],
+        "": 0.059229475808061885
+      },
+      "tool_name": ""
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '' argument ' _\udbcb\udffaq\udbd9\ude43\u5cee' must be object, got int"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0192",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {}
+      },
+      "arguments": {
+        "K\u007f\\": true
+      },
+      "tool_name": "\u5eb3\u992c\u2000}"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\u5eb3\u992c\u2000}' received unknown argument(s): K\u007f\\. Accepted: (none)"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0193",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "": {
+            "type": "array"
+          },
+          "\u001f": {
+            "type": "uuid"
+          }
+        }
+      },
+      "arguments": {
+        "\u001f": {
+          "k": 1
+        }
+      },
+      "tool_name": "\udb9e\ude77\u200ay\udbc3\udd5e\n"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0194",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "'/f\ud84b\uddea\u00a0z": {
+            "type": "array"
+          }
+        }
+      },
+      "arguments": {
+        "'/f\ud84b\uddea\u00a0z": {},
+        "\u13a0m\uabf8\ued1e": {
+          "k": 1
+        }
+      },
+      "tool_name": "t^\n\u200a\u0085?"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool 't^\n\u200a\u0085?' received unknown argument(s): \u13a0m\uabf8\ued1e. Accepted: '/f\ud84b\uddea\u00a0z"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0195",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\fq\u3547d\u48dc": {
+            "type": "string"
+          },
+          "\u000b9": {
+            "type": "array"
+          },
+          "(": {}
+        },
+        "required": [
+          "\u000b9",
+          "\fq\u3547d\u48dc",
+          "("
+        ]
+      },
+      "arguments": {
+        "\fq\u3547d\u48dc": [],
+        "\u000b9": true,
+        "(": 0,
+        "\u2000": []
+      },
+      "tool_name": "\u3000"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\u3000' received unknown argument(s): \u2000. Accepted: \u000b9, \fq\u3547d\u48dc, ("
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0196",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\u1e9epa9P\u0000": {},
+          "\u2002": {
+            "type": "array"
+          },
+          "": {
+            "type": "object"
+          }
+        }
+      },
+      "arguments": {
+        "\u1e9epa9P\u0000": null,
+        "\u2002": [
+          1,
+          true
+        ],
+        "": "J\u2028\u0149\ud835\udd18n"
+      },
+      "tool_name": "f"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool 'f' argument '' must be object, got str"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0197",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\u200b\u0378": {},
+          "\udb8d\uddc6\uc4f0\udbee\udd8e\u2005\u00a0": {
+            "enum": [
+              41,
+              {},
+              0
+            ]
+          },
+          "\ub7fd\ud843\udc0f": {}
+        },
+        "additionalProperties": 1
+      },
+      "arguments": {
+        "\u200b\u0378": "E",
+        "\udb8d\uddc6\uc4f0\udbee\udd8e\u2005\u00a0": -188.19748530628334,
+        "\ub7fd\ud843\udc0f": false
+      },
+      "tool_name": "s!+\u392f"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool 's!+\u392f' argument '\udb8d\uddc6\uc4f0\udbee\udd8e\u2005\u00a0' must be one of 41, {}, 0, got -188.19748530628334"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0198",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "\u001b": {
+            "type": [
+              "null",
+              "object"
+            ]
+          },
+          "": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "enum": [
+              9,
+              true
+            ]
+          },
+          "\u190a\u00a0": {
+            "enum": [
+              "\uf323\u200a\u0007\udbe6\udd8d",
+              {
+                "k": 1
+              }
+            ]
+          }
+        },
+        "required": [
+          "",
+          "\u001b",
+          "\u190a\u00a0"
+        ]
+      },
+      "arguments": {
+        "\u001b": null,
+        "": -671.0833594588943,
+        "\u190a\u00a0": {}
+      },
+      "tool_name": "\u2001}\\\u33d8\u2008"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\u2001}\\\u33d8\u2008' argument '' must be object/null, got float"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "tools.validate-arguments.0199",
+    "area": "tools",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "C\u2009": {
+            "type": "uuid"
+          }
+        },
+        "additionalProperties": false
+      },
+      "arguments": {
+        "C\u2009": true,
+        "]0v\u7f18": -38
+      },
+      "tool_name": "\u001bbK\u001c<\ud867\udd92"
+    },
+    "expected": {
+      "error": "ToolArgumentError",
+      "message": "[TOOL_ARGUMENT_ERROR] Tool '\u001bbK\u001c<\ud867\udd92' received unknown argument(s): ]0v\u7f18. Accepted: C\u2009"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  }
+]

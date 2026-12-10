@@ -1,0 +1,388 @@
+[
+  {
+    "id": "session.identity-anonymous.0000",
+    "area": "session",
+    "kind": "derive",
+    "compare": "regex",
+    "input": {
+      "session_id": null,
+      "user_id": null,
+      "conversation_id": "xRX9tu#pWMZLoB",
+      "secret": null
+    },
+    "expected": {
+      "error": "InvalidIdentifierError",
+      "message": "Invalid conversation_id: contains disallowed character '#'; allowed characters are letters, digits, and - _ . @ |"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "no user id: a random uuid4, never hashed, no legacy id"
+  },
+  {
+    "id": "session.identity-anonymous.0001",
+    "area": "session",
+    "kind": "derive",
+    "compare": "regex",
+    "input": {
+      "session_id": null,
+      "user_id": "",
+      "conversation_id": "n4TZn-9x96AG@61IXe|",
+      "secret": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    "expected": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "no user id: a random uuid4, never hashed, no legacy id"
+  },
+  {
+    "id": "session.identity-anonymous.0002",
+    "area": "session",
+    "kind": "derive",
+    "compare": "regex",
+    "input": {
+      "session_id": null,
+      "user_id": " ",
+      "conversation_id": "Q11Hl1L",
+      "secret": null
+    },
+    "expected": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "no user id: a random uuid4, never hashed, no legacy id"
+  },
+  {
+    "id": "session.identity-anonymous.0003",
+    "area": "session",
+    "kind": "derive",
+    "compare": "regex",
+    "input": {
+      "session_id": null,
+      "user_id": "",
+      "conversation_id": null,
+      "secret": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    "expected": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "no user id: a random uuid4, never hashed, no legacy id"
+  },
+  {
+    "id": "session.identity-anonymous.0004",
+    "area": "session",
+    "kind": "derive",
+    "compare": "regex",
+    "input": {
+      "session_id": null,
+      "user_id": "\u200b\t",
+      "conversation_id": null,
+      "secret": null
+    },
+    "expected": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "no user id: a random uuid4, never hashed, no legacy id"
+  },
+  {
+    "id": "session.identity-anonymous.0005",
+    "area": "session",
+    "kind": "derive",
+    "compare": "regex",
+    "input": {
+      "session_id": null,
+      "user_id": " ",
+      "conversation_id": null,
+      "secret": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    "expected": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "no user id: a random uuid4, never hashed, no legacy id"
+  },
+  {
+    "id": "session.identity-anonymous.0006",
+    "area": "session",
+    "kind": "derive",
+    "compare": "regex",
+    "input": {
+      "session_id": null,
+      "user_id": " ",
+      "conversation_id": "",
+      "secret": null
+    },
+    "expected": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "no user id: a random uuid4, never hashed, no legacy id"
+  },
+  {
+    "id": "session.identity-anonymous.0007",
+    "area": "session",
+    "kind": "derive",
+    "compare": "regex",
+    "input": {
+      "session_id": null,
+      "user_id": " ",
+      "conversation_id": null,
+      "secret": null
+    },
+    "expected": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "no user id: a random uuid4, never hashed, no legacy id"
+  },
+  {
+    "id": "session.identity-anonymous.0008",
+    "area": "session",
+    "kind": "derive",
+    "compare": "regex",
+    "input": {
+      "session_id": null,
+      "user_id": "",
+      "conversation_id": "ficPIH@o8@.uxIfOStQpk",
+      "secret": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    "expected": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "no user id: a random uuid4, never hashed, no legacy id"
+  },
+  {
+    "id": "session.identity-anonymous.0009",
+    "area": "session",
+    "kind": "derive",
+    "compare": "regex",
+    "input": {
+      "session_id": null,
+      "user_id": "",
+      "conversation_id": null,
+      "secret": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    "expected": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "no user id: a random uuid4, never hashed, no legacy id"
+  },
+  {
+    "id": "session.identity-anonymous.0010",
+    "area": "session",
+    "kind": "derive",
+    "compare": "regex",
+    "input": {
+      "session_id": null,
+      "user_id": "",
+      "conversation_id": "",
+      "secret": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    "expected": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "no user id: a random uuid4, never hashed, no legacy id"
+  },
+  {
+    "id": "session.identity-anonymous.0011",
+    "area": "session",
+    "kind": "derive",
+    "compare": "regex",
+    "input": {
+      "session_id": null,
+      "user_id": " ",
+      "conversation_id": null,
+      "secret": null
+    },
+    "expected": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "no user id: a random uuid4, never hashed, no legacy id"
+  },
+  {
+    "id": "session.identity-anonymous.0012",
+    "area": "session",
+    "kind": "derive",
+    "compare": "regex",
+    "input": {
+      "session_id": null,
+      "user_id": "",
+      "conversation_id": "_1ZIS0SphsxhtCr_1ZIS0SphsxhtCr_1ZIS0SphsxhtCr_1ZIS0SphsxhtCr_1ZIS0SphsxhtCr_1ZIS0SphsxhtCr_1ZIS0SphsxhtCr_1ZIS0SphsxhtCr_1ZIS0SphsxhtCr",
+      "secret": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    "expected": {
+      "error": "InvalidIdentifierError",
+      "message": "Invalid conversation_id: length 135 exceeds maximum of 128"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "no user id: a random uuid4, never hashed, no legacy id"
+  },
+  {
+    "id": "session.identity-anonymous.0013",
+    "area": "session",
+    "kind": "derive",
+    "compare": "regex",
+    "input": {
+      "session_id": null,
+      "user_id": null,
+      "conversation_id": "",
+      "secret": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    "expected": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "no user id: a random uuid4, never hashed, no legacy id"
+  },
+  {
+    "id": "session.identity-anonymous.0014",
+    "area": "session",
+    "kind": "derive",
+    "compare": "regex",
+    "input": {
+      "session_id": null,
+      "user_id": null,
+      "conversation_id": "\u2004\u200bL5WhJKh\u2028",
+      "secret": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    "expected": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "no user id: a random uuid4, never hashed, no legacy id"
+  },
+  {
+    "id": "session.identity-anonymous.0015",
+    "area": "session",
+    "kind": "derive",
+    "compare": "regex",
+    "input": {
+      "session_id": null,
+      "user_id": "",
+      "conversation_id": "",
+      "secret": null
+    },
+    "expected": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "no user id: a random uuid4, never hashed, no legacy id"
+  },
+  {
+    "id": "session.identity-anonymous.0016",
+    "area": "session",
+    "kind": "derive",
+    "compare": "regex",
+    "input": {
+      "session_id": null,
+      "user_id": " ",
+      "conversation_id": "",
+      "secret": null
+    },
+    "expected": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "no user id: a random uuid4, never hashed, no legacy id"
+  },
+  {
+    "id": "session.identity-anonymous.0017",
+    "area": "session",
+    "kind": "derive",
+    "compare": "regex",
+    "input": {
+      "session_id": null,
+      "user_id": "",
+      "conversation_id": "\u001d\u3000KMw1DK8BttmqVPzyYK9C91\u2005",
+      "secret": null
+    },
+    "expected": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "no user id: a random uuid4, never hashed, no legacy id"
+  },
+  {
+    "id": "session.identity-anonymous.0018",
+    "area": "session",
+    "kind": "derive",
+    "compare": "regex",
+    "input": {
+      "session_id": null,
+      "user_id": null,
+      "conversation_id": "",
+      "secret": null
+    },
+    "expected": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "no user id: a random uuid4, never hashed, no legacy id"
+  },
+  {
+    "id": "session.identity-anonymous.0019",
+    "area": "session",
+    "kind": "derive",
+    "compare": "regex",
+    "input": {
+      "session_id": null,
+      "user_id": null,
+      "conversation_id": "",
+      "secret": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    "expected": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "no user id: a random uuid4, never hashed, no legacy id"
+  }
+]

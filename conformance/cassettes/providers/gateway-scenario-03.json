@@ -1,0 +1,123 @@
+{
+  "schema": "continuum-cassette/1",
+  "recorded_with": {
+    "sdk": "python",
+    "version": "2.1.0",
+    "at": "2026-12-10T07:27:50.261365+00:00",
+    "synthetic": true,
+    "note": "synthetic, re-record in nightly"
+  },
+  "interactions": [
+    {
+      "provider": "gateway",
+      "request": {
+        "method": "POST",
+        "url": "https://gateway.example.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "auto/mid",
+          "messages": [
+            {
+              "role": "user",
+              "content": "🙂"
+            },
+            {
+              "role": "assistant",
+              "content": "日本語で"
+            },
+            {
+              "role": "user",
+              "content": "café ☕ naïve"
+            }
+          ],
+          "max_tokens": 256,
+          "stop": "END"
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-a2583d1d1c7f0de6",
+          "object": "chat.completion",
+          "created": 1765092341,
+          "model": "auto/mid",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "gamma beta café x 日本 beta alpha café",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 883,
+            "completion_tokens": 146,
+            "total_tokens": 1029
+          },
+          "system_fingerprint": "fp_cassette"
+        },
+        "sse": null
+      }
+    }
+  ],
+  "call": {
+    "provider": "gateway",
+    "provider_options": {
+      "gateway_url": "https://gateway.example.com/v1",
+      "router_mode": null
+    },
+    "kind": "acomplete",
+    "messages": [
+      {
+        "role": "user",
+        "content": "🙂"
+      },
+      {
+        "role": "assistant",
+        "content": "日本語で"
+      },
+      {
+        "role": "user",
+        "content": "café ☕ naïve"
+      }
+    ],
+    "config": {
+      "model": "gpt-4o-mini",
+      "temperature": 0.7,
+      "max_tokens": 256,
+      "stop": "END"
+    },
+    "tools": null,
+    "tool_choice": null,
+    "expected": {
+      "id": "chatcmpl-a2583d1d1c7f0de6",
+      "model": "auto/mid",
+      "content": "gamma beta café x 日本 beta alpha café",
+      "role": "assistant",
+      "tool_calls": null,
+      "function_call": null,
+      "usage": {
+        "prompt_tokens": 883,
+        "completion_tokens": 146,
+        "total_tokens": 1029
+      },
+      "finish_reason": "stop"
+    }
+  }
+}

@@ -1,0 +1,296 @@
+{
+  "schema": "continuum-cassette/1",
+  "recorded_with": {
+    "sdk": "python",
+    "version": "2.1.0",
+    "at": "2026-12-10T18:57:42.189293+00:00",
+    "synthetic": true,
+    "note": "synthetic, re-record in nightly"
+  },
+  "interactions": [
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "user",
+              "content": "You are a planning agent. Break down the following goal into ordered steps.\n\nGoal: x q\"uote beta 🙂 q\"uote weather in Oslo\n\nAvailable agents:\n- w0-b: alpha 42\n- w1-c: back\\slash beta 日本 alpha\n\nOutput a JSON object with this exact format:\n{\n  \"steps\": [\n    {\"step_id\": \"1\", \"agent_name\": \"<name from list>\", \"instruction\": \"<what this step does>\"},\n    ...\n  ]\n}\n\nRules:\n- Only use agents from the list above\n- Maximum 3 steps\n- Each step's output becomes the next step's input\n- If the goal produces a document or content piece across multiple steps, the LAST step must combine all previous outputs into the final complete result\n- Output only valid JSON, nothing else"
+            }
+          ],
+          "max_tokens": 2000,
+          "temperature": 0.2
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wf7f0e73cf",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "```json\n{\"steps\": [{\"step_id\": \"1\", \"instruction\": \"café back\\\\slash\", \"agent_name\": \"w1-c\"}, {\"step_id\": \"2\", \"instruction\": \"日本 back\\\\slash\", \"agent_name\": \"w0-b\"}]}\n```",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 13,
+            "completion_tokens": 5,
+            "total_tokens": 18
+          }
+        },
+        "sse": null
+      }
+    },
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "system",
+              "content": "back\\slash beta 日本 alpha"
+            },
+            {
+              "role": "user",
+              "content": "café back\\slash\n\nInput:\nx q\"uote beta 🙂 q\"uote weather in Oslo"
+            }
+          ],
+          "temperature": 0.7
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wf4e00370d",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "日本 hello q\"uote hello alpha café naïve",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 13,
+            "completion_tokens": 5,
+            "total_tokens": 18
+          }
+        },
+        "sse": null
+      }
+    },
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Goal: x q\"uote beta 🙂 q\"uote weather in Oslo\n\nLast step output: 日本 hello q\"uote hello alpha café naïve\n\nRemaining planned steps:\n  2: w0-b — 日本 back\\slash\n\nAvailable agents: w0-b, w1-c\n\nDoes the remaining plan still make sense given the last output?\nReply ONLY with \"CONTINUE\" if valid, or a JSON object if replanning needed:\n  {\"steps\": [{\"step_id\": \"...\", \"agent_name\": \"...\", \"instruction\": \"...\"}]}"
+            }
+          ],
+          "max_tokens": 1500,
+          "temperature": 0.2
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wf628db0c7",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "CONTINUE",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 11,
+            "completion_tokens": 5,
+            "total_tokens": 16
+          }
+        },
+        "sse": null
+      }
+    },
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "system",
+              "content": "alpha 42"
+            },
+            {
+              "role": "user",
+              "content": "日本 back\\slash\n\nInput:\n日本 hello q\"uote hello alpha café naïve"
+            }
+          ],
+          "temperature": 0.7
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wf47c2c6d6",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "x 日本",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 14,
+            "completion_tokens": 5,
+            "total_tokens": 19
+          }
+        },
+        "sse": null
+      }
+    }
+  ],
+  "call": {
+    "name": "planner_pool-01",
+    "pattern": "planner_pool",
+    "base": "planner_pool",
+    "input": "x q\"uote beta 🙂 q\"uote weather in Oslo",
+    "agents": [
+      {
+        "name": "w0-b",
+        "instructions": "alpha 42"
+      },
+      {
+        "name": "w1-c",
+        "instructions": "back\\slash beta 日本 alpha"
+      }
+    ],
+    "merge": "llm_summarize",
+    "pass_full_history": true,
+    "max_iterations": 3,
+    "max_reflections": 1,
+    "summarise": false,
+    "truncate_chars": 8,
+    "replanning": true,
+    "max_steps": 3,
+    "fork_pick": 0.2839382939642332,
+    "fork_edit": "café",
+    "seed": "20261211:planner_pool:1",
+    "expected": {
+      "response": {
+        "content": "x 日本",
+        "status": "success",
+        "error": null,
+        "turn_count": 2,
+        "agent_name": "wf-planner_pool",
+        "agents_used": [
+          "w1-c",
+          "w0-b"
+        ],
+        "usage": [
+          51,
+          20,
+          71
+        ],
+        "trace": "{\"completed_at\": \"<ts>\", \"created_at\": \"<ts>\", \"edit\": null, \"final_response\": \"x 日本\", \"forked_from_step\": null, \"handoff_chain\": [], \"metrics\": {\"agents\": [\"w0-b\", \"w1-c\", \"wf-planner_pool\"], \"error_count\": 0, \"step_count\": 5, \"total_latency_ms\": 0, \"total_tokens\": 37, \"turn_count\": 1}, \"parent_run_id\": null, \"root_agent\": \"wf-planner_pool\", \"run_id\": \"<id>\", \"schema_version\": 2, \"status\": \"success\", \"steps\": [{\"agent_name\": \"wf-planner_pool\", \"agent_stack\": [\"wf-planner_pool\"], \"completion_tokens\": 0, \"data_labels\": [], \"decision\": {\"label\": \"plan\", \"plan\": [{\"agent_name\": \"w1-c\", \"instruction\": \"café back\\\\slash\", \"step_id\": \"1\"}, {\"agent_name\": \"w0-b\", \"instruction\": \"日本 back\\\\slash\", \"step_id\": \"2\"}], \"stage\": 0}, \"error\": null, \"input\": null, \"kind\": \"workflow_step\", \"latency_ms\": 0, \"messages_snapshot\": null, \"output\": null, \"parent_id\": null, \"prompt_tokens\": 0, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s1\", \"total_tokens\": 0, \"turn\": 0}, {\"agent_name\": \"wf-planner_pool\", \"agent_stack\": [\"wf-planner_pool\"], \"completion_tokens\": 0, \"data_labels\": [], \"decision\": {\"label\": \"w1-c\", \"stage\": 1}, \"error\": null, \"input\": null, \"kind\": \"workflow_step\", \"latency_ms\": 0, \"messages_snapshot\": null, \"output\": null, \"parent_id\": null, \"prompt_tokens\": 0, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s2\", \"total_tokens\": 0, \"turn\": 0}, {\"agent_name\": \"w1-c\", \"agent_stack\": [\"w1-c\"], \"completion_tokens\": 5, \"data_labels\": [], \"decision\": \"final_answer\", \"error\": null, \"input\": null, \"kind\": \"llm_call\", \"latency_ms\": 0, \"messages_snapshot\": [{\"content\": \"back\\\\slash beta 日本 alpha\", \"role\": \"system\"}, {\"content\": \"café back\\\\slash\\n\\nInput:\\nx q\\\"uote beta 🙂 q\\\"uote weather in Oslo\", \"role\": \"user\"}], \"output\": \"日本 hello q\\\"uote hello alpha café naïve\", \"parent_id\": null, \"prompt_tokens\": 13, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s3\", \"total_tokens\": 18, \"turn\": 1}, {\"agent_name\": \"wf-planner_pool\", \"agent_stack\": [\"wf-planner_pool\"], \"completion_tokens\": 0, \"data_labels\": [], \"decision\": {\"label\": \"w0-b\", \"stage\": 2}, \"error\": null, \"input\": null, \"kind\": \"workflow_step\", \"latency_ms\": 0, \"messages_snapshot\": null, \"output\": null, \"parent_id\": null, \"prompt_tokens\": 0, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s4\", \"total_tokens\": 0, \"turn\": 0}, {\"agent_name\": \"w0-b\", \"agent_stack\": [\"w0-b\"], \"completion_tokens\": 5, \"data_labels\": [], \"decision\": \"final_answer\", \"error\": null, \"input\": null, \"kind\": \"llm_call\", \"latency_ms\": 0, \"messages_snapshot\": [{\"content\": \"alpha 42\", \"role\": \"system\"}, {\"content\": \"日本 back\\\\slash\\n\\nInput:\\n日本 hello q\\\"uote hello alpha café naïve\", \"role\": \"user\"}], \"output\": \"x 日本\", \"parent_id\": null, \"prompt_tokens\": 14, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s5\", \"total_tokens\": 19, \"turn\": 1}], \"user_query\": \"x q\\\"uote beta 🙂 q\\\"uote weather in Oslo\"}"
+      }
+    }
+  }
+}

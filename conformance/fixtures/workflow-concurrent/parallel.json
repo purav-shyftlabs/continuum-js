@@ -1,0 +1,7126 @@
+[
+  {
+    "id": "workflow-concurrent.parallel.0000",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "1"
+      ],
+      "input": "\u2002\u3363p\ud801\udc00\u001c]P\udb91\udd00XP\u2001h7M",
+      "replies": [
+        "out @\n\u2000\u930b"
+      ],
+      "merge": "concatenate",
+      "fail": "fail_fast",
+      "timeout": null,
+      "summary_prompt": "Summarise: \u8b37\u1638\u13a0<",
+      "summary_model": "",
+      "summary_temperature": 0.55,
+      "llm": [
+        {
+          "raise": "merge down"
+        }
+      ],
+      "memory": false,
+      "session_id": null,
+      "trace": true
+    },
+    "expected": {
+      "value": {
+        "content": "## 1\nout @\n\u2000\u930b",
+        "agent_name": "par",
+        "status": "success",
+        "run_id": "run-p",
+        "turn_count": 0,
+        "agents_used": [
+          "1"
+        ],
+        "usage": [
+          3,
+          2,
+          5
+        ],
+        "error": null
+      },
+      "calls": [
+        {
+          "agent": "1",
+          "input": "\u2002\u3363p\ud801\udc00\u001c]P\udb91\udd00XP\u2001h7M",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [],
+      "persisted": 1,
+      "llm": [],
+      "trace": {
+        "run_id": "run-p",
+        "root_agent": "par",
+        "user_query": "\u2002\u3363p\ud801\udc00\u001c]P\udb91\udd00XP\u2001h7M",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "1"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "1",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "par",
+              "1"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "out @\n\u2000\u930b",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\u2002\u3363p\ud801\udc00\u001c]P\udb91\udd00XP\u2001h7M"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 1,
+              "label": "merge"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "llm_call",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": "merge",
+            "rationale": null,
+            "output": "## 1\nout @\n\u2000\u930b",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.parallel.0001",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "2"
+      ],
+      "input": "Q\udb95\udd3b\ubbb3\u2007\u205fP\u001f<\u13a0\u200a",
+      "replies": [
+        null
+      ],
+      "merge": "first_success",
+      "fail": "continue",
+      "timeout": 300,
+      "summary_prompt": "Summarise: \ucb4f",
+      "summary_model": "",
+      "summary_temperature": 0.55,
+      "llm": [
+        {
+          "raise": "merge down"
+        }
+      ],
+      "memory": false,
+      "session_id": "",
+      "trace": true
+    },
+    "expected": {
+      "value": {
+        "content": null,
+        "agent_name": "par",
+        "status": "success",
+        "run_id": "run-p",
+        "turn_count": 0,
+        "agents_used": [
+          "2"
+        ],
+        "usage": [
+          3,
+          2,
+          5
+        ],
+        "error": null
+      },
+      "calls": [
+        {
+          "agent": "2",
+          "input": "Q\udb95\udd3b\ubbb3\u2007\u205fP\u001f<\u13a0\u200a",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [],
+      "persisted": 1,
+      "llm": [],
+      "trace": {
+        "run_id": "run-p",
+        "root_agent": "par",
+        "user_query": "Q\udb95\udd3b\ubbb3\u2007\u205fP\u001f<\u13a0\u200a",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "2"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "2",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "par",
+              "2"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "Q\udb95\udd3b\ubbb3\u2007\u205fP\u001f<\u13a0\u200a"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 1,
+              "label": "merge"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "llm_call",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": "merge",
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.parallel.0002",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "10",
+        "\u00e9",
+        "2",
+        "web"
+      ],
+      "input": "x\ud800\udf97\u000b\u202f9\u65fb\u01c5.",
+      "replies": [
+        "",
+        null,
+        null,
+        "out \udb8c\ude9b4\udbd2\udff7\fU\u2114\u2028"
+      ],
+      "merge": "concatenate",
+      "fail": "fail_fast",
+      "timeout": 300,
+      "summary_prompt": null,
+      "summary_model": "sum-model",
+      "summary_temperature": 0.3,
+      "llm": [
+        null
+      ],
+      "memory": true,
+      "session_id": "sess-1",
+      "trace": true
+    },
+    "expected": {
+      "value": {
+        "content": "## 10\n\n\n## \u00e9\nNone\n\n## 2\nNone\n\n## web\nout \udb8c\ude9b4\udbd2\udff7\fU\u2114\u2028",
+        "agent_name": "par",
+        "status": "success",
+        "run_id": "run-p",
+        "turn_count": 0,
+        "agents_used": [
+          "10",
+          "\u00e9",
+          "2",
+          "web"
+        ],
+        "usage": [
+          12,
+          8,
+          20
+        ],
+        "error": null
+      },
+      "calls": [
+        {
+          "agent": "10",
+          "input": "x\ud800\udf97\u000b\u202f9\u65fb\u01c5.",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "\u00e9",
+          "input": "x\ud800\udf97\u000b\u202f9\u65fb\u01c5.",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "2",
+          "input": "x\ud800\udf97\u000b\u202f9\u65fb\u01c5.",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "web",
+          "input": "x\ud800\udf97\u000b\u202f9\u65fb\u01c5.",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [
+        [
+          "sess-1",
+          "x\ud800\udf97\u000b\u202f9\u65fb\u01c5.",
+          "## 10\n\n\n## \u00e9\nNone\n\n## 2\nNone\n\n## web\nout \udb8c\ude9b4\udbd2\udff7\fU\u2114\u2028",
+          "mem"
+        ]
+      ],
+      "persisted": 1,
+      "llm": [],
+      "trace": {
+        "run_id": "run-p",
+        "root_agent": "par",
+        "user_query": "x\ud800\udf97\u000b\u202f9\u65fb\u01c5.",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "10"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "10",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "par",
+              "10"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "x\ud800\udf97\u000b\u202f9\u65fb\u01c5."
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 1,
+              "label": "\u00e9"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "llm_call",
+            "agent_name": "\u00e9",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "par",
+              "\u00e9"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "x\ud800\udf97\u000b\u202f9\u65fb\u01c5."
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s5",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 2,
+              "label": "2"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s6",
+            "kind": "llm_call",
+            "agent_name": "2",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "par",
+              "2"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "x\ud800\udf97\u000b\u202f9\u65fb\u01c5."
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s7",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 3,
+              "label": "web"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s8",
+            "kind": "llm_call",
+            "agent_name": "web",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "par",
+              "web"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "out \udb8c\ude9b4\udbd2\udff7\fU\u2114\u2028",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "x\ud800\udf97\u000b\u202f9\u65fb\u01c5."
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s9",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 4,
+              "label": "merge"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s10",
+            "kind": "llm_call",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": "merge",
+            "rationale": null,
+            "output": "## 10\n\n\n## \u00e9\nNone\n\n## 2\nNone\n\n## web\nout \udb8c\ude9b4\udbd2\udff7\fU\u2114\u2028",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.parallel.0003",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "b-2"
+      ],
+      "input": ",;n",
+      "replies": [
+        {
+          "sleep": 0.4,
+          "reply": "late"
+        }
+      ],
+      "merge": "llm_summarize",
+      "fail": "require_all",
+      "timeout": 0.05,
+      "summary_prompt": null,
+      "summary_model": "sum-model",
+      "summary_temperature": 0.55,
+      "llm": [
+        "merged \u03a3"
+      ],
+      "memory": true,
+      "session_id": null,
+      "trace": true
+    },
+    "expected": {
+      "error": {
+        "error": "ParallelWorkflowError",
+        "message": "[ORCHESTRATOR_ERROR] Some agents failed: ['b-2'] | Context: run_id=run-p, workflow_type=parallel, failed_agents=['b-2']"
+      },
+      "calls": [
+        {
+          "agent": "b-2",
+          "input": ",;n",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [],
+      "persisted": 0,
+      "llm": [],
+      "trace": {
+        "run_id": "run-p",
+        "root_agent": "par",
+        "user_query": ",;n",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "b-2"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.parallel.0004",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "1",
+        "10"
+      ],
+      "input": "",
+      "replies": [
+        {
+          "raise": "v\u27c9K\u0364\u0149\u2008"
+        },
+        {
+          "raise": "\r\u4e2dK"
+        }
+      ],
+      "merge": "llm_summarize",
+      "fail": "fail_fast",
+      "timeout": null,
+      "summary_prompt": "",
+      "summary_model": "sum-model",
+      "summary_temperature": 0.55,
+      "llm": [
+        {
+          "raise": "merge down"
+        }
+      ],
+      "memory": false,
+      "session_id": "",
+      "trace": true
+    },
+    "expected": {
+      "error": {
+        "error": "ParallelWorkflowError",
+        "message": "[ORCHESTRATOR_ERROR] All agents failed | Context: run_id=run-p, workflow_type=parallel, failed_agents=['1', '10']"
+      },
+      "calls": [
+        {
+          "agent": "1",
+          "input": "",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "10",
+          "input": "",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [],
+      "persisted": 0,
+      "llm": [],
+      "trace": {
+        "run_id": "run-p",
+        "root_agent": "par",
+        "user_query": "",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "1"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 1,
+              "label": "10"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.parallel.0005",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "db",
+        "\u00e9",
+        "1",
+        "1"
+      ],
+      "input": "\ueaee\udbbf\udff9\u9726\ue222\ud848\uddc3An",
+      "replies": [
+        null,
+        "",
+        "\u4f02\r",
+        null
+      ],
+      "merge": "structured",
+      "fail": "continue",
+      "timeout": 300,
+      "summary_prompt": null,
+      "summary_model": "sum-model",
+      "summary_temperature": 0.55,
+      "llm": [
+        null
+      ],
+      "memory": true,
+      "session_id": "sess-1",
+      "trace": true
+    },
+    "expected": {
+      "value": {
+        "content": "{\n  \"db\": null,\n  \"\\u00e9\": \"\",\n  \"1\": null\n}",
+        "agent_name": "par",
+        "status": "success",
+        "run_id": "run-p",
+        "turn_count": 0,
+        "agents_used": [
+          "db",
+          "\u00e9",
+          "1"
+        ],
+        "usage": [
+          9,
+          6,
+          15
+        ],
+        "error": null
+      },
+      "calls": [
+        {
+          "agent": "db",
+          "input": "\ueaee\udbbf\udff9\u9726\ue222\ud848\uddc3An",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "\u00e9",
+          "input": "\ueaee\udbbf\udff9\u9726\ue222\ud848\uddc3An",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "1",
+          "input": "\ueaee\udbbf\udff9\u9726\ue222\ud848\uddc3An",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "1",
+          "input": "\ueaee\udbbf\udff9\u9726\ue222\ud848\uddc3An",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [
+        [
+          "sess-1",
+          "\ueaee\udbbf\udff9\u9726\ue222\ud848\uddc3An",
+          "{\n  \"db\": null,\n  \"\\u00e9\": \"\",\n  \"1\": null\n}",
+          "mem"
+        ]
+      ],
+      "persisted": 1,
+      "llm": [],
+      "trace": {
+        "run_id": "run-p",
+        "root_agent": "par",
+        "user_query": "\ueaee\udbbf\udff9\u9726\ue222\ud848\uddc3An",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "db"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "db",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "par",
+              "db"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\ueaee\udbbf\udff9\u9726\ue222\ud848\uddc3An"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 1,
+              "label": "\u00e9"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "llm_call",
+            "agent_name": "\u00e9",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "par",
+              "\u00e9"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\ueaee\udbbf\udff9\u9726\ue222\ud848\uddc3An"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s5",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 2,
+              "label": "1"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s6",
+            "kind": "llm_call",
+            "agent_name": "1",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "par",
+              "1"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "\u4f02\r",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\ueaee\udbbf\udff9\u9726\ue222\ud848\uddc3An"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s7",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 3,
+              "label": "1"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s8",
+            "kind": "llm_call",
+            "agent_name": "1",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "par",
+              "1"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\ueaee\udbbf\udff9\u9726\ue222\ud848\uddc3An"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s9",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 4,
+              "label": "merge"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s10",
+            "kind": "llm_call",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": "merge",
+            "rationale": null,
+            "output": "{\n  \"db\": null,\n  \"\\u00e9\": \"\",\n  \"1\": null\n}",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.parallel.0006",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "b-2",
+        "c_3",
+        "\u00e9"
+      ],
+      "input": "\udbc4\udf4e\u2004",
+      "replies": [
+        "out \uff7f\udbd6\udd34m=+.K\n\udbd8\udf45T{m\u0085\\\ud801\udc00\u1680",
+        "out \u3c19\u0000\u00df\u001dJK\uffff",
+        ""
+      ],
+      "merge": "structured",
+      "fail": "continue",
+      "timeout": 300,
+      "summary_prompt": "Summarise: \u200b\u2028\ue000q",
+      "summary_model": "sum-model",
+      "summary_temperature": 0.3,
+      "llm": [
+        "merged "
+      ],
+      "memory": true,
+      "session_id": "",
+      "trace": true
+    },
+    "expected": {
+      "value": {
+        "content": "{\n  \"b-2\": \"out \\uff7f\\udbd6\\udd34m=+.K\\n\\udbd8\\udf45T{m\\u0085\\\\\\ud801\\udc00\\u1680\",\n  \"c_3\": \"out \\u3c19\\u0000\\u00df\\u001dJK\\uffff\",\n  \"\\u00e9\": \"\"\n}",
+        "agent_name": "par",
+        "status": "success",
+        "run_id": "run-p",
+        "turn_count": 0,
+        "agents_used": [
+          "b-2",
+          "c_3",
+          "\u00e9"
+        ],
+        "usage": [
+          9,
+          6,
+          15
+        ],
+        "error": null
+      },
+      "calls": [
+        {
+          "agent": "b-2",
+          "input": "\udbc4\udf4e\u2004",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "c_3",
+          "input": "\udbc4\udf4e\u2004",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "\u00e9",
+          "input": "\udbc4\udf4e\u2004",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [],
+      "persisted": 1,
+      "llm": [],
+      "trace": {
+        "run_id": "run-p",
+        "root_agent": "par",
+        "user_query": "\udbc4\udf4e\u2004",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "b-2"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "b-2",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "par",
+              "b-2"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "out \uff7f\udbd6\udd34m=+.K\n\udbd8\udf45T{m\u0085\\\ud801\udc00\u1680",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\udbc4\udf4e\u2004"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 1,
+              "label": "c_3"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "llm_call",
+            "agent_name": "c_3",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "par",
+              "c_3"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "out \u3c19\u0000\u00df\u001dJK\uffff",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\udbc4\udf4e\u2004"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s5",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 2,
+              "label": "\u00e9"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s6",
+            "kind": "llm_call",
+            "agent_name": "\u00e9",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "par",
+              "\u00e9"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\udbc4\udf4e\u2004"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s7",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 3,
+              "label": "merge"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s8",
+            "kind": "llm_call",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": "merge",
+            "rationale": null,
+            "output": "{\n  \"b-2\": \"out \\uff7f\\udbd6\\udd34m=+.K\\n\\udbd8\\udf45T{m\\u0085\\\\\\ud801\\udc00\\u1680\",\n  \"c_3\": \"out \\u3c19\\u0000\\u00df\\u001dJK\\uffff\",\n  \"\\u00e9\": \"\"\n}",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.parallel.0007",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "10"
+      ],
+      "input": "\u76ea\"[\udbf1\udccbA\u01c5\ubb88\u001b(",
+      "replies": [
+        ")\ud83d\udf58\u1d63\u007f)\udb8e\udc93h"
+      ],
+      "merge": "concatenate",
+      "fail": "require_all",
+      "timeout": 0.05,
+      "summary_prompt": null,
+      "summary_model": null,
+      "summary_temperature": 0.3,
+      "llm": [
+        {
+          "raise": "merge down"
+        }
+      ],
+      "memory": false,
+      "session_id": "",
+      "trace": true
+    },
+    "expected": {
+      "value": {
+        "content": "## 10\n)\ud83d\udf58\u1d63\u007f)\udb8e\udc93h",
+        "agent_name": "par",
+        "status": "success",
+        "run_id": "run-p",
+        "turn_count": 0,
+        "agents_used": [
+          "10"
+        ],
+        "usage": [
+          3,
+          2,
+          5
+        ],
+        "error": null
+      },
+      "calls": [
+        {
+          "agent": "10",
+          "input": "\u76ea\"[\udbf1\udccbA\u01c5\ubb88\u001b(",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [],
+      "persisted": 1,
+      "llm": [],
+      "trace": {
+        "run_id": "run-p",
+        "root_agent": "par",
+        "user_query": "\u76ea\"[\udbf1\udccbA\u01c5\ubb88\u001b(",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "10"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "10",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "par",
+              "10"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": ")\ud83d\udf58\u1d63\u007f)\udb8e\udc93h",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\u76ea\"[\udbf1\udccbA\u01c5\ubb88\u001b("
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 1,
+              "label": "merge"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "llm_call",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": "merge",
+            "rationale": null,
+            "output": "## 10\n)\ud83d\udf58\u1d63\u007f)\udb8e\udc93h",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.parallel.0008",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "10",
+        "db",
+        "2",
+        "b-2"
+      ],
+      "input": "\udb98\udc30",
+      "replies": [
+        null,
+        null,
+        null,
+        "out \udbff\udfff\ud860\udd71(\udb96\udc19X<\uc1d8e\u3c24V\u0085\u00ad\u00ad7G\ud863\udfda3\u00ad"
+      ],
+      "merge": "concatenate",
+      "fail": "continue",
+      "timeout": 300,
+      "summary_prompt": "",
+      "summary_model": "",
+      "summary_temperature": 0.55,
+      "llm": [
+        ""
+      ],
+      "memory": false,
+      "session_id": "sess-1",
+      "trace": true
+    },
+    "expected": {
+      "value": {
+        "content": "## 10\nNone\n\n## db\nNone\n\n## 2\nNone\n\n## b-2\nout \udbff\udfff\ud860\udd71(\udb96\udc19X<\uc1d8e\u3c24V\u0085\u00ad\u00ad7G\ud863\udfda3\u00ad",
+        "agent_name": "par",
+        "status": "success",
+        "run_id": "run-p",
+        "turn_count": 0,
+        "agents_used": [
+          "10",
+          "db",
+          "2",
+          "b-2"
+        ],
+        "usage": [
+          12,
+          8,
+          20
+        ],
+        "error": null
+      },
+      "calls": [
+        {
+          "agent": "10",
+          "input": "\udb98\udc30",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "db",
+          "input": "\udb98\udc30",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "2",
+          "input": "\udb98\udc30",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "b-2",
+          "input": "\udb98\udc30",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [
+        [
+          "sess-1",
+          "\udb98\udc30",
+          "## 10\nNone\n\n## db\nNone\n\n## 2\nNone\n\n## b-2\nout \udbff\udfff\ud860\udd71(\udb96\udc19X<\uc1d8e\u3c24V\u0085\u00ad\u00ad7G\ud863\udfda3\u00ad",
+          null
+        ]
+      ],
+      "persisted": 1,
+      "llm": [],
+      "trace": {
+        "run_id": "run-p",
+        "root_agent": "par",
+        "user_query": "\udb98\udc30",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "10"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "10",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "par",
+              "10"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\udb98\udc30"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 1,
+              "label": "db"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "llm_call",
+            "agent_name": "db",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "par",
+              "db"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\udb98\udc30"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s5",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 2,
+              "label": "2"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s6",
+            "kind": "llm_call",
+            "agent_name": "2",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "par",
+              "2"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\udb98\udc30"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s7",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 3,
+              "label": "b-2"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s8",
+            "kind": "llm_call",
+            "agent_name": "b-2",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "par",
+              "b-2"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "out \udbff\udfff\ud860\udd71(\udb96\udc19X<\uc1d8e\u3c24V\u0085\u00ad\u00ad7G\ud863\udfda3\u00ad",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\udb98\udc30"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s9",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 4,
+              "label": "merge"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s10",
+            "kind": "llm_call",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": "merge",
+            "rationale": null,
+            "output": "## 10\nNone\n\n## db\nNone\n\n## 2\nNone\n\n## b-2\nout \udbff\udfff\ud860\udd71(\udb96\udc19X<\uc1d8e\u3c24V\u0085\u00ad\u00ad7G\ud863\udfda3\u00ad",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.parallel.0009",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "b-2",
+        "db",
+        "c_3"
+      ],
+      "input": "\udbc7\udcaa\u4e2dA\u3fdf\u2028\u00c5 miKv\r\u3000",
+      "replies": [
+        {
+          "raise": "sf\t\"*"
+        },
+        null,
+        "\u30bc\u00a0\u2007\u8ebe|"
+      ],
+      "merge": "first_success",
+      "fail": "require_all",
+      "timeout": 300,
+      "summary_prompt": "Summarise: \u8058",
+      "summary_model": "",
+      "summary_temperature": 0.3,
+      "llm": [
+        null
+      ],
+      "memory": false,
+      "session_id": null,
+      "trace": false
+    },
+    "expected": {
+      "error": {
+        "error": "ParallelWorkflowError",
+        "message": "[ORCHESTRATOR_ERROR] Some agents failed: ['b-2'] | Context: run_id=run-p, workflow_type=parallel, failed_agents=['b-2']"
+      },
+      "calls": [
+        {
+          "agent": "b-2",
+          "input": "\udbc7\udcaa\u4e2dA\u3fdf\u2028\u00c5 miKv\r\u3000",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "db",
+          "input": "\udbc7\udcaa\u4e2dA\u3fdf\u2028\u00c5 miKv\r\u3000",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "c_3",
+          "input": "\udbc7\udcaa\u4e2dA\u3fdf\u2028\u00c5 miKv\r\u3000",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [],
+      "persisted": 0,
+      "llm": [],
+      "trace": null,
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.parallel.0010",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "web"
+      ],
+      "input": "\u2007\u03c2\udbb3\udde0Ov3\u00a0\n\f\f\ue5bb\ud86b\ude48u",
+      "replies": [
+        ""
+      ],
+      "merge": "llm_summarize",
+      "fail": "require_all",
+      "timeout": 300,
+      "summary_prompt": "Summarise: \u1e9d\udbb8\udfa5\ud83d\ude00",
+      "summary_model": null,
+      "summary_temperature": 0.3,
+      "llm": [
+        ""
+      ],
+      "memory": false,
+      "session_id": "",
+      "trace": true
+    },
+    "expected": {
+      "value": {
+        "content": "",
+        "agent_name": "par",
+        "status": "success",
+        "run_id": "run-p",
+        "turn_count": 0,
+        "agents_used": [
+          "web"
+        ],
+        "usage": [
+          3,
+          2,
+          5
+        ],
+        "error": null
+      },
+      "calls": [
+        {
+          "agent": "web",
+          "input": "\u2007\u03c2\udbb3\udde0Ov3\u00a0\n\f\f\ue5bb\ud86b\ude48u",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [],
+      "persisted": 1,
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "### web\n\n\nSummarise: \u1e9d\udbb8\udfa5\ud83d\ude00"
+            }
+          ],
+          "model": "par-model",
+          "temperature": 0.3,
+          "max_tokens": 4096,
+          "auto_session": true
+        }
+      ],
+      "trace": {
+        "run_id": "run-p",
+        "root_agent": "par",
+        "user_query": "\u2007\u03c2\udbb3\udde0Ov3\u00a0\n\f\f\ue5bb\ud86b\ude48u",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "web"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "web",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "par",
+              "web"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\u2007\u03c2\udbb3\udde0Ov3\u00a0\n\f\f\ue5bb\ud86b\ude48u"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 1,
+              "label": "merge"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "llm_call",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": "merge",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.parallel.0011",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "10"
+      ],
+      "input": "\u9256\u6d13\u695c\u2f0e\\\ud862\udc31\u50cd\u2028\f\u205f,\uee8e",
+      "replies": [
+        "\u2000\u000b"
+      ],
+      "merge": "concatenate",
+      "fail": "require_all",
+      "timeout": null,
+      "summary_prompt": "",
+      "summary_model": null,
+      "summary_temperature": 0.55,
+      "llm": [
+        null
+      ],
+      "memory": false,
+      "session_id": "",
+      "trace": true
+    },
+    "expected": {
+      "value": {
+        "content": "## 10\n\u2000\u000b",
+        "agent_name": "par",
+        "status": "success",
+        "run_id": "run-p",
+        "turn_count": 0,
+        "agents_used": [
+          "10"
+        ],
+        "usage": [
+          3,
+          2,
+          5
+        ],
+        "error": null
+      },
+      "calls": [
+        {
+          "agent": "10",
+          "input": "\u9256\u6d13\u695c\u2f0e\\\ud862\udc31\u50cd\u2028\f\u205f,\uee8e",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [],
+      "persisted": 1,
+      "llm": [],
+      "trace": {
+        "run_id": "run-p",
+        "root_agent": "par",
+        "user_query": "\u9256\u6d13\u695c\u2f0e\\\ud862\udc31\u50cd\u2028\f\u205f,\uee8e",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "10"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "10",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "par",
+              "10"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "\u2000\u000b",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\u9256\u6d13\u695c\u2f0e\\\ud862\udc31\u50cd\u2028\f\u205f,\uee8e"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 1,
+              "label": "merge"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "llm_call",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": "merge",
+            "rationale": null,
+            "output": "## 10\n\u2000\u000b",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.parallel.0012",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "10",
+        "1"
+      ],
+      "input": "\u74eby\u95a5:7 \ud83c\udccc\f",
+      "replies": [
+        null,
+        {
+          "sleep": 0.4,
+          "reply": "late"
+        }
+      ],
+      "merge": "first_success",
+      "fail": "require_all",
+      "timeout": 0.05,
+      "summary_prompt": "Summarise: \ud82c\udc09K\\",
+      "summary_model": null,
+      "summary_temperature": 0.55,
+      "llm": [
+        null
+      ],
+      "memory": false,
+      "session_id": "sess-1",
+      "trace": true
+    },
+    "expected": {
+      "error": {
+        "error": "ParallelWorkflowError",
+        "message": "[ORCHESTRATOR_ERROR] Some agents failed: ['1'] | Context: run_id=run-p, workflow_type=parallel, failed_agents=['1']"
+      },
+      "calls": [
+        {
+          "agent": "10",
+          "input": "\u74eby\u95a5:7 \ud83c\udccc\f",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "1",
+          "input": "\u74eby\u95a5:7 \ud83c\udccc\f",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [],
+      "persisted": 0,
+      "llm": [],
+      "trace": {
+        "run_id": "run-p",
+        "root_agent": "par",
+        "user_query": "\u74eby\u95a5:7 \ud83c\udccc\f",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "10"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "10",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "par",
+              "10"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\u74eby\u95a5:7 \ud83c\udccc\f"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 1,
+              "label": "1"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.parallel.0013",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "c_3",
+        "db",
+        "10",
+        "web"
+      ],
+      "input": "\u5e8d\u2029\uc03b\u200a\u205fP\udbc9\udc35\u001e\udb40\udc01%H\ud881\udd19m",
+      "replies": [
+        "",
+        {
+          "raise": "\uad0al\u205f\u001dq\u205f"
+        },
+        {
+          "sleep": 0.4,
+          "reply": "late"
+        },
+        {
+          "sleep": 0.4,
+          "reply": "late"
+        }
+      ],
+      "merge": "concatenate",
+      "fail": "require_all",
+      "timeout": 0.05,
+      "summary_prompt": null,
+      "summary_model": "sum-model",
+      "summary_temperature": 0.3,
+      "llm": [
+        {
+          "raise": "merge down"
+        }
+      ],
+      "memory": false,
+      "session_id": "sess-1",
+      "trace": false
+    },
+    "expected": {
+      "error": {
+        "error": "ParallelWorkflowError",
+        "message": "[ORCHESTRATOR_ERROR] Some agents failed: ['db', '10', 'web'] | Context: run_id=run-p, workflow_type=parallel, failed_agents=['db', '10', 'web']"
+      },
+      "calls": [
+        {
+          "agent": "c_3",
+          "input": "\u5e8d\u2029\uc03b\u200a\u205fP\udbc9\udc35\u001e\udb40\udc01%H\ud881\udd19m",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "db",
+          "input": "\u5e8d\u2029\uc03b\u200a\u205fP\udbc9\udc35\u001e\udb40\udc01%H\ud881\udd19m",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "10",
+          "input": "\u5e8d\u2029\uc03b\u200a\u205fP\udbc9\udc35\u001e\udb40\udc01%H\ud881\udd19m",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "web",
+          "input": "\u5e8d\u2029\uc03b\u200a\u205fP\udbc9\udc35\u001e\udb40\udc01%H\ud881\udd19m",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [],
+      "persisted": 0,
+      "llm": [],
+      "trace": null,
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.parallel.0014",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "a"
+      ],
+      "input": "\u2001r\udbf6\udf37\u1e9e9\udbb9\ude32T2)",
+      "replies": [
+        ""
+      ],
+      "merge": "concatenate",
+      "fail": "fail_fast",
+      "timeout": 300,
+      "summary_prompt": null,
+      "summary_model": null,
+      "summary_temperature": null,
+      "llm": [
+        ""
+      ],
+      "memory": false,
+      "session_id": "sess-1",
+      "trace": false
+    },
+    "expected": {
+      "value": {
+        "content": "## a\n",
+        "agent_name": "par",
+        "status": "success",
+        "run_id": "run-p",
+        "turn_count": 0,
+        "agents_used": [
+          "a"
+        ],
+        "usage": [
+          3,
+          2,
+          5
+        ],
+        "error": null
+      },
+      "calls": [
+        {
+          "agent": "a",
+          "input": "\u2001r\udbf6\udf37\u1e9e9\udbb9\ude32T2)",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [
+        [
+          "sess-1",
+          "\u2001r\udbf6\udf37\u1e9e9\udbb9\ude32T2)",
+          "## a\n",
+          null
+        ]
+      ],
+      "persisted": 0,
+      "llm": [],
+      "trace": null,
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.parallel.0015",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "web",
+        "2",
+        "db"
+      ],
+      "input": "",
+      "replies": [
+        {
+          "sleep": 0.4,
+          "reply": "late"
+        },
+        "",
+        null
+      ],
+      "merge": "first_success",
+      "fail": "continue",
+      "timeout": 0.05,
+      "summary_prompt": "Summarise: \",5$",
+      "summary_model": "",
+      "summary_temperature": null,
+      "llm": [
+        "merged "
+      ],
+      "memory": true,
+      "session_id": null,
+      "trace": true
+    },
+    "expected": {
+      "value": {
+        "content": "",
+        "agent_name": "par",
+        "status": "success",
+        "run_id": "run-p",
+        "turn_count": 0,
+        "agents_used": [
+          "2",
+          "db"
+        ],
+        "usage": [
+          6,
+          4,
+          10
+        ],
+        "error": null
+      },
+      "calls": [
+        {
+          "agent": "web",
+          "input": "",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "2",
+          "input": "",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "db",
+          "input": "",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [],
+      "persisted": 1,
+      "llm": [],
+      "trace": {
+        "run_id": "run-p",
+        "root_agent": "par",
+        "user_query": "",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "web"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 1,
+              "label": "2"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "llm_call",
+            "agent_name": "2",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "par",
+              "2"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": ""
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 2,
+              "label": "db"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s5",
+            "kind": "llm_call",
+            "agent_name": "db",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "par",
+              "db"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": ""
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s6",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 3,
+              "label": "merge"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s7",
+            "kind": "llm_call",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": "merge",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.parallel.0016",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "\u6570\u636e",
+        "\u6570\u636e",
+        "b-2",
+        "1"
+      ],
+      "input": "\ud556\u2029\u200a",
+      "replies": [
+        "",
+        {
+          "raise": ";\n"
+        },
+        "\u1561,\u2007\u2006E",
+        {
+          "raise": "#1\u00003\ud55a"
+        }
+      ],
+      "merge": "structured",
+      "fail": "continue",
+      "timeout": 300,
+      "summary_prompt": "",
+      "summary_model": null,
+      "summary_temperature": 0.55,
+      "llm": [
+        {
+          "raise": "merge down"
+        }
+      ],
+      "memory": true,
+      "session_id": null,
+      "trace": false
+    },
+    "expected": {
+      "value": {
+        "content": "{\n  \"b-2\": \"\\u1561,\\u2007\\u2006E\"\n}",
+        "agent_name": "par",
+        "status": "success",
+        "run_id": "run-p",
+        "turn_count": 0,
+        "agents_used": [
+          "b-2"
+        ],
+        "usage": [
+          3,
+          2,
+          5
+        ],
+        "error": null
+      },
+      "calls": [
+        {
+          "agent": "\u6570\u636e",
+          "input": "\ud556\u2029\u200a",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "\u6570\u636e",
+          "input": "\ud556\u2029\u200a",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "b-2",
+          "input": "\ud556\u2029\u200a",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "1",
+          "input": "\ud556\u2029\u200a",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [],
+      "persisted": 0,
+      "llm": [],
+      "trace": null,
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.parallel.0017",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "\u6570\u636e",
+        "\u00e9",
+        "\u00e9"
+      ],
+      "input": ">",
+      "replies": [
+        {
+          "sleep": 0.4,
+          "reply": "late"
+        },
+        {
+          "sleep": 0.4,
+          "reply": "late"
+        },
+        {
+          "sleep": 0.4,
+          "reply": "late"
+        }
+      ],
+      "merge": "llm_summarize",
+      "fail": "fail_fast",
+      "timeout": 0.05,
+      "summary_prompt": null,
+      "summary_model": "sum-model",
+      "summary_temperature": null,
+      "llm": [
+        ""
+      ],
+      "memory": false,
+      "session_id": "sess-1",
+      "trace": true
+    },
+    "expected": {
+      "error": {
+        "error": "ParallelWorkflowError",
+        "message": "[ORCHESTRATOR_ERROR] All agents failed | Context: run_id=run-p, workflow_type=parallel, failed_agents=['\u6570\u636e', '\u00e9']"
+      },
+      "calls": [
+        {
+          "agent": "\u6570\u636e",
+          "input": ">",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "\u00e9",
+          "input": ">",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "\u00e9",
+          "input": ">",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [],
+      "persisted": 0,
+      "llm": [],
+      "trace": {
+        "run_id": "run-p",
+        "root_agent": "par",
+        "user_query": ">",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "\u6570\u636e"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 1,
+              "label": "\u00e9"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 2,
+              "label": "\u00e9"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.parallel.0018",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "db"
+      ],
+      "input": "",
+      "replies": [
+        {
+          "sleep": 0.4,
+          "reply": "late"
+        }
+      ],
+      "merge": "structured",
+      "fail": "require_all",
+      "timeout": 0.05,
+      "summary_prompt": "Summarise: \u8c388\u6164\ue27ec",
+      "summary_model": "",
+      "summary_temperature": 0.55,
+      "llm": [
+        null
+      ],
+      "memory": false,
+      "session_id": null,
+      "trace": false
+    },
+    "expected": {
+      "error": {
+        "error": "ParallelWorkflowError",
+        "message": "[ORCHESTRATOR_ERROR] Some agents failed: ['db'] | Context: run_id=run-p, workflow_type=parallel, failed_agents=['db']"
+      },
+      "calls": [
+        {
+          "agent": "db",
+          "input": "",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [],
+      "persisted": 0,
+      "llm": [],
+      "trace": null,
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.parallel.0019",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "c_3"
+      ],
+      "input": "\u8374\u0ba3&\u2a26\u2004!\ud3a5",
+      "replies": [
+        null
+      ],
+      "merge": "structured",
+      "fail": "continue",
+      "timeout": 300,
+      "summary_prompt": "Summarise: \ud820\ude7e \u2001\udbe6\udcb0u",
+      "summary_model": "",
+      "summary_temperature": 0.3,
+      "llm": [
+        ""
+      ],
+      "memory": false,
+      "session_id": null,
+      "trace": false
+    },
+    "expected": {
+      "value": {
+        "content": "{\n  \"c_3\": null\n}",
+        "agent_name": "par",
+        "status": "success",
+        "run_id": "run-p",
+        "turn_count": 0,
+        "agents_used": [
+          "c_3"
+        ],
+        "usage": [
+          3,
+          2,
+          5
+        ],
+        "error": null
+      },
+      "calls": [
+        {
+          "agent": "c_3",
+          "input": "\u8374\u0ba3&\u2a26\u2004!\ud3a5",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [],
+      "persisted": 0,
+      "llm": [],
+      "trace": null,
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.parallel.0020",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "2",
+        "web",
+        "2"
+      ],
+      "input": "\u2e41 6\\\ubfbfv&\uffff\u001e\u5f76",
+      "replies": [
+        "out \udb40\udc01\u27dbq\u202f",
+        null,
+        null
+      ],
+      "merge": "concatenate",
+      "fail": "fail_fast",
+      "timeout": null,
+      "summary_prompt": null,
+      "summary_model": "",
+      "summary_temperature": 0.3,
+      "llm": [
+        null
+      ],
+      "memory": false,
+      "session_id": "sess-1",
+      "trace": true
+    },
+    "expected": {
+      "value": {
+        "content": "## 2\nNone\n\n## web\nNone",
+        "agent_name": "par",
+        "status": "success",
+        "run_id": "run-p",
+        "turn_count": 0,
+        "agents_used": [
+          "2",
+          "web"
+        ],
+        "usage": [
+          6,
+          4,
+          10
+        ],
+        "error": null
+      },
+      "calls": [
+        {
+          "agent": "2",
+          "input": "\u2e41 6\\\ubfbfv&\uffff\u001e\u5f76",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "web",
+          "input": "\u2e41 6\\\ubfbfv&\uffff\u001e\u5f76",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "2",
+          "input": "\u2e41 6\\\ubfbfv&\uffff\u001e\u5f76",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [
+        [
+          "sess-1",
+          "\u2e41 6\\\ubfbfv&\uffff\u001e\u5f76",
+          "## 2\nNone\n\n## web\nNone",
+          null
+        ]
+      ],
+      "persisted": 1,
+      "llm": [],
+      "trace": {
+        "run_id": "run-p",
+        "root_agent": "par",
+        "user_query": "\u2e41 6\\\ubfbfv&\uffff\u001e\u5f76",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "2"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "2",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "par",
+              "2"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "out \udb40\udc01\u27dbq\u202f",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\u2e41 6\\\ubfbfv&\uffff\u001e\u5f76"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 1,
+              "label": "web"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "llm_call",
+            "agent_name": "web",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "par",
+              "web"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\u2e41 6\\\ubfbfv&\uffff\u001e\u5f76"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s5",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 2,
+              "label": "2"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s6",
+            "kind": "llm_call",
+            "agent_name": "2",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "par",
+              "2"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\u2e41 6\\\ubfbfv&\uffff\u001e\u5f76"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s7",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 3,
+              "label": "merge"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s8",
+            "kind": "llm_call",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": "merge",
+            "rationale": null,
+            "output": "## 2\nNone\n\n## web\nNone",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.parallel.0021",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "c_3",
+        "\u00e9",
+        "10",
+        "\u00e9"
+      ],
+      "input": "\ud856\udc6c\uffff\ub7b2\udbeb\udc0a\u774e\u8b93$",
+      "replies": [
+        "",
+        "q$",
+        {
+          "raise": ""
+        },
+        ""
+      ],
+      "merge": "structured",
+      "fail": "fail_fast",
+      "timeout": 300,
+      "summary_prompt": null,
+      "summary_model": "sum-model",
+      "summary_temperature": null,
+      "llm": [
+        "merged \u2007\u0130"
+      ],
+      "memory": false,
+      "session_id": null,
+      "trace": true
+    },
+    "expected": {
+      "value": {
+        "content": "{\n  \"c_3\": \"\",\n  \"\\u00e9\": \"\"\n}",
+        "agent_name": "par",
+        "status": "success",
+        "run_id": "run-p",
+        "turn_count": 0,
+        "agents_used": [
+          "c_3",
+          "\u00e9"
+        ],
+        "usage": [
+          6,
+          4,
+          10
+        ],
+        "error": null
+      },
+      "calls": [
+        {
+          "agent": "c_3",
+          "input": "\ud856\udc6c\uffff\ub7b2\udbeb\udc0a\u774e\u8b93$",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "\u00e9",
+          "input": "\ud856\udc6c\uffff\ub7b2\udbeb\udc0a\u774e\u8b93$",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "10",
+          "input": "\ud856\udc6c\uffff\ub7b2\udbeb\udc0a\u774e\u8b93$",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "\u00e9",
+          "input": "\ud856\udc6c\uffff\ub7b2\udbeb\udc0a\u774e\u8b93$",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [],
+      "persisted": 1,
+      "llm": [],
+      "trace": {
+        "run_id": "run-p",
+        "root_agent": "par",
+        "user_query": "\ud856\udc6c\uffff\ub7b2\udbeb\udc0a\u774e\u8b93$",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "c_3"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "c_3",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "par",
+              "c_3"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\ud856\udc6c\uffff\ub7b2\udbeb\udc0a\u774e\u8b93$"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 1,
+              "label": "\u00e9"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "llm_call",
+            "agent_name": "\u00e9",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "par",
+              "\u00e9"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "q$",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\ud856\udc6c\uffff\ub7b2\udbeb\udc0a\u774e\u8b93$"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s5",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 2,
+              "label": "10"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s6",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 3,
+              "label": "\u00e9"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s7",
+            "kind": "llm_call",
+            "agent_name": "\u00e9",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "par",
+              "\u00e9"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\ud856\udc6c\uffff\ub7b2\udbeb\udc0a\u774e\u8b93$"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s8",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 4,
+              "label": "merge"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s9",
+            "kind": "llm_call",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": "merge",
+            "rationale": null,
+            "output": "{\n  \"c_3\": \"\",\n  \"\\u00e9\": \"\"\n}",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.parallel.0022",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "c_3",
+        "web",
+        "web",
+        "db"
+      ],
+      "input": "",
+      "replies": [
+        "out \u2007S(\u00dfA\u0007",
+        "",
+        {
+          "raise": "\u00a0\u00df3\udba0\udc4c"
+        },
+        ""
+      ],
+      "merge": "concatenate",
+      "fail": "continue",
+      "timeout": 300,
+      "summary_prompt": null,
+      "summary_model": "sum-model",
+      "summary_temperature": 0.55,
+      "llm": [
+        ""
+      ],
+      "memory": true,
+      "session_id": null,
+      "trace": false
+    },
+    "expected": {
+      "value": {
+        "content": "## c_3\nout \u2007S(\u00dfA\u0007\n\n## db\n",
+        "agent_name": "par",
+        "status": "success",
+        "run_id": "run-p",
+        "turn_count": 0,
+        "agents_used": [
+          "c_3",
+          "db"
+        ],
+        "usage": [
+          6,
+          4,
+          10
+        ],
+        "error": null
+      },
+      "calls": [
+        {
+          "agent": "c_3",
+          "input": "",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "web",
+          "input": "",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "web",
+          "input": "",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "db",
+          "input": "",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [],
+      "persisted": 0,
+      "llm": [],
+      "trace": null,
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.parallel.0023",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "web",
+        "a"
+      ],
+      "input": "\ud4ee\u2007V\\ ,|\u9656\ud82c\udec0\uab70e",
+      "replies": [
+        {
+          "raise": "\udbcf\udd8bA\u00a0"
+        },
+        "out \uf9d0+\ud864\udff8xHE\u03a3\u723eg/\ud84c\udf98\udbc5\udc3a\u9a8b1k\ud1d76\u410c/"
+      ],
+      "merge": "concatenate",
+      "fail": "fail_fast",
+      "timeout": 300,
+      "summary_prompt": "",
+      "summary_model": "",
+      "summary_temperature": 0.55,
+      "llm": [
+        "merged U\u0564\raI("
+      ],
+      "memory": false,
+      "session_id": null,
+      "trace": false
+    },
+    "expected": {
+      "value": {
+        "content": "## a\nout \uf9d0+\ud864\udff8xHE\u03a3\u723eg/\ud84c\udf98\udbc5\udc3a\u9a8b1k\ud1d76\u410c/",
+        "agent_name": "par",
+        "status": "success",
+        "run_id": "run-p",
+        "turn_count": 0,
+        "agents_used": [
+          "a"
+        ],
+        "usage": [
+          3,
+          2,
+          5
+        ],
+        "error": null
+      },
+      "calls": [
+        {
+          "agent": "web",
+          "input": "\ud4ee\u2007V\\ ,|\u9656\ud82c\udec0\uab70e",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "a",
+          "input": "\ud4ee\u2007V\\ ,|\u9656\ud82c\udec0\uab70e",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [],
+      "persisted": 0,
+      "llm": [],
+      "trace": null,
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.parallel.0024",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "\u00e9",
+        "a"
+      ],
+      "input": "\u3000\u1fda\u001f\u1680]\u6c50~\udbfe\udc91\ud851\udef8\u5740\t\u03c2\u202f",
+      "replies": [
+        {
+          "sleep": 0.4,
+          "reply": "late"
+        },
+        {
+          "sleep": 0.4,
+          "reply": "late"
+        }
+      ],
+      "merge": "concatenate",
+      "fail": "require_all",
+      "timeout": 0.05,
+      "summary_prompt": null,
+      "summary_model": "sum-model",
+      "summary_temperature": null,
+      "llm": [
+        {
+          "raise": "merge down"
+        }
+      ],
+      "memory": true,
+      "session_id": null,
+      "trace": false
+    },
+    "expected": {
+      "error": {
+        "error": "ParallelWorkflowError",
+        "message": "[ORCHESTRATOR_ERROR] Some agents failed: ['\u00e9', 'a'] | Context: run_id=run-p, workflow_type=parallel, failed_agents=['\u00e9', 'a']"
+      },
+      "calls": [
+        {
+          "agent": "\u00e9",
+          "input": "\u3000\u1fda\u001f\u1680]\u6c50~\udbfe\udc91\ud851\udef8\u5740\t\u03c2\u202f",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "a",
+          "input": "\u3000\u1fda\u001f\u1680]\u6c50~\udbfe\udc91\ud851\udef8\u5740\t\u03c2\u202f",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [],
+      "persisted": 0,
+      "llm": [],
+      "trace": null,
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.parallel.0025",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "a"
+      ],
+      "input": "\u817e\u00e9\udbca\ude23",
+      "replies": [
+        ""
+      ],
+      "merge": "first_success",
+      "fail": "require_all",
+      "timeout": 300,
+      "summary_prompt": null,
+      "summary_model": "sum-model",
+      "summary_temperature": 0.3,
+      "llm": [
+        "merged <\u0378\ud85a\udce9\uab70"
+      ],
+      "memory": true,
+      "session_id": "",
+      "trace": true
+    },
+    "expected": {
+      "value": {
+        "content": "",
+        "agent_name": "par",
+        "status": "success",
+        "run_id": "run-p",
+        "turn_count": 0,
+        "agents_used": [
+          "a"
+        ],
+        "usage": [
+          3,
+          2,
+          5
+        ],
+        "error": null
+      },
+      "calls": [
+        {
+          "agent": "a",
+          "input": "\u817e\u00e9\udbca\ude23",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [],
+      "persisted": 1,
+      "llm": [],
+      "trace": {
+        "run_id": "run-p",
+        "root_agent": "par",
+        "user_query": "\u817e\u00e9\udbca\ude23",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "a"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "a",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "par",
+              "a"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\u817e\u00e9\udbca\ude23"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 1,
+              "label": "merge"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "llm_call",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": "merge",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.parallel.0026",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "\u6570\u636e",
+        "db",
+        "1",
+        "a"
+      ],
+      "input": "p\u8da3*\u0378\uf42d\ufb00",
+      "replies": [
+        {
+          "sleep": 0.4,
+          "reply": "late"
+        },
+        {
+          "sleep": 0.4,
+          "reply": "late"
+        },
+        {
+          "sleep": 0.4,
+          "reply": "late"
+        },
+        {
+          "sleep": 0.4,
+          "reply": "late"
+        }
+      ],
+      "merge": "first_success",
+      "fail": "continue",
+      "timeout": 0.05,
+      "summary_prompt": null,
+      "summary_model": null,
+      "summary_temperature": 0.55,
+      "llm": [
+        "merged "
+      ],
+      "memory": false,
+      "session_id": "sess-1",
+      "trace": false
+    },
+    "expected": {
+      "value": {
+        "content": "All parallel agents failed",
+        "agent_name": "par",
+        "status": "error",
+        "run_id": "",
+        "turn_count": 0,
+        "agents_used": [],
+        "usage": [
+          0,
+          0,
+          0
+        ],
+        "error": "\u6570\u636e: Task timed out; db: Task timed out; 1: Task timed out; a: Task timed out"
+      },
+      "calls": [
+        {
+          "agent": "\u6570\u636e",
+          "input": "p\u8da3*\u0378\uf42d\ufb00",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "db",
+          "input": "p\u8da3*\u0378\uf42d\ufb00",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "1",
+          "input": "p\u8da3*\u0378\uf42d\ufb00",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "a",
+          "input": "p\u8da3*\u0378\uf42d\ufb00",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [],
+      "persisted": 0,
+      "llm": [],
+      "trace": null,
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.parallel.0027",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "\u00e9"
+      ],
+      "input": "{\ud866\udc0a\"r\n\u26f9\ubb35e\udbc3\ude95\u200a",
+      "replies": [
+        {
+          "sleep": 0.4,
+          "reply": "late"
+        }
+      ],
+      "merge": "llm_summarize",
+      "fail": "fail_fast",
+      "timeout": 0.05,
+      "summary_prompt": null,
+      "summary_model": null,
+      "summary_temperature": 0.55,
+      "llm": [
+        null
+      ],
+      "memory": true,
+      "session_id": "",
+      "trace": false
+    },
+    "expected": {
+      "error": {
+        "error": "ParallelWorkflowError",
+        "message": "[ORCHESTRATOR_ERROR] All agents failed | Context: run_id=run-p, workflow_type=parallel, failed_agents=['\u00e9']"
+      },
+      "calls": [
+        {
+          "agent": "\u00e9",
+          "input": "{\ud866\udc0a\"r\n\u26f9\ubb35e\udbc3\ude95\u200a",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [],
+      "persisted": 0,
+      "llm": [],
+      "trace": null,
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.parallel.0028",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "c_3",
+        "\u00e9"
+      ],
+      "input": "i\u4808\u01c5'/\udb40\udc018",
+      "replies": [
+        "out \u00a0\uc09dl\ub0f4t\u0149b",
+        {
+          "raise": "\uc9b5\udb97\udc26:\ued17"
+        }
+      ],
+      "merge": "first_success",
+      "fail": "continue",
+      "timeout": 300,
+      "summary_prompt": null,
+      "summary_model": "sum-model",
+      "summary_temperature": null,
+      "llm": [
+        "merged \u48f8y\u0130\u0378"
+      ],
+      "memory": false,
+      "session_id": "sess-1",
+      "trace": true
+    },
+    "expected": {
+      "value": {
+        "content": "out \u00a0\uc09dl\ub0f4t\u0149b",
+        "agent_name": "par",
+        "status": "success",
+        "run_id": "run-p",
+        "turn_count": 0,
+        "agents_used": [
+          "c_3"
+        ],
+        "usage": [
+          3,
+          2,
+          5
+        ],
+        "error": null
+      },
+      "calls": [
+        {
+          "agent": "c_3",
+          "input": "i\u4808\u01c5'/\udb40\udc018",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "\u00e9",
+          "input": "i\u4808\u01c5'/\udb40\udc018",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [
+        [
+          "sess-1",
+          "i\u4808\u01c5'/\udb40\udc018",
+          "out \u00a0\uc09dl\ub0f4t\u0149b",
+          null
+        ]
+      ],
+      "persisted": 1,
+      "llm": [],
+      "trace": {
+        "run_id": "run-p",
+        "root_agent": "par",
+        "user_query": "i\u4808\u01c5'/\udb40\udc018",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "c_3"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "c_3",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "par",
+              "c_3"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "out \u00a0\uc09dl\ub0f4t\u0149b",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "i\u4808\u01c5'/\udb40\udc018"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 1,
+              "label": "\u00e9"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 2,
+              "label": "merge"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s5",
+            "kind": "llm_call",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": "merge",
+            "rationale": null,
+            "output": "out \u00a0\uc09dl\ub0f4t\u0149b",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.parallel.0029",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "c_3"
+      ],
+      "input": "\u03a3[\ub265\u202f\u001c\udb8b\ude003",
+      "replies": [
+        {
+          "raise": "\udbc1\ude60t"
+        }
+      ],
+      "merge": "concatenate",
+      "fail": "require_all",
+      "timeout": 300,
+      "summary_prompt": "Summarise: ",
+      "summary_model": null,
+      "summary_temperature": null,
+      "llm": [
+        {
+          "raise": "merge down"
+        }
+      ],
+      "memory": false,
+      "session_id": null,
+      "trace": false
+    },
+    "expected": {
+      "error": {
+        "error": "ParallelWorkflowError",
+        "message": "[ORCHESTRATOR_ERROR] Some agents failed: ['c_3'] | Context: run_id=run-p, workflow_type=parallel, failed_agents=['c_3']"
+      },
+      "calls": [
+        {
+          "agent": "c_3",
+          "input": "\u03a3[\ub265\u202f\u001c\udb8b\ude003",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [],
+      "persisted": 0,
+      "llm": [],
+      "trace": null,
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.parallel.0030",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "10"
+      ],
+      "input": "\ud878\udc75\u4d6c\u2002)\u2001\udb87\ude614",
+      "replies": [
+        ""
+      ],
+      "merge": "first_success",
+      "fail": "require_all",
+      "timeout": 300,
+      "summary_prompt": "Summarise: \uace0w\u001c\u7077\u2f9a",
+      "summary_model": "",
+      "summary_temperature": null,
+      "llm": [
+        "merged \ud84f\ude12\u5fb4\udbf5\uded9\u205f\u8551"
+      ],
+      "memory": true,
+      "session_id": "sess-1",
+      "trace": false
+    },
+    "expected": {
+      "value": {
+        "content": "",
+        "agent_name": "par",
+        "status": "success",
+        "run_id": "run-p",
+        "turn_count": 0,
+        "agents_used": [
+          "10"
+        ],
+        "usage": [
+          3,
+          2,
+          5
+        ],
+        "error": null
+      },
+      "calls": [
+        {
+          "agent": "10",
+          "input": "\ud878\udc75\u4d6c\u2002)\u2001\udb87\ude614",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [
+        [
+          "sess-1",
+          "\ud878\udc75\u4d6c\u2002)\u2001\udb87\ude614",
+          "",
+          "mem"
+        ]
+      ],
+      "persisted": 0,
+      "llm": [],
+      "trace": null,
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.parallel.0031",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "b-2"
+      ],
+      "input": "",
+      "replies": [
+        "out "
+      ],
+      "merge": "concatenate",
+      "fail": "continue",
+      "timeout": null,
+      "summary_prompt": "",
+      "summary_model": "sum-model",
+      "summary_temperature": 0.3,
+      "llm": [
+        "merged \udb96\ude58@\u2731\"\u2fc3~"
+      ],
+      "memory": false,
+      "session_id": null,
+      "trace": true
+    },
+    "expected": {
+      "value": {
+        "content": "## b-2\nout ",
+        "agent_name": "par",
+        "status": "success",
+        "run_id": "run-p",
+        "turn_count": 0,
+        "agents_used": [
+          "b-2"
+        ],
+        "usage": [
+          3,
+          2,
+          5
+        ],
+        "error": null
+      },
+      "calls": [
+        {
+          "agent": "b-2",
+          "input": "",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [],
+      "persisted": 1,
+      "llm": [],
+      "trace": {
+        "run_id": "run-p",
+        "root_agent": "par",
+        "user_query": "",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "b-2"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "b-2",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "par",
+              "b-2"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "out ",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": ""
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 1,
+              "label": "merge"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "llm_call",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": "merge",
+            "rationale": null,
+            "output": "## b-2\nout ",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.parallel.0032",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "2",
+        "web",
+        "c_3",
+        "2"
+      ],
+      "input": "\uc3e2\ufa42J\ud801\udc00\ucbe5Q}R",
+      "replies": [
+        "",
+        "8\u2e87\u2029",
+        "\u2001\ud844\ude5a",
+        {
+          "raise": "\u8ce1"
+        }
+      ],
+      "merge": "concatenate",
+      "fail": "continue",
+      "timeout": null,
+      "summary_prompt": "",
+      "summary_model": null,
+      "summary_temperature": null,
+      "llm": [
+        {
+          "raise": "merge down"
+        }
+      ],
+      "memory": false,
+      "session_id": "",
+      "trace": true
+    },
+    "expected": {
+      "value": {
+        "content": "## web\n8\u2e87\u2029\n\n## c_3\n\u2001\ud844\ude5a",
+        "agent_name": "par",
+        "status": "success",
+        "run_id": "run-p",
+        "turn_count": 0,
+        "agents_used": [
+          "web",
+          "c_3"
+        ],
+        "usage": [
+          6,
+          4,
+          10
+        ],
+        "error": null
+      },
+      "calls": [
+        {
+          "agent": "2",
+          "input": "\uc3e2\ufa42J\ud801\udc00\ucbe5Q}R",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "web",
+          "input": "\uc3e2\ufa42J\ud801\udc00\ucbe5Q}R",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "c_3",
+          "input": "\uc3e2\ufa42J\ud801\udc00\ucbe5Q}R",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "2",
+          "input": "\uc3e2\ufa42J\ud801\udc00\ucbe5Q}R",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [],
+      "persisted": 1,
+      "llm": [],
+      "trace": {
+        "run_id": "run-p",
+        "root_agent": "par",
+        "user_query": "\uc3e2\ufa42J\ud801\udc00\ucbe5Q}R",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "2"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "2",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "par",
+              "2"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\uc3e2\ufa42J\ud801\udc00\ucbe5Q}R"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 1,
+              "label": "web"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "llm_call",
+            "agent_name": "web",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "par",
+              "web"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "8\u2e87\u2029",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\uc3e2\ufa42J\ud801\udc00\ucbe5Q}R"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s5",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 2,
+              "label": "c_3"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s6",
+            "kind": "llm_call",
+            "agent_name": "c_3",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "par",
+              "c_3"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "\u2001\ud844\ude5a",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\uc3e2\ufa42J\ud801\udc00\ucbe5Q}R"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s7",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 3,
+              "label": "2"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s8",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 4,
+              "label": "merge"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s9",
+            "kind": "llm_call",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": "merge",
+            "rationale": null,
+            "output": "## web\n8\u2e87\u2029\n\n## c_3\n\u2001\ud844\ude5a",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.parallel.0033",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "\u00e9",
+        "web",
+        "web"
+      ],
+      "input": ")\udbf6\udd2b#\u2029@_\udbcd\udd69\u0378h\u7adf\u58ea3",
+      "replies": [
+        {
+          "raise": "|\u2009"
+        },
+        {
+          "raise": "\u000bC=\u7e09"
+        },
+        "out \ufcd0\u001ceH\udb89\udc7a\udb95\udc15\ud807\udf59\udb91\udeee[\u0000h\u3617S\u00c5"
+      ],
+      "merge": "structured",
+      "fail": "fail_fast",
+      "timeout": 300,
+      "summary_prompt": "Summarise: a\ud820\uddf2 \udbbf\udeb3$G",
+      "summary_model": "sum-model",
+      "summary_temperature": null,
+      "llm": [
+        ""
+      ],
+      "memory": true,
+      "session_id": "sess-1",
+      "trace": true
+    },
+    "expected": {
+      "value": {
+        "content": "{\n  \"web\": \"out \\ufcd0\\u001ceH\\udb89\\udc7a\\udb95\\udc15\\ud807\\udf59\\udb91\\udeee[\\u0000h\\u3617S\\u00c5\"\n}",
+        "agent_name": "par",
+        "status": "success",
+        "run_id": "run-p",
+        "turn_count": 0,
+        "agents_used": [
+          "web"
+        ],
+        "usage": [
+          3,
+          2,
+          5
+        ],
+        "error": null
+      },
+      "calls": [
+        {
+          "agent": "\u00e9",
+          "input": ")\udbf6\udd2b#\u2029@_\udbcd\udd69\u0378h\u7adf\u58ea3",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "web",
+          "input": ")\udbf6\udd2b#\u2029@_\udbcd\udd69\u0378h\u7adf\u58ea3",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "web",
+          "input": ")\udbf6\udd2b#\u2029@_\udbcd\udd69\u0378h\u7adf\u58ea3",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [
+        [
+          "sess-1",
+          ")\udbf6\udd2b#\u2029@_\udbcd\udd69\u0378h\u7adf\u58ea3",
+          "{\n  \"web\": \"out \\ufcd0\\u001ceH\\udb89\\udc7a\\udb95\\udc15\\ud807\\udf59\\udb91\\udeee[\\u0000h\\u3617S\\u00c5\"\n}",
+          "mem"
+        ]
+      ],
+      "persisted": 1,
+      "llm": [],
+      "trace": {
+        "run_id": "run-p",
+        "root_agent": "par",
+        "user_query": ")\udbf6\udd2b#\u2029@_\udbcd\udd69\u0378h\u7adf\u58ea3",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "\u00e9"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 1,
+              "label": "web"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 2,
+              "label": "web"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "llm_call",
+            "agent_name": "web",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "par",
+              "web"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "out \ufcd0\u001ceH\udb89\udc7a\udb95\udc15\ud807\udf59\udb91\udeee[\u0000h\u3617S\u00c5",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": ")\udbf6\udd2b#\u2029@_\udbcd\udd69\u0378h\u7adf\u58ea3"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s5",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 3,
+              "label": "merge"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s6",
+            "kind": "llm_call",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": "merge",
+            "rationale": null,
+            "output": "{\n  \"web\": \"out \\ufcd0\\u001ceH\\udb89\\udc7a\\udb95\\udc15\\ud807\\udf59\\udb91\\udeee[\\u0000h\\u3617S\\u00c5\"\n}",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.parallel.0034",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "\u00e9"
+      ],
+      "input": "eo\u05ae",
+      "replies": [
+        null
+      ],
+      "merge": "first_success",
+      "fail": "require_all",
+      "timeout": null,
+      "summary_prompt": null,
+      "summary_model": "sum-model",
+      "summary_temperature": 0.55,
+      "llm": [
+        "merged 1A"
+      ],
+      "memory": false,
+      "session_id": "sess-1",
+      "trace": true
+    },
+    "expected": {
+      "value": {
+        "content": null,
+        "agent_name": "par",
+        "status": "success",
+        "run_id": "run-p",
+        "turn_count": 0,
+        "agents_used": [
+          "\u00e9"
+        ],
+        "usage": [
+          3,
+          2,
+          5
+        ],
+        "error": null
+      },
+      "calls": [
+        {
+          "agent": "\u00e9",
+          "input": "eo\u05ae",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [
+        [
+          "sess-1",
+          "eo\u05ae",
+          null,
+          null
+        ]
+      ],
+      "persisted": 1,
+      "llm": [],
+      "trace": {
+        "run_id": "run-p",
+        "root_agent": "par",
+        "user_query": "eo\u05ae",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "\u00e9"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "\u00e9",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "par",
+              "\u00e9"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "eo\u05ae"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 1,
+              "label": "merge"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "llm_call",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": "merge",
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.parallel.0035",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "c_3",
+        "\u6570\u636e",
+        "web"
+      ],
+      "input": "Dt",
+      "replies": [
+        "",
+        null,
+        "out )\ud875\udc04\u2029g\udbe8\uddc1\udbb4\udc34\u0130"
+      ],
+      "merge": "first_success",
+      "fail": "continue",
+      "timeout": 300,
+      "summary_prompt": "Summarise: \rHr\u007fk",
+      "summary_model": "",
+      "summary_temperature": 0.55,
+      "llm": [
+        null
+      ],
+      "memory": true,
+      "session_id": "sess-1",
+      "trace": true
+    },
+    "expected": {
+      "value": {
+        "content": "",
+        "agent_name": "par",
+        "status": "success",
+        "run_id": "run-p",
+        "turn_count": 0,
+        "agents_used": [
+          "c_3",
+          "\u6570\u636e",
+          "web"
+        ],
+        "usage": [
+          9,
+          6,
+          15
+        ],
+        "error": null
+      },
+      "calls": [
+        {
+          "agent": "c_3",
+          "input": "Dt",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "\u6570\u636e",
+          "input": "Dt",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "web",
+          "input": "Dt",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [
+        [
+          "sess-1",
+          "Dt",
+          "",
+          "mem"
+        ]
+      ],
+      "persisted": 1,
+      "llm": [],
+      "trace": {
+        "run_id": "run-p",
+        "root_agent": "par",
+        "user_query": "Dt",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "c_3"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "c_3",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "par",
+              "c_3"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "Dt"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 1,
+              "label": "\u6570\u636e"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "llm_call",
+            "agent_name": "\u6570\u636e",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "par",
+              "\u6570\u636e"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "Dt"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s5",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 2,
+              "label": "web"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s6",
+            "kind": "llm_call",
+            "agent_name": "web",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "par",
+              "web"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "out )\ud875\udc04\u2029g\udbe8\uddc1\udbb4\udc34\u0130",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "Dt"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s7",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 3,
+              "label": "merge"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s8",
+            "kind": "llm_call",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": "merge",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.parallel.0036",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "\u6570\u636e"
+      ],
+      "input": "\u3000~~2\u001fY20R%O",
+      "replies": [
+        null
+      ],
+      "merge": "first_success",
+      "fail": "require_all",
+      "timeout": 0.05,
+      "summary_prompt": "",
+      "summary_model": "",
+      "summary_temperature": null,
+      "llm": [
+        ""
+      ],
+      "memory": true,
+      "session_id": "sess-1",
+      "trace": true
+    },
+    "expected": {
+      "value": {
+        "content": null,
+        "agent_name": "par",
+        "status": "success",
+        "run_id": "run-p",
+        "turn_count": 0,
+        "agents_used": [
+          "\u6570\u636e"
+        ],
+        "usage": [
+          3,
+          2,
+          5
+        ],
+        "error": null
+      },
+      "calls": [
+        {
+          "agent": "\u6570\u636e",
+          "input": "\u3000~~2\u001fY20R%O",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [
+        [
+          "sess-1",
+          "\u3000~~2\u001fY20R%O",
+          null,
+          "mem"
+        ]
+      ],
+      "persisted": 1,
+      "llm": [],
+      "trace": {
+        "run_id": "run-p",
+        "root_agent": "par",
+        "user_query": "\u3000~~2\u001fY20R%O",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "\u6570\u636e"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "\u6570\u636e",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "par",
+              "\u6570\u636e"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\u3000~~2\u001fY20R%O"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 1,
+              "label": "merge"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "llm_call",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": "merge",
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.parallel.0037",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "c_3"
+      ],
+      "input": "q",
+      "replies": [
+        null
+      ],
+      "merge": "llm_summarize",
+      "fail": "fail_fast",
+      "timeout": null,
+      "summary_prompt": null,
+      "summary_model": "",
+      "summary_temperature": 0.3,
+      "llm": [
+        {
+          "raise": "merge down"
+        }
+      ],
+      "memory": false,
+      "session_id": "",
+      "trace": true
+    },
+    "expected": {
+      "value": {
+        "content": "## c_3\nNone",
+        "agent_name": "par",
+        "status": "success",
+        "run_id": "run-p",
+        "turn_count": 0,
+        "agents_used": [
+          "c_3"
+        ],
+        "usage": [
+          3,
+          2,
+          5
+        ],
+        "error": null
+      },
+      "calls": [
+        {
+          "agent": "c_3",
+          "input": "q",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [],
+      "persisted": 1,
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "Multiple agents were asked to address the following request:\n\nRequest: q\n\nHere are their responses:\n\n### c_3\nNone\n\nPlease synthesize these responses into a single coherent answer that captures the key information from all sources."
+            }
+          ],
+          "model": "par-model",
+          "temperature": 0.3,
+          "max_tokens": 4096,
+          "auto_session": true
+        }
+      ],
+      "trace": {
+        "run_id": "run-p",
+        "root_agent": "par",
+        "user_query": "q",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "c_3"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "c_3",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "par",
+              "c_3"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "q"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 1,
+              "label": "merge"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "llm_call",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": "merge",
+            "rationale": null,
+            "output": "## c_3\nNone",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.parallel.0038",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "b-2",
+        "\u6570\u636e"
+      ],
+      "input": "\u202fx\u20032\u28b0",
+      "replies": [
+        "out L\uc540\u00df\ud869\udc4d\u858f\udbef\udf87\u01c5\u8bd9\f",
+        {
+          "raise": "\ub9ab"
+        }
+      ],
+      "merge": "concatenate",
+      "fail": "require_all",
+      "timeout": 300,
+      "summary_prompt": "",
+      "summary_model": "",
+      "summary_temperature": null,
+      "llm": [
+        null
+      ],
+      "memory": true,
+      "session_id": "",
+      "trace": true
+    },
+    "expected": {
+      "error": {
+        "error": "ParallelWorkflowError",
+        "message": "[ORCHESTRATOR_ERROR] Some agents failed: ['\u6570\u636e'] | Context: run_id=run-p, workflow_type=parallel, failed_agents=['\u6570\u636e']"
+      },
+      "calls": [
+        {
+          "agent": "b-2",
+          "input": "\u202fx\u20032\u28b0",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "\u6570\u636e",
+          "input": "\u202fx\u20032\u28b0",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [],
+      "persisted": 0,
+      "llm": [],
+      "trace": {
+        "run_id": "run-p",
+        "root_agent": "par",
+        "user_query": "\u202fx\u20032\u28b0",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "b-2"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "b-2",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "par",
+              "b-2"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "out L\uc540\u00df\ud869\udc4d\u858f\udbef\udf87\u01c5\u8bd9\f",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\u202fx\u20032\u28b0"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 1,
+              "label": "\u6570\u636e"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.parallel.0039",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "c_3",
+        "10",
+        "db",
+        "c_3"
+      ],
+      "input": "\uf770\u001cN\uee8e9",
+      "replies": [
+        "out \u2002Tw2\u1a78\u0149\u13a0\u74be\u7c58\u000b\"0$\u4ad5J\u2000\u2029]",
+        {
+          "raise": "\u00001\u00df\u76bd"
+        },
+        "out \u2028\\",
+        null
+      ],
+      "merge": "first_success",
+      "fail": "fail_fast",
+      "timeout": null,
+      "summary_prompt": "",
+      "summary_model": "sum-model",
+      "summary_temperature": 0.3,
+      "llm": [
+        ""
+      ],
+      "memory": false,
+      "session_id": "",
+      "trace": true
+    },
+    "expected": {
+      "value": {
+        "content": null,
+        "agent_name": "par",
+        "status": "success",
+        "run_id": "run-p",
+        "turn_count": 0,
+        "agents_used": [
+          "c_3",
+          "db"
+        ],
+        "usage": [
+          6,
+          4,
+          10
+        ],
+        "error": null
+      },
+      "calls": [
+        {
+          "agent": "c_3",
+          "input": "\uf770\u001cN\uee8e9",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "10",
+          "input": "\uf770\u001cN\uee8e9",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "db",
+          "input": "\uf770\u001cN\uee8e9",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "c_3",
+          "input": "\uf770\u001cN\uee8e9",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [],
+      "persisted": 1,
+      "llm": [],
+      "trace": {
+        "run_id": "run-p",
+        "root_agent": "par",
+        "user_query": "\uf770\u001cN\uee8e9",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "c_3"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "c_3",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "par",
+              "c_3"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "out \u2002Tw2\u1a78\u0149\u13a0\u74be\u7c58\u000b\"0$\u4ad5J\u2000\u2029]",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\uf770\u001cN\uee8e9"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 1,
+              "label": "10"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 2,
+              "label": "db"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s5",
+            "kind": "llm_call",
+            "agent_name": "db",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "par",
+              "db"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "out \u2028\\",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\uf770\u001cN\uee8e9"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s6",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 3,
+              "label": "c_3"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s7",
+            "kind": "llm_call",
+            "agent_name": "c_3",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "par",
+              "c_3"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\uf770\u001cN\uee8e9"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s8",
+            "kind": "workflow_step",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 4,
+              "label": "merge"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s9",
+            "kind": "llm_call",
+            "agent_name": "par",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "par"
+            ],
+            "input": null,
+            "decision": "merge",
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  }
+]

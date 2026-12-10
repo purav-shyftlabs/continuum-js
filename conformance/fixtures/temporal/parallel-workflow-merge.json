@@ -1,0 +1,6236 @@
+[
+  {
+    "id": "temporal.parallel-workflow-merge.0000",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "7"
+      ],
+      "merge_strategy": "first_success",
+      "results": [
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            ""
+          ]
+        }
+      ]
+    },
+    "expected": "",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0001",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "say \"hi\"",
+        "writer"
+      ],
+      "merge_strategy": "first_success",
+      "results": [
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "12"
+          ]
+        },
+        {
+          "content": "B!\u315e\u98b9H",
+          "status": "success",
+          "agents_used": [
+            "agent-1"
+          ]
+        }
+      ]
+    },
+    "expected": "",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0002",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "writer",
+        "critic"
+      ],
+      "merge_strategy": "other",
+      "results": [
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "writer"
+          ]
+        },
+        {
+          "content": "\u03a3UQ\u2003\ud887\ude29\f\u20085",
+          "status": "success",
+          "agents_used": []
+        }
+      ]
+    },
+    "expected": "\u03a3UQ\u2003\ud887\ude29\f\u20085",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0003",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "7",
+        "agent-1"
+      ],
+      "merge_strategy": "first_success",
+      "results": [
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            "12"
+          ]
+        },
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            "writer"
+          ]
+        }
+      ]
+    },
+    "expected": "",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0004",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "",
+        "",
+        "12",
+        "12"
+      ],
+      "merge_strategy": "other",
+      "results": [
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": []
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": []
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "writer"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "\u00dcn\u00ef"
+          ]
+        }
+      ]
+    },
+    "expected": "",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0005",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "7",
+        "\u00dcn\u00ef",
+        "agent-1",
+        "12",
+        "a"
+      ],
+      "merge_strategy": "first_success",
+      "results": [
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": []
+        },
+        {
+          "content": "\u2008:\u4e2d\udb86\udec1\ufeff\u0149\u1680\f\f",
+          "status": "error",
+          "agents_used": [
+            "it's"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": []
+        },
+        {
+          "content": "\ud83d\ude00:\ud85d\uddb98O",
+          "status": "error",
+          "agents_used": [
+            "\u00dcn\u00ef"
+          ]
+        },
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": []
+        }
+      ]
+    },
+    "expected": "",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0006",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "agent-1",
+        "agent-1"
+      ],
+      "merge_strategy": "concatenate",
+      "results": [
+        {
+          "content": "\u0000",
+          "status": "success",
+          "agents_used": [
+            "\u00dcn\u00ef"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "7"
+          ]
+        }
+      ]
+    },
+    "expected": "\u0000",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0007",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "12",
+        "it's",
+        "critic",
+        "12"
+      ],
+      "merge_strategy": "structured",
+      "results": [
+        {
+          "content": "\u4347y",
+          "status": "success",
+          "agents_used": [
+            "a"
+          ]
+        },
+        {
+          "content": "R\"\u2000\u7fb8\u001c\u03ddI\u1680n",
+          "status": "success",
+          "agents_used": []
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "it's"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "\u00dcn\u00ef"
+          ]
+        }
+      ]
+    },
+    "expected": "{'12': '', \"it's\": 'R\"\\u2000\u7fb8\\x1c\u03ddI\\u1680n', 'critic': ''}",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0008",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "critic",
+        "7",
+        "7"
+      ],
+      "merge_strategy": "concatenate",
+      "results": [
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            "say \"hi\""
+          ]
+        },
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            "\u00dcn\u00ef"
+          ]
+        },
+        {
+          "content": "kS",
+          "status": "error",
+          "agents_used": [
+            "\u00dcn\u00ef"
+          ]
+        }
+      ]
+    },
+    "expected": "kS",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0009",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "\u00dcn\u00ef"
+      ],
+      "merge_strategy": "structured",
+      "results": [
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": []
+        }
+      ]
+    },
+    "expected": "{'\u00dcn\u00ef': ''}",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0010",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "agent-1"
+      ],
+      "merge_strategy": "structured",
+      "results": [
+        {
+          "content": "~\f$\u2028\u001ce\udbdb\udeeb",
+          "status": "error",
+          "agents_used": []
+        }
+      ]
+    },
+    "expected": "{'agent-1': '~\\x0c$\\u2028\\x1ce\\U00106eeb'}",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0011",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "",
+        "agent-1"
+      ],
+      "merge_strategy": "concatenate",
+      "results": [
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "12"
+          ]
+        },
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            "writer"
+          ]
+        }
+      ]
+    },
+    "expected": "",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0012",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "7",
+        "it's",
+        "say \"hi\""
+      ],
+      "merge_strategy": "first_success",
+      "results": [
+        {
+          "content": "\u000b*\uee7a^\udbd5\udfa8\u001e.\uea62\uab70\uc0a4pa",
+          "status": "error",
+          "agents_used": [
+            "7"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "say \"hi\""
+          ]
+        },
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            "7"
+          ]
+        }
+      ]
+    },
+    "expected": "",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0013",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "critic",
+        "12",
+        "12"
+      ],
+      "merge_strategy": "structured",
+      "results": [
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": []
+        },
+        {
+          "content": "\u4386^\u00a0\ud84b\udc56\u205f",
+          "status": "success",
+          "agents_used": [
+            "\u00dcn\u00ef"
+          ]
+        },
+        {
+          "content": "\u5434\u1680k\ufcbb",
+          "status": "error",
+          "agents_used": [
+            "it's"
+          ]
+        }
+      ]
+    },
+    "expected": "{'critic': '', '12': '\u5434\\u1680k\ufcbb'}",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0014",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "a",
+        "12"
+      ],
+      "merge_strategy": "other",
+      "results": [
+        {
+          "content": "{uvw",
+          "status": "success",
+          "agents_used": []
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": []
+        }
+      ]
+    },
+    "expected": "{uvw",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0015",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "critic",
+        "writer"
+      ],
+      "merge_strategy": "structured",
+      "results": [
+        {
+          "content": "V?X\uac5cV\fT\u1c99k",
+          "status": "success",
+          "agents_used": [
+            "a"
+          ]
+        },
+        {
+          "content": "\u205f2\ud81e\udca0\u13a0\udb40\udc01\u3f01",
+          "status": "success",
+          "agents_used": [
+            "it's"
+          ]
+        }
+      ]
+    },
+    "expected": "{'critic': 'V?X\uac5cV\\x0cT\u1c99k', 'writer': '\\u205f2\ud81e\udca0\u13a0\\U000e0001\u3f01'}",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0016",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "say \"hi\"",
+        "writer",
+        "say \"hi\"",
+        "\u00dcn\u00ef"
+      ],
+      "merge_strategy": "structured",
+      "results": [
+        {
+          "content": ";5\\\f\u4291",
+          "status": "error",
+          "agents_used": [
+            "agent-1"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "12"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "it's"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            ""
+          ]
+        }
+      ]
+    },
+    "expected": "{'say \"hi\"': '', 'writer': '', '\u00dcn\u00ef': ''}",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0017",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "\u00dcn\u00ef",
+        "\u00dcn\u00ef"
+      ],
+      "merge_strategy": "structured",
+      "results": [
+        {
+          "content": "Kvhz",
+          "status": "error",
+          "agents_used": [
+            ""
+          ]
+        },
+        {
+          "content": "\ud801\udc00z\u1680]\udb86\udf7e",
+          "status": "success",
+          "agents_used": [
+            "agent-1"
+          ]
+        }
+      ]
+    },
+    "expected": "{'\u00dcn\u00ef': '\ud801\udc00z\\u1680]\\U000f1b7e'}",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0018",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "a",
+        "say \"hi\"",
+        "say \"hi\"",
+        "12"
+      ],
+      "merge_strategy": "first_success",
+      "results": [
+        {
+          "content": "O\ubf6c$\u001f",
+          "status": "success",
+          "agents_used": [
+            "it's"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": []
+        },
+        {
+          "content": "\u0085\u4707q\udbc9\udd08^\t>",
+          "status": "success",
+          "agents_used": [
+            "\u00dcn\u00ef"
+          ]
+        },
+        {
+          "content": "/",
+          "status": "success",
+          "agents_used": [
+            "a"
+          ]
+        }
+      ]
+    },
+    "expected": "O\ubf6c$\u001f",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0019",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "it's",
+        "writer",
+        "",
+        "\u00dcn\u00ef",
+        "critic"
+      ],
+      "merge_strategy": "concatenate",
+      "results": [
+        {
+          "content": "\u001f\u001f\u75cb?\ue302\uac38",
+          "status": "success",
+          "agents_used": [
+            "a"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "critic"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "say \"hi\""
+          ]
+        },
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            "agent-1"
+          ]
+        },
+        {
+          "content": "\ua44b\u8fe2K\u5d2d\u128c\ud880\udf7f",
+          "status": "error",
+          "agents_used": [
+            "12"
+          ]
+        }
+      ]
+    },
+    "expected": "\u001f\u001f\u75cb?\ue302\uac38\n\n\ua44b\u8fe2K\u5d2d\u128c\ud880\udf7f",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0020",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "7",
+        "agent-1",
+        "12"
+      ],
+      "merge_strategy": "first_success",
+      "results": [
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            "12"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "say \"hi\""
+          ]
+        },
+        {
+          "content": "Y\ud83d\udd36\u200a\\B\uc133\u2165\ud84d\udf0e\ud821\udd7b",
+          "status": "success",
+          "agents_used": [
+            "writer"
+          ]
+        }
+      ]
+    },
+    "expected": "",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0021",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "critic",
+        "critic"
+      ],
+      "merge_strategy": "structured",
+      "results": [
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            ""
+          ]
+        },
+        {
+          "content": "\udb86\ude38\u13a0\u5dbaU\u1ebcG%|d\ua8af7\u9952",
+          "status": "success",
+          "agents_used": [
+            "say \"hi\""
+          ]
+        }
+      ]
+    },
+    "expected": "{'critic': '\\U000f1a38\u13a0\u5dbaU\u1ebcG%|d\ua8af7\u9952'}",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0022",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "critic",
+        "7",
+        ""
+      ],
+      "merge_strategy": "concatenate",
+      "results": [
+        {
+          "content": "L\uffff\udbce\udd24\u530e\ud869\uddb5\udbd0\udcbe4",
+          "status": "error",
+          "agents_used": [
+            "7"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "writer"
+          ]
+        },
+        {
+          "content": "\udbcc\udfe0\u2003+\t\u9f99",
+          "status": "success",
+          "agents_used": [
+            "\u00dcn\u00ef"
+          ]
+        }
+      ]
+    },
+    "expected": "L\uffff\udbce\udd24\u530e\ud869\uddb5\udbd0\udcbe4\n\n\udbcc\udfe0\u2003+\t\u9f99",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0023",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "critic",
+        "writer",
+        "critic",
+        "12",
+        "say \"hi\""
+      ],
+      "merge_strategy": "concatenate",
+      "results": [
+        {
+          "content": "E&^\t\ud83d\ude00\u00e9",
+          "status": "error",
+          "agents_used": [
+            "critic"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "critic"
+          ]
+        },
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            "it's"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "critic"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            ""
+          ]
+        }
+      ]
+    },
+    "expected": "E&^\t\ud83d\ude00\u00e9",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0024",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "a",
+        "agent-1",
+        "12",
+        "critic"
+      ],
+      "merge_strategy": "concatenate",
+      "results": [
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "12"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "\u00dcn\u00ef"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "12"
+          ]
+        },
+        {
+          "content": "C",
+          "status": "success",
+          "agents_used": [
+            ""
+          ]
+        }
+      ]
+    },
+    "expected": "C",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0025",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "critic"
+      ],
+      "merge_strategy": "structured",
+      "results": [
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            ""
+          ]
+        }
+      ]
+    },
+    "expected": "{'critic': ''}",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0026",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "",
+        "critic"
+      ],
+      "merge_strategy": "structured",
+      "results": [
+        {
+          "content": "\ub67cN\nE3\u205f\u2000\udb80\udd47\ua5cd",
+          "status": "success",
+          "agents_used": [
+            "7"
+          ]
+        },
+        {
+          "content": "\u13a0\uc3ee@\u00df,\u37b8g\uccf7f\udbff\udfff\u2001",
+          "status": "success",
+          "agents_used": [
+            "critic"
+          ]
+        }
+      ]
+    },
+    "expected": "{'': '\ub67cN\\nE3\\u205f\\u2000\\U000f0147\ua5cd', 'critic': '\u13a0\uc3ee@\u00df,\u37b8g\uccf7f\\U0010ffff\\u2001'}",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0027",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "it's",
+        "",
+        "say \"hi\"",
+        "say \"hi\""
+      ],
+      "merge_strategy": "first_success",
+      "results": [
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            "writer"
+          ]
+        },
+        {
+          "content": "^,9",
+          "status": "error",
+          "agents_used": [
+            "say \"hi\""
+          ]
+        },
+        {
+          "content": "#\u2001\u001fx\u7268\ud888\udf1b",
+          "status": "error",
+          "agents_used": [
+            "\u00dcn\u00ef"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "agent-1"
+          ]
+        }
+      ]
+    },
+    "expected": "",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0028",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "a",
+        "writer",
+        "agent-1"
+      ],
+      "merge_strategy": "other",
+      "results": [
+        {
+          "content": "~\ud07co\uf01a\ufdb8",
+          "status": "success",
+          "agents_used": [
+            "agent-1"
+          ]
+        },
+        {
+          "content": "Z'\u001e\u2002l\ubd5bQ\u35a5\u2004#\fq",
+          "status": "error",
+          "agents_used": []
+        },
+        {
+          "content": "\udb89\udca7a\udb88\udc99\u5c47\u13ce\uffff\u03c2\u92c2\u000b",
+          "status": "error",
+          "agents_used": [
+            "a"
+          ]
+        }
+      ]
+    },
+    "expected": "~\ud07co\uf01a\ufdb8\n\nZ'\u001e\u2002l\ubd5bQ\u35a5\u2004#\fq\n\n\udb89\udca7a\udb88\udc99\u5c47\u13ce\uffff\u03c2\u92c2\u000b",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0029",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "7",
+        "it's",
+        "\u00dcn\u00ef",
+        "critic"
+      ],
+      "merge_strategy": "other",
+      "results": [
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            "a"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "12"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": []
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "writer"
+          ]
+        }
+      ]
+    },
+    "expected": "",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0030",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "12",
+        "agent-1",
+        "writer",
+        "\u00dcn\u00ef"
+      ],
+      "merge_strategy": "structured",
+      "results": [
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "a"
+          ]
+        },
+        {
+          "content": "%'\u200bv\u2029.\f\u1b78{ ",
+          "status": "error",
+          "agents_used": [
+            "it's"
+          ]
+        },
+        {
+          "content": "(\u7081n1*\u4ba0} !",
+          "status": "error",
+          "agents_used": [
+            "say \"hi\""
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "critic"
+          ]
+        }
+      ]
+    },
+    "expected": "{'12': '', 'agent-1': \"%'\\u200bv\\u2029.\\x0c\u1b78{ \", 'writer': '(\u7081n1*\u4ba0} !', '\u00dcn\u00ef': ''}",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0031",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "a",
+        "a",
+        ""
+      ],
+      "merge_strategy": "concatenate",
+      "results": [
+        {
+          "content": "\udb9a\ude2a\u1680\u00a0\\\u001d\u58dc\u2002",
+          "status": "success",
+          "agents_used": [
+            "12"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "writer"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            ""
+          ]
+        }
+      ]
+    },
+    "expected": "\udb9a\ude2a\u1680\u00a0\\\u001d\u58dc\u2002",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0032",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "say \"hi\"",
+        "a",
+        "12"
+      ],
+      "merge_strategy": "other",
+      "results": [
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "critic"
+          ]
+        },
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            "say \"hi\""
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": []
+        }
+      ]
+    },
+    "expected": "",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0033",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "say \"hi\"",
+        "agent-1",
+        "writer",
+        "12"
+      ],
+      "merge_strategy": "structured",
+      "results": [
+        {
+          "content": "JX\u2302)\u001b9",
+          "status": "success",
+          "agents_used": [
+            "say \"hi\""
+          ]
+        },
+        {
+          "content": "\udbc0\udc0bL(",
+          "status": "error",
+          "agents_used": [
+            "say \"hi\""
+          ]
+        },
+        {
+          "content": "\u3000[R\u4d87\ud850\udeb3%5'\ud870\udc9b",
+          "status": "success",
+          "agents_used": []
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "a"
+          ]
+        }
+      ]
+    },
+    "expected": "{'say \"hi\"': 'JX\u2302)\\x1b9', 'agent-1': '\\U0010000bL(', 'writer': \"\\u3000[R\u4d87\ud850\udeb3%5'\ud870\udc9b\", '12': ''}",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0034",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "7",
+        "12",
+        "say \"hi\"",
+        "a"
+      ],
+      "merge_strategy": "other",
+      "results": [
+        {
+          "content": "\uc666\ud865\udecb\u9e53\ua088\"|\u74dd\u0007%",
+          "status": "error",
+          "agents_used": [
+            "say \"hi\""
+          ]
+        },
+        {
+          "content": "\u00a0",
+          "status": "success",
+          "agents_used": []
+        },
+        {
+          "content": "\u1333\udb40\udc01\ud84d\udca9\udbbc\ude9e]ny\uebae\n|\"",
+          "status": "error",
+          "agents_used": [
+            "say \"hi\""
+          ]
+        },
+        {
+          "content": "eHVR&\udbe7\udfffc\uab70\u4e2d[\ud801\udc00\uc0b9",
+          "status": "success",
+          "agents_used": [
+            "it's"
+          ]
+        }
+      ]
+    },
+    "expected": "\uc666\ud865\udecb\u9e53\ua088\"|\u74dd\u0007%\n\n\u00a0\n\n\u1333\udb40\udc01\ud84d\udca9\udbbc\ude9e]ny\uebae\n|\"\n\neHVR&\udbe7\udfffc\uab70\u4e2d[\ud801\udc00\uc0b9",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0035",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "\u00dcn\u00ef",
+        "say \"hi\"",
+        "7",
+        "say \"hi\"",
+        ""
+      ],
+      "merge_strategy": "structured",
+      "results": [
+        {
+          "content": "]qHqMk\u9cac<n\u3c97\u9113\u3bd7",
+          "status": "success",
+          "agents_used": [
+            "writer"
+          ]
+        },
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": []
+        },
+        {
+          "content": "g\u2000\u2004\u2006\u195d*",
+          "status": "success",
+          "agents_used": [
+            "say \"hi\""
+          ]
+        },
+        {
+          "content": "\u66ffB\u01c5! g\udbee\udf0e\u3390[\uc6daV\udbed\udcd5",
+          "status": "success",
+          "agents_used": [
+            "\u00dcn\u00ef"
+          ]
+        },
+        {
+          "content": "\udbc7\udd18X7OV\ud652^\u001f{P",
+          "status": "error",
+          "agents_used": [
+            ""
+          ]
+        }
+      ]
+    },
+    "expected": "{'\u00dcn\u00ef': ']qHqMk\u9cac<n\u3c97\u9113\u3bd7', 'say \"hi\"': '\u66ffB\u01c5! g\\U0010bb0e\u3390[\uc6daV\\U0010b4d5', '7': 'g\\u2000\\u2004\\u2006\u195d*', '': '\\U00101d18X7OV\ud652^\\x1f{P'}",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0036",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "a",
+        "12",
+        "7",
+        "writer",
+        "writer"
+      ],
+      "merge_strategy": "first_success",
+      "results": [
+        {
+          "content": "*\ud2a9\t\ucff5\u4186\u205f\udbb6\udf44\udbef\udfe6\u202f\udb82\ude6f\ud854\udc82",
+          "status": "success",
+          "agents_used": [
+            "7"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": []
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "agent-1"
+          ]
+        },
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            "7"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "\u00dcn\u00ef"
+          ]
+        }
+      ]
+    },
+    "expected": "*\ud2a9\t\ucff5\u4186\u205f\udbb6\udf44\udbef\udfe6\u202f\udb82\ude6f\ud854\udc82",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0037",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "say \"hi\"",
+        "agent-1",
+        "a"
+      ],
+      "merge_strategy": "other",
+      "results": [
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            "critic"
+          ]
+        },
+        {
+          "content": "\u007f\n",
+          "status": "success",
+          "agents_used": [
+            "agent-1"
+          ]
+        },
+        {
+          "content": "o",
+          "status": "success",
+          "agents_used": [
+            "a"
+          ]
+        }
+      ]
+    },
+    "expected": "\u007f\n\n\no",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0038",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "7",
+        "\u00dcn\u00ef",
+        "say \"hi\""
+      ],
+      "merge_strategy": "concatenate",
+      "results": [
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            "it's"
+          ]
+        },
+        {
+          "content": "\uac7f\u2d05_\u23be\u200a\u001f",
+          "status": "success",
+          "agents_used": [
+            "12"
+          ]
+        },
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            "7"
+          ]
+        }
+      ]
+    },
+    "expected": "\uac7f\u2d05_\u23be\u200a\u001f",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0039",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "a"
+      ],
+      "merge_strategy": "first_success",
+      "results": [
+        {
+          "content": "+e\u7b1e\ue78c\u85ff",
+          "status": "success",
+          "agents_used": [
+            "\u00dcn\u00ef"
+          ]
+        }
+      ]
+    },
+    "expected": "+e\u7b1e\ue78c\u85ff",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0040",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "it's",
+        "it's",
+        "writer"
+      ],
+      "merge_strategy": "other",
+      "results": [
+        {
+          "content": "'\u001b\u3a43v\u5f15R\ud83d\ude00",
+          "status": "success",
+          "agents_used": [
+            "writer"
+          ]
+        },
+        {
+          "content": "\ufb01\u671c\u5fd1\u3dae \u3ebe\udba7\udf50I",
+          "status": "success",
+          "agents_used": [
+            "agent-1"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "12"
+          ]
+        }
+      ]
+    },
+    "expected": "'\u001b\u3a43v\u5f15R\ud83d\ude00\n\n\ufb01\u671c\u5fd1\u3dae \u3ebe\udba7\udf50I",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0041",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "writer"
+      ],
+      "merge_strategy": "structured",
+      "results": [
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            "12"
+          ]
+        }
+      ]
+    },
+    "expected": "{'writer': ''}",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0042",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "critic",
+        "it's",
+        "critic"
+      ],
+      "merge_strategy": "structured",
+      "results": [
+        {
+          "content": "\uf67b\u00c5X\u15a8\n\udbfb\ude5e\udbe4\udd01gY ",
+          "status": "error",
+          "agents_used": [
+            "12"
+          ]
+        },
+        {
+          "content": "\udbb3\udf41\u812f\u0085\u8e27\u71ae!\u2007K\u001e",
+          "status": "error",
+          "agents_used": [
+            "critic"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": []
+        }
+      ]
+    },
+    "expected": "{'critic': '', \"it's\": '\\U000fcf41\u812f\\x85\u8e27\u71ae!\\u2007K\\x1e'}",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0043",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "say \"hi\"",
+        "7"
+      ],
+      "merge_strategy": "concatenate",
+      "results": [
+        {
+          "content": "B\ud835\udd18\ua3e3k\udbbe\udd8d\u01c5\ud115\uc784\ub8c4\u9d0a\ud864\ude25A",
+          "status": "success",
+          "agents_used": [
+            "it's"
+          ]
+        },
+        {
+          "content": "\ud838\udd10\ud85c\udfca\u2028#Y\ufb01\u03a3\u4e2d",
+          "status": "success",
+          "agents_used": [
+            "critic"
+          ]
+        }
+      ]
+    },
+    "expected": "B\ud835\udd18\ua3e3k\udbbe\udd8d\u01c5\ud115\uc784\ub8c4\u9d0a\ud864\ude25A\n\n\ud838\udd10\ud85c\udfca\u2028#Y\ufb01\u03a3\u4e2d",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0044",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "\u00dcn\u00ef"
+      ],
+      "merge_strategy": "first_success",
+      "results": [
+        {
+          "content": "\u001c",
+          "status": "success",
+          "agents_used": [
+            "agent-1"
+          ]
+        }
+      ]
+    },
+    "expected": "\u001c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0045",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "critic",
+        "it's"
+      ],
+      "merge_strategy": "concatenate",
+      "results": [
+        {
+          "content": ")\u001e",
+          "status": "error",
+          "agents_used": [
+            "say \"hi\""
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "critic"
+          ]
+        }
+      ]
+    },
+    "expected": ")\u001e",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0046",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        ""
+      ],
+      "merge_strategy": "structured",
+      "results": [
+        {
+          "content": "\udbff\udfffKA:7\u372b\u2001g\u1bda\udb87\udf07' ",
+          "status": "success",
+          "agents_used": [
+            "7"
+          ]
+        }
+      ]
+    },
+    "expected": "{'': \"\\U0010ffffKA:7\u372b\\u2001g\u1bda\\U000f1f07' \"}",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0047",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "\u00dcn\u00ef",
+        "critic",
+        "",
+        "\u00dcn\u00ef",
+        "it's"
+      ],
+      "merge_strategy": "other",
+      "results": [
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": []
+        },
+        {
+          "content": " \u01c5\ud0e9\u3744",
+          "status": "error",
+          "agents_used": [
+            "a"
+          ]
+        },
+        {
+          "content": "\u00f9M\udb40\udc01\udba8\ude6c",
+          "status": "success",
+          "agents_used": [
+            "it's"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "critic"
+          ]
+        },
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            "a"
+          ]
+        }
+      ]
+    },
+    "expected": " \u01c5\ud0e9\u3744\n\n\u00f9M\udb40\udc01\udba8\ude6c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0048",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "say \"hi\"",
+        "a",
+        "a",
+        "a"
+      ],
+      "merge_strategy": "concatenate",
+      "results": [
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            "say \"hi\""
+          ]
+        },
+        {
+          "content": "*\u0640\u7253",
+          "status": "success",
+          "agents_used": [
+            "it's"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": []
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": []
+        }
+      ]
+    },
+    "expected": "*\u0640\u7253",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0049",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "\u00dcn\u00ef"
+      ],
+      "merge_strategy": "first_success",
+      "results": [
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "\u00dcn\u00ef"
+          ]
+        }
+      ]
+    },
+    "expected": "",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0050",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "say \"hi\"",
+        "critic",
+        "it's",
+        "say \"hi\""
+      ],
+      "merge_strategy": "other",
+      "results": [
+        {
+          "content": "\ud877\udd43\u7e98\ud847\ude13\u001b\u2002",
+          "status": "error",
+          "agents_used": [
+            "a"
+          ]
+        },
+        {
+          "content": "e\u8cf7",
+          "status": "success",
+          "agents_used": [
+            "a"
+          ]
+        },
+        {
+          "content": "\u393f\ud857\udfe8\udbe8\udc39\udb9c\udf30\u2004\u200a",
+          "status": "success",
+          "agents_used": [
+            "\u00dcn\u00ef"
+          ]
+        },
+        {
+          "content": "\u2029\u1e9e",
+          "status": "success",
+          "agents_used": []
+        }
+      ]
+    },
+    "expected": "\ud877\udd43\u7e98\ud847\ude13\u001b\u2002\n\ne\u8cf7\n\n\u393f\ud857\udfe8\udbe8\udc39\udb9c\udf30\u2004\u200a\n\n\u2029\u1e9e",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0051",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "7"
+      ],
+      "merge_strategy": "first_success",
+      "results": [
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "7"
+          ]
+        }
+      ]
+    },
+    "expected": "",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0052",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "it's",
+        "critic",
+        "writer",
+        "critic"
+      ],
+      "merge_strategy": "structured",
+      "results": [
+        {
+          "content": "R\u6e73b|_\u00c5\ud801\udc00u}<'\u001c",
+          "status": "error",
+          "agents_used": [
+            "agent-1"
+          ]
+        },
+        {
+          "content": "a\ud849\udec5\u0000\u001f\uadf1\u198a\ubda1\u6374",
+          "status": "success",
+          "agents_used": [
+            ""
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "\u00dcn\u00ef"
+          ]
+        },
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": []
+        }
+      ]
+    },
+    "expected": "{\"it's\": \"R\u6e73b|_\u00c5\ud801\udc00u}<'\\x1c\", 'critic': '', 'writer': ''}",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0053",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "",
+        "agent-1",
+        "say \"hi\"",
+        "7",
+        "agent-1"
+      ],
+      "merge_strategy": "structured",
+      "results": [
+        {
+          "content": "\u97fc\fW",
+          "status": "success",
+          "agents_used": [
+            "writer"
+          ]
+        },
+        {
+          "content": "\u13a0",
+          "status": "error",
+          "agents_used": [
+            "12"
+          ]
+        },
+        {
+          "content": "3\ua661\\3\ufa00\u4eb6  \ubdda\ud85f\udf73n\t",
+          "status": "error",
+          "agents_used": [
+            "\u00dcn\u00ef"
+          ]
+        },
+        {
+          "content": "\ua4e5,\u2005\u0130\u027es\u0130'\udbf5\udc60",
+          "status": "error",
+          "agents_used": [
+            "agent-1"
+          ]
+        },
+        {
+          "content": "\ucd9ehl\u5ce7\u001f'w\u007f\u1434bT",
+          "status": "success",
+          "agents_used": [
+            "it's"
+          ]
+        }
+      ]
+    },
+    "expected": "{'': '\u97fc\\x0cW', 'agent-1': \"\ucd9ehl\u5ce7\\x1f'w\\x7f\u1434bT\", 'say \"hi\"': '3\ua661\\\\3\ufa00\u4eb6  \ubdda\ud85f\udf73n\\t', '7': \"\ua4e5,\\u2005\u0130\u027es\u0130'\\U0010d460\"}",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0054",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "it's",
+        "12",
+        "7",
+        "say \"hi\"",
+        "it's"
+      ],
+      "merge_strategy": "first_success",
+      "results": [
+        {
+          "content": "\u2028xy\u3c60\uaf38[\udba7\udd06j\u00a0",
+          "status": "error",
+          "agents_used": []
+        },
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            "say \"hi\""
+          ]
+        },
+        {
+          "content": "\fH\u7fd6\u2cab\u00a0\u3000\u202f\udb93\udf64\ud224\ub0a6\udbaa\ude47w",
+          "status": "success",
+          "agents_used": [
+            "7"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "7"
+          ]
+        },
+        {
+          "content": "\ucf89\\p0",
+          "status": "success",
+          "agents_used": [
+            "7"
+          ]
+        }
+      ]
+    },
+    "expected": "\fH\u7fd6\u2cab\u00a0\u3000\u202f\udb93\udf64\ud224\ub0a6\udbaa\ude47w",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0055",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "12",
+        "a",
+        "it's"
+      ],
+      "merge_strategy": "structured",
+      "results": [
+        {
+          "content": "\u4905\udbda\udf54\u74db",
+          "status": "success",
+          "agents_used": [
+            "12"
+          ]
+        },
+        {
+          "content": "\ud83d\ude00\u001c\ub961\\\u5bed}i\ud842\udc17\ud801\udc00\u2009",
+          "status": "success",
+          "agents_used": [
+            "critic"
+          ]
+        },
+        {
+          "content": "\udb40\udc01Fk\u3a2c%D\u9234P\ud878\udfe3",
+          "status": "error",
+          "agents_used": [
+            "say \"hi\""
+          ]
+        }
+      ]
+    },
+    "expected": "{'12': '\u4905\\U00106b54\u74db', 'a': '\ud83d\ude00\\x1c\ub961\\\\\u5bed}i\ud842\udc17\ud801\udc00\\u2009', \"it's\": '\\U000e0001Fk\u3a2c%D\u9234P\ud878\udfe3'}",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0056",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "agent-1",
+        "a",
+        "critic",
+        "critic",
+        "\u00dcn\u00ef"
+      ],
+      "merge_strategy": "structured",
+      "results": [
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            ""
+          ]
+        },
+        {
+          "content": "Q\uad1b\u007ff",
+          "status": "error",
+          "agents_used": [
+            "writer"
+          ]
+        },
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            "12"
+          ]
+        },
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            "7"
+          ]
+        },
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            "writer"
+          ]
+        }
+      ]
+    },
+    "expected": "{'agent-1': '', 'a': 'Q\uad1b\\x7ff', 'critic': '', '\u00dcn\u00ef': ''}",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0057",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "writer",
+        "\u00dcn\u00ef",
+        "12"
+      ],
+      "merge_strategy": "other",
+      "results": [
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "agent-1"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "a"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "writer"
+          ]
+        }
+      ]
+    },
+    "expected": "",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0058",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "7",
+        "\u00dcn\u00ef",
+        "it's",
+        "\u00dcn\u00ef"
+      ],
+      "merge_strategy": "structured",
+      "results": [
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "it's"
+          ]
+        },
+        {
+          "content": "m\u0689\u00ad\udbd8\ude14\u2006\u7ea9\n\u1e9e\udb9c\udf6b\u2029\ua7d9",
+          "status": "error",
+          "agents_used": [
+            "it's"
+          ]
+        },
+        {
+          "content": "\u8bd3\u8286\\\ud6b2;\ud86e\udfc5.\u2000",
+          "status": "success",
+          "agents_used": [
+            "agent-1"
+          ]
+        },
+        {
+          "content": "Pk\ud808\udee56\t\udb80\udf9b>H\u200a\u2002\u1680U",
+          "status": "success",
+          "agents_used": [
+            "critic"
+          ]
+        }
+      ]
+    },
+    "expected": "{'7': '', '\u00dcn\u00ef': 'Pk\ud808\udee56\\t\\U000f039b>H\\u200a\\u2002\\u1680U', \"it's\": '\u8bd3\u8286\\\\\ud6b2;\ud86e\udfc5.\\u2000'}",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0059",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "a",
+        "critic",
+        "say \"hi\"",
+        "say \"hi\""
+      ],
+      "merge_strategy": "other",
+      "results": [
+        {
+          "content": "\u27f1\u6dcez\ud843\udf7f~",
+          "status": "success",
+          "agents_used": [
+            "agent-1"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "a"
+          ]
+        },
+        {
+          "content": "\udbf9\udf6b\udbf8\udcb6\u200a\ub817\udb91\udebc",
+          "status": "success",
+          "agents_used": [
+            "\u00dcn\u00ef"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": []
+        }
+      ]
+    },
+    "expected": "\u27f1\u6dcez\ud843\udf7f~\n\n\udbf9\udf6b\udbf8\udcb6\u200a\ub817\udb91\udebc",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0060",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "",
+        "a"
+      ],
+      "merge_strategy": "structured",
+      "results": [
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "say \"hi\""
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "\u00dcn\u00ef"
+          ]
+        }
+      ]
+    },
+    "expected": "{'': '', 'a': ''}",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0061",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "agent-1"
+      ],
+      "merge_strategy": "concatenate",
+      "results": [
+        {
+          "content": "?k_\ud877\udc42\u9d4d\ud86a\udd8f\u200bw",
+          "status": "error",
+          "agents_used": [
+            "a"
+          ]
+        }
+      ]
+    },
+    "expected": "?k_\ud877\udc42\u9d4d\ud86a\udd8f\u200bw",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0062",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "critic"
+      ],
+      "merge_strategy": "other",
+      "results": [
+        {
+          "content": "\u2006\t\u03c7\uf023\u862e\u001e\u001c\ub063\u2000B",
+          "status": "success",
+          "agents_used": [
+            "\u00dcn\u00ef"
+          ]
+        }
+      ]
+    },
+    "expected": "\u2006\t\u03c7\uf023\u862e\u001e\u001c\ub063\u2000B",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0063",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "it's",
+        "it's",
+        "critic",
+        "critic",
+        "it's"
+      ],
+      "merge_strategy": "structured",
+      "results": [
+        {
+          "content": "\u1680\u4631x\t\ud84b\udd92+\ue000\u0085",
+          "status": "success",
+          "agents_used": []
+        },
+        {
+          "content": "\udbff\udfff\udbe4\udc4f\ud83d\ude00\n\uff37\uc916 ",
+          "status": "error",
+          "agents_used": []
+        },
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": []
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "12"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": []
+        }
+      ]
+    },
+    "expected": "{\"it's\": '', 'critic': ''}",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0064",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "it's"
+      ],
+      "merge_strategy": "other",
+      "results": [
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "critic"
+          ]
+        }
+      ]
+    },
+    "expected": "",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0065",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "a",
+        "agent-1",
+        "say \"hi\""
+      ],
+      "merge_strategy": "concatenate",
+      "results": [
+        {
+          "content": "f\ud840\ude2a\udba1\udc30",
+          "status": "error",
+          "agents_used": []
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "it's"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            ""
+          ]
+        }
+      ]
+    },
+    "expected": "f\ud840\ude2a\udba1\udc30",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0066",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "",
+        "agent-1"
+      ],
+      "merge_strategy": "first_success",
+      "results": [
+        {
+          "content": "\u2002\u200a",
+          "status": "success",
+          "agents_used": [
+            "a"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "\u00dcn\u00ef"
+          ]
+        }
+      ]
+    },
+    "expected": "\u2002\u200a",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0067",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "a",
+        "writer",
+        "writer",
+        "say \"hi\""
+      ],
+      "merge_strategy": "structured",
+      "results": [
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            "agent-1"
+          ]
+        },
+        {
+          "content": "\u8052*\u2007\ud808\udcb2_d\u2db1",
+          "status": "error",
+          "agents_used": []
+        },
+        {
+          "content": "c\u03c2,^K",
+          "status": "success",
+          "agents_used": [
+            "critic"
+          ]
+        },
+        {
+          "content": "8`\udbec\udfa9\u9512",
+          "status": "success",
+          "agents_used": []
+        }
+      ]
+    },
+    "expected": "{'a': '', 'writer': 'c\u03c2,^K', 'say \"hi\"': '8`\\U0010b3a9\u9512'}",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0068",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "",
+        "writer",
+        "a",
+        "12",
+        "writer"
+      ],
+      "merge_strategy": "concatenate",
+      "results": [
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            "\u00dcn\u00ef"
+          ]
+        },
+        {
+          "content": "\u0007\u1680\uab70\ud806\uddca\udbb1\udd2cX\ud847\udf4eP\u3000aZ",
+          "status": "success",
+          "agents_used": [
+            "a"
+          ]
+        },
+        {
+          "content": "\ud86f\udc97\u2029\udb9c\ude87\u3000\u164a\u31f8\udba8\udc8a",
+          "status": "success",
+          "agents_used": []
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": []
+        },
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            "it's"
+          ]
+        }
+      ]
+    },
+    "expected": "\u0007\u1680\uab70\ud806\uddca\udbb1\udd2cX\ud847\udf4eP\u3000aZ\n\n\ud86f\udc97\u2029\udb9c\ude87\u3000\u164a\u31f8\udba8\udc8a",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0069",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "say \"hi\"",
+        "it's",
+        "7",
+        "it's"
+      ],
+      "merge_strategy": "concatenate",
+      "results": [
+        {
+          "content": "Q",
+          "status": "error",
+          "agents_used": [
+            "say \"hi\""
+          ]
+        },
+        {
+          "content": "0\ufb01x\u48271\u3976",
+          "status": "success",
+          "agents_used": [
+            "\u00dcn\u00ef"
+          ]
+        },
+        {
+          "content": "\u92d9\u0378\ucbcc\n\ud848\udeaf(\\zz.",
+          "status": "error",
+          "agents_used": [
+            "critic"
+          ]
+        },
+        {
+          "content": "\udb84\udc8cp\"\udb8c\udf54u",
+          "status": "success",
+          "agents_used": [
+            "writer"
+          ]
+        }
+      ]
+    },
+    "expected": "Q\n\n0\ufb01x\u48271\u3976\n\n\u92d9\u0378\ucbcc\n\ud848\udeaf(\\zz.\n\n\udb84\udc8cp\"\udb8c\udf54u",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0070",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "it's"
+      ],
+      "merge_strategy": "first_success",
+      "results": [
+        {
+          "content": "H\ud880\udd36{\u6f0cx_UaW5B\udba1\udf8c",
+          "status": "success",
+          "agents_used": [
+            ""
+          ]
+        }
+      ]
+    },
+    "expected": "H\ud880\udd36{\u6f0cx_UaW5B\udba1\udf8c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0071",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "7",
+        "agent-1",
+        "say \"hi\"",
+        "12",
+        "critic"
+      ],
+      "merge_strategy": "other",
+      "results": [
+        {
+          "content": "M\u2649i\udbb3\uddd0",
+          "status": "success",
+          "agents_used": [
+            "\u00dcn\u00ef"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "7"
+          ]
+        },
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            "12"
+          ]
+        },
+        {
+          "content": "\uc28d\u2001\u3b48\u2002\ua07c{\u5974\u001cn{\u27bb",
+          "status": "error",
+          "agents_used": [
+            "\u00dcn\u00ef"
+          ]
+        },
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            "12"
+          ]
+        }
+      ]
+    },
+    "expected": "M\u2649i\udbb3\uddd0\n\n\uc28d\u2001\u3b48\u2002\ua07c{\u5974\u001cn{\u27bb",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0072",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "a",
+        "agent-1",
+        "writer",
+        "7",
+        "it's"
+      ],
+      "merge_strategy": "concatenate",
+      "results": [
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": []
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "critic"
+          ]
+        },
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": []
+        },
+        {
+          "content": "^\\yU",
+          "status": "error",
+          "agents_used": [
+            "it's"
+          ]
+        },
+        {
+          "content": "\u1e9e\udbd0\ude6a\ud84a\udfc6x\u31a4",
+          "status": "success",
+          "agents_used": [
+            "7"
+          ]
+        }
+      ]
+    },
+    "expected": "^\\yU\n\n\u1e9e\udbd0\ude6a\ud84a\udfc6x\u31a4",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0073",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "agent-1",
+        "say \"hi\""
+      ],
+      "merge_strategy": "concatenate",
+      "results": [
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "agent-1"
+          ]
+        },
+        {
+          "content": ",2\ud835\udc12N",
+          "status": "success",
+          "agents_used": []
+        }
+      ]
+    },
+    "expected": ",2\ud835\udc12N",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0074",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "critic",
+        "it's",
+        "12",
+        "a"
+      ],
+      "merge_strategy": "first_success",
+      "results": [
+        {
+          "content": "\u007f\n\udb96\udc45\u1e9e\u205f\ud757\u1e9e>\u06b6\ue6fdM",
+          "status": "success",
+          "agents_used": [
+            "agent-1"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "writer"
+          ]
+        },
+        {
+          "content": "k\r\u829f\u2120l",
+          "status": "success",
+          "agents_used": [
+            "it's"
+          ]
+        },
+        {
+          "content": "&+\ud867\udf88\u8d6d _",
+          "status": "error",
+          "agents_used": []
+        }
+      ]
+    },
+    "expected": "\u007f\n\udb96\udc45\u1e9e\u205f\ud757\u1e9e>\u06b6\ue6fdM",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0075",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "",
+        "say \"hi\"",
+        "agent-1",
+        "critic"
+      ],
+      "merge_strategy": "other",
+      "results": [
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "\u00dcn\u00ef"
+          ]
+        },
+        {
+          "content": "\u001d",
+          "status": "error",
+          "agents_used": [
+            "writer"
+          ]
+        },
+        {
+          "content": "\uffffBk4\udb93\udfcd\fKK\u2237\udb88\udf1aH",
+          "status": "error",
+          "agents_used": [
+            "say \"hi\""
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": []
+        }
+      ]
+    },
+    "expected": "\u001d\n\n\uffffBk4\udb93\udfcd\fKK\u2237\udb88\udf1aH",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0076",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "critic",
+        "7"
+      ],
+      "merge_strategy": "structured",
+      "results": [
+        {
+          "content": "\u5473F\u8b232",
+          "status": "error",
+          "agents_used": [
+            "12"
+          ]
+        },
+        {
+          "content": "\u0aae/EPW\u0007g\uab70XN\u202f",
+          "status": "success",
+          "agents_used": [
+            "7"
+          ]
+        }
+      ]
+    },
+    "expected": "{'critic': '\u5473F\u8b232', '7': '\u0aae/EPW\\x07g\uab70XN\\u202f'}",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0077",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "critic",
+        "7",
+        "a",
+        "say \"hi\""
+      ],
+      "merge_strategy": "structured",
+      "results": [
+        {
+          "content": "L\u636dk\udbbf\udde86\u2000E",
+          "status": "success",
+          "agents_used": []
+        },
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            ""
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "agent-1"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "critic"
+          ]
+        }
+      ]
+    },
+    "expected": "{'critic': 'L\u636dk\\U000ffde86\\u2000E', '7': '', 'a': '', 'say \"hi\"': ''}",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0078",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "agent-1",
+        "7",
+        "\u00dcn\u00ef",
+        "7",
+        "\u00dcn\u00ef"
+      ],
+      "merge_strategy": "concatenate",
+      "results": [
+        {
+          "content": "\u926c",
+          "status": "success",
+          "agents_used": [
+            "\u00dcn\u00ef"
+          ]
+        },
+        {
+          "content": "1\u00df9\u2007",
+          "status": "error",
+          "agents_used": [
+            "a"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": []
+        },
+        {
+          "content": "\u3862\ub5c6\f",
+          "status": "error",
+          "agents_used": [
+            "writer"
+          ]
+        },
+        {
+          "content": "(fK\udba7\udde6\ub42a\u00e9\u000bB\u00df",
+          "status": "success",
+          "agents_used": [
+            "say \"hi\""
+          ]
+        }
+      ]
+    },
+    "expected": "\u926c\n\n1\u00df9\u2007\n\n\u3862\ub5c6\f\n\n(fK\udba7\udde6\ub42a\u00e9\u000bB\u00df",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0079",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "writer",
+        "writer",
+        "it's",
+        "",
+        "writer"
+      ],
+      "merge_strategy": "structured",
+      "results": [
+        {
+          "content": "Z\u200bOh\uc247\ue4dcFS\u001f",
+          "status": "success",
+          "agents_used": [
+            "writer"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "12"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": []
+        },
+        {
+          "content": "\u8f8d\u7c9d\ud852\udd47\u2006#\udbe4\ude004\udbff\udfff",
+          "status": "error",
+          "agents_used": [
+            "it's"
+          ]
+        },
+        {
+          "content": ")\u9c73\u4698\ud800\udf88x",
+          "status": "error",
+          "agents_used": [
+            "\u00dcn\u00ef"
+          ]
+        }
+      ]
+    },
+    "expected": "{'writer': ')\u9c73\u4698\ud800\udf88x', \"it's\": '', '': '\u8f8d\u7c9d\ud852\udd47\\u2006#\\U001092004\\U0010ffff'}",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0080",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "writer"
+      ],
+      "merge_strategy": "structured",
+      "results": [
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "it's"
+          ]
+        }
+      ]
+    },
+    "expected": "{'writer': ''}",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0081",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "a"
+      ],
+      "merge_strategy": "first_success",
+      "results": [
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "a"
+          ]
+        }
+      ]
+    },
+    "expected": "",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0082",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "agent-1",
+        "say \"hi\"",
+        "critic",
+        "it's"
+      ],
+      "merge_strategy": "first_success",
+      "results": [
+        {
+          "content": "\udbbb\udc45",
+          "status": "error",
+          "agents_used": [
+            "say \"hi\""
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "agent-1"
+          ]
+        },
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            "critic"
+          ]
+        },
+        {
+          "content": "\u001c\udbff\udfff\udbff\udfffv",
+          "status": "error",
+          "agents_used": []
+        }
+      ]
+    },
+    "expected": "",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0083",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "a",
+        "",
+        "",
+        ""
+      ],
+      "merge_strategy": "structured",
+      "results": [
+        {
+          "content": "g\u1680",
+          "status": "error",
+          "agents_used": [
+            "\u00dcn\u00ef"
+          ]
+        },
+        {
+          "content": "&P",
+          "status": "success",
+          "agents_used": []
+        },
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            "\u00dcn\u00ef"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            ""
+          ]
+        }
+      ]
+    },
+    "expected": "{'a': 'g\\u1680', '': ''}",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0084",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "a",
+        "\u00dcn\u00ef",
+        "critic",
+        "\u00dcn\u00ef"
+      ],
+      "merge_strategy": "first_success",
+      "results": [
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            ""
+          ]
+        },
+        {
+          "content": "KH\u5414R;",
+          "status": "success",
+          "agents_used": []
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "say \"hi\""
+          ]
+        },
+        {
+          "content": ".8?",
+          "status": "success",
+          "agents_used": [
+            ""
+          ]
+        }
+      ]
+    },
+    "expected": "KH\u5414R;",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0085",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "\u00dcn\u00ef",
+        "critic",
+        "12",
+        "it's"
+      ],
+      "merge_strategy": "other",
+      "results": [
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": []
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "12"
+          ]
+        },
+        {
+          "content": "4",
+          "status": "success",
+          "agents_used": [
+            "writer"
+          ]
+        },
+        {
+          "content": "\u16d4\u35e1\u205f",
+          "status": "error",
+          "agents_used": [
+            "agent-1"
+          ]
+        }
+      ]
+    },
+    "expected": "4\n\n\u16d4\u35e1\u205f",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0086",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "12",
+        "it's",
+        "say \"hi\""
+      ],
+      "merge_strategy": "concatenate",
+      "results": [
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "\u00dcn\u00ef"
+          ]
+        },
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            "say \"hi\""
+          ]
+        },
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            "writer"
+          ]
+        }
+      ]
+    },
+    "expected": "",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0087",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "12"
+      ],
+      "merge_strategy": "structured",
+      "results": [
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "12"
+          ]
+        }
+      ]
+    },
+    "expected": "{'12': ''}",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0088",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "it's",
+        "critic"
+      ],
+      "merge_strategy": "other",
+      "results": [
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "a"
+          ]
+        },
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            "writer"
+          ]
+        }
+      ]
+    },
+    "expected": "",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0089",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "",
+        "it's",
+        "7",
+        "critic"
+      ],
+      "merge_strategy": "first_success",
+      "results": [
+        {
+          "content": "_",
+          "status": "success",
+          "agents_used": [
+            "12"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "it's"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": []
+        },
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            ""
+          ]
+        }
+      ]
+    },
+    "expected": "_",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0090",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "",
+        "",
+        "12",
+        "writer"
+      ],
+      "merge_strategy": "concatenate",
+      "results": [
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "it's"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "agent-1"
+          ]
+        },
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            "writer"
+          ]
+        },
+        {
+          "content": "\uea33'$\u205f\u13a0\u3faa\u6b4ck\u36a8C\udbd4\uddc6",
+          "status": "success",
+          "agents_used": [
+            ""
+          ]
+        }
+      ]
+    },
+    "expected": "\uea33'$\u205f\u13a0\u3faa\u6b4ck\u36a8C\udbd4\uddc6",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0091",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "it's"
+      ],
+      "merge_strategy": "other",
+      "results": [
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": []
+        }
+      ]
+    },
+    "expected": "",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0092",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "a",
+        "writer",
+        "it's",
+        "12"
+      ],
+      "merge_strategy": "concatenate",
+      "results": [
+        {
+          "content": "\u200b\u9c7c\u4acc+6\u2000",
+          "status": "success",
+          "agents_used": [
+            "agent-1"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": []
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": []
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "agent-1"
+          ]
+        }
+      ]
+    },
+    "expected": "\u200b\u9c7c\u4acc+6\u2000",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0093",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "12",
+        "it's",
+        "12",
+        "critic"
+      ],
+      "merge_strategy": "first_success",
+      "results": [
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "it's"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "writer"
+          ]
+        },
+        {
+          "content": "\u205f!2\ue010\u3000\ub8a3\udbc6\udfc9\udb40\udc01hc'",
+          "status": "error",
+          "agents_used": [
+            "critic"
+          ]
+        },
+        {
+          "content": "a \uc24b\udb8b\udc9d.",
+          "status": "error",
+          "agents_used": [
+            "a"
+          ]
+        }
+      ]
+    },
+    "expected": "",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0094",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "7",
+        "say \"hi\"",
+        "critic",
+        "agent-1"
+      ],
+      "merge_strategy": "concatenate",
+      "results": [
+        {
+          "content": "wZ\ub516\u165d\u0378\u8d1e\u001e\u00e9J\u3e41",
+          "status": "error",
+          "agents_used": []
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "7"
+          ]
+        },
+        {
+          "content": "\u00ad",
+          "status": "success",
+          "agents_used": []
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "12"
+          ]
+        }
+      ]
+    },
+    "expected": "wZ\ub516\u165d\u0378\u8d1e\u001e\u00e9J\u3e41\n\n\u00ad",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0095",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "it's",
+        "7"
+      ],
+      "merge_strategy": "first_success",
+      "results": [
+        {
+          "content": "k\ub5ae\u54db\uee2a",
+          "status": "success",
+          "agents_used": [
+            ""
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "a"
+          ]
+        }
+      ]
+    },
+    "expected": "k\ub5ae\u54db\uee2a",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0096",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "7",
+        ""
+      ],
+      "merge_strategy": "concatenate",
+      "results": [
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            "\u00dcn\u00ef"
+          ]
+        },
+        {
+          "content": "\u202fj]",
+          "status": "success",
+          "agents_used": [
+            "agent-1"
+          ]
+        }
+      ]
+    },
+    "expected": "\u202fj]",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0097",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "7",
+        "a",
+        "\u00dcn\u00ef",
+        "it's",
+        "writer"
+      ],
+      "merge_strategy": "first_success",
+      "results": [
+        {
+          "content": "mM\u5dd2VT",
+          "status": "success",
+          "agents_used": [
+            "say \"hi\""
+          ]
+        },
+        {
+          "content": "\ub2ad\u1e9e\uc1d9\u1c9dtqa",
+          "status": "success",
+          "agents_used": [
+            "a"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "critic"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": []
+        },
+        {
+          "content": " \udbc3\udc57\f\ud885\udef7\u76e7\u00a0\n\u2000\u001b",
+          "status": "success",
+          "agents_used": [
+            "writer"
+          ]
+        }
+      ]
+    },
+    "expected": "mM\u5dd2VT",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0098",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "a",
+        "writer",
+        "\u00dcn\u00ef",
+        "",
+        "7"
+      ],
+      "merge_strategy": "other",
+      "results": [
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            "writer"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            ""
+          ]
+        },
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            "critic"
+          ]
+        },
+        {
+          "content": "]^~\u001e&\uaac01\u001c\u65ad_\u03a31",
+          "status": "success",
+          "agents_used": [
+            "writer"
+          ]
+        },
+        {
+          "content": "\t+\uf0e2\n\ud801\udc00\u5675\u86f8",
+          "status": "success",
+          "agents_used": [
+            "agent-1"
+          ]
+        }
+      ]
+    },
+    "expected": "]^~\u001e&\uaac01\u001c\u65ad_\u03a31\n\n\t+\uf0e2\n\ud801\udc00\u5675\u86f8",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0099",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "say \"hi\"",
+        "7"
+      ],
+      "merge_strategy": "first_success",
+      "results": [
+        {
+          "content": "if\u0378\u8fdc\uf2db\u0d94\uc6a1\u202f\ub759",
+          "status": "error",
+          "agents_used": [
+            "a"
+          ]
+        },
+        {
+          "content": "\u2000\ue7a9w\u779cf",
+          "status": "success",
+          "agents_used": [
+            "12"
+          ]
+        }
+      ]
+    },
+    "expected": "\u2000\ue7a9w\u779cf",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0100",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "it's",
+        "\u00dcn\u00ef",
+        "12",
+        "critic",
+        "\u00dcn\u00ef"
+      ],
+      "merge_strategy": "structured",
+      "results": [
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "it's"
+          ]
+        },
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            ""
+          ]
+        },
+        {
+          "content": "\u0378\u2004",
+          "status": "success",
+          "agents_used": [
+            "12"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "7"
+          ]
+        },
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": []
+        }
+      ]
+    },
+    "expected": "{\"it's\": '', '\u00dcn\u00ef': '', '12': '\\u0378\\u2004', 'critic': ''}",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0101",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "12",
+        "\u00dcn\u00ef",
+        "say \"hi\"",
+        ""
+      ],
+      "merge_strategy": "other",
+      "results": [
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "a"
+          ]
+        },
+        {
+          "content": "\u0000\u22b2\u5515Z\u001cp\u93d9",
+          "status": "success",
+          "agents_used": [
+            "it's"
+          ]
+        },
+        {
+          "content": "h\u01c5p#}\u2991\u202f\u28a9",
+          "status": "error",
+          "agents_used": [
+            ""
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            ""
+          ]
+        }
+      ]
+    },
+    "expected": "\u0000\u22b2\u5515Z\u001cp\u93d9\n\nh\u01c5p#}\u2991\u202f\u28a9",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0102",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "7",
+        "say \"hi\"",
+        "",
+        "7"
+      ],
+      "merge_strategy": "other",
+      "results": [
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": []
+        },
+        {
+          "content": "\u1413\u3c06=3\u0b56",
+          "status": "success",
+          "agents_used": [
+            "say \"hi\""
+          ]
+        },
+        {
+          "content": "\u1680^\u03c2\u2029",
+          "status": "success",
+          "agents_used": [
+            "say \"hi\""
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": []
+        }
+      ]
+    },
+    "expected": "\u1413\u3c06=3\u0b56\n\n\u1680^\u03c2\u2029",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0103",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "writer",
+        "say \"hi\"",
+        "7",
+        "12",
+        "say \"hi\""
+      ],
+      "merge_strategy": "structured",
+      "results": [
+        {
+          "content": "]\ua2db",
+          "status": "error",
+          "agents_used": [
+            "agent-1"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "a"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "\u00dcn\u00ef"
+          ]
+        },
+        {
+          "content": "cNk~h\u01c5\uffff",
+          "status": "success",
+          "agents_used": [
+            "7"
+          ]
+        },
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            "agent-1"
+          ]
+        }
+      ]
+    },
+    "expected": "{'writer': ']\ua2db', 'say \"hi\"': '', '7': '', '12': 'cNk~h\u01c5\\uffff'}",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0104",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "",
+        "12"
+      ],
+      "merge_strategy": "other",
+      "results": [
+        {
+          "content": "w\u202fQ\u2008",
+          "status": "success",
+          "agents_used": [
+            "a"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": []
+        }
+      ]
+    },
+    "expected": "w\u202fQ\u2008",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0105",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "12",
+        "",
+        "it's"
+      ],
+      "merge_strategy": "other",
+      "results": [
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "it's"
+          ]
+        },
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            "12"
+          ]
+        },
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            "\u00dcn\u00ef"
+          ]
+        }
+      ]
+    },
+    "expected": "",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0106",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "\u00dcn\u00ef",
+        "7",
+        "it's"
+      ],
+      "merge_strategy": "structured",
+      "results": [
+        {
+          "content": "\u001f\udbca\udf5b\u000by4p\u6ddb\uc54aB",
+          "status": "error",
+          "agents_used": [
+            "critic"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "writer"
+          ]
+        },
+        {
+          "content": "Ly\u00a0",
+          "status": "success",
+          "agents_used": [
+            "say \"hi\""
+          ]
+        }
+      ]
+    },
+    "expected": "{'\u00dcn\u00ef': '\\x1f\\U00102b5b\\x0by4p\u6ddb\uc54aB', '7': '', \"it's\": 'Ly\\xa0'}",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0107",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "critic",
+        "12"
+      ],
+      "merge_strategy": "first_success",
+      "results": [
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "a"
+          ]
+        },
+        {
+          "content": "\u2009\u4f7d\u001f\u00a0\udbf1\udd3e",
+          "status": "success",
+          "agents_used": [
+            "agent-1"
+          ]
+        }
+      ]
+    },
+    "expected": "",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0108",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        ""
+      ],
+      "merge_strategy": "structured",
+      "results": [
+        {
+          "content": "A\udbab\udd5c",
+          "status": "error",
+          "agents_used": [
+            "\u00dcn\u00ef"
+          ]
+        }
+      ]
+    },
+    "expected": "{'': 'A\\U000fad5c'}",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0109",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "12"
+      ],
+      "merge_strategy": "concatenate",
+      "results": [
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "writer"
+          ]
+        }
+      ]
+    },
+    "expected": "",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0110",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "say \"hi\"",
+        "critic",
+        "12"
+      ],
+      "merge_strategy": "other",
+      "results": [
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "\u00dcn\u00ef"
+          ]
+        },
+        {
+          "content": "T\u1680~\u81ad\\",
+          "status": "success",
+          "agents_used": [
+            "it's"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "it's"
+          ]
+        }
+      ]
+    },
+    "expected": "T\u1680~\u81ad\\",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0111",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "critic",
+        "say \"hi\"",
+        ""
+      ],
+      "merge_strategy": "other",
+      "results": [
+        {
+          "content": "a\u200b\uf732P/\u0149\u1e9e1\udbe3\udf6a",
+          "status": "success",
+          "agents_used": []
+        },
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            "critic"
+          ]
+        },
+        {
+          "content": "\u6b89\u02f0\ud871\udf09\u2d1b60=\u727fk",
+          "status": "success",
+          "agents_used": [
+            "\u00dcn\u00ef"
+          ]
+        }
+      ]
+    },
+    "expected": "a\u200b\uf732P/\u0149\u1e9e1\udbe3\udf6a\n\n\u6b89\u02f0\ud871\udf09\u2d1b60=\u727fk",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0112",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "writer",
+        "critic",
+        "7",
+        "critic"
+      ],
+      "merge_strategy": "other",
+      "results": [
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            "critic"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "7"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": []
+        },
+        {
+          "content": "U1G1",
+          "status": "success",
+          "agents_used": [
+            "12"
+          ]
+        }
+      ]
+    },
+    "expected": "U1G1",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0113",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "\u00dcn\u00ef",
+        "7"
+      ],
+      "merge_strategy": "structured",
+      "results": [
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            ""
+          ]
+        },
+        {
+          "content": "\n\r\f\u00c5\u0000\uebbf\\\u0085\ud877\udef1<",
+          "status": "success",
+          "agents_used": [
+            "12"
+          ]
+        }
+      ]
+    },
+    "expected": "{'\u00dcn\u00ef': '', '7': '\\n\\r\\x0c\u00c5\\x00\\uebbf\\\\\\x85\ud877\udef1<'}",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0114",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "\u00dcn\u00ef",
+        "agent-1",
+        "\u00dcn\u00ef"
+      ],
+      "merge_strategy": "first_success",
+      "results": [
+        {
+          "content": "t",
+          "status": "error",
+          "agents_used": [
+            "it's"
+          ]
+        },
+        {
+          "content": "-&+\u62ea1",
+          "status": "error",
+          "agents_used": []
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "say \"hi\""
+          ]
+        }
+      ]
+    },
+    "expected": "",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0115",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "it's"
+      ],
+      "merge_strategy": "other",
+      "results": [
+        {
+          "content": "\u001fC\udbd4\udd63Fe",
+          "status": "error",
+          "agents_used": [
+            "agent-1"
+          ]
+        }
+      ]
+    },
+    "expected": "\u001fC\udbd4\udd63Fe",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0116",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "agent-1",
+        "writer"
+      ],
+      "merge_strategy": "structured",
+      "results": [
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": []
+        },
+        {
+          "content": "\u000b*\u00a0.",
+          "status": "success",
+          "agents_used": [
+            "it's"
+          ]
+        }
+      ]
+    },
+    "expected": "{'agent-1': '', 'writer': '\\x0b*\\xa0.'}",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0117",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "a"
+      ],
+      "merge_strategy": "structured",
+      "results": [
+        {
+          "content": ",\udbf6\udcc8,",
+          "status": "success",
+          "agents_used": [
+            "12"
+          ]
+        }
+      ]
+    },
+    "expected": "{'a': ',\\U0010d8c8,'}",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0118",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "7",
+        "12"
+      ],
+      "merge_strategy": "first_success",
+      "results": [
+        {
+          "content": "\u20d5\ub056\\\u123f\u7b0dbF:\ub436+",
+          "status": "success",
+          "agents_used": [
+            "say \"hi\""
+          ]
+        },
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            "12"
+          ]
+        }
+      ]
+    },
+    "expected": "\u20d5\ub056\\\u123f\u7b0dbF:\ub436+",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0119",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "writer",
+        "it's"
+      ],
+      "merge_strategy": "concatenate",
+      "results": [
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            "7"
+          ]
+        },
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            "say \"hi\""
+          ]
+        }
+      ]
+    },
+    "expected": "",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0120",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "writer"
+      ],
+      "merge_strategy": "first_success",
+      "results": [
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            "7"
+          ]
+        }
+      ]
+    },
+    "expected": "",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0121",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "it's",
+        "\u00dcn\u00ef",
+        "say \"hi\"",
+        ""
+      ],
+      "merge_strategy": "other",
+      "results": [
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": []
+        },
+        {
+          "content": "\u4cce@5",
+          "status": "success",
+          "agents_used": [
+            "7"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": []
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "7"
+          ]
+        }
+      ]
+    },
+    "expected": "\u4cce@5",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0122",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "it's",
+        "say \"hi\"",
+        "12"
+      ],
+      "merge_strategy": "structured",
+      "results": [
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            "12"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": []
+        },
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            "12"
+          ]
+        }
+      ]
+    },
+    "expected": "{\"it's\": '', 'say \"hi\"': '', '12': ''}",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0123",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "",
+        "\u00dcn\u00ef"
+      ],
+      "merge_strategy": "concatenate",
+      "results": [
+        {
+          "content": "\u0c32[`\u9a9d\u205f\u1536*\ua2c6\u45a2'",
+          "status": "error",
+          "agents_used": [
+            "12"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "12"
+          ]
+        }
+      ]
+    },
+    "expected": "\u0c32[`\u9a9d\u205f\u1536*\ua2c6\u45a2'",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0124",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "say \"hi\"",
+        "critic",
+        "critic",
+        "agent-1",
+        "say \"hi\""
+      ],
+      "merge_strategy": "concatenate",
+      "results": [
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            "writer"
+          ]
+        },
+        {
+          "content": "\u03a3\u8c78\u2029",
+          "status": "success",
+          "agents_used": [
+            "\u00dcn\u00ef"
+          ]
+        },
+        {
+          "content": "\u2028\u4150h\u202f\ud1d8\ubfe2",
+          "status": "success",
+          "agents_used": []
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "a"
+          ]
+        },
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            "7"
+          ]
+        }
+      ]
+    },
+    "expected": "\u03a3\u8c78\u2029\n\n\u2028\u4150h\u202f\ud1d8\ubfe2",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0125",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "7"
+      ],
+      "merge_strategy": "other",
+      "results": [
+        {
+          "content": "\u001c\u250b\u6f54\u00ad\udb40\udc01",
+          "status": "success",
+          "agents_used": []
+        }
+      ]
+    },
+    "expected": "\u001c\u250b\u6f54\u00ad\udb40\udc01",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0126",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "\u00dcn\u00ef",
+        "\u00dcn\u00ef",
+        "12"
+      ],
+      "merge_strategy": "first_success",
+      "results": [
+        {
+          "content": "\udbe2\udc98\uc742\ub2e9\u1987",
+          "status": "success",
+          "agents_used": [
+            "agent-1"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": []
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "say \"hi\""
+          ]
+        }
+      ]
+    },
+    "expected": "\udbe2\udc98\uc742\ub2e9\u1987",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0127",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "7"
+      ],
+      "merge_strategy": "structured",
+      "results": [
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "say \"hi\""
+          ]
+        }
+      ]
+    },
+    "expected": "{'7': ''}",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0128",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "12",
+        "say \"hi\""
+      ],
+      "merge_strategy": "first_success",
+      "results": [
+        {
+          "content": "\udb82\udca2\udbdb\ude9b\ud83d\ude00D\ucf15-%\u000b]",
+          "status": "success",
+          "agents_used": []
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "say \"hi\""
+          ]
+        }
+      ]
+    },
+    "expected": "\udb82\udca2\udbdb\ude9b\ud83d\ude00D\ucf15-%\u000b]",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0129",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "say \"hi\"",
+        "7",
+        "it's",
+        "critic",
+        "writer"
+      ],
+      "merge_strategy": "concatenate",
+      "results": [
+        {
+          "content": "\u00c5\ube62\u33e9\\Y\u13a07\ud83d\uddd4\u2029\u9324",
+          "status": "success",
+          "agents_used": []
+        },
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            ""
+          ]
+        },
+        {
+          "content": "]w\ue000\ud855\udf3d`\ud835\udd18vl\uc0c0",
+          "status": "success",
+          "agents_used": [
+            "\u00dcn\u00ef"
+          ]
+        },
+        {
+          "content": "\u01c5\u2003\u00cb\udbf1\udd12.b\udb40\udc01\\",
+          "status": "error",
+          "agents_used": [
+            "critic"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "12"
+          ]
+        }
+      ]
+    },
+    "expected": "\u00c5\ube62\u33e9\\Y\u13a07\ud83d\uddd4\u2029\u9324\n\n]w\ue000\ud855\udf3d`\ud835\udd18vl\uc0c0\n\n\u01c5\u2003\u00cb\udbf1\udd12.b\udb40\udc01\\",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0130",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "it's"
+      ],
+      "merge_strategy": "structured",
+      "results": [
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "\u00dcn\u00ef"
+          ]
+        }
+      ]
+    },
+    "expected": "{\"it's\": ''}",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0131",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "\u00dcn\u00ef"
+      ],
+      "merge_strategy": "other",
+      "results": [
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "7"
+          ]
+        }
+      ]
+    },
+    "expected": "",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0132",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "7",
+        ""
+      ],
+      "merge_strategy": "structured",
+      "results": [
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            "critic"
+          ]
+        },
+        {
+          "content": "\ud887\udf02\u202f\ue4dc\u1680Id)*\u2007\u476b\u007f",
+          "status": "success",
+          "agents_used": []
+        }
+      ]
+    },
+    "expected": "{'7': '', '': '\ud887\udf02\\u202f\\ue4dc\\u1680Id)*\\u2007\u476b\\x7f'}",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0133",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "say \"hi\"",
+        "it's",
+        "writer",
+        ""
+      ],
+      "merge_strategy": "structured",
+      "results": [
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": []
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": []
+        },
+        {
+          "content": "\u7de5(2\u2029I\ud835\udd18t",
+          "status": "error",
+          "agents_used": [
+            "12"
+          ]
+        },
+        {
+          "content": "\u01c5\udb8b\udc64S\ud80d\udc17\u4987\uf5efP\u05a3E\u1d27?",
+          "status": "error",
+          "agents_used": [
+            "agent-1"
+          ]
+        }
+      ]
+    },
+    "expected": "{'say \"hi\"': '', \"it's\": '', 'writer': '\u7de5(2\\u2029I\ud835\udd18t', '': '\u01c5\\U000f2c64S\ud80d\udc17\u4987\\uf5efP\u05a3E\u1d27?'}",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0134",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "\u00dcn\u00ef",
+        "agent-1",
+        "7",
+        ""
+      ],
+      "merge_strategy": "concatenate",
+      "results": [
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": []
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "a"
+          ]
+        },
+        {
+          "content": ">By\u01c5\u205f8\u0498\u00df\ub9d9\u001f1\u0130",
+          "status": "success",
+          "agents_used": [
+            "\u00dcn\u00ef"
+          ]
+        },
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            "critic"
+          ]
+        }
+      ]
+    },
+    "expected": ">By\u01c5\u205f8\u0498\u00df\ub9d9\u001f1\u0130",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0135",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "writer",
+        "7"
+      ],
+      "merge_strategy": "other",
+      "results": [
+        {
+          "content": "\ud869\ude7e\u0149",
+          "status": "success",
+          "agents_used": []
+        },
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            "a"
+          ]
+        }
+      ]
+    },
+    "expected": "\ud869\ude7e\u0149",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0136",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "",
+        "it's",
+        "\u00dcn\u00ef",
+        "\u00dcn\u00ef",
+        ""
+      ],
+      "merge_strategy": "first_success",
+      "results": [
+        {
+          "content": "\u00c5,",
+          "status": "error",
+          "agents_used": [
+            "it's"
+          ]
+        },
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            "\u00dcn\u00ef"
+          ]
+        },
+        {
+          "content": "\u200b\ue000\udbcf\udc3c\u001b\u000b",
+          "status": "error",
+          "agents_used": [
+            "writer"
+          ]
+        },
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            "7"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": []
+        }
+      ]
+    },
+    "expected": "",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0137",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "",
+        "writer",
+        "a"
+      ],
+      "merge_strategy": "structured",
+      "results": [
+        {
+          "content": "\udb88\udddd\uc998",
+          "status": "success",
+          "agents_used": [
+            ""
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "agent-1"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "it's"
+          ]
+        }
+      ]
+    },
+    "expected": "{'': '\\U000f21dd\uc998', 'writer': '', 'a': ''}",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0138",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "7"
+      ],
+      "merge_strategy": "first_success",
+      "results": [
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "a"
+          ]
+        }
+      ]
+    },
+    "expected": "",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0139",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "12"
+      ],
+      "merge_strategy": "structured",
+      "results": [
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "writer"
+          ]
+        }
+      ]
+    },
+    "expected": "{'12': ''}",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0140",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "it's"
+      ],
+      "merge_strategy": "other",
+      "results": [
+        {
+          "content": "pl\uf39b\u45a4\u0378\u0000I",
+          "status": "error",
+          "agents_used": [
+            "writer"
+          ]
+        }
+      ]
+    },
+    "expected": "pl\uf39b\u45a4\u0378\u0000I",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0141",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "agent-1",
+        "7",
+        "critic",
+        "critic",
+        "\u00dcn\u00ef"
+      ],
+      "merge_strategy": "concatenate",
+      "results": [
+        {
+          "content": "\u483bR[w\ue01c\u6dad\u3d2f\u0b71\u1680\u00e9\u873d\u202f",
+          "status": "error",
+          "agents_used": [
+            "writer"
+          ]
+        },
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            "critic"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "a"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "critic"
+          ]
+        },
+        {
+          "content": "}",
+          "status": "error",
+          "agents_used": [
+            "a"
+          ]
+        }
+      ]
+    },
+    "expected": "\u483bR[w\ue01c\u6dad\u3d2f\u0b71\u1680\u00e9\u873d\u202f\n\n}",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0142",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        ""
+      ],
+      "merge_strategy": "structured",
+      "results": [
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": []
+        }
+      ]
+    },
+    "expected": "{'': ''}",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0143",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "it's",
+        "critic",
+        "agent-1"
+      ],
+      "merge_strategy": "concatenate",
+      "results": [
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            "it's"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": []
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": []
+        }
+      ]
+    },
+    "expected": "",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0144",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "it's",
+        "it's",
+        "writer",
+        ""
+      ],
+      "merge_strategy": "first_success",
+      "results": [
+        {
+          "content": "\ub10e ",
+          "status": "error",
+          "agents_used": []
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "critic"
+          ]
+        },
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            "7"
+          ]
+        },
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": []
+        }
+      ]
+    },
+    "expected": "",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0145",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "12",
+        "",
+        "writer"
+      ],
+      "merge_strategy": "structured",
+      "results": [
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": []
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "say \"hi\""
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": []
+        }
+      ]
+    },
+    "expected": "{'12': '', '': '', 'writer': ''}",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0146",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "writer",
+        "",
+        "critic",
+        "agent-1",
+        "7"
+      ],
+      "merge_strategy": "concatenate",
+      "results": [
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "say \"hi\""
+          ]
+        },
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            ""
+          ]
+        },
+        {
+          "content": "O\u7878.k\ud508}\"\udbcb\ude27\u03a3",
+          "status": "success",
+          "agents_used": [
+            "say \"hi\""
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "agent-1"
+          ]
+        },
+        {
+          "content": "\u01c5{!",
+          "status": "success",
+          "agents_used": [
+            "12"
+          ]
+        }
+      ]
+    },
+    "expected": "O\u7878.k\ud508}\"\udbcb\ude27\u03a3\n\n\u01c5{!",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0147",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "agent-1",
+        "",
+        "writer",
+        "7",
+        "\u00dcn\u00ef"
+      ],
+      "merge_strategy": "structured",
+      "results": [
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "agent-1"
+          ]
+        },
+        {
+          "content": "\ud16d\ud849\udd09(\u000b\u2005M\u6f4a\u2346\udb40\udc01\ud874\ude7a\u61eeE",
+          "status": "success",
+          "agents_used": [
+            "\u00dcn\u00ef"
+          ]
+        },
+        {
+          "content": "\udb40\udc018\u1de2\u2028T\ud879\ude53*\u2fc3~\u001f\u2714",
+          "status": "success",
+          "agents_used": [
+            "it's"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "agent-1"
+          ]
+        },
+        {
+          "content": "",
+          "status": "error",
+          "agents_used": [
+            "\u00dcn\u00ef"
+          ]
+        }
+      ]
+    },
+    "expected": "{'agent-1': '', '': '\ud16d\ud849\udd09(\\x0b\\u2005M\u6f4a\u2346\\U000e0001\ud874\ude7a\u61eeE', 'writer': '\\U000e00018\u1de2\\u2028T\ud879\ude53*\u2fc3~\\x1f\u2714', '7': '', '\u00dcn\u00ef': ''}",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0148",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "12",
+        "say \"hi\"",
+        "it's",
+        "",
+        "critic"
+      ],
+      "merge_strategy": "structured",
+      "results": [
+        {
+          "content": "n\u00dfP",
+          "status": "success",
+          "agents_used": [
+            "critic"
+          ]
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": []
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": []
+        },
+        {
+          "content": "\ua176\u202f\u9af4S\uab70\u2009",
+          "status": "error",
+          "agents_used": [
+            "12"
+          ]
+        },
+        {
+          "content": "\u01c5u\ud801\udc00\u00a0\u03c2\u4fda\ud857\udecf",
+          "status": "success",
+          "agents_used": [
+            "a"
+          ]
+        }
+      ]
+    },
+    "expected": "{'12': 'n\u00dfP', 'say \"hi\"': '', \"it's\": '', '': '\ua176\\u202f\u9af4S\uab70\\u2009', 'critic': '\u01c5u\ud801\udc00\\xa0\u03c2\u4fda\ud857\udecf'}",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "temporal.parallel-workflow-merge.0149",
+    "area": "temporal",
+    "kind": "derive",
+    "compare": "bytes",
+    "input": {
+      "agent_names": [
+        "say \"hi\"",
+        "writer"
+      ],
+      "merge_strategy": "other",
+      "results": [
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": []
+        },
+        {
+          "content": "",
+          "status": "success",
+          "agents_used": [
+            "12"
+          ]
+        }
+      ]
+    },
+    "expected": "",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  }
+]

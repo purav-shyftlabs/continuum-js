@@ -1,0 +1,113 @@
+{
+  "schema": "continuum-cassette/1",
+  "recorded_with": {
+    "sdk": "python",
+    "version": "2.1.0",
+    "at": "2026-12-10T07:27:50.181824+00:00",
+    "synthetic": true,
+    "note": "synthetic, re-record in nightly"
+  },
+  "interactions": [
+    {
+      "provider": "anthropic",
+      "request": {
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "max_tokens": 64,
+          "messages": [
+            {
+              "role": "user",
+              "content": "café ☕ naïve"
+            }
+          ],
+          "model": "claude-opus-4-1",
+          "stream": true
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream"
+        },
+        "body": null,
+        "sse": [
+          "event: message_start\ndata: {\"type\": \"message_start\", \"message\": {\"id\": \"msg_647bc52d5ba9da42\", \"type\": \"message\", \"role\": \"assistant\", \"model\": \"claude-opus-4-1\", \"content\": [], \"stop_reason\": null, \"stop_sequence\": null, \"usage\": {\"input_tokens\": 197, \"output_tokens\": 1}}}",
+          "event: content_block_start\ndata: {\"type\": \"content_block_start\", \"index\": 0, \"content_block\": {\"type\": \"text\", \"text\": \"\"}}",
+          "event: content_block_delta\ndata: {\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"text_delta\", \"text\": \"x don\"}}",
+          "event: content_block_delta\ndata: {\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"text_delta\", \"text\": \"e del\"}}",
+          "event: content_block_delta\ndata: {\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"text_delta\", \"text\": \"ta\"}}",
+          "event: content_block_stop\ndata: {\"type\": \"content_block_stop\", \"index\": 0}",
+          "event: message_delta\ndata: {\"type\": \"message_delta\", \"delta\": {\"stop_reason\": \"end_turn\", \"stop_sequence\": null}, \"usage\": {\"output_tokens\": 60}}",
+          "event: message_stop\ndata: {\"type\": \"message_stop\"}"
+        ]
+      }
+    }
+  ],
+  "call": {
+    "provider": "anthropic",
+    "provider_options": {},
+    "kind": "astream",
+    "messages": [
+      {
+        "role": "user",
+        "content": "café ☕ naïve"
+      }
+    ],
+    "config": {
+      "model": "claude-opus-4-1",
+      "temperature": null,
+      "max_tokens": 64
+    },
+    "tools": null,
+    "tool_choice": null,
+    "expected": [
+      {
+        "id": null,
+        "model": null,
+        "content": "x don",
+        "role": null,
+        "tool_calls": null,
+        "finish_reason": null,
+        "is_finished": false
+      },
+      {
+        "id": null,
+        "model": null,
+        "content": "e del",
+        "role": null,
+        "tool_calls": null,
+        "finish_reason": null,
+        "is_finished": false
+      },
+      {
+        "id": null,
+        "model": null,
+        "content": "ta",
+        "role": null,
+        "tool_calls": null,
+        "finish_reason": null,
+        "is_finished": false
+      },
+      {
+        "id": null,
+        "model": "claude-opus-4-1",
+        "content": null,
+        "role": null,
+        "tool_calls": null,
+        "finish_reason": "stop",
+        "is_finished": true
+      }
+    ]
+  }
+}

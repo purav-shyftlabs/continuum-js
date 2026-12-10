@@ -1,0 +1,312 @@
+{
+  "schema": "continuum-cassette/1",
+  "recorded_with": {
+    "sdk": "python",
+    "version": "2.1.0",
+    "at": "2026-12-10T18:57:42.278554+00:00",
+    "synthetic": true,
+    "note": "synthetic, re-record in nightly"
+  },
+  "interactions": [
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "system",
+              "content": "naïve"
+            },
+            {
+              "role": "user",
+              "content": "q\"uote server outage"
+            }
+          ],
+          "temperature": 0.7
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wfba5c4695",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "back\\slash 42",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 16,
+            "completion_tokens": 5,
+            "total_tokens": 21
+          }
+        },
+        "sse": null
+      }
+    },
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Is the task complete? Respond with 'COMPLETE' if done, or 'CONTINUE' if more work is needed.\n\nOriginal task:\nq\"uote server outage\n\nRecent iterations:\nIteration 1: back\\slash 42...\n\nCurrent output:\nback\\slash 42\n\nIs the task complete? Respond with exactly 'COMPLETE' or 'CONTINUE':"
+            }
+          ],
+          "max_tokens": 4096,
+          "temperature": 0.1
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wf894981ff",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "COMPLETE",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 11,
+            "completion_tokens": 5,
+            "total_tokens": 16
+          }
+        },
+        "sse": null
+      }
+    },
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "system",
+              "content": "naïve"
+            },
+            {
+              "role": "user",
+              "content": "q\"uote"
+            }
+          ],
+          "temperature": 0.7
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wf3cbeff27",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "gamma x hello",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 16,
+            "completion_tokens": 5,
+            "total_tokens": 21
+          }
+        },
+        "sse": null
+      }
+    },
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Is the task complete? Respond with 'COMPLETE' if done, or 'CONTINUE' if more work is needed.\n\nOriginal task:\nq\"uote server outage\n\nRecent iterations:\nIteration 1: gamma x hello...\n\nCurrent output:\ngamma x hello\n\nIs the task complete? Respond with exactly 'COMPLETE' or 'CONTINUE':"
+            }
+          ],
+          "max_tokens": 4096,
+          "temperature": 0.1
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wf6b6432a8",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "**COMPLETE**",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 15,
+            "completion_tokens": 5,
+            "total_tokens": 20
+          }
+        },
+        "sse": null
+      }
+    }
+  ],
+  "call": {
+    "name": "fork-04",
+    "pattern": "fork",
+    "base": "loop",
+    "input": "q\"uote server outage",
+    "agents": [
+      {
+        "name": "w0-b",
+        "instructions": "naïve"
+      },
+      {
+        "name": "w1-c",
+        "instructions": "alpha gamma x hello"
+      },
+      {
+        "name": "w2-b",
+        "instructions": "🙂 🙂"
+      }
+    ],
+    "merge": "concatenate",
+    "pass_full_history": true,
+    "max_iterations": 3,
+    "max_reflections": 2,
+    "summarise": true,
+    "truncate_chars": null,
+    "replanning": false,
+    "max_steps": 2,
+    "fork_pick": 0.028082000329429868,
+    "fork_edit": "q\"uote",
+    "seed": "20261211:fork:4",
+    "expected": {
+      "response": {
+        "content": "back\\slash 42",
+        "status": "success",
+        "error": null,
+        "turn_count": 1,
+        "agent_name": "wf-loop",
+        "agents_used": [],
+        "usage": [
+          16,
+          5,
+          21
+        ],
+        "trace": "{\"completed_at\": \"<ts>\", \"created_at\": \"<ts>\", \"edit\": null, \"final_response\": \"back\\\\slash 42\", \"forked_from_step\": null, \"handoff_chain\": [], \"metrics\": {\"agents\": [\"w0-b\", \"wf-loop\"], \"error_count\": 0, \"step_count\": 2, \"total_latency_ms\": 0, \"total_tokens\": 21, \"turn_count\": 1}, \"parent_run_id\": null, \"root_agent\": \"wf-loop\", \"run_id\": \"<id>\", \"schema_version\": 2, \"status\": \"success\", \"steps\": [{\"agent_name\": \"wf-loop\", \"agent_stack\": [\"wf-loop\"], \"completion_tokens\": 0, \"data_labels\": [], \"decision\": {\"label\": \"w0-b\", \"stage\": 0}, \"error\": null, \"input\": null, \"kind\": \"workflow_step\", \"latency_ms\": 0, \"messages_snapshot\": null, \"output\": null, \"parent_id\": null, \"prompt_tokens\": 0, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s1\", \"total_tokens\": 0, \"turn\": 0}, {\"agent_name\": \"w0-b\", \"agent_stack\": [\"w0-b\"], \"completion_tokens\": 5, \"data_labels\": [], \"decision\": \"final_answer\", \"error\": null, \"input\": null, \"kind\": \"llm_call\", \"latency_ms\": 0, \"messages_snapshot\": [{\"content\": \"naïve\", \"role\": \"system\"}, {\"content\": \"q\\\"uote server outage\", \"role\": \"user\"}], \"output\": \"back\\\\slash 42\", \"parent_id\": null, \"prompt_tokens\": 16, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s2\", \"total_tokens\": 21, \"turn\": 1}], \"user_query\": \"q\\\"uote server outage\"}"
+      },
+      "fork": {
+        "from_step": "s2",
+        "content": "gamma x hello",
+        "status": "success",
+        "error": null,
+        "turn_count": 1,
+        "agent_name": "wf-loop",
+        "agents_used": [],
+        "usage": [
+          16,
+          5,
+          21
+        ],
+        "trace": "{\"completed_at\": \"<ts>\", \"created_at\": \"<ts>\", \"edit\": {\"override\": {\"replace_last_user\": \"q\\\"uote\"}, \"stage\": 0}, \"final_response\": \"gamma x hello\", \"forked_from_step\": \"s2\", \"handoff_chain\": [], \"metrics\": {\"agents\": [\"w0-b\", \"wf-loop\"], \"error_count\": 0, \"step_count\": 2, \"total_latency_ms\": 0, \"total_tokens\": 21, \"turn_count\": 1}, \"parent_run_id\": \"<id>\", \"root_agent\": \"wf-loop\", \"run_id\": \"<id>\", \"schema_version\": 2, \"status\": \"success\", \"steps\": [{\"agent_name\": \"wf-loop\", \"agent_stack\": [\"wf-loop\"], \"completion_tokens\": 0, \"data_labels\": [], \"decision\": {\"label\": \"w0-b\", \"stage\": 0}, \"error\": null, \"input\": null, \"kind\": \"workflow_step\", \"latency_ms\": 0, \"messages_snapshot\": null, \"output\": null, \"parent_id\": null, \"prompt_tokens\": 0, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s1\", \"total_tokens\": 0, \"turn\": 0}, {\"agent_name\": \"w0-b\", \"agent_stack\": [\"w0-b\"], \"completion_tokens\": 5, \"data_labels\": [], \"decision\": \"final_answer\", \"error\": null, \"input\": null, \"kind\": \"llm_call\", \"latency_ms\": 0, \"messages_snapshot\": [{\"content\": \"naïve\", \"role\": \"system\"}, {\"content\": \"q\\\"uote\", \"role\": \"user\"}], \"output\": \"gamma x hello\", \"parent_id\": null, \"prompt_tokens\": 16, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s2\", \"total_tokens\": 21, \"turn\": 1}], \"user_query\": \"q\\\"uote server outage\"}"
+      }
+    }
+  }
+}

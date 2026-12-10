@@ -1,0 +1,108 @@
+{
+  "name": "@continuum/trace",
+  "version": "0.0.0",
+  "description": "Continuum decision trace: steps, traces (schema v2), recorder, stores (null, in-memory, Redis), fork edits and diff.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shyftlabs/continuum-ts.git",
+    "directory": "packages/trace"
+  },
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22.12"
+  },
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./recorder": {
+      "import": {
+        "types": "./dist/recorder.d.ts",
+        "default": "./dist/recorder.js"
+      },
+      "require": {
+        "types": "./dist/recorder.d.cts",
+        "default": "./dist/recorder.cjs"
+      }
+    },
+    "./store": {
+      "import": {
+        "types": "./dist/store.d.ts",
+        "default": "./dist/store.js"
+      },
+      "require": {
+        "types": "./dist/store.d.cts",
+        "default": "./dist/store.cjs"
+      }
+    },
+    "./config": {
+      "import": {
+        "types": "./dist/config.d.ts",
+        "default": "./dist/config.js"
+      },
+      "require": {
+        "types": "./dist/config.d.cts",
+        "default": "./dist/config.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "typesVersions": {
+    "*": {
+      "recorder": [
+        "./dist/recorder.d.cts"
+      ],
+      "store": [
+        "./dist/store.d.cts"
+      ],
+      "config": [
+        "./dist/config.d.cts"
+      ]
+    }
+  },
+  "files": [
+    "dist",
+    "assets",
+    "LICENSE",
+    "NOTICE",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --project unit --dir test"
+  },
+  "dependencies": {
+    "@continuum/core": "workspace:*",
+    "@continuum/observability": "workspace:*"
+  },
+  "peerDependencies": {
+    "ioredis": ">=5.0.0"
+  },
+  "peerDependenciesMeta": {
+    "ioredis": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/ioredis-mock": "8.2.8",
+    "ioredis": "5.11.1",
+    "ioredis-mock": "8.13.1"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

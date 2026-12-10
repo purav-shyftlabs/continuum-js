@@ -1,0 +1,199 @@
+{
+  "schema": "continuum-cassette/1",
+  "recorded_with": {
+    "sdk": "python",
+    "version": "2.1.0",
+    "at": "2026-12-10T07:27:48.634911+00:00",
+    "synthetic": true,
+    "note": "synthetic, re-record in nightly"
+  },
+  "interactions": [
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-5-mini",
+          "messages": [
+            {
+              "role": "user",
+              "content": "🙂"
+            }
+          ],
+          "max_completion_tokens": 256,
+          "tool_choice": {
+            "type": "function",
+            "function": {
+              "name": "tool_lookup_0"
+            }
+          },
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "tool_lookup_0",
+                "description": "quote \"x\" \\ back",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "p0": {
+                      "type": "number"
+                    },
+                    "p1": {
+                      "type": "number"
+                    },
+                    "p2": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "tool_lookup_1",
+                "description": "Reply with one word",
+                "parameters": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            }
+          ]
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-7d0185192caf37c2",
+          "object": "chat.completion",
+          "created": 1765971546,
+          "model": "gpt-5-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": null,
+                "refusal": null,
+                "tool_calls": [
+                  {
+                    "id": "call_317d5bd3e2af",
+                    "type": "function",
+                    "function": {
+                      "name": "tool_lookup_0",
+                      "arguments": "{\"p0\": 8.899, \"p1\": 3.121, \"p2\": \"x caf\\u00e9 \\ud83d\\ude42 x 4 beta beta caf\\u00e9\"}"
+                    }
+                  }
+                ]
+              },
+              "logprobs": null,
+              "finish_reason": "tool_calls"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 49,
+            "completion_tokens": 88,
+            "total_tokens": 137
+          },
+          "system_fingerprint": "fp_cassette"
+        },
+        "sse": null
+      }
+    }
+  ],
+  "call": {
+    "provider": "openai",
+    "provider_options": {},
+    "kind": "acomplete",
+    "messages": [
+      {
+        "role": "user",
+        "content": "🙂"
+      }
+    ],
+    "config": {
+      "model": "gpt-5-mini",
+      "temperature": null,
+      "max_tokens": 256
+    },
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "tool_lookup_0",
+          "description": "quote \"x\" \\ back",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "p0": {
+                "type": "number"
+              },
+              "p1": {
+                "type": "number"
+              },
+              "p2": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "tool_lookup_1",
+          "description": "Reply with one word",
+          "parameters": {
+            "type": "object",
+            "properties": {}
+          }
+        }
+      }
+    ],
+    "tool_choice": {
+      "type": "function",
+      "function": {
+        "name": "tool_lookup_0"
+      }
+    },
+    "expected": {
+      "id": "chatcmpl-7d0185192caf37c2",
+      "model": "gpt-5-mini",
+      "content": null,
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_317d5bd3e2af",
+          "type": "function",
+          "function": {
+            "name": "tool_lookup_0",
+            "arguments": "{\"p0\": 8.899, \"p1\": 3.121, \"p2\": \"x caf\\u00e9 \\ud83d\\ude42 x 4 beta beta caf\\u00e9\"}"
+          }
+        }
+      ],
+      "function_call": null,
+      "usage": {
+        "prompt_tokens": 49,
+        "completion_tokens": 88,
+        "total_tokens": 137
+      },
+      "finish_reason": "tool_calls"
+    }
+  }
+}

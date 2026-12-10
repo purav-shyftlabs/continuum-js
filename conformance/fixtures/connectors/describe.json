@@ -1,0 +1,4977 @@
+[
+  {
+    "id": "connectors.describe.0000",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "redis",
+      "config": {
+        "enabled": false,
+        "redis_host": "localhost",
+        "redis_port": 12204,
+        "redis_password": "myredissecret",
+        "redis_db": 7,
+        "redis_ssl": true
+      }
+    },
+    "expected": {
+      "name": "redis",
+      "enabled": false,
+      "configured": true,
+      "mode": "disabled",
+      "host": "localhost",
+      "port": 12204,
+      "db": 7,
+      "ssl": true,
+      "password": "****cret"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0001",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "vector_store",
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "q.internal.example",
+        "qdrant_port": 42036,
+        "qdrant_api_key": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9",
+        "qdrant_collection": "c1",
+        "milvus_host": "milvus",
+        "milvus_port": 33645,
+        "milvus_uri": "https://in03-abc.serverless.cloud.zilliz.com",
+        "milvus_token": "x-changeme-x",
+        "milvus_collection": "mems",
+        "embedding_dims": 768
+      }
+    },
+    "expected": {
+      "name": "vector_store",
+      "enabled": true,
+      "configured": true,
+      "mode": "cloud",
+      "provider": "qdrant",
+      "host": "q.internal.example",
+      "port": 42036,
+      "collection": "c1",
+      "api_key": "****9Ab9"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0002",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "temporal",
+      "config": {
+        "enabled": false,
+        "host": "zilliz",
+        "namespace": "default",
+        "tls": true,
+        "api_key": "zztoksecret"
+      }
+    },
+    "expected": {
+      "name": "temporal",
+      "enabled": false,
+      "configured": true,
+      "mode": "disabled",
+      "host": "zilliz",
+      "namespace": "default",
+      "tls": true,
+      "api_key": "****cret"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0003",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "langfuse",
+      "config": {
+        "enabled": true,
+        "host": "",
+        "public_key": "ut-strong-secret-0123456789",
+        "secret_key": "zztoksecret"
+      }
+    },
+    "expected": {
+      "name": "langfuse",
+      "enabled": true,
+      "configured": true,
+      "mode": "cloud",
+      "host": "",
+      "public_key": "****6789",
+      "secret_key": "****cret"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0004",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "redis",
+      "config": {
+        "enabled": true,
+        "redis_host": "qdrant",
+        "redis_port": 25153,
+        "redis_password": "\u00e9-unicode-secret-\u00fc",
+        "redis_db": 3,
+        "redis_ssl": false
+      }
+    },
+    "expected": {
+      "name": "redis",
+      "enabled": true,
+      "configured": true,
+      "mode": "custom",
+      "host": "qdrant",
+      "port": 25153,
+      "db": 3,
+      "ssl": false,
+      "password": "****et-\u00fc"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0005",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "vector_store",
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "qdrant",
+        "qdrant_port": 5424,
+        "qdrant_api_key": "x-changeme-x",
+        "qdrant_collection": "mems",
+        "milvus_host": "localhost",
+        "milvus_port": 9597,
+        "milvus_uri": "https://in03-abc.serverless.cloud.zilliz.com",
+        "milvus_token": null,
+        "milvus_collection": "mems",
+        "embedding_dims": 1536
+      }
+    },
+    "expected": {
+      "name": "vector_store",
+      "enabled": true,
+      "configured": true,
+      "mode": "custom",
+      "provider": "milvus",
+      "uri": "https://in03-abc.serverless.cloud.zilliz.com",
+      "host": "in03-abc.serverless.cloud.zilliz.com",
+      "port": 9597,
+      "collection": "mems",
+      "token": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0006",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "temporal",
+      "config": {
+        "enabled": true,
+        "host": "",
+        "namespace": "default",
+        "tls": false,
+        "api_key": "x-changeme-x"
+      }
+    },
+    "expected": {
+      "name": "temporal",
+      "enabled": true,
+      "configured": false,
+      "mode": "cloud",
+      "host": "",
+      "namespace": "default",
+      "tls": false,
+      "api_key": "****me-x"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0007",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "langfuse",
+      "config": {
+        "enabled": false,
+        "host": "http://langfuse:3000",
+        "public_key": "zztoksecret",
+        "secret_key": "abc"
+      }
+    },
+    "expected": {
+      "name": "langfuse",
+      "enabled": false,
+      "configured": true,
+      "mode": "disabled",
+      "host": "http://langfuse:3000",
+      "public_key": "****cret",
+      "secret_key": "****"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0008",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "redis",
+      "config": {
+        "enabled": false,
+        "redis_host": "Host.Example",
+        "redis_port": 43271,
+        "redis_password": null,
+        "redis_db": 11,
+        "redis_ssl": true
+      }
+    },
+    "expected": {
+      "name": "redis",
+      "enabled": false,
+      "configured": true,
+      "mode": "disabled",
+      "host": "Host.Example",
+      "port": 43271,
+      "db": 11,
+      "ssl": true,
+      "password": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0009",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "vector_store",
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "::1",
+        "qdrant_port": 35745,
+        "qdrant_api_key": "",
+        "qdrant_collection": "c1",
+        "milvus_host": "ns.tmprl.cloud",
+        "milvus_port": 2906,
+        "milvus_uri": null,
+        "milvus_token": "myredissecret",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 384
+      }
+    },
+    "expected": {
+      "name": "vector_store",
+      "enabled": true,
+      "configured": true,
+      "mode": "cloud",
+      "provider": "milvus",
+      "uri": "http://ns.tmprl.cloud:2906",
+      "host": "ns.tmprl.cloud",
+      "port": 2906,
+      "collection": "orchestrator_memories",
+      "token": "****cret"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0010",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "temporal",
+      "config": {
+        "enabled": true,
+        "host": "",
+        "namespace": "prod",
+        "tls": false,
+        "api_key": "zztoksecret"
+      }
+    },
+    "expected": {
+      "name": "temporal",
+      "enabled": true,
+      "configured": false,
+      "mode": "cloud",
+      "host": "",
+      "namespace": "prod",
+      "tls": false,
+      "api_key": "****cret"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0011",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "langfuse",
+      "config": {
+        "enabled": false,
+        "host": "http://langfuse:3000",
+        "public_key": "x-changeme-x",
+        "secret_key": "myredissecret"
+      }
+    },
+    "expected": {
+      "name": "langfuse",
+      "enabled": false,
+      "configured": true,
+      "mode": "disabled",
+      "host": "http://langfuse:3000",
+      "public_key": "****me-x",
+      "secret_key": "****cret"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0012",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "redis",
+      "config": {
+        "enabled": true,
+        "redis_host": "127.0.0.1",
+        "redis_port": 7876,
+        "redis_password": "",
+        "redis_db": 9,
+        "redis_ssl": false
+      }
+    },
+    "expected": {
+      "name": "redis",
+      "enabled": true,
+      "configured": true,
+      "mode": "local_docker",
+      "host": "127.0.0.1",
+      "port": 7876,
+      "db": 9,
+      "ssl": false,
+      "password": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0013",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "vector_store",
+      "config": {
+        "enabled": false,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "temporal",
+        "qdrant_port": 25871,
+        "qdrant_api_key": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9",
+        "qdrant_collection": "mems",
+        "milvus_host": "temporal",
+        "milvus_port": 11239,
+        "milvus_uri": "https://in03-abc.serverless.cloud.zilliz.com",
+        "milvus_token": "zztoksecret",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 768
+      }
+    },
+    "expected": {
+      "name": "vector_store",
+      "enabled": false,
+      "configured": true,
+      "mode": "disabled",
+      "provider": "milvus",
+      "uri": "https://in03-abc.serverless.cloud.zilliz.com",
+      "host": "in03-abc.serverless.cloud.zilliz.com",
+      "port": 11239,
+      "collection": "orchestrator_memories",
+      "token": "****cret"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0014",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "temporal",
+      "config": {
+        "enabled": true,
+        "host": "q.internal.example",
+        "namespace": "prod",
+        "tls": false,
+        "api_key": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9"
+      }
+    },
+    "expected": {
+      "name": "temporal",
+      "enabled": true,
+      "configured": true,
+      "mode": "cloud",
+      "host": "q.internal.example",
+      "namespace": "prod",
+      "tls": false,
+      "api_key": "****9Ab9"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0015",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "langfuse",
+      "config": {
+        "enabled": true,
+        "host": "https://cloud.langfuse.com",
+        "public_key": null,
+        "secret_key": "myredissecret"
+      }
+    },
+    "expected": {
+      "name": "langfuse",
+      "enabled": true,
+      "configured": false,
+      "mode": "cloud",
+      "host": "https://cloud.langfuse.com",
+      "public_key": null,
+      "secret_key": "****cret"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0016",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "redis",
+      "config": {
+        "enabled": false,
+        "redis_host": "::1",
+        "redis_port": 50837,
+        "redis_password": "x-changeme-x",
+        "redis_db": 7,
+        "redis_ssl": true
+      }
+    },
+    "expected": {
+      "name": "redis",
+      "enabled": false,
+      "configured": true,
+      "mode": "disabled",
+      "host": "::1",
+      "port": 50837,
+      "db": 7,
+      "ssl": true,
+      "password": "****me-x"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0017",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "vector_store",
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "::1",
+        "qdrant_port": 52454,
+        "qdrant_api_key": "\u00e9-unicode-secret-\u00fc",
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "::1",
+        "milvus_port": 2676,
+        "milvus_uri": "",
+        "milvus_token": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9",
+        "milvus_collection": "mems",
+        "embedding_dims": 768
+      }
+    },
+    "expected": {
+      "name": "vector_store",
+      "enabled": true,
+      "configured": true,
+      "mode": "cloud",
+      "provider": "milvus",
+      "uri": "http://::1:2676",
+      "host": "::1",
+      "port": 2676,
+      "collection": "mems",
+      "token": "****9Ab9"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0018",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "temporal",
+      "config": {
+        "enabled": true,
+        "host": "",
+        "namespace": "prod",
+        "tls": true,
+        "api_key": "\u00e9-unicode-secret-\u00fc"
+      }
+    },
+    "expected": {
+      "name": "temporal",
+      "enabled": true,
+      "configured": false,
+      "mode": "cloud",
+      "host": "",
+      "namespace": "prod",
+      "tls": true,
+      "api_key": "****et-\u00fc"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0019",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "langfuse",
+      "config": {
+        "enabled": true,
+        "host": "https://eu.example.org",
+        "public_key": "",
+        "secret_key": null
+      }
+    },
+    "expected": {
+      "name": "langfuse",
+      "enabled": true,
+      "configured": false,
+      "mode": "cloud",
+      "host": "https://eu.example.org",
+      "public_key": null,
+      "secret_key": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0020",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "redis",
+      "config": {
+        "enabled": true,
+        "redis_host": "zilliz",
+        "redis_port": 59083,
+        "redis_password": "x-changeme-x",
+        "redis_db": 6,
+        "redis_ssl": true
+      }
+    },
+    "expected": {
+      "name": "redis",
+      "enabled": true,
+      "configured": true,
+      "mode": "cloud",
+      "host": "zilliz",
+      "port": 59083,
+      "db": 6,
+      "ssl": true,
+      "password": "****me-x"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0021",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "vector_store",
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "temporal",
+        "qdrant_port": 11737,
+        "qdrant_api_key": "x-changeme-x",
+        "qdrant_collection": "mems",
+        "milvus_host": "temporal",
+        "milvus_port": 53539,
+        "milvus_uri": "https://in03-abc.serverless.cloud.zilliz.com",
+        "milvus_token": "x-changeme-x",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 1536
+      }
+    },
+    "expected": {
+      "name": "vector_store",
+      "enabled": true,
+      "configured": true,
+      "mode": "cloud",
+      "provider": "milvus",
+      "uri": "https://in03-abc.serverless.cloud.zilliz.com",
+      "host": "in03-abc.serverless.cloud.zilliz.com",
+      "port": 53539,
+      "collection": "orchestrator_memories",
+      "token": "****me-x"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0022",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "temporal",
+      "config": {
+        "enabled": true,
+        "host": "my.redis.cloud",
+        "namespace": "default",
+        "tls": false,
+        "api_key": ""
+      }
+    },
+    "expected": {
+      "name": "temporal",
+      "enabled": true,
+      "configured": true,
+      "mode": "custom",
+      "host": "my.redis.cloud",
+      "namespace": "default",
+      "tls": false,
+      "api_key": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0023",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "langfuse",
+      "config": {
+        "enabled": true,
+        "host": "http://localhost:3000",
+        "public_key": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9",
+        "secret_key": "ut-strong-secret-0123456789"
+      }
+    },
+    "expected": {
+      "name": "langfuse",
+      "enabled": true,
+      "configured": true,
+      "mode": "local_docker",
+      "host": "http://localhost:3000",
+      "public_key": "****9Ab9",
+      "secret_key": "****6789"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0024",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "redis",
+      "config": {
+        "enabled": true,
+        "redis_host": "redis-sdk",
+        "redis_port": 28796,
+        "redis_password": "x-changeme-x",
+        "redis_db": 8,
+        "redis_ssl": true
+      }
+    },
+    "expected": {
+      "name": "redis",
+      "enabled": true,
+      "configured": true,
+      "mode": "local_docker",
+      "host": "redis-sdk",
+      "port": 28796,
+      "db": 8,
+      "ssl": true,
+      "password": "****me-x"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0025",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "vector_store",
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "zilliz",
+        "qdrant_port": 2669,
+        "qdrant_api_key": "myredissecret",
+        "qdrant_collection": "mems",
+        "milvus_host": "redis",
+        "milvus_port": 33089,
+        "milvus_uri": "https://in03-abc.serverless.cloud.zilliz.com",
+        "milvus_token": "x-changeme-x",
+        "milvus_collection": "mems",
+        "embedding_dims": 384
+      }
+    },
+    "expected": {
+      "name": "vector_store",
+      "enabled": true,
+      "configured": true,
+      "mode": "cloud",
+      "provider": "milvus",
+      "uri": "https://in03-abc.serverless.cloud.zilliz.com",
+      "host": "in03-abc.serverless.cloud.zilliz.com",
+      "port": 33089,
+      "collection": "mems",
+      "token": "****me-x"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0026",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "temporal",
+      "config": {
+        "enabled": true,
+        "host": "q.internal.example:16163",
+        "namespace": "prod",
+        "tls": false,
+        "api_key": "ut-strong-secret-0123456789"
+      }
+    },
+    "expected": {
+      "name": "temporal",
+      "enabled": true,
+      "configured": true,
+      "mode": "cloud",
+      "host": "q.internal.example:16163",
+      "namespace": "prod",
+      "tls": false,
+      "api_key": "****6789"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0027",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "langfuse",
+      "config": {
+        "enabled": true,
+        "host": "https://LocalHost",
+        "public_key": "",
+        "secret_key": "abc"
+      }
+    },
+    "expected": {
+      "name": "langfuse",
+      "enabled": true,
+      "configured": false,
+      "mode": "local_docker",
+      "host": "https://LocalHost",
+      "public_key": null,
+      "secret_key": "****"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0028",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "redis",
+      "config": {
+        "enabled": false,
+        "redis_host": "127.0.0.1",
+        "redis_port": 1141,
+        "redis_password": "\u00e9-unicode-secret-\u00fc",
+        "redis_db": 10,
+        "redis_ssl": true
+      }
+    },
+    "expected": {
+      "name": "redis",
+      "enabled": false,
+      "configured": true,
+      "mode": "disabled",
+      "host": "127.0.0.1",
+      "port": 1141,
+      "db": 10,
+      "ssl": true,
+      "password": "****et-\u00fc"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0029",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "vector_store",
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "zilliz",
+        "qdrant_port": 61611,
+        "qdrant_api_key": null,
+        "qdrant_collection": "c1",
+        "milvus_host": "localhost",
+        "milvus_port": 63590,
+        "milvus_uri": null,
+        "milvus_token": "x-changeme-x",
+        "milvus_collection": "mems",
+        "embedding_dims": 384
+      }
+    },
+    "expected": {
+      "name": "vector_store",
+      "enabled": true,
+      "configured": true,
+      "mode": "custom",
+      "provider": "qdrant",
+      "host": "zilliz",
+      "port": 61611,
+      "collection": "c1",
+      "api_key": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0030",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "temporal",
+      "config": {
+        "enabled": true,
+        "host": "localhost:18303",
+        "namespace": "prod",
+        "tls": true,
+        "api_key": "zztoksecret"
+      }
+    },
+    "expected": {
+      "name": "temporal",
+      "enabled": true,
+      "configured": true,
+      "mode": "cloud",
+      "host": "localhost:18303",
+      "namespace": "prod",
+      "tls": true,
+      "api_key": "****cret"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0031",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "langfuse",
+      "config": {
+        "enabled": true,
+        "host": "https://LocalHost",
+        "public_key": "zztoksecret",
+        "secret_key": "myredissecret"
+      }
+    },
+    "expected": {
+      "name": "langfuse",
+      "enabled": true,
+      "configured": true,
+      "mode": "local_docker",
+      "host": "https://LocalHost",
+      "public_key": "****cret",
+      "secret_key": "****cret"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0032",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "redis",
+      "config": {
+        "enabled": true,
+        "redis_host": "q.internal.example",
+        "redis_port": 18578,
+        "redis_password": "myredissecret",
+        "redis_db": 7,
+        "redis_ssl": true
+      }
+    },
+    "expected": {
+      "name": "redis",
+      "enabled": true,
+      "configured": true,
+      "mode": "cloud",
+      "host": "q.internal.example",
+      "port": 18578,
+      "db": 7,
+      "ssl": true,
+      "password": "****cret"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0033",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "vector_store",
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "redis",
+        "qdrant_port": 38480,
+        "qdrant_api_key": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9",
+        "qdrant_collection": "mems",
+        "milvus_host": "redis-sdk",
+        "milvus_port": 53560,
+        "milvus_uri": null,
+        "milvus_token": "\u00e9-unicode-secret-\u00fc",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 384
+      }
+    },
+    "expected": {
+      "name": "vector_store",
+      "enabled": true,
+      "configured": true,
+      "mode": "cloud",
+      "provider": "qdrant",
+      "host": "redis",
+      "port": 38480,
+      "collection": "mems",
+      "api_key": "****9Ab9"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0034",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "temporal",
+      "config": {
+        "enabled": true,
+        "host": "",
+        "namespace": "ns-1",
+        "tls": false,
+        "api_key": "abc"
+      }
+    },
+    "expected": {
+      "name": "temporal",
+      "enabled": true,
+      "configured": false,
+      "mode": "cloud",
+      "host": "",
+      "namespace": "ns-1",
+      "tls": false,
+      "api_key": "****"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0035",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "langfuse",
+      "config": {
+        "enabled": true,
+        "host": "",
+        "public_key": "myredissecret",
+        "secret_key": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9"
+      }
+    },
+    "expected": {
+      "name": "langfuse",
+      "enabled": true,
+      "configured": true,
+      "mode": "cloud",
+      "host": "",
+      "public_key": "****cret",
+      "secret_key": "****9Ab9"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0036",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "redis",
+      "config": {
+        "enabled": true,
+        "redis_host": "localhost",
+        "redis_port": 60242,
+        "redis_password": "zztoksecret",
+        "redis_db": 9,
+        "redis_ssl": false
+      }
+    },
+    "expected": {
+      "name": "redis",
+      "enabled": true,
+      "configured": true,
+      "mode": "local_docker",
+      "host": "localhost",
+      "port": 60242,
+      "db": 9,
+      "ssl": false,
+      "password": "****cret"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0037",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "vector_store",
+      "config": {
+        "enabled": false,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "",
+        "qdrant_port": 45897,
+        "qdrant_api_key": "myredissecret",
+        "qdrant_collection": "c1",
+        "milvus_host": "127.0.0.1",
+        "milvus_port": 29545,
+        "milvus_uri": "tcp://milvus:19530",
+        "milvus_token": "ut-strong-secret-0123456789",
+        "milvus_collection": "mems",
+        "embedding_dims": 386
+      }
+    },
+    "expected": {
+      "name": "vector_store",
+      "enabled": false,
+      "configured": false,
+      "mode": "disabled",
+      "provider": "qdrant",
+      "host": "",
+      "port": 45897,
+      "collection": "c1",
+      "api_key": "****cret"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0038",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "temporal",
+      "config": {
+        "enabled": true,
+        "host": "ns.tmprl.cloud:169",
+        "namespace": "prod",
+        "tls": true,
+        "api_key": null
+      }
+    },
+    "expected": {
+      "name": "temporal",
+      "enabled": true,
+      "configured": true,
+      "mode": "cloud",
+      "host": "ns.tmprl.cloud:169",
+      "namespace": "prod",
+      "tls": true,
+      "api_key": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0039",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "langfuse",
+      "config": {
+        "enabled": true,
+        "host": "http://langfuse:3000",
+        "public_key": "x-changeme-x",
+        "secret_key": "abc"
+      }
+    },
+    "expected": {
+      "name": "langfuse",
+      "enabled": true,
+      "configured": true,
+      "mode": "local_docker",
+      "host": "http://langfuse:3000",
+      "public_key": "****me-x",
+      "secret_key": "****"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0040",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "redis",
+      "config": {
+        "enabled": true,
+        "redis_host": "my.redis.cloud",
+        "redis_port": 61472,
+        "redis_password": "x-changeme-x",
+        "redis_db": 15,
+        "redis_ssl": false
+      }
+    },
+    "expected": {
+      "name": "redis",
+      "enabled": true,
+      "configured": true,
+      "mode": "custom",
+      "host": "my.redis.cloud",
+      "port": 61472,
+      "db": 15,
+      "ssl": false,
+      "password": "****me-x"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0041",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "vector_store",
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "",
+        "qdrant_port": 14481,
+        "qdrant_api_key": "\u00e9-unicode-secret-\u00fc",
+        "qdrant_collection": "mems",
+        "milvus_host": "q.internal.example",
+        "milvus_port": 60316,
+        "milvus_uri": "tcp://milvus:19530",
+        "milvus_token": "myredissecret",
+        "milvus_collection": "mems",
+        "embedding_dims": 768
+      }
+    },
+    "expected": {
+      "name": "vector_store",
+      "enabled": true,
+      "configured": true,
+      "mode": "cloud",
+      "provider": "milvus",
+      "uri": "tcp://milvus:19530",
+      "host": "milvus",
+      "port": 60316,
+      "collection": "mems",
+      "token": "****cret"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0042",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "temporal",
+      "config": {
+        "enabled": true,
+        "host": "temporal:43609",
+        "namespace": "prod",
+        "tls": false,
+        "api_key": null
+      }
+    },
+    "expected": {
+      "name": "temporal",
+      "enabled": true,
+      "configured": true,
+      "mode": "local_docker",
+      "host": "temporal:43609",
+      "namespace": "prod",
+      "tls": false,
+      "api_key": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0043",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "langfuse",
+      "config": {
+        "enabled": true,
+        "host": "https://LocalHost",
+        "public_key": "zztoksecret",
+        "secret_key": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9"
+      }
+    },
+    "expected": {
+      "name": "langfuse",
+      "enabled": true,
+      "configured": true,
+      "mode": "local_docker",
+      "host": "https://LocalHost",
+      "public_key": "****cret",
+      "secret_key": "****9Ab9"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0044",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "redis",
+      "config": {
+        "enabled": true,
+        "redis_host": "milvus",
+        "redis_port": 4459,
+        "redis_password": "x-changeme-x",
+        "redis_db": 3,
+        "redis_ssl": true
+      }
+    },
+    "expected": {
+      "name": "redis",
+      "enabled": true,
+      "configured": true,
+      "mode": "cloud",
+      "host": "milvus",
+      "port": 4459,
+      "db": 3,
+      "ssl": true,
+      "password": "****me-x"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0045",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "vector_store",
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "redis-sdk",
+        "qdrant_port": 53440,
+        "qdrant_api_key": "myredissecret",
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "temporal",
+        "milvus_port": 17182,
+        "milvus_uri": "http://[::1]:19530",
+        "milvus_token": "",
+        "milvus_collection": "mems",
+        "embedding_dims": 2884
+      }
+    },
+    "expected": {
+      "name": "vector_store",
+      "enabled": true,
+      "configured": true,
+      "mode": "cloud",
+      "provider": "qdrant",
+      "host": "redis-sdk",
+      "port": 53440,
+      "collection": "orchestrator_memories",
+      "api_key": "****cret"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0046",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "temporal",
+      "config": {
+        "enabled": true,
+        "host": "",
+        "namespace": "default",
+        "tls": true,
+        "api_key": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9"
+      }
+    },
+    "expected": {
+      "name": "temporal",
+      "enabled": true,
+      "configured": false,
+      "mode": "cloud",
+      "host": "",
+      "namespace": "default",
+      "tls": true,
+      "api_key": "****9Ab9"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0047",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "langfuse",
+      "config": {
+        "enabled": true,
+        "host": "",
+        "public_key": "\u00e9-unicode-secret-\u00fc",
+        "secret_key": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9"
+      }
+    },
+    "expected": {
+      "name": "langfuse",
+      "enabled": true,
+      "configured": true,
+      "mode": "cloud",
+      "host": "",
+      "public_key": "****et-\u00fc",
+      "secret_key": "****9Ab9"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0048",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "redis",
+      "config": {
+        "enabled": true,
+        "redis_host": "q.internal.example",
+        "redis_port": 25133,
+        "redis_password": "zztoksecret",
+        "redis_db": 5,
+        "redis_ssl": false
+      }
+    },
+    "expected": {
+      "name": "redis",
+      "enabled": true,
+      "configured": true,
+      "mode": "custom",
+      "host": "q.internal.example",
+      "port": 25133,
+      "db": 5,
+      "ssl": false,
+      "password": "****cret"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0049",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "vector_store",
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "Host.Example",
+        "qdrant_port": 49711,
+        "qdrant_api_key": "\u00e9-unicode-secret-\u00fc",
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "ns.tmprl.cloud",
+        "milvus_port": 32476,
+        "milvus_uri": "",
+        "milvus_token": "x-changeme-x",
+        "milvus_collection": "mems",
+        "embedding_dims": 768
+      }
+    },
+    "expected": {
+      "name": "vector_store",
+      "enabled": true,
+      "configured": true,
+      "mode": "cloud",
+      "provider": "qdrant",
+      "host": "Host.Example",
+      "port": 49711,
+      "collection": "orchestrator_memories",
+      "api_key": "****et-\u00fc"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0050",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "temporal",
+      "config": {
+        "enabled": true,
+        "host": "",
+        "namespace": "ns-1",
+        "tls": true,
+        "api_key": "abc"
+      }
+    },
+    "expected": {
+      "name": "temporal",
+      "enabled": true,
+      "configured": false,
+      "mode": "cloud",
+      "host": "",
+      "namespace": "ns-1",
+      "tls": true,
+      "api_key": "****"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0051",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "langfuse",
+      "config": {
+        "enabled": true,
+        "host": "http://langfuse:3000",
+        "public_key": "ut-strong-secret-0123456789",
+        "secret_key": ""
+      }
+    },
+    "expected": {
+      "name": "langfuse",
+      "enabled": true,
+      "configured": false,
+      "mode": "local_docker",
+      "host": "http://langfuse:3000",
+      "public_key": "****6789",
+      "secret_key": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0052",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "redis",
+      "config": {
+        "enabled": true,
+        "redis_host": "milvus",
+        "redis_port": 2149,
+        "redis_password": "x-changeme-x",
+        "redis_db": 8,
+        "redis_ssl": false
+      }
+    },
+    "expected": {
+      "name": "redis",
+      "enabled": true,
+      "configured": true,
+      "mode": "custom",
+      "host": "milvus",
+      "port": 2149,
+      "db": 8,
+      "ssl": false,
+      "password": "****me-x"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0053",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "vector_store",
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "redis",
+        "qdrant_port": 9526,
+        "qdrant_api_key": "zztoksecret",
+        "qdrant_collection": "mems",
+        "milvus_host": "temporal",
+        "milvus_port": 20288,
+        "milvus_uri": "localhost:19530",
+        "milvus_token": "myredissecret",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 1536
+      }
+    },
+    "expected": {
+      "name": "vector_store",
+      "enabled": true,
+      "configured": true,
+      "mode": "cloud",
+      "provider": "qdrant",
+      "host": "redis",
+      "port": 9526,
+      "collection": "mems",
+      "api_key": "****cret"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0054",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "temporal",
+      "config": {
+        "enabled": false,
+        "host": "q.internal.example:28796",
+        "namespace": "default",
+        "tls": true,
+        "api_key": "zztoksecret"
+      }
+    },
+    "expected": {
+      "name": "temporal",
+      "enabled": false,
+      "configured": true,
+      "mode": "disabled",
+      "host": "q.internal.example:28796",
+      "namespace": "default",
+      "tls": true,
+      "api_key": "****cret"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0055",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "langfuse",
+      "config": {
+        "enabled": true,
+        "host": "http://langfuse:3000",
+        "public_key": null,
+        "secret_key": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9"
+      }
+    },
+    "expected": {
+      "name": "langfuse",
+      "enabled": true,
+      "configured": false,
+      "mode": "local_docker",
+      "host": "http://langfuse:3000",
+      "public_key": null,
+      "secret_key": "****9Ab9"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0056",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "redis",
+      "config": {
+        "enabled": true,
+        "redis_host": "ns.tmprl.cloud",
+        "redis_port": 8067,
+        "redis_password": "myredissecret",
+        "redis_db": 8,
+        "redis_ssl": false
+      }
+    },
+    "expected": {
+      "name": "redis",
+      "enabled": true,
+      "configured": true,
+      "mode": "custom",
+      "host": "ns.tmprl.cloud",
+      "port": 8067,
+      "db": 8,
+      "ssl": false,
+      "password": "****cret"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0057",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "vector_store",
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "my.redis.cloud",
+        "qdrant_port": 46204,
+        "qdrant_api_key": null,
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "::1",
+        "milvus_port": 46202,
+        "milvus_uri": "http://MILVUS:19530",
+        "milvus_token": "ut-strong-secret-0123456789",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 1536
+      }
+    },
+    "expected": {
+      "name": "vector_store",
+      "enabled": true,
+      "configured": true,
+      "mode": "cloud",
+      "provider": "milvus",
+      "uri": "http://MILVUS:19530",
+      "host": "milvus",
+      "port": 46202,
+      "collection": "orchestrator_memories",
+      "token": "****6789"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0058",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "temporal",
+      "config": {
+        "enabled": true,
+        "host": "",
+        "namespace": "ns-1",
+        "tls": false,
+        "api_key": "ut-strong-secret-0123456789"
+      }
+    },
+    "expected": {
+      "name": "temporal",
+      "enabled": true,
+      "configured": false,
+      "mode": "cloud",
+      "host": "",
+      "namespace": "ns-1",
+      "tls": false,
+      "api_key": "****6789"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0059",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "langfuse",
+      "config": {
+        "enabled": false,
+        "host": "https://eu.example.org",
+        "public_key": "\u00e9-unicode-secret-\u00fc",
+        "secret_key": "myredissecret"
+      }
+    },
+    "expected": {
+      "name": "langfuse",
+      "enabled": false,
+      "configured": true,
+      "mode": "disabled",
+      "host": "https://eu.example.org",
+      "public_key": "****et-\u00fc",
+      "secret_key": "****cret"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0060",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "redis",
+      "config": {
+        "enabled": true,
+        "redis_host": "zilliz",
+        "redis_port": 1972,
+        "redis_password": null,
+        "redis_db": 13,
+        "redis_ssl": true
+      }
+    },
+    "expected": {
+      "name": "redis",
+      "enabled": true,
+      "configured": true,
+      "mode": "cloud",
+      "host": "zilliz",
+      "port": 1972,
+      "db": 13,
+      "ssl": true,
+      "password": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0061",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "vector_store",
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "zilliz",
+        "qdrant_port": 61888,
+        "qdrant_api_key": "x-changeme-x",
+        "qdrant_collection": "mems",
+        "milvus_host": "redis",
+        "milvus_port": 29051,
+        "milvus_uri": "https://in03-abc.serverless.cloud.zilliz.com",
+        "milvus_token": "x-changeme-x",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 1536
+      }
+    },
+    "expected": {
+      "name": "vector_store",
+      "enabled": true,
+      "configured": true,
+      "mode": "cloud",
+      "provider": "qdrant",
+      "host": "zilliz",
+      "port": 61888,
+      "collection": "mems",
+      "api_key": "****me-x"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0062",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "temporal",
+      "config": {
+        "enabled": true,
+        "host": "temporal",
+        "namespace": "ns-1",
+        "tls": true,
+        "api_key": "x-changeme-x"
+      }
+    },
+    "expected": {
+      "name": "temporal",
+      "enabled": true,
+      "configured": true,
+      "mode": "cloud",
+      "host": "temporal",
+      "namespace": "ns-1",
+      "tls": true,
+      "api_key": "****me-x"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0063",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "langfuse",
+      "config": {
+        "enabled": true,
+        "host": "https://cloud.langfuse.com",
+        "public_key": "abc",
+        "secret_key": ""
+      }
+    },
+    "expected": {
+      "name": "langfuse",
+      "enabled": true,
+      "configured": false,
+      "mode": "cloud",
+      "host": "https://cloud.langfuse.com",
+      "public_key": "****",
+      "secret_key": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0064",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "redis",
+      "config": {
+        "enabled": true,
+        "redis_host": "127.0.0.1",
+        "redis_port": 30842,
+        "redis_password": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9",
+        "redis_db": 13,
+        "redis_ssl": true
+      }
+    },
+    "expected": {
+      "name": "redis",
+      "enabled": true,
+      "configured": true,
+      "mode": "local_docker",
+      "host": "127.0.0.1",
+      "port": 30842,
+      "db": 13,
+      "ssl": true,
+      "password": "****9Ab9"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0065",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "vector_store",
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "::1",
+        "qdrant_port": 50306,
+        "qdrant_api_key": "\u00e9-unicode-secret-\u00fc",
+        "qdrant_collection": "mems",
+        "milvus_host": "redis",
+        "milvus_port": 42471,
+        "milvus_uri": "http://[::1]:19530",
+        "milvus_token": "x-changeme-x",
+        "milvus_collection": "mems",
+        "embedding_dims": 1290
+      }
+    },
+    "expected": {
+      "name": "vector_store",
+      "enabled": true,
+      "configured": true,
+      "mode": "cloud",
+      "provider": "qdrant",
+      "host": "::1",
+      "port": 50306,
+      "collection": "mems",
+      "api_key": "****et-\u00fc"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0066",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "temporal",
+      "config": {
+        "enabled": true,
+        "host": "::1",
+        "namespace": "default",
+        "tls": false,
+        "api_key": "myredissecret"
+      }
+    },
+    "expected": {
+      "name": "temporal",
+      "enabled": true,
+      "configured": true,
+      "mode": "cloud",
+      "host": "::1",
+      "namespace": "default",
+      "tls": false,
+      "api_key": "****cret"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0067",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "langfuse",
+      "config": {
+        "enabled": true,
+        "host": "http://localhost:3000",
+        "public_key": "",
+        "secret_key": "myredissecret"
+      }
+    },
+    "expected": {
+      "name": "langfuse",
+      "enabled": true,
+      "configured": false,
+      "mode": "local_docker",
+      "host": "http://localhost:3000",
+      "public_key": null,
+      "secret_key": "****cret"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0068",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "redis",
+      "config": {
+        "enabled": true,
+        "redis_host": "my.redis.cloud",
+        "redis_port": 63311,
+        "redis_password": null,
+        "redis_db": 9,
+        "redis_ssl": false
+      }
+    },
+    "expected": {
+      "name": "redis",
+      "enabled": true,
+      "configured": true,
+      "mode": "custom",
+      "host": "my.redis.cloud",
+      "port": 63311,
+      "db": 9,
+      "ssl": false,
+      "password": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0069",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "vector_store",
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "ns.tmprl.cloud",
+        "qdrant_port": 40927,
+        "qdrant_api_key": null,
+        "qdrant_collection": "c1",
+        "milvus_host": "qdrant",
+        "milvus_port": 39535,
+        "milvus_uri": "tcp://milvus:19530",
+        "milvus_token": "myredissecret",
+        "milvus_collection": "mems",
+        "embedding_dims": 1536
+      }
+    },
+    "expected": {
+      "name": "vector_store",
+      "enabled": true,
+      "configured": true,
+      "mode": "custom",
+      "provider": "qdrant",
+      "host": "ns.tmprl.cloud",
+      "port": 40927,
+      "collection": "c1",
+      "api_key": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0070",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "temporal",
+      "config": {
+        "enabled": true,
+        "host": "",
+        "namespace": "prod",
+        "tls": true,
+        "api_key": ""
+      }
+    },
+    "expected": {
+      "name": "temporal",
+      "enabled": true,
+      "configured": false,
+      "mode": "cloud",
+      "host": "",
+      "namespace": "prod",
+      "tls": true,
+      "api_key": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0071",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "langfuse",
+      "config": {
+        "enabled": true,
+        "host": "https://LocalHost",
+        "public_key": "ut-strong-secret-0123456789",
+        "secret_key": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9"
+      }
+    },
+    "expected": {
+      "name": "langfuse",
+      "enabled": true,
+      "configured": true,
+      "mode": "local_docker",
+      "host": "https://LocalHost",
+      "public_key": "****6789",
+      "secret_key": "****9Ab9"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0072",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "redis",
+      "config": {
+        "enabled": true,
+        "redis_host": "10.0.0.5",
+        "redis_port": 12665,
+        "redis_password": "\u00e9-unicode-secret-\u00fc",
+        "redis_db": 3,
+        "redis_ssl": false
+      }
+    },
+    "expected": {
+      "name": "redis",
+      "enabled": true,
+      "configured": true,
+      "mode": "custom",
+      "host": "10.0.0.5",
+      "port": 12665,
+      "db": 3,
+      "ssl": false,
+      "password": "****et-\u00fc"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0073",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "vector_store",
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "my.redis.cloud",
+        "qdrant_port": 10935,
+        "qdrant_api_key": "\u00e9-unicode-secret-\u00fc",
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "redis-sdk",
+        "milvus_port": 27177,
+        "milvus_uri": "localhost:19530",
+        "milvus_token": "x-changeme-x",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 768
+      }
+    },
+    "expected": {
+      "name": "vector_store",
+      "enabled": true,
+      "configured": true,
+      "mode": "cloud",
+      "provider": "milvus",
+      "uri": "localhost:19530",
+      "host": "redis-sdk",
+      "port": 27177,
+      "collection": "orchestrator_memories",
+      "token": "****me-x"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0074",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "temporal",
+      "config": {
+        "enabled": true,
+        "host": "milvus:22591",
+        "namespace": "prod",
+        "tls": false,
+        "api_key": "ut-strong-secret-0123456789"
+      }
+    },
+    "expected": {
+      "name": "temporal",
+      "enabled": true,
+      "configured": true,
+      "mode": "cloud",
+      "host": "milvus:22591",
+      "namespace": "prod",
+      "tls": false,
+      "api_key": "****6789"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0075",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "langfuse",
+      "config": {
+        "enabled": true,
+        "host": "https://cloud.langfuse.com",
+        "public_key": "x-changeme-x",
+        "secret_key": "\u00e9-unicode-secret-\u00fc"
+      }
+    },
+    "expected": {
+      "name": "langfuse",
+      "enabled": true,
+      "configured": true,
+      "mode": "cloud",
+      "host": "https://cloud.langfuse.com",
+      "public_key": "****me-x",
+      "secret_key": "****et-\u00fc"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0076",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "redis",
+      "config": {
+        "enabled": true,
+        "redis_host": "localhost",
+        "redis_port": 63606,
+        "redis_password": "zztoksecret",
+        "redis_db": 12,
+        "redis_ssl": false
+      }
+    },
+    "expected": {
+      "name": "redis",
+      "enabled": true,
+      "configured": true,
+      "mode": "local_docker",
+      "host": "localhost",
+      "port": 63606,
+      "db": 12,
+      "ssl": false,
+      "password": "****cret"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0077",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "vector_store",
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "zilliz",
+        "qdrant_port": 46726,
+        "qdrant_api_key": "ut-strong-secret-0123456789",
+        "qdrant_collection": "mems",
+        "milvus_host": "ns.tmprl.cloud",
+        "milvus_port": 16812,
+        "milvus_uri": "http://[::1]:19530",
+        "milvus_token": "ut-strong-secret-0123456789",
+        "milvus_collection": "mems",
+        "embedding_dims": 1536
+      }
+    },
+    "expected": {
+      "name": "vector_store",
+      "enabled": true,
+      "configured": true,
+      "mode": "cloud",
+      "provider": "qdrant",
+      "host": "zilliz",
+      "port": 46726,
+      "collection": "mems",
+      "api_key": "****6789"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0078",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "temporal",
+      "config": {
+        "enabled": true,
+        "host": "127.0.0.1",
+        "namespace": "prod",
+        "tls": true,
+        "api_key": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9"
+      }
+    },
+    "expected": {
+      "name": "temporal",
+      "enabled": true,
+      "configured": true,
+      "mode": "cloud",
+      "host": "127.0.0.1",
+      "namespace": "prod",
+      "tls": true,
+      "api_key": "****9Ab9"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0079",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "langfuse",
+      "config": {
+        "enabled": true,
+        "host": "http://langfuse:3000",
+        "public_key": "",
+        "secret_key": "ut-strong-secret-0123456789"
+      }
+    },
+    "expected": {
+      "name": "langfuse",
+      "enabled": true,
+      "configured": false,
+      "mode": "local_docker",
+      "host": "http://langfuse:3000",
+      "public_key": null,
+      "secret_key": "****6789"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0080",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "redis",
+      "config": {
+        "enabled": true,
+        "redis_host": "q.internal.example",
+        "redis_port": 49413,
+        "redis_password": "\u00e9-unicode-secret-\u00fc",
+        "redis_db": 8,
+        "redis_ssl": false
+      }
+    },
+    "expected": {
+      "name": "redis",
+      "enabled": true,
+      "configured": true,
+      "mode": "custom",
+      "host": "q.internal.example",
+      "port": 49413,
+      "db": 8,
+      "ssl": false,
+      "password": "****et-\u00fc"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0081",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "vector_store",
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "Host.Example",
+        "qdrant_port": 13176,
+        "qdrant_api_key": "ut-strong-secret-0123456789",
+        "qdrant_collection": "mems",
+        "milvus_host": "qdrant",
+        "milvus_port": 424,
+        "milvus_uri": null,
+        "milvus_token": null,
+        "milvus_collection": "mems",
+        "embedding_dims": 768
+      }
+    },
+    "expected": {
+      "name": "vector_store",
+      "enabled": true,
+      "configured": true,
+      "mode": "local_docker",
+      "provider": "milvus",
+      "uri": "http://qdrant:424",
+      "host": "qdrant",
+      "port": 424,
+      "collection": "mems",
+      "token": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0082",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "temporal",
+      "config": {
+        "enabled": true,
+        "host": "zilliz",
+        "namespace": "ns-1",
+        "tls": true,
+        "api_key": "abc"
+      }
+    },
+    "expected": {
+      "name": "temporal",
+      "enabled": true,
+      "configured": true,
+      "mode": "cloud",
+      "host": "zilliz",
+      "namespace": "ns-1",
+      "tls": true,
+      "api_key": "****"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0083",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "langfuse",
+      "config": {
+        "enabled": true,
+        "host": "http://localhost:3000",
+        "public_key": "",
+        "secret_key": "ut-strong-secret-0123456789"
+      }
+    },
+    "expected": {
+      "name": "langfuse",
+      "enabled": true,
+      "configured": false,
+      "mode": "local_docker",
+      "host": "http://localhost:3000",
+      "public_key": null,
+      "secret_key": "****6789"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0084",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "redis",
+      "config": {
+        "enabled": true,
+        "redis_host": "Host.Example",
+        "redis_port": 3429,
+        "redis_password": "myredissecret",
+        "redis_db": 8,
+        "redis_ssl": true
+      }
+    },
+    "expected": {
+      "name": "redis",
+      "enabled": true,
+      "configured": true,
+      "mode": "cloud",
+      "host": "Host.Example",
+      "port": 3429,
+      "db": 8,
+      "ssl": true,
+      "password": "****cret"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0085",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "vector_store",
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "my.redis.cloud",
+        "qdrant_port": 25465,
+        "qdrant_api_key": null,
+        "qdrant_collection": "mems",
+        "milvus_host": "10.0.0.5",
+        "milvus_port": 62312,
+        "milvus_uri": "tcp://milvus:19530",
+        "milvus_token": "ut-strong-secret-0123456789",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 304
+      }
+    },
+    "expected": {
+      "name": "vector_store",
+      "enabled": true,
+      "configured": true,
+      "mode": "custom",
+      "provider": "qdrant",
+      "host": "my.redis.cloud",
+      "port": 25465,
+      "collection": "mems",
+      "api_key": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0086",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "temporal",
+      "config": {
+        "enabled": true,
+        "host": "::1:11085",
+        "namespace": "default",
+        "tls": true,
+        "api_key": null
+      }
+    },
+    "expected": {
+      "name": "temporal",
+      "enabled": true,
+      "configured": true,
+      "mode": "cloud",
+      "host": "::1:11085",
+      "namespace": "default",
+      "tls": true,
+      "api_key": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0087",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "langfuse",
+      "config": {
+        "enabled": true,
+        "host": "http://127.0.0.1:3000/",
+        "public_key": "ut-strong-secret-0123456789",
+        "secret_key": "\u00e9-unicode-secret-\u00fc"
+      }
+    },
+    "expected": {
+      "name": "langfuse",
+      "enabled": true,
+      "configured": true,
+      "mode": "local_docker",
+      "host": "http://127.0.0.1:3000/",
+      "public_key": "****6789",
+      "secret_key": "****et-\u00fc"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0088",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "redis",
+      "config": {
+        "enabled": true,
+        "redis_host": "127.0.0.1",
+        "redis_port": 39081,
+        "redis_password": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9",
+        "redis_db": 3,
+        "redis_ssl": true
+      }
+    },
+    "expected": {
+      "name": "redis",
+      "enabled": true,
+      "configured": true,
+      "mode": "local_docker",
+      "host": "127.0.0.1",
+      "port": 39081,
+      "db": 3,
+      "ssl": true,
+      "password": "****9Ab9"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0089",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "vector_store",
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "127.0.0.1",
+        "qdrant_port": 952,
+        "qdrant_api_key": "myredissecret",
+        "qdrant_collection": "mems",
+        "milvus_host": "127.0.0.1",
+        "milvus_port": 57688,
+        "milvus_uri": "localhost:19530",
+        "milvus_token": "ut-strong-secret-0123456789",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 768
+      }
+    },
+    "expected": {
+      "name": "vector_store",
+      "enabled": true,
+      "configured": true,
+      "mode": "cloud",
+      "provider": "qdrant",
+      "host": "127.0.0.1",
+      "port": 952,
+      "collection": "mems",
+      "api_key": "****cret"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0090",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "temporal",
+      "config": {
+        "enabled": true,
+        "host": ":44703",
+        "namespace": "prod",
+        "tls": false,
+        "api_key": "x-changeme-x"
+      }
+    },
+    "expected": {
+      "name": "temporal",
+      "enabled": true,
+      "configured": true,
+      "mode": "cloud",
+      "host": ":44703",
+      "namespace": "prod",
+      "tls": false,
+      "api_key": "****me-x"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0091",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "langfuse",
+      "config": {
+        "enabled": true,
+        "host": "http://127.0.0.1:3000/",
+        "public_key": "ut-strong-secret-0123456789",
+        "secret_key": "zztoksecret"
+      }
+    },
+    "expected": {
+      "name": "langfuse",
+      "enabled": true,
+      "configured": true,
+      "mode": "local_docker",
+      "host": "http://127.0.0.1:3000/",
+      "public_key": "****6789",
+      "secret_key": "****cret"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0092",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "redis",
+      "config": {
+        "enabled": true,
+        "redis_host": "Host.Example",
+        "redis_port": 36393,
+        "redis_password": "ut-strong-secret-0123456789",
+        "redis_db": 4,
+        "redis_ssl": true
+      }
+    },
+    "expected": {
+      "name": "redis",
+      "enabled": true,
+      "configured": true,
+      "mode": "cloud",
+      "host": "Host.Example",
+      "port": 36393,
+      "db": 4,
+      "ssl": true,
+      "password": "****6789"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0093",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "vector_store",
+      "config": {
+        "enabled": false,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "q.internal.example",
+        "qdrant_port": 45478,
+        "qdrant_api_key": null,
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "temporal",
+        "milvus_port": 52210,
+        "milvus_uri": "http://[::1]:19530",
+        "milvus_token": "x-changeme-x",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 384
+      }
+    },
+    "expected": {
+      "name": "vector_store",
+      "enabled": false,
+      "configured": true,
+      "mode": "disabled",
+      "provider": "milvus",
+      "uri": "http://[::1]:19530",
+      "host": "::1",
+      "port": 52210,
+      "collection": "orchestrator_memories",
+      "token": "****me-x"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0094",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "temporal",
+      "config": {
+        "enabled": true,
+        "host": "localhost",
+        "namespace": "prod",
+        "tls": false,
+        "api_key": "ut-strong-secret-0123456789"
+      }
+    },
+    "expected": {
+      "name": "temporal",
+      "enabled": true,
+      "configured": true,
+      "mode": "cloud",
+      "host": "localhost",
+      "namespace": "prod",
+      "tls": false,
+      "api_key": "****6789"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0095",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "langfuse",
+      "config": {
+        "enabled": true,
+        "host": "https://eu.example.org",
+        "public_key": "x-changeme-x",
+        "secret_key": "abc"
+      }
+    },
+    "expected": {
+      "name": "langfuse",
+      "enabled": true,
+      "configured": true,
+      "mode": "cloud",
+      "host": "https://eu.example.org",
+      "public_key": "****me-x",
+      "secret_key": "****"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0096",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "redis",
+      "config": {
+        "enabled": false,
+        "redis_host": "redis",
+        "redis_port": 43062,
+        "redis_password": null,
+        "redis_db": 8,
+        "redis_ssl": false
+      }
+    },
+    "expected": {
+      "name": "redis",
+      "enabled": false,
+      "configured": true,
+      "mode": "disabled",
+      "host": "redis",
+      "port": 43062,
+      "db": 8,
+      "ssl": false,
+      "password": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0097",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "vector_store",
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "ns.tmprl.cloud",
+        "qdrant_port": 9126,
+        "qdrant_api_key": "\u00e9-unicode-secret-\u00fc",
+        "qdrant_collection": "c1",
+        "milvus_host": "q.internal.example",
+        "milvus_port": 59446,
+        "milvus_uri": "http://localhost:19530",
+        "milvus_token": "\u00e9-unicode-secret-\u00fc",
+        "milvus_collection": "mems",
+        "embedding_dims": 862
+      }
+    },
+    "expected": {
+      "name": "vector_store",
+      "enabled": true,
+      "configured": true,
+      "mode": "cloud",
+      "provider": "qdrant",
+      "host": "ns.tmprl.cloud",
+      "port": 9126,
+      "collection": "c1",
+      "api_key": "****et-\u00fc"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0098",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "temporal",
+      "config": {
+        "enabled": true,
+        "host": "",
+        "namespace": "default",
+        "tls": true,
+        "api_key": "abc"
+      }
+    },
+    "expected": {
+      "name": "temporal",
+      "enabled": true,
+      "configured": false,
+      "mode": "cloud",
+      "host": "",
+      "namespace": "default",
+      "tls": true,
+      "api_key": "****"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0099",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "langfuse",
+      "config": {
+        "enabled": true,
+        "host": "http://langfuse:3000",
+        "public_key": "myredissecret",
+        "secret_key": "zztoksecret"
+      }
+    },
+    "expected": {
+      "name": "langfuse",
+      "enabled": true,
+      "configured": true,
+      "mode": "local_docker",
+      "host": "http://langfuse:3000",
+      "public_key": "****cret",
+      "secret_key": "****cret"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0100",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "redis",
+      "config": {
+        "enabled": true,
+        "redis_host": "127.0.0.1",
+        "redis_port": 42923,
+        "redis_password": "",
+        "redis_db": 9,
+        "redis_ssl": true
+      }
+    },
+    "expected": {
+      "name": "redis",
+      "enabled": true,
+      "configured": true,
+      "mode": "local_docker",
+      "host": "127.0.0.1",
+      "port": 42923,
+      "db": 9,
+      "ssl": true,
+      "password": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0101",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "vector_store",
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "ns.tmprl.cloud",
+        "qdrant_port": 44449,
+        "qdrant_api_key": "",
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "10.0.0.5",
+        "milvus_port": 27361,
+        "milvus_uri": "",
+        "milvus_token": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 384
+      }
+    },
+    "expected": {
+      "name": "vector_store",
+      "enabled": true,
+      "configured": true,
+      "mode": "custom",
+      "provider": "qdrant",
+      "host": "ns.tmprl.cloud",
+      "port": 44449,
+      "collection": "orchestrator_memories",
+      "api_key": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0102",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "temporal",
+      "config": {
+        "enabled": false,
+        "host": "",
+        "namespace": "prod",
+        "tls": true,
+        "api_key": "\u00e9-unicode-secret-\u00fc"
+      }
+    },
+    "expected": {
+      "name": "temporal",
+      "enabled": false,
+      "configured": false,
+      "mode": "disabled",
+      "host": "",
+      "namespace": "prod",
+      "tls": true,
+      "api_key": "****et-\u00fc"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0103",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "langfuse",
+      "config": {
+        "enabled": true,
+        "host": "http://localhost:3000",
+        "public_key": "ut-strong-secret-0123456789",
+        "secret_key": "\u00e9-unicode-secret-\u00fc"
+      }
+    },
+    "expected": {
+      "name": "langfuse",
+      "enabled": true,
+      "configured": true,
+      "mode": "local_docker",
+      "host": "http://localhost:3000",
+      "public_key": "****6789",
+      "secret_key": "****et-\u00fc"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0104",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "redis",
+      "config": {
+        "enabled": true,
+        "redis_host": "localhost",
+        "redis_port": 40583,
+        "redis_password": null,
+        "redis_db": 10,
+        "redis_ssl": true
+      }
+    },
+    "expected": {
+      "name": "redis",
+      "enabled": true,
+      "configured": true,
+      "mode": "local_docker",
+      "host": "localhost",
+      "port": 40583,
+      "db": 10,
+      "ssl": true,
+      "password": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0105",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "vector_store",
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "redis-sdk",
+        "qdrant_port": 54358,
+        "qdrant_api_key": "zztoksecret",
+        "qdrant_collection": "c1",
+        "milvus_host": "10.0.0.5",
+        "milvus_port": 3925,
+        "milvus_uri": null,
+        "milvus_token": "myredissecret",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 768
+      }
+    },
+    "expected": {
+      "name": "vector_store",
+      "enabled": true,
+      "configured": true,
+      "mode": "cloud",
+      "provider": "qdrant",
+      "host": "redis-sdk",
+      "port": 54358,
+      "collection": "c1",
+      "api_key": "****cret"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0106",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "temporal",
+      "config": {
+        "enabled": true,
+        "host": "",
+        "namespace": "prod",
+        "tls": true,
+        "api_key": ""
+      }
+    },
+    "expected": {
+      "name": "temporal",
+      "enabled": true,
+      "configured": false,
+      "mode": "cloud",
+      "host": "",
+      "namespace": "prod",
+      "tls": true,
+      "api_key": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0107",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "langfuse",
+      "config": {
+        "enabled": true,
+        "host": "http://127.0.0.1:3000/",
+        "public_key": "",
+        "secret_key": "x-changeme-x"
+      }
+    },
+    "expected": {
+      "name": "langfuse",
+      "enabled": true,
+      "configured": false,
+      "mode": "local_docker",
+      "host": "http://127.0.0.1:3000/",
+      "public_key": null,
+      "secret_key": "****me-x"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0108",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "redis",
+      "config": {
+        "enabled": false,
+        "redis_host": "localhost",
+        "redis_port": 22359,
+        "redis_password": "abc",
+        "redis_db": 2,
+        "redis_ssl": true
+      }
+    },
+    "expected": {
+      "name": "redis",
+      "enabled": false,
+      "configured": true,
+      "mode": "disabled",
+      "host": "localhost",
+      "port": 22359,
+      "db": 2,
+      "ssl": true,
+      "password": "****"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0109",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "vector_store",
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "my.redis.cloud",
+        "qdrant_port": 28523,
+        "qdrant_api_key": null,
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "redis-sdk",
+        "milvus_port": 47694,
+        "milvus_uri": "http://localhost:19530",
+        "milvus_token": null,
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 768
+      }
+    },
+    "expected": {
+      "name": "vector_store",
+      "enabled": true,
+      "configured": true,
+      "mode": "custom",
+      "provider": "qdrant",
+      "host": "my.redis.cloud",
+      "port": 28523,
+      "collection": "orchestrator_memories",
+      "api_key": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0110",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "temporal",
+      "config": {
+        "enabled": true,
+        "host": "milvus",
+        "namespace": "prod",
+        "tls": false,
+        "api_key": "ut-strong-secret-0123456789"
+      }
+    },
+    "expected": {
+      "name": "temporal",
+      "enabled": true,
+      "configured": true,
+      "mode": "cloud",
+      "host": "milvus",
+      "namespace": "prod",
+      "tls": false,
+      "api_key": "****6789"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0111",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "langfuse",
+      "config": {
+        "enabled": true,
+        "host": "http://langfuse:3000",
+        "public_key": "",
+        "secret_key": "ut-strong-secret-0123456789"
+      }
+    },
+    "expected": {
+      "name": "langfuse",
+      "enabled": true,
+      "configured": false,
+      "mode": "local_docker",
+      "host": "http://langfuse:3000",
+      "public_key": null,
+      "secret_key": "****6789"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0112",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "redis",
+      "config": {
+        "enabled": true,
+        "redis_host": "::1",
+        "redis_port": 21881,
+        "redis_password": "",
+        "redis_db": 13,
+        "redis_ssl": false
+      }
+    },
+    "expected": {
+      "name": "redis",
+      "enabled": true,
+      "configured": true,
+      "mode": "local_docker",
+      "host": "::1",
+      "port": 21881,
+      "db": 13,
+      "ssl": false,
+      "password": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0113",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "vector_store",
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "127.0.0.1",
+        "qdrant_port": 30230,
+        "qdrant_api_key": "\u00e9-unicode-secret-\u00fc",
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "127.0.0.1",
+        "milvus_port": 5710,
+        "milvus_uri": "",
+        "milvus_token": "ut-strong-secret-0123456789",
+        "milvus_collection": "mems",
+        "embedding_dims": 768
+      }
+    },
+    "expected": {
+      "name": "vector_store",
+      "enabled": true,
+      "configured": true,
+      "mode": "cloud",
+      "provider": "qdrant",
+      "host": "127.0.0.1",
+      "port": 30230,
+      "collection": "orchestrator_memories",
+      "api_key": "****et-\u00fc"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0114",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "temporal",
+      "config": {
+        "enabled": true,
+        "host": "",
+        "namespace": "prod",
+        "tls": false,
+        "api_key": "abc"
+      }
+    },
+    "expected": {
+      "name": "temporal",
+      "enabled": true,
+      "configured": false,
+      "mode": "cloud",
+      "host": "",
+      "namespace": "prod",
+      "tls": false,
+      "api_key": "****"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0115",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "langfuse",
+      "config": {
+        "enabled": true,
+        "host": "",
+        "public_key": "",
+        "secret_key": ""
+      }
+    },
+    "expected": {
+      "name": "langfuse",
+      "enabled": true,
+      "configured": false,
+      "mode": "cloud",
+      "host": "",
+      "public_key": null,
+      "secret_key": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0116",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "redis",
+      "config": {
+        "enabled": true,
+        "redis_host": "10.0.0.5",
+        "redis_port": 1106,
+        "redis_password": "ut-strong-secret-0123456789",
+        "redis_db": 6,
+        "redis_ssl": true
+      }
+    },
+    "expected": {
+      "name": "redis",
+      "enabled": true,
+      "configured": true,
+      "mode": "cloud",
+      "host": "10.0.0.5",
+      "port": 1106,
+      "db": 6,
+      "ssl": true,
+      "password": "****6789"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0117",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "vector_store",
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "zilliz",
+        "qdrant_port": 19809,
+        "qdrant_api_key": "\u00e9-unicode-secret-\u00fc",
+        "qdrant_collection": "mems",
+        "milvus_host": "10.0.0.5",
+        "milvus_port": 35319,
+        "milvus_uri": "localhost:19530",
+        "milvus_token": null,
+        "milvus_collection": "mems",
+        "embedding_dims": 1355
+      }
+    },
+    "expected": {
+      "name": "vector_store",
+      "enabled": true,
+      "configured": true,
+      "mode": "custom",
+      "provider": "milvus",
+      "uri": "localhost:19530",
+      "host": "10.0.0.5",
+      "port": 35319,
+      "collection": "mems",
+      "token": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0118",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "temporal",
+      "config": {
+        "enabled": true,
+        "host": "",
+        "namespace": "ns-1",
+        "tls": true,
+        "api_key": "\u00e9-unicode-secret-\u00fc"
+      }
+    },
+    "expected": {
+      "name": "temporal",
+      "enabled": true,
+      "configured": false,
+      "mode": "cloud",
+      "host": "",
+      "namespace": "ns-1",
+      "tls": true,
+      "api_key": "****et-\u00fc"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0119",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "langfuse",
+      "config": {
+        "enabled": true,
+        "host": "",
+        "public_key": "\u00e9-unicode-secret-\u00fc",
+        "secret_key": "myredissecret"
+      }
+    },
+    "expected": {
+      "name": "langfuse",
+      "enabled": true,
+      "configured": true,
+      "mode": "cloud",
+      "host": "",
+      "public_key": "****et-\u00fc",
+      "secret_key": "****cret"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0120",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "redis",
+      "config": {
+        "enabled": true,
+        "redis_host": "Host.Example",
+        "redis_port": 23573,
+        "redis_password": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9",
+        "redis_db": 15,
+        "redis_ssl": true
+      }
+    },
+    "expected": {
+      "name": "redis",
+      "enabled": true,
+      "configured": true,
+      "mode": "cloud",
+      "host": "Host.Example",
+      "port": 23573,
+      "db": 15,
+      "ssl": true,
+      "password": "****9Ab9"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0121",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "vector_store",
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "localhost",
+        "qdrant_port": 49630,
+        "qdrant_api_key": "\u00e9-unicode-secret-\u00fc",
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "redis",
+        "milvus_port": 8009,
+        "milvus_uri": "https://in03-abc.serverless.cloud.zilliz.com",
+        "milvus_token": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9",
+        "milvus_collection": "mems",
+        "embedding_dims": 384
+      }
+    },
+    "expected": {
+      "name": "vector_store",
+      "enabled": true,
+      "configured": true,
+      "mode": "cloud",
+      "provider": "milvus",
+      "uri": "https://in03-abc.serverless.cloud.zilliz.com",
+      "host": "in03-abc.serverless.cloud.zilliz.com",
+      "port": 8009,
+      "collection": "mems",
+      "token": "****9Ab9"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0122",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "temporal",
+      "config": {
+        "enabled": true,
+        "host": "",
+        "namespace": "default",
+        "tls": false,
+        "api_key": "abc"
+      }
+    },
+    "expected": {
+      "name": "temporal",
+      "enabled": true,
+      "configured": false,
+      "mode": "cloud",
+      "host": "",
+      "namespace": "default",
+      "tls": false,
+      "api_key": "****"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0123",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "langfuse",
+      "config": {
+        "enabled": true,
+        "host": "https://cloud.langfuse.com",
+        "public_key": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9",
+        "secret_key": "\u00e9-unicode-secret-\u00fc"
+      }
+    },
+    "expected": {
+      "name": "langfuse",
+      "enabled": true,
+      "configured": true,
+      "mode": "cloud",
+      "host": "https://cloud.langfuse.com",
+      "public_key": "****9Ab9",
+      "secret_key": "****et-\u00fc"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0124",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "redis",
+      "config": {
+        "enabled": true,
+        "redis_host": "qdrant",
+        "redis_port": 17338,
+        "redis_password": null,
+        "redis_db": 9,
+        "redis_ssl": true
+      }
+    },
+    "expected": {
+      "name": "redis",
+      "enabled": true,
+      "configured": true,
+      "mode": "cloud",
+      "host": "qdrant",
+      "port": 17338,
+      "db": 9,
+      "ssl": true,
+      "password": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0125",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "vector_store",
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "milvus",
+        "qdrant_port": 24381,
+        "qdrant_api_key": "myredissecret",
+        "qdrant_collection": "mems",
+        "milvus_host": "::1",
+        "milvus_port": 45805,
+        "milvus_uri": "",
+        "milvus_token": "zztoksecret",
+        "milvus_collection": "mems",
+        "embedding_dims": 1536
+      }
+    },
+    "expected": {
+      "name": "vector_store",
+      "enabled": true,
+      "configured": true,
+      "mode": "cloud",
+      "provider": "milvus",
+      "uri": "http://::1:45805",
+      "host": "::1",
+      "port": 45805,
+      "collection": "mems",
+      "token": "****cret"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0126",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "temporal",
+      "config": {
+        "enabled": false,
+        "host": "redis-sdk",
+        "namespace": "prod",
+        "tls": true,
+        "api_key": "myredissecret"
+      }
+    },
+    "expected": {
+      "name": "temporal",
+      "enabled": false,
+      "configured": true,
+      "mode": "disabled",
+      "host": "redis-sdk",
+      "namespace": "prod",
+      "tls": true,
+      "api_key": "****cret"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0127",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "langfuse",
+      "config": {
+        "enabled": true,
+        "host": "https://LocalHost",
+        "public_key": null,
+        "secret_key": ""
+      }
+    },
+    "expected": {
+      "name": "langfuse",
+      "enabled": true,
+      "configured": false,
+      "mode": "local_docker",
+      "host": "https://LocalHost",
+      "public_key": null,
+      "secret_key": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0128",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "redis",
+      "config": {
+        "enabled": true,
+        "redis_host": "127.0.0.1",
+        "redis_port": 42809,
+        "redis_password": "\u00e9-unicode-secret-\u00fc",
+        "redis_db": 15,
+        "redis_ssl": false
+      }
+    },
+    "expected": {
+      "name": "redis",
+      "enabled": true,
+      "configured": true,
+      "mode": "local_docker",
+      "host": "127.0.0.1",
+      "port": 42809,
+      "db": 15,
+      "ssl": false,
+      "password": "****et-\u00fc"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0129",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "vector_store",
+      "config": {
+        "enabled": false,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "10.0.0.5",
+        "qdrant_port": 28741,
+        "qdrant_api_key": "x-changeme-x",
+        "qdrant_collection": "mems",
+        "milvus_host": "127.0.0.1",
+        "milvus_port": 8962,
+        "milvus_uri": "https://user:pw@Remote.Example:443/db",
+        "milvus_token": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9",
+        "milvus_collection": "mems",
+        "embedding_dims": 384
+      }
+    },
+    "expected": {
+      "name": "vector_store",
+      "enabled": false,
+      "configured": true,
+      "mode": "disabled",
+      "provider": "milvus",
+      "uri": "https://user:pw@Remote.Example:443/db",
+      "host": "remote.example",
+      "port": 8962,
+      "collection": "mems",
+      "token": "****9Ab9"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0130",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "temporal",
+      "config": {
+        "enabled": true,
+        "host": "",
+        "namespace": "prod",
+        "tls": true,
+        "api_key": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9"
+      }
+    },
+    "expected": {
+      "name": "temporal",
+      "enabled": true,
+      "configured": false,
+      "mode": "cloud",
+      "host": "",
+      "namespace": "prod",
+      "tls": true,
+      "api_key": "****9Ab9"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0131",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "langfuse",
+      "config": {
+        "enabled": true,
+        "host": "https://cloud.langfuse.com",
+        "public_key": "\u00e9-unicode-secret-\u00fc",
+        "secret_key": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9"
+      }
+    },
+    "expected": {
+      "name": "langfuse",
+      "enabled": true,
+      "configured": true,
+      "mode": "cloud",
+      "host": "https://cloud.langfuse.com",
+      "public_key": "****et-\u00fc",
+      "secret_key": "****9Ab9"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0132",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "redis",
+      "config": {
+        "enabled": true,
+        "redis_host": "ns.tmprl.cloud",
+        "redis_port": 18515,
+        "redis_password": "ut-strong-secret-0123456789",
+        "redis_db": 15,
+        "redis_ssl": true
+      }
+    },
+    "expected": {
+      "name": "redis",
+      "enabled": true,
+      "configured": true,
+      "mode": "cloud",
+      "host": "ns.tmprl.cloud",
+      "port": 18515,
+      "db": 15,
+      "ssl": true,
+      "password": "****6789"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0133",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "vector_store",
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "localhost",
+        "qdrant_port": 13243,
+        "qdrant_api_key": "abc",
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "https://in03-x.zilliz.com",
+        "milvus_port": 26496,
+        "milvus_uri": "tcp://milvus:19530",
+        "milvus_token": "",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 184
+      }
+    },
+    "expected": {
+      "name": "vector_store",
+      "enabled": true,
+      "configured": true,
+      "mode": "local_docker",
+      "provider": "milvus",
+      "uri": "tcp://milvus:19530",
+      "host": "milvus",
+      "port": 26496,
+      "collection": "orchestrator_memories",
+      "token": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0134",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "temporal",
+      "config": {
+        "enabled": true,
+        "host": "Host.Example",
+        "namespace": "ns-1",
+        "tls": false,
+        "api_key": ""
+      }
+    },
+    "expected": {
+      "name": "temporal",
+      "enabled": true,
+      "configured": true,
+      "mode": "custom",
+      "host": "Host.Example",
+      "namespace": "ns-1",
+      "tls": false,
+      "api_key": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0135",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "langfuse",
+      "config": {
+        "enabled": false,
+        "host": "",
+        "public_key": "",
+        "secret_key": "\u00e9-unicode-secret-\u00fc"
+      }
+    },
+    "expected": {
+      "name": "langfuse",
+      "enabled": false,
+      "configured": false,
+      "mode": "disabled",
+      "host": "",
+      "public_key": null,
+      "secret_key": "****et-\u00fc"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0136",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "redis",
+      "config": {
+        "enabled": true,
+        "redis_host": "milvus",
+        "redis_port": 29966,
+        "redis_password": null,
+        "redis_db": 1,
+        "redis_ssl": false
+      }
+    },
+    "expected": {
+      "name": "redis",
+      "enabled": true,
+      "configured": true,
+      "mode": "custom",
+      "host": "milvus",
+      "port": 29966,
+      "db": 1,
+      "ssl": false,
+      "password": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0137",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "vector_store",
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "127.0.0.1",
+        "qdrant_port": 51245,
+        "qdrant_api_key": "abc",
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "https://in03-x.zilliz.com",
+        "milvus_port": 63471,
+        "milvus_uri": "",
+        "milvus_token": null,
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 2750
+      }
+    },
+    "expected": {
+      "name": "vector_store",
+      "enabled": true,
+      "configured": true,
+      "mode": "cloud",
+      "provider": "qdrant",
+      "host": "127.0.0.1",
+      "port": 51245,
+      "collection": "orchestrator_memories",
+      "api_key": "****"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0138",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "temporal",
+      "config": {
+        "enabled": true,
+        "host": "127.0.0.1:4541",
+        "namespace": "ns-1",
+        "tls": false,
+        "api_key": "\u00e9-unicode-secret-\u00fc"
+      }
+    },
+    "expected": {
+      "name": "temporal",
+      "enabled": true,
+      "configured": true,
+      "mode": "cloud",
+      "host": "127.0.0.1:4541",
+      "namespace": "ns-1",
+      "tls": false,
+      "api_key": "****et-\u00fc"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0139",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "langfuse",
+      "config": {
+        "enabled": true,
+        "host": "http://langfuse:3000",
+        "public_key": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9",
+        "secret_key": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9"
+      }
+    },
+    "expected": {
+      "name": "langfuse",
+      "enabled": true,
+      "configured": true,
+      "mode": "local_docker",
+      "host": "http://langfuse:3000",
+      "public_key": "****9Ab9",
+      "secret_key": "****9Ab9"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0140",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "redis",
+      "config": {
+        "enabled": true,
+        "redis_host": "zilliz",
+        "redis_port": 8734,
+        "redis_password": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9",
+        "redis_db": 14,
+        "redis_ssl": false
+      }
+    },
+    "expected": {
+      "name": "redis",
+      "enabled": true,
+      "configured": true,
+      "mode": "custom",
+      "host": "zilliz",
+      "port": 8734,
+      "db": 14,
+      "ssl": false,
+      "password": "****9Ab9"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0141",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "vector_store",
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "redis",
+        "qdrant_port": 34219,
+        "qdrant_api_key": "myredissecret",
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "milvus",
+        "milvus_port": 39639,
+        "milvus_uri": "https://user:pw@Remote.Example:443/db",
+        "milvus_token": "\u00e9-unicode-secret-\u00fc",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 384
+      }
+    },
+    "expected": {
+      "name": "vector_store",
+      "enabled": true,
+      "configured": true,
+      "mode": "cloud",
+      "provider": "milvus",
+      "uri": "https://user:pw@Remote.Example:443/db",
+      "host": "remote.example",
+      "port": 39639,
+      "collection": "orchestrator_memories",
+      "token": "****et-\u00fc"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0142",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "temporal",
+      "config": {
+        "enabled": true,
+        "host": "",
+        "namespace": "prod",
+        "tls": true,
+        "api_key": "ut-strong-secret-0123456789"
+      }
+    },
+    "expected": {
+      "name": "temporal",
+      "enabled": true,
+      "configured": false,
+      "mode": "cloud",
+      "host": "",
+      "namespace": "prod",
+      "tls": true,
+      "api_key": "****6789"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0143",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "langfuse",
+      "config": {
+        "enabled": true,
+        "host": "",
+        "public_key": "myredissecret",
+        "secret_key": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9"
+      }
+    },
+    "expected": {
+      "name": "langfuse",
+      "enabled": true,
+      "configured": true,
+      "mode": "cloud",
+      "host": "",
+      "public_key": "****cret",
+      "secret_key": "****9Ab9"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0144",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "redis",
+      "config": {
+        "enabled": true,
+        "redis_host": "ns.tmprl.cloud",
+        "redis_port": 47685,
+        "redis_password": "abc",
+        "redis_db": 14,
+        "redis_ssl": false
+      }
+    },
+    "expected": {
+      "name": "redis",
+      "enabled": true,
+      "configured": true,
+      "mode": "custom",
+      "host": "ns.tmprl.cloud",
+      "port": 47685,
+      "db": 14,
+      "ssl": false,
+      "password": "****"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0145",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "vector_store",
+      "config": {
+        "enabled": false,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "ns.tmprl.cloud",
+        "qdrant_port": 48009,
+        "qdrant_api_key": "ut-strong-secret-0123456789",
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "127.0.0.1",
+        "milvus_port": 21240,
+        "milvus_uri": "http://localhost:19530",
+        "milvus_token": "x-changeme-x",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 2457
+      }
+    },
+    "expected": {
+      "name": "vector_store",
+      "enabled": false,
+      "configured": true,
+      "mode": "disabled",
+      "provider": "milvus",
+      "uri": "http://localhost:19530",
+      "host": "localhost",
+      "port": 21240,
+      "collection": "orchestrator_memories",
+      "token": "****me-x"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0146",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "temporal",
+      "config": {
+        "enabled": true,
+        "host": "qdrant",
+        "namespace": "ns-1",
+        "tls": false,
+        "api_key": "myredissecret"
+      }
+    },
+    "expected": {
+      "name": "temporal",
+      "enabled": true,
+      "configured": true,
+      "mode": "cloud",
+      "host": "qdrant",
+      "namespace": "ns-1",
+      "tls": false,
+      "api_key": "****cret"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0147",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "langfuse",
+      "config": {
+        "enabled": true,
+        "host": "https://cloud.langfuse.com",
+        "public_key": "abc",
+        "secret_key": "abc"
+      }
+    },
+    "expected": {
+      "name": "langfuse",
+      "enabled": true,
+      "configured": true,
+      "mode": "cloud",
+      "host": "https://cloud.langfuse.com",
+      "public_key": "****",
+      "secret_key": "****"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0148",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "redis",
+      "config": {
+        "enabled": true,
+        "redis_host": "",
+        "redis_port": 46542,
+        "redis_password": "",
+        "redis_db": 1,
+        "redis_ssl": true
+      }
+    },
+    "expected": {
+      "name": "redis",
+      "enabled": true,
+      "configured": false,
+      "mode": "cloud",
+      "host": "",
+      "port": 46542,
+      "db": 1,
+      "ssl": true,
+      "password": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.describe.0149",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "connector": "vector_store",
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "my.redis.cloud",
+        "qdrant_port": 52080,
+        "qdrant_api_key": "abc",
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "redis-sdk",
+        "milvus_port": 44018,
+        "milvus_uri": "tcp://milvus:19530",
+        "milvus_token": "myredissecret",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 768
+      }
+    },
+    "expected": {
+      "name": "vector_store",
+      "enabled": true,
+      "configured": true,
+      "mode": "cloud",
+      "provider": "milvus",
+      "uri": "tcp://milvus:19530",
+      "host": "milvus",
+      "port": 44018,
+      "collection": "orchestrator_memories",
+      "token": "****cret"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  }
+]

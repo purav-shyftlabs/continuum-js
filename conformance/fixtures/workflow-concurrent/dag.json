@@ -1,0 +1,3529 @@
+[
+  {
+    "id": "workflow-concurrent.dag.0000",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "name": "dag",
+      "stages": [],
+      "merge": "first_success",
+      "fail": "fail_fast",
+      "memory": false,
+      "session_id": "sess-1",
+      "back_edge": false,
+      "input": "\f\u2029\udbff\udfff\u2005z,\u32faL\ud511*\ud221\ud84b\udde9"
+    },
+    "expected": {
+      "error": {
+        "error": "AgentConfigurationError",
+        "message": "[ORCHESTRATOR_ERROR] DAGAgent 'dag' has no stages"
+      },
+      "inputs": [],
+      "turns": [],
+      "to_dict_stages": [],
+      "suppress": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.dag.0001",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "name": "dag",
+      "stages": [],
+      "merge": "structured",
+      "fail": "require_all",
+      "memory": false,
+      "session_id": null,
+      "back_edge": false,
+      "input": ""
+    },
+    "expected": {
+      "error": {
+        "error": "AgentConfigurationError",
+        "message": "[ORCHESTRATOR_ERROR] DAGAgent 'dag' has no stages"
+      },
+      "inputs": [],
+      "turns": [],
+      "to_dict_stages": [],
+      "suppress": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.dag.0002",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "name": "pipeline",
+      "stages": [
+        {
+          "id": "2",
+          "deps": [],
+          "delay": 0.0,
+          "reply": {
+            "raise": ""
+          }
+        }
+      ],
+      "merge": "llm_summarize",
+      "fail": "fail_fast",
+      "memory": false,
+      "session_id": null,
+      "back_edge": false,
+      "input": ""
+    },
+    "expected": {
+      "error": {
+        "error": "DAGStageError",
+        "message": "[ORCHESTRATOR_ERROR] Stage '2' failed:  | Context: failed_agent=2 | Caused by: RuntimeError: "
+      },
+      "inputs": [
+        [
+          "ag0",
+          ""
+        ]
+      ],
+      "turns": [],
+      "to_dict_stages": [
+        {
+          "stage_id": "2",
+          "agent": "ag0",
+          "depends_on": []
+        }
+      ],
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.dag.0003",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "name": "pipeline",
+      "stages": [],
+      "merge": "llm_summarize",
+      "fail": "fail_fast",
+      "memory": true,
+      "session_id": null,
+      "back_edge": false,
+      "input": "\u2c10'\u200b\udbb9\udd99%\u00c5\ud881\udce4\u007f}\u1e9e|\ud858\udd11"
+    },
+    "expected": {
+      "error": {
+        "error": "AgentConfigurationError",
+        "message": "[ORCHESTRATOR_ERROR] DAGAgent 'pipeline' has no stages"
+      },
+      "inputs": [],
+      "turns": [],
+      "to_dict_stages": [],
+      "suppress": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.dag.0004",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "name": "dag",
+      "stages": [
+        {
+          "id": "\u00e9",
+          "deps": [],
+          "delay": 0.1,
+          "reply": "Bk\u49f5"
+        },
+        {
+          "id": "2",
+          "deps": [
+            "\u00e9"
+          ],
+          "delay": 0.15000000000000002,
+          "reply": {
+            "raise": "9t$\ub3e6r"
+          }
+        },
+        {
+          "id": "0",
+          "deps": [],
+          "delay": 0.15000000000000002,
+          "reply": ""
+        }
+      ],
+      "merge": "llm_summarize",
+      "fail": "continue",
+      "memory": true,
+      "session_id": "sess-1",
+      "back_edge": false,
+      "input": ""
+    },
+    "expected": {
+      "value": {
+        "content": "",
+        "agent_name": "dag",
+        "status": "success",
+        "run_id": "",
+        "turn_count": 0,
+        "agents_used": [
+          "\u00e9",
+          "0"
+        ],
+        "usage": [
+          6,
+          4,
+          10
+        ],
+        "error": null
+      },
+      "inputs": [
+        [
+          "ag0",
+          ""
+        ],
+        [
+          "ag1",
+          "Bk\u49f5"
+        ],
+        [
+          "ag2",
+          ""
+        ]
+      ],
+      "turns": [
+        [
+          "sess-1",
+          "",
+          "",
+          "mem"
+        ]
+      ],
+      "to_dict_stages": [
+        {
+          "stage_id": "\u00e9",
+          "agent": "ag0",
+          "depends_on": []
+        },
+        {
+          "stage_id": "2",
+          "agent": "ag1",
+          "depends_on": [
+            "\u00e9"
+          ]
+        },
+        {
+          "stage_id": "0",
+          "agent": "ag2",
+          "depends_on": []
+        }
+      ],
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.dag.0005",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "name": "pipeline",
+      "stages": [
+        {
+          "id": "1",
+          "deps": [],
+          "delay": 0.1,
+          "reply": {
+            "raise": "Lr6"
+          }
+        },
+        {
+          "id": "0",
+          "deps": [
+            "1"
+          ],
+          "delay": 0.05,
+          "reply": "\u03a3LH\u200a"
+        },
+        {
+          "id": "\u00e9",
+          "deps": [],
+          "delay": 0.2,
+          "reply": ""
+        },
+        {
+          "id": "\u6570\u636e",
+          "deps": [],
+          "delay": 0.0,
+          "reply": null
+        },
+        {
+          "id": "b-2",
+          "deps": [
+            "1",
+            "\u00e9",
+            "\u6570\u636e"
+          ],
+          "delay": 0.05,
+          "reply": "out-4"
+        }
+      ],
+      "merge": "first_success",
+      "fail": "fail_fast",
+      "memory": false,
+      "session_id": "sess-1",
+      "back_edge": false,
+      "input": "\u00a0C|a\u205fj\ud801\udc00\ua5368"
+    },
+    "expected": {
+      "error": {
+        "error": "DAGStageError",
+        "message": "[ORCHESTRATOR_ERROR] Stage '1' failed: Lr6 | Context: failed_agent=1 | Caused by: RuntimeError: Lr6"
+      },
+      "inputs": [
+        [
+          "ag0",
+          "\u00a0C|a\u205fj\ud801\udc00\ua5368"
+        ],
+        [
+          "ag2",
+          "\u00a0C|a\u205fj\ud801\udc00\ua5368"
+        ],
+        [
+          "ag3",
+          "\u00a0C|a\u205fj\ud801\udc00\ua5368"
+        ]
+      ],
+      "turns": [],
+      "to_dict_stages": [
+        {
+          "stage_id": "1",
+          "agent": "ag0",
+          "depends_on": []
+        },
+        {
+          "stage_id": "0",
+          "agent": "ag1",
+          "depends_on": [
+            "1"
+          ]
+        },
+        {
+          "stage_id": "\u00e9",
+          "agent": "ag2",
+          "depends_on": []
+        },
+        {
+          "stage_id": "\u6570\u636e",
+          "agent": "ag3",
+          "depends_on": []
+        },
+        {
+          "stage_id": "b-2",
+          "agent": "ag4",
+          "depends_on": [
+            "1",
+            "\u00e9",
+            "\u6570\u636e"
+          ]
+        }
+      ],
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.dag.0006",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "name": "pipeline",
+      "stages": [
+        {
+          "id": "1",
+          "deps": [],
+          "delay": 0.15000000000000002,
+          "reply": "\u001dV"
+        }
+      ],
+      "merge": "llm_summarize",
+      "fail": "require_all",
+      "memory": false,
+      "session_id": null,
+      "back_edge": false,
+      "input": ""
+    },
+    "expected": {
+      "value": {
+        "content": "\u001dV",
+        "agent_name": "pipeline",
+        "status": "success",
+        "run_id": "",
+        "turn_count": 0,
+        "agents_used": [
+          "1"
+        ],
+        "usage": [
+          3,
+          2,
+          5
+        ],
+        "error": null
+      },
+      "inputs": [
+        [
+          "ag0",
+          ""
+        ]
+      ],
+      "turns": [],
+      "to_dict_stages": [
+        {
+          "stage_id": "1",
+          "agent": "ag0",
+          "depends_on": []
+        }
+      ],
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.dag.0007",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "name": "dag",
+      "stages": [
+        {
+          "id": "2",
+          "deps": [],
+          "delay": 0.15000000000000002,
+          "reply": {
+            "raise": "\u202f"
+          }
+        },
+        {
+          "id": "0",
+          "deps": [
+            "2"
+          ],
+          "delay": 0.1,
+          "reply": {
+            "raise": "\u5793"
+          }
+        },
+        {
+          "id": "10",
+          "deps": [],
+          "delay": 0.05,
+          "reply": ""
+        },
+        {
+          "id": "fetch",
+          "deps": [
+            "2"
+          ],
+          "delay": 0.05,
+          "reply": "K\uffff*\ud83d\ude00>"
+        },
+        {
+          "id": "a",
+          "deps": [
+            "2"
+          ],
+          "delay": 0.15000000000000002,
+          "reply": "\udbe2\ude55\u00a0"
+        }
+      ],
+      "merge": "concatenate",
+      "fail": "continue",
+      "memory": false,
+      "session_id": "sess-1",
+      "back_edge": false,
+      "input": "\udbb8\udd5d\u2005%\r\u5c3a\u0378\u200a\uf854\u202fv"
+    },
+    "expected": {
+      "value": {
+        "content": "## 10\n\n\n## fetch\nK\uffff*\ud83d\ude00>\n\n## a\n\udbe2\ude55\u00a0",
+        "agent_name": "dag",
+        "status": "success",
+        "run_id": "",
+        "turn_count": 0,
+        "agents_used": [
+          "10",
+          "fetch",
+          "a"
+        ],
+        "usage": [
+          9,
+          6,
+          15
+        ],
+        "error": null
+      },
+      "inputs": [
+        [
+          "ag0",
+          "\udbb8\udd5d\u2005%\r\u5c3a\u0378\u200a\uf854\u202fv"
+        ],
+        [
+          "ag1",
+          ""
+        ],
+        [
+          "ag2",
+          "\udbb8\udd5d\u2005%\r\u5c3a\u0378\u200a\uf854\u202fv"
+        ],
+        [
+          "ag3",
+          ""
+        ],
+        [
+          "ag4",
+          ""
+        ]
+      ],
+      "turns": [
+        [
+          "sess-1",
+          "\udbb8\udd5d\u2005%\r\u5c3a\u0378\u200a\uf854\u202fv",
+          "## 10\n\n\n## fetch\nK\uffff*\ud83d\ude00>\n\n## a\n\udbe2\ude55\u00a0",
+          null
+        ]
+      ],
+      "to_dict_stages": [
+        {
+          "stage_id": "2",
+          "agent": "ag0",
+          "depends_on": []
+        },
+        {
+          "stage_id": "0",
+          "agent": "ag1",
+          "depends_on": [
+            "2"
+          ]
+        },
+        {
+          "stage_id": "10",
+          "agent": "ag2",
+          "depends_on": []
+        },
+        {
+          "stage_id": "fetch",
+          "agent": "ag3",
+          "depends_on": [
+            "2"
+          ]
+        },
+        {
+          "stage_id": "a",
+          "agent": "ag4",
+          "depends_on": [
+            "2"
+          ]
+        }
+      ],
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.dag.0008",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "name": "dag",
+      "stages": [],
+      "merge": "first_success",
+      "fail": "continue",
+      "memory": false,
+      "session_id": null,
+      "back_edge": false,
+      "input": "\u0378)\uc60a\ud878\ude1a\u2028/\udbe4\udcae\u80f2\n\n"
+    },
+    "expected": {
+      "error": {
+        "error": "AgentConfigurationError",
+        "message": "[ORCHESTRATOR_ERROR] DAGAgent 'dag' has no stages"
+      },
+      "inputs": [],
+      "turns": [],
+      "to_dict_stages": [],
+      "suppress": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.dag.0009",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "name": "pipeline",
+      "stages": [
+        {
+          "id": "0",
+          "deps": [],
+          "delay": 0.05,
+          "reply": {
+            "raise": "\u2008\uef09:"
+          }
+        },
+        {
+          "id": "b-2",
+          "deps": [
+            "0"
+          ],
+          "delay": 0.05,
+          "reply": "out-1"
+        },
+        {
+          "id": "a",
+          "deps": [],
+          "delay": 0.15000000000000002,
+          "reply": ""
+        },
+        {
+          "id": "2",
+          "deps": [],
+          "delay": 0.2,
+          "reply": ""
+        },
+        {
+          "id": "fetch",
+          "deps": [
+            "a"
+          ],
+          "delay": 0.15000000000000002,
+          "reply": {
+            "raise": "\u0466\uaf64/\u202f,"
+          }
+        },
+        {
+          "id": "\u00e9",
+          "deps": [
+            "2",
+            "a"
+          ],
+          "delay": 0.05,
+          "reply": null
+        }
+      ],
+      "merge": "first_success",
+      "fail": "fail_fast",
+      "memory": true,
+      "session_id": "sess-1",
+      "back_edge": false,
+      "input": "y\u59b8"
+    },
+    "expected": {
+      "error": {
+        "error": "DAGStageError",
+        "message": "[ORCHESTRATOR_ERROR] Stage '0' failed: \u2008\uef09: | Context: failed_agent=0 | Caused by: RuntimeError: \u2008\uef09:"
+      },
+      "inputs": [
+        [
+          "ag0",
+          "y\u59b8"
+        ],
+        [
+          "ag2",
+          "y\u59b8"
+        ],
+        [
+          "ag3",
+          "y\u59b8"
+        ]
+      ],
+      "turns": [],
+      "to_dict_stages": [
+        {
+          "stage_id": "0",
+          "agent": "ag0",
+          "depends_on": []
+        },
+        {
+          "stage_id": "b-2",
+          "agent": "ag1",
+          "depends_on": [
+            "0"
+          ]
+        },
+        {
+          "stage_id": "a",
+          "agent": "ag2",
+          "depends_on": []
+        },
+        {
+          "stage_id": "2",
+          "agent": "ag3",
+          "depends_on": []
+        },
+        {
+          "stage_id": "fetch",
+          "agent": "ag4",
+          "depends_on": [
+            "a"
+          ]
+        },
+        {
+          "stage_id": "\u00e9",
+          "agent": "ag5",
+          "depends_on": [
+            "2",
+            "a"
+          ]
+        }
+      ],
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.dag.0010",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "name": "dag",
+      "stages": [
+        {
+          "id": "0",
+          "deps": [],
+          "delay": 0.0,
+          "reply": {
+            "raise": "\udbf6\udd3a\u2019"
+          }
+        },
+        {
+          "id": "a",
+          "deps": [
+            "0"
+          ],
+          "delay": 0.1,
+          "reply": null
+        },
+        {
+          "id": "fetch",
+          "deps": [
+            "a"
+          ],
+          "delay": 0.05,
+          "reply": {
+            "raise": "\u2003@"
+          }
+        },
+        {
+          "id": "\u6570\u636e",
+          "deps": [
+            "a",
+            "fetch"
+          ],
+          "delay": 0.1,
+          "reply": null
+        },
+        {
+          "id": "10",
+          "deps": [
+            "\u6570\u636e",
+            "a"
+          ],
+          "delay": 0.05,
+          "reply": {
+            "raise": "\u4955\ud835\udd18\u2002\ufbe7\u2318"
+          }
+        },
+        {
+          "id": "2",
+          "deps": [
+            "10"
+          ],
+          "delay": 0.15000000000000002,
+          "reply": ""
+        }
+      ],
+      "merge": "concatenate",
+      "fail": "fail_fast",
+      "memory": false,
+      "session_id": "sess-1",
+      "back_edge": false,
+      "input": ""
+    },
+    "expected": {
+      "error": {
+        "error": "DAGStageError",
+        "message": "[ORCHESTRATOR_ERROR] Stage '0' failed: \udbf6\udd3a\u2019 | Context: failed_agent=0 | Caused by: RuntimeError: \udbf6\udd3a\u2019"
+      },
+      "inputs": [
+        [
+          "ag0",
+          ""
+        ]
+      ],
+      "turns": [],
+      "to_dict_stages": [
+        {
+          "stage_id": "0",
+          "agent": "ag0",
+          "depends_on": []
+        },
+        {
+          "stage_id": "a",
+          "agent": "ag1",
+          "depends_on": [
+            "0"
+          ]
+        },
+        {
+          "stage_id": "fetch",
+          "agent": "ag2",
+          "depends_on": [
+            "a"
+          ]
+        },
+        {
+          "stage_id": "\u6570\u636e",
+          "agent": "ag3",
+          "depends_on": [
+            "a",
+            "fetch"
+          ]
+        },
+        {
+          "stage_id": "10",
+          "agent": "ag4",
+          "depends_on": [
+            "\u6570\u636e",
+            "a"
+          ]
+        },
+        {
+          "stage_id": "2",
+          "agent": "ag5",
+          "depends_on": [
+            "10"
+          ]
+        }
+      ],
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.dag.0011",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "name": "pipeline",
+      "stages": [
+        {
+          "id": "a",
+          "deps": [],
+          "delay": 0.05,
+          "reply": "\ueeeeR\\V\udbbf\udd7a"
+        },
+        {
+          "id": "\u6570\u636e",
+          "deps": [
+            "a"
+          ],
+          "delay": 0.1,
+          "reply": ""
+        }
+      ],
+      "merge": "first_success",
+      "fail": "fail_fast",
+      "memory": true,
+      "session_id": "sess-1",
+      "back_edge": false,
+      "input": ""
+    },
+    "expected": {
+      "value": {
+        "content": "",
+        "agent_name": "pipeline",
+        "status": "success",
+        "run_id": "",
+        "turn_count": 0,
+        "agents_used": [
+          "a",
+          "\u6570\u636e"
+        ],
+        "usage": [
+          6,
+          4,
+          10
+        ],
+        "error": null
+      },
+      "inputs": [
+        [
+          "ag0",
+          ""
+        ],
+        [
+          "ag1",
+          "\ueeeeR\\V\udbbf\udd7a"
+        ]
+      ],
+      "turns": [
+        [
+          "sess-1",
+          "",
+          "",
+          "mem"
+        ]
+      ],
+      "to_dict_stages": [
+        {
+          "stage_id": "a",
+          "agent": "ag0",
+          "depends_on": []
+        },
+        {
+          "stage_id": "\u6570\u636e",
+          "agent": "ag1",
+          "depends_on": [
+            "a"
+          ]
+        }
+      ],
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.dag.0012",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "name": "dag",
+      "stages": [
+        {
+          "id": "a",
+          "deps": [],
+          "delay": 0.0,
+          "reply": ""
+        }
+      ],
+      "merge": "first_success",
+      "fail": "fail_fast",
+      "memory": true,
+      "session_id": "sess-1",
+      "back_edge": false,
+      "input": ""
+    },
+    "expected": {
+      "value": {
+        "content": "",
+        "agent_name": "dag",
+        "status": "success",
+        "run_id": "",
+        "turn_count": 0,
+        "agents_used": [
+          "a"
+        ],
+        "usage": [
+          3,
+          2,
+          5
+        ],
+        "error": null
+      },
+      "inputs": [
+        [
+          "ag0",
+          ""
+        ]
+      ],
+      "turns": [
+        [
+          "sess-1",
+          "",
+          "",
+          "mem"
+        ]
+      ],
+      "to_dict_stages": [
+        {
+          "stage_id": "a",
+          "agent": "ag0",
+          "depends_on": []
+        }
+      ],
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.dag.0013",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "name": "dag",
+      "stages": [
+        {
+          "id": "\u6570\u636e",
+          "deps": [],
+          "delay": 0.15000000000000002,
+          "reply": ""
+        }
+      ],
+      "merge": "llm_summarize",
+      "fail": "continue",
+      "memory": false,
+      "session_id": null,
+      "back_edge": false,
+      "input": "PhRE\u5cc1\u03a3\udbe8\udd59|"
+    },
+    "expected": {
+      "value": {
+        "content": "",
+        "agent_name": "dag",
+        "status": "success",
+        "run_id": "",
+        "turn_count": 0,
+        "agents_used": [
+          "\u6570\u636e"
+        ],
+        "usage": [
+          3,
+          2,
+          5
+        ],
+        "error": null
+      },
+      "inputs": [
+        [
+          "ag0",
+          "PhRE\u5cc1\u03a3\udbe8\udd59|"
+        ]
+      ],
+      "turns": [],
+      "to_dict_stages": [
+        {
+          "stage_id": "\u6570\u636e",
+          "agent": "ag0",
+          "depends_on": []
+        }
+      ],
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.dag.0014",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "name": "pipeline",
+      "stages": [
+        {
+          "id": "\u00e9",
+          "deps": [],
+          "delay": 0.0,
+          "reply": "out-0"
+        },
+        {
+          "id": "1",
+          "deps": [],
+          "delay": 0.05,
+          "reply": "out-1"
+        },
+        {
+          "id": "\u6570\u636e",
+          "deps": [
+            "\u00e9",
+            "1"
+          ],
+          "delay": 0.05,
+          "reply": "out-2"
+        }
+      ],
+      "merge": "structured",
+      "fail": "fail_fast",
+      "memory": true,
+      "session_id": null,
+      "back_edge": false,
+      "input": ""
+    },
+    "expected": {
+      "value": {
+        "content": "out-2",
+        "agent_name": "pipeline",
+        "status": "success",
+        "run_id": "",
+        "turn_count": 0,
+        "agents_used": [
+          "\u00e9",
+          "1",
+          "\u6570\u636e"
+        ],
+        "usage": [
+          9,
+          6,
+          15
+        ],
+        "error": null
+      },
+      "inputs": [
+        [
+          "ag0",
+          ""
+        ],
+        [
+          "ag1",
+          ""
+        ],
+        [
+          "ag2",
+          "{\n  \"\\u00e9\": \"out-0\",\n  \"1\": \"out-1\"\n}"
+        ]
+      ],
+      "turns": [],
+      "to_dict_stages": [
+        {
+          "stage_id": "\u00e9",
+          "agent": "ag0",
+          "depends_on": []
+        },
+        {
+          "stage_id": "1",
+          "agent": "ag1",
+          "depends_on": []
+        },
+        {
+          "stage_id": "\u6570\u636e",
+          "agent": "ag2",
+          "depends_on": [
+            "\u00e9",
+            "1"
+          ]
+        }
+      ],
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.dag.0015",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "name": "dag",
+      "stages": [
+        {
+          "id": "1",
+          "deps": [],
+          "delay": 0.05,
+          "reply": ""
+        },
+        {
+          "id": "a",
+          "deps": [
+            "1"
+          ],
+          "delay": 0.1,
+          "reply": {
+            "raise": ""
+          }
+        },
+        {
+          "id": "fetch",
+          "deps": [
+            "1",
+            "a"
+          ],
+          "delay": 0.05,
+          "reply": "out-2"
+        },
+        {
+          "id": "10",
+          "deps": [],
+          "delay": 0.1,
+          "reply": ""
+        },
+        {
+          "id": "0",
+          "deps": [
+            "10"
+          ],
+          "delay": 0.15000000000000002,
+          "reply": "out-4"
+        }
+      ],
+      "merge": "llm_summarize",
+      "fail": "require_all",
+      "memory": false,
+      "session_id": "sess-1",
+      "back_edge": false,
+      "input": ""
+    },
+    "expected": {
+      "value": {
+        "content": "## fetch\nout-2\n\n## 0\nout-4",
+        "agent_name": "dag",
+        "status": "success",
+        "run_id": "",
+        "turn_count": 0,
+        "agents_used": [
+          "1",
+          "10",
+          "fetch",
+          "0"
+        ],
+        "usage": [
+          12,
+          8,
+          20
+        ],
+        "error": null
+      },
+      "inputs": [
+        [
+          "ag0",
+          ""
+        ],
+        [
+          "ag1",
+          ""
+        ],
+        [
+          "ag2",
+          "## 1\n\n\n## a\n"
+        ],
+        [
+          "ag3",
+          ""
+        ],
+        [
+          "ag4",
+          ""
+        ]
+      ],
+      "turns": [
+        [
+          "sess-1",
+          "",
+          "## fetch\nout-2\n\n## 0\nout-4",
+          null
+        ]
+      ],
+      "to_dict_stages": [
+        {
+          "stage_id": "1",
+          "agent": "ag0",
+          "depends_on": []
+        },
+        {
+          "stage_id": "a",
+          "agent": "ag1",
+          "depends_on": [
+            "1"
+          ]
+        },
+        {
+          "stage_id": "fetch",
+          "agent": "ag2",
+          "depends_on": [
+            "1",
+            "a"
+          ]
+        },
+        {
+          "stage_id": "10",
+          "agent": "ag3",
+          "depends_on": []
+        },
+        {
+          "stage_id": "0",
+          "agent": "ag4",
+          "depends_on": [
+            "10"
+          ]
+        }
+      ],
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.dag.0016",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "name": "dag",
+      "stages": [
+        {
+          "id": "fetch",
+          "deps": [],
+          "delay": 0.05,
+          "reply": "out-0"
+        },
+        {
+          "id": "b-2",
+          "deps": [
+            "fetch"
+          ],
+          "delay": 0.05,
+          "reply": "\u2007{"
+        },
+        {
+          "id": "\u6570\u636e",
+          "deps": [
+            "fetch"
+          ],
+          "delay": 0.1,
+          "reply": "L\ubc5f)"
+        },
+        {
+          "id": "\u00e9",
+          "deps": [
+            "fetch"
+          ],
+          "delay": 0.15000000000000002,
+          "reply": "|\u00a0\ud83d\ude00\udbe5\udde7uM\udbfb\udee5\ud881\udf26"
+        },
+        {
+          "id": "0",
+          "deps": [
+            "b-2",
+            "\u6570\u636e"
+          ],
+          "delay": 0.15000000000000002,
+          "reply": "W\u2211\u0e40\uc403\r"
+        },
+        {
+          "id": "2",
+          "deps": [
+            "\u00e9",
+            "\u6570\u636e"
+          ],
+          "delay": 0.15000000000000002,
+          "reply": {
+            "raise": "j\udb40\udd08*\ua9e8\u03a3"
+          }
+        }
+      ],
+      "merge": "structured",
+      "fail": "fail_fast",
+      "memory": false,
+      "session_id": null,
+      "back_edge": false,
+      "input": ""
+    },
+    "expected": {
+      "error": {
+        "error": "DAGStageError",
+        "message": "[ORCHESTRATOR_ERROR] Stage '2' failed: j\udb40\udd08*\ua9e8\u03a3 | Context: failed_agent=2 | Caused by: RuntimeError: j\udb40\udd08*\ua9e8\u03a3"
+      },
+      "inputs": [
+        [
+          "ag0",
+          ""
+        ],
+        [
+          "ag1",
+          "out-0"
+        ],
+        [
+          "ag2",
+          "out-0"
+        ],
+        [
+          "ag3",
+          "out-0"
+        ],
+        [
+          "ag4",
+          "{\n  \"b-2\": \"\\u2007{\",\n  \"\\u6570\\u636e\": \"L\\ubc5f)\"\n}"
+        ],
+        [
+          "ag5",
+          "{\n  \"\\u00e9\": \"|\\u00a0\\ud83d\\ude00\\udbe5\\udde7uM\\udbfb\\udee5\\ud881\\udf26\",\n  \"\\u6570\\u636e\": \"L\\ubc5f)\"\n}"
+        ]
+      ],
+      "turns": [],
+      "to_dict_stages": [
+        {
+          "stage_id": "fetch",
+          "agent": "ag0",
+          "depends_on": []
+        },
+        {
+          "stage_id": "b-2",
+          "agent": "ag1",
+          "depends_on": [
+            "fetch"
+          ]
+        },
+        {
+          "stage_id": "\u6570\u636e",
+          "agent": "ag2",
+          "depends_on": [
+            "fetch"
+          ]
+        },
+        {
+          "stage_id": "\u00e9",
+          "agent": "ag3",
+          "depends_on": [
+            "fetch"
+          ]
+        },
+        {
+          "stage_id": "0",
+          "agent": "ag4",
+          "depends_on": [
+            "b-2",
+            "\u6570\u636e"
+          ]
+        },
+        {
+          "stage_id": "2",
+          "agent": "ag5",
+          "depends_on": [
+            "\u00e9",
+            "\u6570\u636e"
+          ]
+        }
+      ],
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.dag.0017",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "name": "pipeline",
+      "stages": [
+        {
+          "id": "b-2",
+          "deps": [],
+          "delay": 0.05,
+          "reply": null
+        },
+        {
+          "id": "fetch",
+          "deps": [
+            "b-2"
+          ],
+          "delay": 0.1,
+          "reply": null
+        }
+      ],
+      "merge": "concatenate",
+      "fail": "require_all",
+      "memory": false,
+      "session_id": "sess-1",
+      "back_edge": true,
+      "input": ""
+    },
+    "expected": {
+      "error": {
+        "error": "DAGCycleError",
+        "message": "[ORCHESTRATOR_ERROR] Cycle detected in DAG: b-2 \u2192 fetch \u2192 b-2"
+      },
+      "inputs": [],
+      "turns": [],
+      "to_dict_stages": [
+        {
+          "stage_id": "b-2",
+          "agent": "ag0",
+          "depends_on": [
+            "fetch"
+          ]
+        },
+        {
+          "stage_id": "fetch",
+          "agent": "ag1",
+          "depends_on": [
+            "b-2"
+          ]
+        }
+      ],
+      "suppress": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.dag.0018",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "name": "pipeline",
+      "stages": [
+        {
+          "id": "10",
+          "deps": [],
+          "delay": 0.15000000000000002,
+          "reply": null
+        }
+      ],
+      "merge": "concatenate",
+      "fail": "require_all",
+      "memory": false,
+      "session_id": null,
+      "back_edge": false,
+      "input": ""
+    },
+    "expected": {
+      "value": {
+        "content": "",
+        "agent_name": "pipeline",
+        "status": "success",
+        "run_id": "",
+        "turn_count": 0,
+        "agents_used": [
+          "10"
+        ],
+        "usage": [
+          3,
+          2,
+          5
+        ],
+        "error": null
+      },
+      "inputs": [
+        [
+          "ag0",
+          ""
+        ]
+      ],
+      "turns": [],
+      "to_dict_stages": [
+        {
+          "stage_id": "10",
+          "agent": "ag0",
+          "depends_on": []
+        }
+      ],
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.dag.0019",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "name": "dag",
+      "stages": [
+        {
+          "id": "1",
+          "deps": [],
+          "delay": 0.05,
+          "reply": "\u2002\r%\u3000\u62dd(w-"
+        },
+        {
+          "id": "2",
+          "deps": [],
+          "delay": 0.0,
+          "reply": {
+            "raise": "\ud801\udc00"
+          }
+        },
+        {
+          "id": "a",
+          "deps": [],
+          "delay": 0.1,
+          "reply": ""
+        },
+        {
+          "id": "10",
+          "deps": [
+            "1",
+            "2",
+            "a"
+          ],
+          "delay": 0.05,
+          "reply": null
+        }
+      ],
+      "merge": "llm_summarize",
+      "fail": "continue",
+      "memory": true,
+      "session_id": "sess-1",
+      "back_edge": false,
+      "input": "\ub12d"
+    },
+    "expected": {
+      "value": {
+        "content": "",
+        "agent_name": "dag",
+        "status": "success",
+        "run_id": "",
+        "turn_count": 0,
+        "agents_used": [
+          "1",
+          "a",
+          "10"
+        ],
+        "usage": [
+          9,
+          6,
+          15
+        ],
+        "error": null
+      },
+      "inputs": [
+        [
+          "ag0",
+          "\ub12d"
+        ],
+        [
+          "ag1",
+          "\ub12d"
+        ],
+        [
+          "ag2",
+          "\ub12d"
+        ],
+        [
+          "ag3",
+          "## 1\n\u2002\r%\u3000\u62dd(w-\n\n## 2\n\n\n## a\n"
+        ]
+      ],
+      "turns": [
+        [
+          "sess-1",
+          "\ub12d",
+          "",
+          "mem"
+        ]
+      ],
+      "to_dict_stages": [
+        {
+          "stage_id": "1",
+          "agent": "ag0",
+          "depends_on": []
+        },
+        {
+          "stage_id": "2",
+          "agent": "ag1",
+          "depends_on": []
+        },
+        {
+          "stage_id": "a",
+          "agent": "ag2",
+          "depends_on": []
+        },
+        {
+          "stage_id": "10",
+          "agent": "ag3",
+          "depends_on": [
+            "1",
+            "2",
+            "a"
+          ]
+        }
+      ],
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.dag.0020",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "name": "dag",
+      "stages": [
+        {
+          "id": "fetch",
+          "deps": [],
+          "delay": 0.1,
+          "reply": "\u2029\u4f33gP\u001f\u336e"
+        },
+        {
+          "id": "1",
+          "deps": [
+            "fetch"
+          ],
+          "delay": 0.15000000000000002,
+          "reply": "\u0149\u00a0J\u202f"
+        }
+      ],
+      "merge": "structured",
+      "fail": "require_all",
+      "memory": false,
+      "session_id": "sess-1",
+      "back_edge": true,
+      "input": "\u5b17\udbc6\udff7K/\r\udba9\udcb2\uc384L\"\udba6\udc02\ue2ec"
+    },
+    "expected": {
+      "error": {
+        "error": "DAGCycleError",
+        "message": "[ORCHESTRATOR_ERROR] Cycle detected in DAG: fetch \u2192 1 \u2192 fetch"
+      },
+      "inputs": [],
+      "turns": [],
+      "to_dict_stages": [
+        {
+          "stage_id": "fetch",
+          "agent": "ag0",
+          "depends_on": [
+            "1"
+          ]
+        },
+        {
+          "stage_id": "1",
+          "agent": "ag1",
+          "depends_on": [
+            "fetch"
+          ]
+        }
+      ],
+      "suppress": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.dag.0021",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "name": "dag",
+      "stages": [
+        {
+          "id": "\u00e9",
+          "deps": [
+            "ghost"
+          ],
+          "delay": 0.1,
+          "reply": ""
+        },
+        {
+          "id": "fetch",
+          "deps": [],
+          "delay": 0.0,
+          "reply": "out-1"
+        }
+      ],
+      "merge": "structured",
+      "fail": "require_all",
+      "memory": true,
+      "session_id": "sess-1",
+      "back_edge": false,
+      "input": ""
+    },
+    "expected": {
+      "build_error": {
+        "error": "ValueError",
+        "message": "DAGAgent 'dag': stage '\u00e9' depends on 'ghost' which has not been registered yet"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.dag.0022",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "name": "dag",
+      "stages": [
+        {
+          "id": "b-2",
+          "deps": [],
+          "delay": 0.0,
+          "reply": "out-0"
+        },
+        {
+          "id": "\u6570\u636e",
+          "deps": [
+            "b-2"
+          ],
+          "delay": 0.05,
+          "reply": ""
+        }
+      ],
+      "merge": "concatenate",
+      "fail": "fail_fast",
+      "memory": true,
+      "session_id": "sess-1",
+      "back_edge": false,
+      "input": ""
+    },
+    "expected": {
+      "value": {
+        "content": "",
+        "agent_name": "dag",
+        "status": "success",
+        "run_id": "",
+        "turn_count": 0,
+        "agents_used": [
+          "b-2",
+          "\u6570\u636e"
+        ],
+        "usage": [
+          6,
+          4,
+          10
+        ],
+        "error": null
+      },
+      "inputs": [
+        [
+          "ag0",
+          ""
+        ],
+        [
+          "ag1",
+          "out-0"
+        ]
+      ],
+      "turns": [
+        [
+          "sess-1",
+          "",
+          "",
+          "mem"
+        ]
+      ],
+      "to_dict_stages": [
+        {
+          "stage_id": "b-2",
+          "agent": "ag0",
+          "depends_on": []
+        },
+        {
+          "stage_id": "\u6570\u636e",
+          "agent": "ag1",
+          "depends_on": [
+            "b-2"
+          ]
+        }
+      ],
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.dag.0023",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "name": "pipeline",
+      "stages": [
+        {
+          "id": "\u6570\u636e",
+          "deps": [],
+          "delay": 0.0,
+          "reply": {
+            "raise": "\udb98\udc7cTq"
+          }
+        },
+        {
+          "id": "a",
+          "deps": [
+            "\u6570\u636e"
+          ],
+          "delay": 0.05,
+          "reply": ""
+        },
+        {
+          "id": "2",
+          "deps": [
+            "a"
+          ],
+          "delay": 0.15000000000000002,
+          "reply": ""
+        },
+        {
+          "id": "b-2",
+          "deps": [
+            "2"
+          ],
+          "delay": 0.05,
+          "reply": {
+            "raise": ""
+          }
+        },
+        {
+          "id": "fetch",
+          "deps": [
+            "b-2"
+          ],
+          "delay": 0.15000000000000002,
+          "reply": ""
+        }
+      ],
+      "merge": "structured",
+      "fail": "require_all",
+      "memory": false,
+      "session_id": "sess-1",
+      "back_edge": true,
+      "input": ""
+    },
+    "expected": {
+      "error": {
+        "error": "DAGCycleError",
+        "message": "[ORCHESTRATOR_ERROR] Cycle detected in DAG: \u6570\u636e \u2192 fetch \u2192 b-2 \u2192 2 \u2192 a \u2192 \u6570\u636e"
+      },
+      "inputs": [],
+      "turns": [],
+      "to_dict_stages": [
+        {
+          "stage_id": "\u6570\u636e",
+          "agent": "ag0",
+          "depends_on": [
+            "fetch"
+          ]
+        },
+        {
+          "stage_id": "a",
+          "agent": "ag1",
+          "depends_on": [
+            "\u6570\u636e"
+          ]
+        },
+        {
+          "stage_id": "2",
+          "agent": "ag2",
+          "depends_on": [
+            "a"
+          ]
+        },
+        {
+          "stage_id": "b-2",
+          "agent": "ag3",
+          "depends_on": [
+            "2"
+          ]
+        },
+        {
+          "stage_id": "fetch",
+          "agent": "ag4",
+          "depends_on": [
+            "b-2"
+          ]
+        }
+      ],
+      "suppress": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.dag.0024",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "name": "pipeline",
+      "stages": [
+        {
+          "id": "1",
+          "deps": [],
+          "delay": 0.05,
+          "reply": ""
+        },
+        {
+          "id": "\u6570\u636e",
+          "deps": [
+            "1"
+          ],
+          "delay": 0.05,
+          "reply": null
+        },
+        {
+          "id": "b-2",
+          "deps": [
+            "1"
+          ],
+          "delay": 0.15000000000000002,
+          "reply": {
+            "raise": "\u0378\u001c"
+          }
+        },
+        {
+          "id": "0",
+          "deps": [],
+          "delay": 0.0,
+          "reply": "\udbea\udfd0\u5e82\u001c\ud880\ude27\udbc2\ude5a"
+        }
+      ],
+      "merge": "llm_summarize",
+      "fail": "continue",
+      "memory": false,
+      "session_id": "sess-1",
+      "back_edge": false,
+      "input": "\udbed\ude78\u9d08"
+    },
+    "expected": {
+      "value": {
+        "content": "## \u6570\u636e\n\n\n## 0\n\udbea\udfd0\u5e82\u001c\ud880\ude27\udbc2\ude5a",
+        "agent_name": "pipeline",
+        "status": "success",
+        "run_id": "",
+        "turn_count": 0,
+        "agents_used": [
+          "0",
+          "1",
+          "\u6570\u636e"
+        ],
+        "usage": [
+          9,
+          6,
+          15
+        ],
+        "error": null
+      },
+      "inputs": [
+        [
+          "ag0",
+          "\udbed\ude78\u9d08"
+        ],
+        [
+          "ag1",
+          ""
+        ],
+        [
+          "ag2",
+          ""
+        ],
+        [
+          "ag3",
+          "\udbed\ude78\u9d08"
+        ]
+      ],
+      "turns": [
+        [
+          "sess-1",
+          "\udbed\ude78\u9d08",
+          "## \u6570\u636e\n\n\n## 0\n\udbea\udfd0\u5e82\u001c\ud880\ude27\udbc2\ude5a",
+          null
+        ]
+      ],
+      "to_dict_stages": [
+        {
+          "stage_id": "1",
+          "agent": "ag0",
+          "depends_on": []
+        },
+        {
+          "stage_id": "\u6570\u636e",
+          "agent": "ag1",
+          "depends_on": [
+            "1"
+          ]
+        },
+        {
+          "stage_id": "b-2",
+          "agent": "ag2",
+          "depends_on": [
+            "1"
+          ]
+        },
+        {
+          "stage_id": "0",
+          "agent": "ag3",
+          "depends_on": []
+        }
+      ],
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.dag.0025",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "name": "dag",
+      "stages": [
+        {
+          "id": "b-2",
+          "deps": [],
+          "delay": 0.15000000000000002,
+          "reply": null
+        },
+        {
+          "id": "1",
+          "deps": [],
+          "delay": 0.2,
+          "reply": ""
+        },
+        {
+          "id": "\u00e9",
+          "deps": [
+            "1",
+            "b-2"
+          ],
+          "delay": 0.05,
+          "reply": ""
+        },
+        {
+          "id": "2",
+          "deps": [
+            "1",
+            "\u00e9"
+          ],
+          "delay": 0.1,
+          "reply": "b^"
+        },
+        {
+          "id": "a",
+          "deps": [],
+          "delay": 0.0,
+          "reply": "\ud851\udc9b\u2028\u0085\u2029"
+        },
+        {
+          "id": "0",
+          "deps": [
+            "a",
+            "\u00e9",
+            "1"
+          ],
+          "delay": 0.15000000000000002,
+          "reply": "VW\u2006\u2028\u00df"
+        }
+      ],
+      "merge": "llm_summarize",
+      "fail": "continue",
+      "memory": false,
+      "session_id": "sess-1",
+      "back_edge": false,
+      "input": ""
+    },
+    "expected": {
+      "value": {
+        "content": "## 2\nb^\n\n## 0\nVW\u2006\u2028\u00df",
+        "agent_name": "dag",
+        "status": "success",
+        "run_id": "",
+        "turn_count": 0,
+        "agents_used": [
+          "a",
+          "b-2",
+          "1",
+          "\u00e9",
+          "2",
+          "0"
+        ],
+        "usage": [
+          18,
+          12,
+          30
+        ],
+        "error": null
+      },
+      "inputs": [
+        [
+          "ag0",
+          ""
+        ],
+        [
+          "ag1",
+          ""
+        ],
+        [
+          "ag2",
+          "## 1\n\n\n## b-2\n"
+        ],
+        [
+          "ag3",
+          "## 1\n\n\n## \u00e9\n"
+        ],
+        [
+          "ag4",
+          ""
+        ],
+        [
+          "ag5",
+          "## a\n\ud851\udc9b\u2028\u0085\u2029\n\n## \u00e9\n\n\n## 1\n"
+        ]
+      ],
+      "turns": [
+        [
+          "sess-1",
+          "",
+          "## 2\nb^\n\n## 0\nVW\u2006\u2028\u00df",
+          null
+        ]
+      ],
+      "to_dict_stages": [
+        {
+          "stage_id": "b-2",
+          "agent": "ag0",
+          "depends_on": []
+        },
+        {
+          "stage_id": "1",
+          "agent": "ag1",
+          "depends_on": []
+        },
+        {
+          "stage_id": "\u00e9",
+          "agent": "ag2",
+          "depends_on": [
+            "1",
+            "b-2"
+          ]
+        },
+        {
+          "stage_id": "2",
+          "agent": "ag3",
+          "depends_on": [
+            "1",
+            "\u00e9"
+          ]
+        },
+        {
+          "stage_id": "a",
+          "agent": "ag4",
+          "depends_on": []
+        },
+        {
+          "stage_id": "0",
+          "agent": "ag5",
+          "depends_on": [
+            "a",
+            "\u00e9",
+            "1"
+          ]
+        }
+      ],
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.dag.0026",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "name": "dag",
+      "stages": [
+        {
+          "id": "b-2",
+          "deps": [],
+          "delay": 0.05,
+          "reply": "\u919f^V\ue000D\u3000"
+        },
+        {
+          "id": "10",
+          "deps": [],
+          "delay": 0.15000000000000002,
+          "reply": ""
+        },
+        {
+          "id": "a",
+          "deps": [
+            "10"
+          ],
+          "delay": 0.05,
+          "reply": null
+        },
+        {
+          "id": "1",
+          "deps": [
+            "10"
+          ],
+          "delay": 0.1,
+          "reply": null
+        },
+        {
+          "id": "0",
+          "deps": [
+            "a"
+          ],
+          "delay": 0.1,
+          "reply": null
+        }
+      ],
+      "merge": "llm_summarize",
+      "fail": "fail_fast",
+      "memory": false,
+      "session_id": "sess-1",
+      "back_edge": false,
+      "input": ""
+    },
+    "expected": {
+      "value": {
+        "content": "## b-2\n\u919f^V\ue000D\u3000\n\n## 1\n\n\n## 0\n",
+        "agent_name": "dag",
+        "status": "success",
+        "run_id": "",
+        "turn_count": 0,
+        "agents_used": [
+          "b-2",
+          "10",
+          "a",
+          "1",
+          "0"
+        ],
+        "usage": [
+          15,
+          10,
+          25
+        ],
+        "error": null
+      },
+      "inputs": [
+        [
+          "ag0",
+          ""
+        ],
+        [
+          "ag1",
+          ""
+        ],
+        [
+          "ag2",
+          ""
+        ],
+        [
+          "ag3",
+          ""
+        ],
+        [
+          "ag4",
+          ""
+        ]
+      ],
+      "turns": [
+        [
+          "sess-1",
+          "",
+          "## b-2\n\u919f^V\ue000D\u3000\n\n## 1\n\n\n## 0\n",
+          null
+        ]
+      ],
+      "to_dict_stages": [
+        {
+          "stage_id": "b-2",
+          "agent": "ag0",
+          "depends_on": []
+        },
+        {
+          "stage_id": "10",
+          "agent": "ag1",
+          "depends_on": []
+        },
+        {
+          "stage_id": "a",
+          "agent": "ag2",
+          "depends_on": [
+            "10"
+          ]
+        },
+        {
+          "stage_id": "1",
+          "agent": "ag3",
+          "depends_on": [
+            "10"
+          ]
+        },
+        {
+          "stage_id": "0",
+          "agent": "ag4",
+          "depends_on": [
+            "a"
+          ]
+        }
+      ],
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.dag.0027",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "name": "dag",
+      "stages": [
+        {
+          "id": "fetch",
+          "deps": [],
+          "delay": 0.0,
+          "reply": "\ub478\u0149!\u159aQ\udb95\udea7"
+        }
+      ],
+      "merge": "llm_summarize",
+      "fail": "require_all",
+      "memory": false,
+      "session_id": null,
+      "back_edge": false,
+      "input": ""
+    },
+    "expected": {
+      "value": {
+        "content": "\ub478\u0149!\u159aQ\udb95\udea7",
+        "agent_name": "dag",
+        "status": "success",
+        "run_id": "",
+        "turn_count": 0,
+        "agents_used": [
+          "fetch"
+        ],
+        "usage": [
+          3,
+          2,
+          5
+        ],
+        "error": null
+      },
+      "inputs": [
+        [
+          "ag0",
+          ""
+        ]
+      ],
+      "turns": [],
+      "to_dict_stages": [
+        {
+          "stage_id": "fetch",
+          "agent": "ag0",
+          "depends_on": []
+        }
+      ],
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.dag.0028",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "name": "dag",
+      "stages": [],
+      "merge": "concatenate",
+      "fail": "require_all",
+      "memory": true,
+      "session_id": null,
+      "back_edge": false,
+      "input": ""
+    },
+    "expected": {
+      "error": {
+        "error": "AgentConfigurationError",
+        "message": "[ORCHESTRATOR_ERROR] DAGAgent 'dag' has no stages"
+      },
+      "inputs": [],
+      "turns": [],
+      "to_dict_stages": [],
+      "suppress": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.dag.0029",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "name": "pipeline",
+      "stages": [
+        {
+          "id": "1",
+          "deps": [],
+          "delay": 0.15000000000000002,
+          "reply": {
+            "raise": "\u2000\u1e9e'"
+          }
+        }
+      ],
+      "merge": "first_success",
+      "fail": "require_all",
+      "memory": true,
+      "session_id": "sess-1",
+      "back_edge": false,
+      "input": "\ud807\udc5dL\u0000"
+    },
+    "expected": {
+      "value": {
+        "content": "All DAG stages failed",
+        "agent_name": "pipeline",
+        "status": "error",
+        "run_id": "",
+        "turn_count": 0,
+        "agents_used": [],
+        "usage": [
+          0,
+          0,
+          0
+        ],
+        "error": "1: \u2000\u1e9e'"
+      },
+      "inputs": [
+        [
+          "ag0",
+          "\ud807\udc5dL\u0000"
+        ]
+      ],
+      "turns": [],
+      "to_dict_stages": [
+        {
+          "stage_id": "1",
+          "agent": "ag0",
+          "depends_on": []
+        }
+      ],
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.dag.0030",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "name": "pipeline",
+      "stages": [
+        {
+          "id": "b-2",
+          "deps": [],
+          "delay": 0.0,
+          "reply": {
+            "raise": "J{\ue571"
+          }
+        },
+        {
+          "id": "fetch",
+          "deps": [
+            "b-2"
+          ],
+          "delay": 0.05,
+          "reply": "out-1"
+        },
+        {
+          "id": "a",
+          "deps": [],
+          "delay": 0.15000000000000002,
+          "reply": null
+        },
+        {
+          "id": "\u00e9",
+          "deps": [],
+          "delay": 0.1,
+          "reply": "\udb87\ude65Rz\u2c46"
+        }
+      ],
+      "merge": "first_success",
+      "fail": "continue",
+      "memory": false,
+      "session_id": null,
+      "back_edge": false,
+      "input": "\u7358\u00a0\ud870\uddebS\u001cy"
+    },
+    "expected": {
+      "value": {
+        "content": "## fetch\nout-1\n\n## a\n\n\n## \u00e9\n\udb87\ude65Rz\u2c46",
+        "agent_name": "pipeline",
+        "status": "success",
+        "run_id": "",
+        "turn_count": 0,
+        "agents_used": [
+          "fetch",
+          "\u00e9",
+          "a"
+        ],
+        "usage": [
+          9,
+          6,
+          15
+        ],
+        "error": null
+      },
+      "inputs": [
+        [
+          "ag0",
+          "\u7358\u00a0\ud870\uddebS\u001cy"
+        ],
+        [
+          "ag1",
+          ""
+        ],
+        [
+          "ag2",
+          "\u7358\u00a0\ud870\uddebS\u001cy"
+        ],
+        [
+          "ag3",
+          "\u7358\u00a0\ud870\uddebS\u001cy"
+        ]
+      ],
+      "turns": [],
+      "to_dict_stages": [
+        {
+          "stage_id": "b-2",
+          "agent": "ag0",
+          "depends_on": []
+        },
+        {
+          "stage_id": "fetch",
+          "agent": "ag1",
+          "depends_on": [
+            "b-2"
+          ]
+        },
+        {
+          "stage_id": "a",
+          "agent": "ag2",
+          "depends_on": []
+        },
+        {
+          "stage_id": "\u00e9",
+          "agent": "ag3",
+          "depends_on": []
+        }
+      ],
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.dag.0031",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "name": "pipeline",
+      "stages": [
+        {
+          "id": "a",
+          "deps": [],
+          "delay": 0.05,
+          "reply": "\u03c2"
+        },
+        {
+          "id": "10",
+          "deps": [
+            "a"
+          ],
+          "delay": 0.15000000000000002,
+          "reply": "out-1"
+        }
+      ],
+      "merge": "first_success",
+      "fail": "continue",
+      "memory": true,
+      "session_id": null,
+      "back_edge": false,
+      "input": ""
+    },
+    "expected": {
+      "value": {
+        "content": "out-1",
+        "agent_name": "pipeline",
+        "status": "success",
+        "run_id": "",
+        "turn_count": 0,
+        "agents_used": [
+          "a",
+          "10"
+        ],
+        "usage": [
+          6,
+          4,
+          10
+        ],
+        "error": null
+      },
+      "inputs": [
+        [
+          "ag0",
+          ""
+        ],
+        [
+          "ag1",
+          "\u03c2"
+        ]
+      ],
+      "turns": [],
+      "to_dict_stages": [
+        {
+          "stage_id": "a",
+          "agent": "ag0",
+          "depends_on": []
+        },
+        {
+          "stage_id": "10",
+          "agent": "ag1",
+          "depends_on": [
+            "a"
+          ]
+        }
+      ],
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.dag.0032",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "name": "pipeline",
+      "stages": [],
+      "merge": "concatenate",
+      "fail": "require_all",
+      "memory": true,
+      "session_id": "sess-1",
+      "back_edge": false,
+      "input": ""
+    },
+    "expected": {
+      "error": {
+        "error": "AgentConfigurationError",
+        "message": "[ORCHESTRATOR_ERROR] DAGAgent 'pipeline' has no stages"
+      },
+      "inputs": [],
+      "turns": [],
+      "to_dict_stages": [],
+      "suppress": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.dag.0033",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "name": "dag",
+      "stages": [
+        {
+          "id": "0",
+          "deps": [],
+          "delay": 0.1,
+          "reply": "out-0"
+        },
+        {
+          "id": "10",
+          "deps": [
+            "0"
+          ],
+          "delay": 0.05,
+          "reply": ""
+        },
+        {
+          "id": "\u6570\u636e",
+          "deps": [
+            "0",
+            "10"
+          ],
+          "delay": 0.15000000000000002,
+          "reply": "out-2"
+        },
+        {
+          "id": "1",
+          "deps": [
+            "ghost"
+          ],
+          "delay": 0.2,
+          "reply": ""
+        },
+        {
+          "id": "a",
+          "deps": [
+            "0"
+          ],
+          "delay": 0.15000000000000002,
+          "reply": "\u000b\u87c8\"\uffff"
+        }
+      ],
+      "merge": "concatenate",
+      "fail": "require_all",
+      "memory": false,
+      "session_id": null,
+      "back_edge": false,
+      "input": ""
+    },
+    "expected": {
+      "build_error": {
+        "error": "ValueError",
+        "message": "DAGAgent 'dag': stage '1' depends on 'ghost' which has not been registered yet"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.dag.0034",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "name": "pipeline",
+      "stages": [
+        {
+          "id": "2",
+          "deps": [],
+          "delay": 0.0,
+          "reply": null
+        }
+      ],
+      "merge": "llm_summarize",
+      "fail": "fail_fast",
+      "memory": false,
+      "session_id": "sess-1",
+      "back_edge": false,
+      "input": "2m\"\u000b"
+    },
+    "expected": {
+      "value": {
+        "content": "",
+        "agent_name": "pipeline",
+        "status": "success",
+        "run_id": "",
+        "turn_count": 0,
+        "agents_used": [
+          "2"
+        ],
+        "usage": [
+          3,
+          2,
+          5
+        ],
+        "error": null
+      },
+      "inputs": [
+        [
+          "ag0",
+          "2m\"\u000b"
+        ]
+      ],
+      "turns": [
+        [
+          "sess-1",
+          "2m\"\u000b",
+          "",
+          null
+        ]
+      ],
+      "to_dict_stages": [
+        {
+          "stage_id": "2",
+          "agent": "ag0",
+          "depends_on": []
+        }
+      ],
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.dag.0035",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "name": "dag",
+      "stages": [
+        {
+          "id": "a",
+          "deps": [],
+          "delay": 0.15000000000000002,
+          "reply": "|m\udbb6\udfeb\u2000*L:\u2b41"
+        },
+        {
+          "id": "0",
+          "deps": [],
+          "delay": 0.1,
+          "reply": "out-1"
+        },
+        {
+          "id": "2",
+          "deps": [
+            "a"
+          ],
+          "delay": 0.05,
+          "reply": "out-2"
+        },
+        {
+          "id": "\u6570\u636e",
+          "deps": [
+            "a",
+            "0"
+          ],
+          "delay": 0.1,
+          "reply": ""
+        },
+        {
+          "id": "b-2",
+          "deps": [],
+          "delay": 0.30000000000000004,
+          "reply": null
+        }
+      ],
+      "merge": "structured",
+      "fail": "fail_fast",
+      "memory": false,
+      "session_id": null,
+      "back_edge": false,
+      "input": "5\ue000;"
+    },
+    "expected": {
+      "value": {
+        "content": "{\n  \"2\": \"out-2\",\n  \"\\u6570\\u636e\": \"\",\n  \"b-2\": \"\"\n}",
+        "agent_name": "dag",
+        "status": "success",
+        "run_id": "",
+        "turn_count": 0,
+        "agents_used": [
+          "0",
+          "a",
+          "2",
+          "\u6570\u636e",
+          "b-2"
+        ],
+        "usage": [
+          15,
+          10,
+          25
+        ],
+        "error": null
+      },
+      "inputs": [
+        [
+          "ag0",
+          "5\ue000;"
+        ],
+        [
+          "ag1",
+          "5\ue000;"
+        ],
+        [
+          "ag2",
+          "|m\udbb6\udfeb\u2000*L:\u2b41"
+        ],
+        [
+          "ag3",
+          "{\n  \"a\": \"|m\\udbb6\\udfeb\\u2000*L:\\u2b41\",\n  \"0\": \"out-1\"\n}"
+        ],
+        [
+          "ag4",
+          "5\ue000;"
+        ]
+      ],
+      "turns": [],
+      "to_dict_stages": [
+        {
+          "stage_id": "a",
+          "agent": "ag0",
+          "depends_on": []
+        },
+        {
+          "stage_id": "0",
+          "agent": "ag1",
+          "depends_on": []
+        },
+        {
+          "stage_id": "2",
+          "agent": "ag2",
+          "depends_on": [
+            "a"
+          ]
+        },
+        {
+          "stage_id": "\u6570\u636e",
+          "agent": "ag3",
+          "depends_on": [
+            "a",
+            "0"
+          ]
+        },
+        {
+          "stage_id": "b-2",
+          "agent": "ag4",
+          "depends_on": []
+        }
+      ],
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.dag.0036",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "name": "pipeline",
+      "stages": [
+        {
+          "id": "\u00e9",
+          "deps": [],
+          "delay": 0.1,
+          "reply": {
+            "raise": "_\udb9d\udc41\u001f\u1e64\ud86f\udee9"
+          }
+        },
+        {
+          "id": "a",
+          "deps": [
+            "\u00e9"
+          ],
+          "delay": 0.05,
+          "reply": "\u3000d\u0085\udbff\udfffB"
+        },
+        {
+          "id": "1",
+          "deps": [],
+          "delay": 0.0,
+          "reply": {
+            "raise": "\\"
+          }
+        }
+      ],
+      "merge": "structured",
+      "fail": "require_all",
+      "memory": true,
+      "session_id": null,
+      "back_edge": false,
+      "input": ""
+    },
+    "expected": {
+      "value": {
+        "content": "\u3000d\u0085\udbff\udfffB",
+        "agent_name": "pipeline",
+        "status": "success",
+        "run_id": "",
+        "turn_count": 0,
+        "agents_used": [
+          "a"
+        ],
+        "usage": [
+          3,
+          2,
+          5
+        ],
+        "error": null
+      },
+      "inputs": [
+        [
+          "ag0",
+          ""
+        ],
+        [
+          "ag1",
+          ""
+        ],
+        [
+          "ag2",
+          ""
+        ]
+      ],
+      "turns": [],
+      "to_dict_stages": [
+        {
+          "stage_id": "\u00e9",
+          "agent": "ag0",
+          "depends_on": []
+        },
+        {
+          "stage_id": "a",
+          "agent": "ag1",
+          "depends_on": [
+            "\u00e9"
+          ]
+        },
+        {
+          "stage_id": "1",
+          "agent": "ag2",
+          "depends_on": []
+        }
+      ],
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.dag.0037",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "name": "pipeline",
+      "stages": [
+        {
+          "id": "\u6570\u636e",
+          "deps": [],
+          "delay": 0.05,
+          "reply": "\u36a1^\ud883\ude57j"
+        },
+        {
+          "id": "fetch",
+          "deps": [
+            "\u6570\u636e"
+          ],
+          "delay": 0.05,
+          "reply": {
+            "raise": "\ud86c\udc4a"
+          }
+        },
+        {
+          "id": "a",
+          "deps": [],
+          "delay": 0.15000000000000002,
+          "reply": null
+        },
+        {
+          "id": "b-2",
+          "deps": [],
+          "delay": 0.2,
+          "reply": "\ud886\uddd0\ue000\ud82c\udea0\u123b\uf204"
+        },
+        {
+          "id": "2",
+          "deps": [],
+          "delay": 0.25,
+          "reply": null
+        },
+        {
+          "id": "\u00e9",
+          "deps": [
+            "2",
+            "fetch",
+            "\u6570\u636e"
+          ],
+          "delay": 0.05,
+          "reply": ""
+        }
+      ],
+      "merge": "llm_summarize",
+      "fail": "continue",
+      "memory": true,
+      "session_id": null,
+      "back_edge": false,
+      "input": ""
+    },
+    "expected": {
+      "value": {
+        "content": "## a\n\n\n## b-2\n\ud886\uddd0\ue000\ud82c\udea0\u123b\uf204\n\n## \u00e9\n",
+        "agent_name": "pipeline",
+        "status": "success",
+        "run_id": "",
+        "turn_count": 0,
+        "agents_used": [
+          "\u6570\u636e",
+          "a",
+          "b-2",
+          "2",
+          "\u00e9"
+        ],
+        "usage": [
+          15,
+          10,
+          25
+        ],
+        "error": null
+      },
+      "inputs": [
+        [
+          "ag0",
+          ""
+        ],
+        [
+          "ag1",
+          "\u36a1^\ud883\ude57j"
+        ],
+        [
+          "ag2",
+          ""
+        ],
+        [
+          "ag3",
+          ""
+        ],
+        [
+          "ag4",
+          ""
+        ],
+        [
+          "ag5",
+          "## 2\n\n\n## fetch\n\n\n## \u6570\u636e\n\u36a1^\ud883\ude57j"
+        ]
+      ],
+      "turns": [],
+      "to_dict_stages": [
+        {
+          "stage_id": "\u6570\u636e",
+          "agent": "ag0",
+          "depends_on": []
+        },
+        {
+          "stage_id": "fetch",
+          "agent": "ag1",
+          "depends_on": [
+            "\u6570\u636e"
+          ]
+        },
+        {
+          "stage_id": "a",
+          "agent": "ag2",
+          "depends_on": []
+        },
+        {
+          "stage_id": "b-2",
+          "agent": "ag3",
+          "depends_on": []
+        },
+        {
+          "stage_id": "2",
+          "agent": "ag4",
+          "depends_on": []
+        },
+        {
+          "stage_id": "\u00e9",
+          "agent": "ag5",
+          "depends_on": [
+            "2",
+            "fetch",
+            "\u6570\u636e"
+          ]
+        }
+      ],
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.dag.0038",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "name": "pipeline",
+      "stages": [
+        {
+          "id": "a",
+          "deps": [],
+          "delay": 0.1,
+          "reply": {
+            "raise": "Q\u00a0"
+          }
+        },
+        {
+          "id": "0",
+          "deps": [
+            "a"
+          ],
+          "delay": 0.15000000000000002,
+          "reply": ""
+        },
+        {
+          "id": "\u00e9",
+          "deps": [
+            "0"
+          ],
+          "delay": 0.2,
+          "reply": "\u03a3\ub619\fT\udbe3\udf54e\u9d04"
+        },
+        {
+          "id": "fetch",
+          "deps": [
+            "\u00e9"
+          ],
+          "delay": 0.25,
+          "reply": "\u000b+\udbb5\udfb4k"
+        }
+      ],
+      "merge": "structured",
+      "fail": "continue",
+      "memory": false,
+      "session_id": "sess-1",
+      "back_edge": true,
+      "input": "\u6c28\u2005\u41cb\uf0fe_Aa\u00adj\ud843\udfb2"
+    },
+    "expected": {
+      "error": {
+        "error": "DAGCycleError",
+        "message": "[ORCHESTRATOR_ERROR] Cycle detected in DAG: a \u2192 fetch \u2192 \u00e9 \u2192 0 \u2192 a"
+      },
+      "inputs": [],
+      "turns": [],
+      "to_dict_stages": [
+        {
+          "stage_id": "a",
+          "agent": "ag0",
+          "depends_on": [
+            "fetch"
+          ]
+        },
+        {
+          "stage_id": "0",
+          "agent": "ag1",
+          "depends_on": [
+            "a"
+          ]
+        },
+        {
+          "stage_id": "\u00e9",
+          "agent": "ag2",
+          "depends_on": [
+            "0"
+          ]
+        },
+        {
+          "stage_id": "fetch",
+          "agent": "ag3",
+          "depends_on": [
+            "\u00e9"
+          ]
+        }
+      ],
+      "suppress": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-concurrent.dag.0039",
+    "area": "workflow-concurrent",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "name": "pipeline",
+      "stages": [
+        {
+          "id": "1",
+          "deps": [],
+          "delay": 0.05,
+          "reply": ""
+        }
+      ],
+      "merge": "first_success",
+      "fail": "fail_fast",
+      "memory": true,
+      "session_id": "sess-1",
+      "back_edge": false,
+      "input": ""
+    },
+    "expected": {
+      "value": {
+        "content": "",
+        "agent_name": "pipeline",
+        "status": "success",
+        "run_id": "",
+        "turn_count": 0,
+        "agents_used": [
+          "1"
+        ],
+        "usage": [
+          3,
+          2,
+          5
+        ],
+        "error": null
+      },
+      "inputs": [
+        [
+          "ag0",
+          ""
+        ]
+      ],
+      "turns": [
+        [
+          "sess-1",
+          "",
+          "",
+          "mem"
+        ]
+      ],
+      "to_dict_stages": [
+        {
+          "stage_id": "1",
+          "agent": "ag0",
+          "depends_on": []
+        }
+      ],
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  }
+]

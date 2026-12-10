@@ -1,0 +1,2100 @@
+[
+  {
+    "id": "cli.compose-argv.0000",
+    "area": "cli",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "compose_file": "/opt/continuum/infra/docker-compose.yml",
+      "action": "up",
+      "profile": "standard",
+      "env_file": null,
+      "extra_args": [
+        "--tail",
+        "50"
+      ]
+    },
+    "expected": [
+      "docker",
+      "compose",
+      "-f",
+      "/opt/continuum/infra/docker-compose.yml",
+      "--project-directory",
+      "/opt/continuum/infra",
+      "-p",
+      "continuum",
+      "--profile",
+      "standard",
+      "up",
+      "-d",
+      "--tail",
+      "50"
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "cli.compose-argv.0001",
+    "area": "cli",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "compose_file": "/opt/continuum/infra/docker-compose.yml",
+      "action": "restart",
+      "profile": null,
+      "env_file": "/work/.env",
+      "extra_args": []
+    },
+    "expected": [
+      "docker",
+      "compose",
+      "-f",
+      "/opt/continuum/infra/docker-compose.yml",
+      "--project-directory",
+      "/opt/continuum/infra",
+      "-p",
+      "continuum",
+      "--env-file",
+      "/work/.env",
+      "restart"
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "cli.compose-argv.0002",
+    "area": "cli",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "compose_file": "/opt/continuum/infra/docker-compose.yml",
+      "action": "pull",
+      "profile": "full",
+      "env_file": null,
+      "extra_args": []
+    },
+    "expected": [
+      "docker",
+      "compose",
+      "-f",
+      "/opt/continuum/infra/docker-compose.yml",
+      "--project-directory",
+      "/opt/continuum/infra",
+      "-p",
+      "continuum",
+      "--profile",
+      "full",
+      "pull"
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "cli.compose-argv.0003",
+    "area": "cli",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "compose_file": "/opt/continuum/infra/docker-compose.yml",
+      "action": "logs",
+      "profile": "minimal",
+      "env_file": null,
+      "extra_args": null
+    },
+    "expected": [
+      "docker",
+      "compose",
+      "-f",
+      "/opt/continuum/infra/docker-compose.yml",
+      "--project-directory",
+      "/opt/continuum/infra",
+      "-p",
+      "continuum",
+      "--profile",
+      "minimal",
+      "logs"
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "cli.compose-argv.0004",
+    "area": "cli",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "compose_file": "/opt/continuum/infra/docker-compose.yml",
+      "action": "pull",
+      "profile": "full",
+      "env_file": null,
+      "extra_args": null
+    },
+    "expected": [
+      "docker",
+      "compose",
+      "-f",
+      "/opt/continuum/infra/docker-compose.yml",
+      "--project-directory",
+      "/opt/continuum/infra",
+      "-p",
+      "continuum",
+      "--profile",
+      "full",
+      "pull"
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "cli.compose-argv.0005",
+    "area": "cli",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "compose_file": "/opt/continuum/infra/docker-compose.yml",
+      "action": "config",
+      "profile": "minimal",
+      "env_file": "/home/u \u00fc/proj/.env",
+      "extra_args": [
+        "-f",
+        "redis-sdk"
+      ]
+    },
+    "expected": [
+      "docker",
+      "compose",
+      "-f",
+      "/opt/continuum/infra/docker-compose.yml",
+      "--project-directory",
+      "/opt/continuum/infra",
+      "-p",
+      "continuum",
+      "--env-file",
+      "/home/u \u00fc/proj/.env",
+      "--profile",
+      "minimal",
+      "config",
+      "-f",
+      "redis-sdk"
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "cli.compose-argv.0006",
+    "area": "cli",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "compose_file": "/opt/continuum/infra/docker-compose.yml",
+      "action": "restart",
+      "profile": null,
+      "env_file": "/home/u \u00fc/proj/.env",
+      "extra_args": [
+        "--tail",
+        "50"
+      ]
+    },
+    "expected": [
+      "docker",
+      "compose",
+      "-f",
+      "/opt/continuum/infra/docker-compose.yml",
+      "--project-directory",
+      "/opt/continuum/infra",
+      "-p",
+      "continuum",
+      "--env-file",
+      "/home/u \u00fc/proj/.env",
+      "restart",
+      "--tail",
+      "50"
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "cli.compose-argv.0007",
+    "area": "cli",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "compose_file": "/opt/continuum/infra/docker-compose.yml",
+      "action": "config",
+      "profile": "full",
+      "env_file": null,
+      "extra_args": null
+    },
+    "expected": [
+      "docker",
+      "compose",
+      "-f",
+      "/opt/continuum/infra/docker-compose.yml",
+      "--project-directory",
+      "/opt/continuum/infra",
+      "-p",
+      "continuum",
+      "--profile",
+      "full",
+      "config"
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "cli.compose-argv.0008",
+    "area": "cli",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "compose_file": "/opt/continuum/infra/docker-compose.yml",
+      "action": "logs",
+      "profile": "minimal",
+      "env_file": "/work/.env",
+      "extra_args": [
+        "-v"
+      ]
+    },
+    "expected": [
+      "docker",
+      "compose",
+      "-f",
+      "/opt/continuum/infra/docker-compose.yml",
+      "--project-directory",
+      "/opt/continuum/infra",
+      "-p",
+      "continuum",
+      "--env-file",
+      "/work/.env",
+      "--profile",
+      "minimal",
+      "logs",
+      "-v"
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "cli.compose-argv.0009",
+    "area": "cli",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "compose_file": "/opt/continuum/infra/docker-compose.yml",
+      "action": "config",
+      "profile": "minimal",
+      "env_file": null,
+      "extra_args": [
+        "-f",
+        "redis-sdk"
+      ]
+    },
+    "expected": [
+      "docker",
+      "compose",
+      "-f",
+      "/opt/continuum/infra/docker-compose.yml",
+      "--project-directory",
+      "/opt/continuum/infra",
+      "-p",
+      "continuum",
+      "--profile",
+      "minimal",
+      "config",
+      "-f",
+      "redis-sdk"
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "cli.compose-argv.0010",
+    "area": "cli",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "compose_file": "/opt/continuum/infra/docker-compose.yml",
+      "action": "ps",
+      "profile": "minimal",
+      "env_file": "/home/u \u00fc/proj/.env",
+      "extra_args": []
+    },
+    "expected": [
+      "docker",
+      "compose",
+      "-f",
+      "/opt/continuum/infra/docker-compose.yml",
+      "--project-directory",
+      "/opt/continuum/infra",
+      "-p",
+      "continuum",
+      "--env-file",
+      "/home/u \u00fc/proj/.env",
+      "--profile",
+      "minimal",
+      "ps"
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "cli.compose-argv.0011",
+    "area": "cli",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "compose_file": "/opt/continuum/infra/docker-compose.yml",
+      "action": "logs",
+      "profile": "full",
+      "env_file": null,
+      "extra_args": [
+        "-v"
+      ]
+    },
+    "expected": [
+      "docker",
+      "compose",
+      "-f",
+      "/opt/continuum/infra/docker-compose.yml",
+      "--project-directory",
+      "/opt/continuum/infra",
+      "-p",
+      "continuum",
+      "--profile",
+      "full",
+      "logs",
+      "-v"
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "cli.compose-argv.0012",
+    "area": "cli",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "compose_file": "/opt/continuum/infra/docker-compose.yml",
+      "action": "down",
+      "profile": "full",
+      "env_file": null,
+      "extra_args": [
+        "-v"
+      ]
+    },
+    "expected": [
+      "docker",
+      "compose",
+      "-f",
+      "/opt/continuum/infra/docker-compose.yml",
+      "--project-directory",
+      "/opt/continuum/infra",
+      "-p",
+      "continuum",
+      "--profile",
+      "full",
+      "down",
+      "-v"
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "cli.compose-argv.0013",
+    "area": "cli",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "compose_file": "/opt/continuum/infra/docker-compose.yml",
+      "action": "down",
+      "profile": "full",
+      "env_file": "/home/u \u00fc/proj/.env",
+      "extra_args": [
+        "--tail",
+        "50"
+      ]
+    },
+    "expected": [
+      "docker",
+      "compose",
+      "-f",
+      "/opt/continuum/infra/docker-compose.yml",
+      "--project-directory",
+      "/opt/continuum/infra",
+      "-p",
+      "continuum",
+      "--env-file",
+      "/home/u \u00fc/proj/.env",
+      "--profile",
+      "full",
+      "down",
+      "--tail",
+      "50"
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "cli.compose-argv.0014",
+    "area": "cli",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "compose_file": "/opt/continuum/infra/docker-compose.yml",
+      "action": "up",
+      "profile": "minimal",
+      "env_file": "/work/.env",
+      "extra_args": null
+    },
+    "expected": [
+      "docker",
+      "compose",
+      "-f",
+      "/opt/continuum/infra/docker-compose.yml",
+      "--project-directory",
+      "/opt/continuum/infra",
+      "-p",
+      "continuum",
+      "--env-file",
+      "/work/.env",
+      "--profile",
+      "minimal",
+      "up",
+      "-d"
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "cli.compose-argv.0015",
+    "area": "cli",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "compose_file": "/opt/continuum/infra/docker-compose.yml",
+      "action": "pull",
+      "profile": null,
+      "env_file": null,
+      "extra_args": []
+    },
+    "expected": [
+      "docker",
+      "compose",
+      "-f",
+      "/opt/continuum/infra/docker-compose.yml",
+      "--project-directory",
+      "/opt/continuum/infra",
+      "-p",
+      "continuum",
+      "pull"
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "cli.compose-argv.0016",
+    "area": "cli",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "compose_file": "/opt/continuum/infra/docker-compose.yml",
+      "action": "logs",
+      "profile": "full",
+      "env_file": "/work/.env",
+      "extra_args": [
+        "-v"
+      ]
+    },
+    "expected": [
+      "docker",
+      "compose",
+      "-f",
+      "/opt/continuum/infra/docker-compose.yml",
+      "--project-directory",
+      "/opt/continuum/infra",
+      "-p",
+      "continuum",
+      "--env-file",
+      "/work/.env",
+      "--profile",
+      "full",
+      "logs",
+      "-v"
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "cli.compose-argv.0017",
+    "area": "cli",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "compose_file": "/opt/continuum/infra/docker-compose.yml",
+      "action": "ps",
+      "profile": null,
+      "env_file": "/home/u \u00fc/proj/.env",
+      "extra_args": [
+        "--tail",
+        "50"
+      ]
+    },
+    "expected": [
+      "docker",
+      "compose",
+      "-f",
+      "/opt/continuum/infra/docker-compose.yml",
+      "--project-directory",
+      "/opt/continuum/infra",
+      "-p",
+      "continuum",
+      "--env-file",
+      "/home/u \u00fc/proj/.env",
+      "--profile",
+      "minimal",
+      "--profile",
+      "standard",
+      "--profile",
+      "full",
+      "ps",
+      "--tail",
+      "50"
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "cli.compose-argv.0018",
+    "area": "cli",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "compose_file": "/opt/continuum/infra/docker-compose.yml",
+      "action": "down",
+      "profile": "full",
+      "env_file": "/home/u \u00fc/proj/.env",
+      "extra_args": [
+        "-v"
+      ]
+    },
+    "expected": [
+      "docker",
+      "compose",
+      "-f",
+      "/opt/continuum/infra/docker-compose.yml",
+      "--project-directory",
+      "/opt/continuum/infra",
+      "-p",
+      "continuum",
+      "--env-file",
+      "/home/u \u00fc/proj/.env",
+      "--profile",
+      "full",
+      "down",
+      "-v"
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "cli.compose-argv.0019",
+    "area": "cli",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "compose_file": "/opt/continuum/infra/docker-compose.yml",
+      "action": "pull",
+      "profile": "standard",
+      "env_file": null,
+      "extra_args": null
+    },
+    "expected": [
+      "docker",
+      "compose",
+      "-f",
+      "/opt/continuum/infra/docker-compose.yml",
+      "--project-directory",
+      "/opt/continuum/infra",
+      "-p",
+      "continuum",
+      "--profile",
+      "standard",
+      "pull"
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "cli.compose-argv.0020",
+    "area": "cli",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "compose_file": "/opt/continuum/infra/docker-compose.yml",
+      "action": "pull",
+      "profile": null,
+      "env_file": "/work/.env",
+      "extra_args": [
+        "-f",
+        "redis-sdk"
+      ]
+    },
+    "expected": [
+      "docker",
+      "compose",
+      "-f",
+      "/opt/continuum/infra/docker-compose.yml",
+      "--project-directory",
+      "/opt/continuum/infra",
+      "-p",
+      "continuum",
+      "--env-file",
+      "/work/.env",
+      "pull",
+      "-f",
+      "redis-sdk"
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "cli.compose-argv.0021",
+    "area": "cli",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "compose_file": "/opt/continuum/infra/docker-compose.yml",
+      "action": "restart",
+      "profile": "full",
+      "env_file": "/home/u \u00fc/proj/.env",
+      "extra_args": [
+        "-v"
+      ]
+    },
+    "expected": [
+      "docker",
+      "compose",
+      "-f",
+      "/opt/continuum/infra/docker-compose.yml",
+      "--project-directory",
+      "/opt/continuum/infra",
+      "-p",
+      "continuum",
+      "--env-file",
+      "/home/u \u00fc/proj/.env",
+      "--profile",
+      "full",
+      "restart",
+      "-v"
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "cli.compose-argv.0022",
+    "area": "cli",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "compose_file": "/opt/continuum/infra/docker-compose.yml",
+      "action": "restart",
+      "profile": "minimal",
+      "env_file": "/work/.env",
+      "extra_args": null
+    },
+    "expected": [
+      "docker",
+      "compose",
+      "-f",
+      "/opt/continuum/infra/docker-compose.yml",
+      "--project-directory",
+      "/opt/continuum/infra",
+      "-p",
+      "continuum",
+      "--env-file",
+      "/work/.env",
+      "--profile",
+      "minimal",
+      "restart"
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "cli.compose-argv.0023",
+    "area": "cli",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "compose_file": "/opt/continuum/infra/docker-compose.yml",
+      "action": "pull",
+      "profile": "minimal",
+      "env_file": "/home/u \u00fc/proj/.env",
+      "extra_args": [
+        "-f",
+        "redis-sdk"
+      ]
+    },
+    "expected": [
+      "docker",
+      "compose",
+      "-f",
+      "/opt/continuum/infra/docker-compose.yml",
+      "--project-directory",
+      "/opt/continuum/infra",
+      "-p",
+      "continuum",
+      "--env-file",
+      "/home/u \u00fc/proj/.env",
+      "--profile",
+      "minimal",
+      "pull",
+      "-f",
+      "redis-sdk"
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "cli.compose-argv.0024",
+    "area": "cli",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "compose_file": "/opt/continuum/infra/docker-compose.yml",
+      "action": "logs",
+      "profile": "full",
+      "env_file": "/home/u \u00fc/proj/.env",
+      "extra_args": null
+    },
+    "expected": [
+      "docker",
+      "compose",
+      "-f",
+      "/opt/continuum/infra/docker-compose.yml",
+      "--project-directory",
+      "/opt/continuum/infra",
+      "-p",
+      "continuum",
+      "--env-file",
+      "/home/u \u00fc/proj/.env",
+      "--profile",
+      "full",
+      "logs"
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "cli.compose-argv.0025",
+    "area": "cli",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "compose_file": "/opt/continuum/infra/docker-compose.yml",
+      "action": "ps",
+      "profile": "minimal",
+      "env_file": "/work/.env",
+      "extra_args": [
+        "--tail",
+        "50"
+      ]
+    },
+    "expected": [
+      "docker",
+      "compose",
+      "-f",
+      "/opt/continuum/infra/docker-compose.yml",
+      "--project-directory",
+      "/opt/continuum/infra",
+      "-p",
+      "continuum",
+      "--env-file",
+      "/work/.env",
+      "--profile",
+      "minimal",
+      "ps",
+      "--tail",
+      "50"
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "cli.compose-argv.0026",
+    "area": "cli",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "compose_file": "/opt/continuum/infra/docker-compose.yml",
+      "action": "pull",
+      "profile": "standard",
+      "env_file": null,
+      "extra_args": [
+        "-v"
+      ]
+    },
+    "expected": [
+      "docker",
+      "compose",
+      "-f",
+      "/opt/continuum/infra/docker-compose.yml",
+      "--project-directory",
+      "/opt/continuum/infra",
+      "-p",
+      "continuum",
+      "--profile",
+      "standard",
+      "pull",
+      "-v"
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "cli.compose-argv.0027",
+    "area": "cli",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "compose_file": "/opt/continuum/infra/docker-compose.yml",
+      "action": "logs",
+      "profile": "full",
+      "env_file": "/work/.env",
+      "extra_args": [
+        "-f",
+        "redis-sdk"
+      ]
+    },
+    "expected": [
+      "docker",
+      "compose",
+      "-f",
+      "/opt/continuum/infra/docker-compose.yml",
+      "--project-directory",
+      "/opt/continuum/infra",
+      "-p",
+      "continuum",
+      "--env-file",
+      "/work/.env",
+      "--profile",
+      "full",
+      "logs",
+      "-f",
+      "redis-sdk"
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "cli.compose-argv.0028",
+    "area": "cli",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "compose_file": "/opt/continuum/infra/docker-compose.yml",
+      "action": "restart",
+      "profile": "minimal",
+      "env_file": "/work/.env",
+      "extra_args": [
+        "-f",
+        "redis-sdk"
+      ]
+    },
+    "expected": [
+      "docker",
+      "compose",
+      "-f",
+      "/opt/continuum/infra/docker-compose.yml",
+      "--project-directory",
+      "/opt/continuum/infra",
+      "-p",
+      "continuum",
+      "--env-file",
+      "/work/.env",
+      "--profile",
+      "minimal",
+      "restart",
+      "-f",
+      "redis-sdk"
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "cli.compose-argv.0029",
+    "area": "cli",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "compose_file": "/opt/continuum/infra/docker-compose.yml",
+      "action": "logs",
+      "profile": "minimal",
+      "env_file": null,
+      "extra_args": null
+    },
+    "expected": [
+      "docker",
+      "compose",
+      "-f",
+      "/opt/continuum/infra/docker-compose.yml",
+      "--project-directory",
+      "/opt/continuum/infra",
+      "-p",
+      "continuum",
+      "--profile",
+      "minimal",
+      "logs"
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "cli.compose-argv.0030",
+    "area": "cli",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "compose_file": "/opt/continuum/infra/docker-compose.yml",
+      "action": "pull",
+      "profile": "full",
+      "env_file": "/work/.env",
+      "extra_args": [
+        "--tail",
+        "50"
+      ]
+    },
+    "expected": [
+      "docker",
+      "compose",
+      "-f",
+      "/opt/continuum/infra/docker-compose.yml",
+      "--project-directory",
+      "/opt/continuum/infra",
+      "-p",
+      "continuum",
+      "--env-file",
+      "/work/.env",
+      "--profile",
+      "full",
+      "pull",
+      "--tail",
+      "50"
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "cli.compose-argv.0031",
+    "area": "cli",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "compose_file": "/opt/continuum/infra/docker-compose.yml",
+      "action": "restart",
+      "profile": "standard",
+      "env_file": "/home/u \u00fc/proj/.env",
+      "extra_args": [
+        "-f",
+        "redis-sdk"
+      ]
+    },
+    "expected": [
+      "docker",
+      "compose",
+      "-f",
+      "/opt/continuum/infra/docker-compose.yml",
+      "--project-directory",
+      "/opt/continuum/infra",
+      "-p",
+      "continuum",
+      "--env-file",
+      "/home/u \u00fc/proj/.env",
+      "--profile",
+      "standard",
+      "restart",
+      "-f",
+      "redis-sdk"
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "cli.compose-argv.0032",
+    "area": "cli",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "compose_file": "/opt/continuum/infra/docker-compose.yml",
+      "action": "ps",
+      "profile": null,
+      "env_file": "/work/.env",
+      "extra_args": [
+        "-v"
+      ]
+    },
+    "expected": [
+      "docker",
+      "compose",
+      "-f",
+      "/opt/continuum/infra/docker-compose.yml",
+      "--project-directory",
+      "/opt/continuum/infra",
+      "-p",
+      "continuum",
+      "--env-file",
+      "/work/.env",
+      "--profile",
+      "minimal",
+      "--profile",
+      "standard",
+      "--profile",
+      "full",
+      "ps",
+      "-v"
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "cli.compose-argv.0033",
+    "area": "cli",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "compose_file": "/opt/continuum/infra/docker-compose.yml",
+      "action": "pull",
+      "profile": "minimal",
+      "env_file": "/home/u \u00fc/proj/.env",
+      "extra_args": []
+    },
+    "expected": [
+      "docker",
+      "compose",
+      "-f",
+      "/opt/continuum/infra/docker-compose.yml",
+      "--project-directory",
+      "/opt/continuum/infra",
+      "-p",
+      "continuum",
+      "--env-file",
+      "/home/u \u00fc/proj/.env",
+      "--profile",
+      "minimal",
+      "pull"
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "cli.compose-argv.0034",
+    "area": "cli",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "compose_file": "/opt/continuum/infra/docker-compose.yml",
+      "action": "ps",
+      "profile": "standard",
+      "env_file": null,
+      "extra_args": [
+        "--tail",
+        "50"
+      ]
+    },
+    "expected": [
+      "docker",
+      "compose",
+      "-f",
+      "/opt/continuum/infra/docker-compose.yml",
+      "--project-directory",
+      "/opt/continuum/infra",
+      "-p",
+      "continuum",
+      "--profile",
+      "standard",
+      "ps",
+      "--tail",
+      "50"
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "cli.compose-argv.0035",
+    "area": "cli",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "compose_file": "/opt/continuum/infra/docker-compose.yml",
+      "action": "up",
+      "profile": "minimal",
+      "env_file": "/work/.env",
+      "extra_args": null
+    },
+    "expected": [
+      "docker",
+      "compose",
+      "-f",
+      "/opt/continuum/infra/docker-compose.yml",
+      "--project-directory",
+      "/opt/continuum/infra",
+      "-p",
+      "continuum",
+      "--env-file",
+      "/work/.env",
+      "--profile",
+      "minimal",
+      "up",
+      "-d"
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "cli.compose-argv.0036",
+    "area": "cli",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "compose_file": "/opt/continuum/infra/docker-compose.yml",
+      "action": "restart",
+      "profile": "standard",
+      "env_file": "/home/u \u00fc/proj/.env",
+      "extra_args": [
+        "-f",
+        "redis-sdk"
+      ]
+    },
+    "expected": [
+      "docker",
+      "compose",
+      "-f",
+      "/opt/continuum/infra/docker-compose.yml",
+      "--project-directory",
+      "/opt/continuum/infra",
+      "-p",
+      "continuum",
+      "--env-file",
+      "/home/u \u00fc/proj/.env",
+      "--profile",
+      "standard",
+      "restart",
+      "-f",
+      "redis-sdk"
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "cli.compose-argv.0037",
+    "area": "cli",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "compose_file": "/opt/continuum/infra/docker-compose.yml",
+      "action": "pull",
+      "profile": "minimal",
+      "env_file": "/work/.env",
+      "extra_args": [
+        "-f",
+        "redis-sdk"
+      ]
+    },
+    "expected": [
+      "docker",
+      "compose",
+      "-f",
+      "/opt/continuum/infra/docker-compose.yml",
+      "--project-directory",
+      "/opt/continuum/infra",
+      "-p",
+      "continuum",
+      "--env-file",
+      "/work/.env",
+      "--profile",
+      "minimal",
+      "pull",
+      "-f",
+      "redis-sdk"
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "cli.compose-argv.0038",
+    "area": "cli",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "compose_file": "/opt/continuum/infra/docker-compose.yml",
+      "action": "up",
+      "profile": "standard",
+      "env_file": null,
+      "extra_args": []
+    },
+    "expected": [
+      "docker",
+      "compose",
+      "-f",
+      "/opt/continuum/infra/docker-compose.yml",
+      "--project-directory",
+      "/opt/continuum/infra",
+      "-p",
+      "continuum",
+      "--profile",
+      "standard",
+      "up",
+      "-d"
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "cli.compose-argv.0039",
+    "area": "cli",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "compose_file": "/opt/continuum/infra/docker-compose.yml",
+      "action": "pull",
+      "profile": "standard",
+      "env_file": null,
+      "extra_args": [
+        "-f",
+        "redis-sdk"
+      ]
+    },
+    "expected": [
+      "docker",
+      "compose",
+      "-f",
+      "/opt/continuum/infra/docker-compose.yml",
+      "--project-directory",
+      "/opt/continuum/infra",
+      "-p",
+      "continuum",
+      "--profile",
+      "standard",
+      "pull",
+      "-f",
+      "redis-sdk"
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "cli.compose-argv.0040",
+    "area": "cli",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "compose_file": "/opt/continuum/infra/docker-compose.yml",
+      "action": "up",
+      "profile": "full",
+      "env_file": null,
+      "extra_args": [
+        "--tail",
+        "50"
+      ]
+    },
+    "expected": [
+      "docker",
+      "compose",
+      "-f",
+      "/opt/continuum/infra/docker-compose.yml",
+      "--project-directory",
+      "/opt/continuum/infra",
+      "-p",
+      "continuum",
+      "--profile",
+      "full",
+      "up",
+      "-d",
+      "--tail",
+      "50"
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "cli.compose-argv.0041",
+    "area": "cli",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "compose_file": "/opt/continuum/infra/docker-compose.yml",
+      "action": "down",
+      "profile": null,
+      "env_file": "/home/u \u00fc/proj/.env",
+      "extra_args": []
+    },
+    "expected": [
+      "docker",
+      "compose",
+      "-f",
+      "/opt/continuum/infra/docker-compose.yml",
+      "--project-directory",
+      "/opt/continuum/infra",
+      "-p",
+      "continuum",
+      "--env-file",
+      "/home/u \u00fc/proj/.env",
+      "--profile",
+      "minimal",
+      "--profile",
+      "standard",
+      "--profile",
+      "full",
+      "down"
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "cli.compose-argv.0042",
+    "area": "cli",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "compose_file": "/opt/continuum/infra/docker-compose.yml",
+      "action": "logs",
+      "profile": null,
+      "env_file": "/home/u \u00fc/proj/.env",
+      "extra_args": []
+    },
+    "expected": [
+      "docker",
+      "compose",
+      "-f",
+      "/opt/continuum/infra/docker-compose.yml",
+      "--project-directory",
+      "/opt/continuum/infra",
+      "-p",
+      "continuum",
+      "--env-file",
+      "/home/u \u00fc/proj/.env",
+      "--profile",
+      "minimal",
+      "--profile",
+      "standard",
+      "--profile",
+      "full",
+      "logs"
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "cli.compose-argv.0043",
+    "area": "cli",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "compose_file": "/opt/continuum/infra/docker-compose.yml",
+      "action": "config",
+      "profile": null,
+      "env_file": null,
+      "extra_args": null
+    },
+    "expected": [
+      "docker",
+      "compose",
+      "-f",
+      "/opt/continuum/infra/docker-compose.yml",
+      "--project-directory",
+      "/opt/continuum/infra",
+      "-p",
+      "continuum",
+      "config"
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "cli.compose-argv.0044",
+    "area": "cli",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "compose_file": "/opt/continuum/infra/docker-compose.yml",
+      "action": "pull",
+      "profile": "full",
+      "env_file": "/home/u \u00fc/proj/.env",
+      "extra_args": []
+    },
+    "expected": [
+      "docker",
+      "compose",
+      "-f",
+      "/opt/continuum/infra/docker-compose.yml",
+      "--project-directory",
+      "/opt/continuum/infra",
+      "-p",
+      "continuum",
+      "--env-file",
+      "/home/u \u00fc/proj/.env",
+      "--profile",
+      "full",
+      "pull"
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "cli.compose-argv.0045",
+    "area": "cli",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "compose_file": "/opt/continuum/infra/docker-compose.yml",
+      "action": "ps",
+      "profile": "standard",
+      "env_file": "/work/.env",
+      "extra_args": [
+        "--tail",
+        "50"
+      ]
+    },
+    "expected": [
+      "docker",
+      "compose",
+      "-f",
+      "/opt/continuum/infra/docker-compose.yml",
+      "--project-directory",
+      "/opt/continuum/infra",
+      "-p",
+      "continuum",
+      "--env-file",
+      "/work/.env",
+      "--profile",
+      "standard",
+      "ps",
+      "--tail",
+      "50"
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "cli.compose-argv.0046",
+    "area": "cli",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "compose_file": "/opt/continuum/infra/docker-compose.yml",
+      "action": "config",
+      "profile": "minimal",
+      "env_file": "/work/.env",
+      "extra_args": null
+    },
+    "expected": [
+      "docker",
+      "compose",
+      "-f",
+      "/opt/continuum/infra/docker-compose.yml",
+      "--project-directory",
+      "/opt/continuum/infra",
+      "-p",
+      "continuum",
+      "--env-file",
+      "/work/.env",
+      "--profile",
+      "minimal",
+      "config"
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "cli.compose-argv.0047",
+    "area": "cli",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "compose_file": "/opt/continuum/infra/docker-compose.yml",
+      "action": "down",
+      "profile": "full",
+      "env_file": "/work/.env",
+      "extra_args": null
+    },
+    "expected": [
+      "docker",
+      "compose",
+      "-f",
+      "/opt/continuum/infra/docker-compose.yml",
+      "--project-directory",
+      "/opt/continuum/infra",
+      "-p",
+      "continuum",
+      "--env-file",
+      "/work/.env",
+      "--profile",
+      "full",
+      "down"
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "cli.compose-argv.0048",
+    "area": "cli",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "compose_file": "/opt/continuum/infra/docker-compose.yml",
+      "action": "up",
+      "profile": "full",
+      "env_file": null,
+      "extra_args": [
+        "-v"
+      ]
+    },
+    "expected": [
+      "docker",
+      "compose",
+      "-f",
+      "/opt/continuum/infra/docker-compose.yml",
+      "--project-directory",
+      "/opt/continuum/infra",
+      "-p",
+      "continuum",
+      "--profile",
+      "full",
+      "up",
+      "-d",
+      "-v"
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "cli.compose-argv.0049",
+    "area": "cli",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "compose_file": "/opt/continuum/infra/docker-compose.yml",
+      "action": "config",
+      "profile": "full",
+      "env_file": "/work/.env",
+      "extra_args": [
+        "--tail",
+        "50"
+      ]
+    },
+    "expected": [
+      "docker",
+      "compose",
+      "-f",
+      "/opt/continuum/infra/docker-compose.yml",
+      "--project-directory",
+      "/opt/continuum/infra",
+      "-p",
+      "continuum",
+      "--env-file",
+      "/work/.env",
+      "--profile",
+      "full",
+      "config",
+      "--tail",
+      "50"
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "cli.compose-argv.0050",
+    "area": "cli",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "compose_file": "/opt/continuum/infra/docker-compose.yml",
+      "action": "ps",
+      "profile": "full",
+      "env_file": "/home/u \u00fc/proj/.env",
+      "extra_args": [
+        "-v"
+      ]
+    },
+    "expected": [
+      "docker",
+      "compose",
+      "-f",
+      "/opt/continuum/infra/docker-compose.yml",
+      "--project-directory",
+      "/opt/continuum/infra",
+      "-p",
+      "continuum",
+      "--env-file",
+      "/home/u \u00fc/proj/.env",
+      "--profile",
+      "full",
+      "ps",
+      "-v"
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "cli.compose-argv.0051",
+    "area": "cli",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "compose_file": "/opt/continuum/infra/docker-compose.yml",
+      "action": "ps",
+      "profile": null,
+      "env_file": "/work/.env",
+      "extra_args": [
+        "--tail",
+        "50"
+      ]
+    },
+    "expected": [
+      "docker",
+      "compose",
+      "-f",
+      "/opt/continuum/infra/docker-compose.yml",
+      "--project-directory",
+      "/opt/continuum/infra",
+      "-p",
+      "continuum",
+      "--env-file",
+      "/work/.env",
+      "--profile",
+      "minimal",
+      "--profile",
+      "standard",
+      "--profile",
+      "full",
+      "ps",
+      "--tail",
+      "50"
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "cli.compose-argv.0052",
+    "area": "cli",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "compose_file": "/opt/continuum/infra/docker-compose.yml",
+      "action": "ps",
+      "profile": "full",
+      "env_file": "/home/u \u00fc/proj/.env",
+      "extra_args": [
+        "-f",
+        "redis-sdk"
+      ]
+    },
+    "expected": [
+      "docker",
+      "compose",
+      "-f",
+      "/opt/continuum/infra/docker-compose.yml",
+      "--project-directory",
+      "/opt/continuum/infra",
+      "-p",
+      "continuum",
+      "--env-file",
+      "/home/u \u00fc/proj/.env",
+      "--profile",
+      "full",
+      "ps",
+      "-f",
+      "redis-sdk"
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "cli.compose-argv.0053",
+    "area": "cli",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "compose_file": "/opt/continuum/infra/docker-compose.yml",
+      "action": "logs",
+      "profile": "full",
+      "env_file": "/work/.env",
+      "extra_args": []
+    },
+    "expected": [
+      "docker",
+      "compose",
+      "-f",
+      "/opt/continuum/infra/docker-compose.yml",
+      "--project-directory",
+      "/opt/continuum/infra",
+      "-p",
+      "continuum",
+      "--env-file",
+      "/work/.env",
+      "--profile",
+      "full",
+      "logs"
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "cli.compose-argv.0054",
+    "area": "cli",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "compose_file": "/opt/continuum/infra/docker-compose.yml",
+      "action": "up",
+      "profile": "standard",
+      "env_file": "/work/.env",
+      "extra_args": []
+    },
+    "expected": [
+      "docker",
+      "compose",
+      "-f",
+      "/opt/continuum/infra/docker-compose.yml",
+      "--project-directory",
+      "/opt/continuum/infra",
+      "-p",
+      "continuum",
+      "--env-file",
+      "/work/.env",
+      "--profile",
+      "standard",
+      "up",
+      "-d"
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "cli.compose-argv.0055",
+    "area": "cli",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "compose_file": "/opt/continuum/infra/docker-compose.yml",
+      "action": "restart",
+      "profile": "minimal",
+      "env_file": "/work/.env",
+      "extra_args": null
+    },
+    "expected": [
+      "docker",
+      "compose",
+      "-f",
+      "/opt/continuum/infra/docker-compose.yml",
+      "--project-directory",
+      "/opt/continuum/infra",
+      "-p",
+      "continuum",
+      "--env-file",
+      "/work/.env",
+      "--profile",
+      "minimal",
+      "restart"
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "cli.compose-argv.0056",
+    "area": "cli",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "compose_file": "/opt/continuum/infra/docker-compose.yml",
+      "action": "config",
+      "profile": "full",
+      "env_file": null,
+      "extra_args": []
+    },
+    "expected": [
+      "docker",
+      "compose",
+      "-f",
+      "/opt/continuum/infra/docker-compose.yml",
+      "--project-directory",
+      "/opt/continuum/infra",
+      "-p",
+      "continuum",
+      "--profile",
+      "full",
+      "config"
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "cli.compose-argv.0057",
+    "area": "cli",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "compose_file": "/opt/continuum/infra/docker-compose.yml",
+      "action": "down",
+      "profile": "minimal",
+      "env_file": "/work/.env",
+      "extra_args": null
+    },
+    "expected": [
+      "docker",
+      "compose",
+      "-f",
+      "/opt/continuum/infra/docker-compose.yml",
+      "--project-directory",
+      "/opt/continuum/infra",
+      "-p",
+      "continuum",
+      "--env-file",
+      "/work/.env",
+      "--profile",
+      "minimal",
+      "down"
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "cli.compose-argv.0058",
+    "area": "cli",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "compose_file": "/opt/continuum/infra/docker-compose.yml",
+      "action": "pull",
+      "profile": null,
+      "env_file": "/work/.env",
+      "extra_args": []
+    },
+    "expected": [
+      "docker",
+      "compose",
+      "-f",
+      "/opt/continuum/infra/docker-compose.yml",
+      "--project-directory",
+      "/opt/continuum/infra",
+      "-p",
+      "continuum",
+      "--env-file",
+      "/work/.env",
+      "pull"
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "cli.compose-argv.0059",
+    "area": "cli",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "compose_file": "/opt/continuum/infra/docker-compose.yml",
+      "action": "config",
+      "profile": "minimal",
+      "env_file": null,
+      "extra_args": [
+        "-v"
+      ]
+    },
+    "expected": [
+      "docker",
+      "compose",
+      "-f",
+      "/opt/continuum/infra/docker-compose.yml",
+      "--project-directory",
+      "/opt/continuum/infra",
+      "-p",
+      "continuum",
+      "--profile",
+      "minimal",
+      "config",
+      "-v"
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  }
+]

@@ -1,0 +1,5211 @@
+[
+  {
+    "id": "eval-scripts.print-summary.0000",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "build_golden_dataset",
+      "label": "DeepEval",
+      "results": [
+        {
+          "scores": [
+            {
+              "criterion": "TaxAccuracy",
+              "score": 1.0,
+              "passed": true
+            },
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.0625,
+              "passed": true
+            }
+          ],
+          "overall_score": 0.6141381471028471,
+          "overall_passed": true,
+          "metadata": {}
+        },
+        {
+          "scores": [
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.2688435587827288,
+              "passed": false
+            },
+            {
+              "criterion": "D\u8867\u5f45\uffff+\\\u3083i",
+              "score": 0.5570631035709367,
+              "passed": false
+            },
+            {
+              "criterion": "faithfulness",
+              "score": 0.725,
+              "passed": true
+            }
+          ],
+          "overall_score": 1.0,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "fed_claims"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "faithfulness",
+              "score": 0.5,
+              "passed": true
+            },
+            {
+              "criterion": "\"",
+              "score": 0.684,
+              "passed": false
+            }
+          ],
+          "overall_score": null,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "irc"
+          }
+        },
+        {
+          "scores": [],
+          "overall_score": 0.0005,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "irc"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "faithfulness",
+              "score": 1.0,
+              "passed": false
+            },
+            {
+              "criterion": "\ufeff\"6\u957d",
+              "score": 0.5,
+              "passed": false
+            },
+            {
+              "criterion": "faithfulness",
+              "score": 0.42657198958484754,
+              "passed": false
+            }
+          ],
+          "overall_score": 0.7083084116101305,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "irc"
+          }
+        }
+      ]
+    },
+    "expected": "\nDeepEval Summary:\n  Cases evaluated  : 5\n  Passed           : 3/5\n  Avg overall score: 0.465\n\n  Per-source breakdown:\n    fed_claims           avg=1.000  n=1\n    irc                  avg=0.236  n=3\n    unknown              avg=0.614  n=1\n\n  Per-criterion breakdown:\n    TaxAccuracy                    avg=0.444\n    D\u8867\u5f45\uffff+\\\u3083i                       avg=0.557\n    faithfulness                   avg=0.663\n    \"                              avg=0.684\n    \ufeff\"6\u957d                           avg=0.500\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0001",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "generate_eval_dataset",
+      "label": "DeepEval",
+      "results": [
+        {
+          "scores": [
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.35257879243531964,
+              "passed": true
+            },
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.525,
+              "passed": true
+            },
+            {
+              "criterion": "faithfulness",
+              "score": 0.5,
+              "passed": false
+            }
+          ],
+          "overall_score": 0.0005,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "irc"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "\u202917\udb40\udc01~\ud81f\udd77\u3712",
+              "score": 0.5,
+              "passed": false
+            },
+            {
+              "criterion": "answer_relevancy",
+              "score": 1.0,
+              "passed": false
+            }
+          ],
+          "overall_score": 0.0625,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "fed_claims"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "faithfulness",
+              "score": 1.0,
+              "passed": true
+            },
+            {
+              "criterion": "faithfulness",
+              "score": 0.5,
+              "passed": false
+            }
+          ],
+          "overall_score": 0.7656732220753579,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "tax_court"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "answer_relevancy",
+              "score": 1.0,
+              "passed": true
+            },
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.0625,
+              "passed": false
+            }
+          ],
+          "overall_score": 0.5020484242870141,
+          "overall_passed": false,
+          "metadata": {}
+        },
+        {
+          "scores": [
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.113,
+              "passed": true
+            },
+            {
+              "criterion": "answer_relevancy",
+              "score": 1.0,
+              "passed": false
+            },
+            {
+              "criterion": "\u2000=\u76c9;n\u18cd",
+              "score": 0.03855477448352662,
+              "passed": true
+            }
+          ],
+          "overall_score": 0.0625,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "irc"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "",
+              "score": 0.5,
+              "passed": true
+            }
+          ],
+          "overall_score": 1.0,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "irc"
+          }
+        }
+      ]
+    },
+    "expected": "\nDeepEval Summary:\n  Cases evaluated : 6\n  Passed          : 4/6\n  Avg overall score: 0.399\n\n  Per-source breakdown:\n    fed_claims           avg=0.062  n=1\n    irc                  avg=0.354  n=3\n    tax_court            avg=0.766  n=1\n    unknown              avg=0.502  n=1\n\n  Per-criterion breakdown:\n    answer_relevancy               avg=0.693\n    TaxAccuracy                    avg=0.294\n    faithfulness                   avg=0.667\n    \u202917\udb40\udc01~\ud81f\udd77\u3712                        avg=0.500\n    \u2000=\u76c9;n\u18cd                         avg=0.039\n                                   avg=0.500\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0002",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "build_golden_dataset",
+      "label": "DeepEval",
+      "results": [
+        {
+          "scores": [
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.8884004609467478,
+              "passed": false
+            },
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.5,
+              "passed": true
+            },
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.0625,
+              "passed": false
+            }
+          ],
+          "overall_score": 0.0005,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "tax_court"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.7218534844230504,
+              "passed": false
+            },
+            {
+              "criterion": "TaxAccuracy",
+              "score": 1.0,
+              "passed": false
+            }
+          ],
+          "overall_score": 0.7087395579652057,
+          "overall_passed": false,
+          "metadata": {}
+        },
+        {
+          "scores": [
+            {
+              "criterion": "\u00dfwDR",
+              "score": 0.0625,
+              "passed": true
+            }
+          ],
+          "overall_score": 0.6562323755699617,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "fed_claims"
+          }
+        },
+        {
+          "scores": [],
+          "overall_score": null,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "scotus"
+          }
+        },
+        {
+          "scores": [],
+          "overall_score": 0.13734804990000227,
+          "overall_passed": true,
+          "metadata": {}
+        }
+      ]
+    },
+    "expected": "\nDeepEval Summary:\n  Cases evaluated  : 5\n  Passed           : 1/5\n  Avg overall score: 0.301\n\n  Per-source breakdown:\n    fed_claims           avg=0.656  n=1\n    scotus               avg=0.000  n=1\n    tax_court            avg=0.001  n=1\n    unknown              avg=0.423  n=2\n\n  Per-criterion breakdown:\n    answer_relevancy               avg=0.888\n    TaxAccuracy                    avg=0.571\n    \u00dfwDR                           avg=0.062\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0003",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "generate_eval_dataset",
+      "label": "RAGAS",
+      "results": [
+        {
+          "scores": [
+            {
+              "criterion": "faithfulness",
+              "score": 0.5453147865077052,
+              "passed": false
+            },
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.08032451573074462,
+              "passed": false
+            },
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.0625,
+              "passed": true
+            }
+          ],
+          "overall_score": 0.689651236344211,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "scotus"
+          }
+        }
+      ]
+    },
+    "expected": "\nRAGAS Summary:\n  Cases evaluated : 1\n  Passed          : 0/1\n  Avg overall score: 0.690\n\n  Per-source breakdown:\n    scotus               avg=0.690  n=1\n\n  Per-criterion breakdown:\n    faithfulness                   avg=0.545\n    answer_relevancy               avg=0.071\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0004",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "generate_eval_dataset",
+      "label": "DeepEval",
+      "results": [
+        {
+          "scores": [
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.0625,
+              "passed": true
+            }
+          ],
+          "overall_score": 1.0,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "treasury_reg"
+          }
+        }
+      ]
+    },
+    "expected": "\nDeepEval Summary:\n  Cases evaluated : 1\n  Passed          : 1/1\n  Avg overall score: 1.000\n\n  Per-source breakdown:\n    treasury_reg         avg=1.000  n=1\n\n  Per-criterion breakdown:\n    TaxAccuracy                    avg=0.062\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0005",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "generate_eval_dataset",
+      "label": "DeepEval",
+      "results": [
+        {
+          "scores": [
+            {
+              "criterion": "TaxAccuracy",
+              "score": 1.0,
+              "passed": false
+            },
+            {
+              "criterion": "faithfulness",
+              "score": 0.5,
+              "passed": false
+            },
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.498,
+              "passed": true
+            }
+          ],
+          "overall_score": 0.43193757638305197,
+          "overall_passed": false,
+          "metadata": {}
+        },
+        {
+          "scores": [
+            {
+              "criterion": "faithfulness",
+              "score": 0.0625,
+              "passed": false
+            }
+          ],
+          "overall_score": 0.0625,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "irc"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "faithfulness",
+              "score": 0.5,
+              "passed": false
+            },
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.7426001821287352,
+              "passed": false
+            },
+            {
+              "criterion": "faithfulness",
+              "score": 0.749258086133999,
+              "passed": true
+            }
+          ],
+          "overall_score": null,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "irc"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "",
+              "score": 0.0625,
+              "passed": true
+            },
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.3954279564984833,
+              "passed": false
+            }
+          ],
+          "overall_score": null,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "fed_claims"
+          }
+        }
+      ]
+    },
+    "expected": "\nDeepEval Summary:\n  Cases evaluated : 4\n  Passed          : 0/4\n  Avg overall score: 0.124\n\n  Per-source breakdown:\n    fed_claims           avg=0.000  n=1\n    irc                  avg=0.031  n=2\n    unknown              avg=0.432  n=1\n\n  Per-criterion breakdown:\n    TaxAccuracy                    avg=0.747\n    faithfulness                   avg=0.453\n                                   avg=0.062\n    answer_relevancy               avg=0.395\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0006",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "generate_eval_dataset",
+      "label": "RAGAS",
+      "results": [
+        {
+          "scores": [],
+          "overall_score": null,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "treasury_reg"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "faithfulness",
+              "score": 0.57,
+              "passed": true
+            }
+          ],
+          "overall_score": null,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "treaty"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "d",
+              "score": 0.5,
+              "passed": true
+            },
+            {
+              "criterion": "V|\ud81c\udc35\u1680%",
+              "score": 1.0,
+              "passed": false
+            }
+          ],
+          "overall_score": 0.0005,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "irc"
+          }
+        },
+        {
+          "scores": [],
+          "overall_score": 0.0625,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "tax_court"
+          }
+        }
+      ]
+    },
+    "expected": "\nRAGAS Summary:\n  Cases evaluated : 4\n  Passed          : 3/4\n  Avg overall score: 0.016\n\n  Per-source breakdown:\n    irc                  avg=0.001  n=1\n    tax_court            avg=0.062  n=1\n    treasury_reg         avg=0.000  n=1\n    treaty               avg=0.000  n=1\n\n  Per-criterion breakdown:\n    faithfulness                   avg=0.570\n    d                              avg=0.500\n    V|\ud81c\udc35\u1680%                          avg=1.000\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0007",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "generate_eval_dataset",
+      "label": "RAGAS",
+      "results": [
+        {
+          "scores": [
+            {
+              "criterion": "faithfulness",
+              "score": 0.5,
+              "passed": false
+            },
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.31990999909144335,
+              "passed": true
+            }
+          ],
+          "overall_score": 1.0,
+          "overall_passed": false,
+          "metadata": {}
+        },
+        {
+          "scores": [
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.0625,
+              "passed": true
+            },
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.0625,
+              "passed": true
+            }
+          ],
+          "overall_score": 0.0005,
+          "overall_passed": true,
+          "metadata": {}
+        },
+        {
+          "scores": [
+            {
+              "criterion": "\u314f",
+              "score": 0.13606059839227647,
+              "passed": true
+            },
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.5,
+              "passed": true
+            },
+            {
+              "criterion": "answer_relevancy",
+              "score": 1.0,
+              "passed": false
+            }
+          ],
+          "overall_score": 1.0,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "appellate"
+          }
+        },
+        {
+          "scores": [],
+          "overall_score": 1.0,
+          "overall_passed": true,
+          "metadata": {}
+        },
+        {
+          "scores": [],
+          "overall_score": 0.08147907343268557,
+          "overall_passed": true,
+          "metadata": {}
+        }
+      ]
+    },
+    "expected": "\nRAGAS Summary:\n  Cases evaluated : 5\n  Passed          : 4/5\n  Avg overall score: 0.616\n\n  Per-source breakdown:\n    appellate            avg=1.000  n=1\n    unknown              avg=0.520  n=4\n\n  Per-criterion breakdown:\n    faithfulness                   avg=0.500\n    TaxAccuracy                    avg=0.410\n    answer_relevancy               avg=0.375\n    \u314f                              avg=0.136\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0008",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "generate_eval_dataset",
+      "label": "DeepEval",
+      "results": [
+        {
+          "scores": [
+            {
+              "criterion": "answer_relevancy",
+              "score": 1.0,
+              "passed": true
+            },
+            {
+              "criterion": "faithfulness",
+              "score": 0.5,
+              "passed": false
+            }
+          ],
+          "overall_score": 0.0005,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "scotus"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "faithfulness",
+              "score": 0.0625,
+              "passed": false
+            },
+            {
+              "criterion": "answer_relevancy",
+              "score": 1.0,
+              "passed": true
+            }
+          ],
+          "overall_score": 0.0625,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "scotus"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "TaxAccuracy",
+              "score": 1.0,
+              "passed": false
+            }
+          ],
+          "overall_score": 0.0005,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "appellate"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.5,
+              "passed": false
+            }
+          ],
+          "overall_score": null,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "fed_claims"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "faithfulness",
+              "score": 0.0625,
+              "passed": false
+            }
+          ],
+          "overall_score": 0.8017793522379352,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "treaty"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "\u2006\u202f@\u9515\u2dfb{\u2006o",
+              "score": 0.112,
+              "passed": true
+            },
+            {
+              "criterion": "faithfulness",
+              "score": 0.976,
+              "passed": true
+            }
+          ],
+          "overall_score": 1.0,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "treasury_reg"
+          }
+        }
+      ]
+    },
+    "expected": "\nDeepEval Summary:\n  Cases evaluated : 6\n  Passed          : 3/6\n  Avg overall score: 0.311\n\n  Per-source breakdown:\n    appellate            avg=0.001  n=1\n    fed_claims           avg=0.000  n=1\n    scotus               avg=0.032  n=2\n    treasury_reg         avg=1.000  n=1\n    treaty               avg=0.802  n=1\n\n  Per-criterion breakdown:\n    answer_relevancy               avg=1.000\n    faithfulness                   avg=0.400\n    TaxAccuracy                    avg=0.750\n    \u2006\u202f@\u9515\u2dfb{\u2006o                       avg=0.112\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0009",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "build_golden_dataset",
+      "label": "RAGAS",
+      "results": [
+        {
+          "scores": [],
+          "overall_score": 0.0005,
+          "overall_passed": true,
+          "metadata": {}
+        },
+        {
+          "scores": [],
+          "overall_score": 0.16824598394179868,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "fed_claims"
+          }
+        },
+        {
+          "scores": [],
+          "overall_score": 0.0005,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "treasury_reg"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "\u090e\uab70",
+              "score": 0.0625,
+              "passed": false
+            },
+            {
+              "criterion": "faithfulness",
+              "score": 0.906,
+              "passed": true
+            },
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.472,
+              "passed": true
+            }
+          ],
+          "overall_score": null,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "scotus"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "faithfulness",
+              "score": 0.0625,
+              "passed": false
+            }
+          ],
+          "overall_score": 0.0005,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "scotus"
+          }
+        }
+      ]
+    },
+    "expected": "\nRAGAS Summary:\n  Cases evaluated  : 5\n  Passed           : 3/5\n  Avg overall score: 0.034\n\n  Per-source breakdown:\n    fed_claims           avg=0.168  n=1\n    scotus               avg=0.000  n=2\n    treasury_reg         avg=0.001  n=1\n    unknown              avg=0.001  n=1\n\n  Per-criterion breakdown:\n    \u090e\uab70                             avg=0.062\n    faithfulness                   avg=0.484\n    TaxAccuracy                    avg=0.472\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0010",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "build_golden_dataset",
+      "label": "RAGAS",
+      "results": [
+        {
+          "scores": [
+            {
+              "criterion": "\u1cea\u46db\u00df+G\ud86a\udc79W+",
+              "score": 0.5,
+              "passed": false
+            },
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.5,
+              "passed": true
+            },
+            {
+              "criterion": "\u001b\u7f87o",
+              "score": 0.9598507118563435,
+              "passed": false
+            }
+          ],
+          "overall_score": 0.23031865348707958,
+          "overall_passed": true,
+          "metadata": {}
+        },
+        {
+          "scores": [
+            {
+              "criterion": ">>Q\udb9a\udcda\n\u6708",
+              "score": 0.0625,
+              "passed": true
+            },
+            {
+              "criterion": "\uf53f\ud855\udd98\nv",
+              "score": 0.5,
+              "passed": true
+            }
+          ],
+          "overall_score": null,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "m\t\u3000\u3044"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.963,
+              "passed": true
+            }
+          ],
+          "overall_score": 0.0625,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "scotus"
+          }
+        },
+        {
+          "scores": [],
+          "overall_score": 0.0005,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "irc"
+          }
+        },
+        {
+          "scores": [],
+          "overall_score": null,
+          "overall_passed": true,
+          "metadata": {}
+        }
+      ]
+    },
+    "expected": "\nRAGAS Summary:\n  Cases evaluated  : 5\n  Passed           : 3/5\n  Avg overall score: 0.059\n\n  Per-source breakdown:\n    irc                  avg=0.001  n=1\n    m\t\u3000\u3044                 avg=0.000  n=1\n    scotus               avg=0.062  n=1\n    unknown              avg=0.115  n=2\n\n  Per-criterion breakdown:\n    \u1cea\u46db\u00df+G\ud86a\udc79W+                       avg=0.500\n    TaxAccuracy                    avg=0.732\n    \u001b\u7f87o                            avg=0.960\n    >>Q\udb9a\udcda\n\u6708                         avg=0.062\n    \uf53f\ud855\udd98\nv                           avg=0.500\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0011",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "generate_eval_dataset",
+      "label": "DeepEval",
+      "results": []
+    },
+    "expected": "\nDeepEval: no results.\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0012",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "build_golden_dataset",
+      "label": "DeepEval",
+      "results": [
+        {
+          "scores": [
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.5,
+              "passed": true
+            }
+          ],
+          "overall_score": 0.0005,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "fed_claims"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": ")\u001d\u2002\u2029\u01c5\u8eea\u2029",
+              "score": 0.19429292586885605,
+              "passed": false
+            },
+            {
+              "criterion": "TaxAccuracy",
+              "score": 1.0,
+              "passed": true
+            }
+          ],
+          "overall_score": 0.0625,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "treaty"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.8726882174571914,
+              "passed": false
+            }
+          ],
+          "overall_score": null,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "scotus"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "\u00ad\u03c2\u20293\u24ad\u1a37\udbc0\ude33",
+              "score": 0.196,
+              "passed": true
+            },
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.8351696976708336,
+              "passed": false
+            }
+          ],
+          "overall_score": 0.0625,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "S"
+          }
+        }
+      ]
+    },
+    "expected": "\nDeepEval Summary:\n  Cases evaluated  : 4\n  Passed           : 2/4\n  Avg overall score: 0.031\n\n  Per-source breakdown:\n    S                    avg=0.062  n=1\n    fed_claims           avg=0.001  n=1\n    scotus               avg=0.000  n=1\n    treaty               avg=0.062  n=1\n\n  Per-criterion breakdown:\n    TaxAccuracy                    avg=0.750\n    )\u001d\u2002\u2029\u01c5\u8eea\u2029                        avg=0.194\n    answer_relevancy               avg=0.854\n    \u00ad\u03c2\u20293\u24ad\u1a37\udbc0\ude33                        avg=0.196\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0013",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "generate_eval_dataset",
+      "label": "DeepEval",
+      "results": [
+        {
+          "scores": [
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.5,
+              "passed": true
+            },
+            {
+              "criterion": "faithfulness",
+              "score": 1.0,
+              "passed": true
+            },
+            {
+              "criterion": "faithfulness",
+              "score": 0.0019018051636889854,
+              "passed": false
+            }
+          ],
+          "overall_score": 1.0,
+          "overall_passed": false,
+          "metadata": {}
+        },
+        {
+          "scores": [
+            {
+              "criterion": "\udbab\udd4d5.\u00a0\u007f\u001f\u15ee",
+              "score": 0.0625,
+              "passed": true
+            },
+            {
+              "criterion": "faithfulness",
+              "score": 0.0625,
+              "passed": true
+            },
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.5,
+              "passed": true
+            }
+          ],
+          "overall_score": null,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "tax_court"
+          }
+        }
+      ]
+    },
+    "expected": "\nDeepEval Summary:\n  Cases evaluated : 2\n  Passed          : 1/2\n  Avg overall score: 0.500\n\n  Per-source breakdown:\n    tax_court            avg=0.000  n=1\n    unknown              avg=1.000  n=1\n\n  Per-criterion breakdown:\n    answer_relevancy               avg=0.500\n    faithfulness                   avg=0.355\n    \udbab\udd4d5.\u00a0\u007f\u001f\u15ee                        avg=0.062\n    TaxAccuracy                    avg=0.500\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0014",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "build_golden_dataset",
+      "label": "DeepEval",
+      "results": [
+        {
+          "scores": [],
+          "overall_score": 1.0,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "treaty"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.0625,
+              "passed": false
+            },
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.5,
+              "passed": false
+            },
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.385,
+              "passed": true
+            }
+          ],
+          "overall_score": null,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "scotus"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.616,
+              "passed": false
+            },
+            {
+              "criterion": "faithfulness",
+              "score": 0.5,
+              "passed": false
+            },
+            {
+              "criterion": "faithfulness",
+              "score": 0.5,
+              "passed": true
+            }
+          ],
+          "overall_score": 0.959707506031668,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "\rW\tw\u0130\u0130"
+          }
+        },
+        {
+          "scores": [],
+          "overall_score": 0.4270844106590278,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": ""
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "answer_relevancy",
+              "score": 1.0,
+              "passed": true
+            },
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.5,
+              "passed": true
+            }
+          ],
+          "overall_score": 0.0005,
+          "overall_passed": false,
+          "metadata": {}
+        },
+        {
+          "scores": [
+            {
+              "criterion": "answer_relevancy",
+              "score": 1.0,
+              "passed": true
+            },
+            {
+              "criterion": "\u03c2",
+              "score": 1.0,
+              "passed": false
+            },
+            {
+              "criterion": "answer_relevancy",
+              "score": 1.0,
+              "passed": true
+            }
+          ],
+          "overall_score": null,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "tax_court"
+          }
+        }
+      ]
+    },
+    "expected": "\nDeepEval Summary:\n  Cases evaluated  : 6\n  Passed           : 2/6\n  Avg overall score: 0.398\n\n  Per-source breakdown:\n                         avg=0.427  n=1\n    \rW\tw\u0130\u0130               avg=0.960  n=1\n    scotus               avg=0.000  n=1\n    tax_court            avg=0.000  n=1\n    treaty               avg=1.000  n=1\n    unknown              avg=0.001  n=1\n\n  Per-criterion breakdown:\n    answer_relevancy               avg=0.713\n    TaxAccuracy                    avg=0.500\n    faithfulness                   avg=0.500\n    \u03c2                              avg=1.000\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0015",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "build_golden_dataset",
+      "label": "RAGAS",
+      "results": [
+        {
+          "scores": [
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.5,
+              "passed": false
+            },
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.788,
+              "passed": false
+            },
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.3877692710660505,
+              "passed": false
+            }
+          ],
+          "overall_score": 0.7986940918048018,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "scotus"
+          }
+        },
+        {
+          "scores": [],
+          "overall_score": 0.3386925758616375,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "scotus"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.5,
+              "passed": false
+            },
+            {
+              "criterion": "faithfulness",
+              "score": 0.88,
+              "passed": false
+            }
+          ],
+          "overall_score": 0.0625,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "\u3f52\u4a8e$u\u205f\u13a0"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "faithfulness",
+              "score": 1.0,
+              "passed": true
+            },
+            {
+              "criterion": "faithfulness",
+              "score": 0.202,
+              "passed": false
+            },
+            {
+              "criterion": "TaxAccuracy",
+              "score": 1.0,
+              "passed": false
+            }
+          ],
+          "overall_score": 0.7048619795440593,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "fed_claims"
+          }
+        },
+        {
+          "scores": [],
+          "overall_score": 1.0,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "treaty"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.5,
+              "passed": true
+            },
+            {
+              "criterion": "faithfulness",
+              "score": 1.0,
+              "passed": false
+            }
+          ],
+          "overall_score": 1.0,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "treasury_reg"
+          }
+        }
+      ]
+    },
+    "expected": "\nRAGAS Summary:\n  Cases evaluated  : 6\n  Passed           : 4/6\n  Avg overall score: 0.651\n\n  Per-source breakdown:\n    fed_claims           avg=0.705  n=1\n    scotus               avg=0.569  n=2\n    treasury_reg         avg=1.000  n=1\n    treaty               avg=1.000  n=1\n    \u3f52\u4a8e$u\u205f\u13a0               avg=0.062  n=1\n\n  Per-criterion breakdown:\n    answer_relevancy               avg=0.535\n    faithfulness                   avg=0.770\n    TaxAccuracy                    avg=1.000\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0016",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "build_golden_dataset",
+      "label": "RAGAS",
+      "results": [
+        {
+          "scores": [
+            {
+              "criterion": "TaxAccuracy",
+              "score": 1.0,
+              "passed": true
+            }
+          ],
+          "overall_score": 0.0625,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "tax_court"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "",
+              "score": 0.273,
+              "passed": false
+            }
+          ],
+          "overall_score": null,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": ""
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "faithfulness",
+              "score": 0.9381676970833794,
+              "passed": true
+            }
+          ],
+          "overall_score": null,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "scotus"
+          }
+        }
+      ]
+    },
+    "expected": "\nRAGAS Summary:\n  Cases evaluated  : 3\n  Passed           : 3/3\n  Avg overall score: 0.021\n\n  Per-source breakdown:\n                         avg=0.000  n=1\n    scotus               avg=0.000  n=1\n    tax_court            avg=0.062  n=1\n\n  Per-criterion breakdown:\n    TaxAccuracy                    avg=1.000\n                                   avg=0.273\n    faithfulness                   avg=0.938\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0017",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "generate_eval_dataset",
+      "label": "DeepEval",
+      "results": [
+        {
+          "scores": [
+            {
+              "criterion": "Cj=\u0d27\u13a0",
+              "score": 0.5,
+              "passed": false
+            }
+          ],
+          "overall_score": 0.0625,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "\u3c07{\u205f"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.658,
+              "passed": false
+            }
+          ],
+          "overall_score": 1.0,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "tax_court"
+          }
+        },
+        {
+          "scores": [],
+          "overall_score": 1.0,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "irc"
+          }
+        }
+      ]
+    },
+    "expected": "\nDeepEval Summary:\n  Cases evaluated : 3\n  Passed          : 2/3\n  Avg overall score: 0.688\n\n  Per-source breakdown:\n    irc                  avg=1.000  n=1\n    tax_court            avg=1.000  n=1\n    \u3c07{\u205f                  avg=0.062  n=1\n\n  Per-criterion breakdown:\n    Cj=\u0d27\u13a0                          avg=0.500\n    TaxAccuracy                    avg=0.658\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0018",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "generate_eval_dataset",
+      "label": "RAGAS",
+      "results": [
+        {
+          "scores": [
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.0625,
+              "passed": true
+            },
+            {
+              "criterion": "\uad7f\ua98c_\ud865\ude24\t",
+              "score": 1.0,
+              "passed": true
+            }
+          ],
+          "overall_score": 0.0005,
+          "overall_passed": true,
+          "metadata": {}
+        }
+      ]
+    },
+    "expected": "\nRAGAS Summary:\n  Cases evaluated : 1\n  Passed          : 1/1\n  Avg overall score: 0.001\n\n  Per-source breakdown:\n    unknown              avg=0.001  n=1\n\n  Per-criterion breakdown:\n    answer_relevancy               avg=0.062\n    \uad7f\ua98c_\ud865\ude24\t                          avg=1.000\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0019",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "generate_eval_dataset",
+      "label": "RAGAS",
+      "results": [
+        {
+          "scores": [
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.305,
+              "passed": false
+            }
+          ],
+          "overall_score": 0.4846424996648159,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "scotus"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.077,
+              "passed": false
+            },
+            {
+              "criterion": "faithfulness",
+              "score": 0.875010839248122,
+              "passed": true
+            },
+            {
+              "criterion": "faithfulness",
+              "score": 0.827,
+              "passed": false
+            }
+          ],
+          "overall_score": 0.0625,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "scotus"
+          }
+        },
+        {
+          "scores": [],
+          "overall_score": 0.0625,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "treasury_reg"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.0625,
+              "passed": true
+            },
+            {
+              "criterion": "S\u00c5\ue291\"@\u9466",
+              "score": 0.12424952460852845,
+              "passed": true
+            },
+            {
+              "criterion": "faithfulness",
+              "score": 0.09969203382819147,
+              "passed": false
+            }
+          ],
+          "overall_score": 0.0625,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "\u9848\ud835\udd18\u200b-\ud556\ua3d6"
+          }
+        }
+      ]
+    },
+    "expected": "\nRAGAS Summary:\n  Cases evaluated : 4\n  Passed          : 3/4\n  Avg overall score: 0.168\n\n  Per-source breakdown:\n    scotus               avg=0.274  n=2\n    treasury_reg         avg=0.062  n=1\n    \u9848\ud835\udd18\u200b-\ud556\ua3d6               avg=0.062  n=1\n\n  Per-criterion breakdown:\n    TaxAccuracy                    avg=0.148\n    faithfulness                   avg=0.601\n    S\u00c5\ue291\"@\u9466                         avg=0.124\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0020",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "build_golden_dataset",
+      "label": "DeepEval",
+      "results": [
+        {
+          "scores": [
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.5,
+              "passed": false
+            },
+            {
+              "criterion": "TaxAccuracy",
+              "score": 1.0,
+              "passed": true
+            },
+            {
+              "criterion": "faithfulness",
+              "score": 0.678,
+              "passed": false
+            }
+          ],
+          "overall_score": 0.2231206460593157,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "treaty"
+          }
+        },
+        {
+          "scores": [],
+          "overall_score": 0.0625,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "\u2029"
+          }
+        }
+      ]
+    },
+    "expected": "\nDeepEval Summary:\n  Cases evaluated  : 2\n  Passed           : 1/2\n  Avg overall score: 0.143\n\n  Per-source breakdown:\n    treaty               avg=0.223  n=1\n    \u2029                    avg=0.062  n=1\n\n  Per-criterion breakdown:\n    TaxAccuracy                    avg=0.750\n    faithfulness                   avg=0.678\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0021",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "build_golden_dataset",
+      "label": "DeepEval",
+      "results": [
+        {
+          "scores": [
+            {
+              "criterion": "\ufa5dM",
+              "score": 0.89,
+              "passed": true
+            },
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.732,
+              "passed": true
+            },
+            {
+              "criterion": "",
+              "score": 0.0625,
+              "passed": true
+            }
+          ],
+          "overall_score": 1.0,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "treasury_reg"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "faithfulness",
+              "score": 0.597,
+              "passed": false
+            },
+            {
+              "criterion": "faithfulness",
+              "score": 1.0,
+              "passed": false
+            }
+          ],
+          "overall_score": 0.9632550430382425,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "tax_court"
+          }
+        }
+      ]
+    },
+    "expected": "\nDeepEval Summary:\n  Cases evaluated  : 2\n  Passed           : 1/2\n  Avg overall score: 0.982\n\n  Per-source breakdown:\n    tax_court            avg=0.963  n=1\n    treasury_reg         avg=1.000  n=1\n\n  Per-criterion breakdown:\n    \ufa5dM                             avg=0.890\n    TaxAccuracy                    avg=0.732\n                                   avg=0.062\n    faithfulness                   avg=0.798\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0022",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "build_golden_dataset",
+      "label": "DeepEval",
+      "results": [
+        {
+          "scores": [
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.3109053951164136,
+              "passed": true
+            },
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.0625,
+              "passed": true
+            },
+            {
+              "criterion": "TaxAccuracy",
+              "score": 1.0,
+              "passed": false
+            }
+          ],
+          "overall_score": 0.341808255893738,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "fed_claims"
+          }
+        }
+      ]
+    },
+    "expected": "\nDeepEval Summary:\n  Cases evaluated  : 1\n  Passed           : 1/1\n  Avg overall score: 0.342\n\n  Per-source breakdown:\n    fed_claims           avg=0.342  n=1\n\n  Per-criterion breakdown:\n    TaxAccuracy                    avg=0.655\n    answer_relevancy               avg=0.062\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0023",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "generate_eval_dataset",
+      "label": "DeepEval",
+      "results": []
+    },
+    "expected": "\nDeepEval: no results.\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0024",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "build_golden_dataset",
+      "label": "DeepEval",
+      "results": []
+    },
+    "expected": "\nDeepEval: no results.\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0025",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "build_golden_dataset",
+      "label": "DeepEval",
+      "results": [
+        {
+          "scores": [],
+          "overall_score": 0.7523198448726686,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "fed_claims"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.828225494696264,
+              "passed": false
+            }
+          ],
+          "overall_score": 0.37147954301773545,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "treasury_reg"
+          }
+        },
+        {
+          "scores": [],
+          "overall_score": 1.0,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "fed_claims"
+          }
+        }
+      ]
+    },
+    "expected": "\nDeepEval Summary:\n  Cases evaluated  : 3\n  Passed           : 3/3\n  Avg overall score: 0.708\n\n  Per-source breakdown:\n    fed_claims           avg=0.876  n=2\n    treasury_reg         avg=0.371  n=1\n\n  Per-criterion breakdown:\n    TaxAccuracy                    avg=0.828\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0026",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "generate_eval_dataset",
+      "label": "DeepEval",
+      "results": [
+        {
+          "scores": [],
+          "overall_score": 0.0005,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "treaty"
+          }
+        },
+        {
+          "scores": [],
+          "overall_score": 0.0625,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "irc"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "\t\u4b69\ud84f\uddfe\u408a",
+              "score": 0.03,
+              "passed": false
+            },
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.0625,
+              "passed": true
+            }
+          ],
+          "overall_score": 0.0625,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": ""
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "\u1680\u00e9i",
+              "score": 0.0625,
+              "passed": false
+            },
+            {
+              "criterion": "faithfulness",
+              "score": 1.0,
+              "passed": true
+            },
+            {
+              "criterion": "@=",
+              "score": 0.0625,
+              "passed": false
+            }
+          ],
+          "overall_score": 1.0,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "scotus"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "faithfulness",
+              "score": 0.378,
+              "passed": false
+            }
+          ],
+          "overall_score": 0.7080586449576917,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "appellate"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "answer_relevancy",
+              "score": 1.0,
+              "passed": true
+            },
+            {
+              "criterion": "faithfulness",
+              "score": 0.609,
+              "passed": true
+            },
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.3737529789771309,
+              "passed": true
+            }
+          ],
+          "overall_score": 1.0,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "treaty"
+          }
+        }
+      ]
+    },
+    "expected": "\nDeepEval Summary:\n  Cases evaluated : 6\n  Passed          : 1/6\n  Avg overall score: 0.472\n\n  Per-source breakdown:\n                         avg=0.062  n=1\n    appellate            avg=0.708  n=1\n    irc                  avg=0.062  n=1\n    scotus               avg=1.000  n=1\n    treaty               avg=0.500  n=2\n\n  Per-criterion breakdown:\n    \t\u4b69\ud84f\uddfe\u408a                           avg=0.030\n    answer_relevancy               avg=0.479\n    \u1680\u00e9i                            avg=0.062\n    faithfulness                   avg=0.662\n    @=                             avg=0.062\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0027",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "generate_eval_dataset",
+      "label": "RAGAS",
+      "results": [
+        {
+          "scores": [],
+          "overall_score": 0.0625,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "\udb40\udc014\udbcf\udc1eF"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "faithfulness",
+              "score": 0.5,
+              "passed": true
+            }
+          ],
+          "overall_score": 0.0625,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "irc"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "answer_relevancy",
+              "score": 1.0,
+              "passed": false
+            }
+          ],
+          "overall_score": 0.0625,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "tax_court"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.0625,
+              "passed": false
+            },
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.5,
+              "passed": false
+            },
+            {
+              "criterion": "faithfulness",
+              "score": 0.977,
+              "passed": true
+            }
+          ],
+          "overall_score": null,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "scotus"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.035,
+              "passed": true
+            }
+          ],
+          "overall_score": 1.0,
+          "overall_passed": false,
+          "metadata": {}
+        }
+      ]
+    },
+    "expected": "\nRAGAS Summary:\n  Cases evaluated : 5\n  Passed          : 3/5\n  Avg overall score: 0.237\n\n  Per-source breakdown:\n    irc                  avg=0.062  n=1\n    scotus               avg=0.000  n=1\n    tax_court            avg=0.062  n=1\n    unknown              avg=1.000  n=1\n    \udb40\udc014\udbcf\udc1eF                 avg=0.062  n=1\n\n  Per-criterion breakdown:\n    faithfulness                   avg=0.738\n    answer_relevancy               avg=0.750\n    TaxAccuracy                    avg=0.049\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0028",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "build_golden_dataset",
+      "label": "DeepEval",
+      "results": [
+        {
+          "scores": [
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.5,
+              "passed": true
+            },
+            {
+              "criterion": "faithfulness",
+              "score": 0.0625,
+              "passed": true
+            },
+            {
+              "criterion": "faithfulness",
+              "score": 0.0625,
+              "passed": false
+            }
+          ],
+          "overall_score": 0.2278626399497803,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "irc"
+          }
+        }
+      ]
+    },
+    "expected": "\nDeepEval Summary:\n  Cases evaluated  : 1\n  Passed           : 1/1\n  Avg overall score: 0.228\n\n  Per-source breakdown:\n    irc                  avg=0.228  n=1\n\n  Per-criterion breakdown:\n    answer_relevancy               avg=0.500\n    faithfulness                   avg=0.062\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0029",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "generate_eval_dataset",
+      "label": "DeepEval",
+      "results": [
+        {
+          "scores": [
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.131,
+              "passed": false
+            },
+            {
+              "criterion": ".u\u2005*h\ud865\udfe1u",
+              "score": 0.0009822739567790784,
+              "passed": false
+            },
+            {
+              "criterion": "TaxAccuracy",
+              "score": 1.0,
+              "passed": true
+            }
+          ],
+          "overall_score": 0.0005,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "treasury_reg"
+          }
+        },
+        {
+          "scores": [],
+          "overall_score": 1.0,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "scotus"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "faithfulness",
+              "score": 0.5,
+              "passed": false
+            }
+          ],
+          "overall_score": null,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "scotus"
+          }
+        },
+        {
+          "scores": [],
+          "overall_score": 0.0625,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "\ni\u2007"
+          }
+        }
+      ]
+    },
+    "expected": "\nDeepEval Summary:\n  Cases evaluated : 4\n  Passed          : 4/4\n  Avg overall score: 0.266\n\n  Per-source breakdown:\n    \ni\u2007                  avg=0.062  n=1\n    scotus               avg=0.500  n=2\n    treasury_reg         avg=0.001  n=1\n\n  Per-criterion breakdown:\n    TaxAccuracy                    avg=0.566\n    .u\u2005*h\ud865\udfe1u                        avg=0.001\n    faithfulness                   avg=0.500\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0030",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "generate_eval_dataset",
+      "label": "RAGAS",
+      "results": [
+        {
+          "scores": [
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.5,
+              "passed": false
+            },
+            {
+              "criterion": "TaxAccuracy",
+              "score": 1.0,
+              "passed": true
+            },
+            {
+              "criterion": "",
+              "score": 0.0625,
+              "passed": false
+            }
+          ],
+          "overall_score": 0.0625,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "tax_court"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "",
+              "score": 0.5,
+              "passed": false
+            },
+            {
+              "criterion": "\"\uff7b\u00a0\u0f5e:\udbe3\udf6f]",
+              "score": 0.5,
+              "passed": true
+            },
+            {
+              "criterion": "faithfulness",
+              "score": 0.5,
+              "passed": false
+            }
+          ],
+          "overall_score": 0.6654620656103617,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "scotus"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "\u5113\u0007",
+              "score": 0.6746578609672782,
+              "passed": true
+            },
+            {
+              "criterion": "TaxAccuracy",
+              "score": 1.0,
+              "passed": true
+            },
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.5,
+              "passed": true
+            }
+          ],
+          "overall_score": 0.0005,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "scotus"
+          }
+        },
+        {
+          "scores": [],
+          "overall_score": 0.0625,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "tax_court"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "faithfulness",
+              "score": 1.0,
+              "passed": false
+            },
+            {
+              "criterion": "faithfulness",
+              "score": 0.263,
+              "passed": false
+            },
+            {
+              "criterion": "TaxAccuracy",
+              "score": 1.0,
+              "passed": false
+            }
+          ],
+          "overall_score": 0.0005,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "tax_court"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.5451593525491991,
+              "passed": true
+            },
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.141,
+              "passed": true
+            },
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.0625,
+              "passed": false
+            }
+          ],
+          "overall_score": 0.0005,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "scotus"
+          }
+        }
+      ]
+    },
+    "expected": "\nRAGAS Summary:\n  Cases evaluated : 6\n  Passed          : 3/6\n  Avg overall score: 0.132\n\n  Per-source breakdown:\n    scotus               avg=0.222  n=3\n    tax_court            avg=0.042  n=3\n\n  Per-criterion breakdown:\n    answer_relevancy               avg=0.422\n    TaxAccuracy                    avg=0.766\n                                   avg=0.281\n    \"\uff7b\u00a0\u0f5e:\udbe3\udf6f]                        avg=0.500\n    faithfulness                   avg=0.588\n    \u5113\u0007                             avg=0.675\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0031",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "build_golden_dataset",
+      "label": "DeepEval",
+      "results": [
+        {
+          "scores": [
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.26061765290696903,
+              "passed": false
+            },
+            {
+              "criterion": "\\\ub141Q",
+              "score": 0.0625,
+              "passed": true
+            }
+          ],
+          "overall_score": 1.0,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "irc"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "\ue69f\tr\u3aa6T\u200b",
+              "score": 0.05,
+              "passed": false
+            }
+          ],
+          "overall_score": 1.0,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "tax_court"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "faithfulness",
+              "score": 0.5,
+              "passed": true
+            }
+          ],
+          "overall_score": 0.0625,
+          "overall_passed": true,
+          "metadata": {}
+        },
+        {
+          "scores": [
+            {
+              "criterion": "faithfulness",
+              "score": 0.076,
+              "passed": false
+            }
+          ],
+          "overall_score": 1.0,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "tax_court"
+          }
+        },
+        {
+          "scores": [],
+          "overall_score": 0.36584134098186494,
+          "overall_passed": true,
+          "metadata": {}
+        },
+        {
+          "scores": [
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.7290460499062044,
+              "passed": false
+            },
+            {
+              "criterion": "\udbdd\udfe3\u747d\u00e9\udb8c\udf2e\ud862\udd3f",
+              "score": 1.0,
+              "passed": false
+            }
+          ],
+          "overall_score": 0.6863614666538504,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "appellate"
+          }
+        }
+      ]
+    },
+    "expected": "\nDeepEval Summary:\n  Cases evaluated  : 6\n  Passed           : 3/6\n  Avg overall score: 0.686\n\n  Per-source breakdown:\n    appellate            avg=0.686  n=1\n    irc                  avg=1.000  n=1\n    tax_court            avg=1.000  n=2\n    unknown              avg=0.214  n=2\n\n  Per-criterion breakdown:\n    answer_relevancy               avg=0.261\n    \\\ub141Q                            avg=0.062\n    \ue69f\tr\u3aa6T\u200b                         avg=0.050\n    faithfulness                   avg=0.288\n    TaxAccuracy                    avg=0.729\n    \udbdd\udfe3\u747d\u00e9\udb8c\udf2e\ud862\udd3f                          avg=1.000\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0032",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "generate_eval_dataset",
+      "label": "RAGAS",
+      "results": [
+        {
+          "scores": [
+            {
+              "criterion": "faithfulness",
+              "score": 0.7411741519877191,
+              "passed": false
+            },
+            {
+              "criterion": "answer_relevancy",
+              "score": 1.0,
+              "passed": true
+            }
+          ],
+          "overall_score": 0.0625,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "appellate"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "F6U\u2059F5\u376b-",
+              "score": 0.6315075710309632,
+              "passed": false
+            },
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.0625,
+              "passed": true
+            }
+          ],
+          "overall_score": 0.0005,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "treaty"
+          }
+        }
+      ]
+    },
+    "expected": "\nRAGAS Summary:\n  Cases evaluated : 2\n  Passed          : 1/2\n  Avg overall score: 0.032\n\n  Per-source breakdown:\n    appellate            avg=0.062  n=1\n    treaty               avg=0.001  n=1\n\n  Per-criterion breakdown:\n    faithfulness                   avg=0.741\n    answer_relevancy               avg=0.531\n    F6U\u2059F5\u376b-                       avg=0.632\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0033",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "build_golden_dataset",
+      "label": "DeepEval",
+      "results": [
+        {
+          "scores": [
+            {
+              "criterion": "faithfulness",
+              "score": 0.5,
+              "passed": false
+            },
+            {
+              "criterion": "\u2006\u00df\t<\ue016+\uf5032",
+              "score": 0.0625,
+              "passed": false
+            },
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.0625,
+              "passed": true
+            }
+          ],
+          "overall_score": 1.0,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "tax_court"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.8986637500534429,
+              "passed": true
+            },
+            {
+              "criterion": "TaxAccuracy",
+              "score": 1.0,
+              "passed": true
+            },
+            {
+              "criterion": "\u03c2\u0130\u2000\ud864\udc5dM",
+              "score": 0.0625,
+              "passed": false
+            }
+          ],
+          "overall_score": 1.0,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "appellate"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "TaxAccuracy",
+              "score": 1.0,
+              "passed": false
+            },
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.5773022217995205,
+              "passed": true
+            }
+          ],
+          "overall_score": 0.0005,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "scotus"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "\u0cb5\uaa03\ud872\udcd3\uc0a3\u001f\ud81f\uddb9r",
+              "score": 0.46,
+              "passed": true
+            }
+          ],
+          "overall_score": null,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "appellate"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.700072104573979,
+              "passed": true
+            },
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.087,
+              "passed": true
+            }
+          ],
+          "overall_score": 0.0005,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "fed_claims"
+          }
+        }
+      ]
+    },
+    "expected": "\nDeepEval Summary:\n  Cases evaluated  : 5\n  Passed           : 3/5\n  Avg overall score: 0.400\n\n  Per-source breakdown:\n    appellate            avg=0.500  n=2\n    fed_claims           avg=0.001  n=1\n    scotus               avg=0.001  n=1\n    tax_court            avg=1.000  n=1\n\n  Per-criterion breakdown:\n    faithfulness                   avg=0.500\n    \u2006\u00df\t<\ue016+\uf5032                       avg=0.062\n    answer_relevancy               avg=0.465\n    TaxAccuracy                    avg=1.000\n    \u03c2\u0130\u2000\ud864\udc5dM                          avg=0.062\n    \u0cb5\uaa03\ud872\udcd3\uc0a3\u001f\ud81f\uddb9r                        avg=0.460\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0034",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "generate_eval_dataset",
+      "label": "RAGAS",
+      "results": [
+        {
+          "scores": [
+            {
+              "criterion": "\u8cb9\u0085v\u2003\ud888\udc8c",
+              "score": 0.5,
+              "passed": true
+            }
+          ],
+          "overall_score": 0.0005,
+          "overall_passed": true,
+          "metadata": {}
+        }
+      ]
+    },
+    "expected": "\nRAGAS Summary:\n  Cases evaluated : 1\n  Passed          : 1/1\n  Avg overall score: 0.001\n\n  Per-source breakdown:\n    unknown              avg=0.001  n=1\n\n  Per-criterion breakdown:\n    \u8cb9\u0085v\u2003\ud888\udc8c                          avg=0.500\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0035",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "generate_eval_dataset",
+      "label": "DeepEval",
+      "results": []
+    },
+    "expected": "\nDeepEval: no results.\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0036",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "generate_eval_dataset",
+      "label": "DeepEval",
+      "results": [
+        {
+          "scores": [
+            {
+              "criterion": "\udbe1\udc51\udb95\ude67\u205f2?\u694e\f",
+              "score": 0.0625,
+              "passed": true
+            },
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.222,
+              "passed": true
+            }
+          ],
+          "overall_score": 0.0625,
+          "overall_passed": true,
+          "metadata": {}
+        },
+        {
+          "scores": [
+            {
+              "criterion": "u\udb99\udfc0\u8898",
+              "score": 0.997,
+              "passed": false
+            }
+          ],
+          "overall_score": 0.0625,
+          "overall_passed": true,
+          "metadata": {}
+        },
+        {
+          "scores": [
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.913,
+              "passed": true
+            },
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.0625,
+              "passed": false
+            },
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.6146189275202747,
+              "passed": false
+            }
+          ],
+          "overall_score": 0.0005,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "tax_court"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "answer_relevancy",
+              "score": 1.0,
+              "passed": false
+            }
+          ],
+          "overall_score": 0.0625,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "tax_court"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "faithfulness",
+              "score": 1.0,
+              "passed": false
+            }
+          ],
+          "overall_score": 0.0625,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "treasury_reg"
+          }
+        }
+      ]
+    },
+    "expected": "\nDeepEval Summary:\n  Cases evaluated : 5\n  Passed          : 3/5\n  Avg overall score: 0.050\n\n  Per-source breakdown:\n    tax_court            avg=0.032  n=2\n    treasury_reg         avg=0.062  n=1\n    unknown              avg=0.062  n=2\n\n  Per-criterion breakdown:\n    \udbe1\udc51\udb95\ude67\u205f2?\u694e\f                        avg=0.062\n    answer_relevancy               avg=0.475\n    u\udb99\udfc0\u8898                            avg=0.997\n    TaxAccuracy                    avg=0.913\n    faithfulness                   avg=1.000\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0037",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "generate_eval_dataset",
+      "label": "RAGAS",
+      "results": [
+        {
+          "scores": [
+            {
+              "criterion": "faithfulness",
+              "score": 1.0,
+              "passed": false
+            },
+            {
+              "criterion": "",
+              "score": 0.0625,
+              "passed": false
+            },
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.0625,
+              "passed": false
+            }
+          ],
+          "overall_score": 0.0005,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "treasury_reg"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "TaxAccuracy",
+              "score": 1.0,
+              "passed": true
+            },
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.11102900084219236,
+              "passed": true
+            },
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.5,
+              "passed": true
+            }
+          ],
+          "overall_score": 0.0625,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "irc"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "faithfulness",
+              "score": 0.08447591641990637,
+              "passed": true
+            },
+            {
+              "criterion": "answer_relevancy",
+              "score": 1.0,
+              "passed": false
+            },
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.0625,
+              "passed": false
+            }
+          ],
+          "overall_score": 1.0,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "treaty"
+          }
+        }
+      ]
+    },
+    "expected": "\nRAGAS Summary:\n  Cases evaluated : 3\n  Passed          : 1/3\n  Avg overall score: 0.354\n\n  Per-source breakdown:\n    irc                  avg=0.062  n=1\n    treasury_reg         avg=0.001  n=1\n    treaty               avg=1.000  n=1\n\n  Per-criterion breakdown:\n    faithfulness                   avg=0.542\n                                   avg=0.062\n    answer_relevancy               avg=0.531\n    TaxAccuracy                    avg=0.418\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0038",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "generate_eval_dataset",
+      "label": "RAGAS",
+      "results": []
+    },
+    "expected": "\nRAGAS: no results.\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0039",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "generate_eval_dataset",
+      "label": "DeepEval",
+      "results": [
+        {
+          "scores": [],
+          "overall_score": 1.0,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "scotus"
+          }
+        }
+      ]
+    },
+    "expected": "\nDeepEval Summary:\n  Cases evaluated : 1\n  Passed          : 0/1\n  Avg overall score: 1.000\n\n  Per-source breakdown:\n    scotus               avg=1.000  n=1\n\n  Per-criterion breakdown:\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0040",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "build_golden_dataset",
+      "label": "RAGAS",
+      "results": [
+        {
+          "scores": [
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.212,
+              "passed": true
+            },
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.5,
+              "passed": true
+            },
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.982288804497895,
+              "passed": false
+            }
+          ],
+          "overall_score": 0.0005,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "treasury_reg"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.5,
+              "passed": true
+            }
+          ],
+          "overall_score": 0.0005,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "tax_court"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "faithfulness",
+              "score": 1.0,
+              "passed": false
+            },
+            {
+              "criterion": "faithfulness",
+              "score": 0.0625,
+              "passed": true
+            }
+          ],
+          "overall_score": 0.0625,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "appellate"
+          }
+        },
+        {
+          "scores": [],
+          "overall_score": 0.33366241067284275,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "irc"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.5,
+              "passed": true
+            },
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.343,
+              "passed": true
+            }
+          ],
+          "overall_score": 0.0005,
+          "overall_passed": true,
+          "metadata": {}
+        }
+      ]
+    },
+    "expected": "\nRAGAS Summary:\n  Cases evaluated  : 5\n  Passed           : 3/5\n  Avg overall score: 0.080\n\n  Per-source breakdown:\n    appellate            avg=0.062  n=1\n    irc                  avg=0.334  n=1\n    tax_court            avg=0.001  n=1\n    treasury_reg         avg=0.001  n=1\n    unknown              avg=0.001  n=1\n\n  Per-criterion breakdown:\n    answer_relevancy               avg=0.507\n    TaxAccuracy                    avg=0.500\n    faithfulness                   avg=0.531\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0041",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "build_golden_dataset",
+      "label": "DeepEval",
+      "results": [
+        {
+          "scores": [
+            {
+              "criterion": "\r",
+              "score": 0.0625,
+              "passed": false
+            }
+          ],
+          "overall_score": 1.0,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "scotus"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "faithfulness",
+              "score": 1.0,
+              "passed": true
+            },
+            {
+              "criterion": "'",
+              "score": 0.2533332482653251,
+              "passed": false
+            }
+          ],
+          "overall_score": 0.0005,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "\\"
+          }
+        },
+        {
+          "scores": [],
+          "overall_score": 0.0625,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "scotus"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "\u1e9eCgC~\u3176\u070a",
+              "score": 1.0,
+              "passed": true
+            },
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.5,
+              "passed": true
+            },
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.5,
+              "passed": false
+            }
+          ],
+          "overall_score": 0.0005,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "tax_court"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "|!\ud34e\u2006\u200a\u2005\udba0\udf5f",
+              "score": 0.5,
+              "passed": false
+            }
+          ],
+          "overall_score": 0.0625,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "fed_claims"
+          }
+        }
+      ]
+    },
+    "expected": "\nDeepEval Summary:\n  Cases evaluated  : 5\n  Passed           : 2/5\n  Avg overall score: 0.225\n\n  Per-source breakdown:\n    \\                    avg=0.001  n=1\n    fed_claims           avg=0.062  n=1\n    scotus               avg=0.531  n=2\n    tax_court            avg=0.001  n=1\n\n  Per-criterion breakdown:\n    \r                              avg=0.062\n    faithfulness                   avg=1.000\n    '                              avg=0.253\n    \u1e9eCgC~\u3176\u070a                        avg=1.000\n    answer_relevancy               avg=0.500\n    |!\ud34e\u2006\u200a\u2005\udba0\udf5f                        avg=0.500\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0042",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "generate_eval_dataset",
+      "label": "DeepEval",
+      "results": [
+        {
+          "scores": [],
+          "overall_score": 0.0005,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "fed_claims"
+          }
+        }
+      ]
+    },
+    "expected": "\nDeepEval Summary:\n  Cases evaluated : 1\n  Passed          : 0/1\n  Avg overall score: 0.001\n\n  Per-source breakdown:\n    fed_claims           avg=0.001  n=1\n\n  Per-criterion breakdown:\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0043",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "generate_eval_dataset",
+      "label": "RAGAS",
+      "results": [
+        {
+          "scores": [
+            {
+              "criterion": "faithfulness",
+              "score": 0.5,
+              "passed": false
+            },
+            {
+              "criterion": "faithfulness",
+              "score": 0.0625,
+              "passed": true
+            }
+          ],
+          "overall_score": 0.27716405466475236,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "appellate"
+          }
+        },
+        {
+          "scores": [],
+          "overall_score": 0.4266289213208454,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "treasury_reg"
+          }
+        },
+        {
+          "scores": [],
+          "overall_score": 0.5688225940564132,
+          "overall_passed": false,
+          "metadata": {}
+        }
+      ]
+    },
+    "expected": "\nRAGAS Summary:\n  Cases evaluated : 3\n  Passed          : 1/3\n  Avg overall score: 0.424\n\n  Per-source breakdown:\n    appellate            avg=0.277  n=1\n    treasury_reg         avg=0.427  n=1\n    unknown              avg=0.569  n=1\n\n  Per-criterion breakdown:\n    faithfulness                   avg=0.281\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0044",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "generate_eval_dataset",
+      "label": "DeepEval",
+      "results": []
+    },
+    "expected": "\nDeepEval: no results.\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0045",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "build_golden_dataset",
+      "label": "RAGAS",
+      "results": [
+        {
+          "scores": [
+            {
+              "criterion": "faithfulness",
+              "score": 0.5,
+              "passed": false
+            },
+            {
+              "criterion": "faithfulness",
+              "score": 0.5,
+              "passed": true
+            },
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.817,
+              "passed": true
+            }
+          ],
+          "overall_score": 0.0625,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "tax_court"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "faithfulness",
+              "score": 0.632,
+              "passed": false
+            }
+          ],
+          "overall_score": 0.0005,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "fed_claims"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.5268776631300812,
+              "passed": true
+            },
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.0625,
+              "passed": true
+            }
+          ],
+          "overall_score": null,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "fed_claims"
+          }
+        }
+      ]
+    },
+    "expected": "\nRAGAS Summary:\n  Cases evaluated  : 3\n  Passed           : 0/3\n  Avg overall score: 0.021\n\n  Per-source breakdown:\n    fed_claims           avg=0.000  n=2\n    tax_court            avg=0.062  n=1\n\n  Per-criterion breakdown:\n    faithfulness                   avg=0.544\n    answer_relevancy               avg=0.469\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0046",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "build_golden_dataset",
+      "label": "RAGAS",
+      "results": [
+        {
+          "scores": [
+            {
+              "criterion": "faithfulness",
+              "score": 0.41499553682670587,
+              "passed": true
+            },
+            {
+              "criterion": "\u4d79\u2042r\ud848\udeebG",
+              "score": 0.1,
+              "passed": false
+            },
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.08,
+              "passed": true
+            }
+          ],
+          "overall_score": 0.0005,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "\uf2b7\u00a0\u00df"
+          }
+        },
+        {
+          "scores": [],
+          "overall_score": 0.4278013502258253,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "appellate"
+          }
+        },
+        {
+          "scores": [],
+          "overall_score": 1.0,
+          "overall_passed": true,
+          "metadata": {}
+        },
+        {
+          "scores": [
+            {
+              "criterion": "faithfulness",
+              "score": 0.5,
+              "passed": false
+            }
+          ],
+          "overall_score": 0.6896971537264318,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "=jI"
+          }
+        },
+        {
+          "scores": [],
+          "overall_score": 0.0625,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "fed_claims"
+          }
+        }
+      ]
+    },
+    "expected": "\nRAGAS Summary:\n  Cases evaluated  : 5\n  Passed           : 3/5\n  Avg overall score: 0.436\n\n  Per-source breakdown:\n    =jI                  avg=0.690  n=1\n    appellate            avg=0.428  n=1\n    fed_claims           avg=0.062  n=1\n    unknown              avg=1.000  n=1\n    \uf2b7\u00a0\u00df                  avg=0.001  n=1\n\n  Per-criterion breakdown:\n    faithfulness                   avg=0.457\n    \u4d79\u2042r\ud848\udeebG                          avg=0.100\n    TaxAccuracy                    avg=0.080\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0047",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "generate_eval_dataset",
+      "label": "DeepEval",
+      "results": []
+    },
+    "expected": "\nDeepEval: no results.\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0048",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "build_golden_dataset",
+      "label": "DeepEval",
+      "results": [
+        {
+          "scores": [
+            {
+              "criterion": "faithfulness",
+              "score": 0.5,
+              "passed": true
+            },
+            {
+              "criterion": "answer_relevancy",
+              "score": 1.0,
+              "passed": true
+            },
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.5,
+              "passed": false
+            }
+          ],
+          "overall_score": null,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "scotus"
+          }
+        }
+      ]
+    },
+    "expected": "\nDeepEval Summary:\n  Cases evaluated  : 1\n  Passed           : 1/1\n  Avg overall score: 0.000\n\n  Per-source breakdown:\n    scotus               avg=0.000  n=1\n\n  Per-criterion breakdown:\n    faithfulness                   avg=0.500\n    answer_relevancy               avg=1.000\n    TaxAccuracy                    avg=0.500\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0049",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "build_golden_dataset",
+      "label": "RAGAS",
+      "results": [
+        {
+          "scores": [
+            {
+              "criterion": "\u202f=\u001c\udbe6\udd99\f",
+              "score": 0.0625,
+              "passed": false
+            }
+          ],
+          "overall_score": null,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "treaty"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "TaxAccuracy",
+              "score": 1.0,
+              "passed": true
+            }
+          ],
+          "overall_score": null,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "treasury_reg"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "p\ub31a\u3000\uab70\ue2ca\ue231\u200b",
+              "score": 0.602,
+              "passed": true
+            }
+          ],
+          "overall_score": 0.0625,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "irc"
+          }
+        }
+      ]
+    },
+    "expected": "\nRAGAS Summary:\n  Cases evaluated  : 3\n  Passed           : 1/3\n  Avg overall score: 0.021\n\n  Per-source breakdown:\n    irc                  avg=0.062  n=1\n    treasury_reg         avg=0.000  n=1\n    treaty               avg=0.000  n=1\n\n  Per-criterion breakdown:\n    \u202f=\u001c\udbe6\udd99\f                          avg=0.062\n    TaxAccuracy                    avg=1.000\n    p\ub31a\u3000\uab70\ue2ca\ue231\u200b                        avg=0.602\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0050",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "generate_eval_dataset",
+      "label": "RAGAS",
+      "results": [
+        {
+          "scores": [
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.0625,
+              "passed": false
+            },
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.0625,
+              "passed": true
+            },
+            {
+              "criterion": "<\u9493\ua067\u3000",
+              "score": 0.607,
+              "passed": true
+            }
+          ],
+          "overall_score": 0.3876350040171479,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "fed_claims"
+          }
+        }
+      ]
+    },
+    "expected": "\nRAGAS Summary:\n  Cases evaluated : 1\n  Passed          : 1/1\n  Avg overall score: 0.388\n\n  Per-source breakdown:\n    fed_claims           avg=0.388  n=1\n\n  Per-criterion breakdown:\n    TaxAccuracy                    avg=0.062\n    <\u9493\ua067\u3000                           avg=0.607\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0051",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "build_golden_dataset",
+      "label": "RAGAS",
+      "results": [
+        {
+          "scores": [
+            {
+              "criterion": "faithfulness",
+              "score": 0.407,
+              "passed": false
+            },
+            {
+              "criterion": ")",
+              "score": 0.391,
+              "passed": true
+            },
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.3249852571671946,
+              "passed": false
+            }
+          ],
+          "overall_score": 1.0,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "tax_court"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "\u9eec\uf729\uab70",
+              "score": 1.0,
+              "passed": false
+            },
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.939,
+              "passed": true
+            }
+          ],
+          "overall_score": 0.0005,
+          "overall_passed": true,
+          "metadata": {}
+        },
+        {
+          "scores": [
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.995,
+              "passed": false
+            },
+            {
+              "criterion": "answer_relevancy",
+              "score": 1.0,
+              "passed": true
+            },
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.141,
+              "passed": false
+            }
+          ],
+          "overall_score": 1.0,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "tax_court"
+          }
+        },
+        {
+          "scores": [],
+          "overall_score": 1.0,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "treasury_reg"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.11418552516594116,
+              "passed": false
+            },
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.0625,
+              "passed": true
+            },
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.0625,
+              "passed": false
+            }
+          ],
+          "overall_score": 0.0005,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "irc"
+          }
+        }
+      ]
+    },
+    "expected": "\nRAGAS Summary:\n  Cases evaluated  : 5\n  Passed           : 3/5\n  Avg overall score: 0.600\n\n  Per-source breakdown:\n    irc                  avg=0.001  n=1\n    tax_court            avg=1.000  n=2\n    treasury_reg         avg=1.000  n=1\n    unknown              avg=0.001  n=1\n\n  Per-criterion breakdown:\n    faithfulness                   avg=0.407\n    )                              avg=0.391\n    answer_relevancy               avg=0.382\n    \u9eec\uf729\uab70                            avg=1.000\n    TaxAccuracy                    avg=0.528\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0052",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "build_golden_dataset",
+      "label": "DeepEval",
+      "results": []
+    },
+    "expected": "\nDeepEval: no results.\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0053",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "build_golden_dataset",
+      "label": "RAGAS",
+      "results": [
+        {
+          "scores": [],
+          "overall_score": 0.08597706466116173,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": ""
+          }
+        }
+      ]
+    },
+    "expected": "\nRAGAS Summary:\n  Cases evaluated  : 1\n  Passed           : 1/1\n  Avg overall score: 0.086\n\n  Per-source breakdown:\n                         avg=0.086  n=1\n\n  Per-criterion breakdown:\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0054",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "build_golden_dataset",
+      "label": "DeepEval",
+      "results": []
+    },
+    "expected": "\nDeepEval: no results.\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0055",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "build_golden_dataset",
+      "label": "RAGAS",
+      "results": [
+        {
+          "scores": [],
+          "overall_score": 1.0,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "appellate"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "\udb40\udc01\uc788\u00a0[Zl!h",
+              "score": 0.0625,
+              "passed": false
+            },
+            {
+              "criterion": "\u007f_,v",
+              "score": 0.0625,
+              "passed": false
+            }
+          ],
+          "overall_score": 0.0625,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "treaty"
+          }
+        }
+      ]
+    },
+    "expected": "\nRAGAS Summary:\n  Cases evaluated  : 2\n  Passed           : 2/2\n  Avg overall score: 0.531\n\n  Per-source breakdown:\n    appellate            avg=1.000  n=1\n    treaty               avg=0.062  n=1\n\n  Per-criterion breakdown:\n    \udb40\udc01\uc788\u00a0[Zl!h                       avg=0.062\n    \u007f_,v                           avg=0.062\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0056",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "generate_eval_dataset",
+      "label": "DeepEval",
+      "results": [
+        {
+          "scores": [
+            {
+              "criterion": "faithfulness",
+              "score": 0.098,
+              "passed": false
+            },
+            {
+              "criterion": "p\u007fE",
+              "score": 0.0625,
+              "passed": false
+            }
+          ],
+          "overall_score": null,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "treaty"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "faithfulness",
+              "score": 0.414,
+              "passed": true
+            }
+          ],
+          "overall_score": 0.2813362244124641,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "fed_claims"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.6878563636762812,
+              "passed": true
+            }
+          ],
+          "overall_score": 0.0005,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "appellate"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "\u4b5e\udbe5\udc78#\u202f\u5554",
+              "score": 1.0,
+              "passed": false
+            },
+            {
+              "criterion": "answer_relevancy",
+              "score": 1.0,
+              "passed": false
+            },
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.5,
+              "passed": true
+            }
+          ],
+          "overall_score": 0.0005,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "appellate"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "\udbae\udf363r\u0149:\f\ud878\udc6e\u6134",
+              "score": 0.0625,
+              "passed": false
+            },
+            {
+              "criterion": "y\u5073j6\u03a3\u202f\u4fa4",
+              "score": 0.0625,
+              "passed": true
+            },
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.5,
+              "passed": true
+            }
+          ],
+          "overall_score": null,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "irc"
+          }
+        },
+        {
+          "scores": [],
+          "overall_score": 0.0005,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "fed_claims"
+          }
+        }
+      ]
+    },
+    "expected": "\nDeepEval Summary:\n  Cases evaluated : 6\n  Passed          : 2/6\n  Avg overall score: 0.047\n\n  Per-source breakdown:\n    appellate            avg=0.001  n=2\n    fed_claims           avg=0.141  n=2\n    irc                  avg=0.000  n=1\n    treaty               avg=0.000  n=1\n\n  Per-criterion breakdown:\n    faithfulness                   avg=0.256\n    p\u007fE                            avg=0.062\n    answer_relevancy               avg=0.729\n    \u4b5e\udbe5\udc78#\u202f\u5554                          avg=1.000\n    TaxAccuracy                    avg=0.500\n    \udbae\udf363r\u0149:\f\ud878\udc6e\u6134                       avg=0.062\n    y\u5073j6\u03a3\u202f\u4fa4                        avg=0.062\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0057",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "build_golden_dataset",
+      "label": "RAGAS",
+      "results": [
+        {
+          "scores": [
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.0625,
+              "passed": false
+            },
+            {
+              "criterion": "TaxAccuracy",
+              "score": 1.0,
+              "passed": false
+            },
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.0625,
+              "passed": false
+            }
+          ],
+          "overall_score": 0.0005,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "treasury_reg"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.399861546900787,
+              "passed": true
+            },
+            {
+              "criterion": "faithfulness",
+              "score": 0.9411621266501567,
+              "passed": false
+            }
+          ],
+          "overall_score": 0.0005,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "treaty"
+          }
+        },
+        {
+          "scores": [],
+          "overall_score": 0.0625,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "tax_court"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.0625,
+              "passed": true
+            },
+            {
+              "criterion": "\u001f\ud86f\udf47\ud859\udc94\uf936,",
+              "score": 0.5,
+              "passed": true
+            }
+          ],
+          "overall_score": 0.11197722336555427,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "treasury_reg"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "faithfulness",
+              "score": 0.0625,
+              "passed": false
+            },
+            {
+              "criterion": "faithfulness",
+              "score": 0.23,
+              "passed": false
+            }
+          ],
+          "overall_score": null,
+          "overall_passed": false,
+          "metadata": {}
+        }
+      ]
+    },
+    "expected": "\nRAGAS Summary:\n  Cases evaluated  : 5\n  Passed           : 4/5\n  Avg overall score: 0.035\n\n  Per-source breakdown:\n    tax_court            avg=0.062  n=1\n    treasury_reg         avg=0.056  n=2\n    treaty               avg=0.001  n=1\n    unknown              avg=0.000  n=1\n\n  Per-criterion breakdown:\n    answer_relevancy               avg=0.175\n    TaxAccuracy                    avg=0.531\n    faithfulness                   avg=0.411\n    \u001f\ud86f\udf47\ud859\udc94\uf936,                          avg=0.500\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0058",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "generate_eval_dataset",
+      "label": "DeepEval",
+      "results": []
+    },
+    "expected": "\nDeepEval: no results.\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0059",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "generate_eval_dataset",
+      "label": "DeepEval",
+      "results": [
+        {
+          "scores": [
+            {
+              "criterion": "faithfulness",
+              "score": 0.6350154600704873,
+              "passed": true
+            }
+          ],
+          "overall_score": 0.0625,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "irc"
+          }
+        }
+      ]
+    },
+    "expected": "\nDeepEval Summary:\n  Cases evaluated : 1\n  Passed          : 0/1\n  Avg overall score: 0.062\n\n  Per-source breakdown:\n    irc                  avg=0.062  n=1\n\n  Per-criterion breakdown:\n    faithfulness                   avg=0.635\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0060",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "build_golden_dataset",
+      "label": "DeepEval",
+      "results": [
+        {
+          "scores": [
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.869,
+              "passed": true
+            },
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.5,
+              "passed": true
+            },
+            {
+              "criterion": "faithfulness",
+              "score": 0.0625,
+              "passed": true
+            }
+          ],
+          "overall_score": 0.0625,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "appellate"
+          }
+        },
+        {
+          "scores": [],
+          "overall_score": 1.0,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "fed_claims"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "faithfulness",
+              "score": 1.0,
+              "passed": false
+            },
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.499,
+              "passed": false
+            },
+            {
+              "criterion": "I\u00a06\udbdd\udedc\u13a0\ud84b\ude19d\u202f",
+              "score": 0.39497974230469,
+              "passed": true
+            }
+          ],
+          "overall_score": 0.036943085019423894,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "irc"
+          }
+        },
+        {
+          "scores": [],
+          "overall_score": 0.0005,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "appellate"
+          }
+        }
+      ]
+    },
+    "expected": "\nDeepEval Summary:\n  Cases evaluated  : 4\n  Passed           : 1/4\n  Avg overall score: 0.275\n\n  Per-source breakdown:\n    appellate            avg=0.032  n=2\n    fed_claims           avg=1.000  n=1\n    irc                  avg=0.037  n=1\n\n  Per-criterion breakdown:\n    answer_relevancy               avg=0.684\n    faithfulness                   avg=0.531\n    TaxAccuracy                    avg=0.499\n    I\u00a06\udbdd\udedc\u13a0\ud84b\ude19d\u202f                       avg=0.395\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0061",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "build_golden_dataset",
+      "label": "DeepEval",
+      "results": [
+        {
+          "scores": [
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.5,
+              "passed": true
+            },
+            {
+              "criterion": "\u1680\u200ab.\u535eJ",
+              "score": 0.5,
+              "passed": true
+            }
+          ],
+          "overall_score": 0.0625,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "treaty"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.5640082469702973,
+              "passed": false
+            }
+          ],
+          "overall_score": null,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "treasury_reg"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "faithfulness",
+              "score": 0.0625,
+              "passed": true
+            },
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.256,
+              "passed": false
+            },
+            {
+              "criterion": "faithfulness",
+              "score": 0.5,
+              "passed": true
+            }
+          ],
+          "overall_score": 1.0,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "irc"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "TaxAccuracy",
+              "score": 1.0,
+              "passed": false
+            },
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.5,
+              "passed": true
+            },
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.3029613761436054,
+              "passed": true
+            }
+          ],
+          "overall_score": 0.0005,
+          "overall_passed": false,
+          "metadata": {}
+        }
+      ]
+    },
+    "expected": "\nDeepEval Summary:\n  Cases evaluated  : 4\n  Passed           : 2/4\n  Avg overall score: 0.266\n\n  Per-source breakdown:\n    irc                  avg=1.000  n=1\n    treasury_reg         avg=0.000  n=1\n    treaty               avg=0.062  n=1\n    unknown              avg=0.001  n=1\n\n  Per-criterion breakdown:\n    answer_relevancy               avg=0.406\n    \u1680\u200ab.\u535eJ                         avg=0.500\n    faithfulness                   avg=0.281\n    TaxAccuracy                    avg=0.750\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0062",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "generate_eval_dataset",
+      "label": "RAGAS",
+      "results": [
+        {
+          "scores": [],
+          "overall_score": 0.6782298855034695,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "appellate"
+          }
+        }
+      ]
+    },
+    "expected": "\nRAGAS Summary:\n  Cases evaluated : 1\n  Passed          : 0/1\n  Avg overall score: 0.678\n\n  Per-source breakdown:\n    appellate            avg=0.678  n=1\n\n  Per-criterion breakdown:\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0063",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "generate_eval_dataset",
+      "label": "DeepEval",
+      "results": [
+        {
+          "scores": [],
+          "overall_score": 0.0005,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "fed_claims"
+          }
+        }
+      ]
+    },
+    "expected": "\nDeepEval Summary:\n  Cases evaluated : 1\n  Passed          : 1/1\n  Avg overall score: 0.001\n\n  Per-source breakdown:\n    fed_claims           avg=0.001  n=1\n\n  Per-criterion breakdown:\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0064",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "generate_eval_dataset",
+      "label": "DeepEval",
+      "results": [
+        {
+          "scores": [
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.951,
+              "passed": false
+            },
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.0625,
+              "passed": false
+            }
+          ],
+          "overall_score": 1.0,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "scotus"
+          }
+        },
+        {
+          "scores": [],
+          "overall_score": 0.3256545419840915,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "appellate"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.587,
+              "passed": true
+            }
+          ],
+          "overall_score": 0.0625,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "tax_court"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.19318103676470522,
+              "passed": false
+            },
+            {
+              "criterion": "TaxAccuracy",
+              "score": 1.0,
+              "passed": false
+            },
+            {
+              "criterion": "faithfulness",
+              "score": 0.369,
+              "passed": false
+            }
+          ],
+          "overall_score": 0.0625,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "appellate"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.2665680834919588,
+              "passed": true
+            }
+          ],
+          "overall_score": 0.0625,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "irc"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "\u5842'\u3fff\uaf31s",
+              "score": 0.006,
+              "passed": false
+            }
+          ],
+          "overall_score": 1.0,
+          "overall_passed": true,
+          "metadata": {}
+        }
+      ]
+    },
+    "expected": "\nDeepEval Summary:\n  Cases evaluated : 6\n  Passed          : 1/6\n  Avg overall score: 0.419\n\n  Per-source breakdown:\n    appellate            avg=0.194  n=2\n    irc                  avg=0.062  n=1\n    scotus               avg=1.000  n=1\n    tax_court            avg=0.062  n=1\n    unknown              avg=1.000  n=1\n\n  Per-criterion breakdown:\n    TaxAccuracy                    avg=0.715\n    answer_relevancy               avg=0.305\n    faithfulness                   avg=0.369\n    \u5842'\u3fff\uaf31s                          avg=0.006\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0065",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "build_golden_dataset",
+      "label": "DeepEval",
+      "results": [
+        {
+          "scores": [
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.24151883137372088,
+              "passed": false
+            },
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.0625,
+              "passed": true
+            }
+          ],
+          "overall_score": 1.0,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "treaty"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "answer_relevancy",
+              "score": 1.0,
+              "passed": true
+            }
+          ],
+          "overall_score": 0.0625,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "treaty"
+          }
+        },
+        {
+          "scores": [],
+          "overall_score": 0.6845908937760462,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "tax_court"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "answer_relevancy",
+              "score": 1.0,
+              "passed": false
+            },
+            {
+              "criterion": "faithfulness",
+              "score": 0.1488849355396361,
+              "passed": true
+            },
+            {
+              "criterion": "faithfulness",
+              "score": 0.0625,
+              "passed": true
+            }
+          ],
+          "overall_score": 1.0,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "\udb8e\udfedv\u0667\u0130"
+          }
+        }
+      ]
+    },
+    "expected": "\nDeepEval Summary:\n  Cases evaluated  : 4\n  Passed           : 1/4\n  Avg overall score: 0.687\n\n  Per-source breakdown:\n    tax_court            avg=0.685  n=1\n    treaty               avg=0.531  n=2\n    \udb8e\udfedv\u0667\u0130                 avg=1.000  n=1\n\n  Per-criterion breakdown:\n    answer_relevancy               avg=0.576\n    faithfulness                   avg=0.106\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0066",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "build_golden_dataset",
+      "label": "DeepEval",
+      "results": [
+        {
+          "scores": [
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.9235135497764989,
+              "passed": true
+            },
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.5,
+              "passed": false
+            }
+          ],
+          "overall_score": 0.0005,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "appellate"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "faithfulness",
+              "score": 0.5964798855881889,
+              "passed": true
+            },
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.0625,
+              "passed": true
+            }
+          ],
+          "overall_score": 0.0005,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "fed_claims"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.875,
+              "passed": true
+            }
+          ],
+          "overall_score": 0.0625,
+          "overall_passed": true,
+          "metadata": {}
+        },
+        {
+          "scores": [
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.0625,
+              "passed": true
+            },
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.009,
+              "passed": false
+            }
+          ],
+          "overall_score": 0.0005,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "appellate"
+          }
+        }
+      ]
+    },
+    "expected": "\nDeepEval Summary:\n  Cases evaluated  : 4\n  Passed           : 1/4\n  Avg overall score: 0.016\n\n  Per-source breakdown:\n    appellate            avg=0.001  n=2\n    fed_claims           avg=0.001  n=1\n    unknown              avg=0.062  n=1\n\n  Per-criterion breakdown:\n    answer_relevancy               avg=0.478\n    faithfulness                   avg=0.596\n    TaxAccuracy                    avg=0.333\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0067",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "build_golden_dataset",
+      "label": "DeepEval",
+      "results": [
+        {
+          "scores": [],
+          "overall_score": 0.29503709546885015,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "appellate"
+          }
+        }
+      ]
+    },
+    "expected": "\nDeepEval Summary:\n  Cases evaluated  : 1\n  Passed           : 0/1\n  Avg overall score: 0.295\n\n  Per-source breakdown:\n    appellate            avg=0.295  n=1\n\n  Per-criterion breakdown:\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0068",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "generate_eval_dataset",
+      "label": "DeepEval",
+      "results": [
+        {
+          "scores": [],
+          "overall_score": null,
+          "overall_passed": true,
+          "metadata": {}
+        },
+        {
+          "scores": [
+            {
+              "criterion": "faithfulness",
+              "score": 1.0,
+              "passed": true
+            }
+          ],
+          "overall_score": 0.0005,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "appellate"
+          }
+        },
+        {
+          "scores": [],
+          "overall_score": null,
+          "overall_passed": true,
+          "metadata": {}
+        }
+      ]
+    },
+    "expected": "\nDeepEval Summary:\n  Cases evaluated : 3\n  Passed          : 3/3\n  Avg overall score: 0.000\n\n  Per-source breakdown:\n    appellate            avg=0.001  n=1\n    unknown              avg=0.000  n=2\n\n  Per-criterion breakdown:\n    faithfulness                   avg=1.000\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0069",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "generate_eval_dataset",
+      "label": "DeepEval",
+      "results": [
+        {
+          "scores": [
+            {
+              "criterion": "faithfulness",
+              "score": 0.44297262175039354,
+              "passed": true
+            }
+          ],
+          "overall_score": 0.3840324516282947,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "tax_court"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "\ucd2f\udb84\udc55\"\u0d3a[",
+              "score": 0.29160026377435067,
+              "passed": true
+            },
+            {
+              "criterion": "\u2006",
+              "score": 1.0,
+              "passed": true
+            },
+            {
+              "criterion": "faithfulness",
+              "score": 0.5,
+              "passed": true
+            }
+          ],
+          "overall_score": 0.0005,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "treasury_reg"
+          }
+        }
+      ]
+    },
+    "expected": "\nDeepEval Summary:\n  Cases evaluated : 2\n  Passed          : 0/2\n  Avg overall score: 0.192\n\n  Per-source breakdown:\n    tax_court            avg=0.384  n=1\n    treasury_reg         avg=0.001  n=1\n\n  Per-criterion breakdown:\n    faithfulness                   avg=0.471\n    \ucd2f\udb84\udc55\"\u0d3a[                          avg=0.292\n    \u2006                              avg=1.000\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0070",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "build_golden_dataset",
+      "label": "RAGAS",
+      "results": [
+        {
+          "scores": [
+            {
+              "criterion": "faithfulness",
+              "score": 0.235,
+              "passed": true
+            },
+            {
+              "criterion": "answer_relevancy",
+              "score": 1.0,
+              "passed": true
+            }
+          ],
+          "overall_score": 0.5595463023821156,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "treasury_reg"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.1365614755965021,
+              "passed": false
+            },
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.5,
+              "passed": false
+            }
+          ],
+          "overall_score": 1.0,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "fed_claims"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.46721240628380556,
+              "passed": true
+            },
+            {
+              "criterion": "faithfulness",
+              "score": 0.277,
+              "passed": true
+            }
+          ],
+          "overall_score": 0.0625,
+          "overall_passed": false,
+          "metadata": {}
+        }
+      ]
+    },
+    "expected": "\nRAGAS Summary:\n  Cases evaluated  : 3\n  Passed           : 0/3\n  Avg overall score: 0.541\n\n  Per-source breakdown:\n    fed_claims           avg=1.000  n=1\n    treasury_reg         avg=0.560  n=1\n    unknown              avg=0.062  n=1\n\n  Per-criterion breakdown:\n    faithfulness                   avg=0.256\n    answer_relevancy               avg=0.656\n    TaxAccuracy                    avg=0.137\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0071",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "build_golden_dataset",
+      "label": "DeepEval",
+      "results": [
+        {
+          "scores": [
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.5,
+              "passed": true
+            },
+            {
+              "criterion": "answer_relevancy",
+              "score": 1.0,
+              "passed": false
+            },
+            {
+              "criterion": "faithfulness",
+              "score": 0.19222111334197733,
+              "passed": true
+            }
+          ],
+          "overall_score": 0.0005,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "treaty"
+          }
+        }
+      ]
+    },
+    "expected": "\nDeepEval Summary:\n  Cases evaluated  : 1\n  Passed           : 1/1\n  Avg overall score: 0.001\n\n  Per-source breakdown:\n    treaty               avg=0.001  n=1\n\n  Per-criterion breakdown:\n    answer_relevancy               avg=0.750\n    faithfulness                   avg=0.192\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0072",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "build_golden_dataset",
+      "label": "DeepEval",
+      "results": [
+        {
+          "scores": [
+            {
+              "criterion": "\ud835\udd18\u0299l\ua72bt\udba3\udf12N\udbef\udf40",
+              "score": 0.573312268776893,
+              "passed": false
+            }
+          ],
+          "overall_score": 0.0005,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "scotus"
+          }
+        },
+        {
+          "scores": [],
+          "overall_score": 0.0005,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "treaty"
+          }
+        },
+        {
+          "scores": [],
+          "overall_score": 0.0005,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "treaty"
+          }
+        }
+      ]
+    },
+    "expected": "\nDeepEval Summary:\n  Cases evaluated  : 3\n  Passed           : 1/3\n  Avg overall score: 0.001\n\n  Per-source breakdown:\n    scotus               avg=0.001  n=1\n    treaty               avg=0.001  n=2\n\n  Per-criterion breakdown:\n    \ud835\udd18\u0299l\ua72bt\udba3\udf12N\udbef\udf40                       avg=0.573\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0073",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "build_golden_dataset",
+      "label": "RAGAS",
+      "results": [
+        {
+          "scores": [
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.0625,
+              "passed": true
+            },
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.242,
+              "passed": true
+            }
+          ],
+          "overall_score": 0.0625,
+          "overall_passed": false,
+          "metadata": {}
+        },
+        {
+          "scores": [
+            {
+              "criterion": "\u202f1\ue244\u0130<\\]",
+              "score": 0.5593246597474412,
+              "passed": true
+            },
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.288,
+              "passed": true
+            },
+            {
+              "criterion": "\u0378\u18d3\u3000 \u0000\u170b\t\f",
+              "score": 0.0625,
+              "passed": true
+            }
+          ],
+          "overall_score": 1.0,
+          "overall_passed": true,
+          "metadata": {}
+        }
+      ]
+    },
+    "expected": "\nRAGAS Summary:\n  Cases evaluated  : 2\n  Passed           : 1/2\n  Avg overall score: 0.531\n\n  Per-source breakdown:\n    unknown              avg=0.531  n=2\n\n  Per-criterion breakdown:\n    TaxAccuracy                    avg=0.175\n    answer_relevancy               avg=0.242\n    \u202f1\ue244\u0130<\\]                        avg=0.559\n    \u0378\u18d3\u3000 \u0000\u170b\t\f                       avg=0.062\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0074",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "build_golden_dataset",
+      "label": "RAGAS",
+      "results": [
+        {
+          "scores": [
+            {
+              "criterion": "\ufb01\u6c78\u3392",
+              "score": 0.5,
+              "passed": false
+            }
+          ],
+          "overall_score": 0.2979436212597325,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "fed_claims"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "",
+              "score": 1.0,
+              "passed": true
+            },
+            {
+              "criterion": "\u205f\u001b",
+              "score": 1.0,
+              "passed": false
+            },
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.5,
+              "passed": true
+            }
+          ],
+          "overall_score": 0.0625,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "irc"
+          }
+        }
+      ]
+    },
+    "expected": "\nRAGAS Summary:\n  Cases evaluated  : 2\n  Passed           : 0/2\n  Avg overall score: 0.180\n\n  Per-source breakdown:\n    fed_claims           avg=0.298  n=1\n    irc                  avg=0.062  n=1\n\n  Per-criterion breakdown:\n    \ufb01\u6c78\u3392                            avg=0.500\n                                   avg=1.000\n    \u205f\u001b                             avg=1.000\n    TaxAccuracy                    avg=0.500\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0075",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "build_golden_dataset",
+      "label": "RAGAS",
+      "results": [
+        {
+          "scores": [],
+          "overall_score": 0.025991990291076905,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "fed_claims"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "\ud82f\udc55\ubc29'",
+              "score": 1.0,
+              "passed": false
+            },
+            {
+              "criterion": "faithfulness",
+              "score": 0.0625,
+              "passed": true
+            },
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.5220244033771846,
+              "passed": true
+            }
+          ],
+          "overall_score": 1.0,
+          "overall_passed": false,
+          "metadata": {}
+        },
+        {
+          "scores": [
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.899,
+              "passed": false
+            },
+            {
+              "criterion": "",
+              "score": 0.5,
+              "passed": true
+            },
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.0625,
+              "passed": false
+            }
+          ],
+          "overall_score": 1.0,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "fed_claims"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "TaxAccuracy",
+              "score": 1.0,
+              "passed": true
+            },
+            {
+              "criterion": "\ud83d\ude00^[\ud854\ude3e\u0007c\u2006G",
+              "score": 0.11284164075909142,
+              "passed": false
+            },
+            {
+              "criterion": "\u6921\u00ad",
+              "score": 0.808,
+              "passed": true
+            }
+          ],
+          "overall_score": null,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "irc"
+          }
+        }
+      ]
+    },
+    "expected": "\nRAGAS Summary:\n  Cases evaluated  : 4\n  Passed           : 1/4\n  Avg overall score: 0.506\n\n  Per-source breakdown:\n    fed_claims           avg=0.513  n=2\n    irc                  avg=0.000  n=1\n    unknown              avg=1.000  n=1\n\n  Per-criterion breakdown:\n    \ud82f\udc55\ubc29'                            avg=1.000\n    faithfulness                   avg=0.062\n    TaxAccuracy                    avg=0.761\n    answer_relevancy               avg=0.481\n                                   avg=0.500\n    \ud83d\ude00^[\ud854\ude3e\u0007c\u2006G                       avg=0.113\n    \u6921\u00ad                             avg=0.808\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0076",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "build_golden_dataset",
+      "label": "DeepEval",
+      "results": [
+        {
+          "scores": [
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.5,
+              "passed": false
+            },
+            {
+              "criterion": "faithfulness",
+              "score": 1.0,
+              "passed": true
+            }
+          ],
+          "overall_score": 0.0005,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "tax_court"
+          }
+        }
+      ]
+    },
+    "expected": "\nDeepEval Summary:\n  Cases evaluated  : 1\n  Passed           : 0/1\n  Avg overall score: 0.001\n\n  Per-source breakdown:\n    tax_court            avg=0.001  n=1\n\n  Per-criterion breakdown:\n    answer_relevancy               avg=0.500\n    faithfulness                   avg=1.000\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0077",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "build_golden_dataset",
+      "label": "RAGAS",
+      "results": [
+        {
+          "scores": [
+            {
+              "criterion": "faithfulness",
+              "score": 0.5,
+              "passed": true
+            },
+            {
+              "criterion": "answer_relevancy",
+              "score": 1.0,
+              "passed": false
+            }
+          ],
+          "overall_score": 0.1709461472383087,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "appellate"
+          }
+        },
+        {
+          "scores": [],
+          "overall_score": 0.3413978358184959,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "treasury_reg"
+          }
+        }
+      ]
+    },
+    "expected": "\nRAGAS Summary:\n  Cases evaluated  : 2\n  Passed           : 2/2\n  Avg overall score: 0.256\n\n  Per-source breakdown:\n    appellate            avg=0.171  n=1\n    treasury_reg         avg=0.341  n=1\n\n  Per-criterion breakdown:\n    faithfulness                   avg=0.500\n    answer_relevancy               avg=1.000\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0078",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "generate_eval_dataset",
+      "label": "RAGAS",
+      "results": [
+        {
+          "scores": [],
+          "overall_score": 0.5754325315373837,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "appellate"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "faithfulness",
+              "score": 0.227,
+              "passed": true
+            },
+            {
+              "criterion": "TaxAccuracy",
+              "score": 1.0,
+              "passed": false
+            }
+          ],
+          "overall_score": 0.14259652022071045,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "scotus"
+          }
+        },
+        {
+          "scores": [],
+          "overall_score": 0.0625,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "appellate"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.0625,
+              "passed": true
+            },
+            {
+              "criterion": "faithfulness",
+              "score": 1.0,
+              "passed": true
+            },
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.5,
+              "passed": false
+            }
+          ],
+          "overall_score": 0.0005,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "scotus"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "\u000bBh\u2029g\u001f\uc23f\udb40\udc01",
+              "score": 1.0,
+              "passed": false
+            },
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.358,
+              "passed": true
+            },
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.101,
+              "passed": false
+            }
+          ],
+          "overall_score": 1.0,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "treasury_reg"
+          }
+        }
+      ]
+    },
+    "expected": "\nRAGAS Summary:\n  Cases evaluated : 5\n  Passed          : 2/5\n  Avg overall score: 0.356\n\n  Per-source breakdown:\n    appellate            avg=0.319  n=2\n    scotus               avg=0.072  n=2\n    treasury_reg         avg=1.000  n=1\n\n  Per-criterion breakdown:\n    faithfulness                   avg=0.614\n    TaxAccuracy                    avg=0.474\n    answer_relevancy               avg=0.300\n    \u000bBh\u2029g\u001f\uc23f\udb40\udc01                       avg=1.000\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.print-summary.0079",
+    "area": "eval-scripts",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "module": "build_golden_dataset",
+      "label": "RAGAS",
+      "results": [
+        {
+          "scores": [
+            {
+              "criterion": "\u001d\u200a\ud82f\udc703\u001b\u08fc\u0130",
+              "score": 0.021,
+              "passed": false
+            },
+            {
+              "criterion": "TaxAccuracy",
+              "score": 0.6545525624443876,
+              "passed": false
+            },
+            {
+              "criterion": "v,$\u01498p\udbe8\udc90",
+              "score": 0.869,
+              "passed": false
+            }
+          ],
+          "overall_score": 0.2570288670754536,
+          "overall_passed": false,
+          "metadata": {
+            "source_type": "appellate"
+          }
+        },
+        {
+          "scores": [
+            {
+              "criterion": "\u0130\udb8c\uddb5MF\ud820\uddde\u03c2\u3f47",
+              "score": 0.0625,
+              "passed": false
+            }
+          ],
+          "overall_score": 0.0625,
+          "overall_passed": false,
+          "metadata": {}
+        },
+        {
+          "scores": [
+            {
+              "criterion": "faithfulness",
+              "score": 0.994999736773189,
+              "passed": true
+            },
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.93,
+              "passed": false
+            },
+            {
+              "criterion": "answer_relevancy",
+              "score": 0.0625,
+              "passed": true
+            }
+          ],
+          "overall_score": 0.0005,
+          "overall_passed": true,
+          "metadata": {
+            "source_type": "treaty"
+          }
+        }
+      ]
+    },
+    "expected": "\nRAGAS Summary:\n  Cases evaluated  : 3\n  Passed           : 1/3\n  Avg overall score: 0.107\n\n  Per-source breakdown:\n    appellate            avg=0.257  n=1\n    treaty               avg=0.001  n=1\n    unknown              avg=0.062  n=1\n\n  Per-criterion breakdown:\n    \u001d\u200a\ud82f\udc703\u001b\u08fc\u0130                        avg=0.021\n    TaxAccuracy                    avg=0.655\n    v,$\u01498p\udbe8\udc90                        avg=0.869\n    \u0130\udb8c\uddb5MF\ud820\uddde\u03c2\u3f47                        avg=0.062\n    faithfulness                   avg=0.995\n    answer_relevancy               avg=0.496\n",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  }
+]

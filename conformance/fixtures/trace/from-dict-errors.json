@@ -1,0 +1,4198 @@
+[
+  {
+    "id": "trace.from-dict-errors.0000",
+    "area": "trace",
+    "kind": "roundtrip",
+    "compare": "bytes",
+    "input": {
+      "run_id": "run-68211f6f9d475456736ccaa38eb7e179",
+      "root_agent": "agent \u00fc",
+      "schema_version": 2,
+      "user_query": "",
+      "final_response": "\ud881\udc11\u532eY\u2028\u8234d\ud498\u628e\udbf6\udca3TQ\uf420\u0130\ud80c\udff3C\u1680\u3000\ubf84\u000bK\ud860\udea3E\uca61O\uf7ef\u07cdLF \u8f1f2",
+      "status": "success",
+      "handoff_chain": [
+        "agent \u00fc"
+      ],
+      "created_at": "2223-06-29T17:34:19.076183-12:00",
+      "completed_at": null,
+      "parent_run_id": null,
+      "forked_from_step": null,
+      "edit": null,
+      "steps": [
+        {
+          "turn": 2,
+          "parent_id": null,
+          "agent_stack": [],
+          "input": "FD\r\"\u0149\u3000",
+          "decision": null,
+          "rationale": "\u9f2eq\ud258\u960f\n\u3cce*\uc2c9\u00e9g\uf1a5\u007f\u0149\u2002clB\u6a6c\n\u20289\uf606\u205f",
+          "output": "\r\ufa92k\u2db4\ue5c6\n\ud835\udd18?\u200bs\u001d",
+          "prompt_tokens": 2422,
+          "total_tokens": 3434,
+          "status": "ok",
+          "span_id": "aab980e087396f31",
+          "started_at": "2112-11-08T05:45:33.423162+01:00",
+          "messages_snapshot": null,
+          "data_labels": [
+            "finance"
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "error": "TypeError",
+      "message": "DecisionStep.__init__() missing 3 required positional arguments: 'step_id', 'kind', and 'agent_name'"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict: unknown keys / missing required raise TypeError, bad kind or date ValueError"
+  },
+  {
+    "id": "trace.from-dict-errors.0001",
+    "area": "trace",
+    "kind": "roundtrip",
+    "compare": "bytes",
+    "input": {
+      "run_id": "run-50b313ac1a72d1a6083549351da870d8",
+      "root_agent": "refund-officer",
+      "schema_version": 2,
+      "user_query": "]\udb92\udde4\u90b8\u2029h\uab70}k\u5f2d\udb8e\udea1'&\"\u2004\u0007\u200b\u71a2",
+      "final_response": "",
+      "status": "error",
+      "handoff_chain": [],
+      "created_at": "1991-09-18T08:19:30.409357-05:00",
+      "completed_at": null,
+      "parent_run_id": null,
+      "forked_from_step": null,
+      "edit": null,
+      "steps": [
+        {
+          "step_id": "step-0-",
+          "kind": "routing",
+          "turn": 6,
+          "parent_id": null,
+          "agent_stack": [
+            "refund-officer",
+            "\u7814\u7a76\u54e1"
+          ],
+          "decision": {
+            "tool": "\udb90\udf3e\uad0a",
+            "args": [
+              false,
+              null,
+              5.416406842799292
+            ]
+          },
+          "output": -8793942046.091715,
+          "completion_tokens": 1803,
+          "total_tokens": 4312,
+          "latency_ms": 21631,
+          "status": "error",
+          "error": "\udbdf\ude07\udb94\udddcN\udbc1\udf8d\uf3c6\u9f53P8@\udbe7\udf7aJ\ud835\udd18\"",
+          "span_id": "0dd7445932343b3a",
+          "started_at": "2057-03-06T13:46:23+14:00",
+          "messages_snapshot": null,
+          "data_labels": [
+            "finance",
+            "health"
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "error": "TypeError",
+      "message": "DecisionStep.__init__() missing 1 required positional argument: 'agent_name'"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict: unknown keys / missing required raise TypeError, bad kind or date ValueError"
+  },
+  {
+    "id": "trace.from-dict-errors.0002",
+    "area": "trace",
+    "kind": "roundtrip",
+    "compare": "bytes",
+    "input": {
+      "run_id": "run-8db8f3a9b9bcba1241faf73768425c8e",
+      "root_agent": "agent \u00fc",
+      "schema_version": 2,
+      "user_query": "",
+      "final_response": "/\ua1c5\ud36e\uab70_S\u2029\uac50\u3392l\ud84d\udf3d\udb83\udfd5l\u1e9e\u6b87r$\u001e\u2243\ua8f0r\u91f2\t\u00a0OD\ud86d\udf43~\\>}<\u121c",
+      "status": "partial",
+      "handoff_chain": [
+        "\u7814\u7a76\u54e1"
+      ],
+      "created_at": "2006-04-11T22:15:22.156842",
+      "completed_at": "2218-11-14T19:45:34.684227+00:00",
+      "parent_run_id": "run-8\"",
+      "forked_from_step": "step-1-Gox\"",
+      "edit": {
+        "\u200am\ufcc4": -895
+      },
+      "steps": [
+        {
+          "step_id": "step-0-",
+          "kind": "routing",
+          "agent_name": "fraud-review",
+          "turn": 8,
+          "parent_id": null,
+          "agent_stack": [],
+          "input": [
+            -7.574175003305666e-06,
+            8.57746197229583,
+            "\u00a0\u202f&\ud148@d\ucc8c",
+            false
+          ],
+          "decision": {
+            "tool": "\u2000\uc8f6\ud87a\udf1d\u2897",
+            "args": [
+              2.5e-308,
+              "\u722d\f)\u00c5\udbd2\udf71\u6705\ud854\udf2b\ue88aL\ud879\ude13\u001e\udb9f\udfde"
+            ]
+          },
+          "rationale": "\u82e9",
+          "output": {
+            "\u001e\u0149zw": 146,
+            "\u13a0": 4
+          },
+          "prompt_tokens": 3664,
+          "completion_tokens": 97,
+          "total_tokens": 3761,
+          "latency_ms": 32438,
+          "status": "error",
+          "error": "\ud887\ude4d\u00a0Gl\u000b\ub4ae\ua11a{\u2008\ud877\udc3c\u2003\udbf2\udd33\udbfe\ude6b\udbff\udfffl\ud81c\udee4_V\u200a\ud15d",
+          "span_id": "dac482b1c03680ed",
+          "started_at": "2100-07-18T21:18:41+05:45",
+          "messages_snapshot": null,
+          "data_labels": [
+            "finance",
+            "pii"
+          ]
+        },
+        {
+          "turn": 12,
+          "parent_id": null,
+          "agent_stack": [
+            "fraud-review",
+            "\u7814\u7a76\u54e1",
+            "triage"
+          ],
+          "input": {
+            "G#j\u6534'": [],
+            "\uc063\udba8\ude11\u00e9\u4448\u34ac": true
+          },
+          "decision": null,
+          "rationale": null,
+          "output": [
+            [
+              -7642808566056395,
+              3350185701455646,
+              {
+                "a:": 6.96454609806329e-05,
+                "%\ub196_": -765.9067086981888
+              },
+              5.542860666342265e-06
+            ]
+          ],
+          "prompt_tokens": 266,
+          "completion_tokens": 1300,
+          "total_tokens": 1566,
+          "latency_ms": 38647,
+          "error": "\u001c\ue000\u5acc!\u0378><:\ud83d\ude00\udb9f\udf5d)\udbfa\udf63\u5cfca\u8d88\u7625\u0130\u0149=",
+          "span_id": "86201127c2a4e20b",
+          "started_at": "2004-02-27T11:45:41.970104+01:00",
+          "data_labels": [
+            "pii"
+          ]
+        },
+        {
+          "step_id": "step-2-[\u9aac\u00ad",
+          "kind": "llm_call",
+          "agent_name": "",
+          "turn": 0,
+          "input": {
+            "\u200a\uc1d7": "[\u0149Az:\ud298\u5795\udb8e\udc52",
+            "\r\u7261": {}
+          },
+          "decision": "K~",
+          "rationale": null,
+          "output": true,
+          "completion_tokens": 2157,
+          "total_tokens": 3357,
+          "status": "error",
+          "error": "\u4b21E\ub4ba|\udb90\udcb0\udbea\udda3\ud864\udfef/L\ue000!\u1e9e\u1769\u4e2d\uab70K\u001c",
+          "span_id": null,
+          "started_at": "1978-12-01T07:28:42.983469+05:45",
+          "messages_snapshot": [
+            {
+              "role": "user",
+              "content": "0xN8\u6de3\u08ff]\tCm\u1d1f\u001c&"
+            }
+          ],
+          "data_labels": []
+        }
+      ]
+    },
+    "expected": {
+      "error": "TypeError",
+      "message": "DecisionStep.__init__() missing 3 required positional arguments: 'step_id', 'kind', and 'agent_name'"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict: unknown keys / missing required raise TypeError, bad kind or date ValueError"
+  },
+  {
+    "id": "trace.from-dict-errors.0003",
+    "area": "trace",
+    "kind": "roundtrip",
+    "compare": "bytes",
+    "input": {
+      "run_id": "run-0c4f58c27c531378ce4b3d7aed473e96",
+      "root_agent": "fraud-review",
+      "schema_version": 2,
+      "user_query": "",
+      "final_response": ")9\u2009\u5d73\ud86e\udfff~\u6b9b\ue083_2\udbff\ude52s\u001b\udb94\udd93\u75d8\u481aP\u2101U\u61e84\u8693#\u000b\ud80c\udfdd\ufb01BY[qI\u2029\n",
+      "status": "error",
+      "handoff_chain": [
+        "fraud-review",
+        "triage",
+        "\u7814\u7a76\u54e1"
+      ],
+      "created_at": "1995-09-16T23:56:26.499762+05:45",
+      "completed_at": null,
+      "parent_run_id": "run-\udbd6\uddd2\udbaa\udea5\uf1f0p\ud887\udc8c\ud801\udc00",
+      "forked_from_step": "step-0-;\ud803\udcc1w",
+      "edit": {
+        "\u0085\"": 625995205312414.8
+      },
+      "steps": [
+        {
+          "step_id": "step-0-;\ud803\udcc1w",
+          "kind": "tool",
+          "agent_name": "agent \u00fc",
+          "turn": 2,
+          "parent_id": null,
+          "agent_stack": [
+            "\u7814\u7a76\u54e1",
+            "refund-officer",
+            "agent \u00fc"
+          ],
+          "input": 413,
+          "decision": {
+            "tool": "\f\u001d\ub453",
+            "args": 696.8455116265518
+          },
+          "output": [
+            [
+              8.303481949784241e-07,
+              {
+                "<\ubbb3\ud858\udc90B": -1.1037799044011676e-06,
+                "C}": 81.94775975718694,
+                "Tz\u7173 ": "U&\ud2c8\ud822\ude47\u00ad\u83a6\u963fQTu\ua034"
+              },
+              "\u0e05\uf5d5\u200ac",
+              [
+                "/\ufeff\udb8b\udfc5\ud881\udf54",
+                "s'\u007f\u846ee_/\u2002\u200a\udbb6\udde1P\u4e2d",
+                ".\ud801\udc00\uae6f0",
+                -898
+              ]
+            ]
+          ],
+          "prompt_tokens": 3239,
+          "completion_tokens": 4058,
+          "total_tokens": 7297,
+          "latency_ms": 36755,
+          "status": "error",
+          "error": "\u0000Y\"\u2029\u2009Z\u001c($",
+          "span_id": null,
+          "started_at": "2068-08-21T18:34:52",
+          "messages_snapshot": null,
+          "data_labels": [
+            "pii"
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "error": "ValueError",
+      "message": "'tool' is not a valid StepKind"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict: unknown keys / missing required raise TypeError, bad kind or date ValueError"
+  },
+  {
+    "id": "trace.from-dict-errors.0004",
+    "area": "trace",
+    "kind": "roundtrip",
+    "compare": "bytes",
+    "input": {
+      "run_id": "run-7a94ed140659ab2970e0f6ed29c29e0d",
+      "root_agent": "agent \u00fc",
+      "schema_version": 2,
+      "user_query": "\u0302XS\u00c5\u2008n|\u007f*G\udbd2\udd7aU\ud85b\udf22\u001e\u00a0\u08faX\u75fe\u13a0\ud847\ude63\u1e9ex^\u2008\"\u200aH\udbf1\udde9\u2002\udbd2\uddeb",
+      "final_response": "\u205f\u2028\udbad\udf19\u3ed1\ud847\udd22J\u7347\u00dfhc\uc869T\u8c83\u583aw\u0378\ub69a2f\ub095!\"\u4e2d",
+      "status": "partial",
+      "handoff_chain": [
+        "refund-officer"
+      ],
+      "created_at": "2025-12-28T09:52:56.096803-05:00",
+      "completed_at": null,
+      "parent_run_id": "run-s",
+      "forked_from_step": "step-0-\ud548",
+      "edit": {
+        "": {}
+      },
+      "steps": [
+        {
+          "step_id": "step-0-\ud548",
+          "kind": "routing",
+          "agent_name": "triage",
+          "turn": 6,
+          "parent_id": null,
+          "agent_stack": [
+            "agent \u00fc",
+            "\u7814\u7a76\u54e1"
+          ],
+          "input": "",
+          "decision": null,
+          "rationale": null,
+          "output": "S",
+          "prompt_tokens": 3634,
+          "completion_tokens": 4478,
+          "total_tokens": 8112,
+          "latency_ms": 13480,
+          "error": "\u202f\u0000!\u82ff",
+          "span_id": "c8111efa70d04478",
+          "started_at": "2031-08-06T18:26:23.689765-05:00",
+          "messages_snapshot": [
+            {
+              "role": "user",
+              "content": "\\yX+ 6\u01c5\ud840\udf1a6h\u0378\u0007\u3000Z"
+            }
+          ],
+          "data_labels": [
+            "finance"
+          ]
+        },
+        {
+          "step_id": "step-1-\u2002\ubc9b",
+          "kind": "reasoning",
+          "agent_name": "agent \u00fc",
+          "turn": 5,
+          "agent_stack": [],
+          "input": [
+            {},
+            2806401554991872,
+            []
+          ],
+          "decision": "O\u1680-\ufcf6\uc1b7\u1e6b\ub3b1T",
+          "rationale": null,
+          "output": 7157633781406522,
+          "prompt_tokens": 3282,
+          "completion_tokens": 3902,
+          "total_tokens": 7184,
+          "latency_ms": 42277,
+          "status": "error",
+          "error": "\uade3A\"\u1680\udbed\udd4b",
+          "span_id": "2a6d93e76ca0dc0d",
+          "started_at": "2000-07-19T13:10:54.328781+05:30",
+          "messages_snapshot": [
+            {
+              "role": "user",
+              "content": "CgL<\u001c\uab70F\uc872zN\u2007\udbc1\udfb6"
+            }
+          ],
+          "data_labels": [
+            "finance"
+          ]
+        }
+      ],
+      "runId": [
+        "P\ube23\udb85\ude64\u2008D~p\u1e9e\ud801\udc00h",
+        162754.6423642484
+      ]
+    },
+    "expected": {
+      "error": "TypeError",
+      "message": "DecisionTrace.__init__() got an unexpected keyword argument 'runId'. Did you mean 'run_id'?"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict: unknown keys / missing required raise TypeError, bad kind or date ValueError"
+  },
+  {
+    "id": "trace.from-dict-errors.0005",
+    "area": "trace",
+    "kind": "roundtrip",
+    "compare": "bytes",
+    "input": {
+      "run_id": "run-01b589e276b3eb5dee781d1c1f627836",
+      "root_agent": "triage",
+      "schema_version": 2,
+      "user_query": "\u2028\udbe8\ude1b\udb99\udebf\u03c2@P\u670b\u00a0\u3000\u2028l\"\ucc83\u76a8",
+      "final_response": "\ud848\uddad\u20065jK \ud861\ude61y\ud11a[\u4700/\u00df\udb8b\udc63a\uc3e8n\u6dc3\u3228IW\u200a\u205f \ubf15\u001c\rkg",
+      "status": "error",
+      "handoff_chain": [
+        "triage"
+      ],
+      "created_at": "1991-03-25T04:19:18.119132",
+      "completed_at": "2039-10-20T17:26:28.794502+10:00",
+      "parent_run_id": null,
+      "forked_from_step": null,
+      "edit": null,
+      "steps": [
+        {
+          "step_id": "step-0-\udbdd\udc02o\udbe7\udc80\u00df",
+          "kind": "tool",
+          "agent_name": "\u7814\u7a76\u54e1",
+          "turn": 1,
+          "parent_id": null,
+          "agent_stack": [
+            "\u7814\u7a76\u54e1",
+            "agent \u00fc",
+            "fraud-review"
+          ],
+          "input": [
+            false
+          ],
+          "decision": null,
+          "rationale": "\u8967\u0007\ueff9G\u2029\ud86c\udc98]\udbbd\udf01\udbe2\udd93\u202fJ?\u227e\udbcb\uddadk",
+          "prompt_tokens": 690,
+          "completion_tokens": 2702,
+          "total_tokens": 3392,
+          "span_id": "6d008451329d01f0",
+          "started_at": "2202-09-25T19:49:21.777467",
+          "data_labels": [
+            "finance"
+          ]
+        },
+        {
+          "step_id": "step-1-\u01c59",
+          "kind": "llm_call",
+          "agent_name": "refund-officer",
+          "parent_id": null,
+          "agent_stack": [],
+          "input": {},
+          "decision": "\u5465\udbf0\udd43\"\u7d12\uc25b",
+          "rationale": "\\\u205f_\udbf6\udce2'N\u0007,r\udbbc\uddda\u35477[HB%\u3c6c\u3000\ud81b\ude53",
+          "output": {
+            "F\u0130": [
+              false,
+              true,
+              {
+                "b": "\udb91\ude14\u1e1f\u001en0\u200b\u6b6e\udb40\udc01:\u4e83"
+              }
+            ],
+            "j\u2003\udbb2\udd16\u001bz\u917a": 892,
+            "\u001f5*\u00df\ud835\udd18C": {
+              "f": -76449.68623187553,
+              "": -2992110144814187
+            }
+          },
+          "total_tokens": 6501,
+          "status": "ok",
+          "error": null,
+          "span_id": null,
+          "started_at": "2202-04-18T19:29:52+00:00",
+          "messages_snapshot": [
+            {
+              "role": "user",
+              "content": "2?B~\u001d5l\f'\u0378\uf011V9\u2003\ufeff\udbf1\udfb8"
+            }
+          ],
+          "data_labels": []
+        },
+        {
+          "step_id": "step-2-\udba8\udfa4",
+          "kind": "handoff",
+          "agent_name": "fraud-review",
+          "turn": 3,
+          "parent_id": "step-1-\u01c59",
+          "agent_stack": [
+            "\u7814\u7a76\u54e1",
+            "triage",
+            "agent \u00fc"
+          ],
+          "input": [
+            {
+              "J\u2003Bz\udbb2\udde6Q": false,
+              "Us\ufeff\ue000\ucf62": [],
+              "\u469a\ud834\udd41": "\ufb01\ud84b\udca7y\u2005.\u2000\u200a/",
+              "": {
+                "\u2002I": false
+              }
+            },
+            [],
+            -266.9534063794141,
+            [
+              8393257617094302,
+              [
+                749.6399741602879,
+                "P",
+                -2134222076730139,
+                "\n\u1680\u2000 ~\u2994!\ud843\udd36U\u4292\u358b"
+              ],
+              [
+                "s\ub23fn0\u8abf=\u00a0",
+                true
+              ],
+              [
+                -62.28542795780777,
+                "\udb9f\udd1c\u00a0",
+                "\u0149\ud84a\uddc2\u8902\ud5e2\ud821\udd682\u48a1\ud822\ude958"
+              ]
+            ]
+          ],
+          "decision": null,
+          "rationale": "nK\udb96\udcc9\u2004\u001d\u2007\u7df9\ub58ek`\u0007\u3fc0\\\ud84f\udf5c\u1175\u5079I82sc\u00e9\uf2b2Q\ud874\ude88\u6f6f$\u02cf\ud85a\udfd0\udbd8\uddady\u6189",
+          "prompt_tokens": 2071,
+          "completion_tokens": 3073,
+          "total_tokens": 5144,
+          "latency_ms": 19885,
+          "status": "ok",
+          "span_id": null,
+          "started_at": "2148-01-27T12:58:32+05:30",
+          "data_labels": [
+            "secret"
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "error": "ValueError",
+      "message": "'tool' is not a valid StepKind"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict: unknown keys / missing required raise TypeError, bad kind or date ValueError"
+  },
+  {
+    "id": "trace.from-dict-errors.0006",
+    "area": "trace",
+    "kind": "roundtrip",
+    "compare": "bytes",
+    "input": {
+      "root_agent": "triage",
+      "schema_version": 2,
+      "user_query": "",
+      "final_response": "",
+      "status": "error",
+      "handoff_chain": [
+        "refund-officer",
+        "\u7814\u7a76\u54e1",
+        "agent \u00fc"
+      ],
+      "created_at": "2029-02-27T19:11:43.505839-05:00",
+      "completed_at": "2130-09-28T04:37:05.634696+00:00",
+      "parent_run_id": "run-\u2000\u5be4",
+      "forked_from_step": "step-4-\udba5\udd64",
+      "edit": {
+        "u": []
+      },
+      "steps": [
+        {
+          "step_id": "step-0-\u39b3\u202fd",
+          "kind": "llm_call",
+          "agent_name": "",
+          "turn": 12,
+          "parent_id": null,
+          "input": 4575833008582360,
+          "decision": null,
+          "rationale": "\ufeff\u2002\\\u2000\udb96\ude4d\u611f\u5a2b:\u001bW\ud801\udc00\u2000)0>J\u205f@lT\u6f0c\ue203L;\u3000\u2028'M1\u03c2-\u0085\u001f\udb85\ude50'\u58e3\r",
+          "output": {},
+          "prompt_tokens": 3267,
+          "completion_tokens": 2153,
+          "total_tokens": 5420,
+          "latency_ms": 47302,
+          "status": "ok",
+          "error": null,
+          "span_id": "0782eeadf4acc90f",
+          "started_at": "2115-11-18T09:09:12.926629+14:00",
+          "messages_snapshot": null,
+          "data_labels": [
+            "finance"
+          ]
+        },
+        {
+          "step_id": "step-1-\u00a0",
+          "kind": "workflow_step",
+          "agent_name": "refund-officer",
+          "turn": 10,
+          "parent_id": "step-0-\u39b3\u202fd",
+          "agent_stack": [
+            "fraud-review",
+            "refund-officer"
+          ],
+          "input": {
+            "\n\u4e2d\u2002 +": "/"
+          },
+          "decision": null,
+          "rationale": null,
+          "output": [
+            "PV\u0000Y\ud847\udee0\ub673\uad16",
+            6867575283326980,
+            [
+              []
+            ]
+          ],
+          "completion_tokens": 113,
+          "total_tokens": 4561,
+          "latency_ms": 19666,
+          "status": "error",
+          "error": "O\u01c5\u94c1",
+          "span_id": "725b756c69ba0495",
+          "started_at": "1988-10-19T09:05:03.402542+00:00",
+          "messages_snapshot": null,
+          "data_labels": []
+        },
+        {
+          "step_id": "step-2-\u001f;L",
+          "kind": "routing",
+          "agent_name": "triage",
+          "turn": 1,
+          "parent_id": "step-1-\u00a0",
+          "input": "\u195bs\udbad\ude03\u5874\udb9e\udd30",
+          "decision": {
+            "tool": "]",
+            "args": [
+              -980.1659715610582,
+              "+\udbdd\udc02"
+            ]
+          },
+          "rationale": null,
+          "output": 9.788266418987635e-05,
+          "completion_tokens": 381,
+          "total_tokens": 2712,
+          "status": "error",
+          "error": "\u0085j^i\u7895\n\\\u0007v\"\u4b68\u00ad\u050dA\ud85b\udf045\udbf1\udfa5/",
+          "span_id": null,
+          "started_at": "2110-01-14T10:05:01Z",
+          "messages_snapshot": null,
+          "data_labels": []
+        },
+        {
+          "step_id": "step-3-=\u3b49",
+          "kind": "guardrail",
+          "agent_name": "fraud-review",
+          "turn": 3,
+          "parent_id": "step-0-\u39b3\u202fd",
+          "agent_stack": [
+            "\u7814\u7a76\u54e1",
+            "refund-officer",
+            "agent \u00fc"
+          ],
+          "input": 123456789012345.6,
+          "decision": {
+            "tool": "\u216b\udbeb\uddff",
+            "args": [
+              -6835.625
+            ]
+          },
+          "rationale": null,
+          "output": "R3\u00a0\ud81e\udf4c\udb9b\ude48\u2009\udbb1\uddcew\u74fd\u59e6",
+          "prompt_tokens": 390,
+          "completion_tokens": 842,
+          "total_tokens": 1232,
+          "latency_ms": 49928,
+          "status": "error",
+          "error": "\u01c5\u612c#E\u5d35\u2004\u49c3\ud84a\udc2e\u200b\u2809\u200a'\u2dc1\u142a\ue6bb\ufb01",
+          "span_id": null,
+          "started_at": "2028-05-16T17:53:33.145184+05:30",
+          "messages_snapshot": [
+            {
+              "role": "user",
+              "content": "=\"3\u82c1\udb9a\ude86"
+            }
+          ],
+          "data_labels": [
+            "health",
+            "secret"
+          ]
+        },
+        {
+          "step_id": "step-4-\udba5\udd64",
+          "kind": "routing",
+          "agent_name": "agent \u00fc",
+          "turn": 4,
+          "parent_id": "step-3-=\u3b49",
+          "agent_stack": [
+            "refund-officer"
+          ],
+          "input": null,
+          "decision": {
+            "tool": "\u8526\udbff\udca45\u2004\u2003z",
+            "args": [
+              "\u1680\u01c5@\u0000Xx\ud858\udd24"
+            ]
+          },
+          "rationale": "d1%\u1680\u13a0\udbfa\udfce \u0378\u226a\ud846\udfad\u2008xA",
+          "output": {
+            "\ucc977\u0085\u0000 ": 8060532051723502,
+            "\u2028": "?\u94ad\uc0cb\ud842\udf8a.\uab70\u001cY\ud85f\ude35\u2029\ub5ab",
+            "\udbd0\udca8\u01305\u001f\u8473\u03c2": -63,
+            "\udbbe\udfea\u532dg(\ud80c\udc89": -404
+          },
+          "prompt_tokens": 4142,
+          "completion_tokens": 4630,
+          "total_tokens": 8772,
+          "latency_ms": 21210,
+          "status": "ok",
+          "span_id": null,
+          "started_at": "2022-06-23T10:07:42.879344+00:00",
+          "messages_snapshot": [
+            {
+              "role": "user",
+              "content": "t\u42cb\u202fToIa\uaffb\u84fc\udb8d\udc6a\u00a0\u000b\u78f1K\u3e20\u788e#"
+            }
+          ],
+          "data_labels": [
+            "health"
+          ]
+        },
+        {
+          "step_id": "step-5-)\u2007",
+          "kind": "routing",
+          "agent_name": "",
+          "turn": 0,
+          "parent_id": "step-1-\u00a0",
+          "agent_stack": [
+            "\u7814\u7a76\u54e1",
+            "triage"
+          ],
+          "input": 847,
+          "decision": "\ud216\u2028T",
+          "rationale": "\u0167",
+          "output": null,
+          "completion_tokens": 4146,
+          "total_tokens": 7106,
+          "latency_ms": 746,
+          "status": "ok",
+          "error": null,
+          "started_at": "2049-03-03T01:25:19.609020+00:00",
+          "messages_snapshot": [
+            {
+              "role": "user",
+              "content": "\uc7c1Kz\u4cee"
+            }
+          ],
+          "data_labels": [
+            "pii",
+            "secret"
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "error": "TypeError",
+      "message": "DecisionTrace.__init__() missing 1 required positional argument: 'run_id'"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict: unknown keys / missing required raise TypeError, bad kind or date ValueError"
+  },
+  {
+    "id": "trace.from-dict-errors.0007",
+    "area": "trace",
+    "kind": "roundtrip",
+    "compare": "bytes",
+    "input": {
+      "run_id": "run-d896c284c2f0f6615facba36c917da0a",
+      "root_agent": "agent \u00fc",
+      "schema_version": 2,
+      "user_query": "",
+      "final_response": "",
+      "status": "error",
+      "handoff_chain": [],
+      "created_at": "1976-02-26T00:08:40.259800+05:45",
+      "completed_at": "2143-03-25T21:05:14.786566+14:00",
+      "parent_run_id": null,
+      "forked_from_step": null,
+      "edit": null,
+      "steps": [
+        {
+          "step_id": "step-0-",
+          "kind": "handoff",
+          "agent_name": "refund-officer",
+          "turn": 10,
+          "parent_id": null,
+          "agent_stack": [
+            "fraud-review",
+            "refund-officer"
+          ],
+          "decision": "\u001d\u265c<",
+          "rationale": null,
+          "output": {
+            "\udbde\udc06J\ub024\u205f\u1680\udbaa\udeb3": [
+              [
+                true,
+                "9\udbdb\udc90\u0000\u0d93\uae6c\u25a3%\ufeff\u2000\uc76a"
+              ],
+              {},
+              "z\f\uca1f\ud841\udfa7\ucd6e\u8c22",
+              true
+            ],
+            ":N\u0085": "AkY;\u0000\u2006\r\u1680\u4399\u2029"
+          },
+          "prompt_tokens": 1956,
+          "completion_tokens": 1971,
+          "total_tokens": 3927,
+          "latency_ms": 28479,
+          "status": "ok",
+          "error": null,
+          "span_id": null,
+          "started_at": "2043-05-20T14:55:00+01:00",
+          "messages_snapshot": null
+        },
+        {
+          "step_id": "step-1-\u2007",
+          "kind": "memory_retrieval",
+          "agent_name": "fraud-review",
+          "turn": 12,
+          "parent_id": "step-0-",
+          "agent_stack": [
+            "\u7814\u7a76\u54e1"
+          ],
+          "input": {},
+          "decision": {
+            "tool": "",
+            "args": {
+              "$?": false,
+              "\u2009\uc4d8\u000bM": false,
+              "\uc221\u2008\u580f": "\ue000\u0007U\ue000\u007f\ua100~\u03a3-"
+            }
+          },
+          "rationale": null,
+          "output": true,
+          "prompt_tokens": 1093,
+          "completion_tokens": 3810,
+          "total_tokens": 4903,
+          "latency_ms": 35112,
+          "status": "ok",
+          "error": null,
+          "span_id": "848d9d0803a8f077",
+          "started_at": "2200-02-11T16:46:20.303522-12:00",
+          "messages_snapshot": null,
+          "data_labels": [
+            "finance",
+            "secret"
+          ]
+        },
+        {
+          "step_id": "step-2-\u4fb5\ud835\udd18\u2006",
+          "kind": "handoff",
+          "agent_name": "agent \u00fc",
+          "turn": 1,
+          "parent_id": "step-1-\u2007",
+          "agent_stack": [
+            "triage",
+            "refund-officer"
+          ],
+          "input": "\ud836\udc15\" \u277f\u1e181v\u00e9\u3b24\ud884\udfd6\u0000",
+          "decision": "\u01c5r\u2009]\\\udb40\udc01K\u001fMd",
+          "rationale": null,
+          "output": {
+            "\ufaafZ\u1532\u50e1a": {
+              "\udbc9\udc82\ubc2b$\udb40\udc01\u4e2d": [
+                false,
+                "\uf13c\u527a\u4f144?\u00df-iL<\u00e9C"
+              ]
+            },
+            "\u001e@\udbd7\udc27": -6.869260658144738e-06,
+            "": "\ud835\udd18O\u00b9\u1e9e\ufc0f\uc2ba\u2000\u2002\ud5c1\ud835\udd18\ueb5c",
+            "\u000b\u9ed6\uac55": ")\u03a38]dU\u2007\udbdf\udd82\u001f\ua12c\u001e\u3258"
+          },
+          "prompt_tokens": 459,
+          "completion_tokens": 2990,
+          "latency_ms": 48561,
+          "status": "ok",
+          "error": null,
+          "span_id": null,
+          "started_at": "2129-02-03T14:39:08+01:00",
+          "messages_snapshot": null
+        },
+        {
+          "step_id": "step-3-\ud835\udd18\u001d\u3000",
+          "kind": "workflow_step",
+          "agent_name": "fraud-review",
+          "turn": 0,
+          "parent_id": null,
+          "agent_stack": [
+            "agent \u00fc"
+          ],
+          "input": {
+            "\ud886\udcce\f97\ud59f\ue000": false,
+            "{\u00ad&\"l": "0wW\u001d\\\ud835\ude48",
+            "\udbef\udc2e)": [
+              -456,
+              {
+                "i\udbc7\ude9f5S": -638,
+                "l\u4afc": "\uae73\u2c3a\ub888"
+              },
+              653,
+              {
+                "`": "\udbd9\udf8cD#Az ",
+                "\uedb7": "\uca0bB",
+                "": "\udbff\udd7b{\u59d7\ufeff"
+              }
+            ],
+            "": "\uba91\ud81c\udf52\u1e9e{"
+          },
+          "decision": {
+            "tool": "\u6b57\u2007\u92c2R@",
+            "args": "\udbf5\udd74ENM\u5392\ue562A\u4f57VMm3"
+          },
+          "output": "9\u7569\u4e2d\u03c2\n",
+          "prompt_tokens": 4419,
+          "completion_tokens": 916,
+          "latency_ms": 31555,
+          "status": "ok",
+          "error": null,
+          "span_id": "4681525616a44d05",
+          "started_at": "1994-01-22T07:51:41.749903",
+          "messages_snapshot": [
+            {
+              "role": "user",
+              "content": "dz"
+            }
+          ],
+          "data_labels": [
+            "pii",
+            "secret"
+          ]
+        },
+        {
+          "step_id": "step-4-",
+          "kind": "memory_write",
+          "agent_name": "",
+          "turn": 3,
+          "parent_id": "step-2-\u4fb5\ud835\udd18\u2006",
+          "agent_stack": [
+            "refund-officer",
+            "agent \u00fc",
+            "fraud-review"
+          ],
+          "input": [],
+          "decision": null,
+          "rationale": null,
+          "output": {
+            "%\u38d1": [
+              [
+                3688414289881209,
+                "\u5991\u1386\udbd1\udd27\u5285X4\udbcf\udfc5\u43516",
+                847.05859375,
+                612208801432896
+              ],
+              [
+                "HFXk\ua352\u5e96\ud83d\ude00",
+                ";",
+                "\u1335\u03a3\u0085\ud806\udd0f\u7c38\u00a0\f\u2009\ud86c\uddda",
+                -31206.75
+              ],
+              "JR\u000b_\udbe2\ude3f",
+              "$\u3647\u202f\udbd5\udc43@fR0b"
+            ],
+            "\u2007\u9809\u2008!": {
+              "'\u7c30\u0149\u202f|": -387.16650390625
+            }
+          },
+          "total_tokens": 3041,
+          "latency_ms": 45580,
+          "error": "\u29b4",
+          "span_id": null,
+          "started_at": "2021-1-1",
+          "data_labels": [
+            "pii"
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "error": "ValueError",
+      "message": "Invalid isoformat string: '2021-1-1'"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict: unknown keys / missing required raise TypeError, bad kind or date ValueError"
+  },
+  {
+    "id": "trace.from-dict-errors.0008",
+    "area": "trace",
+    "kind": "roundtrip",
+    "compare": "bytes",
+    "input": {
+      "run_id": "run-3b33ddc86b83501abe44ea0d9e1786ed",
+      "root_agent": "\u7814\u7a76\u54e1",
+      "schema_version": 2,
+      "user_query": "",
+      "final_response": "-\ud801\udd3d\ued38\r\u03783\u001eCS\uc98f",
+      "status": "error",
+      "handoff_chain": [
+        "refund-officer",
+        "triage"
+      ],
+      "created_at": "2016-11-01T00:43:46.153097+00:30",
+      "completed_at": "2204-08-28T17:43:30.829905-08:00",
+      "parent_run_id": null,
+      "forked_from_step": null,
+      "edit": null,
+      "steps": [
+        {
+          "step_id": "step-0-\u1680}\u9911W",
+          "kind": "workflow_step",
+          "agent_name": "agent \u00fc",
+          "turn": 9,
+          "agent_stack": [
+            "refund-officer",
+            "agent \u00fc",
+            "triage"
+          ],
+          "input": "f",
+          "decision": "?! \u13a0",
+          "output": "YF\u2533\u29e6\ufeffU\u268b\udbb5\udfce\ud852\udcb8\u2006n\udb9b\udd70",
+          "prompt_tokens": 3574,
+          "completion_tokens": 2870,
+          "total_tokens": 6444,
+          "latency_ms": 18042,
+          "status": "error",
+          "error": "Z\u00ad\ud860\ude88 \u89e9\u0085\uc724\u5c43\u65791\u0c17\udbc4\udde2\fb\u1680/\u2000",
+          "span_id": null,
+          "started_at": "2207-04-01T07:40:07.534346-05:00",
+          "messages_snapshot": [
+            {
+              "role": "user",
+              "content": "*|b9G\u0149\u4e2d\u36b6\uefdb<\udb96\ude88\u1fe0\ube6f\u0085Z\u867a\ud85f\udec7\u40b6"
+            }
+          ],
+          "data_labels": [
+            "secret"
+          ]
+        },
+        {
+          "step_id": "step-1-",
+          "kind": "memory_retrieval",
+          "agent_name": "agent \u00fc",
+          "turn": 3,
+          "parent_id": "step-0-\u1680}\u9911W",
+          "agent_stack": [
+            "fraud-review",
+            "triage",
+            "agent \u00fc"
+          ],
+          "input": {},
+          "decision": {
+            "tool": "Z\f\u42aa\udbfa\uddc9\u61d7\u59d8",
+            "args": {
+              "": "\u7c38\ufb01\udb8a\ude7d\u001f\uc7fe\u2006\ud83d\ude00",
+              "`yL\u0149t\u2006": "\u3a2f\u1a07\ufb01\u6d9f\u00a0\n\u1691"
+            }
+          },
+          "rationale": "\u1e9e\udbd3\udc27\u2002&\u00c5\udbd4\ude52<",
+          "output": "s\u9053@\u1680\uab70\ud86b\udc28Ei\u37a4\u995a",
+          "prompt_tokens": 223,
+          "completion_tokens": 1217,
+          "total_tokens": 1440,
+          "latency_ms": 32673,
+          "status": "error",
+          "error": "\u2f45]\u2029a\u0fd0I\u7060\u2029\ud835\udcff\u5799",
+          "span_id": "5cdf5aa16f418ca4",
+          "started_at": "2218-12-23T13:29:34.918986+00:30",
+          "messages_snapshot": null,
+          "data_labels": []
+        },
+        {
+          "step_id": "step-2-\u270e\u3cb6",
+          "kind": "handoff",
+          "agent_name": "agent \u00fc",
+          "turn": 9,
+          "parent_id": "step-0-\u1680}\u9911W",
+          "agent_stack": [
+            "refund-officer",
+            "\u7814\u7a76\u54e1"
+          ],
+          "input": [
+            [
+              -31,
+              {
+                "g\ud80d\udc19(u": false,
+                "\u2003": 1.2588589188958422e-05,
+                "\u01c5,n\u001f\u6681": "v\u205fe\u00adU\udbe1\udc05\ua99e`\ue000",
+                "\ud808\ude0b\u00ad\"": "\u0085`J*"
+              },
+              "X\u0130\u3000\udb85\udcb0\u44a5~O\udbc2\udd43D\udbe1\udd04",
+              {
+                "": "6V\udbbf\udd2f\u5249",
+                "\u00a0\u915b\uc92e\u8156\ud881\udf6d": ":\u7f0f\u0220^\u5084]@z;\u3000",
+                "-X": -2132466220731688
+              }
+            ],
+            null,
+            [
+              [
+                true,
+                true,
+                null,
+                "\u2009Z\ud848\udd20?\\LG`\uffff\u2006\u1152"
+              ],
+              154.9961250481745,
+              {}
+            ]
+          ],
+          "decision": null,
+          "rationale": "\u0000./^<\udb84\udd8a \ud320f\u0945",
+          "output": {
+            "  ": {
+              "%\udbe7\udff7\ud83d\ude00": 210,
+              "\u058d\\\uc2ed\uab70": {
+                "\u95bb\udbe3\udc91": null
+              },
+              "R.\udb40\udc013\udbe6\udf83": -294
+            }
+          },
+          "prompt_tokens": 721,
+          "completion_tokens": 604,
+          "total_tokens": 1325,
+          "latency_ms": 31835,
+          "status": "ok",
+          "error": null,
+          "started_at": "2080-10-12T19:23:44.912358+00:00",
+          "messages_snapshot": null,
+          "data_labels": [
+            "finance"
+          ]
+        },
+        {
+          "step_id": "step-3-",
+          "kind": "handoff",
+          "agent_name": "fraud-review",
+          "parent_id": null,
+          "agent_stack": [
+            "triage"
+          ],
+          "input": {
+            "": "\u6d9c\ud84a\udd47\u0007\u202f\u64e8\u72ebi\udbda\udda5 \u001d\u00a0\u7575",
+            "'\uc3c5": null
+          },
+          "decision": null,
+          "rationale": null,
+          "output": [],
+          "prompt_tokens": 4775,
+          "completion_tokens": 1544,
+          "total_tokens": 6319,
+          "latency_ms": 53780,
+          "status": "error",
+          "error": "\u1e9e\ud868\udda2D\ubf5e\r\ud862\udfdb\t'",
+          "span_id": "8132ea5695e69d04",
+          "started_at": "2078-04-28T02:05:18.679307-08:00",
+          "messages_snapshot": null,
+          "data_labels": [
+            "pii"
+          ]
+        },
+        {
+          "step_id": "step-4-<\uc3f9",
+          "kind": "llm_call",
+          "agent_name": "",
+          "turn": 6,
+          "parent_id": "step-1-",
+          "agent_stack": [
+            "triage",
+            "\u7814\u7a76\u54e1"
+          ],
+          "input": -6247959611743003,
+          "rationale": null,
+          "output": -259,
+          "prompt_tokens": 4967,
+          "total_tokens": 7906,
+          "latency_ms": 55662,
+          "error": null,
+          "started_at": "2001-06-13T18:58:53.458568+00:30",
+          "messages_snapshot": [
+            {
+              "role": "user",
+              "content": "1\ua819\u785dL\u2006\ud85f\udedc\u03c2}\ud848\udf2a\u6135;\ud83c\udc08"
+            }
+          ],
+          "data_labels": [
+            "secret"
+          ]
+        },
+        {
+          "step_id": "step-5-\u3ca8",
+          "kind": "llm_call",
+          "agent_name": "agent \u00fc",
+          "turn": 3,
+          "agent_stack": [],
+          "input": "$",
+          "decision": null,
+          "rationale": null,
+          "output": {
+            "\udb40\udd97\ud81f\udc2e[": [
+              [],
+              [
+                false,
+                "+~H",
+                388.7119245442434
+              ]
+            ],
+            "\udb99\ude5a": 7.776686188561197e-06
+          },
+          "prompt_tokens": 4222,
+          "completion_tokens": 2990,
+          "total_tokens": 7212,
+          "latency_ms": 29554,
+          "status": "ok",
+          "error": null,
+          "span_id": null,
+          "started_at": "2197-02-22T03:30:23.787522+05:30",
+          "data_labels": [
+            "secret"
+          ],
+          "agentName": "\ud845\udf9e"
+        }
+      ]
+    },
+    "expected": {
+      "error": "TypeError",
+      "message": "DecisionStep.__init__() got an unexpected keyword argument 'agentName'. Did you mean 'agent_name'?"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict: unknown keys / missing required raise TypeError, bad kind or date ValueError"
+  },
+  {
+    "id": "trace.from-dict-errors.0009",
+    "area": "trace",
+    "kind": "roundtrip",
+    "compare": "bytes",
+    "input": {
+      "run_id": "run-d6b33202c0be9c57cd77eafd2d6e82f4",
+      "root_agent": "agent \u00fc",
+      "schema_version": 2,
+      "user_query": "\u45f2(\u001e",
+      "final_response": "",
+      "status": "success",
+      "handoff_chain": [
+        "agent \u00fc"
+      ],
+      "created_at": "2105-09-12T10:21:19+00:30",
+      "completed_at": "2053-09-30T13:12:22+00:00",
+      "parent_run_id": null,
+      "forked_from_step": null,
+      "edit": null,
+      "steps": [
+        {
+          "step_id": "step-0-",
+          "kind": "memory_retrieval",
+          "agent_name": "\u7814\u7a76\u54e1",
+          "turn": 9,
+          "parent_id": null,
+          "agent_stack": [
+            "agent \u00fc",
+            "\u7814\u7a76\u54e1"
+          ],
+          "decision": "r\u13a0",
+          "rationale": null,
+          "output": -7676948152289531,
+          "prompt_tokens": 1495,
+          "completion_tokens": 2313,
+          "total_tokens": 3808,
+          "latency_ms": 41251,
+          "status": "error",
+          "error": "J'}\u007fp \u7c7b\u202fO\uffff",
+          "span_id": "cad65d95e0800252",
+          "started_at": "1984-05-02T02:47:44.705788+05:30",
+          "messages_snapshot": [
+            {
+              "role": "user",
+              "content": "\udb85\udfa3a\u2001\u8dc4\uf32f\\o\ud86a\udd51\udb90\udee0E\u6f2am\ud20a\ua4f7\udbe4\uddc7\udb40\udc01"
+            }
+          ],
+          "data_labels": [
+            "secret"
+          ]
+        },
+        {
+          "step_id": "step-1-^[\u202f\u2007",
+          "kind": "handoff",
+          "agent_name": "fraud-review",
+          "turn": 5,
+          "parent_id": null,
+          "agent_stack": [],
+          "input": {
+            "\udbb0\udcdd\u13a0xz\u000b\udbd3\udecf": [
+              [],
+              -141.46875
+            ],
+            "\u8490\u06a4Rp\u01c5\u2007": "\udbde\ude1d<N\ud83c\udfe2d",
+            "\u2008": -82.78466796875,
+            "\u00a0U": null
+          },
+          "rationale": ",\ue000\u001f\u73f0\u2029\u202f?\u00a0\u13a0\u3859\u6ce5=\u00a0(\uc01b\udbaf\udc6b\u3000\u8386A\ud802\udca9",
+          "output": {},
+          "prompt_tokens": 1076,
+          "total_tokens": 5741,
+          "latency_ms": 22380,
+          "status": "ok",
+          "error": null,
+          "started_at": "2118-04-15T02:24:30-08:00",
+          "messages_snapshot": null,
+          "data_labels": [],
+          "metrics": {
+            "q": false,
+            "w\u001c": 66.265869140625,
+            "^\uab70o\u1845": "\u3a2eqe"
+          }
+        },
+        {
+          "step_id": "step-2-\ue968",
+          "kind": "tool_call",
+          "agent_name": "triage",
+          "turn": 12,
+          "parent_id": null,
+          "agent_stack": [
+            "fraud-review",
+            "\u7814\u7a76\u54e1",
+            "agent \u00fc"
+          ],
+          "input": 249388.75,
+          "decision": {
+            "tool": "\u001c\u6048\u00c5\ub0d1O",
+            "args": " Q\u761f:\u200a;$\u2006\u4213u\r"
+          },
+          "rationale": null,
+          "output": {
+            "": "",
+            "9\u2006o\u001f": -195
+          },
+          "prompt_tokens": 3190,
+          "completion_tokens": 4114,
+          "total_tokens": 7304,
+          "latency_ms": 15406,
+          "status": "error",
+          "error": "\ud81c\udf68",
+          "span_id": null,
+          "started_at": "2201-11-10T14:39:23.802191-08:00",
+          "messages_snapshot": null,
+          "data_labels": []
+        },
+        {
+          "step_id": "step-3-.\ue10e\u205f",
+          "kind": "memory_write",
+          "agent_name": "agent \u00fc",
+          "turn": 6,
+          "parent_id": "step-2-\ue968",
+          "agent_stack": [
+            "fraud-review"
+          ],
+          "input": 0.0001,
+          "decision": {
+            "tool": "-)",
+            "args": {}
+          },
+          "rationale": "\u2029\udb89\udc15$$",
+          "output": [
+            "\u835f\uc02f\u589b\u200a\u1736\u001c\u007f\u00e9u\u24bf"
+          ],
+          "prompt_tokens": 1961,
+          "completion_tokens": 1250,
+          "latency_ms": 47518,
+          "status": "ok",
+          "span_id": "0b24000ec336c267",
+          "started_at": "2016-01-07T04:48:58.492923+00:00",
+          "data_labels": [
+            "health",
+            "pii"
+          ]
+        },
+        {
+          "step_id": "step-4-\ufeff}k",
+          "kind": "handoff",
+          "agent_name": "agent \u00fc",
+          "turn": 12,
+          "agent_stack": [],
+          "input": {
+            "M\u0149\u6a11 \u2000p": {
+              "\u56ba\n?L\u0085\uae35": [
+                "i\uc812f:\udb9f\ude9b\u3e7a\u202f",
+                2.418341145678309e-09,
+                "Rx?",
+                0.0006447348942559313
+              ],
+              "\u44a1\udb94\udcb9": {
+                "\"\u0000": "Q`\ud82f\udc5bC\ud83d\ude00",
+                "\ucddc\u2008\u2028\u00a0\uc207": "",
+                "": 6.256610535024163e-07
+              },
+              "\u01dc+\ud83d\ude00\u3000!\ub138": -425.16932503791736
+            }
+          },
+          "decision": "e\u9c71\udbc4\udc7e\u2029\udbf7\udd88[",
+          "rationale": "\ud848\udf16 &7\uad03\u2000_\u2000A\u8080\ua4b0\u1e9e\t\u9028\u007f\u03a3\ueb40\ue3ce\u200b\udbc4\udec7\\\u001fS\u000b\u95f4\ua216\u200a",
+          "output": true,
+          "prompt_tokens": 2027,
+          "total_tokens": 4208,
+          "latency_ms": 53895,
+          "status": "error",
+          "error": "F\uc928\ueda1T\t\u03c2\u489c",
+          "span_id": null,
+          "started_at": "2058-03-15T21:48:19.564192+14:00",
+          "messages_snapshot": null
+        },
+        {
+          "step_id": "step-5-\u2002\u202fO\u2028",
+          "kind": "memory_retrieval",
+          "agent_name": "refund-officer",
+          "parent_id": "step-1-^[\u202f\u2007",
+          "input": 854,
+          "decision": {
+            "tool": "\u4963JS\u4f90\u202f\u9e0b",
+            "args": {}
+          },
+          "output": {
+            " \u2006#\u2002": true,
+            "\uea15\u2007\u8cbb\udb88\udeebz\u001c": -892,
+            "\ucd079\uffff": [
+              -3815.70703125
+            ]
+          },
+          "prompt_tokens": 641,
+          "completion_tokens": 3212,
+          "total_tokens": 3853,
+          "latency_ms": 24685,
+          "status": "ok",
+          "span_id": null,
+          "started_at": "2061-04-23T14:54:16",
+          "messages_snapshot": [
+            {
+              "role": "user",
+              "content": "\u1369\u3000\u00ad\u013c&h \uffff\ud83d\ude00OK(L\ud881\udf8a"
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "error": "TypeError",
+      "message": "DecisionStep.__init__() got an unexpected keyword argument 'metrics'"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict: unknown keys / missing required raise TypeError, bad kind or date ValueError"
+  },
+  {
+    "id": "trace.from-dict-errors.0010",
+    "area": "trace",
+    "kind": "roundtrip",
+    "compare": "bytes",
+    "input": {
+      "run_id": "run-f3dd67118300a9e2f9df36e896853ed8",
+      "root_agent": "triage",
+      "schema_version": 2,
+      "user_query": "",
+      "final_response": "\ufb01\u001c\u078c\u001f\udb9b\udca4\ud858\udc90R\u001c[\t%\"zO\udb98\ude5a6\u13a0\uf818\ud882\udf76",
+      "status": "partial",
+      "handoff_chain": [],
+      "created_at": "2170-05-23T09:03:23.168766+00:30",
+      "completed_at": null,
+      "parent_run_id": null,
+      "forked_from_step": null,
+      "edit": null,
+      "steps": [
+        {
+          "step_id": "step-0-",
+          "kind": "guardrail",
+          "agent_name": "fraud-review",
+          "parent_id": null,
+          "agent_stack": [],
+          "input": "N\u749d",
+          "decision": {
+            "tool": "\r/uU\u001e\u96c0",
+            "args": {
+              "&\ub604": "\ue000\u00ad\ufeffk",
+              "\ufeff%\ud86e\udcf7J\u0130\f": false
+            }
+          },
+          "rationale": null,
+          "output": [
+            "\"\f",
+            {
+              "\u200aqg\udba4\uddd2}": {
+                "{\u001f\u00a0": "z3\u4832\udb40\udd60\u7dc0\ubf36\ud864\ude0d",
+                "\u62f9m~": null,
+                "\u5915": -865.5008799311132
+              },
+              "\u978c\u5f49;a\u84bc": [
+                -4149723.8509111376,
+                "\udbcf\udc76\ud81f\uded0\u9e7bI\udbfb\ude76/&\u2000\u001f",
+                926.4491368321303
+              ]
+            },
+            [
+              {
+                "\udba4\uddbdkzE\u00e9": "\u7c52m\u2af1x\u3f36\uf354\t"
+              },
+              -283.89367045113966,
+              "\u4e2d\ub417\u200a\udbe2\udfe5",
+              "roq"
+            ],
+            false
+          ],
+          "prompt_tokens": 4361,
+          "completion_tokens": 3496,
+          "latency_ms": 57597,
+          "status": "ok",
+          "error": null,
+          "span_id": null,
+          "started_at": "2074-05-25T23:51:55+01:00",
+          "messages_snapshot": [
+            {
+              "role": "user",
+              "content": ""
+            }
+          ],
+          "data_labels": [
+            "finance",
+            "health"
+          ]
+        },
+        {
+          "step_id": "step-1-",
+          "kind": "",
+          "agent_name": "\u7814\u7a76\u54e1",
+          "turn": 12,
+          "parent_id": null,
+          "agent_stack": [],
+          "input": [],
+          "decision": {
+            "tool": "R \u0149",
+            "args": 687562324202827
+          },
+          "output": false,
+          "prompt_tokens": 913,
+          "completion_tokens": 1831,
+          "latency_ms": 59941,
+          "status": "ok",
+          "span_id": null,
+          "started_at": "2056-04-21T03:17:22.986725Z",
+          "messages_snapshot": [
+            {
+              "role": "user",
+              "content": ""
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "error": "ValueError",
+      "message": "'' is not a valid StepKind"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict: unknown keys / missing required raise TypeError, bad kind or date ValueError"
+  },
+  {
+    "id": "trace.from-dict-errors.0011",
+    "area": "trace",
+    "kind": "roundtrip",
+    "compare": "bytes",
+    "input": {
+      "run_id": "run-d75fd563e7804fdea245eeaf587f1614",
+      "root_agent": "\u7814\u7a76\u54e1",
+      "schema_version": 2,
+      "user_query": "",
+      "final_response": "",
+      "status": "success",
+      "handoff_chain": [
+        "refund-officer",
+        "agent \u00fc"
+      ],
+      "created_at": "2007-04-12T21:12:19.565500+10:00",
+      "completed_at": null,
+      "parent_run_id": null,
+      "forked_from_step": null,
+      "edit": null,
+      "steps": [
+        {
+          "step_id": "step-0-\u202f\u000b\u200a",
+          "kind": "routing",
+          "agent_name": "agent \u00fc",
+          "turn": 2,
+          "parent_id": null,
+          "agent_stack": [
+            "agent \u00fc",
+            "triage"
+          ],
+          "input": 582,
+          "decision": "\u2004Y\ud694\t\ud86e\ude84",
+          "output": true,
+          "completion_tokens": 4501,
+          "total_tokens": 6377,
+          "status": "ok",
+          "error": null,
+          "span_id": "b34f1e5ea507f6b2",
+          "started_at": "2143-10-28T12:14:01+00:30",
+          "data_labels": [
+            "pii"
+          ]
+        },
+        {
+          "step_id": "step-1-i\ufb01\u2002",
+          "kind": "workflow_step",
+          "agent_name": "",
+          "turn": 1,
+          "agent_stack": [],
+          "input": "\u1e9e\udb96\udfeb",
+          "decision": {
+            "tool": " /",
+            "args": [
+              "\udba2\udea1\u001c\ua3cb\udbb0\udef8\u1680k\ud846\udf81\u200a\u2009"
+            ]
+          },
+          "rationale": null,
+          "output": null,
+          "completion_tokens": 2960,
+          "total_tokens": 3813,
+          "latency_ms": 987,
+          "status": "ok",
+          "error": null,
+          "span_id": null,
+          "started_at": "2126-11-29T15:56:47+01:00",
+          "messages_snapshot": [
+            {
+              "role": "user",
+              "content": "^Y\u2028\ud878\ude42\u200b\ud840\ude01\u3d35"
+            }
+          ],
+          "data_labels": [
+            "finance",
+            "health"
+          ]
+        },
+        {
+          "step_id": "step-2-\u1680)\u83b4",
+          "kind": "reasoning",
+          "agent_name": "agent \u00fc",
+          "turn": 10,
+          "parent_id": null,
+          "agent_stack": [
+            "agent \u00fc",
+            "refund-officer",
+            "triage"
+          ],
+          "input": "\u30bbK\u3ede~\u8ec9\u00a0\uc2d65\u083d",
+          "decision": null,
+          "rationale": "\u00a0",
+          "output": "\u99e0\u1cd5R\u200aK\udbb3\udfed\u01c5",
+          "prompt_tokens": 4283,
+          "completion_tokens": 1144,
+          "total_tokens": 5427,
+          "latency_ms": 15644,
+          "status": "error",
+          "error": ">\u91edR\u03a3z\ue000GC\u2055\udba8\ude5e\u001f\u0007\udbe3\udcb8\u8130\t\udbb6\ude4d_c+\u3000",
+          "span_id": "b48788dceb2d26d6",
+          "started_at": "2126-09-07T03:04:28",
+          "messages_snapshot": [
+            {
+              "role": "user",
+              "content": "_\u452dG\u9b79r\u6146&\u1c1b\u001cW\u007f\u347f\u000b\uab70\u03c2Po\ud81c\udf83\u2d40"
+            }
+          ],
+          "data_labels": [
+            "finance"
+          ]
+        },
+        {
+          "step_id": "step-3-\u200al\n",
+          "kind": "guardrail",
+          "agent_name": "\u7814\u7a76\u54e1",
+          "turn": 1,
+          "parent_id": "step-2-\u1680)\u83b4",
+          "agent_stack": [],
+          "input": [
+            "\uffffSv\u0085",
+            [
+              false,
+              902,
+              "\u2028\u6a01"
+            ],
+            [
+              {
+                "\u200a \u13a0:": 284,
+                "\ud801\udc00\uc31d\u7f81\u200a\u3ddah": -56.108250031865055,
+                "U\n": -707
+              }
+            ],
+            {
+              "\ua0a1\ud81a\ude5b:\u0130bc": [
+                -768,
+                ""
+              ],
+              "\u0085\ua6c4": 4.0411938636700384e-08,
+              "\u202f\udbff\udffa\u2008\ud86c\ude4a\u2005": {
+                "\u01c51W\u00ad\udb96\udd706": "",
+                "L": null,
+                "\u0000O\uff5d\u0000": "",
+                "\u2029\udbf3\udd4b\u2000": 94.13158679943695
+              }
+            }
+          ],
+          "decision": null,
+          "rationale": "\u0149\u0085}\u20077\ud801\udc00\udbad\udcab\udb90\udf24\ufee5\uf929\u5c15\u13a0",
+          "output": [
+            [
+              [],
+              "\n",
+              [
+                93,
+                776.5547964476743
+              ],
+              ""
+            ]
+          ],
+          "prompt_tokens": 1866,
+          "completion_tokens": 1390,
+          "latency_ms": 5315,
+          "error": null,
+          "span_id": "449dc37900515996",
+          "started_at": "2020-01-01T10:60:00"
+        }
+      ]
+    },
+    "expected": {
+      "error": "ValueError",
+      "message": "minute must be in 0..59"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict: unknown keys / missing required raise TypeError, bad kind or date ValueError"
+  },
+  {
+    "id": "trace.from-dict-errors.0012",
+    "area": "trace",
+    "kind": "roundtrip",
+    "compare": "bytes",
+    "input": {
+      "run_id": "run-e0cd2ab702396af01d1bcb161838dfb8",
+      "root_agent": "fraud-review",
+      "schema_version": 2,
+      "user_query": "L$\ub483\u00859x\u00a0\udb9e\udf4c0K\t3\ufe05&",
+      "final_response": " \ua926\ud86e\udfca\u10f9\udb8e\udd53\u03a3\u4e2d\u56db\uac5d\uf177",
+      "status": "error",
+      "handoff_chain": [
+        "triage",
+        "agent \u00fc"
+      ],
+      "created_at": "2120-04-08T18:19:20-05:00",
+      "completed_at": null,
+      "parent_run_id": null,
+      "forked_from_step": null,
+      "edit": null,
+      "steps": [
+        {
+          "step_id": "step-0-\u00ad2\u2028",
+          "kind": "LLM_CALL",
+          "agent_name": "fraud-review",
+          "turn": 0,
+          "parent_id": null,
+          "agent_stack": [],
+          "input": -365.9814453125,
+          "decision": null,
+          "rationale": null,
+          "output": [
+            [
+              null
+            ],
+            83.98549948625373
+          ],
+          "prompt_tokens": 4894,
+          "total_tokens": 5743,
+          "latency_ms": 45527,
+          "status": "ok",
+          "error": null,
+          "span_id": "bc6211587b84fbbd",
+          "started_at": "2154-08-10T14:25:32.034007-08:00"
+        },
+        {
+          "step_id": "step-1-\u2004_",
+          "kind": "handoff",
+          "agent_name": "",
+          "turn": 7,
+          "parent_id": "step-0-\u00ad2\u2028",
+          "agent_stack": [
+            "\u7814\u7a76\u54e1"
+          ],
+          "input": [
+            [
+              -482,
+              8890656849878977,
+              -806.5349398568571
+            ],
+            {},
+            "\u2001\u001f\u200b\n"
+          ],
+          "output": 4.968908865209329,
+          "prompt_tokens": 2841,
+          "completion_tokens": 3954,
+          "total_tokens": 6795,
+          "latency_ms": 48742,
+          "status": "ok",
+          "error": null,
+          "span_id": "2945728fdbfa8753",
+          "started_at": "2092-08-08T17:01:38.399027+14:00",
+          "messages_snapshot": null,
+          "data_labels": []
+        },
+        {
+          "step_id": "step-2-",
+          "kind": "handoff",
+          "agent_name": "\u7814\u7a76\u54e1",
+          "turn": 5,
+          "parent_id": "step-0-\u00ad2\u2028",
+          "agent_stack": [],
+          "input": {
+            "/Xj\ud83c\ude2c": "\uf10a\udb9e\udd00}\u2005\u6fe0n4\ud84a\uddab",
+            "\ubafe\u001c\u839aZ\ufeff ": "\\M#\u24d2A\u1e9e\udbff\udfff"
+          },
+          "decision": {
+            "tool": "\u7fc3\uf1e2L\u2006Q",
+            "args": [
+              "\u836e",
+              -4418462376670709
+            ]
+          },
+          "rationale": null,
+          "output": [
+            298.0128085054423
+          ],
+          "prompt_tokens": 783,
+          "completion_tokens": 120,
+          "total_tokens": 903,
+          "latency_ms": 25020,
+          "status": "ok",
+          "error": null,
+          "span_id": null,
+          "started_at": "2055-07-10T05:24:54.689435+05:30",
+          "data_labels": [
+            "finance",
+            "secret"
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "error": "ValueError",
+      "message": "'LLM_CALL' is not a valid StepKind"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict: unknown keys / missing required raise TypeError, bad kind or date ValueError"
+  },
+  {
+    "id": "trace.from-dict-errors.0013",
+    "area": "trace",
+    "kind": "roundtrip",
+    "compare": "bytes",
+    "input": {
+      "run_id": "run-198495b575304703f75a3b91e11a5db8",
+      "root_agent": "refund-officer",
+      "schema_version": 2,
+      "user_query": "",
+      "final_response": "",
+      "status": "error",
+      "handoff_chain": [],
+      "created_at": "2105-06-05T22:58:55.545611-12:00",
+      "completed_at": null,
+      "parent_run_id": null,
+      "forked_from_step": null,
+      "edit": null,
+      "steps": [
+        {
+          "step_id": "step-0-q",
+          "parent_id": null,
+          "agent_stack": [
+            "refund-officer",
+            "triage",
+            "fraud-review"
+          ],
+          "input": "\u0149\u2be8\u2000\u9797\u2b1a\udbae\udd61I \u5e425\u35a8",
+          "decision": "\u2005\u4f1a\u6e64\tZ\u79ac\u3000\udb9a\udd1a\ud800\udc44",
+          "rationale": "\u2003\u2000\u01306!\\A\u8dc1\u741a\ue000\u7e3a\ua964",
+          "output": -526,
+          "prompt_tokens": 123,
+          "completion_tokens": 2130,
+          "total_tokens": 2253,
+          "latency_ms": 42011,
+          "status": "ok",
+          "span_id": "2a5fb8734ef090cd",
+          "started_at": "2216-06-07T15:49:17.003459",
+          "data_labels": []
+        }
+      ]
+    },
+    "expected": {
+      "error": "TypeError",
+      "message": "DecisionStep.__init__() missing 2 required positional arguments: 'kind' and 'agent_name'"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict: unknown keys / missing required raise TypeError, bad kind or date ValueError"
+  },
+  {
+    "id": "trace.from-dict-errors.0014",
+    "area": "trace",
+    "kind": "roundtrip",
+    "compare": "bytes",
+    "input": {
+      "run_id": "run-4967f860bb85a42738c8f61ea76a6958",
+      "root_agent": "fraud-review",
+      "schema_version": 2,
+      "user_query": "",
+      "final_response": "\u4e2d\u2028\ua0d9\ufd80^\u2009\\\u03a3y\t\u490b\uf53bi\udb99\ude3eiN\ufe25m\ud85d\udda1N\u5e2a\u00e9&@%X\uab704~i\u963d@Ep{|b\u2098m\u7c4e",
+      "status": "max_turns",
+      "handoff_chain": [
+        "triage"
+      ],
+      "created_at": "2195-07-15T05:53:25.868953+14:00",
+      "completed_at": "2140-05-18T04:56:58.335738+05:45",
+      "parent_run_id": "run-\udbff\udfff",
+      "forked_from_step": "step-0-{\udbd7\uddd0",
+      "edit": {
+        "E\u13a0\ufd73\u77ac\u44a9<": -2670345569048098
+      },
+      "steps": [
+        {
+          "step_id": "step-0-{\udbd7\uddd0",
+          "kind": "handoff",
+          "agent_name": "",
+          "turn": 10,
+          "parent_id": null,
+          "agent_stack": [
+            "triage",
+            "\u7814\u7a76\u54e1"
+          ],
+          "rationale": null,
+          "completion_tokens": 1566,
+          "total_tokens": 2738,
+          "status": "ok",
+          "error": null,
+          "started_at": "2045-12-12T15:22:17+14:00",
+          "messages_snapshot": [
+            {
+              "role": "user",
+              "content": "\u202f\u2008dK\u200b\u956aSt\n\u03c2\u000b\ru\udb87\ude4ds@\u4e2d\u92b2\r"
+            }
+          ],
+          "data_labels": []
+        },
+        {
+          "step_id": "step-1-A",
+          "kind": "handoff",
+          "agent_name": "refund-officer",
+          "agent_stack": [
+            "triage",
+            "fraud-review"
+          ],
+          "input": [],
+          "rationale": "\ue000",
+          "output": [
+            []
+          ],
+          "prompt_tokens": 759,
+          "completion_tokens": 2109,
+          "total_tokens": 2868,
+          "latency_ms": 17158,
+          "status": "error",
+          "error": ">J\u001bul",
+          "span_id": "5a5d994898a60f5c",
+          "started_at": "2016-04-24T13:23:51+00:00",
+          "messages_snapshot": [
+            {
+              "role": "user",
+              "content": "\u9a82\uf3a5x\u2029\ued9cB\udbc6\udc70=\ud876\udc07-"
+            }
+          ],
+          "data_labels": [
+            "pii",
+            "secret"
+          ]
+        },
+        {
+          "step_id": "step-2-\u75a7\\",
+          "kind": "guardrail",
+          "agent_name": "triage",
+          "turn": 7,
+          "parent_id": "step-0-{\udbd7\uddd0",
+          "agent_stack": [],
+          "decision": {
+            "tool": "\ud820\udedf\u001f@",
+            "args": -773
+          },
+          "rationale": null,
+          "output": 0.9222285156030989,
+          "prompt_tokens": 1068,
+          "completion_tokens": 3547,
+          "total_tokens": 4615,
+          "latency_ms": 17918,
+          "status": "ok",
+          "error": null,
+          "started_at": "2219-04-23T01:55:19",
+          "messages_snapshot": [
+            {
+              "role": "user",
+              "content": "\u200b\u205f\u001fF\udba7\udf8c"
+            }
+          ],
+          "data_labels": [
+            "health"
+          ],
+          "agentName": 866.2861328125
+        }
+      ]
+    },
+    "expected": {
+      "error": "TypeError",
+      "message": "DecisionStep.__init__() got an unexpected keyword argument 'agentName'. Did you mean 'agent_name'?"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict: unknown keys / missing required raise TypeError, bad kind or date ValueError"
+  },
+  {
+    "id": "trace.from-dict-errors.0015",
+    "area": "trace",
+    "kind": "roundtrip",
+    "compare": "bytes",
+    "input": {
+      "run_id": "run-f1df835d01d8fbf5b694a0582c4adb7b",
+      "root_agent": "fraud-review",
+      "schema_version": 2,
+      "user_query": "",
+      "final_response": "",
+      "status": "partial",
+      "handoff_chain": [
+        "agent \u00fc"
+      ],
+      "created_at": "2100-05-20T21:41:07.392987+01:00",
+      "completed_at": null,
+      "parent_run_id": "run-",
+      "forked_from_step": "step-0-\ud85c\ude26",
+      "edit": {
+        "": "T\u00c5"
+      },
+      "steps": [
+        {
+          "step_id": "step-0-\ud85c\ude26",
+          "kind": "memory_retrieval",
+          "agent_name": "fraud-review",
+          "turn": 6,
+          "parent_id": null,
+          "agent_stack": [
+            "refund-officer",
+            "triage"
+          ],
+          "input": {
+            "": [
+              "\u200aU\u0085\ub588",
+              {
+                "\ud3e8\u4614c\udbba\udf1d\n": 4.829595943080911,
+                "": -3764282567687874
+              },
+              -6277220605539048
+            ],
+            "V]\ud820\udfbb": []
+          },
+          "decision": null,
+          "rationale": null,
+          "output": 809,
+          "completion_tokens": 1178,
+          "total_tokens": 3785,
+          "latency_ms": 12673,
+          "error": null,
+          "span_id": "be1fa3c46a9cc9d3",
+          "started_at": "1988-09-30T22:24:33.419358+00:30",
+          "messages_snapshot": null,
+          "stepId": 0.04830720918635404
+        }
+      ]
+    },
+    "expected": {
+      "error": "TypeError",
+      "message": "DecisionStep.__init__() got an unexpected keyword argument 'stepId'. Did you mean 'step_id'?"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict: unknown keys / missing required raise TypeError, bad kind or date ValueError"
+  },
+  {
+    "id": "trace.from-dict-errors.0016",
+    "area": "trace",
+    "kind": "roundtrip",
+    "compare": "bytes",
+    "input": {
+      "run_id": "run-e08017aad4c455e8dcc41f937d2427bf",
+      "schema_version": 2,
+      "user_query": "",
+      "final_response": "\u652d\u9a53Lo\u6a5c\u855a\udbd8\uddeaG2M\u2009d\u2006\u20282\rg~\u2009G\u200a\u3000\u8b2f \ud863\udf45\uc0103\t",
+      "status": "success",
+      "handoff_chain": [
+        "agent \u00fc"
+      ],
+      "created_at": "2216-01-01T02:23:55.270073+10:00",
+      "completed_at": null,
+      "parent_run_id": null,
+      "forked_from_step": null,
+      "edit": null,
+      "steps": [
+        {
+          "step_id": "step-0-G\\u\u5dc5",
+          "kind": "memory_retrieval",
+          "agent_name": "refund-officer",
+          "turn": 4,
+          "parent_id": null,
+          "input": {
+            "(\u3000": "\u579fu\\9\u00df\"\u2028"
+          },
+          "completion_tokens": 3632,
+          "total_tokens": 6446,
+          "latency_ms": 9131,
+          "status": "ok",
+          "error": null,
+          "span_id": null,
+          "started_at": "2159-01-07T03:53:43.846416-08:00",
+          "messages_snapshot": [
+            {
+              "role": "user",
+              "content": "\u001c6L2:\u1680\u00a0"
+            }
+          ],
+          "data_labels": [
+            "health",
+            "secret"
+          ]
+        },
+        {
+          "step_id": "step-1-7\ua901\ud881\uddeb",
+          "kind": "tool_call",
+          "agent_name": "",
+          "turn": 5,
+          "agent_stack": [
+            "triage"
+          ],
+          "input": [],
+          "decision": {
+            "tool": "\ud83d\ude10P\ucc03y",
+            "args": {
+              "&\udbf1\udf3a": 706,
+              "": 70476516.99534088,
+              "PR\u03a3@\u202f": -892.8906420102907,
+              "\u3bb8\ub7c2\u000b": 3407.390625
+            }
+          },
+          "rationale": null,
+          "output": {
+            "\u00ad": true,
+            "K\udbd7\udce7;\u4901": {
+              "\u2004\ub035\ud847\udda6": "\u2005\u971f]\ua311\ud850\udf7a\\",
+              "\ud862\udda9\t@z": 4111580122.736287
+            }
+          },
+          "prompt_tokens": 3891,
+          "completion_tokens": 2105,
+          "latency_ms": 19507,
+          "error": null,
+          "span_id": null,
+          "started_at": "2214-01-02T01:50:41.479709+00:00",
+          "messages_snapshot": [
+            {
+              "role": "user",
+              "content": "6K\u1751\u3000C,\u0130\u202f"
+            }
+          ],
+          "data_labels": []
+        },
+        {
+          "step_id": "step-2-",
+          "kind": "memory_write",
+          "agent_name": "fraud-review",
+          "parent_id": "step-0-G\\u\u5dc5",
+          "agent_stack": [
+            "\u7814\u7a76\u54e1"
+          ],
+          "input": "\udbee\udeb1\f\u6ddf\udbcf\udf38\u2000\u001d\uf383O\uc291\uefb7",
+          "decision": "{\ube59\u001c\ubcbe\ud805\udcc2\udb8e\udc0d\ucbce\u333b",
+          "rationale": null,
+          "prompt_tokens": 667,
+          "completion_tokens": 2875,
+          "total_tokens": 3542,
+          "latency_ms": 56528,
+          "status": "ok",
+          "error": null,
+          "span_id": "97eb1f0443b96afd",
+          "started_at": "2209-10-22T10:55:09.688117+10:00",
+          "data_labels": []
+        },
+        {
+          "step_id": "step-3-\udb40\udc01",
+          "kind": "workflow_step",
+          "agent_name": "\u7814\u7a76\u54e1",
+          "turn": 5,
+          "parent_id": "step-1-7\ua901\ud881\uddeb",
+          "agent_stack": [
+            "agent \u00fc",
+            "refund-officer",
+            "\u7814\u7a76\u54e1"
+          ],
+          "input": {
+            "%\t\\\udbff\udfff": -690
+          },
+          "rationale": "W\udb83\udebe\u000b\u2af7\ud840\ude61\u13a0d\uaf29\u2009\udbff\udfff\uffa3k\ucc42\u01c5\ub198M\ud862\udce3S\ubc22\ub0190\u202f\udbdb\udf41*\ubbb1\u001d",
+          "output": -6257232860670287,
+          "prompt_tokens": 1799,
+          "completion_tokens": 1978,
+          "total_tokens": 3777,
+          "error": null,
+          "span_id": null,
+          "started_at": "2102-10-22T05:18:59-08:00",
+          "messages_snapshot": [
+            {
+              "role": "user",
+              "content": "\u0658\u01c5\u2008\u2000z>\ucd22\u2004\u0085\u0699\u0000 \u13a0<\u2474\u2509K\t/"
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "error": "TypeError",
+      "message": "DecisionTrace.__init__() missing 1 required positional argument: 'root_agent'"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict: unknown keys / missing required raise TypeError, bad kind or date ValueError"
+  },
+  {
+    "id": "trace.from-dict-errors.0017",
+    "area": "trace",
+    "kind": "roundtrip",
+    "compare": "bytes",
+    "input": {
+      "run_id": "run-c0291c5c792e4e3c06db2d5a6daf7891",
+      "root_agent": "triage",
+      "schema_version": 2,
+      "user_query": "",
+      "final_response": "",
+      "status": "error",
+      "handoff_chain": [
+        "\u7814\u7a76\u54e1",
+        "triage",
+        "refund-officer"
+      ],
+      "created_at": "2217-01-09T17:26:51.099467+00:00",
+      "completed_at": null,
+      "parent_run_id": null,
+      "forked_from_step": null,
+      "edit": null,
+      "steps": [
+        {
+          "step_id": "step-0-\udbe5\uddcf}",
+          "kind": "memory_retrieval",
+          "agent_name": "\u7814\u7a76\u54e1",
+          "turn": 6,
+          "parent_id": null,
+          "agent_stack": [
+            "refund-officer"
+          ],
+          "input": [
+            true,
+            {
+              "\ue886,\r7\udb90\udc23\u03a3": [
+                714,
+                "\udbe5\udf22"
+              ]
+            }
+          ],
+          "decision": {
+            "tool": "\u000b",
+            "args": "_\udbda\udd43!\u2009"
+          },
+          "rationale": null,
+          "output": [
+            [
+              false,
+              []
+            ]
+          ],
+          "prompt_tokens": 1799,
+          "completion_tokens": 3105,
+          "total_tokens": 4904,
+          "latency_ms": 8667,
+          "status": "ok",
+          "error": null,
+          "span_id": "cb66667298c7e5e5",
+          "started_at": "2175-09-18T08:20:15.165923+00:30",
+          "messages_snapshot": null,
+          "data_labels": []
+        },
+        {
+          "step_id": "step-1-/",
+          "kind": "",
+          "agent_name": "agent \u00fc",
+          "turn": 0,
+          "parent_id": "step-0-\udbe5\uddcf}",
+          "agent_stack": [],
+          "input": -4135921570882883,
+          "decision": "\u2008\uaeec\ueea3\f_2\uf9c8n",
+          "rationale": "F\udbca\udd31\udba4\udc330\ud86c\udd2f\r\\\ue7a0\t\u2995R\udbce\udef6\u800d\ud81d\udfcb.`1|\ud835\udd18%y\u007f\u001c\uceb1HC|\u4b63W\u3237\u1f3d~F\u205f\f",
+          "completion_tokens": 3416,
+          "total_tokens": 7365,
+          "latency_ms": 55259,
+          "status": "ok",
+          "error": null,
+          "span_id": "fa695feb83adf82a",
+          "started_at": "2045-02-20T17:13:32.952588-12:00",
+          "messages_snapshot": [
+            {
+              "role": "user",
+              "content": "#\u0f66J\u1680RL"
+            }
+          ],
+          "data_labels": []
+        },
+        {
+          "step_id": "step-2-\u0fd5=\u2005 ",
+          "kind": "workflow_step",
+          "agent_name": "\u7814\u7a76\u54e1",
+          "turn": 1,
+          "parent_id": "step-1-/",
+          "agent_stack": [
+            "agent \u00fc",
+            "\u7814\u7a76\u54e1"
+          ],
+          "input": {},
+          "decision": {
+            "tool": "\ud835\udd18",
+            "args": {}
+          },
+          "output": {
+            "\udbab\ude3c\ud878\udf91\udbdd\udd35\ud87a\udfb1\u205f": {
+              "d]\ud866\udf2c": 9.097315167216432e-07,
+              "": [
+                "m~\u24c8*G\u5fea\u205f\u2028\ud807\udf26m\u00a0",
+                77.59742940196584,
+                582.5604595765594,
+                "\u00dfC-3:"
+              ],
+              "\u2028+": 7914111185218466,
+              "}\ua6df": -11282.703125
+            }
+          },
+          "prompt_tokens": 360,
+          "completion_tokens": 2103,
+          "total_tokens": 2463,
+          "status": "error",
+          "error": "\u0085",
+          "span_id": "b8fa1f44825c54b5",
+          "started_at": "2146-04-29T14:48:20.935990+10:00",
+          "messages_snapshot": null,
+          "data_labels": [
+            "finance",
+            "health"
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "error": "ValueError",
+      "message": "'' is not a valid StepKind"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict: unknown keys / missing required raise TypeError, bad kind or date ValueError"
+  },
+  {
+    "id": "trace.from-dict-errors.0018",
+    "area": "trace",
+    "kind": "roundtrip",
+    "compare": "bytes",
+    "input": {
+      "run_id": "run-74a87dcf5e42259d5eaad120419455ea",
+      "root_agent": "agent \u00fc",
+      "schema_version": 2,
+      "user_query": "",
+      "final_response": "",
+      "status": "max_turns",
+      "handoff_chain": [],
+      "created_at": "2010-01-21T23:44:27.436861+00:30",
+      "completed_at": null,
+      "parent_run_id": null,
+      "forked_from_step": null,
+      "edit": null,
+      "steps": [
+        {
+          "step_id": "step-0-x\uea6a",
+          "kind": "llm_call",
+          "agent_name": "\u7814\u7a76\u54e1",
+          "parent_id": null,
+          "agent_stack": [
+            "refund-officer",
+            "triage"
+          ],
+          "decision": "*6\"\udbed\udfeb\u30ba[\udba4\udcb7",
+          "rationale": "\uba51\u06d8i\f\ud85e\udccdx\ud83d\ude00\udbd9\udfe9\ud86e\udd15=b\u3000\u001f\ud81c\udc4a\u9702\u001f\u3771\u1680\u001f\u0007\uce98-",
+          "output": [],
+          "prompt_tokens": 1048,
+          "total_tokens": 2451,
+          "latency_ms": 14606,
+          "status": "error",
+          "error": "\"\u00a0DcV\r",
+          "span_id": null,
+          "started_at": "2020-01-01T10:60:00",
+          "messages_snapshot": [
+            {
+              "role": "user",
+              "content": "B\ud801\udc00("
+            }
+          ],
+          "data_labels": []
+        },
+        {
+          "step_id": "step-1-",
+          "kind": "guardrail",
+          "agent_name": "refund-officer",
+          "turn": 0,
+          "parent_id": "step-0-x\uea6a",
+          "agent_stack": [
+            "agent \u00fc",
+            "triage"
+          ],
+          "input": [
+            [
+              [
+                5.62829061432245e-07,
+                498103.03535085695
+              ],
+              {
+                "\u2000\u3000\u200b\udbb7\udee7": 828,
+                "\udb86\udfc7": 9.435583294949762e-06,
+                "\ud801\udc00": "^mPx\u2449\u205f[",
+                "\udbe2\udc8f\u200b": ""
+              },
+              "\ud87a\ude54)U\u9117\u2003?%\uc712D\u000bn\u001c",
+              707.0151274098296
+            ],
+            {
+              "\udbce\udc5c\u202f(\ufb01\udb83\udfd6": [
+                false,
+                2328670413883185
+              ],
+              "9f": 764
+            }
+          ],
+          "rationale": null,
+          "prompt_tokens": 4200,
+          "completion_tokens": 496,
+          "total_tokens": 4696,
+          "latency_ms": 59568,
+          "status": "ok",
+          "error": null,
+          "span_id": null,
+          "started_at": "2005-11-27T04:55:53.093027+00:30",
+          "data_labels": [
+            "pii"
+          ]
+        },
+        {
+          "step_id": "step-2-\ufe3c%",
+          "kind": "reasoning",
+          "agent_name": "triage",
+          "turn": 11,
+          "parent_id": "step-0-x\uea6a",
+          "input": null,
+          "decision": "\udba4\uddf7'",
+          "rationale": null,
+          "prompt_tokens": 4792,
+          "completion_tokens": 4615,
+          "total_tokens": 9407,
+          "latency_ms": 42671,
+          "status": "ok",
+          "error": null,
+          "span_id": "c5558462732524d7",
+          "started_at": "2115-06-04T10:58:50.099141+00:00",
+          "messages_snapshot": [
+            {
+              "role": "user",
+              "content": "Z\u360f\u4587\u01c5\ud36a\u202f|x\u2001u"
+            }
+          ],
+          "data_labels": [
+            "pii"
+          ]
+        },
+        {
+          "step_id": "step-3-",
+          "kind": "workflow_step",
+          "agent_name": "",
+          "turn": 5,
+          "parent_id": null,
+          "decision": "\udbe1\udd6dha)\ube0a\ueb3a",
+          "output": false,
+          "prompt_tokens": 2544,
+          "total_tokens": 3848,
+          "latency_ms": 4331,
+          "status": "ok",
+          "error": null,
+          "span_id": "aa3cbfb79e1a3e96",
+          "started_at": "2130-06-09T14:46:31.989132+00:30",
+          "messages_snapshot": null,
+          "data_labels": []
+        }
+      ]
+    },
+    "expected": {
+      "error": "ValueError",
+      "message": "minute must be in 0..59"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict: unknown keys / missing required raise TypeError, bad kind or date ValueError"
+  },
+  {
+    "id": "trace.from-dict-errors.0019",
+    "area": "trace",
+    "kind": "roundtrip",
+    "compare": "bytes",
+    "input": {
+      "run_id": "run-908a0094cbd531d6887766087c06b7a9",
+      "root_agent": "\u7814\u7a76\u54e1",
+      "schema_version": 2,
+      "user_query": "",
+      "final_response": "",
+      "status": "success",
+      "handoff_chain": [
+        "fraud-review",
+        "refund-officer"
+      ],
+      "created_at": "2147-10-25T00:56:51.914648",
+      "completed_at": "2041-11-21T15:58:12+05:30",
+      "parent_run_id": null,
+      "forked_from_step": null,
+      "edit": null,
+      "steps": [
+        {
+          "step_id": "step-0-\u2002\u25a1\u72f7\u205f",
+          "kind": "llm_call",
+          "agent_name": "\u7814\u7a76\u54e1",
+          "turn": 12,
+          "parent_id": null,
+          "agent_stack": [
+            "agent \u00fc"
+          ],
+          "input": [
+            4754219098802173,
+            "\ud874\udd7c",
+            [
+              {},
+              220687.7663091289,
+              {}
+            ]
+          ],
+          "decision": null,
+          "rationale": null,
+          "output": {
+            "@\ud82c\udca1S\ud84c\uddfe\ud501": "\ud882\udf5a\u86f3@\u3000",
+            "\ua025'P\u6f81\u0149": -164.50675812417728,
+            "\u001d\ud876\ude14\f": "[\u29f1f\u06af\udbf0\udfb6\u3000\r\u9d65\u0007|\u7c19\u3000"
+          },
+          "prompt_tokens": 2781,
+          "completion_tokens": 1466,
+          "status": "ok",
+          "error": null,
+          "span_id": null,
+          "started_at": "2124-05-15T16:53:08.446830Z",
+          "messages_snapshot": null,
+          "data_labels": [],
+          "m\ua0e1\ueb6f4\n4_x": {}
+        },
+        {
+          "step_id": "step-1-\u2006\u767d\ubb4d\u202f",
+          "kind": "memory_write",
+          "agent_name": "agent \u00fc",
+          "input": "\ud81d\udd3a\ub2fb+*\udbff\udfff\u3e59\u000b\u202f:Tat",
+          "decision": {
+            "tool": "Q",
+            "args": 0.060136641338792776
+          },
+          "rationale": null,
+          "output": 131.05917340292035,
+          "prompt_tokens": 674,
+          "completion_tokens": 2354,
+          "total_tokens": 3028,
+          "status": "ok",
+          "error": null,
+          "span_id": "0513b0aaa9bc2975",
+          "started_at": "2068-02-24T15:48:59.410143-12:00",
+          "data_labels": []
+        },
+        {
+          "step_id": "step-2-,",
+          "kind": "tool_call",
+          "agent_name": "agent \u00fc",
+          "turn": 7,
+          "parent_id": "step-0-\u2002\u25a1\u72f7\u205f",
+          "agent_stack": [
+            "fraud-review",
+            "\u7814\u7a76\u54e1",
+            "triage"
+          ],
+          "input": -3.9516262418768115e-10,
+          "decision": {
+            "tool": "\u4d0b0\ud82c\uddd3\ue000\u1680",
+            "args": "\na\uc99d-\u13df\u71d7\u00dfAv\ud807\udc88L"
+          },
+          "rationale": "\u2005\ud737$\ud856\udf66\udbff\udfff\u0378\ub91e\u00c5\udbd9\udc9c\udbbe\udc58 \udb82\ude8e\udbef\udf93,\u3000\u001cn\u03a3*\u001c\ud820\ude84K\udbf2\udcb5\ud64cj\ud376\u7f30\u3c0e",
+          "output": 475,
+          "prompt_tokens": 4294,
+          "latency_ms": 34112,
+          "status": "error",
+          "error": "\uffff8\u5d8ex\u13a0\udbd5\udd20F\u2000\u200b\udb40\udc6d\u6a25\u03c2\u96cf",
+          "span_id": "317162804e2ddc36",
+          "started_at": "2133-09-25T10:20:04.477550-05:00",
+          "messages_snapshot": null,
+          "data_labels": []
+        },
+        {
+          "step_id": "step-3-t\udbd6\udc75\ud878\uddd9\udb9d\udd86",
+          "kind": "workflow_step",
+          "agent_name": "triage",
+          "turn": 12,
+          "parent_id": "step-0-\u2002\u25a1\u72f7\u205f",
+          "agent_stack": [
+            "triage"
+          ],
+          "input": [],
+          "decision": "U\u0967",
+          "rationale": null,
+          "output": -5765135980532434,
+          "prompt_tokens": 3694,
+          "completion_tokens": 2066,
+          "total_tokens": 5760,
+          "latency_ms": 58140,
+          "status": "ok",
+          "error": null,
+          "span_id": null,
+          "started_at": "2171-12-14T18:53:55.635597Z",
+          "messages_snapshot": [
+            {
+              "role": "user",
+              "content": "\udb93\ude6aY[\ua5bb\u17e5\uab70\nyC\udb40\udc019\u03a3'\uf1fc\u001cU\u8436\udbc3\udfbaUx"
+            }
+          ],
+          "data_labels": []
+        }
+      ]
+    },
+    "expected": {
+      "error": "TypeError",
+      "message": "DecisionStep.__init__() got an unexpected keyword argument 'm\ua0e1\ueb6f4\n4_x'"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict: unknown keys / missing required raise TypeError, bad kind or date ValueError"
+  },
+  {
+    "id": "trace.from-dict-errors.0020",
+    "area": "trace",
+    "kind": "roundtrip",
+    "compare": "bytes",
+    "input": {
+      "run_id": "run-de9076fba98da117b4c0297def1957ea",
+      "root_agent": "refund-officer",
+      "schema_version": 2,
+      "user_query": "& g\u01c5\u03a3\u3f9b\t\uf5ea\u9332\ud367\\\u001f\u202f\u4a31YSA\"s",
+      "final_response": "",
+      "status": "max_turns",
+      "handoff_chain": [],
+      "created_at": "2131-11-07T06:20:43+00:30",
+      "completed_at": "2025-01-26T13:49:15.439853+01:00",
+      "parent_run_id": null,
+      "forked_from_step": null,
+      "edit": null,
+      "steps": [
+        {
+          "step_id": "step-0-\u0085'\u200a",
+          "kind": "routing",
+          "agent_name": "",
+          "turn": 0,
+          "parent_id": null,
+          "agent_stack": [],
+          "rationale": "O\udb40\udc01\u1680\u4ebb\u6f50\u2000\u6bab\u8cf3\ud870\udda0\u7c1d\udb8d\udfc4\u57c7\n,\uf2e47\u0130\u0130\ue658\u001c\udbe6\udd595\u001f\u001d\uec40\u9832\u2028#\u205f\udbff\udfff\ub83fw\"mi\u00ad\ue000\u2004",
+          "output": 955,
+          "prompt_tokens": 2773,
+          "total_tokens": 6272,
+          "latency_ms": 10879,
+          "status": "ok",
+          "error": null,
+          "started_at": "2151-11-18T17:05:08.554508+01:00",
+          "messages_snapshot": null
+        },
+        {
+          "step_id": "step-1-\u03a3",
+          "kind": "memory_write",
+          "agent_name": "",
+          "turn": 6,
+          "parent_id": "step-0-\u0085'\u200a",
+          "agent_stack": [],
+          "input": {},
+          "decision": "\u202f\r",
+          "rationale": "]o\u2007\u69f7\u00ady\ud85b\udce3\u2000.\u2005\ud85a\udd8bw\u78ba\u8b63\u40cau$;\ud867\udffb\u4e2d[\fX\u0085\u205f\u4db9,\u00c5j",
+          "output": "\ua799\uf5b2",
+          "prompt_tokens": 1492,
+          "completion_tokens": 3897,
+          "total_tokens": 5389,
+          "latency_ms": 57284,
+          "error": null,
+          "span_id": "80fe7482b2b9c71e",
+          "started_at": "1983-09-02T02:10:16+05:45"
+        },
+        {
+          "step_id": "step-2-\u001c",
+          "kind": "tool_call",
+          "agent_name": "triage",
+          "turn": 12,
+          "agent_stack": [],
+          "input": {},
+          "decision": "",
+          "rationale": "\uf7b7\u7fcb\u191c\ubcacM\udbbe\udc12\ud80b\udfb3\udbbd\udf8e\udbde\udd07\u3000\u2029\u2029\u0085()-",
+          "output": {
+            "\u0000\"h\u200b\uc20d~": {
+              "": [
+                1761409634753648
+              ],
+              "/\u7aac\u007fT(\u3000": [
+                "\u78ceg7eW\ud86d\udfcf\uaaaf*\u6f53\u001f",
+                "\u1680a>w\ud868\udf71\uc2a2\ufb01#",
+                412
+              ]
+            },
+            "\u2004\u2ae1": 694.7815278417245,
+            "\ub51a\udbe4\ude3b\u205f[pV": -764.6501939720426
+          },
+          "prompt_tokens": 1744,
+          "completion_tokens": 2803,
+          "total_tokens": 4547,
+          "latency_ms": 17743,
+          "status": "error",
+          "error": "\u2029m^f\r~\u205f",
+          "span_id": null,
+          "started_at": "2136-06-03T23:13:52+14:00",
+          "data_labels": []
+        },
+        {
+          "step_id": "step-3-",
+          "kind": "handoff",
+          "agent_name": "",
+          "turn": 1,
+          "input": -248.42483766627345,
+          "decision": {
+            "tool": "\u2003n\u001b\u2004W8",
+            "args": -43
+          },
+          "rationale": "\udba3\udfd7h\uf755>=u\u2005p\u9b93\ue6db\ud83d\ude00rw\udbf5\udfb9\uffffC\u2029\ubbe3-\ucb4e\ud85d\udf02\uc9e8\udbab\ude24\u2008\ud835\udd18\r\u2004\u0310\u0000*\u001b\rv|\udbe6\udd6d\ud872\udf62\u202f\ud811\udd3a",
+          "output": -4.408702204635673e-14,
+          "completion_tokens": 433,
+          "total_tokens": 3295,
+          "latency_ms": 9310,
+          "status": "ok",
+          "error": null,
+          "span_id": null,
+          "started_at": "1976-11-03T02:20:14+00:00",
+          "messages_snapshot": null,
+          "data_labels": [
+            "health"
+          ],
+          "stepId": "~\u2007\ud851\udcd0\u2004=\udbf4\udebcf\u2000\u2028\u380aH"
+        },
+        {
+          "step_id": "step-4-;#",
+          "kind": "handoff",
+          "agent_name": "triage",
+          "turn": 0,
+          "parent_id": "step-2-\u001c",
+          "agent_stack": [
+            "fraud-review"
+          ],
+          "input": {
+            "\u56fa": [
+              "\u3d22\u1fa0H\u00e9\u468d\u20008\u4525",
+              {
+                "B:\udbeb\udd88\u2006": "\udbb1\udd7c\u3000\ub408\u00e9"
+              },
+              true
+            ],
+            "\u001f\u00df\u7bde\ud880\udcae\u00a0\"": "\u00a0T"
+          },
+          "decision": "\uab70\udb40\udc01\u00c5*\ud87a\udd81|\u200a\u6523",
+          "rationale": null,
+          "output": 211.2663378943846,
+          "prompt_tokens": 2069,
+          "completion_tokens": 2616,
+          "total_tokens": 4685,
+          "latency_ms": 4562,
+          "status": "ok",
+          "error": null,
+          "span_id": null,
+          "started_at": "2023-12-11T20:40:13.271454",
+          "messages_snapshot": null,
+          "data_labels": []
+        }
+      ]
+    },
+    "expected": {
+      "error": "TypeError",
+      "message": "DecisionStep.__init__() got an unexpected keyword argument 'stepId'. Did you mean 'step_id'?"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict: unknown keys / missing required raise TypeError, bad kind or date ValueError"
+  },
+  {
+    "id": "trace.from-dict-errors.0021",
+    "area": "trace",
+    "kind": "roundtrip",
+    "compare": "bytes",
+    "input": {
+      "run_id": "run-0fd3a89ad7c7e0df52cf12b5a1316390",
+      "root_agent": "triage",
+      "schema_version": 2,
+      "user_query": "",
+      "final_response": "\r\udbe3\ude74\udbf3\ude54\ub056r\ud882\udfc5#-",
+      "status": "partial",
+      "handoff_chain": [
+        "agent \u00fc"
+      ],
+      "created_at": "1997-10-25T11:12:41.018822-08:00",
+      "completed_at": "2179-09-02T15:22:28-08:00",
+      "parent_run_id": null,
+      "forked_from_step": null,
+      "edit": null,
+      "steps": [
+        {
+          "step_id": "step-0-8",
+          "kind": "workflow_step",
+          "agent_name": "triage",
+          "turn": 11,
+          "parent_id": null,
+          "agent_stack": [
+            "refund-officer"
+          ],
+          "input": [
+            [
+              [
+                "C'\u202f`l\u5bb8"
+              ],
+              [
+                "\udb81\ude56\udbdf\udc3a\u3000"
+              ],
+              [
+                5.1940597150758,
+                "\ud873\udd3aUA1\udbe8\ude72\n",
+                "bK",
+                -655
+              ]
+            ]
+          ],
+          "decision": {
+            "tool": "\\",
+            "args": true
+          },
+          "rationale": null,
+          "output": -1601268466490189,
+          "prompt_tokens": 2470,
+          "total_tokens": 3824,
+          "status": "error",
+          "span_id": "648a6358ffadabbc",
+          "started_at": "2147-09-04T21:04:39.471756+14:00",
+          "messages_snapshot": null,
+          "data_labels": [
+            "health",
+            "pii"
+          ]
+        },
+        {
+          "step_id": "step-1-\t<",
+          "kind": "handoff",
+          "agent_name": "",
+          "turn": 6,
+          "parent_id": "step-0-8",
+          "agent_stack": [
+            "agent \u00fc",
+            "fraud-review",
+            "\u7814\u7a76\u54e1"
+          ],
+          "input": [
+            {},
+            "yb\u0000\udb9a\udd8c\u2004\ud821\udc5fV\u0000\ufeff\u4e2d5N"
+          ],
+          "decision": "\udbd2\ude1bV\ufcab<",
+          "rationale": "\u23a6\u202f\udbe8\udffa\ucc0f\u2000\udbbb\udee7\udb9a\udfea\u00df{\ucf30\udba4\uddc3+N\udbe3\ude9a\u202fMl\u7169\u1e9e$Z2I\ud835\udd18\u00ad\u0007D1\udbd4\udff1Rk[\u202f",
+          "output": {},
+          "prompt_tokens": 3814,
+          "completion_tokens": 2567,
+          "total_tokens": 6381,
+          "latency_ms": 17660,
+          "status": "ok",
+          "span_id": "3abb428c64a05c77",
+          "started_at": "2163-09-11T22:06:08.095766+05:45",
+          "messages_snapshot": [
+            {
+              "role": "user",
+              "content": "mF"
+            }
+          ]
+        },
+        {
+          "step_id": "step-2-P\u4e3c\u200b\u200b",
+          "kind": "memory_write",
+          "agent_name": "agent \u00fc",
+          "parent_id": "step-1-\t<",
+          "agent_stack": [
+            "triage",
+            "agent \u00fc"
+          ],
+          "input": "\u0085J",
+          "rationale": "\u4eb5,\u000bid\ud045\udbd2\udf07\r.s\u2004-\uc300\u2028-\udbef\udda1mC\ud50a%\u0085{\u0085\u2029H\u3000\u0149\u61fb\u555f\u2008",
+          "output": [
+            true
+          ],
+          "prompt_tokens": 1507,
+          "completion_tokens": 658,
+          "total_tokens": 2165,
+          "latency_ms": 26907,
+          "status": "ok",
+          "error": null,
+          "started_at": "2151-07-05T05:22:10.111587-05:00",
+          "data_labels": [
+            "finance"
+          ]
+        },
+        {
+          "step_id": "step-3-A",
+          "kind": "guardrail",
+          "agent_name": "fraud-review",
+          "turn": 7,
+          "parent_id": "step-2-P\u4e3c\u200b\u200b",
+          "agent_stack": [
+            "refund-officer"
+          ],
+          "decision": "*Q7}W\u03a3\udbc4\udc504'",
+          "rationale": null,
+          "output": {},
+          "completion_tokens": 3630,
+          "total_tokens": 4557,
+          "latency_ms": 3539,
+          "status": "ok",
+          "error": null,
+          "span_id": "3cb3067d691c9f38",
+          "started_at": "2130-10-14T18:52:21.631227+10:00",
+          "messages_snapshot": [
+            {
+              "role": "user",
+              "content": "Wp\r\u7b1b\\\u65c5\u3ecdwh"
+            }
+          ],
+          "data_labels": [
+            "secret"
+          ]
+        }
+      ],
+      "extra": -647.44921875
+    },
+    "expected": {
+      "error": "TypeError",
+      "message": "DecisionTrace.__init__() got an unexpected keyword argument 'extra'"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict: unknown keys / missing required raise TypeError, bad kind or date ValueError"
+  },
+  {
+    "id": "trace.from-dict-errors.0022",
+    "area": "trace",
+    "kind": "roundtrip",
+    "compare": "bytes",
+    "input": {
+      "run_id": "run-b622b7d019f19855c56618f08388e658",
+      "root_agent": "refund-officer",
+      "schema_version": 2,
+      "user_query": "",
+      "final_response": "\u6bdb\u2006m\uab70\udbcd\udfb1\ud854\uddbe",
+      "status": "error",
+      "handoff_chain": [
+        "fraud-review",
+        "triage"
+      ],
+      "created_at": "2088-10-06T04:24:18.196515+05:45",
+      "completed_at": null,
+      "parent_run_id": null,
+      "forked_from_step": null,
+      "edit": null,
+      "steps": [
+        {
+          "turn": 2,
+          "parent_id": null,
+          "agent_stack": [
+            "\u7814\u7a76\u54e1",
+            "refund-officer",
+            "triage"
+          ],
+          "decision": {
+            "tool": "",
+            "args": {
+              "": "\u20002\u2003a\\\u00df\ubdadG\u9ef6\\"
+            }
+          },
+          "rationale": null,
+          "output": 520,
+          "prompt_tokens": 1487,
+          "completion_tokens": 4186,
+          "total_tokens": 5673,
+          "latency_ms": 19678,
+          "status": "ok",
+          "error": null,
+          "span_id": null,
+          "started_at": "2072-03-07T15:30:37.856345+00:00",
+          "data_labels": []
+        },
+        {
+          "step_id": "step-1-\u1be1\u0007J\uab8c",
+          "kind": "tool_call",
+          "agent_name": "refund-officer",
+          "turn": 4,
+          "parent_id": null,
+          "agent_stack": [
+            "agent \u00fc",
+            "refund-officer"
+          ],
+          "input": [
+            "\u449c\udb9a\udd5a\u001f"
+          ],
+          "decision": {
+            "tool": "",
+            "args": {
+              "YBn": null
+            }
+          },
+          "rationale": "\u3000\u20097L\u046f\udbdd\udf25\u200b\ufa98\udbd4\udd00",
+          "output": true,
+          "prompt_tokens": 4977,
+          "total_tokens": 8833,
+          "latency_ms": 26093,
+          "status": "ok",
+          "error": null,
+          "started_at": "2087-10-03T11:33:56.185351+01:00",
+          "messages_snapshot": [
+            {
+              "role": "user",
+              "content": "-(\ucdf6\udb82\udf7dK\ucf43K\u2001\u000b\ud809\udcf0\u7579\u2bbe\udbff\udfff"
+            }
+          ],
+          "data_labels": [
+            "health",
+            "pii"
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "error": "TypeError",
+      "message": "DecisionStep.__init__() missing 3 required positional arguments: 'step_id', 'kind', and 'agent_name'"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict: unknown keys / missing required raise TypeError, bad kind or date ValueError"
+  },
+  {
+    "id": "trace.from-dict-errors.0023",
+    "area": "trace",
+    "kind": "roundtrip",
+    "compare": "bytes",
+    "input": {
+      "run_id": "run-3c9aa6912b36237f4756596e8b57c272",
+      "root_agent": "refund-officer",
+      "schema_version": 2,
+      "user_query": "",
+      "final_response": "\udb85\udca7\f'\udbdc\udf9c\udbe8\udef87\u61d0\udb40\udc01J\u007f\u445bJ\u2028~2\u7f2e\ue3ce\ufd26\uaeb8\ud288\uadd5mD\u202f2D\u5d81Y\u0130\u2006i$\udbbb\udf25\u3000",
+      "status": "error",
+      "handoff_chain": [
+        "triage"
+      ],
+      "created_at": "1985-07-16T12:05:19.345976-05:00",
+      "completed_at": null,
+      "parent_run_id": "run-QX\u001c\u001c",
+      "forked_from_step": "step-1-\u00df\u95fcx\u21ef",
+      "edit": {
+        "4\u0085\u1680": false
+      },
+      "steps": [
+        {
+          "step_id": "step-0-P\ua596\ub0b8",
+          "kind": "workflow_step",
+          "agent_name": "",
+          "turn": 3,
+          "parent_id": null,
+          "agent_stack": [],
+          "input": 655,
+          "decision": null,
+          "rationale": "V\u4419\u4955\u2005\ufcca\udbca\udd83\ue6c4\u00a0\ud836\udcf5\u76b9\ud644\u0085\u2d87\udbdb\udeec\u2d1b~7\u45d9b \u2005\u0085]:\udba9\udddf\u06a7\u0c7e\u0130]\udb92\udc88\udb84\udfffN\udbe1\udfb9\u8eef^\ud84b\udc95\ud850\uded3:\u9d46",
+          "prompt_tokens": 2568,
+          "completion_tokens": 3718,
+          "total_tokens": 6286,
+          "latency_ms": 42053,
+          "error": null,
+          "span_id": "6bf9b7dc89fc03e4",
+          "started_at": "2150-09-21T23:26:22.254393-05:00",
+          "messages_snapshot": null,
+          "data_labels": []
+        },
+        {
+          "turn": 6,
+          "parent_id": "step-0-P\ua596\ub0b8",
+          "agent_stack": [
+            "\u7814\u7a76\u54e1",
+            "fraud-review",
+            "agent \u00fc"
+          ],
+          "input": -4053942810869306,
+          "decision": {
+            "tool": "\u00ad\ud874\ude81\uac24",
+            "args": {
+              "(\ud857\udc71P\ub85f\u00a0\udbf2\udd63": "",
+              "": "+[\ufb017\n5F(n\ucf32\u001f",
+              "\u00c5\u5047\u9b5dcX\u001c": "\u1e9e\ud846\ude2a]",
+              "h\ue88b": -660
+            }
+          },
+          "rationale": null,
+          "output": -817.8370558695738,
+          "prompt_tokens": 3873,
+          "completion_tokens": 4565,
+          "total_tokens": 8438,
+          "latency_ms": 25360,
+          "status": "ok",
+          "error": null,
+          "span_id": "55ce7bb22179632d",
+          "started_at": "2051-04-28T23:03:42+00:00",
+          "messages_snapshot": [
+            {
+              "role": "user",
+              "content": "\u4945"
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "error": "TypeError",
+      "message": "DecisionStep.__init__() missing 3 required positional arguments: 'step_id', 'kind', and 'agent_name'"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict: unknown keys / missing required raise TypeError, bad kind or date ValueError"
+  },
+  {
+    "id": "trace.from-dict-errors.0024",
+    "area": "trace",
+    "kind": "roundtrip",
+    "compare": "bytes",
+    "input": {
+      "run_id": "run-e05e206fca131c54a57383b3fa151d22",
+      "root_agent": "agent \u00fc",
+      "schema_version": 2,
+      "user_query": "",
+      "final_response": "\u202f1L\uc405\udbc9\udfa29D\u13a0 \ud3cb\u202fy\uab70\u001c\\\u0085\u001cg",
+      "status": "max_turns",
+      "handoff_chain": [
+        "\u7814\u7a76\u54e1",
+        "agent \u00fc"
+      ],
+      "created_at": "2044-07-31T22:28:22.027386+00:30",
+      "completed_at": null,
+      "parent_run_id": null,
+      "forked_from_step": null,
+      "edit": null,
+      "steps": [
+        {
+          "kind": "handoff",
+          "agent_name": "fraud-review",
+          "turn": 11,
+          "parent_id": null,
+          "agent_stack": [
+            "agent \u00fc",
+            "\u7814\u7a76\u54e1"
+          ],
+          "input": [
+            "\u6b9fJ8\u2009s%\u200b"
+          ],
+          "decision": "\ud35d",
+          "rationale": null,
+          "output": {
+            "\u0007\ud835\udd18.u\uad61\ud861\udedd": {
+              "t\riX\uae92h": false,
+              "\u35e2": {
+                "=\u949btx": "\u6d54\n\u76b4j"
+              }
+            }
+          },
+          "completion_tokens": 1739,
+          "total_tokens": 1942,
+          "latency_ms": 25342,
+          "status": "error",
+          "error": "\u13a0\ufeff",
+          "started_at": "2092-01-30T07:58:08.811590+00:00",
+          "messages_snapshot": [
+            {
+              "role": "user",
+              "content": "\u2028cfS\u59bcN\u624bw\u4c18K\u2029}\u6b5ea\udbc1\udc36\u875c"
+            }
+          ],
+          "data_labels": []
+        },
+        {
+          "step_id": "step-1-\uc215\u001f\u2000",
+          "kind": "guardrail",
+          "agent_name": "",
+          "turn": 3,
+          "parent_id": "step-0-\udbd9\udf82\ud83d\ude00U",
+          "input": {
+            "\udbcd\udd67*\u9088'\u205fK": "k\u2006",
+            "@": 287,
+            "]\uc525c": {
+              "\u1680~\uc694\u4b88": 30649.9375,
+              "E\t \u001f": {
+                "\u0007": "\uab70\uce8c\ud85a\udf11\u10dc\uffff",
+                "\uc971c\u4aed\ud835\udd18r": -548
+              }
+            },
+            "\ub6e5\u13a0\u55a1\u4e3c\u00c5J": true
+          },
+          "decision": "",
+          "rationale": null,
+          "output": 920885.3952983178,
+          "prompt_tokens": 4286,
+          "completion_tokens": 4193,
+          "total_tokens": 8479,
+          "latency_ms": 18378,
+          "error": null,
+          "span_id": null,
+          "started_at": "2066-11-06T21:46:56.361300+14:00",
+          "messages_snapshot": null,
+          "data_labels": [
+            "finance",
+            "secret"
+          ]
+        },
+        {
+          "step_id": "step-2-",
+          "kind": "handoff",
+          "agent_name": "\u7814\u7a76\u54e1",
+          "turn": 12,
+          "parent_id": null,
+          "agent_stack": [
+            "agent \u00fc",
+            "refund-officer",
+            "fraud-review"
+          ],
+          "decision": "\u6fe9z~",
+          "rationale": null,
+          "output": false,
+          "prompt_tokens": 372,
+          "completion_tokens": 3902,
+          "total_tokens": 4274,
+          "latency_ms": 13812,
+          "span_id": "e0c00e7889a482c5",
+          "started_at": "2097-05-06T09:30:26.772411+05:30",
+          "data_labels": []
+        }
+      ]
+    },
+    "expected": {
+      "error": "TypeError",
+      "message": "DecisionStep.__init__() missing 1 required positional argument: 'step_id'"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict: unknown keys / missing required raise TypeError, bad kind or date ValueError"
+  },
+  {
+    "id": "trace.from-dict-errors.0025",
+    "area": "trace",
+    "kind": "roundtrip",
+    "compare": "bytes",
+    "input": {
+      "run_id": "run-0005377e52fab996d5dcc80b94ad4654",
+      "root_agent": "triage",
+      "schema_version": 2,
+      "user_query": "2\u205f\u916a\u001c[\u5208\u73d6\ubb11\ue000\u03a3^\u0149F\u0149\f\u8faa\u5b47\u43ec\uab70<\udbd1\udd7a\u11d2G\uab11W\ub960\udbb9\udfde\u2029}\u0c42\u2000E",
+      "final_response": "O\u00df\udb83\udfa9I\u2005\ub651\ufb9b$\u0007\u00fb\u2029\u2000\u60bd\f\u13a0`\u2005w'\u03c2",
+      "status": "max_turns",
+      "handoff_chain": [
+        "fraud-review",
+        "\u7814\u7a76\u54e1",
+        "triage"
+      ],
+      "created_at": "2167-01-31T09:21:36+05:30",
+      "completed_at": "2072-07-24T13:45:37.999167+01:00",
+      "parent_run_id": "run-\u2002E.\u359c\u001dk\udb86\udebcu",
+      "forked_from_step": "step-1-I",
+      "edit": {
+        "": false
+      },
+      "steps": [
+        {
+          "step_id": "step-0-`\u0007",
+          "kind": "handoff",
+          "agent_name": "\u7814\u7a76\u54e1",
+          "turn": 6,
+          "parent_id": null,
+          "agent_stack": [
+            "agent \u00fc",
+            "fraud-review"
+          ],
+          "input": false,
+          "decision": {
+            "tool": "\u0085Eb\\",
+            "args": []
+          },
+          "rationale": "\ud83d\ude00Sb\u01c5\ubfa2\u205f\ud735\u19b6\uffffU\u53daG\u200a\u1e9e\u200bq\u000b \u03a3\u0378\u001c\udbc7\udcaf\"\f",
+          "output": [
+            " l\udb82\udd7b\u257d7",
+            "\u2732\ub2b3U",
+            true
+          ],
+          "prompt_tokens": 4055,
+          "completion_tokens": 522,
+          "total_tokens": 4577,
+          "status": "error",
+          "error": "\udbe4\udcf4G\u2006F!\u324b\u6748 \ud863\udd67\u9518@r\u03a3K\udbdb\udc69\u9f65'\ud84a\udf69",
+          "span_id": null,
+          "started_at": "2205-04-13T02:24:23.166036+05:30",
+          "messages_snapshot": null,
+          "data_labels": [
+            "finance",
+            "secret"
+          ],
+          "agentName": "\u772du\u9591\udbfc\udf9d\u2004\ub4a1[\udbe1\udf21\u000b\u6ca2\u00a0"
+        },
+        {
+          "step_id": "step-1-I",
+          "kind": "routing",
+          "agent_name": "\u7814\u7a76\u54e1",
+          "turn": 3,
+          "parent_id": null,
+          "agent_stack": [
+            "\u7814\u7a76\u54e1",
+            "refund-officer",
+            "triage"
+          ],
+          "input": null,
+          "decision": "\u0f2dB\u3296\u8e61[",
+          "rationale": null,
+          "output": {
+            "P": [
+              "\ud849\udfcf",
+              true,
+              0.00800732294172675
+            ],
+            "xE(\u00df": "\u447d",
+            "": {
+              "\ud854\udfb3\u001f&": {
+                "\u202f": "\rjj:\u001b\u25b1\udbc4\udd79",
+                " \u001dp\ua851\ud801\udc00": null,
+                "\u8c63": "-F\ud851\udc7b\uba0eJ"
+              }
+            }
+          },
+          "prompt_tokens": 4447,
+          "completion_tokens": 1455,
+          "total_tokens": 5902,
+          "latency_ms": 56877,
+          "status": "ok",
+          "error": null,
+          "span_id": null,
+          "started_at": "1989-09-28T07:37:59.971038",
+          "data_labels": [
+            "health",
+            "secret"
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "error": "TypeError",
+      "message": "DecisionStep.__init__() got an unexpected keyword argument 'agentName'. Did you mean 'agent_name'?"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict: unknown keys / missing required raise TypeError, bad kind or date ValueError"
+  },
+  {
+    "id": "trace.from-dict-errors.0026",
+    "area": "trace",
+    "kind": "roundtrip",
+    "compare": "bytes",
+    "input": {
+      "run_id": "run-a582400b8ad4ae48ebe606af4ba65287",
+      "schema_version": 2,
+      "user_query": "",
+      "final_response": "",
+      "status": "partial",
+      "handoff_chain": [
+        "agent \u00fc",
+        "refund-officer"
+      ],
+      "created_at": "1980-03-20T05:09:42.183133Z",
+      "completed_at": null,
+      "parent_run_id": null,
+      "forked_from_step": null,
+      "edit": null,
+      "steps": [
+        {
+          "step_id": "step-0-\uebc9?",
+          "kind": "guardrail",
+          "agent_name": "agent \u00fc",
+          "turn": 2,
+          "parent_id": null,
+          "agent_stack": [
+            "fraud-review",
+            "triage",
+            "\u7814\u7a76\u54e1"
+          ],
+          "input": "\ud801\udc00\u628a2\ud863\ude4b\u0130",
+          "decision": null,
+          "output": true,
+          "prompt_tokens": 3894,
+          "completion_tokens": 692,
+          "total_tokens": 4586,
+          "latency_ms": 18405,
+          "status": "error",
+          "span_id": null,
+          "started_at": "2005-05-10T15:15:47.105399+00:00",
+          "messages_snapshot": null,
+          "data_labels": [
+            "health"
+          ]
+        },
+        {
+          "step_id": "step-1-\udbff\udc6b\u02c2",
+          "kind": "workflow_step",
+          "agent_name": "refund-officer",
+          "turn": 6,
+          "parent_id": null,
+          "agent_stack": [],
+          "input": 9.74262354650901e-14,
+          "decision": {
+            "tool": "\ud863\udf52B\u486c\u01c5\u7a0f\ud882\udfb3",
+            "args": "l\udb98\udc3b`G\u4abc\u2006s\ud83c\ude1c\udbaa\udd14"
+          },
+          "rationale": null,
+          "output": {
+            "\u001b\u2002": null,
+            "\u001fP\ub2b2\ud85f\ude67": []
+          },
+          "prompt_tokens": 3791,
+          "completion_tokens": 4682,
+          "latency_ms": 28449,
+          "status": "ok",
+          "error": null,
+          "span_id": null,
+          "started_at": "2179-02-02T15:24:24.568607-12:00",
+          "data_labels": []
+        },
+        {
+          "step_id": "step-2-V\ud835\udd18\u007f\u2a7c",
+          "kind": "tool_call",
+          "agent_name": "refund-officer",
+          "turn": 3,
+          "parent_id": null,
+          "agent_stack": [
+            "\u7814\u7a76\u54e1",
+            "refund-officer"
+          ],
+          "input": {},
+          "rationale": null,
+          "output": null,
+          "prompt_tokens": 930,
+          "total_tokens": 4770,
+          "latency_ms": 19932,
+          "status": "error",
+          "error": "\ud847\udcda\u2008@H\u0085\u08d6\u3080\u1680\udbd7\udfe4\u001cQ\u2006\u8018\\\ue8f7",
+          "started_at": "2003-10-23T03:45:43-12:00",
+          "data_labels": []
+        },
+        {
+          "step_id": "step-3- \u93c5\ue5f6\r",
+          "kind": "handoff",
+          "agent_name": "triage",
+          "turn": 3,
+          "parent_id": null,
+          "input": "QN\u0378\udba8\ude0d\u2000b\ud840\uddd8",
+          "decision": {
+            "tool": ";?\u517e",
+            "args": {
+              "\tm\u55c1\ud856\udec8\u03c2\u1680": "\u42f0v",
+              "\udba5\udf05\ud835\udd18\u000b\u35fc\u202f/": false
+            }
+          },
+          "prompt_tokens": 1967,
+          "completion_tokens": 3025,
+          "total_tokens": 4992,
+          "status": "error",
+          "error": "*\udbbe\udda5\u0149\ud578U#b\u2001\u6198\u440a\udbd7\udcaf9[",
+          "span_id": "ad41894ae7e18eeb",
+          "started_at": "2062-10-15T09:25:49.196372+00:30",
+          "messages_snapshot": null,
+          "data_labels": []
+        },
+        {
+          "step_id": "step-4-\u0007gn\u9a39",
+          "kind": "llm_call",
+          "agent_name": "fraud-review",
+          "turn": 9,
+          "agent_stack": [
+            "triage",
+            "\u7814\u7a76\u54e1",
+            "fraud-review"
+          ],
+          "rationale": null,
+          "output": [
+            []
+          ],
+          "prompt_tokens": 1112,
+          "completion_tokens": 592,
+          "total_tokens": 1704,
+          "status": "ok",
+          "span_id": "c520b6bce96058d9",
+          "started_at": "2149-06-06T05:02:03.361912-08:00",
+          "messages_snapshot": null,
+          "data_labels": [
+            "finance"
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "error": "TypeError",
+      "message": "DecisionTrace.__init__() missing 1 required positional argument: 'root_agent'"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict: unknown keys / missing required raise TypeError, bad kind or date ValueError"
+  },
+  {
+    "id": "trace.from-dict-errors.0027",
+    "area": "trace",
+    "kind": "roundtrip",
+    "compare": "bytes",
+    "input": {
+      "run_id": "run-a44094a9752d6e5fb5732c5b5305e915",
+      "root_agent": "fraud-review",
+      "schema_version": 2,
+      "user_query": "\ud850\udd06yd\ud859\udeb8\u000b\ud85d\udd4c\u974e\u03c2Zk+\u202f\ufb01\u20295\u9b4crup\"\u9258\u6fdfj\"\u4ab8>K\ua9f8\u1e9ec\u4ef0\ud803\udfc7",
+      "final_response": "",
+      "status": "error",
+      "handoff_chain": [],
+      "created_at": "2162-03-31T05:06:15+01:00",
+      "completed_at": null,
+      "parent_run_id": null,
+      "forked_from_step": null,
+      "edit": null,
+      "steps": [
+        {
+          "step_id": "step-0-)]",
+          "kind": "handoff",
+          "agent_name": "agent \u00fc",
+          "turn": 5,
+          "parent_id": null,
+          "agent_stack": [
+            "\u7814\u7a76\u54e1"
+          ],
+          "input": 992,
+          "decision": {
+            "tool": "\u200be ",
+            "args": -702346239164886
+          },
+          "output": [
+            {
+              "}\u24d9 ": [
+                "N\u13a0|9?Z\u6ec3\udb93\udfff",
+                "\u5285t\u001b",
+                -1123881084938278,
+                -644698909411492
+              ],
+              "W]\ufb01": [
+                true,
+                true,
+                "\uf666D"
+              ]
+            },
+            -8993821172295610,
+            "\ud0e4\f\u3bd5u\u1df9\u83a1\u00a0 "
+          ],
+          "completion_tokens": 476,
+          "total_tokens": 943,
+          "latency_ms": 573,
+          "status": "ok",
+          "error": null,
+          "span_id": null,
+          "started_at": "2142-01-21T01:03:52-05:00",
+          "messages_snapshot": [
+            {
+              "role": "user",
+              "content": "\ufb01\u3739\u202f\u2006\ua0b7\uad37cH\u001fi>v\u0717\\-"
+            }
+          ]
+        },
+        {
+          "step_id": "step-1-\u2029I",
+          "kind": "workflow_step",
+          "agent_name": "agent \u00fc",
+          "turn": 10,
+          "parent_id": null,
+          "agent_stack": [],
+          "input": [
+            {
+              "\u0007O\ud46d\udb40\udc01\u97ee\u000b": [
+                "\u03c2Kq\u9ef0J\udbac\udf70_\u1990\tk\u3000",
+                "U\ud885\udea0\ub947\uab70\ud802\ude8bV",
+                "",
+                895
+              ],
+              "K": {}
+            },
+            {}
+          ],
+          "decision": {
+            "tool": "|",
+            "args": []
+          },
+          "output": [],
+          "prompt_tokens": 3531,
+          "completion_tokens": 4190,
+          "total_tokens": 7721,
+          "status": "ok",
+          "error": null,
+          "span_id": "af1f3178c8cde2cb",
+          "started_at": "2087-05-14T16:41:29.675806-08:00",
+          "messages_snapshot": null,
+          "data_labels": [
+            "health"
+          ]
+        },
+        {
+          "step_id": "step-2-%o\u2028C",
+          "kind": "handoff",
+          "agent_name": "triage",
+          "turn": 12,
+          "parent_id": null,
+          "agent_stack": [
+            "refund-officer",
+            "\u7814\u7a76\u54e1",
+            "agent \u00fc"
+          ],
+          "input": {
+            "\u00a0\u00df": {
+              "r\udbf0\udcf11\uf72a\u001d": -5.230188312354415e-07,
+              "": 8241906635744132,
+              "\u7d1b\ueb3e": [
+                "\ud859\udec7\u2ac5Z\u35a3\u0378",
+                -257.1137544629505,
+                -969.4295621231761,
+                "\u7053\ud881\udd64\ud846\udcda\""
+              ]
+            },
+            "c\udba9\udd32\u007f1": 886,
+            "\ua4ba": {
+              "": {
+                "W": 462,
+                "\u001f": 250.3375909459039,
+                "Cn\udb9a\uddf0h\u244ac": 504.4712136072019
+              },
+              "i\udb96\udcb8>\u00adv": [
+                -8992094354616331,
+                -486.0183089082079,
+                true,
+                538
+              ]
+            },
+            "\fq\udb98\ude71U1": []
+          },
+          "decision": {
+            "tool": "KN",
+            "args": -8097427376969463
+          },
+          "rationale": "\u4e2dk\u0579rx\"\uffff\u2005\udbd5\ude49\"n}\udbfb\ude737",
+          "output": [
+            "<t\u83a77\u5d78\u2040\u564a\u6648\u1074JO\u2007",
+            1798710500685944,
+            {},
+            {
+              "T\ud865\ude0elH\u16ab": {
+                "\ud81f\udc7d\u20076\ud83d\ude00": 84005055.03089954,
+                "?C\u85b4": "\udb9e\udf6f\ud835\udd18l\u001b\u03c2"
+              },
+              "\u00c5\u200b.kM": "\ud7a0/`"
+            }
+          ],
+          "prompt_tokens": 2201,
+          "completion_tokens": 618,
+          "total_tokens": 2819,
+          "latency_ms": 34746,
+          "status": "ok",
+          "error": null,
+          "span_id": null,
+          "started_at": "2034-11-08T00:42:57.533892-12:00",
+          "messages_snapshot": [
+            {
+              "role": "user",
+              "content": "\ud4e0\u256fKV\u1fece>#\u00e9\udb9f\udeaa\udbb7\ude66\udbde\ude60-\ud877\ude77\u00a06>\udbb3\udc26x"
+            }
+          ]
+        },
+        {
+          "step_id": "step-3-\u424d",
+          "kind": "handoff",
+          "agent_name": "triage",
+          "turn": 4,
+          "parent_id": "step-1-\u2029I",
+          "agent_stack": [
+            "fraud-review"
+          ],
+          "input": {
+            "\ud86e\udc93\u1be0\u03a3": {
+              "|R\udb40\udc01": {
+                "\u5670\ue000": 889,
+                "er\u2008\u8d2c": "\u03c2\u7755\u333c\ud857\udc8b",
+                "\ufb01\u00855\u3fd1": false
+              }
+            },
+            "\ua6e0": 825
+          },
+          "decision": {
+            "tool": "M\u6c1e",
+            "args": 6443296687.364777
+          },
+          "rationale": "3\udbaa\uddc0\udbcf\udca5U>\n\ua297\u4348\udbe6\udd63{\u0130\u2029\ud5c3\u8c28\udba6\udef2\ue1c3K\ud84f\udd93\r:~=9\u06b2\u03a3\\\ud870\udc1e\u9509\udb85\udfc6\ud880\udf3a\uc905h\ud805\udc0a",
+          "output": -640.284952066434,
+          "prompt_tokens": 4036,
+          "completion_tokens": 703,
+          "total_tokens": 4739,
+          "latency_ms": 42781,
+          "status": "ok",
+          "error": null,
+          "span_id": "873e49f4ec989ab2",
+          "started_at": "2010-12-02T02:49:56.916304+00:30",
+          "messages_snapshot": null,
+          "data_labels": [
+            "finance",
+            "pii"
+          ]
+        },
+        {
+          "step_id": "step-4-\u06c4",
+          "kind": "LLM_CALL",
+          "agent_name": "",
+          "turn": 11,
+          "parent_id": null,
+          "agent_stack": [],
+          "input": {
+            "@": [
+              [
+                true,
+                null,
+                9.61715805488017e-07
+              ],
+              {
+                "\\\u160c": true,
+                "": "H\uf363\u205f\u001e\u2000]",
+                "4\u2006P\r": true
+              },
+              280,
+              "^\u202f\u8398\udbc0\udf9c\ufeff"
+            ],
+            "\u4e2d\u0149\\\ua1e8\u0130\ud86b\udf96": [
+              "\udbac\ude558\u2000\u0085O\u2000v\udbd5\udf87\uee40\u8a74'\u2005",
+              [
+                "\u7876ya\ud871\udfd1R\u6446$\u2000K",
+                "u\u13a3\ufeff\uf041\u140e\u2005",
+                "!\ucff3\u00a0p\u205f!*\u2006t\ueeec\ud820\udd3b"
+              ]
+            ]
+          },
+          "decision": {
+            "tool": "\udbff\udfff",
+            "args": {
+              "\uf814\u2858\udbcb\udf17\u3d8b": "P@\u01bd\u57c8\uc2a2\u72dd\udbe5\udcfe\udbe1\uddeb\u001f",
+              "Xjp\u00ad9": "\u1182\u42b7\ud881\udedf\\\f\udbc5\udfb9\u55b8\u4e12",
+              "\u0000\u3000t": -8.452309861523275
+            }
+          },
+          "output": 25162.632469717162,
+          "prompt_tokens": 4372,
+          "completion_tokens": 128,
+          "total_tokens": 4500,
+          "status": "ok",
+          "error": null,
+          "span_id": null,
+          "started_at": "2034-06-26T04:36:00.048059+00:00",
+          "messages_snapshot": [
+            {
+              "role": "user",
+              "content": "=\uc933\u4664j\u03c2\u0007\u2000q\\\u13a0\uf553j\u1e9e"
+            }
+          ],
+          "data_labels": [
+            "finance",
+            "health"
+          ]
+        },
+        {
+          "step_id": "step-5-\ueecc",
+          "kind": "handoff",
+          "agent_name": "",
+          "turn": 3,
+          "parent_id": "step-4-\u06c4",
+          "agent_stack": [
+            "agent \u00fc"
+          ],
+          "input": null,
+          "rationale": null,
+          "output": "\udba4\udd25\u2237\u69a8 C",
+          "prompt_tokens": 3753,
+          "completion_tokens": 2462,
+          "total_tokens": 6215,
+          "latency_ms": 31757,
+          "error": null,
+          "started_at": "2149-06-21T23:58:09.296006+00:00",
+          "messages_snapshot": [
+            {
+              "role": "user",
+              "content": ""
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "error": "ValueError",
+      "message": "'LLM_CALL' is not a valid StepKind"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict: unknown keys / missing required raise TypeError, bad kind or date ValueError"
+  },
+  {
+    "id": "trace.from-dict-errors.0028",
+    "area": "trace",
+    "kind": "roundtrip",
+    "compare": "bytes",
+    "input": {
+      "run_id": "run-16d00c0a16ffcdc2cd9d93b26e651bd1",
+      "root_agent": "triage",
+      "schema_version": 2,
+      "user_query": "\u61c3\u918bk`\ud801\udc00\uc8ae\uc393\u202f\u1351/Y\ud86a\ude95\u90e7\u3e3c_\u202f\uc2bc>-Q\u00e9.\u4485\u59f8\u2029\u4920\u001d\u588co\u1680-\u200a\u13a0\ud4d1\u0149\u00df\uc3b1",
+      "final_response": "z\u00e97\u2029\u0085q,S\u00df^U1\udb85\udc72x\u2029d/\u00e9\u2206\u00df\u31df",
+      "status": "partial",
+      "handoff_chain": [
+        "triage",
+        "\u7814\u7a76\u54e1"
+      ],
+      "created_at": "2062-08-02T08:52:17.464574+00:00",
+      "completed_at": "2027-03-18T21:10:31+00:00",
+      "parent_run_id": null,
+      "forked_from_step": null,
+      "edit": null,
+      "steps": [
+        {
+          "step_id": "step-0-F\ufeff",
+          "kind": "workflow_step",
+          "agent_name": "\u7814\u7a76\u54e1",
+          "turn": 8,
+          "parent_id": null,
+          "input": false,
+          "decision": "",
+          "rationale": "Oh\u9739\udbe9\udd69\u34d2",
+          "output": [
+            {
+              "LF": {
+                "\u0149Kh-": "\" ,\u7f0f\u3000\u40f6n\u1680"
+              },
+              "\u2004\u001d\ue345:": "~\ua3ae\u1680\u331e\ud801\udc00\ud81e\ude5c\u0085A"
+            },
+            {
+              "": {
+                "\n\udb87\ude91\u205f\u2029\f": null,
+                "\ube35": 971.3612122143143,
+                "r\ue000Z\uef62\udbe9\udf8d": "\u0378|i\u00a0"
+              },
+              "\ud873\uddbbK\uab70\u2008\udbdd\udf35": {
+                "": "\u200aH\ud87a\uddd5\u1680]\u00a0\udb8c\udd77\u2d5c\uffff\u6af4\ufeff\ub352",
+                ";\u5a7e\uebc2F": "\u8b6f\u322b\u200a\u0149"
+              },
+              "TIAZ": [
+                0.30106755778477323,
+                -103.53271484375,
+                "\ud865\udec7\u2029\udbcd\udc47\uc50c"
+              ]
+            },
+            -65396535.277339906
+          ],
+          "prompt_tokens": 4734,
+          "completion_tokens": 3889,
+          "total_tokens": 8623,
+          "latency_ms": 42066,
+          "status": "error",
+          "error": "R\ud83d\ude00i\u6783",
+          "span_id": "0bb2fbaae52ffa98",
+          "started_at": "2183-04-20T04:28:59.353358+00:00",
+          "messages_snapshot": [
+            {
+              "role": "user",
+              "content": "\u00c5"
+            }
+          ],
+          "data_labels": [
+            "pii",
+            "secret"
+          ]
+        },
+        {
+          "step_id": "step-1-\u000bDC",
+          "kind": "guardrail",
+          "agent_name": "refund-officer",
+          "parent_id": null,
+          "agent_stack": [
+            "\u7814\u7a76\u54e1",
+            "agent \u00fc",
+            "fraud-review"
+          ],
+          "input": [
+            [
+              "w\"\tj\"\udbb6\udca77",
+              -713,
+              "\ue712\u4df3\u2028@\f6\u7a64"
+            ],
+            {
+              "\u00a0": [
+                "\ucb7f\ub4c1"
+              ]
+            }
+          ],
+          "decision": "\udbb0\udc9b",
+          "output": [
+            "\u711e\u2361\u1680Z\u0149\udbc5\udc63M\f4\u64cb",
+            [
+              [
+                -407
+              ],
+              true
+            ],
+            -30
+          ],
+          "prompt_tokens": 1700,
+          "completion_tokens": 2034,
+          "total_tokens": 3734,
+          "status": "error",
+          "error": "Y\udbff\udfffVuS<\u0f912\u00a0\ua3f9\u001c\u371e\u1680\u2008\u72ca\ue000",
+          "span_id": "4a7094b0c5f13d82",
+          "started_at": "0000-01-01",
+          "messages_snapshot": [
+            {
+              "role": "user",
+              "content": "}\u464d5\ue5e9&\ufdb6\ub6ee\u86ea\u2029\u1882\ud821\udd7b\u13a0\u9cce["
+            }
+          ],
+          "data_labels": [
+            "health"
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "error": "ValueError",
+      "message": "year 0 is out of range"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict: unknown keys / missing required raise TypeError, bad kind or date ValueError"
+  },
+  {
+    "id": "trace.from-dict-errors.0029",
+    "area": "trace",
+    "kind": "roundtrip",
+    "compare": "bytes",
+    "input": {
+      "run_id": "run-2b4df80a4093be8e7ddbf8ed22738759",
+      "root_agent": "triage",
+      "schema_version": 2,
+      "user_query": "",
+      "final_response": "\uafe4t\u000b\udb87\ude1d\n\ucf00f\u2028u\u007f\udbdd\ude64\ufd00\u205f'\u2029",
+      "status": "partial",
+      "handoff_chain": [
+        "triage",
+        "fraud-review",
+        "\u7814\u7a76\u54e1"
+      ],
+      "created_at": "2189-10-05T17:38:41-05:00",
+      "completed_at": null,
+      "parent_run_id": null,
+      "forked_from_step": null,
+      "edit": null,
+      "steps": [
+        {
+          "step_id": "step-0-_\u3390\u03a3w",
+          "kind": "LLM_CALL",
+          "agent_name": "triage",
+          "turn": 0,
+          "parent_id": null,
+          "agent_stack": [
+            "triage",
+            "\u7814\u7a76\u54e1"
+          ],
+          "input": {
+            "\u29fa5\"": {},
+            "\u202fg\u2002": "",
+            "H?\u0007": "\u2009",
+            "\u7776\u13a0": [
+              -14206156081747.912,
+              [
+                "\n\ub894\u3bff\u2007\u5fd1-jS"
+              ],
+              {}
+            ]
+          },
+          "decision": "\udba6\udf63 ku\u2006r\u2029)\u048a",
+          "output": {
+            "\u2028u\u3742\u075d4": "\u2009",
+            "]\r\u000b|\udb83\uddea\u6ae3": {
+              "+": {
+                "": 854.8047896635205,
+                "j\u30002\r\u00df": "\u202f"
+              },
+              "\uffffn": "h\u934d8G\u00df\u001f\u0bf2\u8eaf,\u49ac\u03a3\u783b",
+              "\ud876\udc77\udb86\udfca\ud835\udd18\ud820\udf85\ufb01\u0d5a": null
+            }
+          },
+          "prompt_tokens": 1258,
+          "completion_tokens": 4733,
+          "total_tokens": 5991,
+          "status": "error",
+          "span_id": "67060265fd05190c",
+          "started_at": "2222-10-09T10:04:01-12:00",
+          "messages_snapshot": null,
+          "data_labels": []
+        }
+      ]
+    },
+    "expected": {
+      "error": "ValueError",
+      "message": "'LLM_CALL' is not a valid StepKind"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict: unknown keys / missing required raise TypeError, bad kind or date ValueError"
+  }
+]

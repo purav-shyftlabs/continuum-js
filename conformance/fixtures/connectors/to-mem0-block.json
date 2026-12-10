@@ -1,0 +1,5449 @@
+[
+  {
+    "id": "connectors.to-mem0-block.0000",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "ns.tmprl.cloud",
+        "qdrant_port": 62367,
+        "qdrant_api_key": "",
+        "qdrant_collection": "c1",
+        "milvus_host": "https://in03-x.zilliz.com",
+        "milvus_port": 37336,
+        "milvus_uri": "http://MILVUS:19530",
+        "milvus_token": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 1536
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "milvus",
+      "config": {
+        "collection_name": "orchestrator_memories",
+        "embedding_model_dims": 1536,
+        "url": "http://MILVUS:19530",
+        "token": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0001",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "::1",
+        "qdrant_port": 19722,
+        "qdrant_api_key": "",
+        "qdrant_collection": "c1",
+        "milvus_host": "milvus",
+        "milvus_port": 21335,
+        "milvus_uri": null,
+        "milvus_token": "ut-strong-secret-0123456789",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 384
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "qdrant",
+      "config": {
+        "host": "::1",
+        "port": 19722,
+        "collection_name": "c1",
+        "embedding_model_dims": 384
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0002",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "localhost",
+        "qdrant_port": 60240,
+        "qdrant_api_key": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9",
+        "qdrant_collection": "mems",
+        "milvus_host": "ns.tmprl.cloud",
+        "milvus_port": 47051,
+        "milvus_uri": "https://in03-abc.serverless.cloud.zilliz.com",
+        "milvus_token": "zztoksecret",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 1973
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "qdrant",
+      "config": {
+        "host": "localhost",
+        "port": 60240,
+        "collection_name": "mems",
+        "embedding_model_dims": 1973,
+        "api_key": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0003",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "",
+        "qdrant_port": 14573,
+        "qdrant_api_key": "abc",
+        "qdrant_collection": "mems",
+        "milvus_host": "redis-sdk",
+        "milvus_port": 27826,
+        "milvus_uri": "http://localhost:19530",
+        "milvus_token": null,
+        "milvus_collection": "mems",
+        "embedding_dims": 1536
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "milvus",
+      "config": {
+        "collection_name": "mems",
+        "embedding_model_dims": 1536,
+        "url": "http://localhost:19530",
+        "token": ""
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0004",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "::1",
+        "qdrant_port": 7806,
+        "qdrant_api_key": "abc",
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "milvus",
+        "milvus_port": 16476,
+        "milvus_uri": "http://MILVUS:19530",
+        "milvus_token": "",
+        "milvus_collection": "mems",
+        "embedding_dims": 384
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "milvus",
+      "config": {
+        "collection_name": "mems",
+        "embedding_model_dims": 384,
+        "url": "http://MILVUS:19530",
+        "token": ""
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0005",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "10.0.0.5",
+        "qdrant_port": 2451,
+        "qdrant_api_key": "myredissecret",
+        "qdrant_collection": "mems",
+        "milvus_host": "redis",
+        "milvus_port": 29621,
+        "milvus_uri": "http://[::1]:19530",
+        "milvus_token": "",
+        "milvus_collection": "mems",
+        "embedding_dims": 384
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "error": "InsecureConfigurationError",
+      "message": "[INSECURE_CONFIG] Refusing to start: Qdrant vector store is configured with a missing or weak credential. Set QDRANT_API_KEY to a strong, unique secret (e.g. `openssl rand -hex 32`). To override for local/testing only, set CONTINUUM_ALLOW_INSECURE=1. | Context: config_key=QDRANT_API_KEY"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0006",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "127.0.0.1",
+        "qdrant_port": 30531,
+        "qdrant_api_key": "x-changeme-x",
+        "qdrant_collection": "mems",
+        "milvus_host": "redis",
+        "milvus_port": 25503,
+        "milvus_uri": "http://[::1]:19530",
+        "milvus_token": "myredissecret",
+        "milvus_collection": "mems",
+        "embedding_dims": 1536
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "error": "InsecureConfigurationError",
+      "message": "[INSECURE_CONFIG] Refusing to start: Milvus vector store is configured with a missing or weak credential. Set MILVUS_TOKEN to a strong, unique secret (e.g. `openssl rand -hex 32`). To override for local/testing only, set CONTINUUM_ALLOW_INSECURE=1. | Context: config_key=MILVUS_TOKEN"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0007",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "::1",
+        "qdrant_port": 58009,
+        "qdrant_api_key": "abc",
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "milvus",
+        "milvus_port": 42548,
+        "milvus_uri": null,
+        "milvus_token": "myredissecret",
+        "milvus_collection": "mems",
+        "embedding_dims": 768
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "qdrant",
+      "config": {
+        "host": "::1",
+        "port": 58009,
+        "collection_name": "orchestrator_memories",
+        "embedding_model_dims": 768,
+        "api_key": "abc"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0008",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "Host.Example",
+        "qdrant_port": 24572,
+        "qdrant_api_key": "",
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "10.0.0.5",
+        "milvus_port": 62714,
+        "milvus_uri": "",
+        "milvus_token": "\u00e9-unicode-secret-\u00fc",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 384
+      },
+      "allow_insecure": true
+    },
+    "expected": {
+      "provider": "qdrant",
+      "config": {
+        "host": "Host.Example",
+        "port": 24572,
+        "collection_name": "orchestrator_memories",
+        "embedding_model_dims": 384
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0009",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "milvus",
+        "qdrant_port": 42742,
+        "qdrant_api_key": "",
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "https://in03-x.zilliz.com",
+        "milvus_port": 28355,
+        "milvus_uri": "http://MILVUS:19530",
+        "milvus_token": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 3577
+      },
+      "allow_insecure": true
+    },
+    "expected": {
+      "provider": "milvus",
+      "config": {
+        "collection_name": "orchestrator_memories",
+        "embedding_model_dims": 3577,
+        "url": "http://MILVUS:19530",
+        "token": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0010",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "localhost",
+        "qdrant_port": 10370,
+        "qdrant_api_key": "x-changeme-x",
+        "qdrant_collection": "c1",
+        "milvus_host": "Host.Example",
+        "milvus_port": 59363,
+        "milvus_uri": "http://[::1]:19530",
+        "milvus_token": "",
+        "milvus_collection": "mems",
+        "embedding_dims": 384
+      },
+      "allow_insecure": true
+    },
+    "expected": {
+      "provider": "qdrant",
+      "config": {
+        "host": "localhost",
+        "port": 10370,
+        "collection_name": "c1",
+        "embedding_model_dims": 384,
+        "api_key": "x-changeme-x"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0011",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": false,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "Host.Example",
+        "qdrant_port": 59332,
+        "qdrant_api_key": "x-changeme-x",
+        "qdrant_collection": "mems",
+        "milvus_host": "q.internal.example",
+        "milvus_port": 11971,
+        "milvus_uri": "tcp://milvus:19530",
+        "milvus_token": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9",
+        "milvus_collection": "mems",
+        "embedding_dims": 1032
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "milvus",
+      "config": {
+        "collection_name": "mems",
+        "embedding_model_dims": 1032,
+        "url": "tcp://milvus:19530",
+        "token": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0012",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "redis-sdk",
+        "qdrant_port": 46402,
+        "qdrant_api_key": "myredissecret",
+        "qdrant_collection": "c1",
+        "milvus_host": "my.redis.cloud",
+        "milvus_port": 39140,
+        "milvus_uri": "tcp://milvus:19530",
+        "milvus_token": "abc",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 1536
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "error": "InsecureConfigurationError",
+      "message": "[INSECURE_CONFIG] Refusing to start: Qdrant vector store is configured with a missing or weak credential. Set QDRANT_API_KEY to a strong, unique secret (e.g. `openssl rand -hex 32`). To override for local/testing only, set CONTINUUM_ALLOW_INSECURE=1. | Context: config_key=QDRANT_API_KEY"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0013",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "",
+        "qdrant_port": 12096,
+        "qdrant_api_key": "zztoksecret",
+        "qdrant_collection": "mems",
+        "milvus_host": "redis-sdk",
+        "milvus_port": 28615,
+        "milvus_uri": null,
+        "milvus_token": "\u00e9-unicode-secret-\u00fc",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 768
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "milvus",
+      "config": {
+        "collection_name": "orchestrator_memories",
+        "embedding_model_dims": 768,
+        "url": "http://redis-sdk:28615",
+        "token": "\u00e9-unicode-secret-\u00fc"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0014",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "temporal",
+        "qdrant_port": 51876,
+        "qdrant_api_key": "",
+        "qdrant_collection": "c1",
+        "milvus_host": "127.0.0.1",
+        "milvus_port": 41085,
+        "milvus_uri": "https://user:pw@Remote.Example:443/db",
+        "milvus_token": null,
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 424
+      },
+      "allow_insecure": true
+    },
+    "expected": {
+      "provider": "milvus",
+      "config": {
+        "collection_name": "orchestrator_memories",
+        "embedding_model_dims": 424,
+        "url": "https://user:pw@Remote.Example:443/db",
+        "token": ""
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0015",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "localhost",
+        "qdrant_port": 46706,
+        "qdrant_api_key": "\u00e9-unicode-secret-\u00fc",
+        "qdrant_collection": "c1",
+        "milvus_host": "redis-sdk",
+        "milvus_port": 7540,
+        "milvus_uri": "http://localhost:19530",
+        "milvus_token": "myredissecret",
+        "milvus_collection": "mems",
+        "embedding_dims": 378
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "error": "InsecureConfigurationError",
+      "message": "[INSECURE_CONFIG] Refusing to start: Milvus vector store is configured with a missing or weak credential. Set MILVUS_TOKEN to a strong, unique secret (e.g. `openssl rand -hex 32`). To override for local/testing only, set CONTINUUM_ALLOW_INSECURE=1. | Context: config_key=MILVUS_TOKEN"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0016",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "Host.Example",
+        "qdrant_port": 50849,
+        "qdrant_api_key": "",
+        "qdrant_collection": "mems",
+        "milvus_host": "temporal",
+        "milvus_port": 22771,
+        "milvus_uri": "tcp://milvus:19530",
+        "milvus_token": "",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 1207
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "error": "InsecureConfigurationError",
+      "message": "[INSECURE_CONFIG] Refusing to start: Qdrant vector store is configured with a missing or weak credential. Set QDRANT_API_KEY to a strong, unique secret (e.g. `openssl rand -hex 32`). To override for local/testing only, set CONTINUUM_ALLOW_INSECURE=1. | Context: config_key=QDRANT_API_KEY"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0017",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "my.redis.cloud",
+        "qdrant_port": 52189,
+        "qdrant_api_key": "",
+        "qdrant_collection": "mems",
+        "milvus_host": "localhost",
+        "milvus_port": 12318,
+        "milvus_uri": "http://[::1]:19530",
+        "milvus_token": "ut-strong-secret-0123456789",
+        "milvus_collection": "mems",
+        "embedding_dims": 384
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "error": "InsecureConfigurationError",
+      "message": "[INSECURE_CONFIG] Refusing to start: Qdrant vector store is configured with a missing or weak credential. Set QDRANT_API_KEY to a strong, unique secret (e.g. `openssl rand -hex 32`). To override for local/testing only, set CONTINUUM_ALLOW_INSECURE=1. | Context: config_key=QDRANT_API_KEY"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0018",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "127.0.0.1",
+        "qdrant_port": 55029,
+        "qdrant_api_key": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9",
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "ns.tmprl.cloud",
+        "milvus_port": 20809,
+        "milvus_uri": "https://in03-abc.serverless.cloud.zilliz.com",
+        "milvus_token": "myredissecret",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 384
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "qdrant",
+      "config": {
+        "host": "127.0.0.1",
+        "port": 55029,
+        "collection_name": "orchestrator_memories",
+        "embedding_model_dims": 384,
+        "api_key": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0019",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "127.0.0.1",
+        "qdrant_port": 36082,
+        "qdrant_api_key": "ut-strong-secret-0123456789",
+        "qdrant_collection": "mems",
+        "milvus_host": "redis",
+        "milvus_port": 16190,
+        "milvus_uri": "localhost:19530",
+        "milvus_token": "ut-strong-secret-0123456789",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 1536
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "qdrant",
+      "config": {
+        "host": "127.0.0.1",
+        "port": 36082,
+        "collection_name": "mems",
+        "embedding_model_dims": 1536,
+        "api_key": "ut-strong-secret-0123456789"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0020",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": false,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "10.0.0.5",
+        "qdrant_port": 54412,
+        "qdrant_api_key": null,
+        "qdrant_collection": "mems",
+        "milvus_host": "127.0.0.1",
+        "milvus_port": 2136,
+        "milvus_uri": "http://[::1]:19530",
+        "milvus_token": "abc",
+        "milvus_collection": "mems",
+        "embedding_dims": 384
+      },
+      "allow_insecure": true
+    },
+    "expected": {
+      "provider": "milvus",
+      "config": {
+        "collection_name": "mems",
+        "embedding_model_dims": 384,
+        "url": "http://[::1]:19530",
+        "token": "abc"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0021",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "::1",
+        "qdrant_port": 27678,
+        "qdrant_api_key": "ut-strong-secret-0123456789",
+        "qdrant_collection": "mems",
+        "milvus_host": "::1",
+        "milvus_port": 11577,
+        "milvus_uri": "http://[::1]:19530",
+        "milvus_token": "zztoksecret",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 768
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "milvus",
+      "config": {
+        "collection_name": "orchestrator_memories",
+        "embedding_model_dims": 768,
+        "url": "http://[::1]:19530",
+        "token": "zztoksecret"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0022",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "milvus",
+        "qdrant_port": 57758,
+        "qdrant_api_key": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9",
+        "qdrant_collection": "mems",
+        "milvus_host": "ns.tmprl.cloud",
+        "milvus_port": 10445,
+        "milvus_uri": null,
+        "milvus_token": "myredissecret",
+        "milvus_collection": "mems",
+        "embedding_dims": 1536
+      },
+      "allow_insecure": true
+    },
+    "expected": {
+      "provider": "milvus",
+      "config": {
+        "collection_name": "mems",
+        "embedding_model_dims": 1536,
+        "url": "http://ns.tmprl.cloud:10445",
+        "token": "myredissecret"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0023",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "q.internal.example",
+        "qdrant_port": 57628,
+        "qdrant_api_key": "myredissecret",
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "q.internal.example",
+        "milvus_port": 35745,
+        "milvus_uri": "http://MILVUS:19530",
+        "milvus_token": "myredissecret",
+        "milvus_collection": "mems",
+        "embedding_dims": 1536
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "error": "InsecureConfigurationError",
+      "message": "[INSECURE_CONFIG] Refusing to start: Qdrant vector store is configured with a missing or weak credential. Set QDRANT_API_KEY to a strong, unique secret (e.g. `openssl rand -hex 32`). To override for local/testing only, set CONTINUUM_ALLOW_INSECURE=1. | Context: config_key=QDRANT_API_KEY"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0024",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "ns.tmprl.cloud",
+        "qdrant_port": 15347,
+        "qdrant_api_key": "ut-strong-secret-0123456789",
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "ns.tmprl.cloud",
+        "milvus_port": 54719,
+        "milvus_uri": "localhost:19530",
+        "milvus_token": "myredissecret",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 768
+      },
+      "allow_insecure": true
+    },
+    "expected": {
+      "provider": "qdrant",
+      "config": {
+        "host": "ns.tmprl.cloud",
+        "port": 15347,
+        "collection_name": "orchestrator_memories",
+        "embedding_model_dims": 768,
+        "api_key": "ut-strong-secret-0123456789"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0025",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "qdrant",
+        "qdrant_port": 29973,
+        "qdrant_api_key": "",
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "milvus",
+        "milvus_port": 61628,
+        "milvus_uri": "localhost:19530",
+        "milvus_token": "\u00e9-unicode-secret-\u00fc",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 2592
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "milvus",
+      "config": {
+        "collection_name": "orchestrator_memories",
+        "embedding_model_dims": 2592,
+        "url": "localhost:19530",
+        "token": "\u00e9-unicode-secret-\u00fc"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0026",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "Host.Example",
+        "qdrant_port": 37004,
+        "qdrant_api_key": "x-changeme-x",
+        "qdrant_collection": "c1",
+        "milvus_host": "redis",
+        "milvus_port": 61236,
+        "milvus_uri": "",
+        "milvus_token": "ut-strong-secret-0123456789",
+        "milvus_collection": "mems",
+        "embedding_dims": 768
+      },
+      "allow_insecure": true
+    },
+    "expected": {
+      "provider": "qdrant",
+      "config": {
+        "host": "Host.Example",
+        "port": 37004,
+        "collection_name": "c1",
+        "embedding_model_dims": 768,
+        "api_key": "x-changeme-x"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0027",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "Host.Example",
+        "qdrant_port": 12358,
+        "qdrant_api_key": "abc",
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "127.0.0.1",
+        "milvus_port": 16355,
+        "milvus_uri": "http://[::1]:19530",
+        "milvus_token": "x-changeme-x",
+        "milvus_collection": "mems",
+        "embedding_dims": 384
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "qdrant",
+      "config": {
+        "host": "Host.Example",
+        "port": 12358,
+        "collection_name": "orchestrator_memories",
+        "embedding_model_dims": 384,
+        "api_key": "abc"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0028",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": false,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "redis",
+        "qdrant_port": 34595,
+        "qdrant_api_key": "",
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "zilliz",
+        "milvus_port": 3630,
+        "milvus_uri": "https://user:pw@Remote.Example:443/db",
+        "milvus_token": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9",
+        "milvus_collection": "mems",
+        "embedding_dims": 1536
+      },
+      "allow_insecure": true
+    },
+    "expected": {
+      "provider": "milvus",
+      "config": {
+        "collection_name": "mems",
+        "embedding_model_dims": 1536,
+        "url": "https://user:pw@Remote.Example:443/db",
+        "token": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0029",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "my.redis.cloud",
+        "qdrant_port": 61752,
+        "qdrant_api_key": "abc",
+        "qdrant_collection": "c1",
+        "milvus_host": "Host.Example",
+        "milvus_port": 27878,
+        "milvus_uri": "https://user:pw@Remote.Example:443/db",
+        "milvus_token": "zztoksecret",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 1536
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "qdrant",
+      "config": {
+        "host": "my.redis.cloud",
+        "port": 61752,
+        "collection_name": "c1",
+        "embedding_model_dims": 1536,
+        "api_key": "abc"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0030",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": false,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "milvus",
+        "qdrant_port": 51094,
+        "qdrant_api_key": "x-changeme-x",
+        "qdrant_collection": "mems",
+        "milvus_host": "Host.Example",
+        "milvus_port": 50606,
+        "milvus_uri": "tcp://milvus:19530",
+        "milvus_token": "myredissecret",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 768
+      },
+      "allow_insecure": true
+    },
+    "expected": {
+      "provider": "qdrant",
+      "config": {
+        "host": "milvus",
+        "port": 51094,
+        "collection_name": "mems",
+        "embedding_model_dims": 768,
+        "api_key": "x-changeme-x"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0031",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "127.0.0.1",
+        "qdrant_port": 807,
+        "qdrant_api_key": "ut-strong-secret-0123456789",
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "q.internal.example",
+        "milvus_port": 54204,
+        "milvus_uri": "https://in03-abc.serverless.cloud.zilliz.com",
+        "milvus_token": "abc",
+        "milvus_collection": "mems",
+        "embedding_dims": 1536
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "milvus",
+      "config": {
+        "collection_name": "mems",
+        "embedding_model_dims": 1536,
+        "url": "https://in03-abc.serverless.cloud.zilliz.com",
+        "token": "abc"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0032",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": false,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "zilliz",
+        "qdrant_port": 59812,
+        "qdrant_api_key": "x-changeme-x",
+        "qdrant_collection": "c1",
+        "milvus_host": "qdrant",
+        "milvus_port": 47351,
+        "milvus_uri": "localhost:19530",
+        "milvus_token": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9",
+        "milvus_collection": "mems",
+        "embedding_dims": 384
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "milvus",
+      "config": {
+        "collection_name": "mems",
+        "embedding_model_dims": 384,
+        "url": "localhost:19530",
+        "token": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0033",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "zilliz",
+        "qdrant_port": 13961,
+        "qdrant_api_key": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9",
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "ns.tmprl.cloud",
+        "milvus_port": 23399,
+        "milvus_uri": "localhost:19530",
+        "milvus_token": "zztoksecret",
+        "milvus_collection": "mems",
+        "embedding_dims": 768
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "milvus",
+      "config": {
+        "collection_name": "mems",
+        "embedding_model_dims": 768,
+        "url": "localhost:19530",
+        "token": "zztoksecret"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0034",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": false,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "",
+        "qdrant_port": 12722,
+        "qdrant_api_key": "x-changeme-x",
+        "qdrant_collection": "c1",
+        "milvus_host": "redis",
+        "milvus_port": 31782,
+        "milvus_uri": "http://MILVUS:19530",
+        "milvus_token": "",
+        "milvus_collection": "mems",
+        "embedding_dims": 1536
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "qdrant",
+      "config": {
+        "host": "",
+        "port": 12722,
+        "collection_name": "c1",
+        "embedding_model_dims": 1536,
+        "api_key": "x-changeme-x"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0035",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": false,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "Host.Example",
+        "qdrant_port": 56672,
+        "qdrant_api_key": "zztoksecret",
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "qdrant",
+        "milvus_port": 60500,
+        "milvus_uri": null,
+        "milvus_token": "\u00e9-unicode-secret-\u00fc",
+        "milvus_collection": "mems",
+        "embedding_dims": 1536
+      },
+      "allow_insecure": true
+    },
+    "expected": {
+      "provider": "milvus",
+      "config": {
+        "collection_name": "mems",
+        "embedding_model_dims": 1536,
+        "url": "http://qdrant:60500",
+        "token": "\u00e9-unicode-secret-\u00fc"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0036",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": false,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "zilliz",
+        "qdrant_port": 42426,
+        "qdrant_api_key": "abc",
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "https://in03-x.zilliz.com",
+        "milvus_port": 4283,
+        "milvus_uri": "http://MILVUS:19530",
+        "milvus_token": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9",
+        "milvus_collection": "mems",
+        "embedding_dims": 2765
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "milvus",
+      "config": {
+        "collection_name": "mems",
+        "embedding_model_dims": 2765,
+        "url": "http://MILVUS:19530",
+        "token": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0037",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "127.0.0.1",
+        "qdrant_port": 54989,
+        "qdrant_api_key": "\u00e9-unicode-secret-\u00fc",
+        "qdrant_collection": "c1",
+        "milvus_host": "localhost",
+        "milvus_port": 24677,
+        "milvus_uri": "http://[::1]:19530",
+        "milvus_token": null,
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 3839
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "milvus",
+      "config": {
+        "collection_name": "orchestrator_memories",
+        "embedding_model_dims": 3839,
+        "url": "http://[::1]:19530",
+        "token": ""
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0038",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": false,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "ns.tmprl.cloud",
+        "qdrant_port": 43451,
+        "qdrant_api_key": "zztoksecret",
+        "qdrant_collection": "c1",
+        "milvus_host": "https://in03-x.zilliz.com",
+        "milvus_port": 14484,
+        "milvus_uri": null,
+        "milvus_token": "",
+        "milvus_collection": "mems",
+        "embedding_dims": 768
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "milvus",
+      "config": {
+        "collection_name": "mems",
+        "embedding_model_dims": 768,
+        "url": "https://in03-x.zilliz.com",
+        "token": ""
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0039",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "temporal",
+        "qdrant_port": 23128,
+        "qdrant_api_key": null,
+        "qdrant_collection": "mems",
+        "milvus_host": "https://in03-x.zilliz.com",
+        "milvus_port": 52664,
+        "milvus_uri": "https://user:pw@Remote.Example:443/db",
+        "milvus_token": "abc",
+        "milvus_collection": "mems",
+        "embedding_dims": 325
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "error": "InsecureConfigurationError",
+      "message": "[INSECURE_CONFIG] Refusing to start: Qdrant vector store is configured with a missing or weak credential. Set QDRANT_API_KEY to a strong, unique secret (e.g. `openssl rand -hex 32`). To override for local/testing only, set CONTINUUM_ALLOW_INSECURE=1. | Context: config_key=QDRANT_API_KEY"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0040",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "qdrant",
+        "qdrant_port": 10972,
+        "qdrant_api_key": "",
+        "qdrant_collection": "c1",
+        "milvus_host": "10.0.0.5",
+        "milvus_port": 28754,
+        "milvus_uri": "https://user:pw@Remote.Example:443/db",
+        "milvus_token": "ut-strong-secret-0123456789",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 3127
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "milvus",
+      "config": {
+        "collection_name": "orchestrator_memories",
+        "embedding_model_dims": 3127,
+        "url": "https://user:pw@Remote.Example:443/db",
+        "token": "ut-strong-secret-0123456789"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0041",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "q.internal.example",
+        "qdrant_port": 34541,
+        "qdrant_api_key": null,
+        "qdrant_collection": "mems",
+        "milvus_host": "127.0.0.1",
+        "milvus_port": 27502,
+        "milvus_uri": "https://in03-abc.serverless.cloud.zilliz.com",
+        "milvus_token": "\u00e9-unicode-secret-\u00fc",
+        "milvus_collection": "mems",
+        "embedding_dims": 1443
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "error": "InsecureConfigurationError",
+      "message": "[INSECURE_CONFIG] Refusing to start: Qdrant vector store is configured with a missing or weak credential. Set QDRANT_API_KEY to a strong, unique secret (e.g. `openssl rand -hex 32`). To override for local/testing only, set CONTINUUM_ALLOW_INSECURE=1. | Context: config_key=QDRANT_API_KEY"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0042",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "q.internal.example",
+        "qdrant_port": 4481,
+        "qdrant_api_key": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9",
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "10.0.0.5",
+        "milvus_port": 32253,
+        "milvus_uri": "",
+        "milvus_token": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9",
+        "milvus_collection": "mems",
+        "embedding_dims": 384
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "milvus",
+      "config": {
+        "collection_name": "mems",
+        "embedding_model_dims": 384,
+        "url": "http://10.0.0.5:32253",
+        "token": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0043",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "localhost",
+        "qdrant_port": 54125,
+        "qdrant_api_key": "ut-strong-secret-0123456789",
+        "qdrant_collection": "c1",
+        "milvus_host": "zilliz",
+        "milvus_port": 57845,
+        "milvus_uri": "https://user:pw@Remote.Example:443/db",
+        "milvus_token": "abc",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 384
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "qdrant",
+      "config": {
+        "host": "localhost",
+        "port": 54125,
+        "collection_name": "c1",
+        "embedding_model_dims": 384,
+        "api_key": "ut-strong-secret-0123456789"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0044",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": false,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "",
+        "qdrant_port": 41367,
+        "qdrant_api_key": "",
+        "qdrant_collection": "c1",
+        "milvus_host": "::1",
+        "milvus_port": 28028,
+        "milvus_uri": "http://[::1]:19530",
+        "milvus_token": "",
+        "milvus_collection": "mems",
+        "embedding_dims": 768
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "milvus",
+      "config": {
+        "collection_name": "mems",
+        "embedding_model_dims": 768,
+        "url": "http://[::1]:19530",
+        "token": ""
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0045",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "ns.tmprl.cloud",
+        "qdrant_port": 44594,
+        "qdrant_api_key": "x-changeme-x",
+        "qdrant_collection": "c1",
+        "milvus_host": "Host.Example",
+        "milvus_port": 35240,
+        "milvus_uri": "localhost:19530",
+        "milvus_token": "abc",
+        "milvus_collection": "mems",
+        "embedding_dims": 768
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "error": "InsecureConfigurationError",
+      "message": "[INSECURE_CONFIG] Refusing to start: Qdrant vector store is configured with a missing or weak credential. Set QDRANT_API_KEY to a strong, unique secret (e.g. `openssl rand -hex 32`). To override for local/testing only, set CONTINUUM_ALLOW_INSECURE=1. | Context: config_key=QDRANT_API_KEY"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0046",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "temporal",
+        "qdrant_port": 47804,
+        "qdrant_api_key": null,
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "localhost",
+        "milvus_port": 61959,
+        "milvus_uri": "https://in03-abc.serverless.cloud.zilliz.com",
+        "milvus_token": "\u00e9-unicode-secret-\u00fc",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 3843
+      },
+      "allow_insecure": true
+    },
+    "expected": {
+      "provider": "qdrant",
+      "config": {
+        "host": "temporal",
+        "port": 47804,
+        "collection_name": "orchestrator_memories",
+        "embedding_model_dims": 3843
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0047",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "redis-sdk",
+        "qdrant_port": 12027,
+        "qdrant_api_key": "zztoksecret",
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "Host.Example",
+        "milvus_port": 33325,
+        "milvus_uri": "https://in03-abc.serverless.cloud.zilliz.com",
+        "milvus_token": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9",
+        "milvus_collection": "mems",
+        "embedding_dims": 384
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "qdrant",
+      "config": {
+        "host": "redis-sdk",
+        "port": 12027,
+        "collection_name": "orchestrator_memories",
+        "embedding_model_dims": 384,
+        "api_key": "zztoksecret"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0048",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "Host.Example",
+        "qdrant_port": 41166,
+        "qdrant_api_key": "zztoksecret",
+        "qdrant_collection": "mems",
+        "milvus_host": "ns.tmprl.cloud",
+        "milvus_port": 22577,
+        "milvus_uri": "",
+        "milvus_token": null,
+        "milvus_collection": "mems",
+        "embedding_dims": 1536
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "qdrant",
+      "config": {
+        "host": "Host.Example",
+        "port": 41166,
+        "collection_name": "mems",
+        "embedding_model_dims": 1536,
+        "api_key": "zztoksecret"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0049",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "my.redis.cloud",
+        "qdrant_port": 27669,
+        "qdrant_api_key": "ut-strong-secret-0123456789",
+        "qdrant_collection": "c1",
+        "milvus_host": "temporal",
+        "milvus_port": 18005,
+        "milvus_uri": "http://MILVUS:19530",
+        "milvus_token": "",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 768
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "milvus",
+      "config": {
+        "collection_name": "orchestrator_memories",
+        "embedding_model_dims": 768,
+        "url": "http://MILVUS:19530",
+        "token": ""
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0050",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "redis",
+        "qdrant_port": 17243,
+        "qdrant_api_key": null,
+        "qdrant_collection": "c1",
+        "milvus_host": "qdrant",
+        "milvus_port": 59774,
+        "milvus_uri": null,
+        "milvus_token": null,
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 384
+      },
+      "allow_insecure": true
+    },
+    "expected": {
+      "provider": "qdrant",
+      "config": {
+        "host": "redis",
+        "port": 17243,
+        "collection_name": "c1",
+        "embedding_model_dims": 384
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0051",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "Host.Example",
+        "qdrant_port": 43015,
+        "qdrant_api_key": null,
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "milvus",
+        "milvus_port": 57686,
+        "milvus_uri": "",
+        "milvus_token": "\u00e9-unicode-secret-\u00fc",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 1536
+      },
+      "allow_insecure": true
+    },
+    "expected": {
+      "provider": "qdrant",
+      "config": {
+        "host": "Host.Example",
+        "port": 43015,
+        "collection_name": "orchestrator_memories",
+        "embedding_model_dims": 1536
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0052",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "localhost",
+        "qdrant_port": 19173,
+        "qdrant_api_key": "x-changeme-x",
+        "qdrant_collection": "c1",
+        "milvus_host": "milvus",
+        "milvus_port": 548,
+        "milvus_uri": "https://in03-abc.serverless.cloud.zilliz.com",
+        "milvus_token": null,
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 1536
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "error": "InsecureConfigurationError",
+      "message": "[INSECURE_CONFIG] Refusing to start: Milvus vector store is configured with a missing or weak credential. Set MILVUS_TOKEN to a strong, unique secret (e.g. `openssl rand -hex 32`). To override for local/testing only, set CONTINUUM_ALLOW_INSECURE=1. | Context: config_key=MILVUS_TOKEN"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0053",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "temporal",
+        "qdrant_port": 38899,
+        "qdrant_api_key": "\u00e9-unicode-secret-\u00fc",
+        "qdrant_collection": "mems",
+        "milvus_host": "zilliz",
+        "milvus_port": 40999,
+        "milvus_uri": null,
+        "milvus_token": "",
+        "milvus_collection": "mems",
+        "embedding_dims": 1536
+      },
+      "allow_insecure": true
+    },
+    "expected": {
+      "provider": "qdrant",
+      "config": {
+        "host": "temporal",
+        "port": 38899,
+        "collection_name": "mems",
+        "embedding_model_dims": 1536,
+        "api_key": "\u00e9-unicode-secret-\u00fc"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0054",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "redis-sdk",
+        "qdrant_port": 43861,
+        "qdrant_api_key": "\u00e9-unicode-secret-\u00fc",
+        "qdrant_collection": "c1",
+        "milvus_host": "qdrant",
+        "milvus_port": 44622,
+        "milvus_uri": "https://user:pw@Remote.Example:443/db",
+        "milvus_token": "zztoksecret",
+        "milvus_collection": "mems",
+        "embedding_dims": 384
+      },
+      "allow_insecure": true
+    },
+    "expected": {
+      "provider": "qdrant",
+      "config": {
+        "host": "redis-sdk",
+        "port": 43861,
+        "collection_name": "c1",
+        "embedding_model_dims": 384,
+        "api_key": "\u00e9-unicode-secret-\u00fc"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0055",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "10.0.0.5",
+        "qdrant_port": 37689,
+        "qdrant_api_key": "x-changeme-x",
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "redis",
+        "milvus_port": 50720,
+        "milvus_uri": "",
+        "milvus_token": "",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 768
+      },
+      "allow_insecure": true
+    },
+    "expected": {
+      "provider": "milvus",
+      "config": {
+        "collection_name": "orchestrator_memories",
+        "embedding_model_dims": 768,
+        "url": "http://redis:50720",
+        "token": ""
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0056",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "qdrant",
+        "qdrant_port": 53631,
+        "qdrant_api_key": "ut-strong-secret-0123456789",
+        "qdrant_collection": "mems",
+        "milvus_host": "milvus",
+        "milvus_port": 45048,
+        "milvus_uri": "localhost:19530",
+        "milvus_token": "myredissecret",
+        "milvus_collection": "mems",
+        "embedding_dims": 384
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "qdrant",
+      "config": {
+        "host": "qdrant",
+        "port": 53631,
+        "collection_name": "mems",
+        "embedding_model_dims": 384,
+        "api_key": "ut-strong-secret-0123456789"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0057",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "milvus",
+        "qdrant_port": 13649,
+        "qdrant_api_key": "myredissecret",
+        "qdrant_collection": "mems",
+        "milvus_host": "milvus",
+        "milvus_port": 52562,
+        "milvus_uri": "http://MILVUS:19530",
+        "milvus_token": "\u00e9-unicode-secret-\u00fc",
+        "milvus_collection": "mems",
+        "embedding_dims": 540
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "error": "InsecureConfigurationError",
+      "message": "[INSECURE_CONFIG] Refusing to start: Qdrant vector store is configured with a missing or weak credential. Set QDRANT_API_KEY to a strong, unique secret (e.g. `openssl rand -hex 32`). To override for local/testing only, set CONTINUUM_ALLOW_INSECURE=1. | Context: config_key=QDRANT_API_KEY"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0058",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "q.internal.example",
+        "qdrant_port": 15926,
+        "qdrant_api_key": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9",
+        "qdrant_collection": "mems",
+        "milvus_host": "my.redis.cloud",
+        "milvus_port": 7601,
+        "milvus_uri": "https://in03-abc.serverless.cloud.zilliz.com",
+        "milvus_token": "x-changeme-x",
+        "milvus_collection": "mems",
+        "embedding_dims": 384
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "qdrant",
+      "config": {
+        "host": "q.internal.example",
+        "port": 15926,
+        "collection_name": "mems",
+        "embedding_model_dims": 384,
+        "api_key": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0059",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "localhost",
+        "qdrant_port": 31320,
+        "qdrant_api_key": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9",
+        "qdrant_collection": "mems",
+        "milvus_host": "redis-sdk",
+        "milvus_port": 30979,
+        "milvus_uri": "https://user:pw@Remote.Example:443/db",
+        "milvus_token": "x-changeme-x",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 384
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "qdrant",
+      "config": {
+        "host": "localhost",
+        "port": 31320,
+        "collection_name": "mems",
+        "embedding_model_dims": 384,
+        "api_key": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0060",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "Host.Example",
+        "qdrant_port": 10418,
+        "qdrant_api_key": "myredissecret",
+        "qdrant_collection": "mems",
+        "milvus_host": "milvus",
+        "milvus_port": 54574,
+        "milvus_uri": "localhost:19530",
+        "milvus_token": "x-changeme-x",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 768
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "error": "InsecureConfigurationError",
+      "message": "[INSECURE_CONFIG] Refusing to start: Milvus vector store is configured with a missing or weak credential. Set MILVUS_TOKEN to a strong, unique secret (e.g. `openssl rand -hex 32`). To override for local/testing only, set CONTINUUM_ALLOW_INSECURE=1. | Context: config_key=MILVUS_TOKEN"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0061",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "",
+        "qdrant_port": 50578,
+        "qdrant_api_key": "abc",
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "temporal",
+        "milvus_port": 38912,
+        "milvus_uri": "http://localhost:19530",
+        "milvus_token": "x-changeme-x",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 1165
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "error": "InsecureConfigurationError",
+      "message": "[INSECURE_CONFIG] Refusing to start: Milvus vector store is configured with a missing or weak credential. Set MILVUS_TOKEN to a strong, unique secret (e.g. `openssl rand -hex 32`). To override for local/testing only, set CONTINUUM_ALLOW_INSECURE=1. | Context: config_key=MILVUS_TOKEN"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0062",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "ns.tmprl.cloud",
+        "qdrant_port": 34428,
+        "qdrant_api_key": "",
+        "qdrant_collection": "c1",
+        "milvus_host": "https://in03-x.zilliz.com",
+        "milvus_port": 27270,
+        "milvus_uri": "tcp://milvus:19530",
+        "milvus_token": null,
+        "milvus_collection": "mems",
+        "embedding_dims": 1636
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "milvus",
+      "config": {
+        "collection_name": "mems",
+        "embedding_model_dims": 1636,
+        "url": "tcp://milvus:19530",
+        "token": ""
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0063",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "temporal",
+        "qdrant_port": 42758,
+        "qdrant_api_key": null,
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "ns.tmprl.cloud",
+        "milvus_port": 50997,
+        "milvus_uri": null,
+        "milvus_token": null,
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 768
+      },
+      "allow_insecure": true
+    },
+    "expected": {
+      "provider": "milvus",
+      "config": {
+        "collection_name": "orchestrator_memories",
+        "embedding_model_dims": 768,
+        "url": "http://ns.tmprl.cloud:50997",
+        "token": ""
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0064",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "",
+        "qdrant_port": 57907,
+        "qdrant_api_key": "",
+        "qdrant_collection": "c1",
+        "milvus_host": "redis-sdk",
+        "milvus_port": 23578,
+        "milvus_uri": null,
+        "milvus_token": "zztoksecret",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 768
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "milvus",
+      "config": {
+        "collection_name": "orchestrator_memories",
+        "embedding_model_dims": 768,
+        "url": "http://redis-sdk:23578",
+        "token": "zztoksecret"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0065",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "localhost",
+        "qdrant_port": 5181,
+        "qdrant_api_key": "ut-strong-secret-0123456789",
+        "qdrant_collection": "c1",
+        "milvus_host": "::1",
+        "milvus_port": 49452,
+        "milvus_uri": null,
+        "milvus_token": "",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 3358
+      },
+      "allow_insecure": true
+    },
+    "expected": {
+      "provider": "milvus",
+      "config": {
+        "collection_name": "orchestrator_memories",
+        "embedding_model_dims": 3358,
+        "url": "http://::1:49452",
+        "token": ""
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0066",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "redis-sdk",
+        "qdrant_port": 55886,
+        "qdrant_api_key": "abc",
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "my.redis.cloud",
+        "milvus_port": 31869,
+        "milvus_uri": "localhost:19530",
+        "milvus_token": "abc",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 1536
+      },
+      "allow_insecure": true
+    },
+    "expected": {
+      "provider": "milvus",
+      "config": {
+        "collection_name": "orchestrator_memories",
+        "embedding_model_dims": 1536,
+        "url": "localhost:19530",
+        "token": "abc"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0067",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "",
+        "qdrant_port": 38664,
+        "qdrant_api_key": "abc",
+        "qdrant_collection": "c1",
+        "milvus_host": "10.0.0.5",
+        "milvus_port": 16782,
+        "milvus_uri": "localhost:19530",
+        "milvus_token": "myredissecret",
+        "milvus_collection": "mems",
+        "embedding_dims": 768
+      },
+      "allow_insecure": true
+    },
+    "expected": {
+      "provider": "milvus",
+      "config": {
+        "collection_name": "mems",
+        "embedding_model_dims": 768,
+        "url": "localhost:19530",
+        "token": "myredissecret"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0068",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "::1",
+        "qdrant_port": 17577,
+        "qdrant_api_key": "\u00e9-unicode-secret-\u00fc",
+        "qdrant_collection": "mems",
+        "milvus_host": "zilliz",
+        "milvus_port": 27359,
+        "milvus_uri": "http://localhost:19530",
+        "milvus_token": "ut-strong-secret-0123456789",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 548
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "milvus",
+      "config": {
+        "collection_name": "orchestrator_memories",
+        "embedding_model_dims": 548,
+        "url": "http://localhost:19530",
+        "token": "ut-strong-secret-0123456789"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0069",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "10.0.0.5",
+        "qdrant_port": 63983,
+        "qdrant_api_key": "myredissecret",
+        "qdrant_collection": "mems",
+        "milvus_host": "redis",
+        "milvus_port": 2566,
+        "milvus_uri": "http://localhost:19530",
+        "milvus_token": "zztoksecret",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 768
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "milvus",
+      "config": {
+        "collection_name": "orchestrator_memories",
+        "embedding_model_dims": 768,
+        "url": "http://localhost:19530",
+        "token": "zztoksecret"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0070",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "localhost",
+        "qdrant_port": 33933,
+        "qdrant_api_key": null,
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "10.0.0.5",
+        "milvus_port": 13870,
+        "milvus_uri": null,
+        "milvus_token": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 2689
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "qdrant",
+      "config": {
+        "host": "localhost",
+        "port": 33933,
+        "collection_name": "orchestrator_memories",
+        "embedding_model_dims": 2689
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0071",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "my.redis.cloud",
+        "qdrant_port": 19876,
+        "qdrant_api_key": "x-changeme-x",
+        "qdrant_collection": "mems",
+        "milvus_host": "localhost",
+        "milvus_port": 32468,
+        "milvus_uri": "",
+        "milvus_token": "myredissecret",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 1536
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "error": "InsecureConfigurationError",
+      "message": "[INSECURE_CONFIG] Refusing to start: Qdrant vector store is configured with a missing or weak credential. Set QDRANT_API_KEY to a strong, unique secret (e.g. `openssl rand -hex 32`). To override for local/testing only, set CONTINUUM_ALLOW_INSECURE=1. | Context: config_key=QDRANT_API_KEY"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0072",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "10.0.0.5",
+        "qdrant_port": 19067,
+        "qdrant_api_key": "ut-strong-secret-0123456789",
+        "qdrant_collection": "c1",
+        "milvus_host": "zilliz",
+        "milvus_port": 13018,
+        "milvus_uri": null,
+        "milvus_token": "myredissecret",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 384
+      },
+      "allow_insecure": true
+    },
+    "expected": {
+      "provider": "qdrant",
+      "config": {
+        "host": "10.0.0.5",
+        "port": 19067,
+        "collection_name": "c1",
+        "embedding_model_dims": 384,
+        "api_key": "ut-strong-secret-0123456789"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0073",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "localhost",
+        "qdrant_port": 55111,
+        "qdrant_api_key": null,
+        "qdrant_collection": "c1",
+        "milvus_host": "localhost",
+        "milvus_port": 9180,
+        "milvus_uri": "https://in03-abc.serverless.cloud.zilliz.com",
+        "milvus_token": "x-changeme-x",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 1536
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "error": "InsecureConfigurationError",
+      "message": "[INSECURE_CONFIG] Refusing to start: Milvus vector store is configured with a missing or weak credential. Set MILVUS_TOKEN to a strong, unique secret (e.g. `openssl rand -hex 32`). To override for local/testing only, set CONTINUUM_ALLOW_INSECURE=1. | Context: config_key=MILVUS_TOKEN"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0074",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "qdrant",
+        "qdrant_port": 15168,
+        "qdrant_api_key": "\u00e9-unicode-secret-\u00fc",
+        "qdrant_collection": "mems",
+        "milvus_host": "zilliz",
+        "milvus_port": 7280,
+        "milvus_uri": "",
+        "milvus_token": "zztoksecret",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 1536
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "qdrant",
+      "config": {
+        "host": "qdrant",
+        "port": 15168,
+        "collection_name": "mems",
+        "embedding_model_dims": 1536,
+        "api_key": "\u00e9-unicode-secret-\u00fc"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0075",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "redis",
+        "qdrant_port": 51867,
+        "qdrant_api_key": "x-changeme-x",
+        "qdrant_collection": "mems",
+        "milvus_host": "::1",
+        "milvus_port": 7406,
+        "milvus_uri": null,
+        "milvus_token": "x-changeme-x",
+        "milvus_collection": "mems",
+        "embedding_dims": 2073
+      },
+      "allow_insecure": true
+    },
+    "expected": {
+      "provider": "qdrant",
+      "config": {
+        "host": "redis",
+        "port": 51867,
+        "collection_name": "mems",
+        "embedding_model_dims": 2073,
+        "api_key": "x-changeme-x"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0076",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "10.0.0.5",
+        "qdrant_port": 19894,
+        "qdrant_api_key": "abc",
+        "qdrant_collection": "c1",
+        "milvus_host": "zilliz",
+        "milvus_port": 56020,
+        "milvus_uri": "localhost:19530",
+        "milvus_token": "",
+        "milvus_collection": "mems",
+        "embedding_dims": 768
+      },
+      "allow_insecure": true
+    },
+    "expected": {
+      "provider": "milvus",
+      "config": {
+        "collection_name": "mems",
+        "embedding_model_dims": 768,
+        "url": "localhost:19530",
+        "token": ""
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0077",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "qdrant",
+        "qdrant_port": 60992,
+        "qdrant_api_key": "myredissecret",
+        "qdrant_collection": "mems",
+        "milvus_host": "my.redis.cloud",
+        "milvus_port": 8959,
+        "milvus_uri": "https://user:pw@Remote.Example:443/db",
+        "milvus_token": "abc",
+        "milvus_collection": "mems",
+        "embedding_dims": 1536
+      },
+      "allow_insecure": true
+    },
+    "expected": {
+      "provider": "milvus",
+      "config": {
+        "collection_name": "mems",
+        "embedding_model_dims": 1536,
+        "url": "https://user:pw@Remote.Example:443/db",
+        "token": "abc"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0078",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": false,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "temporal",
+        "qdrant_port": 17513,
+        "qdrant_api_key": "x-changeme-x",
+        "qdrant_collection": "mems",
+        "milvus_host": "10.0.0.5",
+        "milvus_port": 12021,
+        "milvus_uri": "",
+        "milvus_token": "",
+        "milvus_collection": "mems",
+        "embedding_dims": 1536
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "milvus",
+      "config": {
+        "collection_name": "mems",
+        "embedding_model_dims": 1536,
+        "url": "http://10.0.0.5:12021",
+        "token": ""
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0079",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "temporal",
+        "qdrant_port": 59701,
+        "qdrant_api_key": "zztoksecret",
+        "qdrant_collection": "c1",
+        "milvus_host": "q.internal.example",
+        "milvus_port": 51522,
+        "milvus_uri": "http://localhost:19530",
+        "milvus_token": "abc",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 768
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "qdrant",
+      "config": {
+        "host": "temporal",
+        "port": 59701,
+        "collection_name": "c1",
+        "embedding_model_dims": 768,
+        "api_key": "zztoksecret"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0080",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "127.0.0.1",
+        "qdrant_port": 15777,
+        "qdrant_api_key": "",
+        "qdrant_collection": "c1",
+        "milvus_host": "temporal",
+        "milvus_port": 29448,
+        "milvus_uri": "localhost:19530",
+        "milvus_token": "",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 2158
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "qdrant",
+      "config": {
+        "host": "127.0.0.1",
+        "port": 15777,
+        "collection_name": "c1",
+        "embedding_model_dims": 2158
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0081",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "",
+        "qdrant_port": 56591,
+        "qdrant_api_key": "myredissecret",
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "q.internal.example",
+        "milvus_port": 19572,
+        "milvus_uri": null,
+        "milvus_token": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9",
+        "milvus_collection": "mems",
+        "embedding_dims": 1453
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "milvus",
+      "config": {
+        "collection_name": "mems",
+        "embedding_model_dims": 1453,
+        "url": "http://q.internal.example:19572",
+        "token": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0082",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": false,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "milvus",
+        "qdrant_port": 31730,
+        "qdrant_api_key": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9",
+        "qdrant_collection": "mems",
+        "milvus_host": "temporal",
+        "milvus_port": 48412,
+        "milvus_uri": null,
+        "milvus_token": "x-changeme-x",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 768
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "milvus",
+      "config": {
+        "collection_name": "orchestrator_memories",
+        "embedding_model_dims": 768,
+        "url": "http://temporal:48412",
+        "token": "x-changeme-x"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0083",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "q.internal.example",
+        "qdrant_port": 48063,
+        "qdrant_api_key": "abc",
+        "qdrant_collection": "c1",
+        "milvus_host": "ns.tmprl.cloud",
+        "milvus_port": 12137,
+        "milvus_uri": "localhost:19530",
+        "milvus_token": "\u00e9-unicode-secret-\u00fc",
+        "milvus_collection": "mems",
+        "embedding_dims": 1536
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "qdrant",
+      "config": {
+        "host": "q.internal.example",
+        "port": 48063,
+        "collection_name": "c1",
+        "embedding_model_dims": 1536,
+        "api_key": "abc"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0084",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "redis",
+        "qdrant_port": 22677,
+        "qdrant_api_key": "",
+        "qdrant_collection": "c1",
+        "milvus_host": "redis-sdk",
+        "milvus_port": 9302,
+        "milvus_uri": "http://MILVUS:19530",
+        "milvus_token": "myredissecret",
+        "milvus_collection": "mems",
+        "embedding_dims": 1536
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "error": "InsecureConfigurationError",
+      "message": "[INSECURE_CONFIG] Refusing to start: Milvus vector store is configured with a missing or weak credential. Set MILVUS_TOKEN to a strong, unique secret (e.g. `openssl rand -hex 32`). To override for local/testing only, set CONTINUUM_ALLOW_INSECURE=1. | Context: config_key=MILVUS_TOKEN"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0085",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "milvus",
+        "qdrant_port": 32308,
+        "qdrant_api_key": "zztoksecret",
+        "qdrant_collection": "c1",
+        "milvus_host": "my.redis.cloud",
+        "milvus_port": 13903,
+        "milvus_uri": "tcp://milvus:19530",
+        "milvus_token": "zztoksecret",
+        "milvus_collection": "mems",
+        "embedding_dims": 768
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "milvus",
+      "config": {
+        "collection_name": "mems",
+        "embedding_model_dims": 768,
+        "url": "tcp://milvus:19530",
+        "token": "zztoksecret"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0086",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "redis-sdk",
+        "qdrant_port": 25971,
+        "qdrant_api_key": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9",
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "10.0.0.5",
+        "milvus_port": 2755,
+        "milvus_uri": "localhost:19530",
+        "milvus_token": "",
+        "milvus_collection": "mems",
+        "embedding_dims": 768
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "qdrant",
+      "config": {
+        "host": "redis-sdk",
+        "port": 25971,
+        "collection_name": "orchestrator_memories",
+        "embedding_model_dims": 768,
+        "api_key": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0087",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "",
+        "qdrant_port": 32737,
+        "qdrant_api_key": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9",
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "qdrant",
+        "milvus_port": 33389,
+        "milvus_uri": "tcp://milvus:19530",
+        "milvus_token": "\u00e9-unicode-secret-\u00fc",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 2812
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "qdrant",
+      "config": {
+        "host": "",
+        "port": 32737,
+        "collection_name": "orchestrator_memories",
+        "embedding_model_dims": 2812,
+        "api_key": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0088",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "",
+        "qdrant_port": 37245,
+        "qdrant_api_key": "ut-strong-secret-0123456789",
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "redis",
+        "milvus_port": 31735,
+        "milvus_uri": "https://user:pw@Remote.Example:443/db",
+        "milvus_token": "ut-strong-secret-0123456789",
+        "milvus_collection": "mems",
+        "embedding_dims": 384
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "qdrant",
+      "config": {
+        "host": "",
+        "port": 37245,
+        "collection_name": "orchestrator_memories",
+        "embedding_model_dims": 384,
+        "api_key": "ut-strong-secret-0123456789"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0089",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "redis-sdk",
+        "qdrant_port": 38829,
+        "qdrant_api_key": null,
+        "qdrant_collection": "c1",
+        "milvus_host": "my.redis.cloud",
+        "milvus_port": 26191,
+        "milvus_uri": "",
+        "milvus_token": null,
+        "milvus_collection": "mems",
+        "embedding_dims": 1536
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "error": "InsecureConfigurationError",
+      "message": "[INSECURE_CONFIG] Refusing to start: Milvus vector store is configured with a missing or weak credential. Set MILVUS_TOKEN to a strong, unique secret (e.g. `openssl rand -hex 32`). To override for local/testing only, set CONTINUUM_ALLOW_INSECURE=1. | Context: config_key=MILVUS_TOKEN"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0090",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "qdrant",
+        "qdrant_port": 37801,
+        "qdrant_api_key": "",
+        "qdrant_collection": "mems",
+        "milvus_host": "https://in03-x.zilliz.com",
+        "milvus_port": 52938,
+        "milvus_uri": null,
+        "milvus_token": null,
+        "milvus_collection": "mems",
+        "embedding_dims": 384
+      },
+      "allow_insecure": true
+    },
+    "expected": {
+      "provider": "qdrant",
+      "config": {
+        "host": "qdrant",
+        "port": 37801,
+        "collection_name": "mems",
+        "embedding_model_dims": 384
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0091",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": false,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "10.0.0.5",
+        "qdrant_port": 54187,
+        "qdrant_api_key": "\u00e9-unicode-secret-\u00fc",
+        "qdrant_collection": "c1",
+        "milvus_host": "10.0.0.5",
+        "milvus_port": 13938,
+        "milvus_uri": null,
+        "milvus_token": null,
+        "milvus_collection": "mems",
+        "embedding_dims": 768
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "milvus",
+      "config": {
+        "collection_name": "mems",
+        "embedding_model_dims": 768,
+        "url": "http://10.0.0.5:13938",
+        "token": ""
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0092",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "redis",
+        "qdrant_port": 50665,
+        "qdrant_api_key": "x-changeme-x",
+        "qdrant_collection": "c1",
+        "milvus_host": "redis",
+        "milvus_port": 22821,
+        "milvus_uri": "https://in03-abc.serverless.cloud.zilliz.com",
+        "milvus_token": "ut-strong-secret-0123456789",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 768
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "milvus",
+      "config": {
+        "collection_name": "orchestrator_memories",
+        "embedding_model_dims": 768,
+        "url": "https://in03-abc.serverless.cloud.zilliz.com",
+        "token": "ut-strong-secret-0123456789"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0093",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": false,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "my.redis.cloud",
+        "qdrant_port": 53330,
+        "qdrant_api_key": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9",
+        "qdrant_collection": "c1",
+        "milvus_host": "::1",
+        "milvus_port": 47257,
+        "milvus_uri": "http://localhost:19530",
+        "milvus_token": "",
+        "milvus_collection": "mems",
+        "embedding_dims": 3449
+      },
+      "allow_insecure": true
+    },
+    "expected": {
+      "provider": "milvus",
+      "config": {
+        "collection_name": "mems",
+        "embedding_model_dims": 3449,
+        "url": "http://localhost:19530",
+        "token": ""
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0094",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "10.0.0.5",
+        "qdrant_port": 45534,
+        "qdrant_api_key": "abc",
+        "qdrant_collection": "c1",
+        "milvus_host": "q.internal.example",
+        "milvus_port": 31215,
+        "milvus_uri": "localhost:19530",
+        "milvus_token": "abc",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 1536
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "qdrant",
+      "config": {
+        "host": "10.0.0.5",
+        "port": 45534,
+        "collection_name": "c1",
+        "embedding_model_dims": 1536,
+        "api_key": "abc"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0095",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "127.0.0.1",
+        "qdrant_port": 42537,
+        "qdrant_api_key": "ut-strong-secret-0123456789",
+        "qdrant_collection": "c1",
+        "milvus_host": "milvus",
+        "milvus_port": 46296,
+        "milvus_uri": "http://localhost:19530",
+        "milvus_token": "",
+        "milvus_collection": "mems",
+        "embedding_dims": 384
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "milvus",
+      "config": {
+        "collection_name": "mems",
+        "embedding_model_dims": 384,
+        "url": "http://localhost:19530",
+        "token": ""
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0096",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": false,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "::1",
+        "qdrant_port": 37539,
+        "qdrant_api_key": "zztoksecret",
+        "qdrant_collection": "c1",
+        "milvus_host": "10.0.0.5",
+        "milvus_port": 20229,
+        "milvus_uri": null,
+        "milvus_token": "ut-strong-secret-0123456789",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 384
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "qdrant",
+      "config": {
+        "host": "::1",
+        "port": 37539,
+        "collection_name": "c1",
+        "embedding_model_dims": 384,
+        "api_key": "zztoksecret"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0097",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "redis-sdk",
+        "qdrant_port": 53991,
+        "qdrant_api_key": "\u00e9-unicode-secret-\u00fc",
+        "qdrant_collection": "mems",
+        "milvus_host": "127.0.0.1",
+        "milvus_port": 28581,
+        "milvus_uri": "localhost:19530",
+        "milvus_token": "\u00e9-unicode-secret-\u00fc",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 1536
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "milvus",
+      "config": {
+        "collection_name": "orchestrator_memories",
+        "embedding_model_dims": 1536,
+        "url": "localhost:19530",
+        "token": "\u00e9-unicode-secret-\u00fc"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0098",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "zilliz",
+        "qdrant_port": 24580,
+        "qdrant_api_key": "",
+        "qdrant_collection": "mems",
+        "milvus_host": "https://in03-x.zilliz.com",
+        "milvus_port": 55083,
+        "milvus_uri": "http://MILVUS:19530",
+        "milvus_token": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9",
+        "milvus_collection": "mems",
+        "embedding_dims": 876
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "milvus",
+      "config": {
+        "collection_name": "mems",
+        "embedding_model_dims": 876,
+        "url": "http://MILVUS:19530",
+        "token": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0099",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "",
+        "qdrant_port": 17179,
+        "qdrant_api_key": "zztoksecret",
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "::1",
+        "milvus_port": 40105,
+        "milvus_uri": "http://MILVUS:19530",
+        "milvus_token": "x-changeme-x",
+        "milvus_collection": "mems",
+        "embedding_dims": 3451
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "qdrant",
+      "config": {
+        "host": "",
+        "port": 17179,
+        "collection_name": "orchestrator_memories",
+        "embedding_model_dims": 3451,
+        "api_key": "zztoksecret"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0100",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "Host.Example",
+        "qdrant_port": 50963,
+        "qdrant_api_key": "x-changeme-x",
+        "qdrant_collection": "mems",
+        "milvus_host": "q.internal.example",
+        "milvus_port": 2723,
+        "milvus_uri": "http://localhost:19530",
+        "milvus_token": null,
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 768
+      },
+      "allow_insecure": true
+    },
+    "expected": {
+      "provider": "qdrant",
+      "config": {
+        "host": "Host.Example",
+        "port": 50963,
+        "collection_name": "mems",
+        "embedding_model_dims": 768,
+        "api_key": "x-changeme-x"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0101",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "ns.tmprl.cloud",
+        "qdrant_port": 64319,
+        "qdrant_api_key": "",
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "127.0.0.1",
+        "milvus_port": 58233,
+        "milvus_uri": "",
+        "milvus_token": "ut-strong-secret-0123456789",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 384
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "milvus",
+      "config": {
+        "collection_name": "orchestrator_memories",
+        "embedding_model_dims": 384,
+        "url": "http://127.0.0.1:58233",
+        "token": "ut-strong-secret-0123456789"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0102",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "my.redis.cloud",
+        "qdrant_port": 32679,
+        "qdrant_api_key": null,
+        "qdrant_collection": "mems",
+        "milvus_host": "https://in03-x.zilliz.com",
+        "milvus_port": 60518,
+        "milvus_uri": "http://localhost:19530",
+        "milvus_token": "abc",
+        "milvus_collection": "mems",
+        "embedding_dims": 768
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "error": "InsecureConfigurationError",
+      "message": "[INSECURE_CONFIG] Refusing to start: Qdrant vector store is configured with a missing or weak credential. Set QDRANT_API_KEY to a strong, unique secret (e.g. `openssl rand -hex 32`). To override for local/testing only, set CONTINUUM_ALLOW_INSECURE=1. | Context: config_key=QDRANT_API_KEY"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0103",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "milvus",
+        "qdrant_port": 30614,
+        "qdrant_api_key": null,
+        "qdrant_collection": "mems",
+        "milvus_host": "zilliz",
+        "milvus_port": 41333,
+        "milvus_uri": "tcp://milvus:19530",
+        "milvus_token": "abc",
+        "milvus_collection": "mems",
+        "embedding_dims": 384
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "qdrant",
+      "config": {
+        "host": "milvus",
+        "port": 30614,
+        "collection_name": "mems",
+        "embedding_model_dims": 384
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0104",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": false,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "q.internal.example",
+        "qdrant_port": 4587,
+        "qdrant_api_key": "ut-strong-secret-0123456789",
+        "qdrant_collection": "mems",
+        "milvus_host": "temporal",
+        "milvus_port": 14338,
+        "milvus_uri": "http://localhost:19530",
+        "milvus_token": "myredissecret",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 2551
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "qdrant",
+      "config": {
+        "host": "q.internal.example",
+        "port": 4587,
+        "collection_name": "mems",
+        "embedding_model_dims": 2551,
+        "api_key": "ut-strong-secret-0123456789"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0105",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "milvus",
+        "qdrant_port": 23940,
+        "qdrant_api_key": "zztoksecret",
+        "qdrant_collection": "mems",
+        "milvus_host": "10.0.0.5",
+        "milvus_port": 28121,
+        "milvus_uri": null,
+        "milvus_token": "",
+        "milvus_collection": "mems",
+        "embedding_dims": 1536
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "error": "InsecureConfigurationError",
+      "message": "[INSECURE_CONFIG] Refusing to start: Milvus vector store is configured with a missing or weak credential. Set MILVUS_TOKEN to a strong, unique secret (e.g. `openssl rand -hex 32`). To override for local/testing only, set CONTINUUM_ALLOW_INSECURE=1. | Context: config_key=MILVUS_TOKEN"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0106",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "redis-sdk",
+        "qdrant_port": 50052,
+        "qdrant_api_key": "abc",
+        "qdrant_collection": "c1",
+        "milvus_host": "127.0.0.1",
+        "milvus_port": 17490,
+        "milvus_uri": "http://[::1]:19530",
+        "milvus_token": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 1536
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "qdrant",
+      "config": {
+        "host": "redis-sdk",
+        "port": 50052,
+        "collection_name": "c1",
+        "embedding_model_dims": 1536,
+        "api_key": "abc"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0107",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "my.redis.cloud",
+        "qdrant_port": 39813,
+        "qdrant_api_key": "",
+        "qdrant_collection": "mems",
+        "milvus_host": "redis",
+        "milvus_port": 50271,
+        "milvus_uri": "https://in03-abc.serverless.cloud.zilliz.com",
+        "milvus_token": "x-changeme-x",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 1518
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "error": "InsecureConfigurationError",
+      "message": "[INSECURE_CONFIG] Refusing to start: Qdrant vector store is configured with a missing or weak credential. Set QDRANT_API_KEY to a strong, unique secret (e.g. `openssl rand -hex 32`). To override for local/testing only, set CONTINUUM_ALLOW_INSECURE=1. | Context: config_key=QDRANT_API_KEY"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0108",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": false,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "redis",
+        "qdrant_port": 27369,
+        "qdrant_api_key": "\u00e9-unicode-secret-\u00fc",
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "127.0.0.1",
+        "milvus_port": 52380,
+        "milvus_uri": "http://MILVUS:19530",
+        "milvus_token": "zztoksecret",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 384
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "milvus",
+      "config": {
+        "collection_name": "orchestrator_memories",
+        "embedding_model_dims": 384,
+        "url": "http://MILVUS:19530",
+        "token": "zztoksecret"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0109",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "redis-sdk",
+        "qdrant_port": 53501,
+        "qdrant_api_key": "",
+        "qdrant_collection": "mems",
+        "milvus_host": "redis-sdk",
+        "milvus_port": 4712,
+        "milvus_uri": null,
+        "milvus_token": "",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 1244
+      },
+      "allow_insecure": true
+    },
+    "expected": {
+      "provider": "qdrant",
+      "config": {
+        "host": "redis-sdk",
+        "port": 53501,
+        "collection_name": "mems",
+        "embedding_model_dims": 1244
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0110",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "zilliz",
+        "qdrant_port": 40028,
+        "qdrant_api_key": "zztoksecret",
+        "qdrant_collection": "mems",
+        "milvus_host": "milvus",
+        "milvus_port": 44843,
+        "milvus_uri": "http://MILVUS:19530",
+        "milvus_token": "\u00e9-unicode-secret-\u00fc",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 384
+      },
+      "allow_insecure": true
+    },
+    "expected": {
+      "provider": "qdrant",
+      "config": {
+        "host": "zilliz",
+        "port": 40028,
+        "collection_name": "mems",
+        "embedding_model_dims": 384,
+        "api_key": "zztoksecret"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0111",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "qdrant",
+        "qdrant_port": 24656,
+        "qdrant_api_key": "zztoksecret",
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "qdrant",
+        "milvus_port": 10472,
+        "milvus_uri": "https://in03-abc.serverless.cloud.zilliz.com",
+        "milvus_token": "ut-strong-secret-0123456789",
+        "milvus_collection": "mems",
+        "embedding_dims": 768
+      },
+      "allow_insecure": true
+    },
+    "expected": {
+      "provider": "milvus",
+      "config": {
+        "collection_name": "mems",
+        "embedding_model_dims": 768,
+        "url": "https://in03-abc.serverless.cloud.zilliz.com",
+        "token": "ut-strong-secret-0123456789"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0112",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "::1",
+        "qdrant_port": 49013,
+        "qdrant_api_key": null,
+        "qdrant_collection": "mems",
+        "milvus_host": "milvus",
+        "milvus_port": 24628,
+        "milvus_uri": "tcp://milvus:19530",
+        "milvus_token": "zztoksecret",
+        "milvus_collection": "mems",
+        "embedding_dims": 1536
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "milvus",
+      "config": {
+        "collection_name": "mems",
+        "embedding_model_dims": 1536,
+        "url": "tcp://milvus:19530",
+        "token": "zztoksecret"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0113",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "redis",
+        "qdrant_port": 18772,
+        "qdrant_api_key": "x-changeme-x",
+        "qdrant_collection": "c1",
+        "milvus_host": "localhost",
+        "milvus_port": 29990,
+        "milvus_uri": "https://in03-abc.serverless.cloud.zilliz.com",
+        "milvus_token": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 768
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "error": "InsecureConfigurationError",
+      "message": "[INSECURE_CONFIG] Refusing to start: Qdrant vector store is configured with a missing or weak credential. Set QDRANT_API_KEY to a strong, unique secret (e.g. `openssl rand -hex 32`). To override for local/testing only, set CONTINUUM_ALLOW_INSECURE=1. | Context: config_key=QDRANT_API_KEY"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0114",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "ns.tmprl.cloud",
+        "qdrant_port": 30189,
+        "qdrant_api_key": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9",
+        "qdrant_collection": "c1",
+        "milvus_host": "q.internal.example",
+        "milvus_port": 52831,
+        "milvus_uri": "http://localhost:19530",
+        "milvus_token": "x-changeme-x",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 1536
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "error": "InsecureConfigurationError",
+      "message": "[INSECURE_CONFIG] Refusing to start: Milvus vector store is configured with a missing or weak credential. Set MILVUS_TOKEN to a strong, unique secret (e.g. `openssl rand -hex 32`). To override for local/testing only, set CONTINUUM_ALLOW_INSECURE=1. | Context: config_key=MILVUS_TOKEN"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0115",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": false,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "zilliz",
+        "qdrant_port": 27500,
+        "qdrant_api_key": "",
+        "qdrant_collection": "c1",
+        "milvus_host": "10.0.0.5",
+        "milvus_port": 21478,
+        "milvus_uri": "tcp://milvus:19530",
+        "milvus_token": "",
+        "milvus_collection": "mems",
+        "embedding_dims": 269
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "milvus",
+      "config": {
+        "collection_name": "mems",
+        "embedding_model_dims": 269,
+        "url": "tcp://milvus:19530",
+        "token": ""
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0116",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "qdrant",
+        "qdrant_port": 29445,
+        "qdrant_api_key": "x-changeme-x",
+        "qdrant_collection": "c1",
+        "milvus_host": "10.0.0.5",
+        "milvus_port": 10997,
+        "milvus_uri": "http://MILVUS:19530",
+        "milvus_token": "x-changeme-x",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 1536
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "error": "InsecureConfigurationError",
+      "message": "[INSECURE_CONFIG] Refusing to start: Qdrant vector store is configured with a missing or weak credential. Set QDRANT_API_KEY to a strong, unique secret (e.g. `openssl rand -hex 32`). To override for local/testing only, set CONTINUUM_ALLOW_INSECURE=1. | Context: config_key=QDRANT_API_KEY"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0117",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": false,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "zilliz",
+        "qdrant_port": 59546,
+        "qdrant_api_key": null,
+        "qdrant_collection": "mems",
+        "milvus_host": "my.redis.cloud",
+        "milvus_port": 20418,
+        "milvus_uri": "http://localhost:19530",
+        "milvus_token": "myredissecret",
+        "milvus_collection": "mems",
+        "embedding_dims": 384
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "qdrant",
+      "config": {
+        "host": "zilliz",
+        "port": 59546,
+        "collection_name": "mems",
+        "embedding_model_dims": 384
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0118",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "ns.tmprl.cloud",
+        "qdrant_port": 61055,
+        "qdrant_api_key": "\u00e9-unicode-secret-\u00fc",
+        "qdrant_collection": "mems",
+        "milvus_host": "temporal",
+        "milvus_port": 29052,
+        "milvus_uri": "localhost:19530",
+        "milvus_token": "ut-strong-secret-0123456789",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 384
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "qdrant",
+      "config": {
+        "host": "ns.tmprl.cloud",
+        "port": 61055,
+        "collection_name": "mems",
+        "embedding_model_dims": 384,
+        "api_key": "\u00e9-unicode-secret-\u00fc"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0119",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "Host.Example",
+        "qdrant_port": 3459,
+        "qdrant_api_key": "myredissecret",
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "temporal",
+        "milvus_port": 63153,
+        "milvus_uri": null,
+        "milvus_token": "\u00e9-unicode-secret-\u00fc",
+        "milvus_collection": "mems",
+        "embedding_dims": 768
+      },
+      "allow_insecure": true
+    },
+    "expected": {
+      "provider": "qdrant",
+      "config": {
+        "host": "Host.Example",
+        "port": 3459,
+        "collection_name": "orchestrator_memories",
+        "embedding_model_dims": 768,
+        "api_key": "myredissecret"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0120",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "redis",
+        "qdrant_port": 36537,
+        "qdrant_api_key": "",
+        "qdrant_collection": "mems",
+        "milvus_host": "temporal",
+        "milvus_port": 11270,
+        "milvus_uri": "https://user:pw@Remote.Example:443/db",
+        "milvus_token": null,
+        "milvus_collection": "mems",
+        "embedding_dims": 3511
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "error": "InsecureConfigurationError",
+      "message": "[INSECURE_CONFIG] Refusing to start: Qdrant vector store is configured with a missing or weak credential. Set QDRANT_API_KEY to a strong, unique secret (e.g. `openssl rand -hex 32`). To override for local/testing only, set CONTINUUM_ALLOW_INSECURE=1. | Context: config_key=QDRANT_API_KEY"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0121",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "ns.tmprl.cloud",
+        "qdrant_port": 8122,
+        "qdrant_api_key": "x-changeme-x",
+        "qdrant_collection": "mems",
+        "milvus_host": "https://in03-x.zilliz.com",
+        "milvus_port": 6406,
+        "milvus_uri": "tcp://milvus:19530",
+        "milvus_token": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 384
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "milvus",
+      "config": {
+        "collection_name": "orchestrator_memories",
+        "embedding_model_dims": 384,
+        "url": "tcp://milvus:19530",
+        "token": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0122",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "127.0.0.1",
+        "qdrant_port": 61781,
+        "qdrant_api_key": "abc",
+        "qdrant_collection": "c1",
+        "milvus_host": "redis",
+        "milvus_port": 17134,
+        "milvus_uri": "http://MILVUS:19530",
+        "milvus_token": "x-changeme-x",
+        "milvus_collection": "mems",
+        "embedding_dims": 384
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "qdrant",
+      "config": {
+        "host": "127.0.0.1",
+        "port": 61781,
+        "collection_name": "c1",
+        "embedding_model_dims": 384,
+        "api_key": "abc"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0123",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "zilliz",
+        "qdrant_port": 39066,
+        "qdrant_api_key": "ut-strong-secret-0123456789",
+        "qdrant_collection": "c1",
+        "milvus_host": "redis-sdk",
+        "milvus_port": 13597,
+        "milvus_uri": "http://[::1]:19530",
+        "milvus_token": null,
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 768
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "qdrant",
+      "config": {
+        "host": "zilliz",
+        "port": 39066,
+        "collection_name": "c1",
+        "embedding_model_dims": 768,
+        "api_key": "ut-strong-secret-0123456789"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0124",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "::1",
+        "qdrant_port": 55887,
+        "qdrant_api_key": "x-changeme-x",
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "::1",
+        "milvus_port": 60377,
+        "milvus_uri": null,
+        "milvus_token": "abc",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 384
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "error": "InsecureConfigurationError",
+      "message": "[INSECURE_CONFIG] Refusing to start: Qdrant vector store is configured with a missing or weak credential. Set QDRANT_API_KEY to a strong, unique secret (e.g. `openssl rand -hex 32`). To override for local/testing only, set CONTINUUM_ALLOW_INSECURE=1. | Context: config_key=QDRANT_API_KEY"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0125",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "127.0.0.1",
+        "qdrant_port": 13481,
+        "qdrant_api_key": "ut-strong-secret-0123456789",
+        "qdrant_collection": "mems",
+        "milvus_host": "redis",
+        "milvus_port": 33648,
+        "milvus_uri": "tcp://milvus:19530",
+        "milvus_token": "x-changeme-x",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 384
+      },
+      "allow_insecure": true
+    },
+    "expected": {
+      "provider": "milvus",
+      "config": {
+        "collection_name": "orchestrator_memories",
+        "embedding_model_dims": 384,
+        "url": "tcp://milvus:19530",
+        "token": "x-changeme-x"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0126",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "10.0.0.5",
+        "qdrant_port": 20690,
+        "qdrant_api_key": "ut-strong-secret-0123456789",
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "temporal",
+        "milvus_port": 17017,
+        "milvus_uri": "tcp://milvus:19530",
+        "milvus_token": "abc",
+        "milvus_collection": "mems",
+        "embedding_dims": 768
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "milvus",
+      "config": {
+        "collection_name": "mems",
+        "embedding_model_dims": 768,
+        "url": "tcp://milvus:19530",
+        "token": "abc"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0127",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "Host.Example",
+        "qdrant_port": 19467,
+        "qdrant_api_key": "\u00e9-unicode-secret-\u00fc",
+        "qdrant_collection": "c1",
+        "milvus_host": "qdrant",
+        "milvus_port": 7344,
+        "milvus_uri": "tcp://milvus:19530",
+        "milvus_token": "ut-strong-secret-0123456789",
+        "milvus_collection": "mems",
+        "embedding_dims": 384
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "qdrant",
+      "config": {
+        "host": "Host.Example",
+        "port": 19467,
+        "collection_name": "c1",
+        "embedding_model_dims": 384,
+        "api_key": "\u00e9-unicode-secret-\u00fc"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0128",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": false,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "redis",
+        "qdrant_port": 58716,
+        "qdrant_api_key": "abc",
+        "qdrant_collection": "mems",
+        "milvus_host": "localhost",
+        "milvus_port": 239,
+        "milvus_uri": "http://MILVUS:19530",
+        "milvus_token": "x-changeme-x",
+        "milvus_collection": "mems",
+        "embedding_dims": 768
+      },
+      "allow_insecure": true
+    },
+    "expected": {
+      "provider": "milvus",
+      "config": {
+        "collection_name": "mems",
+        "embedding_model_dims": 768,
+        "url": "http://MILVUS:19530",
+        "token": "x-changeme-x"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0129",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "temporal",
+        "qdrant_port": 36350,
+        "qdrant_api_key": "ut-strong-secret-0123456789",
+        "qdrant_collection": "c1",
+        "milvus_host": "my.redis.cloud",
+        "milvus_port": 52751,
+        "milvus_uri": null,
+        "milvus_token": "ut-strong-secret-0123456789",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 3860
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "milvus",
+      "config": {
+        "collection_name": "orchestrator_memories",
+        "embedding_model_dims": 3860,
+        "url": "http://my.redis.cloud:52751",
+        "token": "ut-strong-secret-0123456789"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0130",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "redis-sdk",
+        "qdrant_port": 43589,
+        "qdrant_api_key": "",
+        "qdrant_collection": "mems",
+        "milvus_host": "ns.tmprl.cloud",
+        "milvus_port": 34139,
+        "milvus_uri": null,
+        "milvus_token": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9",
+        "milvus_collection": "mems",
+        "embedding_dims": 1536
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "milvus",
+      "config": {
+        "collection_name": "mems",
+        "embedding_model_dims": 1536,
+        "url": "http://ns.tmprl.cloud:34139",
+        "token": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0131",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "qdrant",
+        "qdrant_port": 11373,
+        "qdrant_api_key": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9",
+        "qdrant_collection": "c1",
+        "milvus_host": "127.0.0.1",
+        "milvus_port": 57766,
+        "milvus_uri": "http://[::1]:19530",
+        "milvus_token": null,
+        "milvus_collection": "mems",
+        "embedding_dims": 768
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "milvus",
+      "config": {
+        "collection_name": "mems",
+        "embedding_model_dims": 768,
+        "url": "http://[::1]:19530",
+        "token": ""
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0132",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "temporal",
+        "qdrant_port": 21432,
+        "qdrant_api_key": "ut-strong-secret-0123456789",
+        "qdrant_collection": "mems",
+        "milvus_host": "redis",
+        "milvus_port": 50079,
+        "milvus_uri": "https://in03-abc.serverless.cloud.zilliz.com",
+        "milvus_token": "",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 1536
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "qdrant",
+      "config": {
+        "host": "temporal",
+        "port": 21432,
+        "collection_name": "mems",
+        "embedding_model_dims": 1536,
+        "api_key": "ut-strong-secret-0123456789"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0133",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "redis-sdk",
+        "qdrant_port": 34359,
+        "qdrant_api_key": "abc",
+        "qdrant_collection": "c1",
+        "milvus_host": "127.0.0.1",
+        "milvus_port": 28055,
+        "milvus_uri": null,
+        "milvus_token": "",
+        "milvus_collection": "mems",
+        "embedding_dims": 1536
+      },
+      "allow_insecure": true
+    },
+    "expected": {
+      "provider": "qdrant",
+      "config": {
+        "host": "redis-sdk",
+        "port": 34359,
+        "collection_name": "c1",
+        "embedding_model_dims": 1536,
+        "api_key": "abc"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0134",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "my.redis.cloud",
+        "qdrant_port": 43774,
+        "qdrant_api_key": "abc",
+        "qdrant_collection": "c1",
+        "milvus_host": "milvus",
+        "milvus_port": 5226,
+        "milvus_uri": null,
+        "milvus_token": null,
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 768
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "milvus",
+      "config": {
+        "collection_name": "orchestrator_memories",
+        "embedding_model_dims": 768,
+        "url": "http://milvus:5226",
+        "token": ""
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0135",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "redis",
+        "qdrant_port": 14956,
+        "qdrant_api_key": "\u00e9-unicode-secret-\u00fc",
+        "qdrant_collection": "mems",
+        "milvus_host": "ns.tmprl.cloud",
+        "milvus_port": 5518,
+        "milvus_uri": "http://[::1]:19530",
+        "milvus_token": null,
+        "milvus_collection": "mems",
+        "embedding_dims": 1536
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "milvus",
+      "config": {
+        "collection_name": "mems",
+        "embedding_model_dims": 1536,
+        "url": "http://[::1]:19530",
+        "token": ""
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0136",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": false,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "q.internal.example",
+        "qdrant_port": 4650,
+        "qdrant_api_key": "x-changeme-x",
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "127.0.0.1",
+        "milvus_port": 23376,
+        "milvus_uri": "http://localhost:19530",
+        "milvus_token": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 3816
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "qdrant",
+      "config": {
+        "host": "q.internal.example",
+        "port": 4650,
+        "collection_name": "orchestrator_memories",
+        "embedding_model_dims": 3816,
+        "api_key": "x-changeme-x"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0137",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "milvus",
+        "qdrant_port": 3920,
+        "qdrant_api_key": "myredissecret",
+        "qdrant_collection": "c1",
+        "milvus_host": "::1",
+        "milvus_port": 17323,
+        "milvus_uri": "",
+        "milvus_token": "x-changeme-x",
+        "milvus_collection": "mems",
+        "embedding_dims": 768
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "error": "InsecureConfigurationError",
+      "message": "[INSECURE_CONFIG] Refusing to start: Milvus vector store is configured with a missing or weak credential. Set MILVUS_TOKEN to a strong, unique secret (e.g. `openssl rand -hex 32`). To override for local/testing only, set CONTINUUM_ALLOW_INSECURE=1. | Context: config_key=MILVUS_TOKEN"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0138",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": false,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "redis",
+        "qdrant_port": 24105,
+        "qdrant_api_key": null,
+        "qdrant_collection": "c1",
+        "milvus_host": "https://in03-x.zilliz.com",
+        "milvus_port": 39072,
+        "milvus_uri": "https://in03-abc.serverless.cloud.zilliz.com",
+        "milvus_token": "",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 768
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "milvus",
+      "config": {
+        "collection_name": "orchestrator_memories",
+        "embedding_model_dims": 768,
+        "url": "https://in03-abc.serverless.cloud.zilliz.com",
+        "token": ""
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0139",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "redis-sdk",
+        "qdrant_port": 14540,
+        "qdrant_api_key": "abc",
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "milvus",
+        "milvus_port": 7921,
+        "milvus_uri": "",
+        "milvus_token": "ut-strong-secret-0123456789",
+        "milvus_collection": "mems",
+        "embedding_dims": 768
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "milvus",
+      "config": {
+        "collection_name": "mems",
+        "embedding_model_dims": 768,
+        "url": "http://milvus:7921",
+        "token": "ut-strong-secret-0123456789"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0140",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "milvus",
+        "qdrant_port": 25792,
+        "qdrant_api_key": "\u00e9-unicode-secret-\u00fc",
+        "qdrant_collection": "c1",
+        "milvus_host": "::1",
+        "milvus_port": 27083,
+        "milvus_uri": null,
+        "milvus_token": "zztoksecret",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 384
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "qdrant",
+      "config": {
+        "host": "milvus",
+        "port": 25792,
+        "collection_name": "c1",
+        "embedding_model_dims": 384,
+        "api_key": "\u00e9-unicode-secret-\u00fc"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0141",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "Host.Example",
+        "qdrant_port": 50579,
+        "qdrant_api_key": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9",
+        "qdrant_collection": "mems",
+        "milvus_host": "localhost",
+        "milvus_port": 63385,
+        "milvus_uri": "tcp://milvus:19530",
+        "milvus_token": "ut-strong-secret-0123456789",
+        "milvus_collection": "mems",
+        "embedding_dims": 384
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "qdrant",
+      "config": {
+        "host": "Host.Example",
+        "port": 50579,
+        "collection_name": "mems",
+        "embedding_model_dims": 384,
+        "api_key": "k3y-Ab9Ab9Ab9Ab9Ab9Ab9"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0142",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "localhost",
+        "qdrant_port": 23957,
+        "qdrant_api_key": "zztoksecret",
+        "qdrant_collection": "c1",
+        "milvus_host": "localhost",
+        "milvus_port": 39066,
+        "milvus_uri": null,
+        "milvus_token": "myredissecret",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 384
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "error": "InsecureConfigurationError",
+      "message": "[INSECURE_CONFIG] Refusing to start: Milvus vector store is configured with a missing or weak credential. Set MILVUS_TOKEN to a strong, unique secret (e.g. `openssl rand -hex 32`). To override for local/testing only, set CONTINUUM_ALLOW_INSECURE=1. | Context: config_key=MILVUS_TOKEN"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0143",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "milvus",
+        "qdrant_port": 33538,
+        "qdrant_api_key": "x-changeme-x",
+        "qdrant_collection": "mems",
+        "milvus_host": "127.0.0.1",
+        "milvus_port": 6743,
+        "milvus_uri": "https://in03-abc.serverless.cloud.zilliz.com",
+        "milvus_token": "\u00e9-unicode-secret-\u00fc",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 3148
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "milvus",
+      "config": {
+        "collection_name": "orchestrator_memories",
+        "embedding_model_dims": 3148,
+        "url": "https://in03-abc.serverless.cloud.zilliz.com",
+        "token": "\u00e9-unicode-secret-\u00fc"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0144",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "q.internal.example",
+        "qdrant_port": 32053,
+        "qdrant_api_key": null,
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "localhost",
+        "milvus_port": 35687,
+        "milvus_uri": "https://in03-abc.serverless.cloud.zilliz.com",
+        "milvus_token": "myredissecret",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 384
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "error": "InsecureConfigurationError",
+      "message": "[INSECURE_CONFIG] Refusing to start: Milvus vector store is configured with a missing or weak credential. Set MILVUS_TOKEN to a strong, unique secret (e.g. `openssl rand -hex 32`). To override for local/testing only, set CONTINUUM_ALLOW_INSECURE=1. | Context: config_key=MILVUS_TOKEN"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0145",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "zilliz",
+        "qdrant_port": 50274,
+        "qdrant_api_key": null,
+        "qdrant_collection": "mems",
+        "milvus_host": "ns.tmprl.cloud",
+        "milvus_port": 23167,
+        "milvus_uri": "localhost:19530",
+        "milvus_token": "zztoksecret",
+        "milvus_collection": "mems",
+        "embedding_dims": 384
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "error": "InsecureConfigurationError",
+      "message": "[INSECURE_CONFIG] Refusing to start: Qdrant vector store is configured with a missing or weak credential. Set QDRANT_API_KEY to a strong, unique secret (e.g. `openssl rand -hex 32`). To override for local/testing only, set CONTINUUM_ALLOW_INSECURE=1. | Context: config_key=QDRANT_API_KEY"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0146",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "redis-sdk",
+        "qdrant_port": 11996,
+        "qdrant_api_key": "ut-strong-secret-0123456789",
+        "qdrant_collection": "c1",
+        "milvus_host": "localhost",
+        "milvus_port": 42995,
+        "milvus_uri": null,
+        "milvus_token": "x-changeme-x",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 2523
+      },
+      "allow_insecure": true
+    },
+    "expected": {
+      "provider": "milvus",
+      "config": {
+        "collection_name": "orchestrator_memories",
+        "embedding_model_dims": 2523,
+        "url": "http://localhost:42995",
+        "token": "x-changeme-x"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0147",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "q.internal.example",
+        "qdrant_port": 10736,
+        "qdrant_api_key": "\u00e9-unicode-secret-\u00fc",
+        "qdrant_collection": "mems",
+        "milvus_host": "localhost",
+        "milvus_port": 43113,
+        "milvus_uri": "http://[::1]:19530",
+        "milvus_token": null,
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 1536
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "qdrant",
+      "config": {
+        "host": "q.internal.example",
+        "port": 10736,
+        "collection_name": "mems",
+        "embedding_model_dims": 1536,
+        "api_key": "\u00e9-unicode-secret-\u00fc"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0148",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "redis-sdk",
+        "qdrant_port": 20758,
+        "qdrant_api_key": "ut-strong-secret-0123456789",
+        "qdrant_collection": "mems",
+        "milvus_host": "10.0.0.5",
+        "milvus_port": 57825,
+        "milvus_uri": "http://MILVUS:19530",
+        "milvus_token": "abc",
+        "milvus_collection": "mems",
+        "embedding_dims": 53
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "qdrant",
+      "config": {
+        "host": "redis-sdk",
+        "port": 20758,
+        "collection_name": "mems",
+        "embedding_model_dims": 53,
+        "api_key": "ut-strong-secret-0123456789"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "connectors.to-mem0-block.0149",
+    "area": "connectors",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "Host.Example",
+        "qdrant_port": 25549,
+        "qdrant_api_key": "abc",
+        "qdrant_collection": "mems",
+        "milvus_host": "redis",
+        "milvus_port": 55116,
+        "milvus_uri": null,
+        "milvus_token": "abc",
+        "milvus_collection": "orchestrator_memories",
+        "embedding_dims": 1536
+      },
+      "allow_insecure": false
+    },
+    "expected": {
+      "provider": "qdrant",
+      "config": {
+        "host": "Host.Example",
+        "port": 25549,
+        "collection_name": "mems",
+        "embedding_model_dims": 1536,
+        "api_key": "abc"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  }
+]

@@ -1,0 +1,170 @@
+{
+  "schema": "continuum-cassette/1",
+  "recorded_with": {
+    "sdk": "python",
+    "version": "2.1.0",
+    "at": "2026-12-10T07:27:50.225888+00:00",
+    "synthetic": true,
+    "note": "synthetic, re-record in nightly"
+  },
+  "interactions": [
+    {
+      "provider": "gemini",
+      "request": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gemini-2.5-flash-lite",
+          "messages": [
+            {
+              "role": "system",
+              "content": "café ☕ naïve"
+            },
+            {
+              "role": "user",
+              "content": "🙂"
+            }
+          ],
+          "max_tokens": 256,
+          "temperature": 0.0,
+          "tool_choice": "auto",
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "tool_search_0",
+                "description": "🙂",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "p0": {
+                      "type": "integer"
+                    },
+                    "p1": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-bc13b2ffad7a439a",
+          "object": "chat.completion",
+          "created": 1765458141,
+          "model": "gemini-2.5-flash-lite",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": null,
+                "refusal": null,
+                "tool_calls": [
+                  {
+                    "id": "call_970706a668c0",
+                    "type": "function",
+                    "function": {
+                      "name": "tool_search_0",
+                      "arguments": "{\"p0\": 155, \"p1\": \"x delta delta \\ud83d\\ude42 done gamma x\"}"
+                    }
+                  }
+                ]
+              },
+              "logprobs": null,
+              "finish_reason": "tool_calls"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 595,
+            "completion_tokens": 98,
+            "total_tokens": 693
+          },
+          "system_fingerprint": "fp_cassette"
+        },
+        "sse": null
+      }
+    }
+  ],
+  "call": {
+    "provider": "gemini",
+    "provider_options": {},
+    "kind": "acomplete",
+    "messages": [
+      {
+        "role": "system",
+        "content": "café ☕ naïve"
+      },
+      {
+        "role": "user",
+        "content": "🙂"
+      }
+    ],
+    "config": {
+      "model": "google/gemini-2.5-flash-lite",
+      "temperature": 0.0,
+      "max_tokens": 256
+    },
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "tool_search_0",
+          "description": "🙂",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "p0": {
+                "type": "integer"
+              },
+              "p1": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "tool_choice": "auto",
+    "expected": {
+      "id": "chatcmpl-bc13b2ffad7a439a",
+      "model": "gemini-2.5-flash-lite",
+      "content": null,
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_970706a668c0",
+          "type": "function",
+          "function": {
+            "name": "tool_search_0",
+            "arguments": "{\"p0\": 155, \"p1\": \"x delta delta \\ud83d\\ude42 done gamma x\"}"
+          }
+        }
+      ],
+      "function_call": null,
+      "usage": {
+        "prompt_tokens": 595,
+        "completion_tokens": 98,
+        "total_tokens": 693
+      },
+      "finish_reason": "tool_calls"
+    }
+  }
+}

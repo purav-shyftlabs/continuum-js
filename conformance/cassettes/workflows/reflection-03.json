@@ -1,0 +1,190 @@
+{
+  "schema": "continuum-cassette/1",
+  "recorded_with": {
+    "sdk": "python",
+    "version": "2.1.0",
+    "at": "2026-12-10T18:57:42.054495+00:00",
+    "synthetic": true,
+    "note": "synthetic, re-record in nightly"
+  },
+  "interactions": [
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "system",
+              "content": "alpha hello back\\slash hello"
+            },
+            {
+              "role": "user",
+              "content": "beta alpha server outage"
+            }
+          ],
+          "temperature": 0.7
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wf46ba410e",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "beta 日本",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 10,
+            "completion_tokens": 5,
+            "total_tokens": 15
+          }
+        },
+        "sse": null
+      }
+    },
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "user",
+              "content": "The request:\nbeta alpha server outage"
+            },
+            {
+              "role": "user",
+              "content": "beta 日本"
+            },
+            {
+              "role": "user",
+              "content": "Review the response above. Reply ONLY 'PASS' if it fully answers the request, or 'NEEDS IMPROVEMENT: <reason>' if not."
+            }
+          ],
+          "max_tokens": 4096,
+          "temperature": 0.7
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wf2f9acb02",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "PASS",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 14,
+            "completion_tokens": 5,
+            "total_tokens": 19
+          }
+        },
+        "sse": null
+      }
+    }
+  ],
+  "call": {
+    "name": "reflection-03",
+    "pattern": "reflection",
+    "base": "reflection",
+    "input": "beta alpha server outage",
+    "agents": [
+      {
+        "name": "w0-b",
+        "instructions": "alpha hello back\\slash hello"
+      },
+      {
+        "name": "w1-b",
+        "instructions": "q\"uote 42 日本 42 naïve"
+      },
+      {
+        "name": "w2-a",
+        "instructions": "日本"
+      },
+      {
+        "name": "w3-b",
+        "instructions": "naïve back\\slash 42 naïve"
+      }
+    ],
+    "merge": "llm_summarize",
+    "pass_full_history": false,
+    "max_iterations": 2,
+    "max_reflections": 1,
+    "summarise": true,
+    "truncate_chars": 2000,
+    "replanning": false,
+    "max_steps": 3,
+    "fork_pick": 0.44135353275840916,
+    "fork_edit": "42 back\\slash",
+    "seed": "20261211:reflection:3",
+    "expected": {
+      "response": {
+        "content": "beta 日本",
+        "status": "success",
+        "error": null,
+        "turn_count": 1,
+        "agent_name": "wf-reflection",
+        "agents_used": [],
+        "usage": [
+          24,
+          10,
+          34
+        ],
+        "trace": "{\"completed_at\": \"<ts>\", \"created_at\": \"<ts>\", \"edit\": null, \"final_response\": \"beta 日本\", \"forked_from_step\": null, \"handoff_chain\": [], \"metrics\": {\"agents\": [\"w0-b\", \"wf-reflection\"], \"error_count\": 0, \"step_count\": 2, \"total_latency_ms\": 0, \"total_tokens\": 15, \"turn_count\": 1}, \"parent_run_id\": null, \"root_agent\": \"wf-reflection\", \"run_id\": \"<id>\", \"schema_version\": 2, \"status\": \"success\", \"steps\": [{\"agent_name\": \"wf-reflection\", \"agent_stack\": [\"wf-reflection\"], \"completion_tokens\": 0, \"data_labels\": [], \"decision\": {\"label\": \"w0-b\", \"stage\": 0}, \"error\": null, \"input\": null, \"kind\": \"workflow_step\", \"latency_ms\": 0, \"messages_snapshot\": null, \"output\": null, \"parent_id\": null, \"prompt_tokens\": 0, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s1\", \"total_tokens\": 0, \"turn\": 0}, {\"agent_name\": \"w0-b\", \"agent_stack\": [\"w0-b\"], \"completion_tokens\": 5, \"data_labels\": [], \"decision\": \"final_answer\", \"error\": null, \"input\": null, \"kind\": \"llm_call\", \"latency_ms\": 0, \"messages_snapshot\": [{\"content\": \"alpha hello back\\\\slash hello\", \"role\": \"system\"}, {\"content\": \"beta alpha server outage\", \"role\": \"user\"}], \"output\": \"beta 日本\", \"parent_id\": null, \"prompt_tokens\": 10, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s2\", \"total_tokens\": 15, \"turn\": 1}], \"user_query\": \"beta alpha server outage\"}"
+      }
+    }
+  }
+}

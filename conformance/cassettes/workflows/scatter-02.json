@@ -1,0 +1,370 @@
+{
+  "schema": "continuum-cassette/1",
+  "recorded_with": {
+    "sdk": "python",
+    "version": "2.1.0",
+    "at": "2026-12-10T18:57:42.122505+00:00",
+    "synthetic": true,
+    "note": "synthetic, re-record in nightly"
+  },
+  "interactions": [
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Split this task into exactly 4 short sub-tasks, one per agent.\n\nTask: 42 beta naïve gamma naïve billing refund\n\nAgents: w0-a, w1-b, w2-c, w3-b\n\nRules:\n- Each sub-task is a single sentence\n- No overlap — each covers a distinct item or aspect\n- Return ONLY a JSON array of 4 strings\n\nExample: [\"Sub-task 1\", \"Sub-task 2\", \"Sub-task 3\"]"
+            }
+          ],
+          "max_tokens": 1200,
+          "temperature": 0.2
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wf55045b13",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "[\"🙂 back\\\\slash x\", \"42 x café 42\", \"beta q\\\"uote\", \"🙂 gamma gamma\"]",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 15,
+            "completion_tokens": 5,
+            "total_tokens": 20
+          }
+        },
+        "sse": null
+      }
+    },
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "system",
+              "content": "q\"uote naïve x hello back\\slash"
+            },
+            {
+              "role": "user",
+              "content": "🙂 back\\slash x"
+            }
+          ],
+          "temperature": 0.7
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wfbfab8394",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "back\\slash gamma naïve gamma q\"uote q\"uote 日本 beta",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 11,
+            "completion_tokens": 5,
+            "total_tokens": 16
+          }
+        },
+        "sse": null
+      }
+    },
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "system",
+              "content": "x x back\\slash 日本"
+            },
+            {
+              "role": "user",
+              "content": "42 x café 42"
+            }
+          ],
+          "temperature": 0.7
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wf01fc7eb7",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "café café naïve",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 11,
+            "completion_tokens": 5,
+            "total_tokens": 16
+          }
+        },
+        "sse": null
+      }
+    },
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "system",
+              "content": "naïve alpha beta 🙂 🙂"
+            },
+            {
+              "role": "user",
+              "content": "beta q\"uote"
+            }
+          ],
+          "temperature": 0.7
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wf912372b6",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "back\\slash 🙂 gamma 日本 日本",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 13,
+            "completion_tokens": 5,
+            "total_tokens": 18
+          }
+        },
+        "sse": null
+      }
+    },
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "system",
+              "content": "alpha x 42"
+            },
+            {
+              "role": "user",
+              "content": "🙂 gamma gamma"
+            }
+          ],
+          "temperature": 0.7
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wf5108da3e",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "gamma back\\slash café gamma gamma back\\slash",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 12,
+            "completion_tokens": 5,
+            "total_tokens": 17
+          }
+        },
+        "sse": null
+      }
+    }
+  ],
+  "call": {
+    "name": "scatter-02",
+    "pattern": "scatter",
+    "base": "scatter",
+    "input": "42 beta naïve gamma naïve billing refund",
+    "agents": [
+      {
+        "name": "w0-a",
+        "instructions": "q\"uote naïve x hello back\\slash"
+      },
+      {
+        "name": "w1-b",
+        "instructions": "x x back\\slash 日本"
+      },
+      {
+        "name": "w2-c",
+        "instructions": "naïve alpha beta 🙂 🙂"
+      },
+      {
+        "name": "w3-b",
+        "instructions": "alpha x 42"
+      }
+    ],
+    "merge": "concatenate",
+    "pass_full_history": false,
+    "max_iterations": 3,
+    "max_reflections": 1,
+    "summarise": false,
+    "truncate_chars": 8,
+    "replanning": false,
+    "max_steps": 4,
+    "fork_pick": 0.9938959882088407,
+    "fork_edit": "x",
+    "seed": "20261211:scatter:2",
+    "expected": {
+      "response": {
+        "content": "## w0-a\nback\\slash gamma naïve gamma q\"uote q\"uote 日本 beta\n\n## w1-b\ncafé café naïve\n\n## w2-c\nback\\slash 🙂 gamma 日本 日本\n\n## w3-b\ngamma back\\slash café gamma gamma back\\slash",
+        "status": "success",
+        "error": null,
+        "turn_count": 0,
+        "agent_name": "wf-scatter",
+        "agents_used": [
+          "w0-a",
+          "w1-b",
+          "w2-c",
+          "w3-b"
+        ],
+        "usage": [
+          47,
+          20,
+          67
+        ],
+        "trace": "{\"completed_at\": \"<ts>\", \"created_at\": \"<ts>\", \"edit\": null, \"final_response\": \"## w0-a\\nback\\\\slash gamma naïve gamma q\\\"uote q\\\"uote 日本 beta\\n\\n## w1-b\\ncafé café naïve\\n\\n## w2-c\\nback\\\\slash 🙂 gamma 日本 日本\\n\\n## w3-b\\ngamma back\\\\slash café gamma gamma back\\\\slash\", \"forked_from_step\": null, \"handoff_chain\": [], \"metrics\": {\"agents\": [\"w0-a\", \"w1-b\", \"w2-c\", \"w3-b\", \"wf-scatter\"], \"error_count\": 0, \"step_count\": 10, \"total_latency_ms\": 0, \"total_tokens\": 67, \"turn_count\": 1}, \"parent_run_id\": null, \"root_agent\": \"wf-scatter\", \"run_id\": \"<id>\", \"schema_version\": 2, \"status\": \"success\", \"steps\": [{\"agent_name\": \"wf-scatter\", \"agent_stack\": [\"wf-scatter\"], \"completion_tokens\": 0, \"data_labels\": [], \"decision\": {\"label\": \"w0-a\", \"stage\": 0}, \"error\": null, \"input\": null, \"kind\": \"workflow_step\", \"latency_ms\": 0, \"messages_snapshot\": null, \"output\": null, \"parent_id\": null, \"prompt_tokens\": 0, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s1\", \"total_tokens\": 0, \"turn\": 0}, {\"agent_name\": \"w0-a\", \"agent_stack\": [\"wf-scatter\", \"w0-a\"], \"completion_tokens\": 5, \"data_labels\": [], \"decision\": \"final_answer\", \"error\": null, \"input\": null, \"kind\": \"llm_call\", \"latency_ms\": 0, \"messages_snapshot\": [{\"content\": \"q\\\"uote naïve x hello back\\\\slash\", \"role\": \"system\"}, {\"content\": \"🙂 back\\\\slash x\", \"role\": \"user\"}], \"output\": \"back\\\\slash gamma naïve gamma q\\\"uote q\\\"uote 日本 beta\", \"parent_id\": null, \"prompt_tokens\": 11, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s2\", \"total_tokens\": 16, \"turn\": 1}, {\"agent_name\": \"wf-scatter\", \"agent_stack\": [\"wf-scatter\"], \"completion_tokens\": 0, \"data_labels\": [], \"decision\": {\"label\": \"w1-b\", \"stage\": 1}, \"error\": null, \"input\": null, \"kind\": \"workflow_step\", \"latency_ms\": 0, \"messages_snapshot\": null, \"output\": null, \"parent_id\": null, \"prompt_tokens\": 0, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s3\", \"total_tokens\": 0, \"turn\": 0}, {\"agent_name\": \"w1-b\", \"agent_stack\": [\"wf-scatter\", \"w1-b\"], \"completion_tokens\": 5, \"data_labels\": [], \"decision\": \"final_answer\", \"error\": null, \"input\": null, \"kind\": \"llm_call\", \"latency_ms\": 0, \"messages_snapshot\": [{\"content\": \"x x back\\\\slash 日本\", \"role\": \"system\"}, {\"content\": \"42 x café 42\", \"role\": \"user\"}], \"output\": \"café café naïve\", \"parent_id\": null, \"prompt_tokens\": 11, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s4\", \"total_tokens\": 16, \"turn\": 1}, {\"agent_name\": \"wf-scatter\", \"agent_stack\": [\"wf-scatter\"], \"completion_tokens\": 0, \"data_labels\": [], \"decision\": {\"label\": \"w2-c\", \"stage\": 2}, \"error\": null, \"input\": null, \"kind\": \"workflow_step\", \"latency_ms\": 0, \"messages_snapshot\": null, \"output\": null, \"parent_id\": null, \"prompt_tokens\": 0, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s5\", \"total_tokens\": 0, \"turn\": 0}, {\"agent_name\": \"w2-c\", \"agent_stack\": [\"wf-scatter\", \"w2-c\"], \"completion_tokens\": 5, \"data_labels\": [], \"decision\": \"final_answer\", \"error\": null, \"input\": null, \"kind\": \"llm_call\", \"latency_ms\": 0, \"messages_snapshot\": [{\"content\": \"naïve alpha beta 🙂 🙂\", \"role\": \"system\"}, {\"content\": \"beta q\\\"uote\", \"role\": \"user\"}], \"output\": \"back\\\\slash 🙂 gamma 日本 日本\", \"parent_id\": null, \"prompt_tokens\": 13, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s6\", \"total_tokens\": 18, \"turn\": 1}, {\"agent_name\": \"wf-scatter\", \"agent_stack\": [\"wf-scatter\"], \"completion_tokens\": 0, \"data_labels\": [], \"decision\": {\"label\": \"w3-b\", \"stage\": 3}, \"error\": null, \"input\": null, \"kind\": \"workflow_step\", \"latency_ms\": 0, \"messages_snapshot\": null, \"output\": null, \"parent_id\": null, \"prompt_tokens\": 0, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s7\", \"total_tokens\": 0, \"turn\": 0}, {\"agent_name\": \"w3-b\", \"agent_stack\": [\"wf-scatter\", \"w3-b\"], \"completion_tokens\": 5, \"data_labels\": [], \"decision\": \"final_answer\", \"error\": null, \"input\": null, \"kind\": \"llm_call\", \"latency_ms\": 0, \"messages_snapshot\": [{\"content\": \"alpha x 42\", \"role\": \"system\"}, {\"content\": \"🙂 gamma gamma\", \"role\": \"user\"}], \"output\": \"gamma back\\\\slash café gamma gamma back\\\\slash\", \"parent_id\": null, \"prompt_tokens\": 12, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s8\", \"total_tokens\": 17, \"turn\": 1}, {\"agent_name\": \"wf-scatter\", \"agent_stack\": [\"wf-scatter\"], \"completion_tokens\": 0, \"data_labels\": [], \"decision\": {\"label\": \"gather\", \"stage\": 4}, \"error\": null, \"input\": null, \"kind\": \"workflow_step\", \"latency_ms\": 0, \"messages_snapshot\": null, \"output\": null, \"parent_id\": null, \"prompt_tokens\": 0, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s9\", \"total_tokens\": 0, \"turn\": 0}, {\"agent_name\": \"wf-scatter\", \"agent_stack\": [\"wf-scatter\"], \"completion_tokens\": 0, \"data_labels\": [], \"decision\": {\"merge_strategy\": \"concatenate\"}, \"error\": null, \"input\": null, \"kind\": \"llm_call\", \"latency_ms\": 0, \"messages_snapshot\": null, \"output\": \"## w0-a\\nback\\\\slash gamma naïve gamma q\\\"uote q\\\"uote 日本 beta\\n\\n## w1-b\\ncafé café naïve\\n\\n## w2-c\\nback\\\\slash 🙂 gamma 日本 日本\\n\\n## w3-b\\ngamma back\\\\slash café gamma gamma back\\\\slash\", \"parent_id\": null, \"prompt_tokens\": 0, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s10\", \"total_tokens\": 0, \"turn\": 0}], \"user_query\": \"42 beta naïve gamma naïve billing refund\"}"
+      }
+    }
+  }
+}

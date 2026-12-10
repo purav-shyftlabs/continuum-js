@@ -1,0 +1,185 @@
+{
+  "schema": "continuum-cassette/1",
+  "recorded_with": {
+    "sdk": "python",
+    "version": "2.1.0",
+    "at": "2026-12-10T07:27:50.157220+00:00",
+    "synthetic": true,
+    "note": "synthetic, re-record in nightly"
+  },
+  "interactions": [
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-5-mini",
+          "messages": [
+            {
+              "role": "system",
+              "content": "Reply with one word"
+            },
+            {
+              "role": "user",
+              "content": "What is 2+2?"
+            }
+          ],
+          "max_completion_tokens": 256,
+          "tool_choice": {
+            "type": "function",
+            "function": {
+              "name": "tool_search_0"
+            }
+          },
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "tool_search_0",
+                "description": "Reply with one word",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "p0": {
+                      "type": "integer"
+                    },
+                    "p1": {
+                      "type": "number"
+                    },
+                    "p2": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-03785f2e473c8dba",
+          "object": "chat.completion",
+          "created": 1765971783,
+          "model": "gpt-5-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": null,
+                "refusal": null,
+                "tool_calls": [
+                  {
+                    "id": "call_3b5ea14944bc",
+                    "type": "function",
+                    "function": {
+                      "name": "tool_search_0",
+                      "arguments": "{\"p0\": 488, \"p1\": 1.48, \"p2\": false}"
+                    }
+                  }
+                ]
+              },
+              "logprobs": null,
+              "finish_reason": "tool_calls"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 290,
+            "completion_tokens": 91,
+            "total_tokens": 381
+          },
+          "system_fingerprint": "fp_cassette"
+        },
+        "sse": null
+      }
+    }
+  ],
+  "call": {
+    "provider": "openai",
+    "provider_options": {},
+    "kind": "acomplete",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Reply with one word"
+      },
+      {
+        "role": "user",
+        "content": "What is 2+2?"
+      }
+    ],
+    "config": {
+      "model": "gpt-5-mini",
+      "temperature": 0.0,
+      "max_tokens": 256
+    },
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "tool_search_0",
+          "description": "Reply with one word",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "p0": {
+                "type": "integer"
+              },
+              "p1": {
+                "type": "number"
+              },
+              "p2": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "tool_choice": {
+      "type": "function",
+      "function": {
+        "name": "tool_search_0"
+      }
+    },
+    "expected": {
+      "id": "chatcmpl-03785f2e473c8dba",
+      "model": "gpt-5-mini",
+      "content": null,
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_3b5ea14944bc",
+          "type": "function",
+          "function": {
+            "name": "tool_search_0",
+            "arguments": "{\"p0\": 488, \"p1\": 1.48, \"p2\": false}"
+          }
+        }
+      ],
+      "function_call": null,
+      "usage": {
+        "prompt_tokens": 290,
+        "completion_tokens": 91,
+        "total_tokens": 381
+      },
+      "finish_reason": "tool_calls"
+    }
+  }
+}

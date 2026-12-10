@@ -1,0 +1,97 @@
+{
+  "name": "@continuum/continuum",
+  "version": "0.0.0",
+  "description": "Continuum umbrella package: the public API of every @continuum/* package in one import (port of the `continuum` root). Temporal runtime names live in ./temporal.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shyftlabs/continuum-ts.git",
+    "directory": "packages/continuum"
+  },
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22.12"
+  },
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./temporal": {
+      "import": {
+        "types": "./dist/temporal.d.ts",
+        "default": "./dist/temporal.js"
+      },
+      "require": {
+        "types": "./dist/temporal.d.cts",
+        "default": "./dist/temporal.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "typesVersions": {
+    "*": {
+      "temporal": [
+        "./dist/temporal.d.cts"
+      ]
+    }
+  },
+  "files": [
+    "dist",
+    "assets",
+    "LICENSE",
+    "NOTICE",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --project unit --dir test"
+  },
+  "dependencies": {
+    "@continuum/agent": "workspace:*",
+    "@continuum/core": "workspace:*",
+    "@continuum/evaluation": "workspace:*",
+    "@continuum/llm": "workspace:*",
+    "@continuum/memory": "workspace:*",
+    "@continuum/observability": "workspace:*",
+    "@continuum/runtime": "workspace:*",
+    "@continuum/session": "workspace:*",
+    "@continuum/temporal": "workspace:*",
+    "@continuum/tools": "workspace:*"
+  },
+  "peerDependencies": {
+    "@temporalio/activity": ">=1.27.0 <2",
+    "@temporalio/client": ">=1.27.0 <2",
+    "@temporalio/worker": ">=1.27.0 <2",
+    "@temporalio/workflow": ">=1.27.0 <2"
+  },
+  "peerDependenciesMeta": {
+    "@temporalio/activity": {
+      "optional": true
+    },
+    "@temporalio/client": {
+      "optional": true
+    },
+    "@temporalio/worker": {
+      "optional": true
+    },
+    "@temporalio/workflow": {
+      "optional": true
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

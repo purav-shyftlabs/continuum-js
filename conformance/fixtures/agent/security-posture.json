@@ -1,0 +1,1172 @@
+[
+  {
+    "id": "agent.security-posture.0000",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "Bulkpay_now",
+            "description": "d",
+            "parameters": {}
+          }
+        }
+      ]
+    },
+    "expected": {
+      "error": "AgentConfigurationError",
+      "message": "[ORCHESTRATOR_ERROR] Agent 'agent-x' has side-effectful tools ['Bulkpay_now'] but no policy_store is configured \u2014 these tool calls will run UNAUTHORIZED. Wire a policy store (e.g. PolicyStore.default_deny([...])). Set config.strict_security=True to make this a hard error."
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "strict_security message: case-insensitive name match, Python list repr"
+  },
+  {
+    "id": "agent.security-posture.0001",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "tools": []
+    },
+    "expected": "ok",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "strict_security message: case-insensitive name match, Python list repr"
+  },
+  {
+    "id": "agent.security-posture.0002",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "tools": [
+        {
+          "function": {
+            "name": ""
+          },
+          "name": "Bulksearchs"
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "Bulkdelete",
+            "description": "d",
+            "parameters": {}
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "x_pay",
+            "description": "d",
+            "parameters": {}
+          }
+        }
+      ]
+    },
+    "expected": {
+      "error": "AgentConfigurationError",
+      "message": "[ORCHESTRATOR_ERROR] Agent 'agent-x' has side-effectful tools ['Bulkdelete', 'x_pay'] but no policy_store is configured \u2014 these tool calls will run UNAUTHORIZED. Wire a policy store (e.g. PolicyStore.default_deny([...])). Set config.strict_security=True to make this a hard error."
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "strict_security message: case-insensitive name match, Python list repr"
+  },
+  {
+    "id": "agent.security-posture.0003",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "tools": []
+    },
+    "expected": "ok",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "strict_security message: case-insensitive name match, Python list repr"
+  },
+  {
+    "id": "agent.security-posture.0004",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "fetchs",
+            "description": "d",
+            "parameters": {}
+          }
+        }
+      ]
+    },
+    "expected": "ok",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "strict_security message: case-insensitive name match, Python list repr"
+  },
+  {
+    "id": "agent.security-posture.0005",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "tools": [
+        {
+          "function": {
+            "name": ""
+          },
+          "name": "Bulkrun_command"
+        }
+      ]
+    },
+    "expected": {
+      "error": "AgentConfigurationError",
+      "message": "[ORCHESTRATOR_ERROR] Agent 'agent-x' has side-effectful tools ['Bulkrun_command'] but no policy_store is configured \u2014 these tool calls will run UNAUTHORIZED. Wire a policy store (e.g. PolicyStore.default_deny([...])). Set config.strict_security=True to make this a hard error."
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "strict_security message: case-insensitive name match, Python list repr"
+  },
+  {
+    "id": "agent.security-posture.0006",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "tools": [
+        {
+          "function": {
+            "name": ""
+          },
+          "name": "x_exec"
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "EMAIL",
+            "description": "d",
+            "parameters": {}
+          }
+        }
+      ]
+    },
+    "expected": {
+      "error": "AgentConfigurationError",
+      "message": "[ORCHESTRATOR_ERROR] Agent 'agent-x' has side-effectful tools ['x_exec', 'EMAIL'] but no policy_store is configured \u2014 these tool calls will run UNAUTHORIZED. Wire a policy store (e.g. PolicyStore.default_deny([...])). Set config.strict_security=True to make this a hard error."
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "strict_security message: case-insensitive name match, Python list repr"
+  },
+  {
+    "id": "agent.security-posture.0007",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "tools": []
+    },
+    "expected": "ok",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "strict_security message: case-insensitive name match, Python list repr"
+  },
+  {
+    "id": "agent.security-posture.0008",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "tools": []
+    },
+    "expected": "ok",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "strict_security message: case-insensitive name match, Python list repr"
+  },
+  {
+    "id": "agent.security-posture.0009",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "tools": [
+        {
+          "function": {
+            "name": ""
+          },
+          "name": "x_lookup_now"
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "x_d\u0130sables",
+            "description": "d",
+            "parameters": {}
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "\u212aill",
+            "description": "d",
+            "parameters": {}
+          }
+        }
+      ]
+    },
+    "expected": {
+      "error": "AgentConfigurationError",
+      "message": "[ORCHESTRATOR_ERROR] Agent 'agent-x' has side-effectful tools ['x_d\u0130sables'] but no policy_store is configured \u2014 these tool calls will run UNAUTHORIZED. Wire a policy store (e.g. PolicyStore.default_deny([...])). Set config.strict_security=True to make this a hard error."
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "strict_security message: case-insensitive name match, Python list repr"
+  },
+  {
+    "id": "agent.security-posture.0010",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "tools": [
+        {
+          "function": {
+            "name": ""
+          },
+          "name": "Bulkexec"
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "Bulkask_now",
+            "description": "d",
+            "parameters": {}
+          }
+        }
+      ]
+    },
+    "expected": {
+      "error": "AgentConfigurationError",
+      "message": "[ORCHESTRATOR_ERROR] Agent 'agent-x' has side-effectful tools ['Bulkexec'] but no policy_store is configured \u2014 these tool calls will run UNAUTHORIZED. Wire a policy store (e.g. PolicyStore.default_deny([...])). Set config.strict_security=True to make this a hard error."
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "strict_security message: case-insensitive name match, Python list repr"
+  },
+  {
+    "id": "agent.security-posture.0011",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "tools": [
+        {
+          "function": {
+            "name": ""
+          },
+          "name": "x_get_weather_now"
+        },
+        {
+          "name": "search"
+        }
+      ]
+    },
+    "expected": "ok",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "strict_security message: case-insensitive name match, Python list repr"
+  },
+  {
+    "id": "agent.security-posture.0012",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "BulkEMAILs",
+            "description": "d",
+            "parameters": {}
+          }
+        }
+      ]
+    },
+    "expected": {
+      "error": "AgentConfigurationError",
+      "message": "[ORCHESTRATOR_ERROR] Agent 'agent-x' has side-effectful tools ['BulkEMAILs'] but no policy_store is configured \u2014 these tool calls will run UNAUTHORIZED. Wire a policy store (e.g. PolicyStore.default_deny([...])). Set config.strict_security=True to make this a hard error."
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "strict_security message: case-insensitive name match, Python list repr"
+  },
+  {
+    "id": "agent.security-posture.0013",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "tools": [
+        {
+          "function": {
+            "name": ""
+          },
+          "name": "Bulkexecs"
+        }
+      ]
+    },
+    "expected": {
+      "error": "AgentConfigurationError",
+      "message": "[ORCHESTRATOR_ERROR] Agent 'agent-x' has side-effectful tools ['Bulkexecs'] but no policy_store is configured \u2014 these tool calls will run UNAUTHORIZED. Wire a policy store (e.g. PolicyStore.default_deny([...])). Set config.strict_security=True to make this a hard error."
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "strict_security message: case-insensitive name match, Python list repr"
+  },
+  {
+    "id": "agent.security-posture.0014",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "tools": [
+        {
+          "function": {
+            "name": ""
+          },
+          "name": "x_lookup"
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "Bulkget_weather",
+            "description": "d",
+            "parameters": {}
+          }
+        },
+        {
+          "function": {
+            "description": "no name"
+          },
+          "name": "run_command_now"
+        }
+      ]
+    },
+    "expected": {
+      "error": "AgentConfigurationError",
+      "message": "[ORCHESTRATOR_ERROR] Agent 'agent-x' has side-effectful tools ['run_command_now'] but no policy_store is configured \u2014 these tool calls will run UNAUTHORIZED. Wire a policy store (e.g. PolicyStore.default_deny([...])). Set config.strict_security=True to make this a hard error."
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "strict_security message: case-insensitive name match, Python list repr"
+  },
+  {
+    "id": "agent.security-posture.0015",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "tools": [
+        {
+          "name": "search"
+        },
+        {
+          "function": {
+            "name": ""
+          },
+          "name": "x_list_items_now"
+        }
+      ]
+    },
+    "expected": "ok",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "strict_security message: case-insensitive name match, Python list repr"
+  },
+  {
+    "id": "agent.security-posture.0016",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "tools": []
+    },
+    "expected": "ok",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "strict_security message: case-insensitive name match, Python list repr"
+  },
+  {
+    "id": "agent.security-posture.0017",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "tools": [
+        {
+          "name": "BulkEMAIL_now"
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "Bulkexecs",
+            "description": "d",
+            "parameters": {}
+          }
+        }
+      ]
+    },
+    "expected": {
+      "error": "AgentConfigurationError",
+      "message": "[ORCHESTRATOR_ERROR] Agent 'agent-x' has side-effectful tools ['BulkEMAIL_now', 'Bulkexecs'] but no policy_store is configured \u2014 these tool calls will run UNAUTHORIZED. Wire a policy store (e.g. PolicyStore.default_deny([...])). Set config.strict_security=True to make this a hard error."
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "strict_security message: case-insensitive name match, Python list repr"
+  },
+  {
+    "id": "agent.security-posture.0018",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "tools": [
+        {
+          "function": {
+            "description": "no name"
+          },
+          "name": "x_delete_now"
+        },
+        {
+          "name": "x_search"
+        }
+      ]
+    },
+    "expected": {
+      "error": "AgentConfigurationError",
+      "message": "[ORCHESTRATOR_ERROR] Agent 'agent-x' has side-effectful tools ['x_delete_now'] but no policy_store is configured \u2014 these tool calls will run UNAUTHORIZED. Wire a policy store (e.g. PolicyStore.default_deny([...])). Set config.strict_security=True to make this a hard error."
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "strict_security message: case-insensitive name match, Python list repr"
+  },
+  {
+    "id": "agent.security-posture.0019",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "tools": [
+        {
+          "function": {
+            "description": "no name"
+          },
+          "name": "Bulkwrite_file"
+        }
+      ]
+    },
+    "expected": {
+      "error": "AgentConfigurationError",
+      "message": "[ORCHESTRATOR_ERROR] Agent 'agent-x' has side-effectful tools ['Bulkwrite_file'] but no policy_store is configured \u2014 these tool calls will run UNAUTHORIZED. Wire a policy store (e.g. PolicyStore.default_deny([...])). Set config.strict_security=True to make this a hard error."
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "strict_security message: case-insensitive name match, Python list repr"
+  },
+  {
+    "id": "agent.security-posture.0020",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "tools": []
+    },
+    "expected": "ok",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "strict_security message: case-insensitive name match, Python list repr"
+  },
+  {
+    "id": "agent.security-posture.0021",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "tools": [
+        {
+          "function": {
+            "name": ""
+          },
+          "name": "Bulklist_items"
+        }
+      ]
+    },
+    "expected": "ok",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "strict_security message: case-insensitive name match, Python list repr"
+  },
+  {
+    "id": "agent.security-posture.0022",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "tools": [
+        {
+          "name": "x_fetch_now"
+        },
+        {
+          "function": {
+            "name": ""
+          },
+          "name": "wire_now"
+        },
+        {
+          "function": {
+            "name": ""
+          },
+          "name": "EMAILs"
+        },
+        {
+          "name": "BulkEMAILs"
+        }
+      ]
+    },
+    "expected": {
+      "error": "AgentConfigurationError",
+      "message": "[ORCHESTRATOR_ERROR] Agent 'agent-x' has side-effectful tools ['wire_now', 'EMAILs', 'BulkEMAILs'] but no policy_store is configured \u2014 these tool calls will run UNAUTHORIZED. Wire a policy store (e.g. PolicyStore.default_deny([...])). Set config.strict_security=True to make this a hard error."
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "strict_security message: case-insensitive name match, Python list repr"
+  },
+  {
+    "id": "agent.security-posture.0023",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather_now",
+            "description": "d",
+            "parameters": {}
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "Bulkfetchs",
+            "description": "d",
+            "parameters": {}
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "x_list_itemss",
+            "description": "d",
+            "parameters": {}
+          }
+        },
+        {
+          "function": {
+            "name": ""
+          },
+          "name": "Bulkwire_now"
+        }
+      ]
+    },
+    "expected": {
+      "error": "AgentConfigurationError",
+      "message": "[ORCHESTRATOR_ERROR] Agent 'agent-x' has side-effectful tools ['Bulkwire_now'] but no policy_store is configured \u2014 these tool calls will run UNAUTHORIZED. Wire a policy store (e.g. PolicyStore.default_deny([...])). Set config.strict_security=True to make this a hard error."
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "strict_security message: case-insensitive name match, Python list repr"
+  },
+  {
+    "id": "agent.security-posture.0024",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "tools": [
+        {
+          "name": "x_lookup_now"
+        },
+        {
+          "function": {
+            "description": "no name"
+          },
+          "name": "x_fetch"
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "BulkRevokes",
+            "description": "d",
+            "parameters": {}
+          }
+        }
+      ]
+    },
+    "expected": {
+      "error": "AgentConfigurationError",
+      "message": "[ORCHESTRATOR_ERROR] Agent 'agent-x' has side-effectful tools ['BulkRevokes'] but no policy_store is configured \u2014 these tool calls will run UNAUTHORIZED. Wire a policy store (e.g. PolicyStore.default_deny([...])). Set config.strict_security=True to make this a hard error."
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "strict_security message: case-insensitive name match, Python list repr"
+  },
+  {
+    "id": "agent.security-posture.0025",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "tools": [
+        {
+          "function": {
+            "description": "no name"
+          },
+          "name": "BulkSend_now"
+        },
+        {
+          "name": "x_list_items_now"
+        },
+        {
+          "name": "get_weathers"
+        }
+      ]
+    },
+    "expected": {
+      "error": "AgentConfigurationError",
+      "message": "[ORCHESTRATOR_ERROR] Agent 'agent-x' has side-effectful tools ['BulkSend_now'] but no policy_store is configured \u2014 these tool calls will run UNAUTHORIZED. Wire a policy store (e.g. PolicyStore.default_deny([...])). Set config.strict_security=True to make this a hard error."
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "strict_security message: case-insensitive name match, Python list repr"
+  },
+  {
+    "id": "agent.security-posture.0026",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "run_command_now",
+            "description": "d",
+            "parameters": {}
+          }
+        },
+        {
+          "name": "x_list_itemss"
+        }
+      ]
+    },
+    "expected": {
+      "error": "AgentConfigurationError",
+      "message": "[ORCHESTRATOR_ERROR] Agent 'agent-x' has side-effectful tools ['run_command_now'] but no policy_store is configured \u2014 these tool calls will run UNAUTHORIZED. Wire a policy store (e.g. PolicyStore.default_deny([...])). Set config.strict_security=True to make this a hard error."
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "strict_security message: case-insensitive name match, Python list repr"
+  },
+  {
+    "id": "agent.security-posture.0027",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "x_write_file",
+            "description": "d",
+            "parameters": {}
+          }
+        }
+      ]
+    },
+    "expected": {
+      "error": "AgentConfigurationError",
+      "message": "[ORCHESTRATOR_ERROR] Agent 'agent-x' has side-effectful tools ['x_write_file'] but no policy_store is configured \u2014 these tool calls will run UNAUTHORIZED. Wire a policy store (e.g. PolicyStore.default_deny([...])). Set config.strict_security=True to make this a hard error."
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "strict_security message: case-insensitive name match, Python list repr"
+  },
+  {
+    "id": "agent.security-posture.0028",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "Bulklist_items_now",
+            "description": "d",
+            "parameters": {}
+          }
+        },
+        {
+          "name": "Bulkreset_now"
+        },
+        {
+          "function": {
+            "description": "no name"
+          },
+          "name": "x_list_items"
+        },
+        {
+          "name": "Bulkwires"
+        }
+      ]
+    },
+    "expected": {
+      "error": "AgentConfigurationError",
+      "message": "[ORCHESTRATOR_ERROR] Agent 'agent-x' has side-effectful tools ['Bulkreset_now', 'Bulkwires'] but no policy_store is configured \u2014 these tool calls will run UNAUTHORIZED. Wire a policy store (e.g. PolicyStore.default_deny([...])). Set config.strict_security=True to make this a hard error."
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "strict_security message: case-insensitive name match, Python list repr"
+  },
+  {
+    "id": "agent.security-posture.0029",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "d\u0130sable_now",
+            "description": "d",
+            "parameters": {}
+          }
+        },
+        {
+          "function": {
+            "description": "no name"
+          },
+          "name": "Bulkget_weather"
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "x_ask",
+            "description": "d",
+            "parameters": {}
+          }
+        },
+        {
+          "function": {
+            "name": ""
+          },
+          "name": "Bulkd\u0130sable"
+        }
+      ]
+    },
+    "expected": {
+      "error": "AgentConfigurationError",
+      "message": "[ORCHESTRATOR_ERROR] Agent 'agent-x' has side-effectful tools ['d\u0130sable_now', 'Bulkd\u0130sable'] but no policy_store is configured \u2014 these tool calls will run UNAUTHORIZED. Wire a policy store (e.g. PolicyStore.default_deny([...])). Set config.strict_security=True to make this a hard error."
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "strict_security message: case-insensitive name match, Python list repr"
+  },
+  {
+    "id": "agent.security-posture.0030",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "tools": [
+        {
+          "function": {
+            "description": "no name"
+          },
+          "name": "Bulkdelete"
+        },
+        {
+          "name": "x_d\u0130sable_now"
+        },
+        {
+          "function": {
+            "description": "no name"
+          },
+          "name": "x_ask"
+        }
+      ]
+    },
+    "expected": {
+      "error": "AgentConfigurationError",
+      "message": "[ORCHESTRATOR_ERROR] Agent 'agent-x' has side-effectful tools ['Bulkdelete', 'x_d\u0130sable_now'] but no policy_store is configured \u2014 these tool calls will run UNAUTHORIZED. Wire a policy store (e.g. PolicyStore.default_deny([...])). Set config.strict_security=True to make this a hard error."
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "strict_security message: case-insensitive name match, Python list repr"
+  },
+  {
+    "id": "agent.security-posture.0031",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "tools": [
+        {
+          "name": "\u017fend"
+        }
+      ]
+    },
+    "expected": {
+      "error": "AgentConfigurationError",
+      "message": "[ORCHESTRATOR_ERROR] Agent 'agent-x' has side-effectful tools ['\u017fend'] but no policy_store is configured \u2014 these tool calls will run UNAUTHORIZED. Wire a policy store (e.g. PolicyStore.default_deny([...])). Set config.strict_security=True to make this a hard error."
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "strict_security message: case-insensitive name match, Python list repr"
+  },
+  {
+    "id": "agent.security-posture.0032",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "tools": [
+        {
+          "function": {
+            "name": ""
+          },
+          "name": "Bulkreset_now"
+        },
+        {
+          "name": "Bulkget_weather"
+        },
+        {
+          "name": "exec_now"
+        },
+        {
+          "function": {
+            "name": ""
+          },
+          "name": "x_Revoke_now"
+        }
+      ]
+    },
+    "expected": {
+      "error": "AgentConfigurationError",
+      "message": "[ORCHESTRATOR_ERROR] Agent 'agent-x' has side-effectful tools ['Bulkreset_now', 'exec_now', 'x_Revoke_now'] but no policy_store is configured \u2014 these tool calls will run UNAUTHORIZED. Wire a policy store (e.g. PolicyStore.default_deny([...])). Set config.strict_security=True to make this a hard error."
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "strict_security message: case-insensitive name match, Python list repr"
+  },
+  {
+    "id": "agent.security-posture.0033",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "tools": [
+        {
+          "function": {
+            "description": "no name"
+          },
+          "name": "exec_now"
+        },
+        {
+          "name": "Send_now"
+        }
+      ]
+    },
+    "expected": {
+      "error": "AgentConfigurationError",
+      "message": "[ORCHESTRATOR_ERROR] Agent 'agent-x' has side-effectful tools ['exec_now', 'Send_now'] but no policy_store is configured \u2014 these tool calls will run UNAUTHORIZED. Wire a policy store (e.g. PolicyStore.default_deny([...])). Set config.strict_security=True to make this a hard error."
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "strict_security message: case-insensitive name match, Python list repr"
+  },
+  {
+    "id": "agent.security-posture.0034",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "tools": []
+    },
+    "expected": "ok",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "strict_security message: case-insensitive name match, Python list repr"
+  },
+  {
+    "id": "agent.security-posture.0035",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "tools": []
+    },
+    "expected": "ok",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "strict_security message: case-insensitive name match, Python list repr"
+  },
+  {
+    "id": "agent.security-posture.0036",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "Bulkrun_command_now",
+            "description": "d",
+            "parameters": {}
+          }
+        },
+        {
+          "name": "x_\u017fend_now"
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "x_execs",
+            "description": "d",
+            "parameters": {}
+          }
+        }
+      ]
+    },
+    "expected": {
+      "error": "AgentConfigurationError",
+      "message": "[ORCHESTRATOR_ERROR] Agent 'agent-x' has side-effectful tools ['Bulkrun_command_now', 'x_\u017fend_now', 'x_execs'] but no policy_store is configured \u2014 these tool calls will run UNAUTHORIZED. Wire a policy store (e.g. PolicyStore.default_deny([...])). Set config.strict_security=True to make this a hard error."
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "strict_security message: case-insensitive name match, Python list repr"
+  },
+  {
+    "id": "agent.security-posture.0037",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "tools": [
+        {
+          "function": {
+            "description": "no name"
+          },
+          "name": "x_Revoke_now"
+        }
+      ]
+    },
+    "expected": {
+      "error": "AgentConfigurationError",
+      "message": "[ORCHESTRATOR_ERROR] Agent 'agent-x' has side-effectful tools ['x_Revoke_now'] but no policy_store is configured \u2014 these tool calls will run UNAUTHORIZED. Wire a policy store (e.g. PolicyStore.default_deny([...])). Set config.strict_security=True to make this a hard error."
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "strict_security message: case-insensitive name match, Python list repr"
+  },
+  {
+    "id": "agent.security-posture.0038",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "x_fetch",
+            "description": "d",
+            "parameters": {}
+          }
+        },
+        {
+          "function": {
+            "description": "no name"
+          },
+          "name": "list_items"
+        },
+        {
+          "function": {
+            "description": "no name"
+          },
+          "name": "BulkSend_now"
+        },
+        {
+          "function": {
+            "name": ""
+          },
+          "name": "run_command"
+        }
+      ]
+    },
+    "expected": {
+      "error": "AgentConfigurationError",
+      "message": "[ORCHESTRATOR_ERROR] Agent 'agent-x' has side-effectful tools ['BulkSend_now', 'run_command'] but no policy_store is configured \u2014 these tool calls will run UNAUTHORIZED. Wire a policy store (e.g. PolicyStore.default_deny([...])). Set config.strict_security=True to make this a hard error."
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "strict_security message: case-insensitive name match, Python list repr"
+  },
+  {
+    "id": "agent.security-posture.0039",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "tools": []
+    },
+    "expected": "ok",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "strict_security message: case-insensitive name match, Python list repr"
+  }
+]

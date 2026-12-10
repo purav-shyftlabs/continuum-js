@@ -1,0 +1,398 @@
+# CI matrix (spec 08 §5.8). Every action is pinned by commit SHA; the comment names the release.
+name: CI
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main, dev]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FORCE_COLOR: "1"
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+      - name: pre-commit (hygiene hooks)
+        run: uvx --python 3.13 pre-commit@4.7.0 run --all-files --show-diff-on-failure
+
+  typecheck:
+    name: Typecheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+
+  test-node:
+    name: Tests (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ matrix.node }}
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm vitest run --project unit --project conformance
+      - name: e2e (cassette replay, no secrets)
+        run: pnpm vitest run --project e2e
+        env:
+          CONTINUUM_CASSETTES: replay
+
+  test-bun:
+    name: Tests (Bun)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Installed with pnpm, not `bun install`: Bun's pnpm-lock migration rejects workspace entries
+      # that do not exist yet (`docs`). pnpm stays on PATH anyway: version.test.ts runs `pnpm run build`.
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.5
+      - run: pnpm install --frozen-lockfile
+      - run: bunx --bun vitest run --project unit
+      - name: Runtime smoke
+        if: hashFiles('tests/runtime-smoke/run.ts') != ''
+        run: bun tests/runtime-smoke/run.ts
+
+  test-deno:
+    name: Tests (Deno)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2.0.5
+        with:
+          deno-version: 2.9.8
+      # Deno 2 runs vitest from the pnpm-installed node_modules (npm compat).
+      - run: pnpm install --frozen-lockfile
+      - run: deno run -A --env-file npm:vitest run --project unit
+      - name: Runtime smoke
+        if: hashFiles('tests/runtime-smoke/run.ts') != ''
+        run: deno run -A tests/runtime-smoke/run.ts
+
+  build:
+    name: Build & package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: publint, attw, pack (published packages)
+        run: |
+          mkdir -p "$RUNNER_TEMP/pack"
+          for d in packages/*/; do
+            node -e 'process.exit(require("./" + process.argv[1] + "package.json").private ? 1 : 0)' "$d" || continue
+            (cd "$d" && pnpm exec publint --strict && pnpm exec attw --pack . && pnpm pack --pack-destination "$RUNNER_TEMP/pack")
+          done
+      - name: Pack assertions
+        run: |
+          for t in "$RUNNER_TEMP"/pack/*.tgz; do
+            files="$(tar -tzf "$t")"
+            for f in dist/index.js dist/index.cjs dist/index.d.ts dist/index.d.cts package.json; do
+              grep -qx "package/$f" <<<"$files" || { echo "::error::$(basename "$t") lacks $f"; exit 1; }
+            done
+            if grep -E '^package/(src|test)/' <<<"$files"; then echo "::error::$(basename "$t") ships src/ or test/"; exit 1; fi
+          done
+      - name: ESM and CJS smoke (installed from the tarballs)
+        run: |
+          cd "$RUNNER_TEMP" && mkdir smoke && cd smoke && npm init -y >/dev/null
+          npm install --no-audit --no-fund "$RUNNER_TEMP"/pack/*.tgz
+          for t in "$RUNNER_TEMP"/pack/*.tgz; do
+            name="$(tar -xOzf "$t" package/package.json | node -p 'JSON.parse(require("fs").readFileSync(0)).name')"
+            node -e 'const m = require(process.argv[1]); if (!m.VERSION) process.exit(1)' "$name"
+            node --input-type=module -e 'const m = await import(process.argv[1]); if (!m.VERSION) process.exit(1)' "$name"
+            echo "$name: ESM and CJS load"
+          done
+
+  conformance:
+    name: Conformance
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: TS static runners
+        run: pnpm conformance
+      - name: Cassette secret scan
+        run: node scripts/conformance/scan-cassettes.ts
+      - id: py
+        run: echo "ref=$(sed -n 2p conformance/parity/PYTHON_VERSION)" >> "$GITHUB_OUTPUT" # line 1: version, line 2: commit
+      - name: Check out the Python SDK at PYTHON_VERSION
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: shyftlabs/continuum
+          ref: ${{ steps.py.outputs.ref }}
+          path: reference/continuum-python
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+      - name: Python 3.13 venv with the SDK dependencies (the SDK itself is imported from its source tree)
+        run: |
+          uv venv .cache/py --python 3.13
+          uv pip install --python .cache/py/bin/python -r reference/continuum-python/pyproject.toml --extra dev
+      - name: Python static runner
+        run: .cache/py/bin/python -m pytest -p no:cacheprovider -q conformance/runners/python
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+          PYTHONPATH: reference/continuum-python/src
+      - name: Infra assets match Python
+        run: node scripts/sync-infra.ts --check
+
+  conformance-drift:
+    name: conformance-drift
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: py
+        run: echo "ref=$(sed -n 2p conformance/parity/PYTHON_VERSION)" >> "$GITHUB_OUTPUT" # line 1: version, line 2: commit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: shyftlabs/continuum
+          ref: ${{ steps.py.outputs.ref }}
+          path: reference/continuum-python
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+      - run: |
+          uv venv .cache/py --python 3.13
+          uv pip install --python .cache/py/bin/python -r reference/continuum-python/pyproject.toml --extra dev
+      - name: Regenerate fixtures from Python and diff
+        run: scripts/conformance/drift.sh
+
+  changes:
+    name: Changed paths
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+    outputs:
+      interop: ${{ steps.filter.outputs.interop }}
+    steps:
+      - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
+        id: filter
+        with:
+          filters: |
+            interop:
+              - 'packages/{session,trace,tools,temporal,llm}/**'
+              - 'conformance/**'
+
+  interop:
+    name: Interop
+    needs: changes
+    # Always on push; on PRs only when wire-format code changed.
+    if: ${{ !cancelled() && (github.event_name != 'pull_request' || needs.changes.outputs.interop == 'true') }}
+    runs-on: ubuntu-latest
+    services:
+      redis:
+        image: redis:7
+        ports: ["6379:6379"]
+        options: --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      REDIS_HOST: localhost
+      REDIS_PORT: "6379"
+      CONTINUUM_ALLOW_INSECURE: "1" # the service has no password
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - id: py
+        run: echo "ref=$(sed -n 2p conformance/parity/PYTHON_VERSION)" >> "$GITHUB_OUTPUT" # line 1: version, line 2: commit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: shyftlabs/continuum
+          ref: ${{ steps.py.outputs.ref }}
+          path: reference/continuum-python
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+      - run: |
+          uv venv .cache/py --python 3.13
+          uv pip install --python .cache/py/bin/python -r reference/continuum-python/pyproject.toml --extra dev
+      - name: Round trip (Python writes, TS reads and writes, Python reads)
+        run: |
+          out="$RUNNER_TEMP/interop"
+          .cache/py/bin/python conformance/interop/py-write.py "$out" "$GITHUB_RUN_ID"
+          # Exit 2 = the TS side is still pending its packages (05-WP6, 02-WP1); anything else fails.
+          for step in ts-verify ts-write; do
+            node "conformance/interop/$step.ts" "$out" || { rc=$?; [ "$rc" -eq 2 ] || exit "$rc"; echo "::notice::$step pending"; }
+          done
+          .cache/py/bin/python conformance/interop/py-verify.py "$out"
+
+  integration:
+    name: Integration
+    runs-on: ubuntu-latest
+    env:
+      COMPOSE: packages/cli/assets/docker-compose.yml
+      CERTS: packages/session/test/integration/redis_tls/gen_certs.sh
+      # Memory tests skip without it, as in Python.
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      # redis-sdk requires the password live.ts uses (the Python test Redis).
+      SESSION_REDIS_PASSWORD: sdk123456789
+      PYTHONDONTWRITEBYTECODE: "1"
+      MEM0_TELEMETRY: "false"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Start redis-sdk, qdrant and redis-sdk-tls
+        # The compose file arrives with @continuum/cli (04-WP7); until then there is nothing to start.
+        if: hashFiles('packages/cli/assets/docker-compose.yml') != ''
+        run: |
+          bash "$CERTS"
+          docker compose -f "$COMPOSE" --profile minimal --profile tls-test up -d --wait
+      # Python 2.1.0 for the cross-runtime suites (05-WP8): session-redis and memory-mem0
+      # cross-runtime.test.ts drive conformance/interop/py-session.py and py-mem0.py.
+      - id: py
+        run: echo "ref=$(sed -n 2p conformance/parity/PYTHON_VERSION)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: shyftlabs/continuum
+          ref: ${{ steps.py.outputs.ref }}
+          path: reference/continuum-python
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+      - run: |
+          uv venv .cache/py --python 3.13
+          uv pip install --python .cache/py/bin/python -r reference/continuum-python/pyproject.toml --extra dev
+          # The versions the shared-Qdrant experiment was recorded against (spec 05 §4.6 item 6).
+          uv pip install --python .cache/py/bin/python mem0ai==1.0.11 qdrant-client==1.20.0
+      - run: pnpm vitest run --project integration
+      - if: always() && hashFiles('packages/cli/assets/docker-compose.yml') != ''
+        run: docker compose -f "$COMPOSE" --profile minimal --profile tls-test down -v
+
+  parity:
+    name: Parity
+    runs-on: ubuntu-latest
+    continue-on-error: true # informational until the port is complete (spec 08 §5.8)
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm parity:check
+
+  docs:
+    name: Docs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm docs:check
+      - name: API reference (typedoc)
+        # typedoc needs docs/README.md (08-WP7); skipped until the docs tree exists.
+        if: hashFiles('docs/README.md') != ''
+        run: pnpm docs:api --treatValidationWarningsAsErrors
+      - name: Link check
+        if: hashFiles('docs/**/*.md') != ''
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: --offline --no-progress 'docs/**/*.md'
+          fail: true
+
+  dco:
+    name: DCO
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Every commit is signed off
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          bad=0
+          for c in $(git rev-list --no-merges "$BASE..$HEAD"); do
+            git show -s --format=%B "$c" | grep -q '^Signed-off-by: ' || { echo "::error::$c has no Signed-off-by line (git commit -s)"; bad=1; }
+          done
+          exit "$bad"

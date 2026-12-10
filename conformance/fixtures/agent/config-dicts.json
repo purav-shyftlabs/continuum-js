@@ -1,0 +1,4284 @@
+[
+  {
+    "id": "agent.config-dicts.0000",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "AgentConfig",
+      "kwargs": {
+        "model": "\u03a3U\u001f\u021b\ud84e\ude41\u00c5Rv",
+        "temperature": 113,
+        "max_tokens": null,
+        "max_turns": 30,
+        "strict_security": true,
+        "react_mode": true,
+        "output_type": "json",
+        "approval_timeout": 51075808713.64226,
+        "memory": {
+          "search_limit": 3,
+          "store_scope": "shared",
+          "broadcast_to": [
+            "0="
+          ]
+        },
+        "handoff": {
+          "summarization_mode": "summary",
+          "summary_model": null
+        }
+      }
+    },
+    "expected": {
+      "model": "\u03a3U\u001f\u021b\ud84e\ude41\u00c5Rv",
+      "temperature": 113,
+      "max_tokens": null,
+      "max_turns": 30,
+      "timeout": 300,
+      "retry_count": 3,
+      "memory": {
+        "search_memories": true,
+        "search_scope": "user",
+        "search_limit": 3,
+        "search_threshold": 0.0,
+        "store_memories": true,
+        "store_scope": "shared",
+        "store_assistant_messages": true,
+        "store_user_messages": true,
+        "broadcast_learnings": false,
+        "broadcast_to": [
+          "0="
+        ],
+        "broadcast_threshold": 0.8
+      },
+      "handoff": {
+        "transfer_history": true,
+        "summarize_history": true,
+        "summarization_mode": "summary",
+        "recent_messages": 5,
+        "summary_model": null,
+        "return_to_parent": true,
+        "max_handoff_depth": 10
+      },
+      "context_management": null,
+      "input_sanitization": true,
+      "injection_detection": false,
+      "strict_security": true,
+      "output_type": "json",
+      "reasoning_mode": false,
+      "react_mode": true,
+      "trace_all_turns": true,
+      "log_to_session": true,
+      "tool_attention": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0001",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "RunnerConfig",
+      "kwargs": {
+        "persist_state": false,
+        "default_max_turns": 99,
+        "state_ttl": 41117,
+        "parallel_tool_calls": true
+      }
+    },
+    "expected": {
+      "default_max_turns": 99,
+      "default_timeout": 300,
+      "persist_state": false,
+      "state_ttl": 41117,
+      "parallel_tool_calls": true,
+      "max_parallel_tools": 5,
+      "tool_timeout": 60,
+      "retry_on_error": true,
+      "max_retries": 3,
+      "circuit_breaker_threshold": 5,
+      "circuit_breaker_cooldown": 60,
+      "trace_enabled": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0002",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "RouterConfig",
+      "kwargs": {
+        "routing_strategy": "llm",
+        "routing_temperature": -86.861328125,
+        "tier_classifier": "gpt_4o_mini",
+        "tier_fast_model": "4\u2029",
+        "system_one_min_confidence": null
+      }
+    },
+    "expected": {
+      "routing_strategy": "llm",
+      "routing_model": null,
+      "routing_prompt": null,
+      "routing_temperature": -86.861328125,
+      "routing_max_tokens": null,
+      "system_one_backend": null,
+      "system_one_min_confidence": null,
+      "tier_classifier": "gpt_4o_mini",
+      "tier_classifier_llm_model": null,
+      "tier_classifier_max_tokens": 128,
+      "tier_classifier_temperature": 0.1,
+      "tier_classifier_heuristic_shortcut": true,
+      "tier_router_api_base": null,
+      "tier_router_api_key": null,
+      "tier_local_router_api_base": null,
+      "tier_local_router_api_key": null,
+      "tier_nano_model": null,
+      "tier_fast_model": "4\u2029",
+      "tier_balanced_model": null,
+      "tier_specialist_model": null,
+      "tier_frontier_model": null,
+      "tier_light_model": null,
+      "tier_heavy_model": null,
+      "tier_force_completion_model": null,
+      "tier_light_temperature": 0.5,
+      "tier_heavy_temperature": 0.3,
+      "tier_completion_max_tokens": 4096
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0003",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "ReflectionConfig",
+      "kwargs": {
+        "verdict_mode": "llm ",
+        "system_one_pass_threshold": 0.0
+      }
+    },
+    "expected": {
+      "error": "ValueError",
+      "message": "verdict_mode must be one of ['llm', 'system_one_classifier'], got 'llm '"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0004",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "SequentialConfig",
+      "kwargs": {
+        "fail_strategy": "continue",
+        "pipeline_context_max_chars": null
+      }
+    },
+    "expected": {
+      "pass_full_history": false,
+      "fail_strategy": "continue",
+      "pipeline_context_max_chars": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0005",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "PlanningConfig",
+      "kwargs": {
+        "fail_strategy": "fail_fast",
+        "planning_temperature": null
+      }
+    },
+    "expected": {
+      "max_steps": 10,
+      "enable_replanning": false,
+      "replan_on_failure": true,
+      "planning_model": null,
+      "planning_temperature": null,
+      "fail_strategy": "fail_fast",
+      "strict_agent_pool": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0006",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "ParallelConfig",
+      "kwargs": {
+        "merge_strategy": "llm_summarize",
+        "summary_temperature": 359
+      }
+    },
+    "expected": {
+      "merge_strategy": "llm_summarize",
+      "fail_strategy": "continue",
+      "timeout": 300,
+      "summary_model": null,
+      "summary_prompt": null,
+      "summary_temperature": 359
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0007",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "LoopConfig",
+      "kwargs": {
+        "max_iterations": 18,
+        "check_interval": 2
+      }
+    },
+    "expected": {
+      "max_iterations": 18,
+      "check_interval": 2
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0008",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "AgentMemoryConfig.from_dict",
+      "kwargs": {
+        "search_scope": "shared",
+        "search_limit": 5,
+        "broadcast_to": [
+          "m\u001f\u8ab0"
+        ],
+        "store_memories": null
+      }
+    },
+    "expected": {
+      "search_memories": true,
+      "search_scope": "shared",
+      "search_limit": 5,
+      "search_threshold": 0.0,
+      "store_memories": null,
+      "store_scope": "user",
+      "store_assistant_messages": true,
+      "store_user_messages": true,
+      "broadcast_learnings": false,
+      "broadcast_to": [
+        "m\u001f\u8ab0"
+      ],
+      "broadcast_threshold": 0.8
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0009",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "AgentConfig",
+      "kwargs": {
+        "model": ":",
+        "temperature": 41042.66514242491,
+        "max_tokens": 1636,
+        "max_turns": 12,
+        "strict_security": false,
+        "react_mode": false,
+        "output_type": "text",
+        "approval_timeout": 46,
+        "memory": {
+          "search_limit": 1,
+          "store_scope": "agent",
+          "broadcast_to": [
+            "\uef2f"
+          ]
+        },
+        "handoff": {
+          "summarization_mode": "recent_n",
+          "summary_model": "\\'"
+        },
+        "tool_attention": {
+          "k": 5,
+          "min_tools": 18,
+          "threshold": 285,
+          "always_promote": [
+            ""
+          ],
+          "collection_name": "c",
+          "embedding_model": "m",
+          "embedding_dim": 384
+        }
+      }
+    },
+    "expected": {
+      "model": ":",
+      "temperature": 41042.66514242491,
+      "max_tokens": 1636,
+      "max_turns": 12,
+      "timeout": 300,
+      "retry_count": 3,
+      "memory": {
+        "search_memories": true,
+        "search_scope": "user",
+        "search_limit": 1,
+        "search_threshold": 0.0,
+        "store_memories": true,
+        "store_scope": "agent",
+        "store_assistant_messages": true,
+        "store_user_messages": true,
+        "broadcast_learnings": false,
+        "broadcast_to": [
+          "\uef2f"
+        ],
+        "broadcast_threshold": 0.8
+      },
+      "handoff": {
+        "transfer_history": true,
+        "summarize_history": true,
+        "summarization_mode": "recent_n",
+        "recent_messages": 5,
+        "summary_model": "\\'",
+        "return_to_parent": true,
+        "max_handoff_depth": 10
+      },
+      "context_management": null,
+      "input_sanitization": true,
+      "injection_detection": false,
+      "strict_security": false,
+      "output_type": "text",
+      "reasoning_mode": false,
+      "react_mode": false,
+      "trace_all_turns": true,
+      "log_to_session": true,
+      "tool_attention": {
+        "k": 5,
+        "min_tools": 18,
+        "threshold": 285,
+        "always_promote": [
+          ""
+        ],
+        "collection_name": "c",
+        "embedding_model": "m",
+        "embedding_dim": 384
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0010",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "RunnerConfig",
+      "kwargs": {
+        "persist_state": false,
+        "default_max_turns": 71,
+        "state_ttl": 110486,
+        "parallel_tool_calls": false
+      }
+    },
+    "expected": {
+      "default_max_turns": 71,
+      "default_timeout": 300,
+      "persist_state": false,
+      "state_ttl": 110486,
+      "parallel_tool_calls": false,
+      "max_parallel_tools": 5,
+      "tool_timeout": 60,
+      "retry_on_error": true,
+      "max_retries": 3,
+      "circuit_breaker_threshold": 5,
+      "circuit_breaker_cooldown": 60,
+      "trace_enabled": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0011",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "RouterConfig",
+      "kwargs": {
+        "routing_strategy": "rule_based",
+        "routing_temperature": 4.529766738064517e-06,
+        "tier_classifier": "gpt_4o_mini",
+        "tier_fast_model": "8\u001f\u1484",
+        "system_one_min_confidence": 1.0
+      }
+    },
+    "expected": {
+      "routing_strategy": "rule_based",
+      "routing_model": null,
+      "routing_prompt": null,
+      "routing_temperature": 4.529766738064517e-06,
+      "routing_max_tokens": null,
+      "system_one_backend": null,
+      "system_one_min_confidence": 1.0,
+      "tier_classifier": "gpt_4o_mini",
+      "tier_classifier_llm_model": null,
+      "tier_classifier_max_tokens": 128,
+      "tier_classifier_temperature": 0.1,
+      "tier_classifier_heuristic_shortcut": true,
+      "tier_router_api_base": null,
+      "tier_router_api_key": null,
+      "tier_local_router_api_base": null,
+      "tier_local_router_api_key": null,
+      "tier_nano_model": null,
+      "tier_fast_model": "8\u001f\u1484",
+      "tier_balanced_model": null,
+      "tier_specialist_model": null,
+      "tier_frontier_model": null,
+      "tier_light_model": null,
+      "tier_heavy_model": null,
+      "tier_force_completion_model": null,
+      "tier_light_temperature": 0.5,
+      "tier_heavy_temperature": 0.3,
+      "tier_completion_max_tokens": 4096
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0012",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "ReflectionConfig",
+      "kwargs": {
+        "verdict_mode": "llm",
+        "system_one_pass_threshold": 0.5
+      }
+    },
+    "expected": "ok",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0013",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "SequentialConfig",
+      "kwargs": {
+        "fail_strategy": "continue",
+        "pipeline_context_max_chars": null
+      }
+    },
+    "expected": {
+      "pass_full_history": false,
+      "fail_strategy": "continue",
+      "pipeline_context_max_chars": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0014",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "PlanningConfig",
+      "kwargs": {
+        "fail_strategy": "fail_fast",
+        "planning_temperature": null
+      }
+    },
+    "expected": {
+      "max_steps": 10,
+      "enable_replanning": false,
+      "replan_on_failure": true,
+      "planning_model": null,
+      "planning_temperature": null,
+      "fail_strategy": "fail_fast",
+      "strict_agent_pool": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0015",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "ParallelConfig",
+      "kwargs": {
+        "merge_strategy": "structured",
+        "summary_temperature": 19
+      }
+    },
+    "expected": {
+      "merge_strategy": "structured",
+      "fail_strategy": "continue",
+      "timeout": 300,
+      "summary_model": null,
+      "summary_prompt": null,
+      "summary_temperature": 19
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0016",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "LoopConfig",
+      "kwargs": {
+        "max_iterations": 27,
+        "check_interval": 1
+      }
+    },
+    "expected": {
+      "max_iterations": 27,
+      "check_interval": 1
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0017",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "AgentMemoryConfig.from_dict",
+      "kwargs": {
+        "search_scope": "agent",
+        "search_limit": 4,
+        "broadcast_to": null,
+        "store_memories": true
+      }
+    },
+    "expected": {
+      "search_memories": true,
+      "search_scope": "agent",
+      "search_limit": 4,
+      "search_threshold": 0.0,
+      "store_memories": true,
+      "store_scope": "user",
+      "store_assistant_messages": true,
+      "store_user_messages": true,
+      "broadcast_learnings": false,
+      "broadcast_to": null,
+      "broadcast_threshold": 0.8
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0018",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "AgentConfig",
+      "kwargs": {
+        "model": "",
+        "temperature": 73,
+        "max_tokens": null,
+        "max_turns": 19,
+        "strict_security": true,
+        "react_mode": true,
+        "output_type": "structured",
+        "approval_timeout": -14198.421875,
+        "memory": {
+          "search_limit": 7,
+          "store_scope": "user",
+          "broadcast_to": null
+        },
+        "handoff": {
+          "summarization_mode": "recent_n",
+          "summary_model": "  $Q"
+        }
+      }
+    },
+    "expected": {
+      "model": "",
+      "temperature": 73,
+      "max_tokens": null,
+      "max_turns": 19,
+      "timeout": 300,
+      "retry_count": 3,
+      "memory": {
+        "search_memories": true,
+        "search_scope": "user",
+        "search_limit": 7,
+        "search_threshold": 0.0,
+        "store_memories": true,
+        "store_scope": "user",
+        "store_assistant_messages": true,
+        "store_user_messages": true,
+        "broadcast_learnings": false,
+        "broadcast_to": null,
+        "broadcast_threshold": 0.8
+      },
+      "handoff": {
+        "transfer_history": true,
+        "summarize_history": true,
+        "summarization_mode": "recent_n",
+        "recent_messages": 5,
+        "summary_model": "  $Q",
+        "return_to_parent": true,
+        "max_handoff_depth": 10
+      },
+      "context_management": null,
+      "input_sanitization": true,
+      "injection_detection": false,
+      "strict_security": true,
+      "output_type": "structured",
+      "reasoning_mode": false,
+      "react_mode": true,
+      "trace_all_turns": true,
+      "log_to_session": true,
+      "tool_attention": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0019",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "RunnerConfig",
+      "kwargs": {
+        "persist_state": false,
+        "default_max_turns": 67,
+        "state_ttl": 71728,
+        "parallel_tool_calls": true
+      }
+    },
+    "expected": {
+      "default_max_turns": 67,
+      "default_timeout": 300,
+      "persist_state": false,
+      "state_ttl": 71728,
+      "parallel_tool_calls": true,
+      "max_parallel_tools": 5,
+      "tool_timeout": 60,
+      "retry_on_error": true,
+      "max_retries": 3,
+      "circuit_breaker_threshold": 5,
+      "circuit_breaker_cooldown": 60,
+      "trace_enabled": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0020",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "RouterConfig",
+      "kwargs": {
+        "routing_strategy": "model_tier",
+        "routing_temperature": 4002.3310127717427,
+        "tier_classifier": "qwen",
+        "tier_fast_model": "\u933f\udbc9\udf9c\u001eZ\u2005\u1785",
+        "system_one_min_confidence": null
+      }
+    },
+    "expected": {
+      "routing_strategy": "model_tier",
+      "routing_model": null,
+      "routing_prompt": null,
+      "routing_temperature": 4002.3310127717427,
+      "routing_max_tokens": null,
+      "system_one_backend": null,
+      "system_one_min_confidence": null,
+      "tier_classifier": "qwen",
+      "tier_classifier_llm_model": null,
+      "tier_classifier_max_tokens": 128,
+      "tier_classifier_temperature": 0.1,
+      "tier_classifier_heuristic_shortcut": true,
+      "tier_router_api_base": null,
+      "tier_router_api_key": null,
+      "tier_local_router_api_base": null,
+      "tier_local_router_api_key": null,
+      "tier_nano_model": null,
+      "tier_fast_model": "\u933f\udbc9\udf9c\u001eZ\u2005\u1785",
+      "tier_balanced_model": null,
+      "tier_specialist_model": null,
+      "tier_frontier_model": null,
+      "tier_light_model": null,
+      "tier_heavy_model": null,
+      "tier_force_completion_model": null,
+      "tier_light_temperature": 0.5,
+      "tier_heavy_temperature": 0.3,
+      "tier_completion_max_tokens": 4096
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0021",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "ReflectionConfig",
+      "kwargs": {
+        "verdict_mode": "llm",
+        "system_one_pass_threshold": 0.5
+      }
+    },
+    "expected": "ok",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0022",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "SequentialConfig",
+      "kwargs": {
+        "fail_strategy": "continue",
+        "pipeline_context_max_chars": 689
+      }
+    },
+    "expected": {
+      "pass_full_history": false,
+      "fail_strategy": "continue",
+      "pipeline_context_max_chars": 689
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0023",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "PlanningConfig",
+      "kwargs": {
+        "fail_strategy": "require_all",
+        "planning_temperature": 153
+      }
+    },
+    "expected": {
+      "max_steps": 10,
+      "enable_replanning": false,
+      "replan_on_failure": true,
+      "planning_model": null,
+      "planning_temperature": 153,
+      "fail_strategy": "require_all",
+      "strict_agent_pool": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0024",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "ParallelConfig",
+      "kwargs": {
+        "merge_strategy": "llm_summarize",
+        "summary_temperature": 63
+      }
+    },
+    "expected": {
+      "merge_strategy": "llm_summarize",
+      "fail_strategy": "continue",
+      "timeout": 300,
+      "summary_model": null,
+      "summary_prompt": null,
+      "summary_temperature": 63
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0025",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "LoopConfig",
+      "kwargs": {
+        "max_iterations": 8,
+        "check_interval": 1
+      }
+    },
+    "expected": {
+      "max_iterations": 8,
+      "check_interval": 1
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0026",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "AgentMemoryConfig.from_dict",
+      "kwargs": {
+        "search_scope": "agent",
+        "search_limit": 7,
+        "broadcast_to": [
+          "\u0804"
+        ]
+      }
+    },
+    "expected": {
+      "search_memories": true,
+      "search_scope": "agent",
+      "search_limit": 7,
+      "search_threshold": 0.0,
+      "store_memories": true,
+      "store_scope": "user",
+      "store_assistant_messages": true,
+      "store_user_messages": true,
+      "broadcast_learnings": false,
+      "broadcast_to": [
+        "\u0804"
+      ],
+      "broadcast_threshold": 0.8
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0027",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "AgentConfig",
+      "kwargs": {
+        "model": "nj9\u3c7b\u001e",
+        "temperature": 108,
+        "max_tokens": null,
+        "max_turns": 4,
+        "strict_security": true,
+        "react_mode": true,
+        "output_type": "structured",
+        "approval_timeout": 494,
+        "memory": {
+          "search_limit": 8,
+          "store_scope": "user",
+          "broadcast_to": null
+        },
+        "handoff": {
+          "summarization_mode": "recent_n",
+          "summary_model": "R\u01c5X\r"
+        }
+      }
+    },
+    "expected": {
+      "model": "nj9\u3c7b\u001e",
+      "temperature": 108,
+      "max_tokens": null,
+      "max_turns": 4,
+      "timeout": 300,
+      "retry_count": 3,
+      "memory": {
+        "search_memories": true,
+        "search_scope": "user",
+        "search_limit": 8,
+        "search_threshold": 0.0,
+        "store_memories": true,
+        "store_scope": "user",
+        "store_assistant_messages": true,
+        "store_user_messages": true,
+        "broadcast_learnings": false,
+        "broadcast_to": null,
+        "broadcast_threshold": 0.8
+      },
+      "handoff": {
+        "transfer_history": true,
+        "summarize_history": true,
+        "summarization_mode": "recent_n",
+        "recent_messages": 5,
+        "summary_model": "R\u01c5X\r",
+        "return_to_parent": true,
+        "max_handoff_depth": 10
+      },
+      "context_management": null,
+      "input_sanitization": true,
+      "injection_detection": false,
+      "strict_security": true,
+      "output_type": "structured",
+      "reasoning_mode": false,
+      "react_mode": true,
+      "trace_all_turns": true,
+      "log_to_session": true,
+      "tool_attention": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0028",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "RunnerConfig",
+      "kwargs": {
+        "persist_state": true,
+        "default_max_turns": 62,
+        "state_ttl": 856579,
+        "parallel_tool_calls": false
+      }
+    },
+    "expected": {
+      "default_max_turns": 62,
+      "default_timeout": 300,
+      "persist_state": true,
+      "state_ttl": 856579,
+      "parallel_tool_calls": false,
+      "max_parallel_tools": 5,
+      "tool_timeout": 60,
+      "retry_on_error": true,
+      "max_retries": 3,
+      "circuit_breaker_threshold": 5,
+      "circuit_breaker_cooldown": 60,
+      "trace_enabled": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0029",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "RouterConfig",
+      "kwargs": {
+        "routing_strategy": "hybrid",
+        "routing_temperature": null,
+        "tier_classifier": "qwen",
+        "tier_fast_model": null,
+        "system_one_min_confidence": null
+      }
+    },
+    "expected": {
+      "routing_strategy": "hybrid",
+      "routing_model": null,
+      "routing_prompt": null,
+      "routing_temperature": null,
+      "routing_max_tokens": null,
+      "system_one_backend": null,
+      "system_one_min_confidence": null,
+      "tier_classifier": "qwen",
+      "tier_classifier_llm_model": null,
+      "tier_classifier_max_tokens": 128,
+      "tier_classifier_temperature": 0.1,
+      "tier_classifier_heuristic_shortcut": true,
+      "tier_router_api_base": null,
+      "tier_router_api_key": null,
+      "tier_local_router_api_base": null,
+      "tier_local_router_api_key": null,
+      "tier_nano_model": null,
+      "tier_fast_model": null,
+      "tier_balanced_model": null,
+      "tier_specialist_model": null,
+      "tier_frontier_model": null,
+      "tier_light_model": null,
+      "tier_heavy_model": null,
+      "tier_force_completion_model": null,
+      "tier_light_temperature": 0.5,
+      "tier_heavy_temperature": 0.3,
+      "tier_completion_max_tokens": 4096
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0030",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "ReflectionConfig",
+      "kwargs": {
+        "verdict_mode": "system_one_classifier",
+        "system_one_pass_threshold": 1.0
+      }
+    },
+    "expected": "ok",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0031",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "SequentialConfig",
+      "kwargs": {
+        "fail_strategy": "continue",
+        "pipeline_context_max_chars": null
+      }
+    },
+    "expected": {
+      "pass_full_history": false,
+      "fail_strategy": "continue",
+      "pipeline_context_max_chars": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0032",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "PlanningConfig",
+      "kwargs": {
+        "fail_strategy": "continue",
+        "planning_temperature": null
+      }
+    },
+    "expected": {
+      "max_steps": 10,
+      "enable_replanning": false,
+      "replan_on_failure": true,
+      "planning_model": null,
+      "planning_temperature": null,
+      "fail_strategy": "continue",
+      "strict_agent_pool": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0033",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "ParallelConfig",
+      "kwargs": {
+        "merge_strategy": "first_success",
+        "summary_temperature": 544.1258870545646
+      }
+    },
+    "expected": {
+      "merge_strategy": "first_success",
+      "fail_strategy": "continue",
+      "timeout": 300,
+      "summary_model": null,
+      "summary_prompt": null,
+      "summary_temperature": 544.1258870545646
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0034",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "LoopConfig",
+      "kwargs": {
+        "max_iterations": 27,
+        "check_interval": 1
+      }
+    },
+    "expected": {
+      "max_iterations": 27,
+      "check_interval": 1
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0035",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "AgentMemoryConfig.from_dict",
+      "kwargs": {
+        "broadcast_to": null,
+        "store_memories": false
+      }
+    },
+    "expected": {
+      "search_memories": true,
+      "search_scope": "user",
+      "search_limit": 5,
+      "search_threshold": 0.0,
+      "store_memories": false,
+      "store_scope": "user",
+      "store_assistant_messages": true,
+      "store_user_messages": true,
+      "broadcast_learnings": false,
+      "broadcast_to": null,
+      "broadcast_threshold": 0.8
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0036",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "AgentConfig",
+      "kwargs": {
+        "model": "\ud83d\udcca3",
+        "temperature": 73393.5,
+        "max_tokens": 5893,
+        "max_turns": 40,
+        "strict_security": false,
+        "react_mode": false,
+        "output_type": "json",
+        "approval_timeout": 140.60630002327343,
+        "memory": {
+          "search_limit": 9,
+          "store_scope": "shared",
+          "broadcast_to": null
+        },
+        "handoff": {
+          "summarization_mode": "summary",
+          "summary_model": "ee\u2004D\udbc5\udf0d"
+        }
+      }
+    },
+    "expected": {
+      "model": "\ud83d\udcca3",
+      "temperature": 73393.5,
+      "max_tokens": 5893,
+      "max_turns": 40,
+      "timeout": 300,
+      "retry_count": 3,
+      "memory": {
+        "search_memories": true,
+        "search_scope": "user",
+        "search_limit": 9,
+        "search_threshold": 0.0,
+        "store_memories": true,
+        "store_scope": "shared",
+        "store_assistant_messages": true,
+        "store_user_messages": true,
+        "broadcast_learnings": false,
+        "broadcast_to": null,
+        "broadcast_threshold": 0.8
+      },
+      "handoff": {
+        "transfer_history": true,
+        "summarize_history": true,
+        "summarization_mode": "summary",
+        "recent_messages": 5,
+        "summary_model": "ee\u2004D\udbc5\udf0d",
+        "return_to_parent": true,
+        "max_handoff_depth": 10
+      },
+      "context_management": null,
+      "input_sanitization": true,
+      "injection_detection": false,
+      "strict_security": false,
+      "output_type": "json",
+      "reasoning_mode": false,
+      "react_mode": false,
+      "trace_all_turns": true,
+      "log_to_session": true,
+      "tool_attention": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0037",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "RunnerConfig",
+      "kwargs": {
+        "persist_state": true,
+        "default_max_turns": 89,
+        "state_ttl": 251319,
+        "parallel_tool_calls": true
+      }
+    },
+    "expected": {
+      "default_max_turns": 89,
+      "default_timeout": 300,
+      "persist_state": true,
+      "state_ttl": 251319,
+      "parallel_tool_calls": true,
+      "max_parallel_tools": 5,
+      "tool_timeout": 60,
+      "retry_on_error": true,
+      "max_retries": 3,
+      "circuit_breaker_threshold": 5,
+      "circuit_breaker_cooldown": 60,
+      "trace_enabled": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0038",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "RouterConfig",
+      "kwargs": {
+        "routing_strategy": "rule_based",
+        "routing_temperature": 457.4004140763245,
+        "tier_classifier": "gpt_4o_mini",
+        "tier_fast_model": null,
+        "system_one_min_confidence": 0.5
+      }
+    },
+    "expected": {
+      "routing_strategy": "rule_based",
+      "routing_model": null,
+      "routing_prompt": null,
+      "routing_temperature": 457.4004140763245,
+      "routing_max_tokens": null,
+      "system_one_backend": null,
+      "system_one_min_confidence": 0.5,
+      "tier_classifier": "gpt_4o_mini",
+      "tier_classifier_llm_model": null,
+      "tier_classifier_max_tokens": 128,
+      "tier_classifier_temperature": 0.1,
+      "tier_classifier_heuristic_shortcut": true,
+      "tier_router_api_base": null,
+      "tier_router_api_key": null,
+      "tier_local_router_api_base": null,
+      "tier_local_router_api_key": null,
+      "tier_nano_model": null,
+      "tier_fast_model": null,
+      "tier_balanced_model": null,
+      "tier_specialist_model": null,
+      "tier_frontier_model": null,
+      "tier_light_model": null,
+      "tier_heavy_model": null,
+      "tier_force_completion_model": null,
+      "tier_light_temperature": 0.5,
+      "tier_heavy_temperature": 0.3,
+      "tier_completion_max_tokens": 4096
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0039",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "ReflectionConfig",
+      "kwargs": {
+        "verdict_mode": "system_one_classifier",
+        "system_one_pass_threshold": 1.5
+      }
+    },
+    "expected": {
+      "error": "ValueError",
+      "message": "system_one_pass_threshold must be in (0, 1], got 1.5"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0040",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "SequentialConfig",
+      "kwargs": {
+        "fail_strategy": "require_all",
+        "pipeline_context_max_chars": null
+      }
+    },
+    "expected": {
+      "pass_full_history": false,
+      "fail_strategy": "require_all",
+      "pipeline_context_max_chars": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0041",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "PlanningConfig",
+      "kwargs": {
+        "fail_strategy": "continue",
+        "planning_temperature": null
+      }
+    },
+    "expected": {
+      "max_steps": 10,
+      "enable_replanning": false,
+      "replan_on_failure": true,
+      "planning_model": null,
+      "planning_temperature": null,
+      "fail_strategy": "continue",
+      "strict_agent_pool": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0042",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "ParallelConfig",
+      "kwargs": {
+        "merge_strategy": "llm_summarize",
+        "summary_temperature": 42
+      }
+    },
+    "expected": {
+      "merge_strategy": "llm_summarize",
+      "fail_strategy": "continue",
+      "timeout": 300,
+      "summary_model": null,
+      "summary_prompt": null,
+      "summary_temperature": 42
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0043",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "LoopConfig",
+      "kwargs": {
+        "max_iterations": 1,
+        "check_interval": 3
+      }
+    },
+    "expected": {
+      "max_iterations": 1,
+      "check_interval": 3
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0044",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "AgentMemoryConfig.from_dict",
+      "kwargs": {
+        "search_scope": "shared",
+        "broadcast_to": null,
+        "store_memories": true
+      }
+    },
+    "expected": {
+      "search_memories": true,
+      "search_scope": "shared",
+      "search_limit": 5,
+      "search_threshold": 0.0,
+      "store_memories": true,
+      "store_scope": "user",
+      "store_assistant_messages": true,
+      "store_user_messages": true,
+      "broadcast_learnings": false,
+      "broadcast_to": null,
+      "broadcast_threshold": 0.8
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0045",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "AgentConfig",
+      "kwargs": {
+        "model": "\u26ba\\\u6586",
+        "temperature": null,
+        "max_tokens": 3480,
+        "max_turns": 41,
+        "strict_security": false,
+        "react_mode": true,
+        "output_type": "text",
+        "approval_timeout": 586.1429506955014,
+        "memory": {
+          "search_limit": 8,
+          "store_scope": "user",
+          "broadcast_to": [
+            "\n\uca02'"
+          ]
+        },
+        "handoff": {
+          "summarization_mode": "full",
+          "summary_model": null
+        }
+      }
+    },
+    "expected": {
+      "model": "\u26ba\\\u6586",
+      "temperature": null,
+      "max_tokens": 3480,
+      "max_turns": 41,
+      "timeout": 300,
+      "retry_count": 3,
+      "memory": {
+        "search_memories": true,
+        "search_scope": "user",
+        "search_limit": 8,
+        "search_threshold": 0.0,
+        "store_memories": true,
+        "store_scope": "user",
+        "store_assistant_messages": true,
+        "store_user_messages": true,
+        "broadcast_learnings": false,
+        "broadcast_to": [
+          "\n\uca02'"
+        ],
+        "broadcast_threshold": 0.8
+      },
+      "handoff": {
+        "transfer_history": true,
+        "summarize_history": true,
+        "summarization_mode": "full",
+        "recent_messages": 5,
+        "summary_model": null,
+        "return_to_parent": true,
+        "max_handoff_depth": 10
+      },
+      "context_management": null,
+      "input_sanitization": true,
+      "injection_detection": false,
+      "strict_security": false,
+      "output_type": "text",
+      "reasoning_mode": false,
+      "react_mode": true,
+      "trace_all_turns": true,
+      "log_to_session": true,
+      "tool_attention": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0046",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "RunnerConfig",
+      "kwargs": {
+        "persist_state": true,
+        "default_max_turns": 55,
+        "state_ttl": 342751,
+        "parallel_tool_calls": false
+      }
+    },
+    "expected": {
+      "default_max_turns": 55,
+      "default_timeout": 300,
+      "persist_state": true,
+      "state_ttl": 342751,
+      "parallel_tool_calls": false,
+      "max_parallel_tools": 5,
+      "tool_timeout": 60,
+      "retry_on_error": true,
+      "max_retries": 3,
+      "circuit_breaker_threshold": 5,
+      "circuit_breaker_cooldown": 60,
+      "trace_enabled": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0047",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "RouterConfig",
+      "kwargs": {
+        "routing_strategy": "model_tier",
+        "routing_temperature": 579709.1286863484,
+        "tier_classifier": "gpt_4o_mini",
+        "tier_fast_model": null,
+        "system_one_min_confidence": 0.5
+      }
+    },
+    "expected": {
+      "routing_strategy": "model_tier",
+      "routing_model": null,
+      "routing_prompt": null,
+      "routing_temperature": 579709.1286863484,
+      "routing_max_tokens": null,
+      "system_one_backend": null,
+      "system_one_min_confidence": 0.5,
+      "tier_classifier": "gpt_4o_mini",
+      "tier_classifier_llm_model": null,
+      "tier_classifier_max_tokens": 128,
+      "tier_classifier_temperature": 0.1,
+      "tier_classifier_heuristic_shortcut": true,
+      "tier_router_api_base": null,
+      "tier_router_api_key": null,
+      "tier_local_router_api_base": null,
+      "tier_local_router_api_key": null,
+      "tier_nano_model": null,
+      "tier_fast_model": null,
+      "tier_balanced_model": null,
+      "tier_specialist_model": null,
+      "tier_frontier_model": null,
+      "tier_light_model": null,
+      "tier_heavy_model": null,
+      "tier_force_completion_model": null,
+      "tier_light_temperature": 0.5,
+      "tier_heavy_temperature": 0.3,
+      "tier_completion_max_tokens": 4096
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0048",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "ReflectionConfig",
+      "kwargs": {
+        "verdict_mode": "system_one_classifier",
+        "system_one_pass_threshold": 1.5
+      }
+    },
+    "expected": {
+      "error": "ValueError",
+      "message": "system_one_pass_threshold must be in (0, 1], got 1.5"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0049",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "SequentialConfig",
+      "kwargs": {
+        "fail_strategy": "fail_fast",
+        "pipeline_context_max_chars": null
+      }
+    },
+    "expected": {
+      "pass_full_history": false,
+      "fail_strategy": "fail_fast",
+      "pipeline_context_max_chars": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0050",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "PlanningConfig",
+      "kwargs": {
+        "fail_strategy": "require_all",
+        "planning_temperature": -78.57686606698235
+      }
+    },
+    "expected": {
+      "max_steps": 10,
+      "enable_replanning": false,
+      "replan_on_failure": true,
+      "planning_model": null,
+      "planning_temperature": -78.57686606698235,
+      "fail_strategy": "require_all",
+      "strict_agent_pool": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0051",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "ParallelConfig",
+      "kwargs": {
+        "merge_strategy": "concatenate",
+        "summary_temperature": 406
+      }
+    },
+    "expected": {
+      "merge_strategy": "concatenate",
+      "fail_strategy": "continue",
+      "timeout": 300,
+      "summary_model": null,
+      "summary_prompt": null,
+      "summary_temperature": 406
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0052",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "LoopConfig",
+      "kwargs": {
+        "max_iterations": 5,
+        "check_interval": 4
+      }
+    },
+    "expected": {
+      "max_iterations": 5,
+      "check_interval": 4
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0053",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "AgentMemoryConfig.from_dict",
+      "kwargs": {
+        "search_scope": "agent",
+        "search_limit": 6
+      }
+    },
+    "expected": {
+      "search_memories": true,
+      "search_scope": "agent",
+      "search_limit": 6,
+      "search_threshold": 0.0,
+      "store_memories": true,
+      "store_scope": "user",
+      "store_assistant_messages": true,
+      "store_user_messages": true,
+      "broadcast_learnings": false,
+      "broadcast_to": null,
+      "broadcast_threshold": 0.8
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0054",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "AgentConfig",
+      "kwargs": {
+        "model": "\ucac4\uc295\u03c2\u0647\uaf9b \uf302\uc736",
+        "temperature": null,
+        "max_tokens": null,
+        "max_turns": 20,
+        "strict_security": false,
+        "react_mode": true,
+        "output_type": "text",
+        "approval_timeout": 390,
+        "memory": {
+          "search_limit": 4,
+          "store_scope": "shared",
+          "broadcast_to": [
+            "\ue3ebX\ufb01\u3000"
+          ]
+        },
+        "handoff": {
+          "summarization_mode": "hybrid",
+          "summary_model": null
+        }
+      }
+    },
+    "expected": {
+      "model": "\ucac4\uc295\u03c2\u0647\uaf9b \uf302\uc736",
+      "temperature": null,
+      "max_tokens": null,
+      "max_turns": 20,
+      "timeout": 300,
+      "retry_count": 3,
+      "memory": {
+        "search_memories": true,
+        "search_scope": "user",
+        "search_limit": 4,
+        "search_threshold": 0.0,
+        "store_memories": true,
+        "store_scope": "shared",
+        "store_assistant_messages": true,
+        "store_user_messages": true,
+        "broadcast_learnings": false,
+        "broadcast_to": [
+          "\ue3ebX\ufb01\u3000"
+        ],
+        "broadcast_threshold": 0.8
+      },
+      "handoff": {
+        "transfer_history": true,
+        "summarize_history": true,
+        "summarization_mode": "hybrid",
+        "recent_messages": 5,
+        "summary_model": null,
+        "return_to_parent": true,
+        "max_handoff_depth": 10
+      },
+      "context_management": null,
+      "input_sanitization": true,
+      "injection_detection": false,
+      "strict_security": false,
+      "output_type": "text",
+      "reasoning_mode": false,
+      "react_mode": true,
+      "trace_all_turns": true,
+      "log_to_session": true,
+      "tool_attention": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0055",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "RunnerConfig",
+      "kwargs": {
+        "persist_state": false,
+        "default_max_turns": 56,
+        "state_ttl": 119015,
+        "parallel_tool_calls": true
+      }
+    },
+    "expected": {
+      "default_max_turns": 56,
+      "default_timeout": 300,
+      "persist_state": false,
+      "state_ttl": 119015,
+      "parallel_tool_calls": true,
+      "max_parallel_tools": 5,
+      "tool_timeout": 60,
+      "retry_on_error": true,
+      "max_retries": 3,
+      "circuit_breaker_threshold": 5,
+      "circuit_breaker_cooldown": 60,
+      "trace_enabled": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0056",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "RouterConfig",
+      "kwargs": {
+        "routing_strategy": "hybrid",
+        "routing_temperature": 346,
+        "tier_classifier": "gpt_4o_mini",
+        "tier_fast_model": "Y\udbda\udea0\ufb016o",
+        "system_one_min_confidence": null
+      }
+    },
+    "expected": {
+      "routing_strategy": "hybrid",
+      "routing_model": null,
+      "routing_prompt": null,
+      "routing_temperature": 346,
+      "routing_max_tokens": null,
+      "system_one_backend": null,
+      "system_one_min_confidence": null,
+      "tier_classifier": "gpt_4o_mini",
+      "tier_classifier_llm_model": null,
+      "tier_classifier_max_tokens": 128,
+      "tier_classifier_temperature": 0.1,
+      "tier_classifier_heuristic_shortcut": true,
+      "tier_router_api_base": null,
+      "tier_router_api_key": null,
+      "tier_local_router_api_base": null,
+      "tier_local_router_api_key": null,
+      "tier_nano_model": null,
+      "tier_fast_model": "Y\udbda\udea0\ufb016o",
+      "tier_balanced_model": null,
+      "tier_specialist_model": null,
+      "tier_frontier_model": null,
+      "tier_light_model": null,
+      "tier_heavy_model": null,
+      "tier_force_completion_model": null,
+      "tier_light_temperature": 0.5,
+      "tier_heavy_temperature": 0.3,
+      "tier_completion_max_tokens": 4096
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0057",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "ReflectionConfig",
+      "kwargs": {
+        "verdict_mode": "llm ",
+        "system_one_pass_threshold": 1.0
+      }
+    },
+    "expected": {
+      "error": "ValueError",
+      "message": "verdict_mode must be one of ['llm', 'system_one_classifier'], got 'llm '"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0058",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "SequentialConfig",
+      "kwargs": {
+        "fail_strategy": "fail_fast",
+        "pipeline_context_max_chars": null
+      }
+    },
+    "expected": {
+      "pass_full_history": false,
+      "fail_strategy": "fail_fast",
+      "pipeline_context_max_chars": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0059",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "PlanningConfig",
+      "kwargs": {
+        "fail_strategy": "continue",
+        "planning_temperature": 222
+      }
+    },
+    "expected": {
+      "max_steps": 10,
+      "enable_replanning": false,
+      "replan_on_failure": true,
+      "planning_model": null,
+      "planning_temperature": 222,
+      "fail_strategy": "continue",
+      "strict_agent_pool": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0060",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "ParallelConfig",
+      "kwargs": {
+        "merge_strategy": "structured",
+        "summary_temperature": 172
+      }
+    },
+    "expected": {
+      "merge_strategy": "structured",
+      "fail_strategy": "continue",
+      "timeout": 300,
+      "summary_model": null,
+      "summary_prompt": null,
+      "summary_temperature": 172
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0061",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "LoopConfig",
+      "kwargs": {
+        "max_iterations": 24,
+        "check_interval": 4
+      }
+    },
+    "expected": {
+      "max_iterations": 24,
+      "check_interval": 4
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0062",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "AgentMemoryConfig.from_dict",
+      "kwargs": {
+        "search_scope": "run",
+        "broadcast_to": null,
+        "store_memories": true
+      }
+    },
+    "expected": {
+      "error": "ValueError",
+      "message": "'run' is not a valid MemoryScope"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0063",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "AgentConfig",
+      "kwargs": {
+        "model": "!",
+        "temperature": null,
+        "max_tokens": null,
+        "max_turns": 26,
+        "strict_security": true,
+        "react_mode": true,
+        "output_type": "text",
+        "approval_timeout": 5.4564977173449316e-05,
+        "memory": {
+          "search_limit": 6,
+          "store_scope": "agent",
+          "broadcast_to": [
+            "\u2007\uf17d+\ud847\udd2f"
+          ]
+        },
+        "handoff": {
+          "summarization_mode": "hybrid",
+          "summary_model": "\n\ua03d/O\uf7ef"
+        }
+      }
+    },
+    "expected": {
+      "model": "!",
+      "temperature": null,
+      "max_tokens": null,
+      "max_turns": 26,
+      "timeout": 300,
+      "retry_count": 3,
+      "memory": {
+        "search_memories": true,
+        "search_scope": "user",
+        "search_limit": 6,
+        "search_threshold": 0.0,
+        "store_memories": true,
+        "store_scope": "agent",
+        "store_assistant_messages": true,
+        "store_user_messages": true,
+        "broadcast_learnings": false,
+        "broadcast_to": [
+          "\u2007\uf17d+\ud847\udd2f"
+        ],
+        "broadcast_threshold": 0.8
+      },
+      "handoff": {
+        "transfer_history": true,
+        "summarize_history": true,
+        "summarization_mode": "hybrid",
+        "recent_messages": 5,
+        "summary_model": "\n\ua03d/O\uf7ef",
+        "return_to_parent": true,
+        "max_handoff_depth": 10
+      },
+      "context_management": null,
+      "input_sanitization": true,
+      "injection_detection": false,
+      "strict_security": true,
+      "output_type": "text",
+      "reasoning_mode": false,
+      "react_mode": true,
+      "trace_all_turns": true,
+      "log_to_session": true,
+      "tool_attention": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0064",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "RunnerConfig",
+      "kwargs": {
+        "persist_state": true,
+        "default_max_turns": 13,
+        "state_ttl": 878670,
+        "parallel_tool_calls": true
+      }
+    },
+    "expected": {
+      "default_max_turns": 13,
+      "default_timeout": 300,
+      "persist_state": true,
+      "state_ttl": 878670,
+      "parallel_tool_calls": true,
+      "max_parallel_tools": 5,
+      "tool_timeout": 60,
+      "retry_on_error": true,
+      "max_retries": 3,
+      "circuit_breaker_threshold": 5,
+      "circuit_breaker_cooldown": 60,
+      "trace_enabled": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0065",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "RouterConfig",
+      "kwargs": {
+        "routing_strategy": "model_tier",
+        "routing_temperature": null,
+        "tier_classifier": "gpt_4o_mini",
+        "tier_fast_model": null,
+        "system_one_min_confidence": null
+      }
+    },
+    "expected": {
+      "routing_strategy": "model_tier",
+      "routing_model": null,
+      "routing_prompt": null,
+      "routing_temperature": null,
+      "routing_max_tokens": null,
+      "system_one_backend": null,
+      "system_one_min_confidence": null,
+      "tier_classifier": "gpt_4o_mini",
+      "tier_classifier_llm_model": null,
+      "tier_classifier_max_tokens": 128,
+      "tier_classifier_temperature": 0.1,
+      "tier_classifier_heuristic_shortcut": true,
+      "tier_router_api_base": null,
+      "tier_router_api_key": null,
+      "tier_local_router_api_base": null,
+      "tier_local_router_api_key": null,
+      "tier_nano_model": null,
+      "tier_fast_model": null,
+      "tier_balanced_model": null,
+      "tier_specialist_model": null,
+      "tier_frontier_model": null,
+      "tier_light_model": null,
+      "tier_heavy_model": null,
+      "tier_force_completion_model": null,
+      "tier_light_temperature": 0.5,
+      "tier_heavy_temperature": 0.3,
+      "tier_completion_max_tokens": 4096
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0066",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "ReflectionConfig",
+      "kwargs": {
+        "verdict_mode": "llm",
+        "system_one_pass_threshold": 1.5
+      }
+    },
+    "expected": {
+      "error": "ValueError",
+      "message": "system_one_pass_threshold must be in (0, 1], got 1.5"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0067",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "SequentialConfig",
+      "kwargs": {
+        "fail_strategy": "fail_fast",
+        "pipeline_context_max_chars": null
+      }
+    },
+    "expected": {
+      "pass_full_history": false,
+      "fail_strategy": "fail_fast",
+      "pipeline_context_max_chars": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0068",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "PlanningConfig",
+      "kwargs": {
+        "fail_strategy": "continue",
+        "planning_temperature": 179
+      }
+    },
+    "expected": {
+      "max_steps": 10,
+      "enable_replanning": false,
+      "replan_on_failure": true,
+      "planning_model": null,
+      "planning_temperature": 179,
+      "fail_strategy": "continue",
+      "strict_agent_pool": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0069",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "ParallelConfig",
+      "kwargs": {
+        "merge_strategy": "concatenate",
+        "summary_temperature": 416
+      }
+    },
+    "expected": {
+      "merge_strategy": "concatenate",
+      "fail_strategy": "continue",
+      "timeout": 300,
+      "summary_model": null,
+      "summary_prompt": null,
+      "summary_temperature": 416
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0070",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "LoopConfig",
+      "kwargs": {
+        "max_iterations": 20,
+        "check_interval": 4
+      }
+    },
+    "expected": {
+      "max_iterations": 20,
+      "check_interval": 4
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0071",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "AgentMemoryConfig.from_dict",
+      "kwargs": {
+        "search_scope": "user",
+        "broadcast_to": [
+          "H\u0378"
+        ],
+        "store_memories": false
+      }
+    },
+    "expected": {
+      "search_memories": true,
+      "search_scope": "user",
+      "search_limit": 5,
+      "search_threshold": 0.0,
+      "store_memories": false,
+      "store_scope": "user",
+      "store_assistant_messages": true,
+      "store_user_messages": true,
+      "broadcast_learnings": false,
+      "broadcast_to": [
+        "H\u0378"
+      ],
+      "broadcast_threshold": 0.8
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0072",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "AgentConfig",
+      "kwargs": {
+        "model": "\u705e\u0130\u001f",
+        "temperature": null,
+        "max_tokens": null,
+        "max_turns": 16,
+        "strict_security": true,
+        "react_mode": true,
+        "output_type": "json",
+        "approval_timeout": 124,
+        "memory": {
+          "search_limit": 4,
+          "store_scope": "shared",
+          "broadcast_to": null
+        },
+        "handoff": {
+          "summarization_mode": "hybrid",
+          "summary_model": null
+        }
+      }
+    },
+    "expected": {
+      "model": "\u705e\u0130\u001f",
+      "temperature": null,
+      "max_tokens": null,
+      "max_turns": 16,
+      "timeout": 300,
+      "retry_count": 3,
+      "memory": {
+        "search_memories": true,
+        "search_scope": "user",
+        "search_limit": 4,
+        "search_threshold": 0.0,
+        "store_memories": true,
+        "store_scope": "shared",
+        "store_assistant_messages": true,
+        "store_user_messages": true,
+        "broadcast_learnings": false,
+        "broadcast_to": null,
+        "broadcast_threshold": 0.8
+      },
+      "handoff": {
+        "transfer_history": true,
+        "summarize_history": true,
+        "summarization_mode": "hybrid",
+        "recent_messages": 5,
+        "summary_model": null,
+        "return_to_parent": true,
+        "max_handoff_depth": 10
+      },
+      "context_management": null,
+      "input_sanitization": true,
+      "injection_detection": false,
+      "strict_security": true,
+      "output_type": "json",
+      "reasoning_mode": false,
+      "react_mode": true,
+      "trace_all_turns": true,
+      "log_to_session": true,
+      "tool_attention": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0073",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "RunnerConfig",
+      "kwargs": {
+        "persist_state": true,
+        "default_max_turns": 97,
+        "state_ttl": 963366,
+        "parallel_tool_calls": false
+      }
+    },
+    "expected": {
+      "default_max_turns": 97,
+      "default_timeout": 300,
+      "persist_state": true,
+      "state_ttl": 963366,
+      "parallel_tool_calls": false,
+      "max_parallel_tools": 5,
+      "tool_timeout": 60,
+      "retry_on_error": true,
+      "max_retries": 3,
+      "circuit_breaker_threshold": 5,
+      "circuit_breaker_cooldown": 60,
+      "trace_enabled": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0074",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "RouterConfig",
+      "kwargs": {
+        "routing_strategy": "llm",
+        "routing_temperature": null,
+        "tier_classifier": "gpt_4o_mini",
+        "tier_fast_model": null,
+        "system_one_min_confidence": -0.5
+      }
+    },
+    "expected": {
+      "error": "ValueError",
+      "message": "system_one_min_confidence must be in (0, 1], got -0.5"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0075",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "ReflectionConfig",
+      "kwargs": {
+        "verdict_mode": "llm",
+        "system_one_pass_threshold": 1.5
+      }
+    },
+    "expected": {
+      "error": "ValueError",
+      "message": "system_one_pass_threshold must be in (0, 1], got 1.5"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0076",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "SequentialConfig",
+      "kwargs": {
+        "fail_strategy": "fail_fast",
+        "pipeline_context_max_chars": 426
+      }
+    },
+    "expected": {
+      "pass_full_history": false,
+      "fail_strategy": "fail_fast",
+      "pipeline_context_max_chars": 426
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0077",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "PlanningConfig",
+      "kwargs": {
+        "fail_strategy": "fail_fast",
+        "planning_temperature": null
+      }
+    },
+    "expected": {
+      "max_steps": 10,
+      "enable_replanning": false,
+      "replan_on_failure": true,
+      "planning_model": null,
+      "planning_temperature": null,
+      "fail_strategy": "fail_fast",
+      "strict_agent_pool": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0078",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "ParallelConfig",
+      "kwargs": {
+        "merge_strategy": "first_success",
+        "summary_temperature": null
+      }
+    },
+    "expected": {
+      "merge_strategy": "first_success",
+      "fail_strategy": "continue",
+      "timeout": 300,
+      "summary_model": null,
+      "summary_prompt": null,
+      "summary_temperature": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0079",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "LoopConfig",
+      "kwargs": {
+        "max_iterations": 15,
+        "check_interval": 3
+      }
+    },
+    "expected": {
+      "max_iterations": 15,
+      "check_interval": 3
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0080",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "AgentMemoryConfig.from_dict",
+      "kwargs": {
+        "broadcast_to": [
+          "m"
+        ],
+        "store_memories": null
+      }
+    },
+    "expected": {
+      "search_memories": true,
+      "search_scope": "user",
+      "search_limit": 5,
+      "search_threshold": 0.0,
+      "store_memories": null,
+      "store_scope": "user",
+      "store_assistant_messages": true,
+      "store_user_messages": true,
+      "broadcast_learnings": false,
+      "broadcast_to": [
+        "m"
+      ],
+      "broadcast_threshold": 0.8
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0081",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "AgentConfig",
+      "kwargs": {
+        "model": "7\t\r}",
+        "temperature": null,
+        "max_tokens": 4023,
+        "max_turns": 22,
+        "strict_security": false,
+        "react_mode": true,
+        "output_type": "text",
+        "approval_timeout": 430,
+        "memory": {
+          "search_limit": 3,
+          "store_scope": "agent",
+          "broadcast_to": [
+            "`\u8adb\u00c5t"
+          ]
+        },
+        "handoff": {
+          "summarization_mode": "summary",
+          "summary_model": "\ucfb5\u00a0\u200b"
+        },
+        "tool_attention": {
+          "k": 7,
+          "min_tools": 13,
+          "threshold": 496,
+          "always_promote": [
+            "#B\u970e"
+          ],
+          "collection_name": "c",
+          "embedding_model": "m",
+          "embedding_dim": 384
+        }
+      }
+    },
+    "expected": {
+      "model": "7\t\r}",
+      "temperature": null,
+      "max_tokens": 4023,
+      "max_turns": 22,
+      "timeout": 300,
+      "retry_count": 3,
+      "memory": {
+        "search_memories": true,
+        "search_scope": "user",
+        "search_limit": 3,
+        "search_threshold": 0.0,
+        "store_memories": true,
+        "store_scope": "agent",
+        "store_assistant_messages": true,
+        "store_user_messages": true,
+        "broadcast_learnings": false,
+        "broadcast_to": [
+          "`\u8adb\u00c5t"
+        ],
+        "broadcast_threshold": 0.8
+      },
+      "handoff": {
+        "transfer_history": true,
+        "summarize_history": true,
+        "summarization_mode": "summary",
+        "recent_messages": 5,
+        "summary_model": "\ucfb5\u00a0\u200b",
+        "return_to_parent": true,
+        "max_handoff_depth": 10
+      },
+      "context_management": null,
+      "input_sanitization": true,
+      "injection_detection": false,
+      "strict_security": false,
+      "output_type": "text",
+      "reasoning_mode": false,
+      "react_mode": true,
+      "trace_all_turns": true,
+      "log_to_session": true,
+      "tool_attention": {
+        "k": 7,
+        "min_tools": 13,
+        "threshold": 496,
+        "always_promote": [
+          "#B\u970e"
+        ],
+        "collection_name": "c",
+        "embedding_model": "m",
+        "embedding_dim": 384
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0082",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "RunnerConfig",
+      "kwargs": {
+        "persist_state": true,
+        "default_max_turns": 37,
+        "state_ttl": 198525,
+        "parallel_tool_calls": false
+      }
+    },
+    "expected": {
+      "default_max_turns": 37,
+      "default_timeout": 300,
+      "persist_state": true,
+      "state_ttl": 198525,
+      "parallel_tool_calls": false,
+      "max_parallel_tools": 5,
+      "tool_timeout": 60,
+      "retry_on_error": true,
+      "max_retries": 3,
+      "circuit_breaker_threshold": 5,
+      "circuit_breaker_cooldown": 60,
+      "trace_enabled": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0083",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "RouterConfig",
+      "kwargs": {
+        "routing_strategy": "model_tier",
+        "routing_temperature": 830.970703125,
+        "tier_classifier": "qwen",
+        "tier_fast_model": null,
+        "system_one_min_confidence": 0.0
+      }
+    },
+    "expected": {
+      "error": "ValueError",
+      "message": "system_one_min_confidence must be in (0, 1], got 0.0"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0084",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "ReflectionConfig",
+      "kwargs": {
+        "verdict_mode": "llm",
+        "system_one_pass_threshold": 0.9
+      }
+    },
+    "expected": "ok",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0085",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "SequentialConfig",
+      "kwargs": {
+        "fail_strategy": "require_all",
+        "pipeline_context_max_chars": null
+      }
+    },
+    "expected": {
+      "pass_full_history": false,
+      "fail_strategy": "require_all",
+      "pipeline_context_max_chars": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0086",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "PlanningConfig",
+      "kwargs": {
+        "fail_strategy": "continue",
+        "planning_temperature": null
+      }
+    },
+    "expected": {
+      "max_steps": 10,
+      "enable_replanning": false,
+      "replan_on_failure": true,
+      "planning_model": null,
+      "planning_temperature": null,
+      "fail_strategy": "continue",
+      "strict_agent_pool": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0087",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "ParallelConfig",
+      "kwargs": {
+        "merge_strategy": "first_success",
+        "summary_temperature": null
+      }
+    },
+    "expected": {
+      "merge_strategy": "first_success",
+      "fail_strategy": "continue",
+      "timeout": 300,
+      "summary_model": null,
+      "summary_prompt": null,
+      "summary_temperature": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0088",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "LoopConfig",
+      "kwargs": {
+        "max_iterations": 4,
+        "check_interval": 2
+      }
+    },
+    "expected": {
+      "max_iterations": 4,
+      "check_interval": 2
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0089",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "AgentMemoryConfig.from_dict",
+      "kwargs": {
+        "search_scope": "user",
+        "search_limit": 7,
+        "broadcast_to": [
+          "\t"
+        ],
+        "store_memories": null
+      }
+    },
+    "expected": {
+      "search_memories": true,
+      "search_scope": "user",
+      "search_limit": 7,
+      "search_threshold": 0.0,
+      "store_memories": null,
+      "store_scope": "user",
+      "store_assistant_messages": true,
+      "store_user_messages": true,
+      "broadcast_learnings": false,
+      "broadcast_to": [
+        "\t"
+      ],
+      "broadcast_threshold": 0.8
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0090",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "AgentConfig",
+      "kwargs": {
+        "model": "c\u0149\u0007",
+        "temperature": 0.008779881223335846,
+        "max_tokens": 9154,
+        "max_turns": 6,
+        "strict_security": false,
+        "react_mode": true,
+        "output_type": "text",
+        "approval_timeout": 5e-324,
+        "memory": {
+          "search_limit": 8,
+          "store_scope": "agent",
+          "broadcast_to": null
+        },
+        "handoff": {
+          "summarization_mode": "summary",
+          "summary_model": "\udba5\uddc49\ud863\udce2"
+        },
+        "tool_attention": {
+          "k": 8,
+          "min_tools": 12,
+          "threshold": 783.5499343850797,
+          "always_promote": [
+            "\\"
+          ],
+          "collection_name": "c",
+          "embedding_model": "m",
+          "embedding_dim": 384
+        }
+      }
+    },
+    "expected": {
+      "model": "c\u0149\u0007",
+      "temperature": 0.008779881223335846,
+      "max_tokens": 9154,
+      "max_turns": 6,
+      "timeout": 300,
+      "retry_count": 3,
+      "memory": {
+        "search_memories": true,
+        "search_scope": "user",
+        "search_limit": 8,
+        "search_threshold": 0.0,
+        "store_memories": true,
+        "store_scope": "agent",
+        "store_assistant_messages": true,
+        "store_user_messages": true,
+        "broadcast_learnings": false,
+        "broadcast_to": null,
+        "broadcast_threshold": 0.8
+      },
+      "handoff": {
+        "transfer_history": true,
+        "summarize_history": true,
+        "summarization_mode": "summary",
+        "recent_messages": 5,
+        "summary_model": "\udba5\uddc49\ud863\udce2",
+        "return_to_parent": true,
+        "max_handoff_depth": 10
+      },
+      "context_management": null,
+      "input_sanitization": true,
+      "injection_detection": false,
+      "strict_security": false,
+      "output_type": "text",
+      "reasoning_mode": false,
+      "react_mode": true,
+      "trace_all_turns": true,
+      "log_to_session": true,
+      "tool_attention": {
+        "k": 8,
+        "min_tools": 12,
+        "threshold": 783.5499343850797,
+        "always_promote": [
+          "\\"
+        ],
+        "collection_name": "c",
+        "embedding_model": "m",
+        "embedding_dim": 384
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0091",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "RunnerConfig",
+      "kwargs": {
+        "persist_state": false,
+        "default_max_turns": 17,
+        "state_ttl": 729044,
+        "parallel_tool_calls": true
+      }
+    },
+    "expected": {
+      "default_max_turns": 17,
+      "default_timeout": 300,
+      "persist_state": false,
+      "state_ttl": 729044,
+      "parallel_tool_calls": true,
+      "max_parallel_tools": 5,
+      "tool_timeout": 60,
+      "retry_on_error": true,
+      "max_retries": 3,
+      "circuit_breaker_threshold": 5,
+      "circuit_breaker_cooldown": 60,
+      "trace_enabled": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0092",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "RouterConfig",
+      "kwargs": {
+        "routing_strategy": "hybrid",
+        "routing_temperature": -367.7999087607906,
+        "tier_classifier": "qwen",
+        "tier_fast_model": null,
+        "system_one_min_confidence": -0.5
+      }
+    },
+    "expected": {
+      "error": "ValueError",
+      "message": "system_one_min_confidence must be in (0, 1], got -0.5"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0093",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "ReflectionConfig",
+      "kwargs": {
+        "verdict_mode": "llm",
+        "system_one_pass_threshold": -2.5
+      }
+    },
+    "expected": {
+      "error": "ValueError",
+      "message": "system_one_pass_threshold must be in (0, 1], got -2.5"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0094",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "SequentialConfig",
+      "kwargs": {
+        "fail_strategy": "fail_fast",
+        "pipeline_context_max_chars": null
+      }
+    },
+    "expected": {
+      "pass_full_history": false,
+      "fail_strategy": "fail_fast",
+      "pipeline_context_max_chars": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0095",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "PlanningConfig",
+      "kwargs": {
+        "fail_strategy": "fail_fast",
+        "planning_temperature": -9.95468415201818e-12
+      }
+    },
+    "expected": {
+      "max_steps": 10,
+      "enable_replanning": false,
+      "replan_on_failure": true,
+      "planning_model": null,
+      "planning_temperature": -9.95468415201818e-12,
+      "fail_strategy": "fail_fast",
+      "strict_agent_pool": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0096",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "ParallelConfig",
+      "kwargs": {
+        "merge_strategy": "first_success",
+        "summary_temperature": null
+      }
+    },
+    "expected": {
+      "merge_strategy": "first_success",
+      "fail_strategy": "continue",
+      "timeout": 300,
+      "summary_model": null,
+      "summary_prompt": null,
+      "summary_temperature": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0097",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "LoopConfig",
+      "kwargs": {
+        "max_iterations": 1,
+        "check_interval": 1
+      }
+    },
+    "expected": {
+      "max_iterations": 1,
+      "check_interval": 1
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0098",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "AgentMemoryConfig.from_dict",
+      "kwargs": {
+        "search_scope": "run",
+        "search_limit": 5,
+        "broadcast_to": null,
+        "store_memories": false
+      }
+    },
+    "expected": {
+      "error": "ValueError",
+      "message": "'run' is not a valid MemoryScope"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0099",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "AgentConfig",
+      "kwargs": {
+        "model": ",\u200b\u0130\uc0534\ua505\uc5aa\u06c5",
+        "temperature": null,
+        "max_tokens": 6797,
+        "max_turns": 37,
+        "strict_security": true,
+        "react_mode": false,
+        "output_type": "json",
+        "approval_timeout": 488,
+        "memory": {
+          "search_limit": 8,
+          "store_scope": "user",
+          "broadcast_to": [
+            ""
+          ]
+        },
+        "handoff": {
+          "summarization_mode": "summary",
+          "summary_model": "\u2002\u4e2d"
+        }
+      }
+    },
+    "expected": {
+      "model": ",\u200b\u0130\uc0534\ua505\uc5aa\u06c5",
+      "temperature": null,
+      "max_tokens": 6797,
+      "max_turns": 37,
+      "timeout": 300,
+      "retry_count": 3,
+      "memory": {
+        "search_memories": true,
+        "search_scope": "user",
+        "search_limit": 8,
+        "search_threshold": 0.0,
+        "store_memories": true,
+        "store_scope": "user",
+        "store_assistant_messages": true,
+        "store_user_messages": true,
+        "broadcast_learnings": false,
+        "broadcast_to": [
+          ""
+        ],
+        "broadcast_threshold": 0.8
+      },
+      "handoff": {
+        "transfer_history": true,
+        "summarize_history": true,
+        "summarization_mode": "summary",
+        "recent_messages": 5,
+        "summary_model": "\u2002\u4e2d",
+        "return_to_parent": true,
+        "max_handoff_depth": 10
+      },
+      "context_management": null,
+      "input_sanitization": true,
+      "injection_detection": false,
+      "strict_security": true,
+      "output_type": "json",
+      "reasoning_mode": false,
+      "react_mode": false,
+      "trace_all_turns": true,
+      "log_to_session": true,
+      "tool_attention": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0100",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "RunnerConfig",
+      "kwargs": {
+        "persist_state": false,
+        "default_max_turns": 55,
+        "state_ttl": 414078,
+        "parallel_tool_calls": true
+      }
+    },
+    "expected": {
+      "default_max_turns": 55,
+      "default_timeout": 300,
+      "persist_state": false,
+      "state_ttl": 414078,
+      "parallel_tool_calls": true,
+      "max_parallel_tools": 5,
+      "tool_timeout": 60,
+      "retry_on_error": true,
+      "max_retries": 3,
+      "circuit_breaker_threshold": 5,
+      "circuit_breaker_cooldown": 60,
+      "trace_enabled": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0101",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "RouterConfig",
+      "kwargs": {
+        "routing_strategy": "hybrid",
+        "routing_temperature": 822.8772590567396,
+        "tier_classifier": "qwen",
+        "tier_fast_model": null,
+        "system_one_min_confidence": null
+      }
+    },
+    "expected": {
+      "routing_strategy": "hybrid",
+      "routing_model": null,
+      "routing_prompt": null,
+      "routing_temperature": 822.8772590567396,
+      "routing_max_tokens": null,
+      "system_one_backend": null,
+      "system_one_min_confidence": null,
+      "tier_classifier": "qwen",
+      "tier_classifier_llm_model": null,
+      "tier_classifier_max_tokens": 128,
+      "tier_classifier_temperature": 0.1,
+      "tier_classifier_heuristic_shortcut": true,
+      "tier_router_api_base": null,
+      "tier_router_api_key": null,
+      "tier_local_router_api_base": null,
+      "tier_local_router_api_key": null,
+      "tier_nano_model": null,
+      "tier_fast_model": null,
+      "tier_balanced_model": null,
+      "tier_specialist_model": null,
+      "tier_frontier_model": null,
+      "tier_light_model": null,
+      "tier_heavy_model": null,
+      "tier_force_completion_model": null,
+      "tier_light_temperature": 0.5,
+      "tier_heavy_temperature": 0.3,
+      "tier_completion_max_tokens": 4096
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0102",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "ReflectionConfig",
+      "kwargs": {
+        "verdict_mode": "llm ",
+        "system_one_pass_threshold": 0.0
+      }
+    },
+    "expected": {
+      "error": "ValueError",
+      "message": "verdict_mode must be one of ['llm', 'system_one_classifier'], got 'llm '"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0103",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "SequentialConfig",
+      "kwargs": {
+        "fail_strategy": "require_all",
+        "pipeline_context_max_chars": null
+      }
+    },
+    "expected": {
+      "pass_full_history": false,
+      "fail_strategy": "require_all",
+      "pipeline_context_max_chars": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0104",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "PlanningConfig",
+      "kwargs": {
+        "fail_strategy": "fail_fast",
+        "planning_temperature": null
+      }
+    },
+    "expected": {
+      "max_steps": 10,
+      "enable_replanning": false,
+      "replan_on_failure": true,
+      "planning_model": null,
+      "planning_temperature": null,
+      "fail_strategy": "fail_fast",
+      "strict_agent_pool": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0105",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "ParallelConfig",
+      "kwargs": {
+        "merge_strategy": "llm_summarize",
+        "summary_temperature": 18717.57684420714
+      }
+    },
+    "expected": {
+      "merge_strategy": "llm_summarize",
+      "fail_strategy": "continue",
+      "timeout": 300,
+      "summary_model": null,
+      "summary_prompt": null,
+      "summary_temperature": 18717.57684420714
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0106",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "LoopConfig",
+      "kwargs": {
+        "max_iterations": 8,
+        "check_interval": 4
+      }
+    },
+    "expected": {
+      "max_iterations": 8,
+      "check_interval": 4
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0107",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "AgentMemoryConfig.from_dict",
+      "kwargs": {
+        "search_scope": "conversation",
+        "search_limit": 5,
+        "store_memories": false
+      }
+    },
+    "expected": {
+      "search_memories": true,
+      "search_scope": "conversation",
+      "search_limit": 5,
+      "search_threshold": 0.0,
+      "store_memories": false,
+      "store_scope": "user",
+      "store_assistant_messages": true,
+      "store_user_messages": true,
+      "broadcast_learnings": false,
+      "broadcast_to": null,
+      "broadcast_threshold": 0.8
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0108",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "AgentConfig",
+      "kwargs": {
+        "model": "\ub620\udb89\ude5f\u127e\u16c5\u00e9",
+        "temperature": -151.234375,
+        "max_tokens": 9094,
+        "max_turns": 10,
+        "strict_security": true,
+        "react_mode": false,
+        "output_type": "text",
+        "approval_timeout": 271,
+        "memory": {
+          "search_limit": 3,
+          "store_scope": "agent",
+          "broadcast_to": [
+            " \u54e8\udb40\udc01o"
+          ]
+        },
+        "handoff": {
+          "summarization_mode": "full",
+          "summary_model": null
+        }
+      }
+    },
+    "expected": {
+      "model": "\ub620\udb89\ude5f\u127e\u16c5\u00e9",
+      "temperature": -151.234375,
+      "max_tokens": 9094,
+      "max_turns": 10,
+      "timeout": 300,
+      "retry_count": 3,
+      "memory": {
+        "search_memories": true,
+        "search_scope": "user",
+        "search_limit": 3,
+        "search_threshold": 0.0,
+        "store_memories": true,
+        "store_scope": "agent",
+        "store_assistant_messages": true,
+        "store_user_messages": true,
+        "broadcast_learnings": false,
+        "broadcast_to": [
+          " \u54e8\udb40\udc01o"
+        ],
+        "broadcast_threshold": 0.8
+      },
+      "handoff": {
+        "transfer_history": true,
+        "summarize_history": true,
+        "summarization_mode": "full",
+        "recent_messages": 5,
+        "summary_model": null,
+        "return_to_parent": true,
+        "max_handoff_depth": 10
+      },
+      "context_management": null,
+      "input_sanitization": true,
+      "injection_detection": false,
+      "strict_security": true,
+      "output_type": "text",
+      "reasoning_mode": false,
+      "react_mode": false,
+      "trace_all_turns": true,
+      "log_to_session": true,
+      "tool_attention": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0109",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "RunnerConfig",
+      "kwargs": {
+        "persist_state": false,
+        "default_max_turns": 22,
+        "state_ttl": 153064,
+        "parallel_tool_calls": true
+      }
+    },
+    "expected": {
+      "default_max_turns": 22,
+      "default_timeout": 300,
+      "persist_state": false,
+      "state_ttl": 153064,
+      "parallel_tool_calls": true,
+      "max_parallel_tools": 5,
+      "tool_timeout": 60,
+      "retry_on_error": true,
+      "max_retries": 3,
+      "circuit_breaker_threshold": 5,
+      "circuit_breaker_cooldown": 60,
+      "trace_enabled": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0110",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "RouterConfig",
+      "kwargs": {
+        "routing_strategy": "rule_based",
+        "routing_temperature": 18,
+        "tier_classifier": "gpt_4o_mini",
+        "tier_fast_model": "\u00ad",
+        "system_one_min_confidence": -0.5
+      }
+    },
+    "expected": {
+      "error": "ValueError",
+      "message": "system_one_min_confidence must be in (0, 1], got -0.5"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0111",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "ReflectionConfig",
+      "kwargs": {
+        "verdict_mode": "system_one_classifier",
+        "system_one_pass_threshold": 0.5
+      }
+    },
+    "expected": "ok",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0112",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "SequentialConfig",
+      "kwargs": {
+        "fail_strategy": "require_all",
+        "pipeline_context_max_chars": 526
+      }
+    },
+    "expected": {
+      "pass_full_history": false,
+      "fail_strategy": "require_all",
+      "pipeline_context_max_chars": 526
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0113",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "PlanningConfig",
+      "kwargs": {
+        "fail_strategy": "continue",
+        "planning_temperature": 159
+      }
+    },
+    "expected": {
+      "max_steps": 10,
+      "enable_replanning": false,
+      "replan_on_failure": true,
+      "planning_model": null,
+      "planning_temperature": 159,
+      "fail_strategy": "continue",
+      "strict_agent_pool": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0114",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "ParallelConfig",
+      "kwargs": {
+        "merge_strategy": "llm_summarize",
+        "summary_temperature": 3.7264753755463543e-07
+      }
+    },
+    "expected": {
+      "merge_strategy": "llm_summarize",
+      "fail_strategy": "continue",
+      "timeout": 300,
+      "summary_model": null,
+      "summary_prompt": null,
+      "summary_temperature": 3.7264753755463543e-07
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0115",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "LoopConfig",
+      "kwargs": {
+        "max_iterations": 5,
+        "check_interval": 2
+      }
+    },
+    "expected": {
+      "max_iterations": 5,
+      "check_interval": 2
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0116",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "AgentMemoryConfig.from_dict",
+      "kwargs": {
+        "search_scope": "conversation",
+        "search_limit": 9,
+        "broadcast_to": [
+          "k\f\ua5a8"
+        ],
+        "store_memories": null
+      }
+    },
+    "expected": {
+      "search_memories": true,
+      "search_scope": "conversation",
+      "search_limit": 9,
+      "search_threshold": 0.0,
+      "store_memories": null,
+      "store_scope": "user",
+      "store_assistant_messages": true,
+      "store_user_messages": true,
+      "broadcast_learnings": false,
+      "broadcast_to": [
+        "k\f\ua5a8"
+      ],
+      "broadcast_threshold": 0.8
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0117",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "AgentConfig",
+      "kwargs": {
+        "model": "B\t\ud853\udc24",
+        "temperature": null,
+        "max_tokens": null,
+        "max_turns": 22,
+        "strict_security": false,
+        "react_mode": false,
+        "output_type": "structured",
+        "approval_timeout": 345,
+        "memory": {
+          "search_limit": 9,
+          "store_scope": "user",
+          "broadcast_to": null
+        },
+        "handoff": {
+          "summarization_mode": "recent_n",
+          "summary_model": "\u200a"
+        }
+      }
+    },
+    "expected": {
+      "model": "B\t\ud853\udc24",
+      "temperature": null,
+      "max_tokens": null,
+      "max_turns": 22,
+      "timeout": 300,
+      "retry_count": 3,
+      "memory": {
+        "search_memories": true,
+        "search_scope": "user",
+        "search_limit": 9,
+        "search_threshold": 0.0,
+        "store_memories": true,
+        "store_scope": "user",
+        "store_assistant_messages": true,
+        "store_user_messages": true,
+        "broadcast_learnings": false,
+        "broadcast_to": null,
+        "broadcast_threshold": 0.8
+      },
+      "handoff": {
+        "transfer_history": true,
+        "summarize_history": true,
+        "summarization_mode": "recent_n",
+        "recent_messages": 5,
+        "summary_model": "\u200a",
+        "return_to_parent": true,
+        "max_handoff_depth": 10
+      },
+      "context_management": null,
+      "input_sanitization": true,
+      "injection_detection": false,
+      "strict_security": false,
+      "output_type": "structured",
+      "reasoning_mode": false,
+      "react_mode": false,
+      "trace_all_turns": true,
+      "log_to_session": true,
+      "tool_attention": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0118",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "RunnerConfig",
+      "kwargs": {
+        "persist_state": false,
+        "default_max_turns": 6,
+        "state_ttl": 496554,
+        "parallel_tool_calls": false
+      }
+    },
+    "expected": {
+      "default_max_turns": 6,
+      "default_timeout": 300,
+      "persist_state": false,
+      "state_ttl": 496554,
+      "parallel_tool_calls": false,
+      "max_parallel_tools": 5,
+      "tool_timeout": 60,
+      "retry_on_error": true,
+      "max_retries": 3,
+      "circuit_breaker_threshold": 5,
+      "circuit_breaker_cooldown": 60,
+      "trace_enabled": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  },
+  {
+    "id": "agent.config-dicts.0119",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "cls": "RouterConfig",
+      "kwargs": {
+        "routing_strategy": "rule_based",
+        "routing_temperature": null,
+        "tier_classifier": "qwen",
+        "tier_fast_model": "",
+        "system_one_min_confidence": 0.5
+      }
+    },
+    "expected": {
+      "routing_strategy": "rule_based",
+      "routing_model": null,
+      "routing_prompt": null,
+      "routing_temperature": null,
+      "routing_max_tokens": null,
+      "system_one_backend": null,
+      "system_one_min_confidence": 0.5,
+      "tier_classifier": "qwen",
+      "tier_classifier_llm_model": null,
+      "tier_classifier_max_tokens": 128,
+      "tier_classifier_temperature": 0.1,
+      "tier_classifier_heuristic_shortcut": true,
+      "tier_router_api_base": null,
+      "tier_router_api_key": null,
+      "tier_local_router_api_base": null,
+      "tier_local_router_api_key": null,
+      "tier_nano_model": null,
+      "tier_fast_model": "",
+      "tier_balanced_model": null,
+      "tier_specialist_model": null,
+      "tier_frontier_model": null,
+      "tier_light_model": null,
+      "tier_heavy_model": null,
+      "tier_force_completion_model": null,
+      "tier_light_temperature": 0.5,
+      "tier_heavy_temperature": 0.3,
+      "tier_completion_max_tokens": 4096
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "config dataclass to_dict key order and validation messages"
+  }
+]

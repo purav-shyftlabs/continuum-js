@@ -1,0 +1,2204 @@
+[
+  {
+    "id": "eval-scripts.csv.0000",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\"Ml\u4e2d\u0007<\",\"%5$\udbf3\udd76\",\"h2\"\n"
+    },
+    "expected": [],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0001",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\"\ue5e6, \ub5a9\",\"G\",\"B&Z\"\r\n\" sp \",\"'\u4515F\u2f47\ud86a\udf82j\""
+    },
+    "expected": [
+      {
+        "\ue5e6, \ub5a9": " sp ",
+        "G": "'\u4515F\u2f47\ud86a\udf82j",
+        "B&Z": null
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0002",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\"h0\"\r\n\" sp \"\r\n\"say \"\"hi\"\"\"\r\n\"say \"\"hi\"\"\"\r\n\"x\r\ny\"\r\n\"say \"\"hi\"\"\"\r\n"
+    },
+    "expected": [
+      {
+        "h0": " sp "
+      },
+      {
+        "h0": "say \"hi\""
+      },
+      {
+        "h0": "say \"hi\""
+      },
+      {
+        "h0": "x\r\ny"
+      },
+      {
+        "h0": "say \"hi\""
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0003",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "~=\u916a3,h1,S\u2007N\t,\udbfe\uddd3\n sp ,\"a,b\",\"a,b\"\n\"say \"\"hi\"\"\",\ud251\f,\"say \"\"hi\"\"\"\n\"say \"\"hi\"\"\"\n\"a,b\",\"x\r\ny\""
+    },
+    "expected": [
+      {
+        "~=\u916a3": " sp ",
+        "h1": "a,b",
+        "S\u2007N\t": "a,b",
+        "\udbfe\uddd3": null
+      },
+      {
+        "~=\u916a3": "say \"hi\"",
+        "h1": "\ud251\f",
+        "S\u2007N\t": "say \"hi\"",
+        "\udbfe\uddd3": null
+      },
+      {
+        "~=\u916a3": "say \"hi\"",
+        "h1": null,
+        "S\u2007N\t": null,
+        "\udbfe\uddd3": null
+      },
+      {
+        "~=\u916a3": "a,b",
+        "h1": "x\r\ny",
+        "S\u2007N\t": null,
+        "\udbfe\uddd3": null
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0004",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\"\udbff\udfff2\ua1a1\"\r\n\"line1\nline2\"\r\n\"say \"\"hi\"\"\"\r\n\n"
+    },
+    "expected": [
+      {
+        "\udbff\udfff2\ua1a1": "line1\nline2"
+      },
+      {
+        "\udbff\udfff2\ua1a1": "say \"hi\""
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0005",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\"\ua8ab\udbe1\ude82\u0085\""
+    },
+    "expected": [],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0006",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\"0\udbf6\ude28\u13a0\u3560\ucf92\",\"\u69eaw\"\r\n\"line1\nline2\",\"x\r\ny\"\r\n\"\",\"w\uc162\udbfd\udd06\u721c\u00a0\"\r\n\"a,b\",\" sp \"\r\n\n\"say \"\"hi\"\"\"\r\n\"line1\nline2\"\r\n"
+    },
+    "expected": [
+      {
+        "0\udbf6\ude28\u13a0\u3560\ucf92": "line1\nline2",
+        "\u69eaw": "x\r\ny"
+      },
+      {
+        "0\udbf6\ude28\u13a0\u3560\ucf92": "",
+        "\u69eaw": "w\uc162\udbfd\udd06\u721c\u00a0"
+      },
+      {
+        "0\udbf6\ude28\u13a0\u3560\ucf92": "a,b",
+        "\u69eaw": " sp "
+      },
+      {
+        "0\udbf6\ude28\u13a0\u3560\ucf92": "say \"hi\"",
+        "\u69eaw": null
+      },
+      {
+        "0\udbf6\ude28\u13a0\u3560\ucf92": "line1\nline2",
+        "\u69eaw": null
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0007",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\"\udb40\udc01\ud835\udd18\",\"\ua930\r\u8f9a/\",\"h2\"\n\"say \"\"hi\"\"\",\"line1\nline2\",\"a,b\"\n\" sp \",\"\r2\u01c5C$f\",\"\ua294\u8b7fKQ\"\n\"\",\"\",\"\udbfc\uddc4\udb92\udfd8\"\n"
+    },
+    "expected": [
+      {
+        "\udb40\udc01\ud835\udd18": "say \"hi\"",
+        "\ua930\r\u8f9a/": "line1\nline2",
+        "h2": "a,b"
+      },
+      {
+        "\udb40\udc01\ud835\udd18": " sp ",
+        "\ua930\r\u8f9a/": "\r2\u01c5C$f",
+        "h2": "\ua294\u8b7fKQ"
+      },
+      {
+        "\udb40\udc01\ud835\udd18": "",
+        "\ua930\r\u8f9a/": "",
+        "h2": "\udbfc\uddc4\udb92\udfd8"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0008",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\ucd6e+,=,r`\u03c2>\u4b40\r\n\"\"\r\n\ue1bb\u9d45T{,\"x\r\ny\"\r\n\"\"\r\n sp ,\"line1\nline2\", sp \r\n,\"say \"\"hi\"\"\"\r\n"
+    },
+    "expected": [
+      {
+        "\ucd6e+": "",
+        "=": null,
+        "r`\u03c2>\u4b40": null
+      },
+      {
+        "\ucd6e+": "\ue1bb\u9d45T{",
+        "=": "x\r\ny",
+        "r`\u03c2>\u4b40": null
+      },
+      {
+        "\ucd6e+": "",
+        "=": null,
+        "r`\u03c2>\u4b40": null
+      },
+      {
+        "\ucd6e+": " sp ",
+        "=": "line1\nline2",
+        "r`\u03c2>\u4b40": " sp "
+      },
+      {
+        "\ucd6e+": "",
+        "=": "say \"hi\"",
+        "r`\u03c2>\u4b40": null
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0009",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\"h0\"\n\"_\uca55~Rb\udbb2\udf80\"\n\"\ubfd9\u3000v\udbb0\udfcc2\"\n"
+    },
+    "expected": [
+      {
+        "h0": "_\uca55~Rb\udbb2\udf80"
+      },
+      {
+        "h0": "\ubfd9\u3000v\udbb0\udfcc2"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0010",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\"<\udbc5\udfcf.|\",\"\ud83d\udc14\u4e2d\",\"\u2000N\u00a0\",\"co\"\r\n\"\"\r\n\"say \"\"hi\"\"\",\"a,b\"\r\n\"\"\r\n\n\"\u3dd5\u0085\",\"x\r\ny\",\" sp \",\" sp \"\r\n"
+    },
+    "expected": [
+      {
+        "<\udbc5\udfcf.|": "",
+        "\ud83d\udc14\u4e2d": null,
+        "\u2000N\u00a0": null,
+        "co": null
+      },
+      {
+        "<\udbc5\udfcf.|": "say \"hi\"",
+        "\ud83d\udc14\u4e2d": "a,b",
+        "\u2000N\u00a0": null,
+        "co": null
+      },
+      {
+        "<\udbc5\udfcf.|": "",
+        "\ud83d\udc14\u4e2d": null,
+        "\u2000N\u00a0": null,
+        "co": null
+      },
+      {
+        "<\udbc5\udfcf.|": "\u3dd5\u0085",
+        "\ud83d\udc14\u4e2d": "x\r\ny",
+        "\u2000N\u00a0": " sp ",
+        "co": " sp "
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0011",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\"\u000b\"\"\",\"\udbdc\ude52\",\"Q\",\"\u2028\"\r\n\"x\r\ny\",\"\u8254\",\"\"\r\n\" sp \",\"a,b\",\" sp \",\"{\n\ufb01\u382f*\u2002\"\r\n\"a,b\",\" sp \"\r\n\n"
+    },
+    "expected": [
+      {
+        "\u000b\"": "x\r\ny",
+        "\udbdc\ude52": "\u8254",
+        "Q": "",
+        "\u2028": null
+      },
+      {
+        "\u000b\"": " sp ",
+        "\udbdc\ude52": "a,b",
+        "Q": " sp ",
+        "\u2028": "{\n\ufb01\u382f*\u2002"
+      },
+      {
+        "\u000b\"": "a,b",
+        "\udbdc\ude52": " sp ",
+        "Q": null,
+        "\u2028": null
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0012",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "h0,\u3000[\ua3c0m,\udbad\udf1c\u13a0"
+    },
+    "expected": [],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0013",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "S1,h1,\\,\u6a43\u0085\n\"x\r\ny\"\n,\"x\r\ny\"\n\"say \"\"hi\"\"\"\n"
+    },
+    "expected": [
+      {
+        "S1": "x\r\ny",
+        "h1": null,
+        "\\": null,
+        "\u6a43\u0085": null
+      },
+      {
+        "S1": "",
+        "h1": "x\r\ny",
+        "\\": null,
+        "\u6a43\u0085": null
+      },
+      {
+        "S1": "say \"hi\"",
+        "h1": null,
+        "\\": null,
+        "\u6a43\u0085": null
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0014",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "u\ua833$,\u7a75z\ud862\udebb\r\n\"x\r\ny\",\"x\r\ny\"\r\n,[\u20008\u00e9\r\n\"say \"\"hi\"\"\""
+    },
+    "expected": [
+      {
+        "u\ua833$": "x\r\ny",
+        "\u7a75z\ud862\udebb": "x\r\ny"
+      },
+      {
+        "u\ua833$": "",
+        "\u7a75z\ud862\udebb": "[\u20008\u00e9"
+      },
+      {
+        "u\ua833$": "say \"hi\"",
+        "\u7a75z\ud862\udebb": null
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0015",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\"\u2028\"\r\n\"say \"\"hi\"\"\"\r\n\"x\r\ny\"\r\n\"a,b\"\r\n\"a,b\"\r\n"
+    },
+    "expected": [
+      {
+        "\u2028": "say \"hi\""
+      },
+      {
+        "\u2028": "x\r\ny"
+      },
+      {
+        "\u2028": "a,b"
+      },
+      {
+        "\u2028": "a,b"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0016",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\"\u001c\r\",\u202fQDnk,0\u007f\ud83d\ude00\u80ea\ud801\udc00\r\n\"say \"\"hi\"\"\"\r\n\"say \"\"hi\"\"\"\r\nF\u01c5\r\n"
+    },
+    "expected": [
+      {
+        "\u001c\r": "say \"hi\"",
+        "\u202fQDnk": null,
+        "0\u007f\ud83d\ude00\u80ea\ud801\udc00": null
+      },
+      {
+        "\u001c\r": "say \"hi\"",
+        "\u202fQDnk": null,
+        "0\u007f\ud83d\ude00\u80ea\ud801\udc00": null
+      },
+      {
+        "\u001c\r": "F\u01c5",
+        "\u202fQDnk": null,
+        "0\u007f\ud83d\ude00\u80ea\ud801\udc00": null
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0017",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\\\u6cd5\u001b\u2004M\r\n\"x\r\ny\"\r\n\"say \"\"hi\"\"\"\r\n\n"
+    },
+    "expected": [
+      {
+        "\\\u6cd5\u001b\u2004M": "x\r\ny"
+      },
+      {
+        "\\\u6cd5\u001b\u2004M": "say \"hi\""
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0018",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\"K\u0085\u202f\",\"\ua1e2\",\"\u1680$\udbad\udc33\",\"\udb88\udd88\u0335\u00e9\"\r\n"
+    },
+    "expected": [],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0019",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\"\uc816\u4e20\u03c2\udbee\udf96\"\r\n\"x\r\ny\"\r\n\"line1\nline2\"\r\n\"line1\nline2\"\r\n\n\" sp \"\r\n"
+    },
+    "expected": [
+      {
+        "\uc816\u4e20\u03c2\udbee\udf96": "x\r\ny"
+      },
+      {
+        "\uc816\u4e20\u03c2\udbee\udf96": "line1\nline2"
+      },
+      {
+        "\uc816\u4e20\u03c2\udbee\udf96": "line1\nline2"
+      },
+      {
+        "\uc816\u4e20\u03c2\udbee\udf96": " sp "
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0020",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\"h0\",\"}M\u587c\u2bf8\"\r\n\"line1\nline2\"\r\n\"line1\nline2\",\" sp \"\r\n\"x\r\ny\",\"\"\r\n"
+    },
+    "expected": [
+      {
+        "h0": "line1\nline2",
+        "}M\u587c\u2bf8": null
+      },
+      {
+        "h0": "line1\nline2",
+        "}M\u587c\u2bf8": " sp "
+      },
+      {
+        "h0": "x\r\ny",
+        "}M\u587c\u2bf8": ""
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0021",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\"}\u7eb5w\udbdd\ude68\udbcd\udd07\",\"h1\"\r\n\"2\ud801\udc00\",\"\udbab\udfbc\"\r\n\"say \"\"hi\"\"\",\"\udb97\uddba\ufb01\u3a51\u00e9\"\r\n\n\"say \"\"hi\"\"\",\"x\r\ny\"\r\n\"say \"\"hi\"\"\"\r\n\"a,b\""
+    },
+    "expected": [
+      {
+        "}\u7eb5w\udbdd\ude68\udbcd\udd07": "2\ud801\udc00",
+        "h1": "\udbab\udfbc"
+      },
+      {
+        "}\u7eb5w\udbdd\ude68\udbcd\udd07": "say \"hi\"",
+        "h1": "\udb97\uddba\ufb01\u3a51\u00e9"
+      },
+      {
+        "}\u7eb5w\udbdd\ude68\udbcd\udd07": "say \"hi\"",
+        "h1": "x\r\ny"
+      },
+      {
+        "}\u7eb5w\udbdd\ude68\udbcd\udd07": "say \"hi\"",
+        "h1": null
+      },
+      {
+        "}\u7eb5w\udbdd\ude68\udbcd\udd07": "a,b",
+        "h1": null
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0022",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\"\u0378\ud83d\ude00z \u03a3\"\n\" sp \"\n\n\"x\r\ny\"\n\"line1\nline2\""
+    },
+    "expected": [
+      {
+        "\u0378\ud83d\ude00z \u03a3": " sp "
+      },
+      {
+        "\u0378\ud83d\ude00z \u03a3": "x\r\ny"
+      },
+      {
+        "\u0378\ud83d\ude00z \u03a3": "line1\nline2"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0023",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\"\u3140\"\"\u13a0\u6297\"\n\"say \"\"hi\"\"\"\n\"a,b\"\n\"x\r\ny\"\n"
+    },
+    "expected": [
+      {
+        "\u3140\"\u13a0\u6297": "say \"hi\""
+      },
+      {
+        "\u3140\"\u13a0\u6297": "a,b"
+      },
+      {
+        "\u3140\"\u13a0\u6297": "x\r\ny"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0024",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\"\u2003\u665f\u3f12\",\"\r\",\"\u5b7f)\u9994\u001c\"\n\"say \"\"hi\"\"\"\n\"\"\n\"x\r\ny\"\n"
+    },
+    "expected": [
+      {
+        "\u2003\u665f\u3f12": "say \"hi\"",
+        "\r": null,
+        "\u5b7f)\u9994\u001c": null
+      },
+      {
+        "\u2003\u665f\u3f12": "",
+        "\r": null,
+        "\u5b7f)\u9994\u001c": null
+      },
+      {
+        "\u2003\u665f\u3f12": "x\r\ny",
+        "\r": null,
+        "\u5b7f)\u9994\u001c": null
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0025",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\ud835\udd18\udb9c\ude21l!\r\n\"x\r\ny\""
+    },
+    "expected": [
+      {
+        "\ud835\udd18\udb9c\ude21l!": "x\r\ny"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0026",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "J\r\n\"a,b\"\r\n\n\"\"\r\n"
+    },
+    "expected": [
+      {
+        "J": "a,b"
+      },
+      {
+        "J": ""
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0027",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\" \ud83d\ude00\u5ed5\"\r\n\"say \"\"hi\"\"\"\r\n\n\"\u41df\u3000\ud801\udc00~~\ud86b\udc3e\"\r\n"
+    },
+    "expected": [
+      {
+        " \ud83d\ude00\u5ed5": "say \"hi\""
+      },
+      {
+        " \ud83d\ude00\u5ed5": "\u41df\u3000\ud801\udc00~~\ud86b\udc3e"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0028",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\"h0\"\n\"a,b\"\n"
+    },
+    "expected": [
+      {
+        "h0": "a,b"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0029",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\"\u4e2d\"\n\"a,b\"\n\"x\r\ny\"\n\"line1\nline2\"\n\"say \"\"hi\"\"\"\n"
+    },
+    "expected": [
+      {
+        "\u4e2d": "a,b"
+      },
+      {
+        "\u4e2d": "x\r\ny"
+      },
+      {
+        "\u4e2d": "line1\nline2"
+      },
+      {
+        "\u4e2d": "say \"hi\""
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0030",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "h0\r\n\"\"\r\n\"\"\r\n\n\"a,b\""
+    },
+    "expected": [
+      {
+        "h0": ""
+      },
+      {
+        "h0": ""
+      },
+      {
+        "h0": "a,b"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0031",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\"\ufb017\udbe5\udf03\u04fb\",\"\udb40\udc01I(\u6e16\u001f\"\n\" sp \",\"\""
+    },
+    "expected": [
+      {
+        "\ufb017\udbe5\udf03\u04fb": " sp ",
+        "\udb40\udc01I(\u6e16\u001f": ""
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0032",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\"(\u2029\uaae5\u200a\",\"\uf230\u001c\u0000\ube64\",\"\uc690?\",\"\ue735\udbc1\uddd6k\ud801\udc00\""
+    },
+    "expected": [],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0033",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\",\u0000\u0378\",\"\u001c\u54ec\""
+    },
+    "expected": [],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0034",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\"h0\"\n\"\"\n\" sp \"\n\"say \"\"hi\"\"\"\n"
+    },
+    "expected": [
+      {
+        "h0": ""
+      },
+      {
+        "h0": " sp "
+      },
+      {
+        "h0": "say \"hi\""
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0035",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\"8\u0149!\u0378\",\"h1\",\"c\u00ad\u2029\u6423\u00c9\"\r\n"
+    },
+    "expected": [],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0036",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\"h0\"\n\"x\r\ny\"\n\" sp \"\n\"line1\nline2\"\n\"\ubdfe\u1fa4\ud83d\ude00\u03c2K\""
+    },
+    "expected": [
+      {
+        "h0": "x\r\ny"
+      },
+      {
+        "h0": " sp "
+      },
+      {
+        "h0": "line1\nline2"
+      },
+      {
+        "h0": "\ubdfe\u1fa4\ud83d\ude00\u03c2K"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0037",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\"\u00ad\",\"'\uea50r]\u0085\",\"\ud850\uded1\"\r\n\"\f'\\\udb8b\uddfc\u00a0\ud835\udd18\",\"a,b\"\r\n\"\",\"\udbd8\udec1]4\"\r\n"
+    },
+    "expected": [
+      {
+        "\u00ad": "\f'\\\udb8b\uddfc\u00a0\ud835\udd18",
+        "'\uea50r]\u0085": "a,b",
+        "\ud850\uded1": null
+      },
+      {
+        "\u00ad": "",
+        "'\uea50r]\u0085": "\udbd8\udec1]4",
+        "\ud850\uded1": null
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0038",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\"T\u3831\",\"\f\u1e9e\"\r\n\"\",\"say \"\"hi\"\"\""
+    },
+    "expected": [
+      {
+        "T\u3831": "",
+        "\f\u1e9e": "say \"hi\""
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0039",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "HH\u001d`\r\n\"say \"\"hi\"\"\"\r\n\"a,b\""
+    },
+    "expected": [
+      {
+        "HH\u001d`": "say \"hi\""
+      },
+      {
+        "HH\u001d`": "a,b"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0040",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\"E\u2005\ue40e\u000bK\",\"\u3000_\u205f\",\"K\u200b\",\"\u13e6\ud801\udc00\u2831.(\"\r\n\"\",\"\"\r\n\"line1\nline2\",\"x\r\ny\",\"a,b\",\"x\r\ny\"\r\n\" sp \",\"x\r\ny\",\" sp \",\" sp \"\r\n\"\"\r\n\"a,b\",\"say \"\"hi\"\"\"\r\n\n"
+    },
+    "expected": [
+      {
+        "E\u2005\ue40e\u000bK": "",
+        "\u3000_\u205f": "",
+        "K\u200b": null,
+        "\u13e6\ud801\udc00\u2831.(": null
+      },
+      {
+        "E\u2005\ue40e\u000bK": "line1\nline2",
+        "\u3000_\u205f": "x\r\ny",
+        "K\u200b": "a,b",
+        "\u13e6\ud801\udc00\u2831.(": "x\r\ny"
+      },
+      {
+        "E\u2005\ue40e\u000bK": " sp ",
+        "\u3000_\u205f": "x\r\ny",
+        "K\u200b": " sp ",
+        "\u13e6\ud801\udc00\u2831.(": " sp "
+      },
+      {
+        "E\u2005\ue40e\u000bK": "",
+        "\u3000_\u205f": null,
+        "K\u200b": null,
+        "\u13e6\ud801\udc00\u2831.(": null
+      },
+      {
+        "E\u2005\ue40e\u000bK": "a,b",
+        "\u3000_\u205f": "say \"hi\"",
+        "K\u200b": null,
+        "\u13e6\ud801\udc00\u2831.(": null
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0041",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\"dG\u2005\u078e\"\r\n\"say \"\"hi\"\"\"\r\n\"a,b\"\r\n\"x\r\ny\"\r\n"
+    },
+    "expected": [
+      {
+        "dG\u2005\u078e": "say \"hi\""
+      },
+      {
+        "dG\u2005\u078e": "a,b"
+      },
+      {
+        "dG\u2005\u078e": "x\r\ny"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0042",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "y\u0130\\Vp,\udbc2\uddc9,h2\n"
+    },
+    "expected": [],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0043",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\"\u00e9%\ud83d\udfb7\u45fd\u0007\"\r\n\"x\r\ny\"\r\n\"line1\nline2\"\r\n\"9\u0085\u11ac\ud874\udd56f\"\r\n\n"
+    },
+    "expected": [
+      {
+        "\u00e9%\ud83d\udfb7\u45fd\u0007": "x\r\ny"
+      },
+      {
+        "\u00e9%\ud83d\udfb7\u45fd\u0007": "line1\nline2"
+      },
+      {
+        "\u00e9%\ud83d\udfb7\u45fd\u0007": "9\u0085\u11ac\ud874\udd56f"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0044",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\"\u200a\u7093\",\"\u3000\u2008\u200b\uebef\u205f\",\"w\u1a18\u00ad6\"\r\n\"E\u4ceaq\u20293\uffff\",\"line1\nline2\",\"\"\r\n\"\",\"'\u0130\ua32a\",\"line1\nline2\"\r\n"
+    },
+    "expected": [
+      {
+        "\u200a\u7093": "E\u4ceaq\u20293\uffff",
+        "\u3000\u2008\u200b\uebef\u205f": "line1\nline2",
+        "w\u1a18\u00ad6": ""
+      },
+      {
+        "\u200a\u7093": "",
+        "\u3000\u2008\u200b\uebef\u205f": "'\u0130\ua32a",
+        "w\u1a18\u00ad6": "line1\nline2"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0045",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\"h8\u2004n\ufb01\"\n\"\udbab\udea6\u734d\u0149\u7510\"\n\" sp \"\n\"\"\n\"\ud1c4\"\n"
+    },
+    "expected": [
+      {
+        "h8\u2004n\ufb01": "\udbab\udea6\u734d\u0149\u7510"
+      },
+      {
+        "h8\u2004n\ufb01": " sp "
+      },
+      {
+        "h8\u2004n\ufb01": ""
+      },
+      {
+        "h8\u2004n\ufb01": "\ud1c4"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0046",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\"#\",\"p\"\r\n\"\",\"line1\nline2\"\r\n\"a,b\",\"say \"\"hi\"\"\"\r\n\"\ud822\udffd-\u1680\u3c10u\",\"say \"\"hi\"\"\""
+    },
+    "expected": [
+      {
+        "#": "",
+        "p": "line1\nline2"
+      },
+      {
+        "#": "a,b",
+        "p": "say \"hi\""
+      },
+      {
+        "#": "\ud822\udffd-\u1680\u3c10u",
+        "p": "say \"hi\""
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0047",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\"\ufb01\",\"'\udbd7\udc5b\udb40\udc01\ua20d\u00df\",\"h2\"\n\"say \"\"hi\"\"\"\n\"say \"\"hi\"\"\",\"\",\" sp \"\n\n\"a,b\"\n"
+    },
+    "expected": [
+      {
+        "\ufb01": "say \"hi\"",
+        "'\udbd7\udc5b\udb40\udc01\ua20d\u00df": null,
+        "h2": null
+      },
+      {
+        "\ufb01": "say \"hi\"",
+        "'\udbd7\udc5b\udb40\udc01\ua20d\u00df": "",
+        "h2": " sp "
+      },
+      {
+        "\ufb01": "a,b",
+        "'\udbd7\udc5b\udb40\udc01\ua20d\u00df": null,
+        "h2": null
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0048",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "m\u001c\uaca0\u2ebe\u13a0,\u2000`\r\n\udbec\udef3\ub838\u2000\u001e\u3d46\uc3de\r\nlH\udba4\udf97\u3ced,\"line1\nline2\"\r\n\"\ufd07R\"\"\", sp \r\n\n"
+    },
+    "expected": [
+      {
+        "m\u001c\uaca0\u2ebe\u13a0": "\udbec\udef3\ub838\u2000\u001e\u3d46\uc3de",
+        "\u2000`": null
+      },
+      {
+        "m\u001c\uaca0\u2ebe\u13a0": "lH\udba4\udf97\u3ced",
+        "\u2000`": "line1\nline2"
+      },
+      {
+        "m\u001c\uaca0\u2ebe\u13a0": "\ufd07R\"",
+        "\u2000`": " sp "
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0049",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\"\udba1\udd31]\u90d0\ubf19\",\"\uad52\",\"\u2001\u6628\u00ad\uffff\ud82c\udd8e\"\r\n\"\",\" sp \"\r\n\"say \"\"hi\"\"\",\"g\u0515D!\"\r\n\n\"a,b\"\r\n\"line1\nline2\",\"\u2029\u4d86\"\r\n"
+    },
+    "expected": [
+      {
+        "\udba1\udd31]\u90d0\ubf19": "",
+        "\uad52": " sp ",
+        "\u2001\u6628\u00ad\uffff\ud82c\udd8e": null
+      },
+      {
+        "\udba1\udd31]\u90d0\ubf19": "say \"hi\"",
+        "\uad52": "g\u0515D!",
+        "\u2001\u6628\u00ad\uffff\ud82c\udd8e": null
+      },
+      {
+        "\udba1\udd31]\u90d0\ubf19": "a,b",
+        "\uad52": null,
+        "\u2001\u6628\u00ad\uffff\ud82c\udd8e": null
+      },
+      {
+        "\udba1\udd31]\u90d0\ubf19": "line1\nline2",
+        "\uad52": "\u2029\u4d86",
+        "\u2001\u6628\u00ad\uffff\ud82c\udd8e": null
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0050",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\"\u2005\tQ#\",\"\u1a69C\u23a9v\u007f\",\"\u5f00#\",\"x\udb82\udce9\ud872\udc7e\"\r\n\"say \"\"hi\"\"\",\"say \"\"hi\"\"\",\"\",\"a,b\"\r\n\"x\r\ny\",\"\u2029\ud834\udf25\u2000\u8ef6\ud876\udcdd\udbff\udfff\",\" sp \",\"say \"\"hi\"\"\"\r\n\"line1\nline2\",\"\u2007@\ud846\ude67\",\"\",\"x\r\ny\"\r\n\"CV\u05d8%\u2000f\",\"a,b\",\"say \"\"hi\"\"\",\"a,b\"\r\n\"\udbd0\udd27\""
+    },
+    "expected": [
+      {
+        "\u2005\tQ#": "say \"hi\"",
+        "\u1a69C\u23a9v\u007f": "say \"hi\"",
+        "\u5f00#": "",
+        "x\udb82\udce9\ud872\udc7e": "a,b"
+      },
+      {
+        "\u2005\tQ#": "x\r\ny",
+        "\u1a69C\u23a9v\u007f": "\u2029\ud834\udf25\u2000\u8ef6\ud876\udcdd\udbff\udfff",
+        "\u5f00#": " sp ",
+        "x\udb82\udce9\ud872\udc7e": "say \"hi\""
+      },
+      {
+        "\u2005\tQ#": "line1\nline2",
+        "\u1a69C\u23a9v\u007f": "\u2007@\ud846\ude67",
+        "\u5f00#": "",
+        "x\udb82\udce9\ud872\udc7e": "x\r\ny"
+      },
+      {
+        "\u2005\tQ#": "CV\u05d8%\u2000f",
+        "\u1a69C\u23a9v\u007f": "a,b",
+        "\u5f00#": "say \"hi\"",
+        "x\udb82\udce9\ud872\udc7e": "a,b"
+      },
+      {
+        "\u2005\tQ#": "\udbd0\udd27",
+        "\u1a69C\u23a9v\u007f": null,
+        "\u5f00#": null,
+        "x\udb82\udce9\ud872\udc7e": null
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0051",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\"\u3c79\u52c5\",\"\u6888QS\u2004\",\"h2\",\"/\"\n\"line1\nline2\"\n\"line1\nline2\",\"\",\"\"\n\"\",\"a,b\",\"a,b\"\n\"line1\nline2\"\n\"a,b\""
+    },
+    "expected": [
+      {
+        "\u3c79\u52c5": "line1\nline2",
+        "\u6888QS\u2004": null,
+        "h2": null,
+        "/": null
+      },
+      {
+        "\u3c79\u52c5": "line1\nline2",
+        "\u6888QS\u2004": "",
+        "h2": "",
+        "/": null
+      },
+      {
+        "\u3c79\u52c5": "",
+        "\u6888QS\u2004": "a,b",
+        "h2": "a,b",
+        "/": null
+      },
+      {
+        "\u3c79\u52c5": "line1\nline2",
+        "\u6888QS\u2004": null,
+        "h2": null,
+        "/": null
+      },
+      {
+        "\u3c79\u52c5": "a,b",
+        "\u6888QS\u2004": null,
+        "h2": null,
+        "/": null
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0052",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\"\u2004\u000b\uaeb3\",\"h1\"\n\"\"\n\"\",\"line1\nline2\"\n"
+    },
+    "expected": [
+      {
+        "\u2004\u000b\uaeb3": "",
+        "h1": null
+      },
+      {
+        "\u2004\u000b\uaeb3": "",
+        "h1": "line1\nline2"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0053",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\"\ua977\u0149\u3c8c\",\"!,\f\",\"\u2029\u3000\u000b\",\"\u52dc\\\u9ca3:\u2003\"\r\n"
+    },
+    "expected": [],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0054",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "R6\u2029,W\uf63c,$\r\n\"line1\nline2\",\"x\r\ny\", sp "
+    },
+    "expected": [
+      {
+        "R6\u2029": "line1\nline2",
+        "W\uf63c": "x\r\ny",
+        "$": " sp "
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0055",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "Z:,8\ufeff\ud876\udeb9\udbbc\udfe3,\u01c5\u1680\u0085,h3\n\"say \"\"hi\"\"\",\"x\r\ny\",\ud3fey\uffe1:\u2002,\"say \"\"hi\"\"\"\n\"say \"\"hi\"\"\",5\udbab\udfba\u2007\u2009ZP\n sp ,\"x\r\ny\",\"line1\nline2\",\"a,b\"\n\ud87e\udd1b\u3543,\n\"x\r\ny\",\"say \"\"hi\"\"\"\n"
+    },
+    "expected": [
+      {
+        "Z:": "say \"hi\"",
+        "8\ufeff\ud876\udeb9\udbbc\udfe3": "x\r\ny",
+        "\u01c5\u1680\u0085": "\ud3fey\uffe1:\u2002",
+        "h3": "say \"hi\""
+      },
+      {
+        "Z:": "say \"hi\"",
+        "8\ufeff\ud876\udeb9\udbbc\udfe3": "5\udbab\udfba\u2007\u2009ZP",
+        "\u01c5\u1680\u0085": null,
+        "h3": null
+      },
+      {
+        "Z:": " sp ",
+        "8\ufeff\ud876\udeb9\udbbc\udfe3": "x\r\ny",
+        "\u01c5\u1680\u0085": "line1\nline2",
+        "h3": "a,b"
+      },
+      {
+        "Z:": "\ud87e\udd1b\u3543",
+        "8\ufeff\ud876\udeb9\udbbc\udfe3": "",
+        "\u01c5\u1680\u0085": null,
+        "h3": null
+      },
+      {
+        "Z:": "x\r\ny",
+        "8\ufeff\ud876\udeb9\udbbc\udfe3": "say \"hi\"",
+        "\u01c5\u1680\u0085": null,
+        "h3": null
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0056",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": ".\r\n\"a,b\"\r\n\"x\r\ny\"\r\n\"line1\nline2\"\r\n\"x\r\ny\"\r\n\"line1\nline2\"\r\n"
+    },
+    "expected": [
+      {
+        ".": "a,b"
+      },
+      {
+        ".": "x\r\ny"
+      },
+      {
+        ".": "line1\nline2"
+      },
+      {
+        ".": "x\r\ny"
+      },
+      {
+        ".": "line1\nline2"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0057",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\"\u1cb5=/\",\"h1\",\",\"\n\"a,b\"\n\n\" sp \"\n\n\"a,b\",\"say \"\"hi\"\"\"\n\"a,b\",\"\"\n\"z\u2002V\u759e=\",\"line1\nline2\",\"\"\n"
+    },
+    "expected": [
+      {
+        "\u1cb5=/": "a,b",
+        "h1": null,
+        ",": null
+      },
+      {
+        "\u1cb5=/": " sp ",
+        "h1": null,
+        ",": null
+      },
+      {
+        "\u1cb5=/": "a,b",
+        "h1": "say \"hi\"",
+        ",": null
+      },
+      {
+        "\u1cb5=/": "a,b",
+        "h1": "",
+        ",": null
+      },
+      {
+        "\u1cb5=/": "z\u2002V\u759e=",
+        "h1": "line1\nline2",
+        ",": ""
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0058",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\"\uffffMj{t\",\"V\",\"h2\",\"\u35dd\udba1\uddd68w\u3ae2\"\n"
+    },
+    "expected": [],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0059",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "h0,h1,\u8883xA,yO\u205f}5\r\n\"x\r\ny\",\"say \"\"hi\"\"\",, sp \r\n\"a,b\",\"\u0130\u03c2\r\foh\"\r\n\"say \"\"hi\"\"\"\r\n,\"x\r\ny\",\r\n sp ,\uea75 p\ud4aa0\f,\"a,b\"\r\n"
+    },
+    "expected": [
+      {
+        "h0": "x\r\ny",
+        "h1": "say \"hi\"",
+        "\u8883xA": "",
+        "yO\u205f}5": " sp "
+      },
+      {
+        "h0": "a,b",
+        "h1": "\u0130\u03c2\r\foh",
+        "\u8883xA": null,
+        "yO\u205f}5": null
+      },
+      {
+        "h0": "say \"hi\"",
+        "h1": null,
+        "\u8883xA": null,
+        "yO\u205f}5": null
+      },
+      {
+        "h0": "",
+        "h1": "x\r\ny",
+        "\u8883xA": "",
+        "yO\u205f}5": null
+      },
+      {
+        "h0": " sp ",
+        "h1": "\uea75 p\ud4aa0\f",
+        "\u8883xA": "a,b",
+        "yO\u205f}5": null
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0060",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\ud836\udc80%*ze,g,\u01c5\u001b\r\n'&4\u2029\u3000\ua569, sp ,\"a,b\"\r\n"
+    },
+    "expected": [
+      {
+        "\ud836\udc80%*ze": "'&4\u2029\u3000\ua569",
+        "g": " sp ",
+        "\u01c5\u001b": "a,b"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0061",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\"nB}\t\"\n\"x\r\ny\"\n\"say \"\"hi\"\"\"\n\"say \"\"hi\"\"\"\n"
+    },
+    "expected": [
+      {
+        "nB}\t": "x\r\ny"
+      },
+      {
+        "nB}\t": "say \"hi\""
+      },
+      {
+        "nB}\t": "say \"hi\""
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0062",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "-\u97b3\u1f7c,\"\n\u1c9f\",BaY\n\"a,b\",\"a,b\"\n\"line1\nline2\"\ne\n\"say \"\"hi\"\"\"\n\"say \"\"hi\"\"\",\"a,b\"\n"
+    },
+    "expected": [
+      {
+        "-\u97b3\u1f7c": "a,b",
+        "\n\u1c9f": "a,b",
+        "BaY": null
+      },
+      {
+        "-\u97b3\u1f7c": "line1\nline2",
+        "\n\u1c9f": null,
+        "BaY": null
+      },
+      {
+        "-\u97b3\u1f7c": "e",
+        "\n\u1c9f": null,
+        "BaY": null
+      },
+      {
+        "-\u97b3\u1f7c": "say \"hi\"",
+        "\n\u1c9f": null,
+        "BaY": null
+      },
+      {
+        "-\u97b3\u1f7c": "say \"hi\"",
+        "\n\u1c9f": "a,b",
+        "BaY": null
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0063",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\"\udbe2\udfb9\u08f0\",\"\ue44e\",\"\ud801\udc00\",\"\uf618\"\n\"\",\"\"\n\"line1\nline2\"\n\"\",\"x\r\ny\"\n\" sp \",\"\",\"a,b\"\n\"\",\"\",\"x\r\ny\",\"say \"\"hi\"\"\"\n"
+    },
+    "expected": [
+      {
+        "\udbe2\udfb9\u08f0": "",
+        "\ue44e": "",
+        "\ud801\udc00": null,
+        "\uf618": null
+      },
+      {
+        "\udbe2\udfb9\u08f0": "line1\nline2",
+        "\ue44e": null,
+        "\ud801\udc00": null,
+        "\uf618": null
+      },
+      {
+        "\udbe2\udfb9\u08f0": "",
+        "\ue44e": "x\r\ny",
+        "\ud801\udc00": null,
+        "\uf618": null
+      },
+      {
+        "\udbe2\udfb9\u08f0": " sp ",
+        "\ue44e": "",
+        "\ud801\udc00": "a,b",
+        "\uf618": null
+      },
+      {
+        "\udbe2\udfb9\u08f0": "",
+        "\ue44e": "",
+        "\ud801\udc00": "x\r\ny",
+        "\uf618": "say \"hi\""
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0064",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\udbc8\udc7b\u2002\udbc0\udeff,\u2c0b\u0000\r\n\"a,b\",!\r\n"
+    },
+    "expected": [
+      {
+        "\udbc8\udc7b\u2002\udbc0\udeff": "a,b",
+        "\u2c0b\u0000": "!"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0065",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "h0,\"\u001f\"\"\ud848\udca5\",\ud83d\ude00Jxw[,\ud801\udc00\u001b\ue073\r\n\"a,b\"\r\n4\uab70b\u00adq,\"say \"\"hi\"\"\"\r\n"
+    },
+    "expected": [
+      {
+        "h0": "a,b",
+        "\u001f\"\ud848\udca5": null,
+        "\ud83d\ude00Jxw[": null,
+        "\ud801\udc00\u001b\ue073": null
+      },
+      {
+        "h0": "4\uab70b\u00adq",
+        "\u001f\"\ud848\udca5": "say \"hi\"",
+        "\ud83d\ude00Jxw[": null,
+        "\ud801\udc00\u001b\ue073": null
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0066",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\"h0\"\r\n\"line1\nline2\"\r\n\"a,b\"\r\n\"line1\nline2\"\r\n\n"
+    },
+    "expected": [
+      {
+        "h0": "line1\nline2"
+      },
+      {
+        "h0": "a,b"
+      },
+      {
+        "h0": "line1\nline2"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0067",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\"\u94d9)\udbf8\udcc7^\"\n"
+    },
+    "expected": [],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0068",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\"h0\",\"~\u00a0O\"\r\n\"a,b\",\"line1\nline2\"\r\n\n"
+    },
+    "expected": [
+      {
+        "h0": "a,b",
+        "~\u00a0O": "line1\nline2"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0069",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\"%\",\"\udb88\ude6d\u42a5\u0589\u4109,\",\"v\",\"\uff1e\u01c5\uf200\"\r\n\"a,b\"\r\n\" sp \",\"line1\nline2\",\"\",\"\u03a3\u01c5U,\u202f\"\r\n\" sp \",\"$\u7f25\u1c08\",\"\",\" sp \"\r\n\"]\",\"a,b\"\r\n\"\",\" sp \",\">\ud856\udc1f7]\"\r\n"
+    },
+    "expected": [
+      {
+        "%": "a,b",
+        "\udb88\ude6d\u42a5\u0589\u4109,": null,
+        "v": null,
+        "\uff1e\u01c5\uf200": null
+      },
+      {
+        "%": " sp ",
+        "\udb88\ude6d\u42a5\u0589\u4109,": "line1\nline2",
+        "v": "",
+        "\uff1e\u01c5\uf200": "\u03a3\u01c5U,\u202f"
+      },
+      {
+        "%": " sp ",
+        "\udb88\ude6d\u42a5\u0589\u4109,": "$\u7f25\u1c08",
+        "v": "",
+        "\uff1e\u01c5\uf200": " sp "
+      },
+      {
+        "%": "]",
+        "\udb88\ude6d\u42a5\u0589\u4109,": "a,b",
+        "v": null,
+        "\uff1e\u01c5\uf200": null
+      },
+      {
+        "%": "",
+        "\udb88\ude6d\u42a5\u0589\u4109,": " sp ",
+        "v": ">\ud856\udc1f7]",
+        "\uff1e\u01c5\uf200": null
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0070",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "h0,\ua863\ue8fd\u829f\u4e2d,h2,(\r\n"
+    },
+    "expected": [],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0071",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\"h0\",\"d\"\n\"line1\nline2\",\"say \"\"hi\"\"\"\n\"\u0378/\u1ac6W\u0130\"\n\"say \"\"hi\"\"\",\"line1\nline2\"\n\"line1\nline2\",\"\ud2c5\ud883\udc0b\u0130\ud835\udd18\u5e2c\"\n\"a,b\",\"a,b\""
+    },
+    "expected": [
+      {
+        "h0": "line1\nline2",
+        "d": "say \"hi\""
+      },
+      {
+        "h0": "\u0378/\u1ac6W\u0130",
+        "d": null
+      },
+      {
+        "h0": "say \"hi\"",
+        "d": "line1\nline2"
+      },
+      {
+        "h0": "line1\nline2",
+        "d": "\ud2c5\ud883\udc0b\u0130\ud835\udd18\u5e2c"
+      },
+      {
+        "h0": "a,b",
+        "d": "a,b"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0072",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "h0\n\u007f\u0f16\uf6d9\u4478\n\"x\r\ny\"\n\"x\r\ny\"\n\"line1\nline2\"\n\"a,b\""
+    },
+    "expected": [
+      {
+        "h0": "\u007f\u0f16\uf6d9\u4478"
+      },
+      {
+        "h0": "x\r\ny"
+      },
+      {
+        "h0": "x\r\ny"
+      },
+      {
+        "h0": "line1\nline2"
+      },
+      {
+        "h0": "a,b"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0073",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\"@\",\"\u7751\ue954\",\"\u00e9\u202f\udbdd\ude5b\"\n\"a,b\",\"mZ\ub4e4\",\"OdL(\u2028\"\n"
+    },
+    "expected": [
+      {
+        "@": "a,b",
+        "\u7751\ue954": "mZ\ub4e4",
+        "\u00e9\u202f\udbdd\ude5b": "OdL(\u2028"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0074",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\"\u00a0O\u8fd5\udbfc\ude19\u5c05\",\"\uc9bcF\u202f{:\"\n\"a,b\",\"\"\n\n\"line1\nline2\"\n\"a,b\"\n\"\u00df\",\"\u05a5E8\udbe4\udd61s\"\n\"\"\n\n"
+    },
+    "expected": [
+      {
+        "\u00a0O\u8fd5\udbfc\ude19\u5c05": "a,b",
+        "\uc9bcF\u202f{:": ""
+      },
+      {
+        "\u00a0O\u8fd5\udbfc\ude19\u5c05": "line1\nline2",
+        "\uc9bcF\u202f{:": null
+      },
+      {
+        "\u00a0O\u8fd5\udbfc\ude19\u5c05": "a,b",
+        "\uc9bcF\u202f{:": null
+      },
+      {
+        "\u00a0O\u8fd5\udbfc\ude19\u5c05": "\u00df",
+        "\uc9bcF\u202f{:": "\u05a5E8\udbe4\udd61s"
+      },
+      {
+        "\u00a0O\u8fd5\udbfc\ude19\u5c05": "",
+        "\uc9bcF\u202f{:": null
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0075",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\"Kz\",\"\u779cq.\u3000\",\"-\"\n\" sp \"\n\"say \"\"hi\"\"\",\"line1\nline2\",\"x\r\ny\"\n\"say \"\"hi\"\"\""
+    },
+    "expected": [
+      {
+        "Kz": " sp ",
+        "\u779cq.\u3000": null,
+        "-": null
+      },
+      {
+        "Kz": "say \"hi\"",
+        "\u779cq.\u3000": "line1\nline2",
+        "-": "x\r\ny"
+      },
+      {
+        "Kz": "say \"hi\"",
+        "\u779cq.\u3000": null,
+        "-": null
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0076",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\"\u0378\",\"h1\"\r\n\"\"\r\n"
+    },
+    "expected": [
+      {
+        "\u0378": "",
+        "h1": null
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0077",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\"h0\",\"I\ue000\"\n\"a,b\",\" sp \""
+    },
+    "expected": [
+      {
+        "h0": "a,b",
+        "I\ue000": " sp "
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0078",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\"h0\",\"hQ\udb8e\udec8\u2003\",\"5\uf151\ud835\udd18\",\"\uf302\uc4a5\u9050\udbcd\udc6d\u0771\"\n\"\ud865\udf84\ud863\udeee\u2000.\u200a\ud845\udc5e\"\n\"a,b\",\"x\r\ny\",\"x\r\ny\",\"say \"\"hi\"\"\"\n\" sp \",\"line1\nline2\",\"\ud81c\udca8\u5b79\u6b50Eq\"\n\"line1\nline2\",\"\uab24\u2e82(\u001e\",\"a,b\",\"a,b\"\n"
+    },
+    "expected": [
+      {
+        "h0": "\ud865\udf84\ud863\udeee\u2000.\u200a\ud845\udc5e",
+        "hQ\udb8e\udec8\u2003": null,
+        "5\uf151\ud835\udd18": null,
+        "\uf302\uc4a5\u9050\udbcd\udc6d\u0771": null
+      },
+      {
+        "h0": "a,b",
+        "hQ\udb8e\udec8\u2003": "x\r\ny",
+        "5\uf151\ud835\udd18": "x\r\ny",
+        "\uf302\uc4a5\u9050\udbcd\udc6d\u0771": "say \"hi\""
+      },
+      {
+        "h0": " sp ",
+        "hQ\udb8e\udec8\u2003": "line1\nline2",
+        "5\uf151\ud835\udd18": "\ud81c\udca8\u5b79\u6b50Eq",
+        "\uf302\uc4a5\u9050\udbcd\udc6d\u0771": null
+      },
+      {
+        "h0": "line1\nline2",
+        "hQ\udb8e\udec8\u2003": "\uab24\u2e82(\u001e",
+        "5\uf151\ud835\udd18": "a,b",
+        "\uf302\uc4a5\u9050\udbcd\udc6d\u0771": "a,b"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "eval-scripts.csv.0079",
+    "area": "eval-scripts",
+    "kind": "decode",
+    "compare": "json",
+    "input": {
+      "text": "\"r\uffff\"\n\"w\"\n\"say \"\"hi\"\"\"\n\"\u2654\u001by\ufeff\"\n\"x\r\ny\"\n\"line1\nline2\"\n"
+    },
+    "expected": [
+      {
+        "r\uffff": "w"
+      },
+      {
+        "r\uffff": "say \"hi\""
+      },
+      {
+        "r\uffff": "\u2654\u001by\ufeff"
+      },
+      {
+        "r\uffff": "x\r\ny"
+      },
+      {
+        "r\uffff": "line1\nline2"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  }
+]

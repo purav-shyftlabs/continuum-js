@@ -1,0 +1,171 @@
+{
+  "schema": "continuum-cassette/1",
+  "recorded_with": {
+    "sdk": "python",
+    "version": "2.1.0",
+    "at": "2026-12-10T07:27:50.200841+00:00",
+    "synthetic": true,
+    "note": "synthetic, re-record in nightly"
+  },
+  "interactions": [
+    {
+      "provider": "anthropic",
+      "request": {
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "max_tokens": 64,
+          "messages": [
+            {
+              "role": "user",
+              "content": "日本語で"
+            }
+          ],
+          "model": "claude-sonnet-4-5",
+          "tools": [
+            {
+              "name": "tool_lookup_0",
+              "description": "🙂",
+              "input_schema": {
+                "type": "object",
+                "properties": {
+                  "p0": {
+                    "type": "boolean"
+                  },
+                  "p1": {
+                    "type": "integer"
+                  },
+                  "p2": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            {
+              "name": "tool_lookup_1",
+              "description": "What is 2+2?",
+              "input_schema": {
+                "type": "object",
+                "properties": {
+                  "p0": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          ],
+          "tool_choice": {
+            "type": "tool",
+            "name": "tool_lookup_0"
+          },
+          "stream": true
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream"
+        },
+        "body": null,
+        "sse": [
+          "event: message_start\ndata: {\"type\": \"message_start\", \"message\": {\"id\": \"msg_05f722e1a69ce477\", \"type\": \"message\", \"role\": \"assistant\", \"model\": \"claude-sonnet-4-5\", \"content\": [], \"stop_reason\": null, \"stop_sequence\": null, \"usage\": {\"input_tokens\": 35, \"output_tokens\": 1}}}",
+          "event: content_block_start\ndata: {\"type\": \"content_block_start\", \"index\": 0, \"content_block\": {\"type\": \"tool_use\", \"id\": \"toolu_7d67f0a2e63f8380\", \"name\": \"tool_lookup_0\", \"input\": {}}}",
+          "event: content_block_delta\ndata: {\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"input_json_delta\", \"partial_json\": \"{\\\"p0\\\": true, \\\"p1\\\": 390, \\\"p2\\\": \\\"gamma caf\\\\u00e9 \\\\u65e5\\\\u672c done ok beta\\\"}\"}}",
+          "event: content_block_stop\ndata: {\"type\": \"content_block_stop\", \"index\": 0}",
+          "event: message_delta\ndata: {\"type\": \"message_delta\", \"delta\": {\"stop_reason\": \"tool_use\", \"stop_sequence\": null}, \"usage\": {\"output_tokens\": 140}}",
+          "event: message_stop\ndata: {\"type\": \"message_stop\"}"
+        ]
+      }
+    }
+  ],
+  "call": {
+    "provider": "anthropic",
+    "provider_options": {},
+    "kind": "astream",
+    "messages": [
+      {
+        "role": "user",
+        "content": "日本語で"
+      }
+    ],
+    "config": {
+      "model": "claude-sonnet-4-5",
+      "temperature": null,
+      "max_tokens": 64
+    },
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "tool_lookup_0",
+          "description": "🙂",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "p0": {
+                "type": "boolean"
+              },
+              "p1": {
+                "type": "integer"
+              },
+              "p2": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "tool_lookup_1",
+          "description": "What is 2+2?",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "p0": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "tool_choice": {
+      "type": "function",
+      "function": {
+        "name": "tool_lookup_0"
+      }
+    },
+    "expected": [
+      {
+        "id": null,
+        "model": "claude-sonnet-4-5",
+        "content": null,
+        "role": null,
+        "tool_calls": [
+          {
+            "id": "toolu_7d67f0a2e63f8380",
+            "type": "function",
+            "function": {
+              "name": "tool_lookup_0",
+              "arguments": "{\"p0\": true, \"p1\": 390, \"p2\": \"gamma caf\\u00e9 \\u65e5\\u672c done ok beta\"}"
+            }
+          }
+        ],
+        "finish_reason": "tool_calls",
+        "is_finished": true
+      }
+    ]
+  }
+}

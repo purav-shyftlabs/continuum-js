@@ -1,0 +1,93 @@
+# Python test nodes without a 1:1 TS test (spec 08 §3.4).
+# node: Python node id, or a glob where "*" matches any text (including "::" and "/") and "?" one character;
+#       "[" and "]" are literal, as in pytest parametrised ids.
+# kind: dropped | merged | rewritten | py-only | pending. into: TS node id (optional). owner: plan WP.
+# A ported node (a TS test with the same id) needs no entry. A non-pending entry wins over a pending one.
+# Remove a file's pending entry when its owner WP lands: `pnpm parity:check` fails on a pending entry
+# whose WP is "done" in wp-status.yaml.
+# No seed for "fakeredis internals": the two fakeredis users in test_session_identity.py are functional
+# tests (fakeredis is only the backing store) and port with ioredis-mock.
+- node: "tests/integration/test_llm/conftest.py::*"
+  kind: py-only
+  reason: "Orphan fixtures test_model, test_max_tokens, llm_client, llm_client_with_langfuse: no module uses them (spec 08 §2)."
+  owner: 03-WP7
+- node: "tests/unit/memory/test_intelligence_contract.py::TestSignatureCompatibility::*"
+  kind: py-only
+  reason: "inspect.signature comparison; TS structural typing checks the signature at compile time."
+  owner: 05-WP5
+- node: "tests/unit/memory/test_pre_store_filter_plumbing.py::TestTheClientPassesItThrough::test_the_real_provider_declares_the_parameter"
+  kind: py-only
+  reason: "inspect.signature on Mem0Provider.add; the TS compiler checks the parameter."
+  owner: 05-WP4
+- node: "tests/unit/tools/test_tool_trust_enforcement.py::TestLocalFunctionToolsAreOutsideTheTrustLayer::test_it_takes_no_trust_config"
+  kind: py-only
+  reason: "inspect.signature on MCPServerFunction.__init__; the TS constructor type has no trust option."
+  owner: 04-WP2
+- node: "marker:slow"
+  kind: dropped
+  reason: "pytest marker, not a test."
+  owner: 08-WP3
+- node: "marker:live_mcp"
+  kind: dropped
+  reason: "pytest marker, not a test."
+  owner: 08-WP3
+# pending: one entry per Python test file, owner from the spec work-package tables.
+- node: "playground/data-label-clinic/test_server_trust.py::*"
+  kind: pending
+  reason: not ported yet
+  owner: 08-WP8
+- node: "playground/data-label-clinic/test_system_one_approval.py::*"
+  kind: pending
+  reason: not ported yet
+  owner: 08-WP8
+- node: "playground/gateway-local-shop/test_agent_logging.py::*"
+  kind: pending
+  reason: not ported yet
+  owner: 08-WP8
+- node: "playground/gateway-local-shop/test_memory_list.py::*"
+  kind: pending
+  reason: not ported yet
+  owner: 08-WP8
+- node: "playground/gateway-multi-agent-shop/test_workflows.py::*"
+  kind: pending
+  reason: not ported yet
+  owner: 08-WP8
+- node: "tests/integration/test_system_one_live.py::TestLayaLive::*"
+  kind: dropped
+  reason: "out of scope by owner decision (2026-12-10)"
+  owner: 07-WP3
+- node: "tests/integration/test_system_one_live.py::TestLayaMLXLive::*"
+  kind: dropped
+  reason: "out of scope by owner decision (2026-12-10)"
+  owner: 07-WP3
+- node: "tests/unit/llm/test_headroom_local_client.py::*"
+  kind: dropped
+  reason: "In-process headroom-ai library contract (stubbed sys.modules, Kompress prewarm); the library has no JS port, LocalHeadroomClient always throws (spec 03 section 4.7). The missing-library and factory cases are ported."
+  owner: 03-WP6
+- node: "tests/unit/memory/test_memory_sync_policy_context.py::test_memory_client_submits_nothing_without_the_context"
+  kind: py-only
+  reason: "AST scan for ThreadPoolExecutor.submit without copy_context; TS has no *_sync thread hand-off (spec 05 §4.1), the other nodes are rewritten as async-ambient-policy tests."
+  owner: 05-WP3
+- node: "tests/unit/system_one/test_laya_backend.py::*"
+  kind: dropped
+  reason: "out of scope by owner decision (2026-12-10)"
+  owner: 07-WP3
+- node: "tests/unit/test_background_task_registry.py::TestSpawn::test_spawn_without_running_loop_returns_none"
+  kind: dropped
+  reason: "N/A: JS always has an event loop, so spawn never returns null (spec 06 §4.6)."
+  into: "packages/core/test/unit/background-tasks.test.ts > TestSpawn > spawn never returns null (JS analogue of test_spawn_without_running_loop_returns_none)"
+  owner: 06-WP1
+- node: "tests/unit/test_connector_vector_store.py::TestMilvusTokenSurvivesMem0Revalidation::*"
+  kind: rewritten
+  into: "packages/connectors/test/unit/connector-vector-store.test.ts > TestMem0Block > test_milvus_block"
+  reason: "Round-trips the block through mem0's pydantic MilvusDBConfig (Python only); TS asserts the token is always a string in the block, which is what that round trip needs."
+  owner: 04-WP6
+- node: "tests/unit/test_local_shop_resources.py::*"
+  kind: pending
+  reason: "Imports the gateway-local-shop playground app (server.py, agent.py); ports with the TS playground."
+  owner: 08-WP8a
+# it.todo tests left by 03-WP1 in packages/core/test/unit/user-id-prompt-injection.test.ts.
+- node: "tests/unit/test_user_id_prompt_injection.py::TestLocalShopIsNotVulnerable::test_local_shop_instructions_do_not_contain_user_id_slot"
+  kind: pending
+  reason: "Reads the gateway-local-shop config.py system_instructions; needs the TS playground app (it.todo until then)."
+  owner: 08-WP8a

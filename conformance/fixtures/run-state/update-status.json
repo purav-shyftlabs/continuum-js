@@ -1,0 +1,2837 @@
+[
+  {
+    "id": "run-state.update-status.0000",
+    "area": "run-state",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "stored": {},
+      "run_id": "run_35f8f65d6c6a5a4f",
+      "status": "handoff_pending",
+      "error": "",
+      "ttl": 887998
+    },
+    "expected": {
+      "commands": [
+        [
+          "get",
+          "orchestrator:run_state:run_35f8f65d6c6a5a4f"
+        ]
+      ],
+      "returned": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "run-state.update-status.0001",
+    "area": "run-state",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "stored": {},
+      "run_id": "run_0a15c6d8aefa3168",
+      "status": "failed",
+      "error": "y\u00e9\u202f\ud835\udceb\udbe4\udcd2\u200a\ua969",
+      "ttl": 86400
+    },
+    "expected": {
+      "commands": [
+        [
+          "get",
+          "orchestrator:run_state:run_0a15c6d8aefa3168"
+        ]
+      ],
+      "returned": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "run-state.update-status.0002",
+    "area": "run-state",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "stored": {
+        "orchestrator:run_state:run_3652ec94388aa205": "{\"run_id\": \"run_3652ec94388aa205\", \"session_id\": null, \"user_id\": \"\", \"current_agent\": \"triage\", \"agent_stack\": [], \"entry_agent\": \"refund-officer\", \"messages\": [{\"role\": \"user\", \"content\": \"\\u001b\\ub3e7\"}, {\"role\": \"system\", \"content\": \"\\udb40\\udc01e\\u1680\"}], \"pending_tool_calls\": [{\"id\": \"\\u2028\\u1f75\\u3000\\u6199\\u03c2\"}], \"handoff_chain\": [], \"current_handoff\": null, \"status\": \"running\", \"turn_count\": 14, \"max_turns\": 25, \"metadata\": {\"\\u2029\\uc0efUm\": [[\"\\u7992\\u202f\\u000b\\u2007\\uabb7\\u001c\\ufeff\\u4089TT\\udbf7\\udceb\"]], \"~DB\": [{}, [\"\\ud863\\udc5c\\u2029\\u200aK\\udbe1\\udd92\\u200b\\u92b0\\u741f\"]]}, \"trace_id\": \"7f9a6d7efdb21a77b1ecd3116dcf7117\", \"parent_span_id\": \"\\udbb7\\udcda\\u1e9e\\u214c\\uab70\\u007fpF\\u3eef\", \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 704560, \"completion_tokens\": 864866, \"total_tokens\": 775890, \"model_usage\": {}}}"
+      },
+      "run_id": "run_3652ec94388aa205",
+      "status": "failed",
+      "error": "",
+      "ttl": 86400
+    },
+    "expected": {
+      "commands": [
+        [
+          "get",
+          "orchestrator:run_state:run_3652ec94388aa205"
+        ],
+        [
+          "setex",
+          "orchestrator:run_state:run_3652ec94388aa205",
+          86400,
+          "{\"run_id\": \"run_3652ec94388aa205\", \"session_id\": null, \"user_id\": \"\", \"current_agent\": \"triage\", \"agent_stack\": [], \"entry_agent\": \"refund-officer\", \"messages\": [{\"role\": \"user\", \"content\": \"\\u001b\\ub3e7\"}, {\"role\": \"system\", \"content\": \"\\udb40\\udc01e\\u1680\"}], \"pending_tool_calls\": [{\"id\": \"\\u2028\\u1f75\\u3000\\u6199\\u03c2\"}], \"handoff_chain\": [], \"current_handoff\": null, \"status\": \"failed\", \"turn_count\": 14, \"max_turns\": 25, \"metadata\": {\"\\u2029\\uc0efUm\": [[\"\\u7992\\u202f\\u000b\\u2007\\uabb7\\u001c\\ufeff\\u4089TT\\udbf7\\udceb\"]], \"~DB\": [{}, [\"\\ud863\\udc5c\\u2029\\u200aK\\udbe1\\udd92\\u200b\\u92b0\\u741f\"]]}, \"trace_id\": \"7f9a6d7efdb21a77b1ecd3116dcf7117\", \"parent_span_id\": \"\\udbb7\\udcda\\u1e9e\\u214c\\uab70\\u007fpF\\u3eef\", \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 704560, \"completion_tokens\": 864866, \"total_tokens\": 775890, \"model_usage\": {}}}"
+        ]
+      ],
+      "returned": {
+        "run_id": "run_3652ec94388aa205",
+        "session_id": null,
+        "user_id": "",
+        "current_agent": "triage",
+        "agent_stack": [],
+        "entry_agent": "refund-officer",
+        "messages": [
+          {
+            "role": "user",
+            "content": "\u001b\ub3e7"
+          },
+          {
+            "role": "system",
+            "content": "\udb40\udc01e\u1680"
+          }
+        ],
+        "pending_tool_calls": [
+          {
+            "id": "\u2028\u1f75\u3000\u6199\u03c2"
+          }
+        ],
+        "handoff_chain": [],
+        "current_handoff": null,
+        "status": "failed",
+        "turn_count": 14,
+        "max_turns": 25,
+        "metadata": {
+          "\u2029\uc0efUm": [
+            [
+              "\u7992\u202f\u000b\u2007\uabb7\u001c\ufeff\u4089TT\udbf7\udceb"
+            ]
+          ],
+          "~DB": [
+            {},
+            [
+              "\ud863\udc5c\u2029\u200aK\udbe1\udd92\u200b\u92b0\u741f"
+            ]
+          ]
+        },
+        "trace_id": "7f9a6d7efdb21a77b1ecd3116dcf7117",
+        "parent_span_id": "\udbb7\udcda\u1e9e\u214c\uab70\u007fpF\u3eef",
+        "created_at": "2024-05-06T07:08:09.123456+00:00",
+        "updated_at": "2024-05-06T07:08:10+00:00",
+        "usage": {
+          "prompt_tokens": 704560,
+          "completion_tokens": 864866,
+          "total_tokens": 775890,
+          "model_usage": {}
+        }
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "run-state.update-status.0003",
+    "area": "run-state",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "stored": {
+        "orchestrator:run_state:run_609eaa41f007bfae": "{\"run_id\": \"run_609eaa41f007bfae\", \"session_id\": \"\\u00dfc\\u5881\\ubbe0G\\ud835\\udf23\\u205f+\\ud844\\udefbZ\\u44bf\\ud886\\udcc0\", \"user_id\": \"\", \"current_agent\": \"triage\", \"agent_stack\": [\"triage\"], \"entry_agent\": \"agent \\u00fc\", \"messages\": [{\"role\": \"user\", \"content\": \"\"}, {\"role\": \"system\", \"content\": [2.7451732052870795e-05]}, {\"role\": \"tool\", \"content\": \"\\u00a0\\ud843\\udda0|\\u2028\\ud803\\udd09d\\uc79e\\n/\\udb94\\udc8aKG\"}], \"pending_tool_calls\": [{\"id\": \"GZ\\u001d\\u0d3d\\u1693\"}, {\"id\": \"GZ\\u001d\\u0d3d\\u1693\"}], \"handoff_chain\": [], \"current_handoff\": null, \"status\": \"running\", \"turn_count\": 17, \"max_turns\": 90, \"metadata\": {\".\\ud4b8\\u7d0c\\u00c5\\u0007\": 234, \"\\u202fV\\udbc2\\udfa6\": [], \"\": -435.3341128213433}, \"trace_id\": \"a0047fca9846ac0f9f9d821c6d4ebeed\", \"parent_span_id\": \"/\\u2028\\u000b<j\\r\\uab70%\", \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 703942, \"completion_tokens\": 971712, \"total_tokens\": 584069, \"model_usage\": {\"KI0\\ud85f\\ude09\": {\"prompt_tokens\": 511302, \"completion_tokens\": 780022, \"total_tokens\": 777402}, \"\\u202fG\\udbdb\\udee3\\u1680-\\u212c\": {\"prompt_tokens\": 830342, \"completion_tokens\": 82387, \"total_tokens\": 491365}}}}"
+      },
+      "run_id": "run_609eaa41f007bfae",
+      "status": "handoff_pending",
+      "error": null,
+      "ttl": 86400
+    },
+    "expected": {
+      "commands": [
+        [
+          "get",
+          "orchestrator:run_state:run_609eaa41f007bfae"
+        ],
+        [
+          "setex",
+          "orchestrator:run_state:run_609eaa41f007bfae",
+          86400,
+          "{\"run_id\": \"run_609eaa41f007bfae\", \"session_id\": \"\\u00dfc\\u5881\\ubbe0G\\ud835\\udf23\\u205f+\\ud844\\udefbZ\\u44bf\\ud886\\udcc0\", \"user_id\": \"\", \"current_agent\": \"triage\", \"agent_stack\": [\"triage\"], \"entry_agent\": \"agent \\u00fc\", \"messages\": [{\"role\": \"user\", \"content\": \"\"}, {\"role\": \"system\", \"content\": [2.7451732052870795e-05]}, {\"role\": \"tool\", \"content\": \"\\u00a0\\ud843\\udda0|\\u2028\\ud803\\udd09d\\uc79e\\n/\\udb94\\udc8aKG\"}], \"pending_tool_calls\": [{\"id\": \"GZ\\u001d\\u0d3d\\u1693\"}, {\"id\": \"GZ\\u001d\\u0d3d\\u1693\"}], \"handoff_chain\": [], \"current_handoff\": null, \"status\": \"handoff_pending\", \"turn_count\": 17, \"max_turns\": 90, \"metadata\": {\".\\ud4b8\\u7d0c\\u00c5\\u0007\": 234, \"\\u202fV\\udbc2\\udfa6\": [], \"\": -435.3341128213433}, \"trace_id\": \"a0047fca9846ac0f9f9d821c6d4ebeed\", \"parent_span_id\": \"/\\u2028\\u000b<j\\r\\uab70%\", \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 703942, \"completion_tokens\": 971712, \"total_tokens\": 584069, \"model_usage\": {\"KI0\\ud85f\\ude09\": {\"prompt_tokens\": 511302, \"completion_tokens\": 780022, \"total_tokens\": 777402}, \"\\u202fG\\udbdb\\udee3\\u1680-\\u212c\": {\"prompt_tokens\": 830342, \"completion_tokens\": 82387, \"total_tokens\": 491365}}}}"
+        ],
+        [
+          "sadd",
+          "orchestrator:run_state:idx:session:\u00dfc\u5881\ubbe0G\ud835\udf23\u205f+\ud844\udefbZ\u44bf\ud886\udcc0",
+          "run_609eaa41f007bfae"
+        ],
+        [
+          "expire",
+          "orchestrator:run_state:idx:session:\u00dfc\u5881\ubbe0G\ud835\udf23\u205f+\ud844\udefbZ\u44bf\ud886\udcc0",
+          86400
+        ]
+      ],
+      "returned": {
+        "run_id": "run_609eaa41f007bfae",
+        "session_id": "\u00dfc\u5881\ubbe0G\ud835\udf23\u205f+\ud844\udefbZ\u44bf\ud886\udcc0",
+        "user_id": "",
+        "current_agent": "triage",
+        "agent_stack": [
+          "triage"
+        ],
+        "entry_agent": "agent \u00fc",
+        "messages": [
+          {
+            "role": "user",
+            "content": ""
+          },
+          {
+            "role": "system",
+            "content": [
+              2.7451732052870795e-05
+            ]
+          },
+          {
+            "role": "tool",
+            "content": "\u00a0\ud843\udda0|\u2028\ud803\udd09d\uc79e\n/\udb94\udc8aKG"
+          }
+        ],
+        "pending_tool_calls": [
+          {
+            "id": "GZ\u001d\u0d3d\u1693"
+          },
+          {
+            "id": "GZ\u001d\u0d3d\u1693"
+          }
+        ],
+        "handoff_chain": [],
+        "current_handoff": null,
+        "status": "handoff_pending",
+        "turn_count": 17,
+        "max_turns": 90,
+        "metadata": {
+          ".\ud4b8\u7d0c\u00c5\u0007": 234,
+          "\u202fV\udbc2\udfa6": [],
+          "": -435.3341128213433
+        },
+        "trace_id": "a0047fca9846ac0f9f9d821c6d4ebeed",
+        "parent_span_id": "/\u2028\u000b<j\r\uab70%",
+        "created_at": "2024-05-06T07:08:09.123456+00:00",
+        "updated_at": "2024-05-06T07:08:10+00:00",
+        "usage": {
+          "prompt_tokens": 703942,
+          "completion_tokens": 971712,
+          "total_tokens": 584069,
+          "model_usage": {
+            "KI0\ud85f\ude09": {
+              "prompt_tokens": 511302,
+              "completion_tokens": 780022,
+              "total_tokens": 777402
+            },
+            "\u202fG\udbdb\udee3\u1680-\u212c": {
+              "prompt_tokens": 830342,
+              "completion_tokens": 82387,
+              "total_tokens": 491365
+            }
+          }
+        }
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "run-state.update-status.0004",
+    "area": "run-state",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "stored": {},
+      "run_id": "run_40f23d7bef8f2e3b",
+      "status": "handoff_pending",
+      "error": null,
+      "ttl": 910426
+    },
+    "expected": {
+      "commands": [
+        [
+          "get",
+          "orchestrator:run_state:run_40f23d7bef8f2e3b"
+        ]
+      ],
+      "returned": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "run-state.update-status.0005",
+    "area": "run-state",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "stored": {
+        "orchestrator:run_state:run_e2b5450cf07d73be": "{\"run_id\": \"run_e2b5450cf07d73be\", \"session_id\": \"\", \"user_id\": null, \"current_agent\": \"triage\", \"agent_stack\": [\"refund-officer\", \"triage\", \"\"], \"entry_agent\": \"refund-officer\", \"messages\": [{\"role\": \"tool\", \"content\": \"w\\u205f\\u200aU3\\udb40\\udc01\\u93e16C\"}], \"pending_tool_calls\": [{\"id\": \"\\u03c2\\udbbf\\ude19\\u00e9\\u03a3\"}], \"handoff_chain\": [{\"handoff_id\": \"handoff_ed14e53a2af4\", \"from_agent\": \"triage\", \"to_agent\": \"\\u7814\\u7a76\\u54e1\", \"reason\": \"u\", \"history_summary\": null, \"metadata\": {\"\\u205f\": 7.112942403342488e-07}, \"timestamp\": \"2014-11-04T07:02:43.227074+01:00\"}], \"current_handoff\": null, \"status\": \"handoff_pending\", \"turn_count\": 26, \"max_turns\": 15, \"metadata\": {\"\": [\"{\\u2029\\udb40\\udc01m\\uc114:\\u000b;\", \"*3-\"]}, \"trace_id\": null, \"parent_span_id\": null, \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 393918, \"completion_tokens\": 369850, \"total_tokens\": 386845, \"model_usage\": {\"\\ud35e\\u00ad\": {\"prompt_tokens\": 558474, \"completion_tokens\": 482878, \"total_tokens\": 667959}, \"\": {\"prompt_tokens\": 901885, \"completion_tokens\": 248407, \"total_tokens\": 531861}}}}"
+      },
+      "run_id": "run_e2b5450cf07d73be",
+      "status": "paused",
+      "error": "\u205fG\f",
+      "ttl": 983224
+    },
+    "expected": {
+      "commands": [
+        [
+          "get",
+          "orchestrator:run_state:run_e2b5450cf07d73be"
+        ],
+        [
+          "setex",
+          "orchestrator:run_state:run_e2b5450cf07d73be",
+          983224,
+          "{\"run_id\": \"run_e2b5450cf07d73be\", \"session_id\": \"\", \"user_id\": null, \"current_agent\": \"triage\", \"agent_stack\": [\"refund-officer\", \"triage\", \"\"], \"entry_agent\": \"refund-officer\", \"messages\": [{\"role\": \"tool\", \"content\": \"w\\u205f\\u200aU3\\udb40\\udc01\\u93e16C\"}], \"pending_tool_calls\": [{\"id\": \"\\u03c2\\udbbf\\ude19\\u00e9\\u03a3\"}], \"handoff_chain\": [{\"handoff_id\": \"handoff_ed14e53a2af4\", \"from_agent\": \"triage\", \"to_agent\": \"\\u7814\\u7a76\\u54e1\", \"reason\": \"u\", \"history_summary\": null, \"metadata\": {\"\\u205f\": 7.112942403342488e-07}, \"timestamp\": \"2014-11-04T07:02:43.227074+01:00\"}], \"current_handoff\": null, \"status\": \"paused\", \"turn_count\": 26, \"max_turns\": 15, \"metadata\": {\"\": [\"{\\u2029\\udb40\\udc01m\\uc114:\\u000b;\", \"*3-\"], \"error\": \"\\u205fG\\f\"}, \"trace_id\": null, \"parent_span_id\": null, \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 393918, \"completion_tokens\": 369850, \"total_tokens\": 386845, \"model_usage\": {\"\\ud35e\\u00ad\": {\"prompt_tokens\": 558474, \"completion_tokens\": 482878, \"total_tokens\": 667959}, \"\": {\"prompt_tokens\": 901885, \"completion_tokens\": 248407, \"total_tokens\": 531861}}}}"
+        ]
+      ],
+      "returned": {
+        "run_id": "run_e2b5450cf07d73be",
+        "session_id": "",
+        "user_id": null,
+        "current_agent": "triage",
+        "agent_stack": [
+          "refund-officer",
+          "triage",
+          ""
+        ],
+        "entry_agent": "refund-officer",
+        "messages": [
+          {
+            "role": "tool",
+            "content": "w\u205f\u200aU3\udb40\udc01\u93e16C"
+          }
+        ],
+        "pending_tool_calls": [
+          {
+            "id": "\u03c2\udbbf\ude19\u00e9\u03a3"
+          }
+        ],
+        "handoff_chain": [
+          {
+            "handoff_id": "handoff_ed14e53a2af4",
+            "from_agent": "triage",
+            "to_agent": "\u7814\u7a76\u54e1",
+            "reason": "u",
+            "history_summary": null,
+            "metadata": {
+              "\u205f": 7.112942403342488e-07
+            },
+            "timestamp": "2014-11-04T07:02:43.227074+01:00"
+          }
+        ],
+        "current_handoff": null,
+        "status": "paused",
+        "turn_count": 26,
+        "max_turns": 15,
+        "metadata": {
+          "": [
+            "{\u2029\udb40\udc01m\uc114:\u000b;",
+            "*3-"
+          ],
+          "error": "\u205fG\f"
+        },
+        "trace_id": null,
+        "parent_span_id": null,
+        "created_at": "2024-05-06T07:08:09.123456+00:00",
+        "updated_at": "2024-05-06T07:08:10+00:00",
+        "usage": {
+          "prompt_tokens": 393918,
+          "completion_tokens": 369850,
+          "total_tokens": 386845,
+          "model_usage": {
+            "\ud35e\u00ad": {
+              "prompt_tokens": 558474,
+              "completion_tokens": 482878,
+              "total_tokens": 667959
+            },
+            "": {
+              "prompt_tokens": 901885,
+              "completion_tokens": 248407,
+              "total_tokens": 531861
+            }
+          }
+        }
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "run-state.update-status.0006",
+    "area": "run-state",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "stored": {
+        "orchestrator:run_state:run_4a7eb31f2af1a5cb": "{\"run_id\": \"run_4a7eb31f2af1a5cb\", \"session_id\": null, \"user_id\": \"\", \"current_agent\": \"triage\", \"agent_stack\": [\"triage\", \"agent \\u00fc\", \"\"], \"entry_agent\": \"\", \"messages\": [{\"role\": \"assistant\", \"content\": {}}, {\"role\": \"tool\", \"content\": {\"U)c}p\": null}}], \"pending_tool_calls\": [{\"id\": \"\\u0378\"}], \"handoff_chain\": [], \"current_handoff\": null, \"status\": \"pending\", \"turn_count\": 3, \"max_turns\": 25, \"metadata\": {\"\": {}}, \"trace_id\": null, \"parent_span_id\": null, \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 807102, \"completion_tokens\": 695563, \"total_tokens\": 390971, \"model_usage\": {\"%\\\"3\\uf542Q\": {\"prompt_tokens\": 94818, \"completion_tokens\": 142794, \"total_tokens\": 939271}}}}"
+      },
+      "run_id": "run_4a7eb31f2af1a5cb",
+      "status": "handoff_pending",
+      "error": "{\u50b8",
+      "ttl": 86400
+    },
+    "expected": {
+      "commands": [
+        [
+          "get",
+          "orchestrator:run_state:run_4a7eb31f2af1a5cb"
+        ],
+        [
+          "setex",
+          "orchestrator:run_state:run_4a7eb31f2af1a5cb",
+          86400,
+          "{\"run_id\": \"run_4a7eb31f2af1a5cb\", \"session_id\": null, \"user_id\": \"\", \"current_agent\": \"triage\", \"agent_stack\": [\"triage\", \"agent \\u00fc\", \"\"], \"entry_agent\": \"\", \"messages\": [{\"role\": \"assistant\", \"content\": {}}, {\"role\": \"tool\", \"content\": {\"U)c}p\": null}}], \"pending_tool_calls\": [{\"id\": \"\\u0378\"}], \"handoff_chain\": [], \"current_handoff\": null, \"status\": \"handoff_pending\", \"turn_count\": 3, \"max_turns\": 25, \"metadata\": {\"\": {}, \"error\": \"{\\u50b8\"}, \"trace_id\": null, \"parent_span_id\": null, \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 807102, \"completion_tokens\": 695563, \"total_tokens\": 390971, \"model_usage\": {\"%\\\"3\\uf542Q\": {\"prompt_tokens\": 94818, \"completion_tokens\": 142794, \"total_tokens\": 939271}}}}"
+        ]
+      ],
+      "returned": {
+        "run_id": "run_4a7eb31f2af1a5cb",
+        "session_id": null,
+        "user_id": "",
+        "current_agent": "triage",
+        "agent_stack": [
+          "triage",
+          "agent \u00fc",
+          ""
+        ],
+        "entry_agent": "",
+        "messages": [
+          {
+            "role": "assistant",
+            "content": {}
+          },
+          {
+            "role": "tool",
+            "content": {
+              "U)c}p": null
+            }
+          }
+        ],
+        "pending_tool_calls": [
+          {
+            "id": "\u0378"
+          }
+        ],
+        "handoff_chain": [],
+        "current_handoff": null,
+        "status": "handoff_pending",
+        "turn_count": 3,
+        "max_turns": 25,
+        "metadata": {
+          "": {},
+          "error": "{\u50b8"
+        },
+        "trace_id": null,
+        "parent_span_id": null,
+        "created_at": "2024-05-06T07:08:09.123456+00:00",
+        "updated_at": "2024-05-06T07:08:10+00:00",
+        "usage": {
+          "prompt_tokens": 807102,
+          "completion_tokens": 695563,
+          "total_tokens": 390971,
+          "model_usage": {
+            "%\"3\uf542Q": {
+              "prompt_tokens": 94818,
+              "completion_tokens": 142794,
+              "total_tokens": 939271
+            }
+          }
+        }
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "run-state.update-status.0007",
+    "area": "run-state",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "stored": {
+        "orchestrator:run_state:run_42e03c7f18bfdfb6": "{\"run_id\": \"run_42e03c7f18bfdfb6\", \"session_id\": null, \"user_id\": null, \"current_agent\": \"agent \\u00fc\", \"agent_stack\": [\"agent \\u00fc\", \"\"], \"entry_agent\": \"refund-officer\", \"messages\": [{\"role\": \"tool\", \"content\": {\"\": \"\\udb91\\ude3e(\\u2028\\ud883\\udfc3\\u778f\\u01c5\\ud86e\\udeec\\udb40\\udc01\\u97f6\\u9e59\\ud83d\\ude00\\ud872\\udecb\"}}, {\"role\": \"system\", \"content\": -983}], \"pending_tool_calls\": [{\"id\": \"!\\ud855\\udcb5\\u202f\\ud83b\\udd3c\\\"\\u2000\"}], \"handoff_chain\": [{\"handoff_id\": \"handoff_702e53648a9d\", \"from_agent\": \"agent \\u00fc\", \"to_agent\": \"agent \\u00fc\", \"reason\": \"@w\\u99dd\\u200b\\udbb6\\ude89+ oU\\u710dO\\uc3ben\", \"context\": \"\\u622c\\u0378\\u3000\\u0149\\u2028J\\u0130\", \"timestamp\": \"2139-02-16T00:50:22+00:30\"}], \"current_handoff\": null, \"status\": \"running\", \"turn_count\": 30, \"max_turns\": 35, \"metadata\": {\"\\u5c94\\u202f\": {\"\": {\"\\ue6e0\\u17d4\\ue24d\\u7ca9Y\\u8267\": false}, \"\\u3000P\\udbd2\\udf3a\\u0085N\": \"\\ud81e\\udd4c\\u03c2\\u01c5\\u2008\\ud83d\\ude00\\udbd6\\udd1c^\\u01c5P\\u200b|\\uf4a2\", \":\\u03a3\\u482e\": []}, \"\\u0000D\\u7f16\": false, \"\\u01c5\\u1d62\\ue944\\r\": [{\"\\uab86<\\u2000I\\uafe6\": 9.489456691472529e-05, \";\\u2029\\u571ct\": \"\\ud7c6\"}]}, \"trace_id\": \"01c3d5c53eaca1bdceb7105e70809fe9\", \"parent_span_id\": null, \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 112308, \"completion_tokens\": 255753, \"total_tokens\": 957839, \"model_usage\": {\"\": {\"prompt_tokens\": 635075, \"completion_tokens\": 691523, \"total_tokens\": 299112}, \"O \": {\"prompt_tokens\": 118600, \"completion_tokens\": 450497, \"total_tokens\": 835007}}}}"
+      },
+      "run_id": "run_42e03c7f18bfdfb6",
+      "status": "waiting_for_tool",
+      "error": null,
+      "ttl": 423783
+    },
+    "expected": {
+      "commands": [
+        [
+          "get",
+          "orchestrator:run_state:run_42e03c7f18bfdfb6"
+        ],
+        [
+          "setex",
+          "orchestrator:run_state:run_42e03c7f18bfdfb6",
+          423783,
+          "{\"run_id\": \"run_42e03c7f18bfdfb6\", \"session_id\": null, \"user_id\": null, \"current_agent\": \"agent \\u00fc\", \"agent_stack\": [\"agent \\u00fc\", \"\"], \"entry_agent\": \"refund-officer\", \"messages\": [{\"role\": \"tool\", \"content\": {\"\": \"\\udb91\\ude3e(\\u2028\\ud883\\udfc3\\u778f\\u01c5\\ud86e\\udeec\\udb40\\udc01\\u97f6\\u9e59\\ud83d\\ude00\\ud872\\udecb\"}}, {\"role\": \"system\", \"content\": -983}], \"pending_tool_calls\": [{\"id\": \"!\\ud855\\udcb5\\u202f\\ud83b\\udd3c\\\"\\u2000\"}], \"handoff_chain\": [{\"handoff_id\": \"handoff_702e53648a9d\", \"from_agent\": \"agent \\u00fc\", \"to_agent\": \"agent \\u00fc\", \"reason\": \"@w\\u99dd\\u200b\\udbb6\\ude89+ oU\\u710dO\\uc3ben\", \"context\": \"\\u622c\\u0378\\u3000\\u0149\\u2028J\\u0130\", \"timestamp\": \"2139-02-16T00:50:22+00:30\"}], \"current_handoff\": null, \"status\": \"waiting_for_tool\", \"turn_count\": 30, \"max_turns\": 35, \"metadata\": {\"\\u5c94\\u202f\": {\"\": {\"\\ue6e0\\u17d4\\ue24d\\u7ca9Y\\u8267\": false}, \"\\u3000P\\udbd2\\udf3a\\u0085N\": \"\\ud81e\\udd4c\\u03c2\\u01c5\\u2008\\ud83d\\ude00\\udbd6\\udd1c^\\u01c5P\\u200b|\\uf4a2\", \":\\u03a3\\u482e\": []}, \"\\u0000D\\u7f16\": false, \"\\u01c5\\u1d62\\ue944\\r\": [{\"\\uab86<\\u2000I\\uafe6\": 9.489456691472529e-05, \";\\u2029\\u571ct\": \"\\ud7c6\"}]}, \"trace_id\": \"01c3d5c53eaca1bdceb7105e70809fe9\", \"parent_span_id\": null, \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 112308, \"completion_tokens\": 255753, \"total_tokens\": 957839, \"model_usage\": {\"\": {\"prompt_tokens\": 635075, \"completion_tokens\": 691523, \"total_tokens\": 299112}, \"O \": {\"prompt_tokens\": 118600, \"completion_tokens\": 450497, \"total_tokens\": 835007}}}}"
+        ]
+      ],
+      "returned": {
+        "run_id": "run_42e03c7f18bfdfb6",
+        "session_id": null,
+        "user_id": null,
+        "current_agent": "agent \u00fc",
+        "agent_stack": [
+          "agent \u00fc",
+          ""
+        ],
+        "entry_agent": "refund-officer",
+        "messages": [
+          {
+            "role": "tool",
+            "content": {
+              "": "\udb91\ude3e(\u2028\ud883\udfc3\u778f\u01c5\ud86e\udeec\udb40\udc01\u97f6\u9e59\ud83d\ude00\ud872\udecb"
+            }
+          },
+          {
+            "role": "system",
+            "content": -983
+          }
+        ],
+        "pending_tool_calls": [
+          {
+            "id": "!\ud855\udcb5\u202f\ud83b\udd3c\"\u2000"
+          }
+        ],
+        "handoff_chain": [
+          {
+            "handoff_id": "handoff_702e53648a9d",
+            "from_agent": "agent \u00fc",
+            "to_agent": "agent \u00fc",
+            "reason": "@w\u99dd\u200b\udbb6\ude89+ oU\u710dO\uc3ben",
+            "context": "\u622c\u0378\u3000\u0149\u2028J\u0130",
+            "timestamp": "2139-02-16T00:50:22+00:30"
+          }
+        ],
+        "current_handoff": null,
+        "status": "waiting_for_tool",
+        "turn_count": 30,
+        "max_turns": 35,
+        "metadata": {
+          "\u5c94\u202f": {
+            "": {
+              "\ue6e0\u17d4\ue24d\u7ca9Y\u8267": false
+            },
+            "\u3000P\udbd2\udf3a\u0085N": "\ud81e\udd4c\u03c2\u01c5\u2008\ud83d\ude00\udbd6\udd1c^\u01c5P\u200b|\uf4a2",
+            ":\u03a3\u482e": []
+          },
+          "\u0000D\u7f16": false,
+          "\u01c5\u1d62\ue944\r": [
+            {
+              "\uab86<\u2000I\uafe6": 9.489456691472529e-05,
+              ";\u2029\u571ct": "\ud7c6"
+            }
+          ]
+        },
+        "trace_id": "01c3d5c53eaca1bdceb7105e70809fe9",
+        "parent_span_id": null,
+        "created_at": "2024-05-06T07:08:09.123456+00:00",
+        "updated_at": "2024-05-06T07:08:10+00:00",
+        "usage": {
+          "prompt_tokens": 112308,
+          "completion_tokens": 255753,
+          "total_tokens": 957839,
+          "model_usage": {
+            "": {
+              "prompt_tokens": 635075,
+              "completion_tokens": 691523,
+              "total_tokens": 299112
+            },
+            "O ": {
+              "prompt_tokens": 118600,
+              "completion_tokens": 450497,
+              "total_tokens": 835007
+            }
+          }
+        }
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "run-state.update-status.0008",
+    "area": "run-state",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "stored": {},
+      "run_id": "run_d78bd4d3935cc15d",
+      "status": "waiting_for_tool",
+      "error": null,
+      "ttl": 550293
+    },
+    "expected": {
+      "commands": [
+        [
+          "get",
+          "orchestrator:run_state:run_d78bd4d3935cc15d"
+        ]
+      ],
+      "returned": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "run-state.update-status.0009",
+    "area": "run-state",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "stored": {
+        "orchestrator:run_state:run_ea937c54b58afe6c": "{\"run_id\": \"run_ea937c54b58afe6c\", \"session_id\": \"\", \"user_id\": null, \"current_agent\": \"\", \"agent_stack\": [\"triage\", \"agent \\u00fc\"], \"entry_agent\": \"agent \\u00fc\", \"messages\": [{\"role\": \"tool\", \"content\": []}, {\"role\": \"assistant\", \"content\": []}], \"pending_tool_calls\": [{\"id\": \"@\\ub864\"}, {\"id\": \"@\\ub864\"}], \"handoff_chain\": [{\"handoff_id\": \"handoff_4743edc7eae0\", \"from_agent\": \"refund-officer\", \"to_agent\": \"\\u7814\\u7a76\\u54e1\", \"reason\": \"\\u03c2\\uffff\\u001c\\u0130y\\u2007W\\u03c2\\u000b\\u079e\\ud801\\udc004\\u0085\\u94eb\\ua626\\u0085\\u001e\\u804e\\\\\\u1ce8\", \"history\": [{\"role\": \"assistant\", \"content\": [\"\\u95a9\\uab70'BV@\\u001dUO\\u00df\\u2076\", \"\\u57a3\\udbfe\\udf3d\\ueb47\\uf0864\\u5a4b\\u8eca\\r\\u6384\\ud801\\udc00\", [\"\\ubeef\", -0.00029646391073831913]]}, {\"role\": \"user\", \"content\": -173.15775788114945}, {\"role\": \"assistant\", \"content\": {\"\\u58ca\\r~\": {}, \"@\\u2028\\u95faf\\u001f\": {\"\\ubc01A\\udbfe\\udf8duqx\": 3.4890216795919306e-07, \"\": false}, \"4\\u00df\": \"\\t\\u00ad\\u7578\\ua319\\udbd6\\uded7\\u3000E\", \"\\u78d5D8\": \"\\u93a1\\u6914\"}}], \"metadata\": {}, \"timestamp\": \"2066-08-26T18:21:00.247101+01:00\"}], \"current_handoff\": {\"handoff_id\": \"handoff_b01218383865\", \"from_agent\": \"agent \\u00fc\", \"to_agent\": \"\", \"reason\": \"z((\\u007f\\u0175[\\u4386\\u7139\\u3ee8\\u4a28OK\\u00a0\\ud868\\uded6wdo\\udb85\\udf98\\udbff\\udc7a\", \"context\": \"\\\\\", \"history\": [{\"role\": \"assistant\", \"content\": \"\\udb84\\udecc\\u2002\\uf15cf\\ud835\\udd18\\u13a0]\"}, {\"role\": \"system\", \"content\": {\"\\u001f\\udb92\\udef6\\ua08f\": \"%\\u1ab6\\u60e1N\\ub3b1\\u26c0\\ud12eku\\u9cbc\\ud276\\uc680\", \"\\u503f\": {\"\\ufb01\\udbfe\\uded8I\\u00a0\\ud805\\ude17\": 4235685051368039, \"M\": \"K\\u0085 \\ud80c\\udc1b\\u00dfy\\udbd5\\udc96\", \"\\u2dea\\u2000\\u000b\\udb8a\\udc1a\\udbdc\\udd8a\": \"oy\\udb9e\\udfe6\\u6919\"}, \"\\u2005\\u94a9\": 742}}, {\"role\": \"assistant\", \"content\": {\"\": {\"\": 272.53488964592, \":W\\u1680K\\u2003\": \"\\u8e5a\\ue8d4\\u0085~\\udbc3\\udd56\\u202f\\ub963\\u60e1\\u762e\\ud879\\ude6d\\u2000\", \"[\\u000b\\ue3069\": 9.64459520172576}}}], \"history_summary\": null, \"metadata\": {\"\\ub579\\u00df\\u1e9e\\f<\": false, \"'.x\\u0acc\": -867}, \"timestamp\": \"2156-10-11T06:31:34.213164+10:00\"}, \"status\": \"cancelled\", \"turn_count\": 21, \"max_turns\": 9, \"metadata\": {}, \"trace_id\": \"d55fe2a4137f30ab39d2bb92e50cd6c0\", \"parent_span_id\": null, \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 109188, \"completion_tokens\": 677856, \"total_tokens\": 964903, \"model_usage\": {\"\": {\"prompt_tokens\": 303332, \"completion_tokens\": 416073, \"total_tokens\": 802108}, \"+\\u00e9Vs\": {\"prompt_tokens\": 752250, \"completion_tokens\": 766904, \"total_tokens\": 91605}}}}"
+      },
+      "run_id": "run_ea937c54b58afe6c",
+      "status": "paused",
+      "error": "\u2005\u2005\u7e85.\rO\u000b\u205f\ue4e6\u2029",
+      "ttl": 86400
+    },
+    "expected": {
+      "commands": [
+        [
+          "get",
+          "orchestrator:run_state:run_ea937c54b58afe6c"
+        ],
+        [
+          "setex",
+          "orchestrator:run_state:run_ea937c54b58afe6c",
+          86400,
+          "{\"run_id\": \"run_ea937c54b58afe6c\", \"session_id\": \"\", \"user_id\": null, \"current_agent\": \"\", \"agent_stack\": [\"triage\", \"agent \\u00fc\"], \"entry_agent\": \"agent \\u00fc\", \"messages\": [{\"role\": \"tool\", \"content\": []}, {\"role\": \"assistant\", \"content\": []}], \"pending_tool_calls\": [{\"id\": \"@\\ub864\"}, {\"id\": \"@\\ub864\"}], \"handoff_chain\": [{\"handoff_id\": \"handoff_4743edc7eae0\", \"from_agent\": \"refund-officer\", \"to_agent\": \"\\u7814\\u7a76\\u54e1\", \"reason\": \"\\u03c2\\uffff\\u001c\\u0130y\\u2007W\\u03c2\\u000b\\u079e\\ud801\\udc004\\u0085\\u94eb\\ua626\\u0085\\u001e\\u804e\\\\\\u1ce8\", \"history\": [{\"role\": \"assistant\", \"content\": [\"\\u95a9\\uab70'BV@\\u001dUO\\u00df\\u2076\", \"\\u57a3\\udbfe\\udf3d\\ueb47\\uf0864\\u5a4b\\u8eca\\r\\u6384\\ud801\\udc00\", [\"\\ubeef\", -0.00029646391073831913]]}, {\"role\": \"user\", \"content\": -173.15775788114945}, {\"role\": \"assistant\", \"content\": {\"\\u58ca\\r~\": {}, \"@\\u2028\\u95faf\\u001f\": {\"\\ubc01A\\udbfe\\udf8duqx\": 3.4890216795919306e-07, \"\": false}, \"4\\u00df\": \"\\t\\u00ad\\u7578\\ua319\\udbd6\\uded7\\u3000E\", \"\\u78d5D8\": \"\\u93a1\\u6914\"}}], \"metadata\": {}, \"timestamp\": \"2066-08-26T18:21:00.247101+01:00\"}], \"current_handoff\": {\"handoff_id\": \"handoff_b01218383865\", \"from_agent\": \"agent \\u00fc\", \"to_agent\": \"\", \"reason\": \"z((\\u007f\\u0175[\\u4386\\u7139\\u3ee8\\u4a28OK\\u00a0\\ud868\\uded6wdo\\udb85\\udf98\\udbff\\udc7a\", \"context\": \"\\\\\", \"history\": [{\"role\": \"assistant\", \"content\": \"\\udb84\\udecc\\u2002\\uf15cf\\ud835\\udd18\\u13a0]\"}, {\"role\": \"system\", \"content\": {\"\\u001f\\udb92\\udef6\\ua08f\": \"%\\u1ab6\\u60e1N\\ub3b1\\u26c0\\ud12eku\\u9cbc\\ud276\\uc680\", \"\\u503f\": {\"\\ufb01\\udbfe\\uded8I\\u00a0\\ud805\\ude17\": 4235685051368039, \"M\": \"K\\u0085 \\ud80c\\udc1b\\u00dfy\\udbd5\\udc96\", \"\\u2dea\\u2000\\u000b\\udb8a\\udc1a\\udbdc\\udd8a\": \"oy\\udb9e\\udfe6\\u6919\"}, \"\\u2005\\u94a9\": 742}}, {\"role\": \"assistant\", \"content\": {\"\": {\"\": 272.53488964592, \":W\\u1680K\\u2003\": \"\\u8e5a\\ue8d4\\u0085~\\udbc3\\udd56\\u202f\\ub963\\u60e1\\u762e\\ud879\\ude6d\\u2000\", \"[\\u000b\\ue3069\": 9.64459520172576}}}], \"history_summary\": null, \"metadata\": {\"\\ub579\\u00df\\u1e9e\\f<\": false, \"'.x\\u0acc\": -867}, \"timestamp\": \"2156-10-11T06:31:34.213164+10:00\"}, \"status\": \"paused\", \"turn_count\": 21, \"max_turns\": 9, \"metadata\": {\"error\": \"\\u2005\\u2005\\u7e85.\\rO\\u000b\\u205f\\ue4e6\\u2029\"}, \"trace_id\": \"d55fe2a4137f30ab39d2bb92e50cd6c0\", \"parent_span_id\": null, \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 109188, \"completion_tokens\": 677856, \"total_tokens\": 964903, \"model_usage\": {\"\": {\"prompt_tokens\": 303332, \"completion_tokens\": 416073, \"total_tokens\": 802108}, \"+\\u00e9Vs\": {\"prompt_tokens\": 752250, \"completion_tokens\": 766904, \"total_tokens\": 91605}}}}"
+        ]
+      ],
+      "returned": {
+        "run_id": "run_ea937c54b58afe6c",
+        "session_id": "",
+        "user_id": null,
+        "current_agent": "",
+        "agent_stack": [
+          "triage",
+          "agent \u00fc"
+        ],
+        "entry_agent": "agent \u00fc",
+        "messages": [
+          {
+            "role": "tool",
+            "content": []
+          },
+          {
+            "role": "assistant",
+            "content": []
+          }
+        ],
+        "pending_tool_calls": [
+          {
+            "id": "@\ub864"
+          },
+          {
+            "id": "@\ub864"
+          }
+        ],
+        "handoff_chain": [
+          {
+            "handoff_id": "handoff_4743edc7eae0",
+            "from_agent": "refund-officer",
+            "to_agent": "\u7814\u7a76\u54e1",
+            "reason": "\u03c2\uffff\u001c\u0130y\u2007W\u03c2\u000b\u079e\ud801\udc004\u0085\u94eb\ua626\u0085\u001e\u804e\\\u1ce8",
+            "history": [
+              {
+                "role": "assistant",
+                "content": [
+                  "\u95a9\uab70'BV@\u001dUO\u00df\u2076",
+                  "\u57a3\udbfe\udf3d\ueb47\uf0864\u5a4b\u8eca\r\u6384\ud801\udc00",
+                  [
+                    "\ubeef",
+                    -0.00029646391073831913
+                  ]
+                ]
+              },
+              {
+                "role": "user",
+                "content": -173.15775788114945
+              },
+              {
+                "role": "assistant",
+                "content": {
+                  "\u58ca\r~": {},
+                  "@\u2028\u95faf\u001f": {
+                    "\ubc01A\udbfe\udf8duqx": 3.4890216795919306e-07,
+                    "": false
+                  },
+                  "4\u00df": "\t\u00ad\u7578\ua319\udbd6\uded7\u3000E",
+                  "\u78d5D8": "\u93a1\u6914"
+                }
+              }
+            ],
+            "metadata": {},
+            "timestamp": "2066-08-26T18:21:00.247101+01:00"
+          }
+        ],
+        "current_handoff": {
+          "handoff_id": "handoff_b01218383865",
+          "from_agent": "agent \u00fc",
+          "to_agent": "",
+          "reason": "z((\u007f\u0175[\u4386\u7139\u3ee8\u4a28OK\u00a0\ud868\uded6wdo\udb85\udf98\udbff\udc7a",
+          "context": "\\",
+          "history": [
+            {
+              "role": "assistant",
+              "content": "\udb84\udecc\u2002\uf15cf\ud835\udd18\u13a0]"
+            },
+            {
+              "role": "system",
+              "content": {
+                "\u001f\udb92\udef6\ua08f": "%\u1ab6\u60e1N\ub3b1\u26c0\ud12eku\u9cbc\ud276\uc680",
+                "\u503f": {
+                  "\ufb01\udbfe\uded8I\u00a0\ud805\ude17": 4235685051368039,
+                  "M": "K\u0085 \ud80c\udc1b\u00dfy\udbd5\udc96",
+                  "\u2dea\u2000\u000b\udb8a\udc1a\udbdc\udd8a": "oy\udb9e\udfe6\u6919"
+                },
+                "\u2005\u94a9": 742
+              }
+            },
+            {
+              "role": "assistant",
+              "content": {
+                "": {
+                  "": 272.53488964592,
+                  ":W\u1680K\u2003": "\u8e5a\ue8d4\u0085~\udbc3\udd56\u202f\ub963\u60e1\u762e\ud879\ude6d\u2000",
+                  "[\u000b\ue3069": 9.64459520172576
+                }
+              }
+            }
+          ],
+          "history_summary": null,
+          "metadata": {
+            "\ub579\u00df\u1e9e\f<": false,
+            "'.x\u0acc": -867
+          },
+          "timestamp": "2156-10-11T06:31:34.213164+10:00"
+        },
+        "status": "paused",
+        "turn_count": 21,
+        "max_turns": 9,
+        "metadata": {
+          "error": "\u2005\u2005\u7e85.\rO\u000b\u205f\ue4e6\u2029"
+        },
+        "trace_id": "d55fe2a4137f30ab39d2bb92e50cd6c0",
+        "parent_span_id": null,
+        "created_at": "2024-05-06T07:08:09.123456+00:00",
+        "updated_at": "2024-05-06T07:08:10+00:00",
+        "usage": {
+          "prompt_tokens": 109188,
+          "completion_tokens": 677856,
+          "total_tokens": 964903,
+          "model_usage": {
+            "": {
+              "prompt_tokens": 303332,
+              "completion_tokens": 416073,
+              "total_tokens": 802108
+            },
+            "+\u00e9Vs": {
+              "prompt_tokens": 752250,
+              "completion_tokens": 766904,
+              "total_tokens": 91605
+            }
+          }
+        }
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "run-state.update-status.0010",
+    "area": "run-state",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "stored": {},
+      "run_id": "run_ea7faafc2f856ba1",
+      "status": "cancelled",
+      "error": "\u1f96\u21fd\ud884\udf35\ud855\udf44}s\u2006\u0149\u5ae7r\uc0ef\u000b\u0149\ud855\udcae\udbb5\udd96",
+      "ttl": 86400
+    },
+    "expected": {
+      "commands": [
+        [
+          "get",
+          "orchestrator:run_state:run_ea7faafc2f856ba1"
+        ]
+      ],
+      "returned": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "run-state.update-status.0011",
+    "area": "run-state",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "stored": {
+        "orchestrator:run_state:run_6ccade5749fb6203": "{\"run_id\": \"run_6ccade5749fb6203\", \"session_id\": \"^\\uc9c0@\\u06b8l\\ufd1b\", \"user_id\": \"\", \"current_agent\": \"\\u7814\\u7a76\\u54e1\", \"agent_stack\": [\"refund-officer\", \"\"], \"entry_agent\": \"\", \"messages\": [{\"role\": \"tool\", \"content\": {\"\\uf165\": {}, \"\": [-4234702610813509, false, \")Z\\u4625\\udbad\\uddcb\"], \";:V\\udbb9\\udc36\\u2000\\ua30f\": \"\", \"\\u03a3'\\u13a0\\u200bM\\udba3\\udcb2\": {}}}], \"pending_tool_calls\": [{\"id\": \"\"}, {\"id\": \"\"}], \"handoff_chain\": [{\"handoff_id\": \"handoff_e06f34cf034b\", \"from_agent\": \"\", \"to_agent\": \"refund-officer\", \"reason\": \"\\u200a\\udbc4\\udfeb\\u64ca\", \"context\": null, \"history\": [], \"history_summary\": null, \"metadata\": {\"\": {\"\\u0149$\\u6f3c\\udbee\\udd2d>\": [-480.98423411640874, \"\\u2007\\u8f54\\u77c6\\ue000\\u001e5c0z^v\", \"\\u7e0e\\u96b8K\\u9d48&\\ud850\\ude3b\\u42bb\", \"n\\u74e5\\ud862\\uddbe\\u38f7i\"], \"\": \"\\u3000S\\ub14b5\\u2028w3\", \"\\u6ac0i\\ud821\\udd99\": \"\\u2028\\u44dc\"}}, \"timestamp\": \"2123-09-02T06:23:01.990149\"}], \"current_handoff\": null, \"status\": \"waiting_for_tool\", \"turn_count\": 9, \"max_turns\": 13, \"metadata\": {}, \"trace_id\": null, \"parent_span_id\": null, \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 356237, \"completion_tokens\": 134715, \"total_tokens\": 925190, \"model_usage\": {\"Eh\\u7e93\\ufb01\\u749c\": {\"prompt_tokens\": 984031, \"completion_tokens\": 38298, \"total_tokens\": 406019}, \"\\u6410\": {\"prompt_tokens\": 906490, \"completion_tokens\": 880083, \"total_tokens\": 852756}}}}"
+      },
+      "run_id": "run_6ccade5749fb6203",
+      "status": "completed",
+      "error": "\u2006+\ue000\udbf1\udeca\u2007S\udb83\udd19\\t@\u0085",
+      "ttl": 851940
+    },
+    "expected": {
+      "commands": [
+        [
+          "get",
+          "orchestrator:run_state:run_6ccade5749fb6203"
+        ],
+        [
+          "setex",
+          "orchestrator:run_state:run_6ccade5749fb6203",
+          851940,
+          "{\"run_id\": \"run_6ccade5749fb6203\", \"session_id\": \"^\\uc9c0@\\u06b8l\\ufd1b\", \"user_id\": \"\", \"current_agent\": \"\\u7814\\u7a76\\u54e1\", \"agent_stack\": [\"refund-officer\", \"\"], \"entry_agent\": \"\", \"messages\": [{\"role\": \"tool\", \"content\": {\"\\uf165\": {}, \"\": [-4234702610813509, false, \")Z\\u4625\\udbad\\uddcb\"], \";:V\\udbb9\\udc36\\u2000\\ua30f\": \"\", \"\\u03a3'\\u13a0\\u200bM\\udba3\\udcb2\": {}}}], \"pending_tool_calls\": [{\"id\": \"\"}, {\"id\": \"\"}], \"handoff_chain\": [{\"handoff_id\": \"handoff_e06f34cf034b\", \"from_agent\": \"\", \"to_agent\": \"refund-officer\", \"reason\": \"\\u200a\\udbc4\\udfeb\\u64ca\", \"context\": null, \"history\": [], \"history_summary\": null, \"metadata\": {\"\": {\"\\u0149$\\u6f3c\\udbee\\udd2d>\": [-480.98423411640874, \"\\u2007\\u8f54\\u77c6\\ue000\\u001e5c0z^v\", \"\\u7e0e\\u96b8K\\u9d48&\\ud850\\ude3b\\u42bb\", \"n\\u74e5\\ud862\\uddbe\\u38f7i\"], \"\": \"\\u3000S\\ub14b5\\u2028w3\", \"\\u6ac0i\\ud821\\udd99\": \"\\u2028\\u44dc\"}}, \"timestamp\": \"2123-09-02T06:23:01.990149\"}], \"current_handoff\": null, \"status\": \"completed\", \"turn_count\": 9, \"max_turns\": 13, \"metadata\": {\"error\": \"\\u2006+\\ue000\\udbf1\\udeca\\u2007S\\udb83\\udd19\\\\t@\\u0085\"}, \"trace_id\": null, \"parent_span_id\": null, \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 356237, \"completion_tokens\": 134715, \"total_tokens\": 925190, \"model_usage\": {\"Eh\\u7e93\\ufb01\\u749c\": {\"prompt_tokens\": 984031, \"completion_tokens\": 38298, \"total_tokens\": 406019}, \"\\u6410\": {\"prompt_tokens\": 906490, \"completion_tokens\": 880083, \"total_tokens\": 852756}}}}"
+        ],
+        [
+          "sadd",
+          "orchestrator:run_state:idx:session:^\uc9c0@\u06b8l\ufd1b",
+          "run_6ccade5749fb6203"
+        ],
+        [
+          "expire",
+          "orchestrator:run_state:idx:session:^\uc9c0@\u06b8l\ufd1b",
+          851940
+        ]
+      ],
+      "returned": {
+        "run_id": "run_6ccade5749fb6203",
+        "session_id": "^\uc9c0@\u06b8l\ufd1b",
+        "user_id": "",
+        "current_agent": "\u7814\u7a76\u54e1",
+        "agent_stack": [
+          "refund-officer",
+          ""
+        ],
+        "entry_agent": "",
+        "messages": [
+          {
+            "role": "tool",
+            "content": {
+              "\uf165": {},
+              "": [
+                -4234702610813509,
+                false,
+                ")Z\u4625\udbad\uddcb"
+              ],
+              ";:V\udbb9\udc36\u2000\ua30f": "",
+              "\u03a3'\u13a0\u200bM\udba3\udcb2": {}
+            }
+          }
+        ],
+        "pending_tool_calls": [
+          {
+            "id": ""
+          },
+          {
+            "id": ""
+          }
+        ],
+        "handoff_chain": [
+          {
+            "handoff_id": "handoff_e06f34cf034b",
+            "from_agent": "",
+            "to_agent": "refund-officer",
+            "reason": "\u200a\udbc4\udfeb\u64ca",
+            "context": null,
+            "history": [],
+            "history_summary": null,
+            "metadata": {
+              "": {
+                "\u0149$\u6f3c\udbee\udd2d>": [
+                  -480.98423411640874,
+                  "\u2007\u8f54\u77c6\ue000\u001e5c0z^v",
+                  "\u7e0e\u96b8K\u9d48&\ud850\ude3b\u42bb",
+                  "n\u74e5\ud862\uddbe\u38f7i"
+                ],
+                "": "\u3000S\ub14b5\u2028w3",
+                "\u6ac0i\ud821\udd99": "\u2028\u44dc"
+              }
+            },
+            "timestamp": "2123-09-02T06:23:01.990149"
+          }
+        ],
+        "current_handoff": null,
+        "status": "completed",
+        "turn_count": 9,
+        "max_turns": 13,
+        "metadata": {
+          "error": "\u2006+\ue000\udbf1\udeca\u2007S\udb83\udd19\\t@\u0085"
+        },
+        "trace_id": null,
+        "parent_span_id": null,
+        "created_at": "2024-05-06T07:08:09.123456+00:00",
+        "updated_at": "2024-05-06T07:08:10+00:00",
+        "usage": {
+          "prompt_tokens": 356237,
+          "completion_tokens": 134715,
+          "total_tokens": 925190,
+          "model_usage": {
+            "Eh\u7e93\ufb01\u749c": {
+              "prompt_tokens": 984031,
+              "completion_tokens": 38298,
+              "total_tokens": 406019
+            },
+            "\u6410": {
+              "prompt_tokens": 906490,
+              "completion_tokens": 880083,
+              "total_tokens": 852756
+            }
+          }
+        }
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "run-state.update-status.0012",
+    "area": "run-state",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "stored": {},
+      "run_id": "run_177cfadab560da86",
+      "status": "cancelled",
+      "error": null,
+      "ttl": 867625
+    },
+    "expected": {
+      "commands": [
+        [
+          "get",
+          "orchestrator:run_state:run_177cfadab560da86"
+        ]
+      ],
+      "returned": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "run-state.update-status.0013",
+    "area": "run-state",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "stored": {
+        "orchestrator:run_state:run_1c538e5f8de458cd": "{\"run_id\": \"run_1c538e5f8de458cd\", \"session_id\": null, \"user_id\": null, \"current_agent\": \"\\u7814\\u7a76\\u54e1\", \"agent_stack\": [\"\"], \"entry_agent\": \"\\u7814\\u7a76\\u54e1\", \"messages\": [{\"role\": \"system\", \"content\": \"N{TQ\\u8cc05\"}, {\"role\": \"system\", \"content\": \"x \\udbb5\\udf1b\\uabdda\\ufeffM\\udbfd\\uddde\\t\\u205f%\"}, {\"role\": \"system\", \"content\": true}, {\"role\": \"system\", \"content\": \" /\"}], \"pending_tool_calls\": [{\"id\": \"E\\u63b0|\\u3000\"}], \"handoff_chain\": [{\"handoff_id\": \"handoff_a3bc8c267779\", \"from_agent\": \"triage\", \"to_agent\": \"\\u7814\\u7a76\\u54e1\", \"reason\": \"\\u2003'\\u44926^\\udbb9\\udef4\\u202f\\uffff\\uf84f;4\\u65e4\\u2002\", \"history\": [{\"role\": \"user\", \"content\": [[], -4775790319400207, {\"\\tY\": \"\\u02c5\\u2728QK\\u001e:\", \"\": \"\\u32ec\"}]}, {\"role\": \"assistant\", \"content\": \"\\u3000E\"}], \"history_summary\": \"\\u2000_8\\uc38d\\ud86c\\udf8d\\u03a3\\uee1a\\ub602\\u3b7a9\\udba0\\ude35\\u1680fU\\u205fTJh\", \"metadata\": {\"fq\\u001b\\udbaa\\udc5c3\": false, \"\": null}, \"timestamp\": \"2177-04-29T02:48:59.869242-08:00\"}], \"current_handoff\": {\"handoff_id\": \"handoff_cecdf2ba2492\", \"from_agent\": \"refund-officer\", \"to_agent\": \"refund-officer\", \"reason\": \"  \\udbea\\udc0c\\u007f\\u001f\\u000b\\u001f#~\\ub8e3<>\\u200a\\u205f\\u2028P\\u001d\", \"context\": null, \"history\": [], \"history_summary\": null, \"metadata\": {\"\\u000bo\\u527aAw\": {\"U\\udbe7\\uddbc\\u2260\\f\\u0825\\u00e9\": [7.626365806934432e-05, true, \"\\u001e\\u1e9e\\ucb30\\u001fA\\u666f\", 1.7446366630710708], \"\\ud83d\\ude00\\u001c\": {\"\\udb40\\udc01\": 30, \"\\u61b1\\u2029y}\\u00a0\": 379, \"(\\u231b\\u202f\\u3fc9\": 861752836479053, \"\\t\\u4820\\u6f5c'\\u6943\": null}}}, \"timestamp\": \"2178-12-21T20:01:54.606583+00:00\"}, \"status\": \"handoff_pending\", \"turn_count\": 11, \"max_turns\": 25, \"metadata\": {}, \"trace_id\": \"f1af56762c65f28c505d815aff550c90\", \"parent_span_id\": null, \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 363919, \"completion_tokens\": 715930, \"total_tokens\": 753326, \"model_usage\": {\" \": {\"prompt_tokens\": 850683, \"completion_tokens\": 786147, \"total_tokens\": 289112}}}}"
+      },
+      "run_id": "run_1c538e5f8de458cd",
+      "status": "cancelled",
+      "error": null,
+      "ttl": 86400
+    },
+    "expected": {
+      "commands": [
+        [
+          "get",
+          "orchestrator:run_state:run_1c538e5f8de458cd"
+        ],
+        [
+          "setex",
+          "orchestrator:run_state:run_1c538e5f8de458cd",
+          86400,
+          "{\"run_id\": \"run_1c538e5f8de458cd\", \"session_id\": null, \"user_id\": null, \"current_agent\": \"\\u7814\\u7a76\\u54e1\", \"agent_stack\": [\"\"], \"entry_agent\": \"\\u7814\\u7a76\\u54e1\", \"messages\": [{\"role\": \"system\", \"content\": \"N{TQ\\u8cc05\"}, {\"role\": \"system\", \"content\": \"x \\udbb5\\udf1b\\uabdda\\ufeffM\\udbfd\\uddde\\t\\u205f%\"}, {\"role\": \"system\", \"content\": true}, {\"role\": \"system\", \"content\": \" /\"}], \"pending_tool_calls\": [{\"id\": \"E\\u63b0|\\u3000\"}], \"handoff_chain\": [{\"handoff_id\": \"handoff_a3bc8c267779\", \"from_agent\": \"triage\", \"to_agent\": \"\\u7814\\u7a76\\u54e1\", \"reason\": \"\\u2003'\\u44926^\\udbb9\\udef4\\u202f\\uffff\\uf84f;4\\u65e4\\u2002\", \"history\": [{\"role\": \"user\", \"content\": [[], -4775790319400207, {\"\\tY\": \"\\u02c5\\u2728QK\\u001e:\", \"\": \"\\u32ec\"}]}, {\"role\": \"assistant\", \"content\": \"\\u3000E\"}], \"history_summary\": \"\\u2000_8\\uc38d\\ud86c\\udf8d\\u03a3\\uee1a\\ub602\\u3b7a9\\udba0\\ude35\\u1680fU\\u205fTJh\", \"metadata\": {\"fq\\u001b\\udbaa\\udc5c3\": false, \"\": null}, \"timestamp\": \"2177-04-29T02:48:59.869242-08:00\"}], \"current_handoff\": {\"handoff_id\": \"handoff_cecdf2ba2492\", \"from_agent\": \"refund-officer\", \"to_agent\": \"refund-officer\", \"reason\": \"  \\udbea\\udc0c\\u007f\\u001f\\u000b\\u001f#~\\ub8e3<>\\u200a\\u205f\\u2028P\\u001d\", \"context\": null, \"history\": [], \"history_summary\": null, \"metadata\": {\"\\u000bo\\u527aAw\": {\"U\\udbe7\\uddbc\\u2260\\f\\u0825\\u00e9\": [7.626365806934432e-05, true, \"\\u001e\\u1e9e\\ucb30\\u001fA\\u666f\", 1.7446366630710708], \"\\ud83d\\ude00\\u001c\": {\"\\udb40\\udc01\": 30, \"\\u61b1\\u2029y}\\u00a0\": 379, \"(\\u231b\\u202f\\u3fc9\": 861752836479053, \"\\t\\u4820\\u6f5c'\\u6943\": null}}}, \"timestamp\": \"2178-12-21T20:01:54.606583+00:00\"}, \"status\": \"cancelled\", \"turn_count\": 11, \"max_turns\": 25, \"metadata\": {}, \"trace_id\": \"f1af56762c65f28c505d815aff550c90\", \"parent_span_id\": null, \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 363919, \"completion_tokens\": 715930, \"total_tokens\": 753326, \"model_usage\": {\" \": {\"prompt_tokens\": 850683, \"completion_tokens\": 786147, \"total_tokens\": 289112}}}}"
+        ]
+      ],
+      "returned": {
+        "run_id": "run_1c538e5f8de458cd",
+        "session_id": null,
+        "user_id": null,
+        "current_agent": "\u7814\u7a76\u54e1",
+        "agent_stack": [
+          ""
+        ],
+        "entry_agent": "\u7814\u7a76\u54e1",
+        "messages": [
+          {
+            "role": "system",
+            "content": "N{TQ\u8cc05"
+          },
+          {
+            "role": "system",
+            "content": "x \udbb5\udf1b\uabdda\ufeffM\udbfd\uddde\t\u205f%"
+          },
+          {
+            "role": "system",
+            "content": true
+          },
+          {
+            "role": "system",
+            "content": " /"
+          }
+        ],
+        "pending_tool_calls": [
+          {
+            "id": "E\u63b0|\u3000"
+          }
+        ],
+        "handoff_chain": [
+          {
+            "handoff_id": "handoff_a3bc8c267779",
+            "from_agent": "triage",
+            "to_agent": "\u7814\u7a76\u54e1",
+            "reason": "\u2003'\u44926^\udbb9\udef4\u202f\uffff\uf84f;4\u65e4\u2002",
+            "history": [
+              {
+                "role": "user",
+                "content": [
+                  [],
+                  -4775790319400207,
+                  {
+                    "\tY": "\u02c5\u2728QK\u001e:",
+                    "": "\u32ec"
+                  }
+                ]
+              },
+              {
+                "role": "assistant",
+                "content": "\u3000E"
+              }
+            ],
+            "history_summary": "\u2000_8\uc38d\ud86c\udf8d\u03a3\uee1a\ub602\u3b7a9\udba0\ude35\u1680fU\u205fTJh",
+            "metadata": {
+              "fq\u001b\udbaa\udc5c3": false,
+              "": null
+            },
+            "timestamp": "2177-04-29T02:48:59.869242-08:00"
+          }
+        ],
+        "current_handoff": {
+          "handoff_id": "handoff_cecdf2ba2492",
+          "from_agent": "refund-officer",
+          "to_agent": "refund-officer",
+          "reason": "  \udbea\udc0c\u007f\u001f\u000b\u001f#~\ub8e3<>\u200a\u205f\u2028P\u001d",
+          "context": null,
+          "history": [],
+          "history_summary": null,
+          "metadata": {
+            "\u000bo\u527aAw": {
+              "U\udbe7\uddbc\u2260\f\u0825\u00e9": [
+                7.626365806934432e-05,
+                true,
+                "\u001e\u1e9e\ucb30\u001fA\u666f",
+                1.7446366630710708
+              ],
+              "\ud83d\ude00\u001c": {
+                "\udb40\udc01": 30,
+                "\u61b1\u2029y}\u00a0": 379,
+                "(\u231b\u202f\u3fc9": 861752836479053,
+                "\t\u4820\u6f5c'\u6943": null
+              }
+            }
+          },
+          "timestamp": "2178-12-21T20:01:54.606583+00:00"
+        },
+        "status": "cancelled",
+        "turn_count": 11,
+        "max_turns": 25,
+        "metadata": {},
+        "trace_id": "f1af56762c65f28c505d815aff550c90",
+        "parent_span_id": null,
+        "created_at": "2024-05-06T07:08:09.123456+00:00",
+        "updated_at": "2024-05-06T07:08:10+00:00",
+        "usage": {
+          "prompt_tokens": 363919,
+          "completion_tokens": 715930,
+          "total_tokens": 753326,
+          "model_usage": {
+            " ": {
+              "prompt_tokens": 850683,
+              "completion_tokens": 786147,
+              "total_tokens": 289112
+            }
+          }
+        }
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "run-state.update-status.0014",
+    "area": "run-state",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "stored": {
+        "orchestrator:run_state:run_de2f54a4c8d90354": "{\"run_id\": \"run_de2f54a4c8d90354\", \"session_id\": \"\", \"user_id\": \"\\ua1372\\uafc6\\u2006z(\\n\", \"current_agent\": \"\", \"agent_stack\": [], \"entry_agent\": \"triage\", \"messages\": [{\"role\": \"user\", \"content\": null}, {\"role\": \"system\", \"content\": null}, {\"role\": \"tool\", \"content\": {\"E\\udbb5\\udebe\": {}, \"\": {\"pi\\ud83d\\ude00\\u2f5fx\": 5e-324}, \"\\u2007\": -885}}], \"pending_tool_calls\": [{\"id\": \"oK\\u205f\\\"}=\"}, {\"id\": \"oK\\u205f\\\"}=\"}], \"handoff_chain\": [{\"handoff_id\": \"handoff_e1d1be52697d\", \"from_agent\": \"\", \"to_agent\": \"refund-officer\", \"reason\": \"\\u001f\\ub306.A\\ud820\\udc79\\u1840\\u03c2\\u001d\\udbbd\\udc35\\ub5aa{\\ud801\\udc00\", \"context\": \"\\uc0c5\\u5cc1\\ud84e\\udefbr\\udbb4\\udf2bp\\u202fC\\ud83d\\ude00\\ud806\\udee2\\u2005\\u99d5)\\ue035\\u9134x\\uaaac\\ufeff\\u200b\", \"history\": [{\"role\": \"user\", \"content\": 1115.541015625}, {\"role\": \"system\", \"content\": \"\\u8f15F\\uc75c\\udbd9\\udf31\\u000bA\\u4e2d\"}, {\"role\": \"system\", \"content\": \"\\ufbdet\\ud879\\udeeeK\\u001c\\u0007e\\u78feM\\ub70b:\"}, {\"role\": \"system\", \"content\": [[7.4152922283090135], [-2.2682518118799955e-14, 697, 3922333153519004, 900], [false]]}], \"history_summary\": null, \"metadata\": {\"\\u263b\\t\\u0085\\ue000\": [{\"\\u19d8\\udbd9\\ude87*\\u2028\": -617.5255663748853}]}, \"timestamp\": \"2146-04-13T06:41:53+00:30\"}], \"current_handoff\": {\"handoff_id\": \"handoff_3cf288a7a538\", \"from_agent\": \"\", \"to_agent\": \"\\u7814\\u7a76\\u54e1\", \"reason\": \"\\u03a3\", \"context\": \"\", \"history\": [{\"role\": \"user\", \"content\": [{\"\\u0085U\": false, \"4\\n\": false, \"\\\"\\u000b\\u98e4\\u5f71|\": -562.8956916366252}, true, \"\\\\\\ud86b\\udc4dI\\u5cc7QY\\ud807\\udf41\"]}], \"history_summary\": \"\\ud864\\udffd\", \"metadata\": {}, \"timestamp\": \"2028-01-04T03:56:41.213705\"}, \"status\": \"waiting_for_tool\", \"turn_count\": 27, \"max_turns\": 66, \"metadata\": {\"\": [{}]}, \"trace_id\": null, \"parent_span_id\": \"\\u1680p|>?[\\u000b!\", \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 147342, \"completion_tokens\": 927926, \"total_tokens\": 837536, \"model_usage\": {\"\\u9585\\udbaf\\udfeb\\ua758\\u98e9#\\u202f\": {\"prompt_tokens\": 820420, \"completion_tokens\": 222966, \"total_tokens\": 882742}}}}"
+      },
+      "run_id": "run_de2f54a4c8d90354",
+      "status": "failed",
+      "error": "Y]\u001bg\ud846\uddd8]",
+      "ttl": 415722
+    },
+    "expected": {
+      "commands": [
+        [
+          "get",
+          "orchestrator:run_state:run_de2f54a4c8d90354"
+        ],
+        [
+          "setex",
+          "orchestrator:run_state:run_de2f54a4c8d90354",
+          415722,
+          "{\"run_id\": \"run_de2f54a4c8d90354\", \"session_id\": \"\", \"user_id\": \"\\ua1372\\uafc6\\u2006z(\\n\", \"current_agent\": \"\", \"agent_stack\": [], \"entry_agent\": \"triage\", \"messages\": [{\"role\": \"user\", \"content\": null}, {\"role\": \"system\", \"content\": null}, {\"role\": \"tool\", \"content\": {\"E\\udbb5\\udebe\": {}, \"\": {\"pi\\ud83d\\ude00\\u2f5fx\": 5e-324}, \"\\u2007\": -885}}], \"pending_tool_calls\": [{\"id\": \"oK\\u205f\\\"}=\"}, {\"id\": \"oK\\u205f\\\"}=\"}], \"handoff_chain\": [{\"handoff_id\": \"handoff_e1d1be52697d\", \"from_agent\": \"\", \"to_agent\": \"refund-officer\", \"reason\": \"\\u001f\\ub306.A\\ud820\\udc79\\u1840\\u03c2\\u001d\\udbbd\\udc35\\ub5aa{\\ud801\\udc00\", \"context\": \"\\uc0c5\\u5cc1\\ud84e\\udefbr\\udbb4\\udf2bp\\u202fC\\ud83d\\ude00\\ud806\\udee2\\u2005\\u99d5)\\ue035\\u9134x\\uaaac\\ufeff\\u200b\", \"history\": [{\"role\": \"user\", \"content\": 1115.541015625}, {\"role\": \"system\", \"content\": \"\\u8f15F\\uc75c\\udbd9\\udf31\\u000bA\\u4e2d\"}, {\"role\": \"system\", \"content\": \"\\ufbdet\\ud879\\udeeeK\\u001c\\u0007e\\u78feM\\ub70b:\"}, {\"role\": \"system\", \"content\": [[7.4152922283090135], [-2.2682518118799955e-14, 697, 3922333153519004, 900], [false]]}], \"history_summary\": null, \"metadata\": {\"\\u263b\\t\\u0085\\ue000\": [{\"\\u19d8\\udbd9\\ude87*\\u2028\": -617.5255663748853}]}, \"timestamp\": \"2146-04-13T06:41:53+00:30\"}], \"current_handoff\": {\"handoff_id\": \"handoff_3cf288a7a538\", \"from_agent\": \"\", \"to_agent\": \"\\u7814\\u7a76\\u54e1\", \"reason\": \"\\u03a3\", \"context\": \"\", \"history\": [{\"role\": \"user\", \"content\": [{\"\\u0085U\": false, \"4\\n\": false, \"\\\"\\u000b\\u98e4\\u5f71|\": -562.8956916366252}, true, \"\\\\\\ud86b\\udc4dI\\u5cc7QY\\ud807\\udf41\"]}], \"history_summary\": \"\\ud864\\udffd\", \"metadata\": {}, \"timestamp\": \"2028-01-04T03:56:41.213705\"}, \"status\": \"failed\", \"turn_count\": 27, \"max_turns\": 66, \"metadata\": {\"\": [{}], \"error\": \"Y]\\u001bg\\ud846\\uddd8]\"}, \"trace_id\": null, \"parent_span_id\": \"\\u1680p|>?[\\u000b!\", \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 147342, \"completion_tokens\": 927926, \"total_tokens\": 837536, \"model_usage\": {\"\\u9585\\udbaf\\udfeb\\ua758\\u98e9#\\u202f\": {\"prompt_tokens\": 820420, \"completion_tokens\": 222966, \"total_tokens\": 882742}}}}"
+        ],
+        [
+          "sadd",
+          "orchestrator:run_state:idx:user:\ua1372\uafc6\u2006z(\n",
+          "run_de2f54a4c8d90354"
+        ],
+        [
+          "expire",
+          "orchestrator:run_state:idx:user:\ua1372\uafc6\u2006z(\n",
+          415722
+        ]
+      ],
+      "returned": {
+        "run_id": "run_de2f54a4c8d90354",
+        "session_id": "",
+        "user_id": "\ua1372\uafc6\u2006z(\n",
+        "current_agent": "",
+        "agent_stack": [],
+        "entry_agent": "triage",
+        "messages": [
+          {
+            "role": "user",
+            "content": null
+          },
+          {
+            "role": "system",
+            "content": null
+          },
+          {
+            "role": "tool",
+            "content": {
+              "E\udbb5\udebe": {},
+              "": {
+                "pi\ud83d\ude00\u2f5fx": 5e-324
+              },
+              "\u2007": -885
+            }
+          }
+        ],
+        "pending_tool_calls": [
+          {
+            "id": "oK\u205f\"}="
+          },
+          {
+            "id": "oK\u205f\"}="
+          }
+        ],
+        "handoff_chain": [
+          {
+            "handoff_id": "handoff_e1d1be52697d",
+            "from_agent": "",
+            "to_agent": "refund-officer",
+            "reason": "\u001f\ub306.A\ud820\udc79\u1840\u03c2\u001d\udbbd\udc35\ub5aa{\ud801\udc00",
+            "context": "\uc0c5\u5cc1\ud84e\udefbr\udbb4\udf2bp\u202fC\ud83d\ude00\ud806\udee2\u2005\u99d5)\ue035\u9134x\uaaac\ufeff\u200b",
+            "history": [
+              {
+                "role": "user",
+                "content": 1115.541015625
+              },
+              {
+                "role": "system",
+                "content": "\u8f15F\uc75c\udbd9\udf31\u000bA\u4e2d"
+              },
+              {
+                "role": "system",
+                "content": "\ufbdet\ud879\udeeeK\u001c\u0007e\u78feM\ub70b:"
+              },
+              {
+                "role": "system",
+                "content": [
+                  [
+                    7.4152922283090135
+                  ],
+                  [
+                    -2.2682518118799955e-14,
+                    697,
+                    3922333153519004,
+                    900
+                  ],
+                  [
+                    false
+                  ]
+                ]
+              }
+            ],
+            "history_summary": null,
+            "metadata": {
+              "\u263b\t\u0085\ue000": [
+                {
+                  "\u19d8\udbd9\ude87*\u2028": -617.5255663748853
+                }
+              ]
+            },
+            "timestamp": "2146-04-13T06:41:53+00:30"
+          }
+        ],
+        "current_handoff": {
+          "handoff_id": "handoff_3cf288a7a538",
+          "from_agent": "",
+          "to_agent": "\u7814\u7a76\u54e1",
+          "reason": "\u03a3",
+          "context": "",
+          "history": [
+            {
+              "role": "user",
+              "content": [
+                {
+                  "\u0085U": false,
+                  "4\n": false,
+                  "\"\u000b\u98e4\u5f71|": -562.8956916366252
+                },
+                true,
+                "\\\ud86b\udc4dI\u5cc7QY\ud807\udf41"
+              ]
+            }
+          ],
+          "history_summary": "\ud864\udffd",
+          "metadata": {},
+          "timestamp": "2028-01-04T03:56:41.213705"
+        },
+        "status": "failed",
+        "turn_count": 27,
+        "max_turns": 66,
+        "metadata": {
+          "": [
+            {}
+          ],
+          "error": "Y]\u001bg\ud846\uddd8]"
+        },
+        "trace_id": null,
+        "parent_span_id": "\u1680p|>?[\u000b!",
+        "created_at": "2024-05-06T07:08:09.123456+00:00",
+        "updated_at": "2024-05-06T07:08:10+00:00",
+        "usage": {
+          "prompt_tokens": 147342,
+          "completion_tokens": 927926,
+          "total_tokens": 837536,
+          "model_usage": {
+            "\u9585\udbaf\udfeb\ua758\u98e9#\u202f": {
+              "prompt_tokens": 820420,
+              "completion_tokens": 222966,
+              "total_tokens": 882742
+            }
+          }
+        }
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "run-state.update-status.0015",
+    "area": "run-state",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "stored": {
+        "orchestrator:run_state:run_4291c2135d986067": "{\"run_id\": \"run_4291c2135d986067\", \"session_id\": \"\", \"user_id\": \"\\u2029\\u454f\\u7f63I\\ufeff>b\\ud84b\\udf3a\\u8650E\", \"current_agent\": \"refund-officer\", \"agent_stack\": [\"refund-officer\", \"\"], \"entry_agent\": \"\", \"messages\": [], \"pending_tool_calls\": [], \"handoff_chain\": [], \"current_handoff\": null, \"status\": \"waiting_for_tool\", \"turn_count\": 8, \"max_turns\": 25, \"metadata\": {\"!\\uc3aa\\u2001\\u200b\\u2006\": \"\\udbb9\\udd23dW\\ucc9f\\u00a0\\u37f4d\"}, \"trace_id\": \"caaac5884c2ce83a8d4bd8a3ee56c201\", \"parent_span_id\": \"\\r\\uae1d\\ub63a\\u18e8\\ue000\\u001f#,\", \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 273290, \"completion_tokens\": 676078, \"total_tokens\": 118820, \"model_usage\": {}}}"
+      },
+      "run_id": "run_4291c2135d986067",
+      "status": "completed",
+      "error": "\u2732\uab70\u2bb8-\u2009t",
+      "ttl": 86400
+    },
+    "expected": {
+      "commands": [
+        [
+          "get",
+          "orchestrator:run_state:run_4291c2135d986067"
+        ],
+        [
+          "setex",
+          "orchestrator:run_state:run_4291c2135d986067",
+          86400,
+          "{\"run_id\": \"run_4291c2135d986067\", \"session_id\": \"\", \"user_id\": \"\\u2029\\u454f\\u7f63I\\ufeff>b\\ud84b\\udf3a\\u8650E\", \"current_agent\": \"refund-officer\", \"agent_stack\": [\"refund-officer\", \"\"], \"entry_agent\": \"\", \"messages\": [], \"pending_tool_calls\": [], \"handoff_chain\": [], \"current_handoff\": null, \"status\": \"completed\", \"turn_count\": 8, \"max_turns\": 25, \"metadata\": {\"!\\uc3aa\\u2001\\u200b\\u2006\": \"\\udbb9\\udd23dW\\ucc9f\\u00a0\\u37f4d\", \"error\": \"\\u2732\\uab70\\u2bb8-\\u2009t\"}, \"trace_id\": \"caaac5884c2ce83a8d4bd8a3ee56c201\", \"parent_span_id\": \"\\r\\uae1d\\ub63a\\u18e8\\ue000\\u001f#,\", \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 273290, \"completion_tokens\": 676078, \"total_tokens\": 118820, \"model_usage\": {}}}"
+        ],
+        [
+          "sadd",
+          "orchestrator:run_state:idx:user:\u2029\u454f\u7f63I\ufeff>b\ud84b\udf3a\u8650E",
+          "run_4291c2135d986067"
+        ],
+        [
+          "expire",
+          "orchestrator:run_state:idx:user:\u2029\u454f\u7f63I\ufeff>b\ud84b\udf3a\u8650E",
+          86400
+        ]
+      ],
+      "returned": {
+        "run_id": "run_4291c2135d986067",
+        "session_id": "",
+        "user_id": "\u2029\u454f\u7f63I\ufeff>b\ud84b\udf3a\u8650E",
+        "current_agent": "refund-officer",
+        "agent_stack": [
+          "refund-officer",
+          ""
+        ],
+        "entry_agent": "",
+        "messages": [],
+        "pending_tool_calls": [],
+        "handoff_chain": [],
+        "current_handoff": null,
+        "status": "completed",
+        "turn_count": 8,
+        "max_turns": 25,
+        "metadata": {
+          "!\uc3aa\u2001\u200b\u2006": "\udbb9\udd23dW\ucc9f\u00a0\u37f4d",
+          "error": "\u2732\uab70\u2bb8-\u2009t"
+        },
+        "trace_id": "caaac5884c2ce83a8d4bd8a3ee56c201",
+        "parent_span_id": "\r\uae1d\ub63a\u18e8\ue000\u001f#,",
+        "created_at": "2024-05-06T07:08:09.123456+00:00",
+        "updated_at": "2024-05-06T07:08:10+00:00",
+        "usage": {
+          "prompt_tokens": 273290,
+          "completion_tokens": 676078,
+          "total_tokens": 118820,
+          "model_usage": {}
+        }
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "run-state.update-status.0016",
+    "area": "run-state",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "stored": {
+        "orchestrator:run_state:run_4b6ea5db6442756c": "{\"run_id\": \"run_4b6ea5db6442756c\", \"session_id\": \"\", \"user_id\": \"C\\ud835\\udd18\\ue000\\u8d22\\udbb2\\udcbb4\\u001d\\ue542\\udbf1\\udf35\", \"current_agent\": \"refund-officer\", \"agent_stack\": [\"\"], \"entry_agent\": \"refund-officer\", \"messages\": [{\"role\": \"tool\", \"content\": [1e-05, {}]}, {\"role\": \"tool\", \"content\": {\"K|I=v\\u2008\": [\"|2\\udb8d\\udeb5\\udbaf\\udeee\\uaf3a\", \"v-\\ud883\\ude9a\\udb82\\udf01\", \"B\\udb90\\udd4d?\\u001c\\u1e9e\\u5eaf\\u5071\\uacb1h\", \"\"], \"\\udb8e\\uddcab\\udbff\\udfff &\": [\"@:\\n\\u4e2do\\u323a0\\u3000\", true]}}], \"pending_tool_calls\": [{\"id\": \"\\u18b7\\f\\ud857\\uddb3\\ud83d\\ude00\\udbfd\\udca8\\u13f9\"}], \"handoff_chain\": [], \"current_handoff\": null, \"status\": \"handoff_pending\", \"turn_count\": 15, \"max_turns\": 25, \"metadata\": {\"\\u205f\": [{\"\\u5994ovn\\udb92\\ude36\\u1108\": \"\\u2000\\u2008\\u373aN\\udb8e\\udcc9\\u205f\\udbba\\udd93r\\udbce\\udf33\\u2028\"}, 373, true], \"\": null}, \"trace_id\": null, \"parent_span_id\": null, \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 834177, \"completion_tokens\": 813029, \"total_tokens\": 512260, \"model_usage\": {\"0\\ud83d\\udce9\\udb9b\\udff6\": {\"prompt_tokens\": 612794, \"completion_tokens\": 289436, \"total_tokens\": 622827}, \"\\u8f22h\\u0149'\\u1b97\": {\"prompt_tokens\": 663924, \"completion_tokens\": 50447, \"total_tokens\": 43443}}}}"
+      },
+      "run_id": "run_4b6ea5db6442756c",
+      "status": "waiting_for_input",
+      "error": "\u13a0\"g\u13a08\ufb01\u753du\udb9b\udf5e\udbd2\ude33\ud876\udd00\uc22b\u001d$",
+      "ttl": 371636
+    },
+    "expected": {
+      "commands": [
+        [
+          "get",
+          "orchestrator:run_state:run_4b6ea5db6442756c"
+        ],
+        [
+          "setex",
+          "orchestrator:run_state:run_4b6ea5db6442756c",
+          371636,
+          "{\"run_id\": \"run_4b6ea5db6442756c\", \"session_id\": \"\", \"user_id\": \"C\\ud835\\udd18\\ue000\\u8d22\\udbb2\\udcbb4\\u001d\\ue542\\udbf1\\udf35\", \"current_agent\": \"refund-officer\", \"agent_stack\": [\"\"], \"entry_agent\": \"refund-officer\", \"messages\": [{\"role\": \"tool\", \"content\": [1e-05, {}]}, {\"role\": \"tool\", \"content\": {\"K|I=v\\u2008\": [\"|2\\udb8d\\udeb5\\udbaf\\udeee\\uaf3a\", \"v-\\ud883\\ude9a\\udb82\\udf01\", \"B\\udb90\\udd4d?\\u001c\\u1e9e\\u5eaf\\u5071\\uacb1h\", \"\"], \"\\udb8e\\uddcab\\udbff\\udfff &\": [\"@:\\n\\u4e2do\\u323a0\\u3000\", true]}}], \"pending_tool_calls\": [{\"id\": \"\\u18b7\\f\\ud857\\uddb3\\ud83d\\ude00\\udbfd\\udca8\\u13f9\"}], \"handoff_chain\": [], \"current_handoff\": null, \"status\": \"waiting_for_input\", \"turn_count\": 15, \"max_turns\": 25, \"metadata\": {\"\\u205f\": [{\"\\u5994ovn\\udb92\\ude36\\u1108\": \"\\u2000\\u2008\\u373aN\\udb8e\\udcc9\\u205f\\udbba\\udd93r\\udbce\\udf33\\u2028\"}, 373, true], \"\": null, \"error\": \"\\u13a0\\\"g\\u13a08\\ufb01\\u753du\\udb9b\\udf5e\\udbd2\\ude33\\ud876\\udd00\\uc22b\\u001d$\"}, \"trace_id\": null, \"parent_span_id\": null, \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 834177, \"completion_tokens\": 813029, \"total_tokens\": 512260, \"model_usage\": {\"0\\ud83d\\udce9\\udb9b\\udff6\": {\"prompt_tokens\": 612794, \"completion_tokens\": 289436, \"total_tokens\": 622827}, \"\\u8f22h\\u0149'\\u1b97\": {\"prompt_tokens\": 663924, \"completion_tokens\": 50447, \"total_tokens\": 43443}}}}"
+        ],
+        [
+          "sadd",
+          "orchestrator:run_state:idx:user:C\ud835\udd18\ue000\u8d22\udbb2\udcbb4\u001d\ue542\udbf1\udf35",
+          "run_4b6ea5db6442756c"
+        ],
+        [
+          "expire",
+          "orchestrator:run_state:idx:user:C\ud835\udd18\ue000\u8d22\udbb2\udcbb4\u001d\ue542\udbf1\udf35",
+          371636
+        ]
+      ],
+      "returned": {
+        "run_id": "run_4b6ea5db6442756c",
+        "session_id": "",
+        "user_id": "C\ud835\udd18\ue000\u8d22\udbb2\udcbb4\u001d\ue542\udbf1\udf35",
+        "current_agent": "refund-officer",
+        "agent_stack": [
+          ""
+        ],
+        "entry_agent": "refund-officer",
+        "messages": [
+          {
+            "role": "tool",
+            "content": [
+              1e-05,
+              {}
+            ]
+          },
+          {
+            "role": "tool",
+            "content": {
+              "K|I=v\u2008": [
+                "|2\udb8d\udeb5\udbaf\udeee\uaf3a",
+                "v-\ud883\ude9a\udb82\udf01",
+                "B\udb90\udd4d?\u001c\u1e9e\u5eaf\u5071\uacb1h",
+                ""
+              ],
+              "\udb8e\uddcab\udbff\udfff &": [
+                "@:\n\u4e2do\u323a0\u3000",
+                true
+              ]
+            }
+          }
+        ],
+        "pending_tool_calls": [
+          {
+            "id": "\u18b7\f\ud857\uddb3\ud83d\ude00\udbfd\udca8\u13f9"
+          }
+        ],
+        "handoff_chain": [],
+        "current_handoff": null,
+        "status": "waiting_for_input",
+        "turn_count": 15,
+        "max_turns": 25,
+        "metadata": {
+          "\u205f": [
+            {
+              "\u5994ovn\udb92\ude36\u1108": "\u2000\u2008\u373aN\udb8e\udcc9\u205f\udbba\udd93r\udbce\udf33\u2028"
+            },
+            373,
+            true
+          ],
+          "": null,
+          "error": "\u13a0\"g\u13a08\ufb01\u753du\udb9b\udf5e\udbd2\ude33\ud876\udd00\uc22b\u001d$"
+        },
+        "trace_id": null,
+        "parent_span_id": null,
+        "created_at": "2024-05-06T07:08:09.123456+00:00",
+        "updated_at": "2024-05-06T07:08:10+00:00",
+        "usage": {
+          "prompt_tokens": 834177,
+          "completion_tokens": 813029,
+          "total_tokens": 512260,
+          "model_usage": {
+            "0\ud83d\udce9\udb9b\udff6": {
+              "prompt_tokens": 612794,
+              "completion_tokens": 289436,
+              "total_tokens": 622827
+            },
+            "\u8f22h\u0149'\u1b97": {
+              "prompt_tokens": 663924,
+              "completion_tokens": 50447,
+              "total_tokens": 43443
+            }
+          }
+        }
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "run-state.update-status.0017",
+    "area": "run-state",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "stored": {
+        "orchestrator:run_state:run_f1bd105b2f599927": "{\"run_id\": \"run_f1bd105b2f599927\", \"session_id\": \"\", \"user_id\": \"\\u2000sw+\\u00e9M\\u3000\\ud85e\\uddaaw(\", \"current_agent\": \"\", \"agent_stack\": [\"\\u7814\\u7a76\\u54e1\", \"agent \\u00fc\"], \"entry_agent\": \"\\u7814\\u7a76\\u54e1\", \"messages\": [{\"role\": \"assistant\", \"content\": null}, {\"role\": \"system\", \"content\": 40.1396484375}], \"pending_tool_calls\": [{\"id\": \".\\u001f#\\u1142\\ufb01\\udb8d\\ude5f\"}], \"handoff_chain\": [], \"current_handoff\": null, \"status\": \"running\", \"turn_count\": 18, \"max_turns\": 25, \"metadata\": {\"\\u01c5d\\ufd49\\ueb1c\\u007f\": \"o\\u00ad\\u0085F\", \"\": []}, \"trace_id\": \"c18af3cbb9a0efe76a6af8d89a8b875e\", \"parent_span_id\": null, \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 411773, \"completion_tokens\": 507411, \"total_tokens\": 973929, \"model_usage\": {}}}"
+      },
+      "run_id": "run_f1bd105b2f599927",
+      "status": "running",
+      "error": null,
+      "ttl": 86400
+    },
+    "expected": {
+      "commands": [
+        [
+          "get",
+          "orchestrator:run_state:run_f1bd105b2f599927"
+        ],
+        [
+          "setex",
+          "orchestrator:run_state:run_f1bd105b2f599927",
+          86400,
+          "{\"run_id\": \"run_f1bd105b2f599927\", \"session_id\": \"\", \"user_id\": \"\\u2000sw+\\u00e9M\\u3000\\ud85e\\uddaaw(\", \"current_agent\": \"\", \"agent_stack\": [\"\\u7814\\u7a76\\u54e1\", \"agent \\u00fc\"], \"entry_agent\": \"\\u7814\\u7a76\\u54e1\", \"messages\": [{\"role\": \"assistant\", \"content\": null}, {\"role\": \"system\", \"content\": 40.1396484375}], \"pending_tool_calls\": [{\"id\": \".\\u001f#\\u1142\\ufb01\\udb8d\\ude5f\"}], \"handoff_chain\": [], \"current_handoff\": null, \"status\": \"running\", \"turn_count\": 18, \"max_turns\": 25, \"metadata\": {\"\\u01c5d\\ufd49\\ueb1c\\u007f\": \"o\\u00ad\\u0085F\", \"\": []}, \"trace_id\": \"c18af3cbb9a0efe76a6af8d89a8b875e\", \"parent_span_id\": null, \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 411773, \"completion_tokens\": 507411, \"total_tokens\": 973929, \"model_usage\": {}}}"
+        ],
+        [
+          "sadd",
+          "orchestrator:run_state:idx:user:\u2000sw+\u00e9M\u3000\ud85e\uddaaw(",
+          "run_f1bd105b2f599927"
+        ],
+        [
+          "expire",
+          "orchestrator:run_state:idx:user:\u2000sw+\u00e9M\u3000\ud85e\uddaaw(",
+          86400
+        ]
+      ],
+      "returned": {
+        "run_id": "run_f1bd105b2f599927",
+        "session_id": "",
+        "user_id": "\u2000sw+\u00e9M\u3000\ud85e\uddaaw(",
+        "current_agent": "",
+        "agent_stack": [
+          "\u7814\u7a76\u54e1",
+          "agent \u00fc"
+        ],
+        "entry_agent": "\u7814\u7a76\u54e1",
+        "messages": [
+          {
+            "role": "assistant",
+            "content": null
+          },
+          {
+            "role": "system",
+            "content": 40.1396484375
+          }
+        ],
+        "pending_tool_calls": [
+          {
+            "id": ".\u001f#\u1142\ufb01\udb8d\ude5f"
+          }
+        ],
+        "handoff_chain": [],
+        "current_handoff": null,
+        "status": "running",
+        "turn_count": 18,
+        "max_turns": 25,
+        "metadata": {
+          "\u01c5d\ufd49\ueb1c\u007f": "o\u00ad\u0085F",
+          "": []
+        },
+        "trace_id": "c18af3cbb9a0efe76a6af8d89a8b875e",
+        "parent_span_id": null,
+        "created_at": "2024-05-06T07:08:09.123456+00:00",
+        "updated_at": "2024-05-06T07:08:10+00:00",
+        "usage": {
+          "prompt_tokens": 411773,
+          "completion_tokens": 507411,
+          "total_tokens": 973929,
+          "model_usage": {}
+        }
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "run-state.update-status.0018",
+    "area": "run-state",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "stored": {
+        "orchestrator:run_state:run_878e2e3bf5ec6b6c": "{\"run_id\": \"run_878e2e3bf5ec6b6c\", \"session_id\": \"\", \"user_id\": \"\\ud83d\\ude00a\\u001f\\ud505\\u4731\\u6050\", \"current_agent\": \"\\u7814\\u7a76\\u54e1\", \"agent_stack\": [], \"entry_agent\": \"triage\", \"messages\": [{\"role\": \"assistant\", \"content\": {\"\": {}}}, {\"role\": \"assistant\", \"content\": [\"&}\\udbff\\udfff\\u202fn\\\\\\ud882\\udfab\", 668.9842886345657, [-647], {\"\\u2028C\": 4562645568225728, \"OT\\u4d38\": false}]}, {\"role\": \"system\", \"content\": {\"\\u03a3Z\\udb99\\udf87\\ue8e9\": [], \"\\u9e34,\\u5d27\": 0.0007496472686620803, \"'F\\u3b18~\\u72f0\": [29298.996292216318]}}], \"pending_tool_calls\": [{\"id\": \"\"}, {\"id\": \"\"}], \"handoff_chain\": [{\"handoff_id\": \"handoff_b3edb2078791\", \"from_agent\": \"\\u7814\\u7a76\\u54e1\", \"to_agent\": \"refund-officer\", \"reason\": \"\\\"Y\\ufb01P\\u000b\\u4e2d\\u26f1M\\u00df\\u200a\\ua8d6\\ucd9eb\\uad98\\ud81e\\udd79&\\u50fa-\\u202f\", \"context\": \":\\u03de7\\ue000\\u2000\\u9d584\", \"history\": [{\"role\": \"system\", \"content\": {\"\\uedcb\\uf4f6\\n\\udb98\\ude41h\\udbe7\\udde1\": 714, \"9\\ud862\\udc50\\u4e2d\\u200b\": {\"\\udbc1\\ude90\\ud85e\\ude10\\u00a0\\ud6ce\\u03c2\": null, \"\\u0f3b\": 10271.6875, \"\": \",\\u72b7\\u6a3c\\u2000~\\u001e{\\u3000\\\\\", \"\\u4b8d\\u4f53\\udbee\\udcc6\\ud0a5\": 247}}}], \"history_summary\": \"\\ubcbcOt\\ud835\\udd18B\\u7711\\\\f\\u001fL~<\\u205f\\u2002i\\ud867\\udc61z\\ud805\\udcb1\\u200b\\u6e32\\u8895\\u0e88:i\\uf1fa\", \"timestamp\": \"2080-09-20T05:02:12.479543-05:00\"}], \"current_handoff\": null, \"status\": \"failed\", \"turn_count\": 1, \"max_turns\": 25, \"metadata\": {\"\": -6896739064415077}, \"trace_id\": \"8f47c5e728f6d13a0b1591311478633a\", \"parent_span_id\": null, \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 901294, \"completion_tokens\": 749152, \"total_tokens\": 933939, \"model_usage\": {\"\\ud83d\\ude00\\udbb2\\udfea\\udbdd\\udde2+\\u5b04\\r\": {\"prompt_tokens\": 589135, \"completion_tokens\": 64098, \"total_tokens\": 545721}}}}"
+      },
+      "run_id": "run_878e2e3bf5ec6b6c",
+      "status": "failed",
+      "error": "",
+      "ttl": 243371
+    },
+    "expected": {
+      "commands": [
+        [
+          "get",
+          "orchestrator:run_state:run_878e2e3bf5ec6b6c"
+        ],
+        [
+          "setex",
+          "orchestrator:run_state:run_878e2e3bf5ec6b6c",
+          243371,
+          "{\"run_id\": \"run_878e2e3bf5ec6b6c\", \"session_id\": \"\", \"user_id\": \"\\ud83d\\ude00a\\u001f\\ud505\\u4731\\u6050\", \"current_agent\": \"\\u7814\\u7a76\\u54e1\", \"agent_stack\": [], \"entry_agent\": \"triage\", \"messages\": [{\"role\": \"assistant\", \"content\": {\"\": {}}}, {\"role\": \"assistant\", \"content\": [\"&}\\udbff\\udfff\\u202fn\\\\\\ud882\\udfab\", 668.9842886345657, [-647], {\"\\u2028C\": 4562645568225728, \"OT\\u4d38\": false}]}, {\"role\": \"system\", \"content\": {\"\\u03a3Z\\udb99\\udf87\\ue8e9\": [], \"\\u9e34,\\u5d27\": 0.0007496472686620803, \"'F\\u3b18~\\u72f0\": [29298.996292216318]}}], \"pending_tool_calls\": [{\"id\": \"\"}, {\"id\": \"\"}], \"handoff_chain\": [{\"handoff_id\": \"handoff_b3edb2078791\", \"from_agent\": \"\\u7814\\u7a76\\u54e1\", \"to_agent\": \"refund-officer\", \"reason\": \"\\\"Y\\ufb01P\\u000b\\u4e2d\\u26f1M\\u00df\\u200a\\ua8d6\\ucd9eb\\uad98\\ud81e\\udd79&\\u50fa-\\u202f\", \"context\": \":\\u03de7\\ue000\\u2000\\u9d584\", \"history\": [{\"role\": \"system\", \"content\": {\"\\uedcb\\uf4f6\\n\\udb98\\ude41h\\udbe7\\udde1\": 714, \"9\\ud862\\udc50\\u4e2d\\u200b\": {\"\\udbc1\\ude90\\ud85e\\ude10\\u00a0\\ud6ce\\u03c2\": null, \"\\u0f3b\": 10271.6875, \"\": \",\\u72b7\\u6a3c\\u2000~\\u001e{\\u3000\\\\\", \"\\u4b8d\\u4f53\\udbee\\udcc6\\ud0a5\": 247}}}], \"history_summary\": \"\\ubcbcOt\\ud835\\udd18B\\u7711\\\\f\\u001fL~<\\u205f\\u2002i\\ud867\\udc61z\\ud805\\udcb1\\u200b\\u6e32\\u8895\\u0e88:i\\uf1fa\", \"timestamp\": \"2080-09-20T05:02:12.479543-05:00\"}], \"current_handoff\": null, \"status\": \"failed\", \"turn_count\": 1, \"max_turns\": 25, \"metadata\": {\"\": -6896739064415077}, \"trace_id\": \"8f47c5e728f6d13a0b1591311478633a\", \"parent_span_id\": null, \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 901294, \"completion_tokens\": 749152, \"total_tokens\": 933939, \"model_usage\": {\"\\ud83d\\ude00\\udbb2\\udfea\\udbdd\\udde2+\\u5b04\\r\": {\"prompt_tokens\": 589135, \"completion_tokens\": 64098, \"total_tokens\": 545721}}}}"
+        ],
+        [
+          "sadd",
+          "orchestrator:run_state:idx:user:\ud83d\ude00a\u001f\ud505\u4731\u6050",
+          "run_878e2e3bf5ec6b6c"
+        ],
+        [
+          "expire",
+          "orchestrator:run_state:idx:user:\ud83d\ude00a\u001f\ud505\u4731\u6050",
+          243371
+        ]
+      ],
+      "returned": {
+        "run_id": "run_878e2e3bf5ec6b6c",
+        "session_id": "",
+        "user_id": "\ud83d\ude00a\u001f\ud505\u4731\u6050",
+        "current_agent": "\u7814\u7a76\u54e1",
+        "agent_stack": [],
+        "entry_agent": "triage",
+        "messages": [
+          {
+            "role": "assistant",
+            "content": {
+              "": {}
+            }
+          },
+          {
+            "role": "assistant",
+            "content": [
+              "&}\udbff\udfff\u202fn\\\ud882\udfab",
+              668.9842886345657,
+              [
+                -647
+              ],
+              {
+                "\u2028C": 4562645568225728,
+                "OT\u4d38": false
+              }
+            ]
+          },
+          {
+            "role": "system",
+            "content": {
+              "\u03a3Z\udb99\udf87\ue8e9": [],
+              "\u9e34,\u5d27": 0.0007496472686620803,
+              "'F\u3b18~\u72f0": [
+                29298.996292216318
+              ]
+            }
+          }
+        ],
+        "pending_tool_calls": [
+          {
+            "id": ""
+          },
+          {
+            "id": ""
+          }
+        ],
+        "handoff_chain": [
+          {
+            "handoff_id": "handoff_b3edb2078791",
+            "from_agent": "\u7814\u7a76\u54e1",
+            "to_agent": "refund-officer",
+            "reason": "\"Y\ufb01P\u000b\u4e2d\u26f1M\u00df\u200a\ua8d6\ucd9eb\uad98\ud81e\udd79&\u50fa-\u202f",
+            "context": ":\u03de7\ue000\u2000\u9d584",
+            "history": [
+              {
+                "role": "system",
+                "content": {
+                  "\uedcb\uf4f6\n\udb98\ude41h\udbe7\udde1": 714,
+                  "9\ud862\udc50\u4e2d\u200b": {
+                    "\udbc1\ude90\ud85e\ude10\u00a0\ud6ce\u03c2": null,
+                    "\u0f3b": 10271.6875,
+                    "": ",\u72b7\u6a3c\u2000~\u001e{\u3000\\",
+                    "\u4b8d\u4f53\udbee\udcc6\ud0a5": 247
+                  }
+                }
+              }
+            ],
+            "history_summary": "\ubcbcOt\ud835\udd18B\u7711\\f\u001fL~<\u205f\u2002i\ud867\udc61z\ud805\udcb1\u200b\u6e32\u8895\u0e88:i\uf1fa",
+            "timestamp": "2080-09-20T05:02:12.479543-05:00"
+          }
+        ],
+        "current_handoff": null,
+        "status": "failed",
+        "turn_count": 1,
+        "max_turns": 25,
+        "metadata": {
+          "": -6896739064415077
+        },
+        "trace_id": "8f47c5e728f6d13a0b1591311478633a",
+        "parent_span_id": null,
+        "created_at": "2024-05-06T07:08:09.123456+00:00",
+        "updated_at": "2024-05-06T07:08:10+00:00",
+        "usage": {
+          "prompt_tokens": 901294,
+          "completion_tokens": 749152,
+          "total_tokens": 933939,
+          "model_usage": {
+            "\ud83d\ude00\udbb2\udfea\udbdd\udde2+\u5b04\r": {
+              "prompt_tokens": 589135,
+              "completion_tokens": 64098,
+              "total_tokens": 545721
+            }
+          }
+        }
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "run-state.update-status.0019",
+    "area": "run-state",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "stored": {
+        "orchestrator:run_state:run_856e43eb32cc382b": "{\"run_id\": \"run_856e43eb32cc382b\", \"session_id\": \"\", \"user_id\": null, \"current_agent\": \"agent \\u00fc\", \"agent_stack\": [], \"entry_agent\": \"agent \\u00fc\", \"messages\": [{\"role\": \"assistant\", \"content\": -151.85844386389874}], \"pending_tool_calls\": [{\"id\": \"\\u200b\\ud858\\ude17\"}], \"handoff_chain\": [], \"current_handoff\": {\"handoff_id\": \"handoff_eb189355ba10\", \"from_agent\": \"triage\", \"to_agent\": \"triage\", \"reason\": \"\\udb86\\udefd\\udbcb\\udfa0\\udba5\\udc26\\udbbb\\udc127\\u708c\\u03c2\\u2c68\", \"context\": \"U|\\ub145\\ubf78r\\u69f1q\\u2004\\f\\ud83d\\ude00\\udb81\\udc72\\u00a0\", \"history\": [{\"role\": \"system\", \"content\": \"\\u00072\"}], \"metadata\": {\"\\u2275\\f{\\u2000\": null}, \"timestamp\": \"2118-12-24T20:32:32.502744-12:00\"}, \"status\": \"running\", \"turn_count\": 4, \"max_turns\": 51, \"metadata\": {\"\\u1f8c\\ufb01\\u001b\": -5564525202799660}, \"trace_id\": null, \"parent_span_id\": \"\\u95d3\\u001c5\", \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 847829, \"completion_tokens\": 17597, \"total_tokens\": 863579, \"model_usage\": {\"ce?\": {\"prompt_tokens\": 390112, \"completion_tokens\": 857357, \"total_tokens\": 364462}}}}"
+      },
+      "run_id": "run_856e43eb32cc382b",
+      "status": "cancelled",
+      "error": "O\f\u03c2V\u001d",
+      "ttl": 86400
+    },
+    "expected": {
+      "commands": [
+        [
+          "get",
+          "orchestrator:run_state:run_856e43eb32cc382b"
+        ],
+        [
+          "setex",
+          "orchestrator:run_state:run_856e43eb32cc382b",
+          86400,
+          "{\"run_id\": \"run_856e43eb32cc382b\", \"session_id\": \"\", \"user_id\": null, \"current_agent\": \"agent \\u00fc\", \"agent_stack\": [], \"entry_agent\": \"agent \\u00fc\", \"messages\": [{\"role\": \"assistant\", \"content\": -151.85844386389874}], \"pending_tool_calls\": [{\"id\": \"\\u200b\\ud858\\ude17\"}], \"handoff_chain\": [], \"current_handoff\": {\"handoff_id\": \"handoff_eb189355ba10\", \"from_agent\": \"triage\", \"to_agent\": \"triage\", \"reason\": \"\\udb86\\udefd\\udbcb\\udfa0\\udba5\\udc26\\udbbb\\udc127\\u708c\\u03c2\\u2c68\", \"context\": \"U|\\ub145\\ubf78r\\u69f1q\\u2004\\f\\ud83d\\ude00\\udb81\\udc72\\u00a0\", \"history\": [{\"role\": \"system\", \"content\": \"\\u00072\"}], \"metadata\": {\"\\u2275\\f{\\u2000\": null}, \"timestamp\": \"2118-12-24T20:32:32.502744-12:00\"}, \"status\": \"cancelled\", \"turn_count\": 4, \"max_turns\": 51, \"metadata\": {\"\\u1f8c\\ufb01\\u001b\": -5564525202799660, \"error\": \"O\\f\\u03c2V\\u001d\"}, \"trace_id\": null, \"parent_span_id\": \"\\u95d3\\u001c5\", \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 847829, \"completion_tokens\": 17597, \"total_tokens\": 863579, \"model_usage\": {\"ce?\": {\"prompt_tokens\": 390112, \"completion_tokens\": 857357, \"total_tokens\": 364462}}}}"
+        ]
+      ],
+      "returned": {
+        "run_id": "run_856e43eb32cc382b",
+        "session_id": "",
+        "user_id": null,
+        "current_agent": "agent \u00fc",
+        "agent_stack": [],
+        "entry_agent": "agent \u00fc",
+        "messages": [
+          {
+            "role": "assistant",
+            "content": -151.85844386389874
+          }
+        ],
+        "pending_tool_calls": [
+          {
+            "id": "\u200b\ud858\ude17"
+          }
+        ],
+        "handoff_chain": [],
+        "current_handoff": {
+          "handoff_id": "handoff_eb189355ba10",
+          "from_agent": "triage",
+          "to_agent": "triage",
+          "reason": "\udb86\udefd\udbcb\udfa0\udba5\udc26\udbbb\udc127\u708c\u03c2\u2c68",
+          "context": "U|\ub145\ubf78r\u69f1q\u2004\f\ud83d\ude00\udb81\udc72\u00a0",
+          "history": [
+            {
+              "role": "system",
+              "content": "\u00072"
+            }
+          ],
+          "metadata": {
+            "\u2275\f{\u2000": null
+          },
+          "timestamp": "2118-12-24T20:32:32.502744-12:00"
+        },
+        "status": "cancelled",
+        "turn_count": 4,
+        "max_turns": 51,
+        "metadata": {
+          "\u1f8c\ufb01\u001b": -5564525202799660,
+          "error": "O\f\u03c2V\u001d"
+        },
+        "trace_id": null,
+        "parent_span_id": "\u95d3\u001c5",
+        "created_at": "2024-05-06T07:08:09.123456+00:00",
+        "updated_at": "2024-05-06T07:08:10+00:00",
+        "usage": {
+          "prompt_tokens": 847829,
+          "completion_tokens": 17597,
+          "total_tokens": 863579,
+          "model_usage": {
+            "ce?": {
+              "prompt_tokens": 390112,
+              "completion_tokens": 857357,
+              "total_tokens": 364462
+            }
+          }
+        }
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "run-state.update-status.0020",
+    "area": "run-state",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "stored": {
+        "orchestrator:run_state:run_ea567ed557524443": "{\"run_id\": \"run_ea567ed557524443\", \"session_id\": null, \"user_id\": \"\", \"current_agent\": \"\", \"agent_stack\": [\"triage\", \"refund-officer\"], \"entry_agent\": \"\\u7814\\u7a76\\u54e1\", \"messages\": [{\"role\": \"user\", \"content\": {\"\\u8cd9\\ueeac\\u66dc\\u1680\\u9ee8I\": \"\\u001b\", \"\\u0085\\u91ec3_R=\": -865}}, {\"role\": \"system\", \"content\": \"_m\\u0000\\u539eS,V\"}, {\"role\": \"system\", \"content\": {}}, {\"role\": \"tool\", \"content\": {\"\\u2000\\u00c5\\u16a0G\\u202f\\\\\": -676.1645938093118, \" \\u000b\\u3c23\": [5e-324], \"\\u001c|\\u001d\": -457.7123043021983, \"\\ud83d\\udec6\\ud835\\udd18\\udbf0\\udd76X\": -470.0419921875}}], \"pending_tool_calls\": [{\"id\": \"\\udba2\\udd5e\\ud864\\udcaa\"}], \"handoff_chain\": [], \"current_handoff\": null, \"status\": \"waiting_for_tool\", \"turn_count\": 11, \"max_turns\": 55, \"metadata\": {\"V\\u16803#\\u3000\\u00a0\": [[433053734366.09875, \"U\\u03a3H\", 2501.8235736899974]]}, \"trace_id\": \"35991791f22fb01fdc55431750e59ac5\", \"parent_span_id\": null, \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 978283, \"completion_tokens\": 842957, \"total_tokens\": 577410, \"model_usage\": {\"\\u3000\": {\"prompt_tokens\": 66208, \"completion_tokens\": 156640, \"total_tokens\": 356481}, \"\\uf6f4\\u2004\\u2000\\u0085w\": {\"prompt_tokens\": 920447, \"completion_tokens\": 209131, \"total_tokens\": 460028}}}}"
+      },
+      "run_id": "run_ea567ed557524443",
+      "status": "waiting_for_tool",
+      "error": "f\u205f\u001c\n\udb40\udc01m\u1e9e",
+      "ttl": 86400
+    },
+    "expected": {
+      "commands": [
+        [
+          "get",
+          "orchestrator:run_state:run_ea567ed557524443"
+        ],
+        [
+          "setex",
+          "orchestrator:run_state:run_ea567ed557524443",
+          86400,
+          "{\"run_id\": \"run_ea567ed557524443\", \"session_id\": null, \"user_id\": \"\", \"current_agent\": \"\", \"agent_stack\": [\"triage\", \"refund-officer\"], \"entry_agent\": \"\\u7814\\u7a76\\u54e1\", \"messages\": [{\"role\": \"user\", \"content\": {\"\\u8cd9\\ueeac\\u66dc\\u1680\\u9ee8I\": \"\\u001b\", \"\\u0085\\u91ec3_R=\": -865}}, {\"role\": \"system\", \"content\": \"_m\\u0000\\u539eS,V\"}, {\"role\": \"system\", \"content\": {}}, {\"role\": \"tool\", \"content\": {\"\\u2000\\u00c5\\u16a0G\\u202f\\\\\": -676.1645938093118, \" \\u000b\\u3c23\": [5e-324], \"\\u001c|\\u001d\": -457.7123043021983, \"\\ud83d\\udec6\\ud835\\udd18\\udbf0\\udd76X\": -470.0419921875}}], \"pending_tool_calls\": [{\"id\": \"\\udba2\\udd5e\\ud864\\udcaa\"}], \"handoff_chain\": [], \"current_handoff\": null, \"status\": \"waiting_for_tool\", \"turn_count\": 11, \"max_turns\": 55, \"metadata\": {\"V\\u16803#\\u3000\\u00a0\": [[433053734366.09875, \"U\\u03a3H\", 2501.8235736899974]], \"error\": \"f\\u205f\\u001c\\n\\udb40\\udc01m\\u1e9e\"}, \"trace_id\": \"35991791f22fb01fdc55431750e59ac5\", \"parent_span_id\": null, \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 978283, \"completion_tokens\": 842957, \"total_tokens\": 577410, \"model_usage\": {\"\\u3000\": {\"prompt_tokens\": 66208, \"completion_tokens\": 156640, \"total_tokens\": 356481}, \"\\uf6f4\\u2004\\u2000\\u0085w\": {\"prompt_tokens\": 920447, \"completion_tokens\": 209131, \"total_tokens\": 460028}}}}"
+        ]
+      ],
+      "returned": {
+        "run_id": "run_ea567ed557524443",
+        "session_id": null,
+        "user_id": "",
+        "current_agent": "",
+        "agent_stack": [
+          "triage",
+          "refund-officer"
+        ],
+        "entry_agent": "\u7814\u7a76\u54e1",
+        "messages": [
+          {
+            "role": "user",
+            "content": {
+              "\u8cd9\ueeac\u66dc\u1680\u9ee8I": "\u001b",
+              "\u0085\u91ec3_R=": -865
+            }
+          },
+          {
+            "role": "system",
+            "content": "_m\u0000\u539eS,V"
+          },
+          {
+            "role": "system",
+            "content": {}
+          },
+          {
+            "role": "tool",
+            "content": {
+              "\u2000\u00c5\u16a0G\u202f\\": -676.1645938093118,
+              " \u000b\u3c23": [
+                5e-324
+              ],
+              "\u001c|\u001d": -457.7123043021983,
+              "\ud83d\udec6\ud835\udd18\udbf0\udd76X": -470.0419921875
+            }
+          }
+        ],
+        "pending_tool_calls": [
+          {
+            "id": "\udba2\udd5e\ud864\udcaa"
+          }
+        ],
+        "handoff_chain": [],
+        "current_handoff": null,
+        "status": "waiting_for_tool",
+        "turn_count": 11,
+        "max_turns": 55,
+        "metadata": {
+          "V\u16803#\u3000\u00a0": [
+            [
+              433053734366.09875,
+              "U\u03a3H",
+              2501.8235736899974
+            ]
+          ],
+          "error": "f\u205f\u001c\n\udb40\udc01m\u1e9e"
+        },
+        "trace_id": "35991791f22fb01fdc55431750e59ac5",
+        "parent_span_id": null,
+        "created_at": "2024-05-06T07:08:09.123456+00:00",
+        "updated_at": "2024-05-06T07:08:10+00:00",
+        "usage": {
+          "prompt_tokens": 978283,
+          "completion_tokens": 842957,
+          "total_tokens": 577410,
+          "model_usage": {
+            "\u3000": {
+              "prompt_tokens": 66208,
+              "completion_tokens": 156640,
+              "total_tokens": 356481
+            },
+            "\uf6f4\u2004\u2000\u0085w": {
+              "prompt_tokens": 920447,
+              "completion_tokens": 209131,
+              "total_tokens": 460028
+            }
+          }
+        }
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "run-state.update-status.0021",
+    "area": "run-state",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "stored": {
+        "orchestrator:run_state:run_f3589144c1da7edd": "{\"run_id\": \"run_f3589144c1da7edd\", \"session_id\": \"\", \"user_id\": null, \"current_agent\": \"triage\", \"agent_stack\": [\"\", \"agent \\u00fc\"], \"entry_agent\": \"agent \\u00fc\", \"messages\": [{\"role\": \"assistant\", \"content\": \"5\\u115eW\"}, {\"role\": \"assistant\", \"content\": \"\\u0ac1`,\\fO\\ud821\\udc53\\nn\\u1e9eZ\\u13a0R\"}], \"pending_tool_calls\": [{\"id\": \"\\u001bK \\uaf63\\ud83d\\udf59\"}], \"handoff_chain\": [], \"current_handoff\": null, \"status\": \"running\", \"turn_count\": 10, \"max_turns\": 25, \"metadata\": {\"\": {\"\\ud822\\ude10E\\u001d\\ud874\\uddb6Q\": [], \"\\t\\u001b\\udba7\\uddf6\\u17e5.l\": \"^\\ud881\\udf07\\u0085\", \"\\udbf2\\uddd4\\n\": [true, 1740114282850088, \"\\u3000\\u00c5\\u3000\\u001e \\u0000_\", \"\\u2005\\\"\\u44a8EX\"]}, \"_\\u20041v\\r\": 136}, \"trace_id\": \"163001bfe53bbc6d97124b19e649ff57\", \"parent_span_id\": \";\\u202f\", \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 886514, \"completion_tokens\": 178282, \"total_tokens\": 617171, \"model_usage\": {}}}"
+      },
+      "run_id": "run_f3589144c1da7edd",
+      "status": "pending",
+      "error": "dT\ubf4cV*\u8108\u127f\u5cfby\u1680Ka\u200b@*",
+      "ttl": 870735
+    },
+    "expected": {
+      "commands": [
+        [
+          "get",
+          "orchestrator:run_state:run_f3589144c1da7edd"
+        ],
+        [
+          "setex",
+          "orchestrator:run_state:run_f3589144c1da7edd",
+          870735,
+          "{\"run_id\": \"run_f3589144c1da7edd\", \"session_id\": \"\", \"user_id\": null, \"current_agent\": \"triage\", \"agent_stack\": [\"\", \"agent \\u00fc\"], \"entry_agent\": \"agent \\u00fc\", \"messages\": [{\"role\": \"assistant\", \"content\": \"5\\u115eW\"}, {\"role\": \"assistant\", \"content\": \"\\u0ac1`,\\fO\\ud821\\udc53\\nn\\u1e9eZ\\u13a0R\"}], \"pending_tool_calls\": [{\"id\": \"\\u001bK \\uaf63\\ud83d\\udf59\"}], \"handoff_chain\": [], \"current_handoff\": null, \"status\": \"pending\", \"turn_count\": 10, \"max_turns\": 25, \"metadata\": {\"\": {\"\\ud822\\ude10E\\u001d\\ud874\\uddb6Q\": [], \"\\t\\u001b\\udba7\\uddf6\\u17e5.l\": \"^\\ud881\\udf07\\u0085\", \"\\udbf2\\uddd4\\n\": [true, 1740114282850088, \"\\u3000\\u00c5\\u3000\\u001e \\u0000_\", \"\\u2005\\\"\\u44a8EX\"]}, \"_\\u20041v\\r\": 136, \"error\": \"dT\\ubf4cV*\\u8108\\u127f\\u5cfby\\u1680Ka\\u200b@*\"}, \"trace_id\": \"163001bfe53bbc6d97124b19e649ff57\", \"parent_span_id\": \";\\u202f\", \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 886514, \"completion_tokens\": 178282, \"total_tokens\": 617171, \"model_usage\": {}}}"
+        ]
+      ],
+      "returned": {
+        "run_id": "run_f3589144c1da7edd",
+        "session_id": "",
+        "user_id": null,
+        "current_agent": "triage",
+        "agent_stack": [
+          "",
+          "agent \u00fc"
+        ],
+        "entry_agent": "agent \u00fc",
+        "messages": [
+          {
+            "role": "assistant",
+            "content": "5\u115eW"
+          },
+          {
+            "role": "assistant",
+            "content": "\u0ac1`,\fO\ud821\udc53\nn\u1e9eZ\u13a0R"
+          }
+        ],
+        "pending_tool_calls": [
+          {
+            "id": "\u001bK \uaf63\ud83d\udf59"
+          }
+        ],
+        "handoff_chain": [],
+        "current_handoff": null,
+        "status": "pending",
+        "turn_count": 10,
+        "max_turns": 25,
+        "metadata": {
+          "": {
+            "\ud822\ude10E\u001d\ud874\uddb6Q": [],
+            "\t\u001b\udba7\uddf6\u17e5.l": "^\ud881\udf07\u0085",
+            "\udbf2\uddd4\n": [
+              true,
+              1740114282850088,
+              "\u3000\u00c5\u3000\u001e \u0000_",
+              "\u2005\"\u44a8EX"
+            ]
+          },
+          "_\u20041v\r": 136,
+          "error": "dT\ubf4cV*\u8108\u127f\u5cfby\u1680Ka\u200b@*"
+        },
+        "trace_id": "163001bfe53bbc6d97124b19e649ff57",
+        "parent_span_id": ";\u202f",
+        "created_at": "2024-05-06T07:08:09.123456+00:00",
+        "updated_at": "2024-05-06T07:08:10+00:00",
+        "usage": {
+          "prompt_tokens": 886514,
+          "completion_tokens": 178282,
+          "total_tokens": 617171,
+          "model_usage": {}
+        }
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "run-state.update-status.0022",
+    "area": "run-state",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "stored": {
+        "orchestrator:run_state:run_1b9530d798d987e3": "{\"run_id\": \"run_1b9530d798d987e3\", \"session_id\": \"\", \"user_id\": \";\\uebdc\\u00a0\\u200b\\u193a\\ue000\\u001fI\\udb95\\udc11\\u042b\\u88ad\", \"current_agent\": \"triage\", \"agent_stack\": [\"\", \"agent \\u00fc\", \"refund-officer\"], \"entry_agent\": \"refund-officer\", \"messages\": [{\"role\": \"system\", \"content\": false}, {\"role\": \"user\", \"content\": [{}]}, {\"role\": \"system\", \"content\": 874}], \"pending_tool_calls\": [], \"handoff_chain\": [{\"handoff_id\": \"handoff_b59a86ac3bfa\", \"from_agent\": \"refund-officer\", \"to_agent\": \"\", \"reason\": \"\\uaa72\", \"context\": \"\\u4246\\u0007{xfC\\ub0c2j/h\\udb9b\\udfd1J\\u9ff2\\ue444D\\udbb1\\udd2c;\", \"history\": [{\"role\": \"user\", \"content\": \"\\u3657\\udbd7\\uddec\\udbff\\udfff=\\ud83d\\ude00\\udb97\\ude0f\\uf3e4\\\"^W\\ufd5d\"}], \"history_summary\": \"\\u1c47\\ubffb\\u932cG\\ud83d\\ude00\\udbcb\\udded\\ud868\\udc5f\\u4694\\u33274\\ua6d16\\u7d9a\\u0085\\u2000\\ubb8b\", \"metadata\": {\"\\udbcd\\udcbb\\udbcd\\udda4\\u6ffe\\udbe4\\ude26\\uafab\": \"\\uab70\\u3000\\u08ecw\\u2005\"}, \"timestamp\": \"1970-11-15T15:01:45.933457+10:00\"}], \"current_handoff\": null, \"status\": \"running\", \"turn_count\": 20, \"max_turns\": 25, \"metadata\": {}, \"trace_id\": \"42919f90ad5788cf25ccceacc6944bba\", \"parent_span_id\": null, \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 934943, \"completion_tokens\": 433783, \"total_tokens\": 811480, \"model_usage\": {}}}"
+      },
+      "run_id": "run_1b9530d798d987e3",
+      "status": "cancelled",
+      "error": "&O",
+      "ttl": 86400
+    },
+    "expected": {
+      "commands": [
+        [
+          "get",
+          "orchestrator:run_state:run_1b9530d798d987e3"
+        ],
+        [
+          "setex",
+          "orchestrator:run_state:run_1b9530d798d987e3",
+          86400,
+          "{\"run_id\": \"run_1b9530d798d987e3\", \"session_id\": \"\", \"user_id\": \";\\uebdc\\u00a0\\u200b\\u193a\\ue000\\u001fI\\udb95\\udc11\\u042b\\u88ad\", \"current_agent\": \"triage\", \"agent_stack\": [\"\", \"agent \\u00fc\", \"refund-officer\"], \"entry_agent\": \"refund-officer\", \"messages\": [{\"role\": \"system\", \"content\": false}, {\"role\": \"user\", \"content\": [{}]}, {\"role\": \"system\", \"content\": 874}], \"pending_tool_calls\": [], \"handoff_chain\": [{\"handoff_id\": \"handoff_b59a86ac3bfa\", \"from_agent\": \"refund-officer\", \"to_agent\": \"\", \"reason\": \"\\uaa72\", \"context\": \"\\u4246\\u0007{xfC\\ub0c2j/h\\udb9b\\udfd1J\\u9ff2\\ue444D\\udbb1\\udd2c;\", \"history\": [{\"role\": \"user\", \"content\": \"\\u3657\\udbd7\\uddec\\udbff\\udfff=\\ud83d\\ude00\\udb97\\ude0f\\uf3e4\\\"^W\\ufd5d\"}], \"history_summary\": \"\\u1c47\\ubffb\\u932cG\\ud83d\\ude00\\udbcb\\udded\\ud868\\udc5f\\u4694\\u33274\\ua6d16\\u7d9a\\u0085\\u2000\\ubb8b\", \"metadata\": {\"\\udbcd\\udcbb\\udbcd\\udda4\\u6ffe\\udbe4\\ude26\\uafab\": \"\\uab70\\u3000\\u08ecw\\u2005\"}, \"timestamp\": \"1970-11-15T15:01:45.933457+10:00\"}], \"current_handoff\": null, \"status\": \"cancelled\", \"turn_count\": 20, \"max_turns\": 25, \"metadata\": {\"error\": \"&O\"}, \"trace_id\": \"42919f90ad5788cf25ccceacc6944bba\", \"parent_span_id\": null, \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 934943, \"completion_tokens\": 433783, \"total_tokens\": 811480, \"model_usage\": {}}}"
+        ],
+        [
+          "sadd",
+          "orchestrator:run_state:idx:user:;\uebdc\u00a0\u200b\u193a\ue000\u001fI\udb95\udc11\u042b\u88ad",
+          "run_1b9530d798d987e3"
+        ],
+        [
+          "expire",
+          "orchestrator:run_state:idx:user:;\uebdc\u00a0\u200b\u193a\ue000\u001fI\udb95\udc11\u042b\u88ad",
+          86400
+        ]
+      ],
+      "returned": {
+        "run_id": "run_1b9530d798d987e3",
+        "session_id": "",
+        "user_id": ";\uebdc\u00a0\u200b\u193a\ue000\u001fI\udb95\udc11\u042b\u88ad",
+        "current_agent": "triage",
+        "agent_stack": [
+          "",
+          "agent \u00fc",
+          "refund-officer"
+        ],
+        "entry_agent": "refund-officer",
+        "messages": [
+          {
+            "role": "system",
+            "content": false
+          },
+          {
+            "role": "user",
+            "content": [
+              {}
+            ]
+          },
+          {
+            "role": "system",
+            "content": 874
+          }
+        ],
+        "pending_tool_calls": [],
+        "handoff_chain": [
+          {
+            "handoff_id": "handoff_b59a86ac3bfa",
+            "from_agent": "refund-officer",
+            "to_agent": "",
+            "reason": "\uaa72",
+            "context": "\u4246\u0007{xfC\ub0c2j/h\udb9b\udfd1J\u9ff2\ue444D\udbb1\udd2c;",
+            "history": [
+              {
+                "role": "user",
+                "content": "\u3657\udbd7\uddec\udbff\udfff=\ud83d\ude00\udb97\ude0f\uf3e4\"^W\ufd5d"
+              }
+            ],
+            "history_summary": "\u1c47\ubffb\u932cG\ud83d\ude00\udbcb\udded\ud868\udc5f\u4694\u33274\ua6d16\u7d9a\u0085\u2000\ubb8b",
+            "metadata": {
+              "\udbcd\udcbb\udbcd\udda4\u6ffe\udbe4\ude26\uafab": "\uab70\u3000\u08ecw\u2005"
+            },
+            "timestamp": "1970-11-15T15:01:45.933457+10:00"
+          }
+        ],
+        "current_handoff": null,
+        "status": "cancelled",
+        "turn_count": 20,
+        "max_turns": 25,
+        "metadata": {
+          "error": "&O"
+        },
+        "trace_id": "42919f90ad5788cf25ccceacc6944bba",
+        "parent_span_id": null,
+        "created_at": "2024-05-06T07:08:09.123456+00:00",
+        "updated_at": "2024-05-06T07:08:10+00:00",
+        "usage": {
+          "prompt_tokens": 934943,
+          "completion_tokens": 433783,
+          "total_tokens": 811480,
+          "model_usage": {}
+        }
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "run-state.update-status.0023",
+    "area": "run-state",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "stored": {
+        "orchestrator:run_state:run_4cb4b797e4d2c14d": "{\"run_id\": \"run_4cb4b797e4d2c14d\", \"session_id\": \"\\ufb85\\u000b\\u9a60\\\"'\\u001b\\uf2e5\\u9b0e\", \"user_id\": null, \"current_agent\": \"triage\", \"agent_stack\": [], \"entry_agent\": \"refund-officer\", \"messages\": [{\"role\": \"assistant\", \"content\": \"g4eR\\u5bab\"}, {\"role\": \"system\", \"content\": [0.0008859068712302981, {\"\\u001dr\\u000b\\r\\u0378\": \"\", \"n\\u001c\\u2002\": 815, \"\\u8589\": \" A\\u2002\\u50a7\\u4db5\\uf46c\\u9b65\", \"c\\ud853\\udd1d\\udb93\\udf2f\": \"\\u7a69\\ue000\\u200b&\\u9b27\\udbc0\\udd7b\\u80bc\\u01c59\\u03c2\\uaa17\"}, -146, \"\\u000b\\uab70wH\\ud874\\udd6c\\udbd4\\udf00\\u200a\\u576aD\\udb9c\\udec9C\"]}, {\"role\": \"system\", \"content\": [[true], {\"\\ua5a7\\u9857\": true}]}, {\"role\": \"tool\", \"content\": \"\\u0130w\\u6141\\u001e]c\\ufb01K2J\\u0000\"}], \"pending_tool_calls\": [{\"id\": \"\\u007f\\udbdf\\udef2\\u200b\\u6872\\u433a\"}], \"handoff_chain\": [], \"current_handoff\": null, \"status\": \"waiting_for_input\", \"turn_count\": 17, \"max_turns\": 25, \"metadata\": {}, \"trace_id\": null, \"parent_span_id\": \"\\u2008\", \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 205279, \"completion_tokens\": 364814, \"total_tokens\": 46754, \"model_usage\": {\"\": {\"prompt_tokens\": 276683, \"completion_tokens\": 176851, \"total_tokens\": 948875}}}}"
+      },
+      "run_id": "run_4cb4b797e4d2c14d",
+      "status": "handoff_pending",
+      "error": null,
+      "ttl": 817302
+    },
+    "expected": {
+      "commands": [
+        [
+          "get",
+          "orchestrator:run_state:run_4cb4b797e4d2c14d"
+        ],
+        [
+          "setex",
+          "orchestrator:run_state:run_4cb4b797e4d2c14d",
+          817302,
+          "{\"run_id\": \"run_4cb4b797e4d2c14d\", \"session_id\": \"\\ufb85\\u000b\\u9a60\\\"'\\u001b\\uf2e5\\u9b0e\", \"user_id\": null, \"current_agent\": \"triage\", \"agent_stack\": [], \"entry_agent\": \"refund-officer\", \"messages\": [{\"role\": \"assistant\", \"content\": \"g4eR\\u5bab\"}, {\"role\": \"system\", \"content\": [0.0008859068712302981, {\"\\u001dr\\u000b\\r\\u0378\": \"\", \"n\\u001c\\u2002\": 815, \"\\u8589\": \" A\\u2002\\u50a7\\u4db5\\uf46c\\u9b65\", \"c\\ud853\\udd1d\\udb93\\udf2f\": \"\\u7a69\\ue000\\u200b&\\u9b27\\udbc0\\udd7b\\u80bc\\u01c59\\u03c2\\uaa17\"}, -146, \"\\u000b\\uab70wH\\ud874\\udd6c\\udbd4\\udf00\\u200a\\u576aD\\udb9c\\udec9C\"]}, {\"role\": \"system\", \"content\": [[true], {\"\\ua5a7\\u9857\": true}]}, {\"role\": \"tool\", \"content\": \"\\u0130w\\u6141\\u001e]c\\ufb01K2J\\u0000\"}], \"pending_tool_calls\": [{\"id\": \"\\u007f\\udbdf\\udef2\\u200b\\u6872\\u433a\"}], \"handoff_chain\": [], \"current_handoff\": null, \"status\": \"handoff_pending\", \"turn_count\": 17, \"max_turns\": 25, \"metadata\": {}, \"trace_id\": null, \"parent_span_id\": \"\\u2008\", \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 205279, \"completion_tokens\": 364814, \"total_tokens\": 46754, \"model_usage\": {\"\": {\"prompt_tokens\": 276683, \"completion_tokens\": 176851, \"total_tokens\": 948875}}}}"
+        ],
+        [
+          "sadd",
+          "orchestrator:run_state:idx:session:\ufb85\u000b\u9a60\"'\u001b\uf2e5\u9b0e",
+          "run_4cb4b797e4d2c14d"
+        ],
+        [
+          "expire",
+          "orchestrator:run_state:idx:session:\ufb85\u000b\u9a60\"'\u001b\uf2e5\u9b0e",
+          817302
+        ]
+      ],
+      "returned": {
+        "run_id": "run_4cb4b797e4d2c14d",
+        "session_id": "\ufb85\u000b\u9a60\"'\u001b\uf2e5\u9b0e",
+        "user_id": null,
+        "current_agent": "triage",
+        "agent_stack": [],
+        "entry_agent": "refund-officer",
+        "messages": [
+          {
+            "role": "assistant",
+            "content": "g4eR\u5bab"
+          },
+          {
+            "role": "system",
+            "content": [
+              0.0008859068712302981,
+              {
+                "\u001dr\u000b\r\u0378": "",
+                "n\u001c\u2002": 815,
+                "\u8589": " A\u2002\u50a7\u4db5\uf46c\u9b65",
+                "c\ud853\udd1d\udb93\udf2f": "\u7a69\ue000\u200b&\u9b27\udbc0\udd7b\u80bc\u01c59\u03c2\uaa17"
+              },
+              -146,
+              "\u000b\uab70wH\ud874\udd6c\udbd4\udf00\u200a\u576aD\udb9c\udec9C"
+            ]
+          },
+          {
+            "role": "system",
+            "content": [
+              [
+                true
+              ],
+              {
+                "\ua5a7\u9857": true
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "content": "\u0130w\u6141\u001e]c\ufb01K2J\u0000"
+          }
+        ],
+        "pending_tool_calls": [
+          {
+            "id": "\u007f\udbdf\udef2\u200b\u6872\u433a"
+          }
+        ],
+        "handoff_chain": [],
+        "current_handoff": null,
+        "status": "handoff_pending",
+        "turn_count": 17,
+        "max_turns": 25,
+        "metadata": {},
+        "trace_id": null,
+        "parent_span_id": "\u2008",
+        "created_at": "2024-05-06T07:08:09.123456+00:00",
+        "updated_at": "2024-05-06T07:08:10+00:00",
+        "usage": {
+          "prompt_tokens": 205279,
+          "completion_tokens": 364814,
+          "total_tokens": 46754,
+          "model_usage": {
+            "": {
+              "prompt_tokens": 276683,
+              "completion_tokens": 176851,
+              "total_tokens": 948875
+            }
+          }
+        }
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "run-state.update-status.0024",
+    "area": "run-state",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "stored": {
+        "orchestrator:run_state:run_bbff6ba066623a67": "{\"run_id\": \"run_bbff6ba066623a67\", \"session_id\": \"\", \"user_id\": null, \"current_agent\": \"agent \\u00fc\", \"agent_stack\": [\"\\u7814\\u7a76\\u54e1\", \"\", \"refund-officer\"], \"entry_agent\": \"\", \"messages\": [{\"role\": \"assistant\", \"content\": 698}, {\"role\": \"assistant\", \"content\": -214}, {\"role\": \"user\", \"content\": \"\\uf5c4\\ud86b\\udea1\\u9314\\udbff\\udfff`\"}, {\"role\": \"tool\", \"content\": [null, \"\\u2029A\", \"\\u2007\\ud845\\udc6c\\u2d59\\u2e83\\u1fe7\\u00c5\\u001b\\ud823\\udc24{\\u2c09\\u20299\"]}], \"pending_tool_calls\": [{\"id\": \"\\u871f\\ud29ew\"}], \"handoff_chain\": [{\"handoff_id\": \"handoff_0c73c9df9786\", \"from_agent\": \"triage\", \"to_agent\": \"triage\", \"reason\": \"A\\r{\\uab70vb\\u0085\\u2008\\uf84eS\\ud879\\udcd0\", \"context\": null, \"history\": [{\"role\": \"tool\", \"content\": {}}, {\"role\": \"system\", \"content\": -350.6746078383509}, {\"role\": \"system\", \"content\": [\"\\u0f89\\uffff/6\\u3b90\\u1f52\\u202fb;\"]}, {\"role\": \"system\", \"content\": 82}], \"history_summary\": null, \"metadata\": {}, \"timestamp\": \"2023-11-24T10:57:21.901374+14:00\"}], \"current_handoff\": {\"handoff_id\": \"handoff_69dc529b990f\", \"from_agent\": \"agent \\u00fc\", \"to_agent\": \"\\u7814\\u7a76\\u54e1\", \"reason\": \"\\u202fW\\u001d\\u7170\\\\\\ua796/t b\\ua2d3\\u7f5fL\\u2005\\u00c5\", \"context\": null, \"history\": [{\"role\": \"tool\", \"content\": {}}, {\"role\": \"assistant\", \"content\": \"\\u082d\\udbaa\\udd8b\\ue0003\\u2d84C\"}, {\"role\": \"assistant\", \"content\": -8296598171836103}, {\"role\": \"assistant\", \"content\": {}}], \"history_summary\": \"\\rt\\u2004\\u41f4fs\\uefdeM#Uc?r\\u1819J*\\u6840\\u397c\\u3383\", \"metadata\": {}, \"timestamp\": \"2215-06-14T22:33:34.520525\"}, \"status\": \"pending\", \"turn_count\": 23, \"max_turns\": 93, \"metadata\": {\"\\u44b9\\ue58f\": [[796.6699632476743, null, \"\\u0000)KA#3@w\\u001c\"], [-514]], \"\\u2e01'Z\\udbc3\\udc28\\ud81e\\udd04E\": {\"\": -6382.1875, \"Q\\u2003\\u1680\\ua6e7\": {\"'\\ud7ebX\": \"ag\\ufb01\\u00df\\ud29f\\u0f39\\u2003\\r\\u0130\\u13a0\\tl\", \"Sf\": \"m\\uc2839$\\u001f\\u790e#\\u00002\\u13a0\", \"\\u4e2d\\ud877\\udc42\": true, \"\\u205f\": \"\\ue0000\"}, \"\\u88fa\\u4a5c\\ubd74\\udbaa\\udd4c\\u3000\\t\": {\"\\ue4bf\\uc80bp\\u0149\": \"}\\u2000\", \"\\u8946\\udb89\\udcc71\\n\\u2000\\\"\": null, \"\\ufb01\\u8a80G\\u3000\\u8bde6\": true}}, \"\\u5b81\\ub7a3K\\uf3b8\\n\": {\"\\u8654\\\"\\u90dc\\u45ce\\udbff\\udfff\": null, \"\\u140f\\u1623\\u000b/\\udbd1\\ude34 \": false, \"\\nt\\udbd3\\udc57\\udbaa\\udce5\\u1271\": {\"\\udbb0\\udcf4\": -6273949457609464}}}, \"trace_id\": null, \"parent_span_id\": \"\\u0f7f\", \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 383044, \"completion_tokens\": 342927, \"total_tokens\": 29753, \"model_usage\": {}}}"
+      },
+      "run_id": "run_bbff6ba066623a67",
+      "status": "handoff_pending",
+      "error": "*\u20022\u526c\uab70ca",
+      "ttl": 86400
+    },
+    "expected": {
+      "commands": [
+        [
+          "get",
+          "orchestrator:run_state:run_bbff6ba066623a67"
+        ],
+        [
+          "setex",
+          "orchestrator:run_state:run_bbff6ba066623a67",
+          86400,
+          "{\"run_id\": \"run_bbff6ba066623a67\", \"session_id\": \"\", \"user_id\": null, \"current_agent\": \"agent \\u00fc\", \"agent_stack\": [\"\\u7814\\u7a76\\u54e1\", \"\", \"refund-officer\"], \"entry_agent\": \"\", \"messages\": [{\"role\": \"assistant\", \"content\": 698}, {\"role\": \"assistant\", \"content\": -214}, {\"role\": \"user\", \"content\": \"\\uf5c4\\ud86b\\udea1\\u9314\\udbff\\udfff`\"}, {\"role\": \"tool\", \"content\": [null, \"\\u2029A\", \"\\u2007\\ud845\\udc6c\\u2d59\\u2e83\\u1fe7\\u00c5\\u001b\\ud823\\udc24{\\u2c09\\u20299\"]}], \"pending_tool_calls\": [{\"id\": \"\\u871f\\ud29ew\"}], \"handoff_chain\": [{\"handoff_id\": \"handoff_0c73c9df9786\", \"from_agent\": \"triage\", \"to_agent\": \"triage\", \"reason\": \"A\\r{\\uab70vb\\u0085\\u2008\\uf84eS\\ud879\\udcd0\", \"context\": null, \"history\": [{\"role\": \"tool\", \"content\": {}}, {\"role\": \"system\", \"content\": -350.6746078383509}, {\"role\": \"system\", \"content\": [\"\\u0f89\\uffff/6\\u3b90\\u1f52\\u202fb;\"]}, {\"role\": \"system\", \"content\": 82}], \"history_summary\": null, \"metadata\": {}, \"timestamp\": \"2023-11-24T10:57:21.901374+14:00\"}], \"current_handoff\": {\"handoff_id\": \"handoff_69dc529b990f\", \"from_agent\": \"agent \\u00fc\", \"to_agent\": \"\\u7814\\u7a76\\u54e1\", \"reason\": \"\\u202fW\\u001d\\u7170\\\\\\ua796/t b\\ua2d3\\u7f5fL\\u2005\\u00c5\", \"context\": null, \"history\": [{\"role\": \"tool\", \"content\": {}}, {\"role\": \"assistant\", \"content\": \"\\u082d\\udbaa\\udd8b\\ue0003\\u2d84C\"}, {\"role\": \"assistant\", \"content\": -8296598171836103}, {\"role\": \"assistant\", \"content\": {}}], \"history_summary\": \"\\rt\\u2004\\u41f4fs\\uefdeM#Uc?r\\u1819J*\\u6840\\u397c\\u3383\", \"metadata\": {}, \"timestamp\": \"2215-06-14T22:33:34.520525\"}, \"status\": \"handoff_pending\", \"turn_count\": 23, \"max_turns\": 93, \"metadata\": {\"\\u44b9\\ue58f\": [[796.6699632476743, null, \"\\u0000)KA#3@w\\u001c\"], [-514]], \"\\u2e01'Z\\udbc3\\udc28\\ud81e\\udd04E\": {\"\": -6382.1875, \"Q\\u2003\\u1680\\ua6e7\": {\"'\\ud7ebX\": \"ag\\ufb01\\u00df\\ud29f\\u0f39\\u2003\\r\\u0130\\u13a0\\tl\", \"Sf\": \"m\\uc2839$\\u001f\\u790e#\\u00002\\u13a0\", \"\\u4e2d\\ud877\\udc42\": true, \"\\u205f\": \"\\ue0000\"}, \"\\u88fa\\u4a5c\\ubd74\\udbaa\\udd4c\\u3000\\t\": {\"\\ue4bf\\uc80bp\\u0149\": \"}\\u2000\", \"\\u8946\\udb89\\udcc71\\n\\u2000\\\"\": null, \"\\ufb01\\u8a80G\\u3000\\u8bde6\": true}}, \"\\u5b81\\ub7a3K\\uf3b8\\n\": {\"\\u8654\\\"\\u90dc\\u45ce\\udbff\\udfff\": null, \"\\u140f\\u1623\\u000b/\\udbd1\\ude34 \": false, \"\\nt\\udbd3\\udc57\\udbaa\\udce5\\u1271\": {\"\\udbb0\\udcf4\": -6273949457609464}}, \"error\": \"*\\u20022\\u526c\\uab70ca\"}, \"trace_id\": null, \"parent_span_id\": \"\\u0f7f\", \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 383044, \"completion_tokens\": 342927, \"total_tokens\": 29753, \"model_usage\": {}}}"
+        ]
+      ],
+      "returned": {
+        "run_id": "run_bbff6ba066623a67",
+        "session_id": "",
+        "user_id": null,
+        "current_agent": "agent \u00fc",
+        "agent_stack": [
+          "\u7814\u7a76\u54e1",
+          "",
+          "refund-officer"
+        ],
+        "entry_agent": "",
+        "messages": [
+          {
+            "role": "assistant",
+            "content": 698
+          },
+          {
+            "role": "assistant",
+            "content": -214
+          },
+          {
+            "role": "user",
+            "content": "\uf5c4\ud86b\udea1\u9314\udbff\udfff`"
+          },
+          {
+            "role": "tool",
+            "content": [
+              null,
+              "\u2029A",
+              "\u2007\ud845\udc6c\u2d59\u2e83\u1fe7\u00c5\u001b\ud823\udc24{\u2c09\u20299"
+            ]
+          }
+        ],
+        "pending_tool_calls": [
+          {
+            "id": "\u871f\ud29ew"
+          }
+        ],
+        "handoff_chain": [
+          {
+            "handoff_id": "handoff_0c73c9df9786",
+            "from_agent": "triage",
+            "to_agent": "triage",
+            "reason": "A\r{\uab70vb\u0085\u2008\uf84eS\ud879\udcd0",
+            "context": null,
+            "history": [
+              {
+                "role": "tool",
+                "content": {}
+              },
+              {
+                "role": "system",
+                "content": -350.6746078383509
+              },
+              {
+                "role": "system",
+                "content": [
+                  "\u0f89\uffff/6\u3b90\u1f52\u202fb;"
+                ]
+              },
+              {
+                "role": "system",
+                "content": 82
+              }
+            ],
+            "history_summary": null,
+            "metadata": {},
+            "timestamp": "2023-11-24T10:57:21.901374+14:00"
+          }
+        ],
+        "current_handoff": {
+          "handoff_id": "handoff_69dc529b990f",
+          "from_agent": "agent \u00fc",
+          "to_agent": "\u7814\u7a76\u54e1",
+          "reason": "\u202fW\u001d\u7170\\\ua796/t b\ua2d3\u7f5fL\u2005\u00c5",
+          "context": null,
+          "history": [
+            {
+              "role": "tool",
+              "content": {}
+            },
+            {
+              "role": "assistant",
+              "content": "\u082d\udbaa\udd8b\ue0003\u2d84C"
+            },
+            {
+              "role": "assistant",
+              "content": -8296598171836103
+            },
+            {
+              "role": "assistant",
+              "content": {}
+            }
+          ],
+          "history_summary": "\rt\u2004\u41f4fs\uefdeM#Uc?r\u1819J*\u6840\u397c\u3383",
+          "metadata": {},
+          "timestamp": "2215-06-14T22:33:34.520525"
+        },
+        "status": "handoff_pending",
+        "turn_count": 23,
+        "max_turns": 93,
+        "metadata": {
+          "\u44b9\ue58f": [
+            [
+              796.6699632476743,
+              null,
+              "\u0000)KA#3@w\u001c"
+            ],
+            [
+              -514
+            ]
+          ],
+          "\u2e01'Z\udbc3\udc28\ud81e\udd04E": {
+            "": -6382.1875,
+            "Q\u2003\u1680\ua6e7": {
+              "'\ud7ebX": "ag\ufb01\u00df\ud29f\u0f39\u2003\r\u0130\u13a0\tl",
+              "Sf": "m\uc2839$\u001f\u790e#\u00002\u13a0",
+              "\u4e2d\ud877\udc42": true,
+              "\u205f": "\ue0000"
+            },
+            "\u88fa\u4a5c\ubd74\udbaa\udd4c\u3000\t": {
+              "\ue4bf\uc80bp\u0149": "}\u2000",
+              "\u8946\udb89\udcc71\n\u2000\"": null,
+              "\ufb01\u8a80G\u3000\u8bde6": true
+            }
+          },
+          "\u5b81\ub7a3K\uf3b8\n": {
+            "\u8654\"\u90dc\u45ce\udbff\udfff": null,
+            "\u140f\u1623\u000b/\udbd1\ude34 ": false,
+            "\nt\udbd3\udc57\udbaa\udce5\u1271": {
+              "\udbb0\udcf4": -6273949457609464
+            }
+          },
+          "error": "*\u20022\u526c\uab70ca"
+        },
+        "trace_id": null,
+        "parent_span_id": "\u0f7f",
+        "created_at": "2024-05-06T07:08:09.123456+00:00",
+        "updated_at": "2024-05-06T07:08:10+00:00",
+        "usage": {
+          "prompt_tokens": 383044,
+          "completion_tokens": 342927,
+          "total_tokens": 29753,
+          "model_usage": {}
+        }
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "run-state.update-status.0025",
+    "area": "run-state",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "stored": {},
+      "run_id": "run_2dc089c3560914b8",
+      "status": "handoff_pending",
+      "error": null,
+      "ttl": 86400
+    },
+    "expected": {
+      "commands": [
+        [
+          "get",
+          "orchestrator:run_state:run_2dc089c3560914b8"
+        ]
+      ],
+      "returned": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "run-state.update-status.0026",
+    "area": "run-state",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "stored": {},
+      "run_id": "run_9ba0d780b97e81e6",
+      "status": "paused",
+      "error": " ]u\u4a09\u6f2e\uc892\ud800\udc11M\u356dv`",
+      "ttl": 86400
+    },
+    "expected": {
+      "commands": [
+        [
+          "get",
+          "orchestrator:run_state:run_9ba0d780b97e81e6"
+        ]
+      ],
+      "returned": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "run-state.update-status.0027",
+    "area": "run-state",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "stored": {
+        "orchestrator:run_state:run_cc96f1d8ba699eaf": "{\"run_id\": \"run_cc96f1d8ba699eaf\", \"session_id\": null, \"user_id\": \"\\ud853\\udd69v\\u2004\\u0085\", \"current_agent\": \"\", \"agent_stack\": [\"\"], \"entry_agent\": \"\", \"messages\": [{\"role\": \"user\", \"content\": 14.079285931115578}, {\"role\": \"user\", \"content\": [\"nu\\u000b!zTi^\\u000b5{\", false, {\"\\u00e9\\r\": 14872.765625}, \"\\u42f2-\\ud868\\udcca\\u001dK\\u001f\\u03c2?\\u77be\"]}], \"pending_tool_calls\": [{\"id\": \"\\udb40\\udc01\\u2009\\u16eb\\u001c\\udbb0\\udfdf\"}], \"handoff_chain\": [], \"current_handoff\": null, \"status\": \"waiting_for_input\", \"turn_count\": 25, \"max_turns\": 30, \"metadata\": {\"2:\\u42ed\\u00e9\": {\"K\\udba2\\udfcan\": 474059237.4576329}, \"\": -830.2999851596411}, \"trace_id\": null, \"parent_span_id\": null, \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 645466, \"completion_tokens\": 83716, \"total_tokens\": 375460, \"model_usage\": {}}}"
+      },
+      "run_id": "run_cc96f1d8ba699eaf",
+      "status": "running",
+      "error": "K\u2006\u1680\udbc4\udfa6\u200b\u32d9\u0378\u0378\u3000\u200b\u0149\u96b9!\ud882\udfaa@<\u2006$",
+      "ttl": 634720
+    },
+    "expected": {
+      "commands": [
+        [
+          "get",
+          "orchestrator:run_state:run_cc96f1d8ba699eaf"
+        ],
+        [
+          "setex",
+          "orchestrator:run_state:run_cc96f1d8ba699eaf",
+          634720,
+          "{\"run_id\": \"run_cc96f1d8ba699eaf\", \"session_id\": null, \"user_id\": \"\\ud853\\udd69v\\u2004\\u0085\", \"current_agent\": \"\", \"agent_stack\": [\"\"], \"entry_agent\": \"\", \"messages\": [{\"role\": \"user\", \"content\": 14.079285931115578}, {\"role\": \"user\", \"content\": [\"nu\\u000b!zTi^\\u000b5{\", false, {\"\\u00e9\\r\": 14872.765625}, \"\\u42f2-\\ud868\\udcca\\u001dK\\u001f\\u03c2?\\u77be\"]}], \"pending_tool_calls\": [{\"id\": \"\\udb40\\udc01\\u2009\\u16eb\\u001c\\udbb0\\udfdf\"}], \"handoff_chain\": [], \"current_handoff\": null, \"status\": \"running\", \"turn_count\": 25, \"max_turns\": 30, \"metadata\": {\"2:\\u42ed\\u00e9\": {\"K\\udba2\\udfcan\": 474059237.4576329}, \"\": -830.2999851596411, \"error\": \"K\\u2006\\u1680\\udbc4\\udfa6\\u200b\\u32d9\\u0378\\u0378\\u3000\\u200b\\u0149\\u96b9!\\ud882\\udfaa@<\\u2006$\"}, \"trace_id\": null, \"parent_span_id\": null, \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 645466, \"completion_tokens\": 83716, \"total_tokens\": 375460, \"model_usage\": {}}}"
+        ],
+        [
+          "sadd",
+          "orchestrator:run_state:idx:user:\ud853\udd69v\u2004\u0085",
+          "run_cc96f1d8ba699eaf"
+        ],
+        [
+          "expire",
+          "orchestrator:run_state:idx:user:\ud853\udd69v\u2004\u0085",
+          634720
+        ]
+      ],
+      "returned": {
+        "run_id": "run_cc96f1d8ba699eaf",
+        "session_id": null,
+        "user_id": "\ud853\udd69v\u2004\u0085",
+        "current_agent": "",
+        "agent_stack": [
+          ""
+        ],
+        "entry_agent": "",
+        "messages": [
+          {
+            "role": "user",
+            "content": 14.079285931115578
+          },
+          {
+            "role": "user",
+            "content": [
+              "nu\u000b!zTi^\u000b5{",
+              false,
+              {
+                "\u00e9\r": 14872.765625
+              },
+              "\u42f2-\ud868\udcca\u001dK\u001f\u03c2?\u77be"
+            ]
+          }
+        ],
+        "pending_tool_calls": [
+          {
+            "id": "\udb40\udc01\u2009\u16eb\u001c\udbb0\udfdf"
+          }
+        ],
+        "handoff_chain": [],
+        "current_handoff": null,
+        "status": "running",
+        "turn_count": 25,
+        "max_turns": 30,
+        "metadata": {
+          "2:\u42ed\u00e9": {
+            "K\udba2\udfcan": 474059237.4576329
+          },
+          "": -830.2999851596411,
+          "error": "K\u2006\u1680\udbc4\udfa6\u200b\u32d9\u0378\u0378\u3000\u200b\u0149\u96b9!\ud882\udfaa@<\u2006$"
+        },
+        "trace_id": null,
+        "parent_span_id": null,
+        "created_at": "2024-05-06T07:08:09.123456+00:00",
+        "updated_at": "2024-05-06T07:08:10+00:00",
+        "usage": {
+          "prompt_tokens": 645466,
+          "completion_tokens": 83716,
+          "total_tokens": 375460,
+          "model_usage": {}
+        }
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "run-state.update-status.0028",
+    "area": "run-state",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "stored": {
+        "orchestrator:run_state:run_975e2ac6af4c9810": "{\"run_id\": \"run_975e2ac6af4c9810\", \"session_id\": \"\", \"user_id\": null, \"current_agent\": \"refund-officer\", \"agent_stack\": [\"\", \"agent \\u00fc\", \"refund-officer\"], \"entry_agent\": \"\\u7814\\u7a76\\u54e1\", \"messages\": [{\"role\": \"assistant\", \"content\": {\"\\udbe3\\udf03K\\udbc8\\udf13\\u008572\": [771.2180571640915]}}, {\"role\": \"system\", \"content\": 80}, {\"role\": \"assistant\", \"content\": \"\\\"\\ud84b\\udc08\\u2809\\udbb9\\udd8bI\\udbaf\\uddd1\\u2029\\fA\\ud857\\uddf40\"}, {\"role\": \"user\", \"content\": []}], \"pending_tool_calls\": [], \"handoff_chain\": [{\"handoff_id\": \"handoff_4187bc5ba92b\", \"from_agent\": \"\\u7814\\u7a76\\u54e1\", \"to_agent\": \"\", \"reason\": \"C\\u2029\\u4c09\\u91f5\\t\\ucfd7\\u001f\", \"context\": null, \"history\": [], \"history_summary\": \"\\u8064#\\u001e\\ud84c\\udf63&\\u1680\\udba2\\udc6e\\t\\udb95\\ude17\\u578b| %\\u202f\\r\\u2028\\u4367V@V\\u2004[\\u2004\\u2028\\ud820\\udd90\\udbbd\\udf62\\u001f\\u4844 \", \"metadata\": {\"\\udbc9\\uddd0@\\ud85e\\udd43S\\ud862\\udc6b\\u433a\": 112, \"\\u9daa\\u00ad\\udbe3\\udc57\": {\"wS\\ud871\\udeaf\\uc8b9\": {}, \"\\u1f82\\u13a0\\u2003\\u7a22\\u2008\\u4239\": {\"</K\\ud835\\udd18x\": \"\\u9da4R\\u3f0a\", \"\\t\\u001fq\\udbc0\\udcf6\\ufeff\": 0.008461054686689354}}}, \"timestamp\": \"2146-03-03T02:50:29.423047+14:00\"}], \"current_handoff\": null, \"status\": \"handoff_pending\", \"turn_count\": 25, \"max_turns\": 98, \"metadata\": {\"\": \"\\u1e9e.F\\t\\u0085).w\", \"\\u200b\\t\\u00c5\\u205f\\u883f\": [\"\\u2028\\uf73c\\u205f\", 200, \"A!\\udbce\\udda4\\u200b\\uad74\\u00c5\\u6591\\u1365\\u00c5\\u7ece&\\ue578\"], \"\\u3017\\udbea\\udc07\\udb93\\udffa\": 561543692491853}, \"trace_id\": \"fa6539203d8081aa7cf2cbc9b69b2daa\", \"parent_span_id\": null, \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 235979, \"completion_tokens\": 385260, \"total_tokens\": 848300, \"model_usage\": {\"_iB\\ua8c1\\n\\u98e6\": {\"prompt_tokens\": 998692, \"completion_tokens\": 198941, \"total_tokens\": 19986}, \"\\u0085\\u9f95'\": {\"prompt_tokens\": 9994, \"completion_tokens\": 613888, \"total_tokens\": 890651}}}}"
+      },
+      "run_id": "run_975e2ac6af4c9810",
+      "status": "waiting_for_input",
+      "error": "",
+      "ttl": 86400
+    },
+    "expected": {
+      "commands": [
+        [
+          "get",
+          "orchestrator:run_state:run_975e2ac6af4c9810"
+        ],
+        [
+          "setex",
+          "orchestrator:run_state:run_975e2ac6af4c9810",
+          86400,
+          "{\"run_id\": \"run_975e2ac6af4c9810\", \"session_id\": \"\", \"user_id\": null, \"current_agent\": \"refund-officer\", \"agent_stack\": [\"\", \"agent \\u00fc\", \"refund-officer\"], \"entry_agent\": \"\\u7814\\u7a76\\u54e1\", \"messages\": [{\"role\": \"assistant\", \"content\": {\"\\udbe3\\udf03K\\udbc8\\udf13\\u008572\": [771.2180571640915]}}, {\"role\": \"system\", \"content\": 80}, {\"role\": \"assistant\", \"content\": \"\\\"\\ud84b\\udc08\\u2809\\udbb9\\udd8bI\\udbaf\\uddd1\\u2029\\fA\\ud857\\uddf40\"}, {\"role\": \"user\", \"content\": []}], \"pending_tool_calls\": [], \"handoff_chain\": [{\"handoff_id\": \"handoff_4187bc5ba92b\", \"from_agent\": \"\\u7814\\u7a76\\u54e1\", \"to_agent\": \"\", \"reason\": \"C\\u2029\\u4c09\\u91f5\\t\\ucfd7\\u001f\", \"context\": null, \"history\": [], \"history_summary\": \"\\u8064#\\u001e\\ud84c\\udf63&\\u1680\\udba2\\udc6e\\t\\udb95\\ude17\\u578b| %\\u202f\\r\\u2028\\u4367V@V\\u2004[\\u2004\\u2028\\ud820\\udd90\\udbbd\\udf62\\u001f\\u4844 \", \"metadata\": {\"\\udbc9\\uddd0@\\ud85e\\udd43S\\ud862\\udc6b\\u433a\": 112, \"\\u9daa\\u00ad\\udbe3\\udc57\": {\"wS\\ud871\\udeaf\\uc8b9\": {}, \"\\u1f82\\u13a0\\u2003\\u7a22\\u2008\\u4239\": {\"</K\\ud835\\udd18x\": \"\\u9da4R\\u3f0a\", \"\\t\\u001fq\\udbc0\\udcf6\\ufeff\": 0.008461054686689354}}}, \"timestamp\": \"2146-03-03T02:50:29.423047+14:00\"}], \"current_handoff\": null, \"status\": \"waiting_for_input\", \"turn_count\": 25, \"max_turns\": 98, \"metadata\": {\"\": \"\\u1e9e.F\\t\\u0085).w\", \"\\u200b\\t\\u00c5\\u205f\\u883f\": [\"\\u2028\\uf73c\\u205f\", 200, \"A!\\udbce\\udda4\\u200b\\uad74\\u00c5\\u6591\\u1365\\u00c5\\u7ece&\\ue578\"], \"\\u3017\\udbea\\udc07\\udb93\\udffa\": 561543692491853}, \"trace_id\": \"fa6539203d8081aa7cf2cbc9b69b2daa\", \"parent_span_id\": null, \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 235979, \"completion_tokens\": 385260, \"total_tokens\": 848300, \"model_usage\": {\"_iB\\ua8c1\\n\\u98e6\": {\"prompt_tokens\": 998692, \"completion_tokens\": 198941, \"total_tokens\": 19986}, \"\\u0085\\u9f95'\": {\"prompt_tokens\": 9994, \"completion_tokens\": 613888, \"total_tokens\": 890651}}}}"
+        ]
+      ],
+      "returned": {
+        "run_id": "run_975e2ac6af4c9810",
+        "session_id": "",
+        "user_id": null,
+        "current_agent": "refund-officer",
+        "agent_stack": [
+          "",
+          "agent \u00fc",
+          "refund-officer"
+        ],
+        "entry_agent": "\u7814\u7a76\u54e1",
+        "messages": [
+          {
+            "role": "assistant",
+            "content": {
+              "\udbe3\udf03K\udbc8\udf13\u008572": [
+                771.2180571640915
+              ]
+            }
+          },
+          {
+            "role": "system",
+            "content": 80
+          },
+          {
+            "role": "assistant",
+            "content": "\"\ud84b\udc08\u2809\udbb9\udd8bI\udbaf\uddd1\u2029\fA\ud857\uddf40"
+          },
+          {
+            "role": "user",
+            "content": []
+          }
+        ],
+        "pending_tool_calls": [],
+        "handoff_chain": [
+          {
+            "handoff_id": "handoff_4187bc5ba92b",
+            "from_agent": "\u7814\u7a76\u54e1",
+            "to_agent": "",
+            "reason": "C\u2029\u4c09\u91f5\t\ucfd7\u001f",
+            "context": null,
+            "history": [],
+            "history_summary": "\u8064#\u001e\ud84c\udf63&\u1680\udba2\udc6e\t\udb95\ude17\u578b| %\u202f\r\u2028\u4367V@V\u2004[\u2004\u2028\ud820\udd90\udbbd\udf62\u001f\u4844 ",
+            "metadata": {
+              "\udbc9\uddd0@\ud85e\udd43S\ud862\udc6b\u433a": 112,
+              "\u9daa\u00ad\udbe3\udc57": {
+                "wS\ud871\udeaf\uc8b9": {},
+                "\u1f82\u13a0\u2003\u7a22\u2008\u4239": {
+                  "</K\ud835\udd18x": "\u9da4R\u3f0a",
+                  "\t\u001fq\udbc0\udcf6\ufeff": 0.008461054686689354
+                }
+              }
+            },
+            "timestamp": "2146-03-03T02:50:29.423047+14:00"
+          }
+        ],
+        "current_handoff": null,
+        "status": "waiting_for_input",
+        "turn_count": 25,
+        "max_turns": 98,
+        "metadata": {
+          "": "\u1e9e.F\t\u0085).w",
+          "\u200b\t\u00c5\u205f\u883f": [
+            "\u2028\uf73c\u205f",
+            200,
+            "A!\udbce\udda4\u200b\uad74\u00c5\u6591\u1365\u00c5\u7ece&\ue578"
+          ],
+          "\u3017\udbea\udc07\udb93\udffa": 561543692491853
+        },
+        "trace_id": "fa6539203d8081aa7cf2cbc9b69b2daa",
+        "parent_span_id": null,
+        "created_at": "2024-05-06T07:08:09.123456+00:00",
+        "updated_at": "2024-05-06T07:08:10+00:00",
+        "usage": {
+          "prompt_tokens": 235979,
+          "completion_tokens": 385260,
+          "total_tokens": 848300,
+          "model_usage": {
+            "_iB\ua8c1\n\u98e6": {
+              "prompt_tokens": 998692,
+              "completion_tokens": 198941,
+              "total_tokens": 19986
+            },
+            "\u0085\u9f95'": {
+              "prompt_tokens": 9994,
+              "completion_tokens": 613888,
+              "total_tokens": 890651
+            }
+          }
+        }
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "run-state.update-status.0029",
+    "area": "run-state",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "stored": {
+        "orchestrator:run_state:run_704b318f9c04abc3": "{\"run_id\": \"run_704b318f9c04abc3\", \"session_id\": null, \"user_id\": null, \"current_agent\": \"\\u7814\\u7a76\\u54e1\", \"agent_stack\": [\"refund-officer\"], \"entry_agent\": \"\\u7814\\u7a76\\u54e1\", \"messages\": [{\"role\": \"assistant\", \"content\": []}, {\"role\": \"tool\", \"content\": {\"\": \"\\u205fw\\uc8af\\u0149\\udbc1\\udd31\\udbe8\\ude7d\\\\\"}}], \"pending_tool_calls\": [], \"handoff_chain\": [{\"handoff_id\": \"handoff_745c2ceff644\", \"from_agent\": \"refund-officer\", \"to_agent\": \"agent \\u00fc\", \"reason\": \"\\\"\", \"context\": \"\\u4a71.\\u2e1b 9\\u001e\\u000bKn\\u00dff\\udbe1\\udd0f\\udbbc\\udd37\\u00a0\\uc98c\\u1680X\\f\", \"history\": [{\"role\": \"system\", \"content\": \"\\ud83d\\ude00N\\ue3a3\\\"\\u326d2\\ud801\\udc00\"}, {\"role\": \"tool\", \"content\": 3784.78125}], \"history_summary\": null, \"metadata\": {\"\\u0130=\\u0007\\udbf1\\udc84\": [\"\\ud846\\udc94>\\uaf82\\u96db'\\u000b\\ud878\\udc4c\\ud861\\ude64Z\\u6ce3\"], \"\\uc14fb\\u44262\\ub90c<\": true, \"\\udb95\\udcdc\": \"\\udbe0\\udd81\\u001b\\ucd41\"}, \"timestamp\": \"2063-01-06T11:02:21.344764-08:00\"}], \"current_handoff\": {\"handoff_id\": \"handoff_aabfb3c33d51\", \"from_agent\": \"refund-officer\", \"to_agent\": \"\\u7814\\u7a76\\u54e1\", \"reason\": \">\\u2028 <I\", \"context\": null, \"history\": [{\"role\": \"system\", \"content\": 4454118447340741}, {\"role\": \"tool\", \"content\": {\"\\udbef\\udf32\": {\"\\u0130\": 1419058001644284, \"b\\u0130\\udbaf\\ude69\": 435.7732847800803, \"\": 685.5601592180478}, \"\": [657863.9544435533], \"M\": false, \":\\u6357m\\ub2cd\\u6975\\u72c1\": \"\"}}, {\"role\": \"tool\", \"content\": false}, {\"role\": \"assistant\", \"content\": \"\\\"\\u000b\\ub0cc\\u2004k\\ue11f\\ua230\\\\\\ud83d\\ude008\\udbff\\udfff\\udbd8\\ude5f\"}], \"history_summary\": null, \"metadata\": {\"\\u2006r\\ua48a$\\\\\\udbf4\\udfc6\": {\"&\\u60e2\": 0.2950596348404263, \"\": {}}, \"}\\u001c&\": [], \"1o|Sp\": -237}, \"timestamp\": \"2054-04-25T04:49:28.029469+14:00\"}, \"status\": \"cancelled\", \"turn_count\": 12, \"max_turns\": 25, \"metadata\": {}, \"trace_id\": null, \"parent_span_id\": \"\\udbfe\\ude58}\\u70a6[\", \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 195059, \"completion_tokens\": 744404, \"total_tokens\": 422584, \"model_usage\": {\"\\u205f\\uffff\": {\"prompt_tokens\": 837137, \"completion_tokens\": 104300, \"total_tokens\": 540412}}}}"
+      },
+      "run_id": "run_704b318f9c04abc3",
+      "status": "running",
+      "error": "",
+      "ttl": 86400
+    },
+    "expected": {
+      "commands": [
+        [
+          "get",
+          "orchestrator:run_state:run_704b318f9c04abc3"
+        ],
+        [
+          "setex",
+          "orchestrator:run_state:run_704b318f9c04abc3",
+          86400,
+          "{\"run_id\": \"run_704b318f9c04abc3\", \"session_id\": null, \"user_id\": null, \"current_agent\": \"\\u7814\\u7a76\\u54e1\", \"agent_stack\": [\"refund-officer\"], \"entry_agent\": \"\\u7814\\u7a76\\u54e1\", \"messages\": [{\"role\": \"assistant\", \"content\": []}, {\"role\": \"tool\", \"content\": {\"\": \"\\u205fw\\uc8af\\u0149\\udbc1\\udd31\\udbe8\\ude7d\\\\\"}}], \"pending_tool_calls\": [], \"handoff_chain\": [{\"handoff_id\": \"handoff_745c2ceff644\", \"from_agent\": \"refund-officer\", \"to_agent\": \"agent \\u00fc\", \"reason\": \"\\\"\", \"context\": \"\\u4a71.\\u2e1b 9\\u001e\\u000bKn\\u00dff\\udbe1\\udd0f\\udbbc\\udd37\\u00a0\\uc98c\\u1680X\\f\", \"history\": [{\"role\": \"system\", \"content\": \"\\ud83d\\ude00N\\ue3a3\\\"\\u326d2\\ud801\\udc00\"}, {\"role\": \"tool\", \"content\": 3784.78125}], \"history_summary\": null, \"metadata\": {\"\\u0130=\\u0007\\udbf1\\udc84\": [\"\\ud846\\udc94>\\uaf82\\u96db'\\u000b\\ud878\\udc4c\\ud861\\ude64Z\\u6ce3\"], \"\\uc14fb\\u44262\\ub90c<\": true, \"\\udb95\\udcdc\": \"\\udbe0\\udd81\\u001b\\ucd41\"}, \"timestamp\": \"2063-01-06T11:02:21.344764-08:00\"}], \"current_handoff\": {\"handoff_id\": \"handoff_aabfb3c33d51\", \"from_agent\": \"refund-officer\", \"to_agent\": \"\\u7814\\u7a76\\u54e1\", \"reason\": \">\\u2028 <I\", \"context\": null, \"history\": [{\"role\": \"system\", \"content\": 4454118447340741}, {\"role\": \"tool\", \"content\": {\"\\udbef\\udf32\": {\"\\u0130\": 1419058001644284, \"b\\u0130\\udbaf\\ude69\": 435.7732847800803, \"\": 685.5601592180478}, \"\": [657863.9544435533], \"M\": false, \":\\u6357m\\ub2cd\\u6975\\u72c1\": \"\"}}, {\"role\": \"tool\", \"content\": false}, {\"role\": \"assistant\", \"content\": \"\\\"\\u000b\\ub0cc\\u2004k\\ue11f\\ua230\\\\\\ud83d\\ude008\\udbff\\udfff\\udbd8\\ude5f\"}], \"history_summary\": null, \"metadata\": {\"\\u2006r\\ua48a$\\\\\\udbf4\\udfc6\": {\"&\\u60e2\": 0.2950596348404263, \"\": {}}, \"}\\u001c&\": [], \"1o|Sp\": -237}, \"timestamp\": \"2054-04-25T04:49:28.029469+14:00\"}, \"status\": \"running\", \"turn_count\": 12, \"max_turns\": 25, \"metadata\": {}, \"trace_id\": null, \"parent_span_id\": \"\\udbfe\\ude58}\\u70a6[\", \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 195059, \"completion_tokens\": 744404, \"total_tokens\": 422584, \"model_usage\": {\"\\u205f\\uffff\": {\"prompt_tokens\": 837137, \"completion_tokens\": 104300, \"total_tokens\": 540412}}}}"
+        ]
+      ],
+      "returned": {
+        "run_id": "run_704b318f9c04abc3",
+        "session_id": null,
+        "user_id": null,
+        "current_agent": "\u7814\u7a76\u54e1",
+        "agent_stack": [
+          "refund-officer"
+        ],
+        "entry_agent": "\u7814\u7a76\u54e1",
+        "messages": [
+          {
+            "role": "assistant",
+            "content": []
+          },
+          {
+            "role": "tool",
+            "content": {
+              "": "\u205fw\uc8af\u0149\udbc1\udd31\udbe8\ude7d\\"
+            }
+          }
+        ],
+        "pending_tool_calls": [],
+        "handoff_chain": [
+          {
+            "handoff_id": "handoff_745c2ceff644",
+            "from_agent": "refund-officer",
+            "to_agent": "agent \u00fc",
+            "reason": "\"",
+            "context": "\u4a71.\u2e1b 9\u001e\u000bKn\u00dff\udbe1\udd0f\udbbc\udd37\u00a0\uc98c\u1680X\f",
+            "history": [
+              {
+                "role": "system",
+                "content": "\ud83d\ude00N\ue3a3\"\u326d2\ud801\udc00"
+              },
+              {
+                "role": "tool",
+                "content": 3784.78125
+              }
+            ],
+            "history_summary": null,
+            "metadata": {
+              "\u0130=\u0007\udbf1\udc84": [
+                "\ud846\udc94>\uaf82\u96db'\u000b\ud878\udc4c\ud861\ude64Z\u6ce3"
+              ],
+              "\uc14fb\u44262\ub90c<": true,
+              "\udb95\udcdc": "\udbe0\udd81\u001b\ucd41"
+            },
+            "timestamp": "2063-01-06T11:02:21.344764-08:00"
+          }
+        ],
+        "current_handoff": {
+          "handoff_id": "handoff_aabfb3c33d51",
+          "from_agent": "refund-officer",
+          "to_agent": "\u7814\u7a76\u54e1",
+          "reason": ">\u2028 <I",
+          "context": null,
+          "history": [
+            {
+              "role": "system",
+              "content": 4454118447340741
+            },
+            {
+              "role": "tool",
+              "content": {
+                "\udbef\udf32": {
+                  "\u0130": 1419058001644284,
+                  "b\u0130\udbaf\ude69": 435.7732847800803,
+                  "": 685.5601592180478
+                },
+                "": [
+                  657863.9544435533
+                ],
+                "M": false,
+                ":\u6357m\ub2cd\u6975\u72c1": ""
+              }
+            },
+            {
+              "role": "tool",
+              "content": false
+            },
+            {
+              "role": "assistant",
+              "content": "\"\u000b\ub0cc\u2004k\ue11f\ua230\\\ud83d\ude008\udbff\udfff\udbd8\ude5f"
+            }
+          ],
+          "history_summary": null,
+          "metadata": {
+            "\u2006r\ua48a$\\\udbf4\udfc6": {
+              "&\u60e2": 0.2950596348404263,
+              "": {}
+            },
+            "}\u001c&": [],
+            "1o|Sp": -237
+          },
+          "timestamp": "2054-04-25T04:49:28.029469+14:00"
+        },
+        "status": "running",
+        "turn_count": 12,
+        "max_turns": 25,
+        "metadata": {},
+        "trace_id": null,
+        "parent_span_id": "\udbfe\ude58}\u70a6[",
+        "created_at": "2024-05-06T07:08:09.123456+00:00",
+        "updated_at": "2024-05-06T07:08:10+00:00",
+        "usage": {
+          "prompt_tokens": 195059,
+          "completion_tokens": 744404,
+          "total_tokens": 422584,
+          "model_usage": {
+            "\u205f\uffff": {
+              "prompt_tokens": 837137,
+              "completion_tokens": 104300,
+              "total_tokens": 540412
+            }
+          }
+        }
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  }
+]

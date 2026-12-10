@@ -1,0 +1,138 @@
+{
+  "schema": "continuum-cassette/1",
+  "recorded_with": {
+    "sdk": "python",
+    "version": "2.1.0",
+    "at": "2026-12-10T07:27:50.175663+00:00",
+    "synthetic": true,
+    "note": "synthetic, re-record in nightly"
+  },
+  "interactions": [
+    {
+      "provider": "anthropic",
+      "request": {
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "max_tokens": 64,
+          "messages": [
+            {
+              "role": "user",
+              "content": "🙂"
+            }
+          ],
+          "model": "claude-opus-4-1",
+          "tool_choice": {
+            "type": "tool",
+            "name": "tool_lookup_0"
+          },
+          "tools": [
+            {
+              "name": "tool_lookup_0",
+              "description": "Reply with one word",
+              "input_schema": {
+                "type": "object",
+                "properties": {}
+              }
+            }
+          ]
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "msg_5b25e98679d4c7eb",
+          "type": "message",
+          "role": "assistant",
+          "model": "claude-opus-4-1",
+          "content": [
+            {
+              "type": "tool_use",
+              "id": "toolu_8d5d54cc5a65f0fc",
+              "name": "tool_lookup_0",
+              "input": {}
+            }
+          ],
+          "stop_reason": "tool_use",
+          "stop_sequence": null,
+          "usage": {
+            "input_tokens": 20,
+            "output_tokens": 8
+          }
+        },
+        "sse": null
+      }
+    }
+  ],
+  "call": {
+    "provider": "anthropic",
+    "provider_options": {},
+    "kind": "acomplete",
+    "messages": [
+      {
+        "role": "user",
+        "content": "🙂"
+      }
+    ],
+    "config": {
+      "model": "claude-opus-4-1",
+      "temperature": null,
+      "max_tokens": 64
+    },
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "tool_lookup_0",
+          "description": "Reply with one word",
+          "parameters": {
+            "type": "object",
+            "properties": {}
+          }
+        }
+      }
+    ],
+    "tool_choice": {
+      "type": "function",
+      "function": {
+        "name": "tool_lookup_0"
+      }
+    },
+    "expected": {
+      "id": "msg_5b25e98679d4c7eb",
+      "model": "claude-opus-4-1",
+      "content": null,
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "toolu_8d5d54cc5a65f0fc",
+          "type": "function",
+          "function": {
+            "name": "tool_lookup_0",
+            "arguments": "{}"
+          }
+        }
+      ],
+      "function_call": null,
+      "usage": {
+        "prompt_tokens": 20,
+        "completion_tokens": 8,
+        "total_tokens": 28
+      },
+      "finish_reason": "tool_calls"
+    }
+  }
+}

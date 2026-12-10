@@ -1,0 +1,6699 @@
+[
+  {
+    "id": "workflow.sequential.0000",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "intake",
+        "billing",
+        "billing",
+        "writer",
+        "billing"
+      ],
+      "replies": [
+        {
+          "raise": "\\\ud870\udd6e\udbff\udfff\u102a%"
+        },
+        null,
+        {
+          "raise": "\u2028\r"
+        },
+        {
+          "raise": "\u205f\u03c2F\\`e"
+        },
+        null
+      ],
+      "input": "\udbfa\udf76\f\ub055J\u2008T(",
+      "full": true,
+      "fail": "fail_fast",
+      "max_chars": 300,
+      "memory": true,
+      "session_id": null,
+      "trace": true,
+      "metadata": {}
+    },
+    "expected": {
+      "error": {
+        "error": "SequentialWorkflowError",
+        "message": "[ORCHESTRATOR_ERROR] Step 1 (intake) failed: \\\ud870\udd6e\udbff\udfff\u102a% | Context: run_id=run-1, workflow_type=sequential, step=1, failed_agent=intake | Caused by: RuntimeError: \\\ud870\udd6e\udbff\udfff\u102a%"
+      },
+      "calls": [
+        {
+          "agent": "intake",
+          "input": "\udbfa\udf76\f\ub055J\u2008T(",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [],
+      "persisted": 0,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "pipe",
+        "user_query": "\udbfa\udf76\f\ub055J\u2008T(",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "intake"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "metadata": {},
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.sequential.0001",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "billing-agent",
+        "tech",
+        "tech"
+      ],
+      "replies": [
+        "",
+        "",
+        "i"
+      ],
+      "input": "\udbb8\udda4^\u0780\u885eF;$",
+      "full": false,
+      "fail": "require_all",
+      "max_chars": 3,
+      "memory": true,
+      "session_id": "sess-1",
+      "trace": true,
+      "metadata": {
+        "k": "v"
+      }
+    },
+    "expected": {
+      "value": {
+        "content": "i",
+        "agent_name": "pipe",
+        "status": "success",
+        "run_id": "",
+        "turn_count": 3,
+        "agents_used": [
+          "billing-agent",
+          "tech",
+          "tech"
+        ],
+        "usage": [
+          9,
+          6,
+          15
+        ]
+      },
+      "calls": [
+        {
+          "agent": "billing-agent",
+          "input": "\udbb8\udda4^\u0780\u885eF;$",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "tech",
+          "input": "",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "tech",
+          "input": "",
+          "pipeline_context": "Prior pipeline steps in this request:\nbilling-agent: ",
+          "suppress": true
+        }
+      ],
+      "turns": [
+        [
+          "sess-1",
+          "\udbb8\udda4^\u0780\u885eF;$",
+          "i",
+          "mem"
+        ]
+      ],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "pipe",
+        "user_query": "\udbb8\udda4^\u0780\u885eF;$",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "billing-agent"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "billing-agent",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "billing-agent"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\udbb8\udda4^\u0780\u885eF;$"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 1,
+              "label": "tech"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "llm_call",
+            "agent_name": "tech",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "tech"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": ""
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s5",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 2,
+              "label": "tech"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s6",
+            "kind": "llm_call",
+            "agent_name": "tech",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "tech"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "i",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": ""
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "metadata": {
+        "k": "v"
+      },
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.sequential.0002",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "a",
+        "billing-agent",
+        "reviewer",
+        "c_3",
+        "billing"
+      ],
+      "replies": [
+        "",
+        "\u2007\ufeff\u0149F\u2034\ubadd\r\tC\u2029\u200a",
+        null,
+        {
+          "raise": "\u205f\uc409y\u01c5\uc305"
+        },
+        "M^\ua2963"
+      ],
+      "input": "\u205fn",
+      "full": false,
+      "fail": "require_all",
+      "max_chars": 0,
+      "memory": false,
+      "session_id": "",
+      "trace": false,
+      "metadata": {}
+    },
+    "expected": {
+      "value": {
+        "content": "M^\ua2963",
+        "agent_name": "pipe",
+        "status": "success",
+        "run_id": "",
+        "turn_count": 4,
+        "agents_used": [
+          "a",
+          "billing-agent",
+          "reviewer",
+          "billing"
+        ],
+        "usage": [
+          12,
+          8,
+          20
+        ]
+      },
+      "calls": [
+        {
+          "agent": "a",
+          "input": "\u205fn",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "billing-agent",
+          "input": "",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "reviewer",
+          "input": "\u2007\ufeff\u0149F\u2034\ubadd\r\tC\u2029\u200a",
+          "pipeline_context": "Prior pipeline steps in this request:\na: ",
+          "suppress": true
+        },
+        {
+          "agent": "c_3",
+          "input": "",
+          "pipeline_context": "Prior pipeline steps in this request:\na: \nbilling-agent: ",
+          "suppress": true
+        },
+        {
+          "agent": "billing",
+          "input": "Previous step failed: \u205f\uc409y\u01c5\uc305. Please handle this gracefully.",
+          "pipeline_context": "Prior pipeline steps in this request:\na: \nbilling-agent: ",
+          "suppress": true
+        }
+      ],
+      "turns": [],
+      "persisted": 0,
+      "trace": null,
+      "metadata": {},
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.sequential.0003",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "reviewer",
+        "billing",
+        "billing-agent",
+        "c_3"
+      ],
+      "replies": [
+        "out _*z\u007f\u6f4a\u0149o\udb91\udeb9\ufeff.\udb40\udc01'V!\uc276K\n\u00e9\u1e9e\u2002\u03c2$<\uacfa\u001c\"X\u0085",
+        "out \udbfe\ude33\u000b\u7218\n\u57c2\ud2f5\udbd0\udfb9\udb8d\ude1dP\ua258M",
+        {
+          "raise": ":\ud81e\uddd5"
+        },
+        {
+          "raise": "\u1d7a!"
+        }
+      ],
+      "input": "KL\u00a0\u6fe8\u2006\u2008\u2581\udbba\udde6V7",
+      "full": false,
+      "fail": "require_all",
+      "max_chars": 300,
+      "memory": false,
+      "session_id": "",
+      "trace": true,
+      "metadata": {}
+    },
+    "expected": {
+      "value": {
+        "content": "out \udbfe\ude33\u000b\u7218\n\u57c2\ud2f5\udbd0\udfb9\udb8d\ude1dP\ua258M",
+        "agent_name": "pipe",
+        "status": "success",
+        "run_id": "",
+        "turn_count": 2,
+        "agents_used": [
+          "reviewer",
+          "billing"
+        ],
+        "usage": [
+          6,
+          4,
+          10
+        ]
+      },
+      "calls": [
+        {
+          "agent": "reviewer",
+          "input": "KL\u00a0\u6fe8\u2006\u2008\u2581\udbba\udde6V7",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "billing",
+          "input": "out _*z\u007f\u6f4a\u0149o\udb91\udeb9\ufeff.\udb40\udc01'V!\uc276K\n\u00e9\u1e9e\u2002\u03c2$<\uacfa\u001c\"X\u0085",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "billing-agent",
+          "input": "out \udbfe\ude33\u000b\u7218\n\u57c2\ud2f5\udbd0\udfb9\udb8d\ude1dP\ua258M",
+          "pipeline_context": "Prior pipeline steps in this request:\nreviewer: out _*z\u007f\u6f4a\u0149o\udb91\udeb9\ufeff.\udb40\udc01'V!\uc276K\n\u00e9\u1e9e\u2002\u03c2$<\uacfa\u001c\"X\u0085",
+          "suppress": true
+        },
+        {
+          "agent": "c_3",
+          "input": "Previous step failed: :\ud81e\uddd5. Please handle this gracefully.",
+          "pipeline_context": "Prior pipeline steps in this request:\nreviewer: out _*z\u007f\u6f4a\u0149o\udb91\udeb9\ufeff.\udb40\udc01'V!\uc276K\n\u00e9\u1e9e\u2002\u03c2$<\uacfa\u001c\"X\u0085",
+          "suppress": true
+        }
+      ],
+      "turns": [],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "pipe",
+        "user_query": "KL\u00a0\u6fe8\u2006\u2008\u2581\udbba\udde6V7",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "reviewer"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "reviewer",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "reviewer"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "out _*z\u007f\u6f4a\u0149o\udb91\udeb9\ufeff.\udb40\udc01'V!\uc276K\n\u00e9\u1e9e\u2002\u03c2$<\uacfa\u001c\"X\u0085",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "KL\u00a0\u6fe8\u2006\u2008\u2581\udbba\udde6V7"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 1,
+              "label": "billing"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "llm_call",
+            "agent_name": "billing",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "billing"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "out \udbfe\ude33\u000b\u7218\n\u57c2\ud2f5\udbd0\udfb9\udb8d\ude1dP\ua258M",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "out _*z\u007f\u6f4a\u0149o\udb91\udeb9\ufeff.\udb40\udc01'V!\uc276K\n\u00e9\u1e9e\u2002\u03c2$<\uacfa\u001c\"X\u0085"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s5",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 2,
+              "label": "billing-agent"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s6",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 3,
+              "label": "c_3"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "metadata": {},
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.sequential.0004",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "a",
+        "intake",
+        "billing",
+        "c_3"
+      ],
+      "replies": [
+        "",
+        "!\u0333'\r\ud852\udc98\\",
+        null,
+        "out \u6645\u0085R\u3000D\u024b\udbff\udfffA\u00e9\u0378z\ud86b\uddaa\u7627\u1680\ud848\udfc5z\u266c\ud852\uded3\ue4ea\ue8a6\ube6c\u955a\udbd3\udd6f>S\ufeff\r:\u00e9l"
+      ],
+      "input": "\udbac\udd0a\u202f\u2003\u41c5\u1493K\udb95\ude0d~",
+      "full": false,
+      "fail": "fail_fast",
+      "max_chars": 3,
+      "memory": true,
+      "session_id": null,
+      "trace": true,
+      "metadata": {}
+    },
+    "expected": {
+      "value": {
+        "content": "out \u6645\u0085R\u3000D\u024b\udbff\udfffA\u00e9\u0378z\ud86b\uddaa\u7627\u1680\ud848\udfc5z\u266c\ud852\uded3\ue4ea\ue8a6\ube6c\u955a\udbd3\udd6f>S\ufeff\r:\u00e9l",
+        "agent_name": "pipe",
+        "status": "success",
+        "run_id": "",
+        "turn_count": 4,
+        "agents_used": [
+          "a",
+          "intake",
+          "billing",
+          "c_3"
+        ],
+        "usage": [
+          12,
+          8,
+          20
+        ]
+      },
+      "calls": [
+        {
+          "agent": "a",
+          "input": "\udbac\udd0a\u202f\u2003\u41c5\u1493K\udb95\ude0d~",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "intake",
+          "input": "",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "billing",
+          "input": "!\u0333'\r\ud852\udc98\\",
+          "pipeline_context": "Prior pipeline steps in this request:\na: ",
+          "suppress": true
+        },
+        {
+          "agent": "c_3",
+          "input": "",
+          "pipeline_context": "Prior pipeline steps in this request:\na: \nintake: !\u0333'",
+          "suppress": true
+        }
+      ],
+      "turns": [],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "pipe",
+        "user_query": "\udbac\udd0a\u202f\u2003\u41c5\u1493K\udb95\ude0d~",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "a"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "a",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "a"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\udbac\udd0a\u202f\u2003\u41c5\u1493K\udb95\ude0d~"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 1,
+              "label": "intake"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "llm_call",
+            "agent_name": "intake",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "intake"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "!\u0333'\r\ud852\udc98\\",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": ""
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s5",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 2,
+              "label": "billing"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s6",
+            "kind": "llm_call",
+            "agent_name": "billing",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "billing"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "!\u0333'\r\ud852\udc98\\"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s7",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 3,
+              "label": "c_3"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s8",
+            "kind": "llm_call",
+            "agent_name": "c_3",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "c_3"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "out \u6645\u0085R\u3000D\u024b\udbff\udfffA\u00e9\u0378z\ud86b\uddaa\u7627\u1680\ud848\udfc5z\u266c\ud852\uded3\ue4ea\ue8a6\ube6c\u955a\udbd3\udd6f>S\ufeff\r:\u00e9l",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": ""
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "metadata": {},
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.sequential.0005",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "billing",
+        "b-2",
+        "billing",
+        "tech",
+        "tech"
+      ],
+      "replies": [
+        null,
+        "out \u03c2E Y\ubf99\ud883\udf95 R\u7db4o\ub515",
+        null,
+        null,
+        {
+          "raise": ""
+        }
+      ],
+      "input": "\u03c2\u001f]\ud801\udc00\u0085G\udbe6\ude99\u2005\u8609}\u59bb\u205f\t",
+      "full": true,
+      "fail": "continue",
+      "max_chars": 3,
+      "memory": false,
+      "session_id": null,
+      "trace": true,
+      "metadata": {}
+    },
+    "expected": {
+      "value": {
+        "content": null,
+        "agent_name": "pipe",
+        "status": "success",
+        "run_id": "",
+        "turn_count": 4,
+        "agents_used": [
+          "billing",
+          "b-2",
+          "billing",
+          "tech"
+        ],
+        "usage": [
+          12,
+          8,
+          20
+        ]
+      },
+      "calls": [
+        {
+          "agent": "billing",
+          "input": "\u03c2\u001f]\ud801\udc00\u0085G\udbe6\ude99\u2005\u8609}\u59bb\u205f\t",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "b-2",
+          "input": "Original request: \u03c2\u001f]\ud801\udc00\u0085G\udbe6\ude99\u2005\u8609}\u59bb\u205f\t\n\nStep 1 (billing): None",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "billing",
+          "input": "Original request: \u03c2\u001f]\ud801\udc00\u0085G\udbe6\ude99\u2005\u8609}\u59bb\u205f\t\n\nStep 1 (billing): None\n\nStep 2 (b-2): out \u03c2E Y\ubf99\ud883\udf95 R\u7db4o\ub515",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "tech",
+          "input": "Original request: \u03c2\u001f]\ud801\udc00\u0085G\udbe6\ude99\u2005\u8609}\u59bb\u205f\t\n\nStep 1 (billing): None\n\nStep 2 (b-2): out \u03c2E Y\ubf99\ud883\udf95 R\u7db4o\ub515\n\nStep 3 (billing): None",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "tech",
+          "input": "Original request: \u03c2\u001f]\ud801\udc00\u0085G\udbe6\ude99\u2005\u8609}\u59bb\u205f\t\n\nStep 1 (billing): None\n\nStep 2 (b-2): out \u03c2E Y\ubf99\ud883\udf95 R\u7db4o\ub515\n\nStep 3 (billing): None\n\nStep 4 (tech): None",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "pipe",
+        "user_query": "\u03c2\u001f]\ud801\udc00\u0085G\udbe6\ude99\u2005\u8609}\u59bb\u205f\t",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "billing"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "billing",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "billing"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\u03c2\u001f]\ud801\udc00\u0085G\udbe6\ude99\u2005\u8609}\u59bb\u205f\t"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 1,
+              "label": "b-2"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "llm_call",
+            "agent_name": "b-2",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "b-2"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "out \u03c2E Y\ubf99\ud883\udf95 R\u7db4o\ub515",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "Original request: \u03c2\u001f]\ud801\udc00\u0085G\udbe6\ude99\u2005\u8609}\u59bb\u205f\t\n\nStep 1 (billing): None"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s5",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 2,
+              "label": "billing"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s6",
+            "kind": "llm_call",
+            "agent_name": "billing",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "billing"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "Original request: \u03c2\u001f]\ud801\udc00\u0085G\udbe6\ude99\u2005\u8609}\u59bb\u205f\t\n\nStep 1 (billing): None\n\nStep 2 (b-2): out \u03c2E Y\ubf99\ud883\udf95 R\u7db4o\ub515"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s7",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 3,
+              "label": "tech"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s8",
+            "kind": "llm_call",
+            "agent_name": "tech",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "tech"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "Original request: \u03c2\u001f]\ud801\udc00\u0085G\udbe6\ude99\u2005\u8609}\u59bb\u205f\t\n\nStep 1 (billing): None\n\nStep 2 (b-2): out \u03c2E Y\ubf99\ud883\udf95 R\u7db4o\ub515\n\nStep 3 (billing): None"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s9",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 4,
+              "label": "tech"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "metadata": {},
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.sequential.0006",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "writer"
+      ],
+      "replies": [
+        ""
+      ],
+      "input": "A\u2002\u160c",
+      "full": false,
+      "fail": "require_all",
+      "max_chars": 0,
+      "memory": false,
+      "session_id": null,
+      "trace": true,
+      "metadata": {}
+    },
+    "expected": {
+      "value": {
+        "content": "",
+        "agent_name": "pipe",
+        "status": "success",
+        "run_id": "",
+        "turn_count": 1,
+        "agents_used": [
+          "writer"
+        ],
+        "usage": [
+          3,
+          2,
+          5
+        ]
+      },
+      "calls": [
+        {
+          "agent": "writer",
+          "input": "A\u2002\u160c",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "pipe",
+        "user_query": "A\u2002\u160c",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "writer"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "writer",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "writer"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "A\u2002\u160c"
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "metadata": {},
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.sequential.0007",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "b-2"
+      ],
+      "replies": [
+        ""
+      ],
+      "input": "\u01f9^\u94b9\t\ud84c\udd86\u91d8",
+      "full": false,
+      "fail": "require_all",
+      "max_chars": 3,
+      "memory": false,
+      "session_id": "sess-1",
+      "trace": false,
+      "metadata": {}
+    },
+    "expected": {
+      "value": {
+        "content": "",
+        "agent_name": "pipe",
+        "status": "success",
+        "run_id": "",
+        "turn_count": 1,
+        "agents_used": [
+          "b-2"
+        ],
+        "usage": [
+          3,
+          2,
+          5
+        ]
+      },
+      "calls": [
+        {
+          "agent": "b-2",
+          "input": "\u01f9^\u94b9\t\ud84c\udd86\u91d8",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [
+        [
+          "sess-1",
+          "\u01f9^\u94b9\t\ud84c\udd86\u91d8",
+          "",
+          null
+        ]
+      ],
+      "persisted": 0,
+      "trace": null,
+      "metadata": {},
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.sequential.0008",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "c_3",
+        "billing-agent"
+      ],
+      "replies": [
+        null,
+        ""
+      ],
+      "input": "pcj7\u34c8\u2002\udbcc\udc7b\udbd4\udf89Ja\ue2fb[\u205ff",
+      "full": false,
+      "fail": "require_all",
+      "max_chars": 0,
+      "memory": false,
+      "session_id": null,
+      "trace": false,
+      "metadata": {}
+    },
+    "expected": {
+      "value": {
+        "content": "",
+        "agent_name": "pipe",
+        "status": "success",
+        "run_id": "",
+        "turn_count": 2,
+        "agents_used": [
+          "c_3",
+          "billing-agent"
+        ],
+        "usage": [
+          6,
+          4,
+          10
+        ]
+      },
+      "calls": [
+        {
+          "agent": "c_3",
+          "input": "pcj7\u34c8\u2002\udbcc\udc7b\udbd4\udf89Ja\ue2fb[\u205ff",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "billing-agent",
+          "input": "",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [],
+      "persisted": 0,
+      "trace": null,
+      "metadata": {},
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.sequential.0009",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "billing-agent",
+        "reviewer",
+        "reviewer",
+        "b-2"
+      ],
+      "replies": [
+        "",
+        {
+          "raise": "\ud835\udd18*\u6fe2"
+        },
+        "out \u64a8",
+        ""
+      ],
+      "input": "\u91c4\u03c2\u2029+\u6fa9\u9a4e\u00df\u2003F\ue000\u7d72\ud811\udc0b",
+      "full": false,
+      "fail": "require_all",
+      "max_chars": 0,
+      "memory": false,
+      "session_id": "",
+      "trace": true,
+      "metadata": {
+        "k": "v"
+      }
+    },
+    "expected": {
+      "value": {
+        "content": "",
+        "agent_name": "pipe",
+        "status": "success",
+        "run_id": "",
+        "turn_count": 3,
+        "agents_used": [
+          "billing-agent",
+          "reviewer",
+          "b-2"
+        ],
+        "usage": [
+          9,
+          6,
+          15
+        ]
+      },
+      "calls": [
+        {
+          "agent": "billing-agent",
+          "input": "\u91c4\u03c2\u2029+\u6fa9\u9a4e\u00df\u2003F\ue000\u7d72\ud811\udc0b",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "reviewer",
+          "input": "",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "reviewer",
+          "input": "Previous step failed: \ud835\udd18*\u6fe2. Please handle this gracefully.",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "b-2",
+          "input": "out \u64a8",
+          "pipeline_context": "Prior pipeline steps in this request:\nbilling-agent: ",
+          "suppress": true
+        }
+      ],
+      "turns": [],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "pipe",
+        "user_query": "\u91c4\u03c2\u2029+\u6fa9\u9a4e\u00df\u2003F\ue000\u7d72\ud811\udc0b",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "billing-agent"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "billing-agent",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "billing-agent"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\u91c4\u03c2\u2029+\u6fa9\u9a4e\u00df\u2003F\ue000\u7d72\ud811\udc0b"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 1,
+              "label": "reviewer"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 2,
+              "label": "reviewer"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s5",
+            "kind": "llm_call",
+            "agent_name": "reviewer",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "reviewer"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "out \u64a8",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "Previous step failed: \ud835\udd18*\u6fe2. Please handle this gracefully."
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s6",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 3,
+              "label": "b-2"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s7",
+            "kind": "llm_call",
+            "agent_name": "b-2",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "b-2"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "out \u64a8"
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "metadata": {
+        "k": "v"
+      },
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.sequential.0010",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "c_3",
+        "a",
+        "billing",
+        "reviewer",
+        "reviewer"
+      ],
+      "replies": [
+        {
+          "raise": "\u03a3\u7944\u38d4W\udbda\udd7a"
+        },
+        {
+          "raise": "\ub745e\u2028\u087a_e"
+        },
+        "",
+        "",
+        ""
+      ],
+      "input": "A - \udbdf\udf28\u3000\u2028{\f\u8e0b\u001fu\"V\uecf9",
+      "full": true,
+      "fail": "continue",
+      "max_chars": 0,
+      "memory": true,
+      "session_id": "",
+      "trace": false,
+      "metadata": {}
+    },
+    "expected": {
+      "value": {
+        "content": "",
+        "agent_name": "pipe",
+        "status": "success",
+        "run_id": "",
+        "turn_count": 3,
+        "agents_used": [
+          "billing",
+          "reviewer",
+          "reviewer"
+        ],
+        "usage": [
+          9,
+          6,
+          15
+        ]
+      },
+      "calls": [
+        {
+          "agent": "c_3",
+          "input": "A - \udbdf\udf28\u3000\u2028{\f\u8e0b\u001fu\"V\uecf9",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "a",
+          "input": "Previous step failed: \u03a3\u7944\u38d4W\udbda\udd7a. Please handle this gracefully.",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "billing",
+          "input": "Previous step failed: \ub745e\u2028\u087a_e. Please handle this gracefully.",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "reviewer",
+          "input": "Original request: A - \udbdf\udf28\u3000\u2028{\f\u8e0b\u001fu\"V\uecf9\n\nStep 1 (c_3): ",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "reviewer",
+          "input": "Original request: A - \udbdf\udf28\u3000\u2028{\f\u8e0b\u001fu\"V\uecf9\n\nStep 1 (c_3): \n\nStep 2 (a): ",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [],
+      "persisted": 0,
+      "trace": null,
+      "metadata": {},
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.sequential.0011",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "billing-agent",
+        "b-2"
+      ],
+      "replies": [
+        "out Q\u0378\u205f\u001b",
+        null
+      ],
+      "input": "s",
+      "full": false,
+      "fail": "continue",
+      "max_chars": null,
+      "memory": false,
+      "session_id": "sess-1",
+      "trace": false,
+      "metadata": {
+        "k": "v"
+      }
+    },
+    "expected": {
+      "value": {
+        "content": null,
+        "agent_name": "pipe",
+        "status": "success",
+        "run_id": "",
+        "turn_count": 2,
+        "agents_used": [
+          "billing-agent",
+          "b-2"
+        ],
+        "usage": [
+          6,
+          4,
+          10
+        ]
+      },
+      "calls": [
+        {
+          "agent": "billing-agent",
+          "input": "s",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "b-2",
+          "input": "out Q\u0378\u205f\u001b",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [
+        [
+          "sess-1",
+          "s",
+          "",
+          null
+        ]
+      ],
+      "persisted": 0,
+      "trace": null,
+      "metadata": {
+        "k": "v"
+      },
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.sequential.0012",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "writer"
+      ],
+      "replies": [
+        {
+          "raise": "\u7a5a\u06f1"
+        }
+      ],
+      "input": " \uaef9\ufb01\udb94\udeff",
+      "full": false,
+      "fail": "require_all",
+      "max_chars": null,
+      "memory": false,
+      "session_id": "",
+      "trace": true,
+      "metadata": {
+        "k": "v"
+      }
+    },
+    "expected": {
+      "value": {
+        "content": "No agents executed",
+        "agent_name": "pipe",
+        "status": "success",
+        "run_id": "",
+        "turn_count": 0,
+        "agents_used": [],
+        "usage": [
+          0,
+          0,
+          0
+        ]
+      },
+      "calls": [
+        {
+          "agent": "writer",
+          "input": " \uaef9\ufb01\udb94\udeff",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "pipe",
+        "user_query": " \uaef9\ufb01\udb94\udeff",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "writer"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "metadata": {
+        "k": "v"
+      },
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.sequential.0013",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "a",
+        "a",
+        "intake",
+        "a",
+        "billing-agent"
+      ],
+      "replies": [
+        "",
+        null,
+        {
+          "raise": "\udbe3\udde3"
+        },
+        "out \udbfc\udfff$\"\"\u0c96\u2029\u529c\ud83d\ude009\u272e\u2e85\u1680\u00c5\ufe88\u001c",
+        ""
+      ],
+      "input": ">\u0149 H\ud86d\udc61\\\u7344S\ua2ff",
+      "full": false,
+      "fail": "require_all",
+      "max_chars": 3,
+      "memory": false,
+      "session_id": "sess-1",
+      "trace": false,
+      "metadata": {}
+    },
+    "expected": {
+      "value": {
+        "content": "",
+        "agent_name": "pipe",
+        "status": "success",
+        "run_id": "",
+        "turn_count": 4,
+        "agents_used": [
+          "a",
+          "a",
+          "a",
+          "billing-agent"
+        ],
+        "usage": [
+          12,
+          8,
+          20
+        ]
+      },
+      "calls": [
+        {
+          "agent": "a",
+          "input": ">\u0149 H\ud86d\udc61\\\u7344S\ua2ff",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "a",
+          "input": "",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "intake",
+          "input": "",
+          "pipeline_context": "Prior pipeline steps in this request:\na: ",
+          "suppress": true
+        },
+        {
+          "agent": "a",
+          "input": "Previous step failed: \udbe3\udde3. Please handle this gracefully.",
+          "pipeline_context": "Prior pipeline steps in this request:\na: ",
+          "suppress": true
+        },
+        {
+          "agent": "billing-agent",
+          "input": "out \udbfc\udfff$\"\"\u0c96\u2029\u529c\ud83d\ude009\u272e\u2e85\u1680\u00c5\ufe88\u001c",
+          "pipeline_context": "Prior pipeline steps in this request:\na: \na: ",
+          "suppress": true
+        }
+      ],
+      "turns": [
+        [
+          "sess-1",
+          ">\u0149 H\ud86d\udc61\\\u7344S\ua2ff",
+          "",
+          null
+        ]
+      ],
+      "persisted": 0,
+      "trace": null,
+      "metadata": {},
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.sequential.0014",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "writer",
+        "c_3",
+        "writer"
+      ],
+      "replies": [
+        "out \ud880\udd82\u13a0Z\udbff\uddd9\u2029S\ubba8\u001d\u4e2d\u26f9\u4de7\u1680\u4e2d \ucfc4N\udbff\udfff\ud841\udc50\udbf7\udeba\u3fb6\u1680]",
+        ";\u0149\ub533r*L\ue997\udbfe\udcf9\u001c%",
+        "\u00df\u1680\u001d\u001fRxlrr\udbf6\udeaf"
+      ],
+      "input": "\u8f95LQ\u5826\udbaf\udffb\u03c2",
+      "full": false,
+      "fail": "require_all",
+      "max_chars": 300,
+      "memory": true,
+      "session_id": null,
+      "trace": true,
+      "metadata": {}
+    },
+    "expected": {
+      "value": {
+        "content": "\u00df\u1680\u001d\u001fRxlrr\udbf6\udeaf",
+        "agent_name": "pipe",
+        "status": "success",
+        "run_id": "",
+        "turn_count": 3,
+        "agents_used": [
+          "writer",
+          "c_3",
+          "writer"
+        ],
+        "usage": [
+          9,
+          6,
+          15
+        ]
+      },
+      "calls": [
+        {
+          "agent": "writer",
+          "input": "\u8f95LQ\u5826\udbaf\udffb\u03c2",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "c_3",
+          "input": "out \ud880\udd82\u13a0Z\udbff\uddd9\u2029S\ubba8\u001d\u4e2d\u26f9\u4de7\u1680\u4e2d \ucfc4N\udbff\udfff\ud841\udc50\udbf7\udeba\u3fb6\u1680]",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "writer",
+          "input": ";\u0149\ub533r*L\ue997\udbfe\udcf9\u001c%",
+          "pipeline_context": "Prior pipeline steps in this request:\nwriter: out \ud880\udd82\u13a0Z\udbff\uddd9\u2029S\ubba8\u001d\u4e2d\u26f9\u4de7\u1680\u4e2d \ucfc4N\udbff\udfff\ud841\udc50\udbf7\udeba\u3fb6\u1680]",
+          "suppress": true
+        }
+      ],
+      "turns": [],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "pipe",
+        "user_query": "\u8f95LQ\u5826\udbaf\udffb\u03c2",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "writer"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "writer",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "writer"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "out \ud880\udd82\u13a0Z\udbff\uddd9\u2029S\ubba8\u001d\u4e2d\u26f9\u4de7\u1680\u4e2d \ucfc4N\udbff\udfff\ud841\udc50\udbf7\udeba\u3fb6\u1680]",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\u8f95LQ\u5826\udbaf\udffb\u03c2"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 1,
+              "label": "c_3"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "llm_call",
+            "agent_name": "c_3",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "c_3"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": ";\u0149\ub533r*L\ue997\udbfe\udcf9\u001c%",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "out \ud880\udd82\u13a0Z\udbff\uddd9\u2029S\ubba8\u001d\u4e2d\u26f9\u4de7\u1680\u4e2d \ucfc4N\udbff\udfff\ud841\udc50\udbf7\udeba\u3fb6\u1680]"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s5",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 2,
+              "label": "writer"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s6",
+            "kind": "llm_call",
+            "agent_name": "writer",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "writer"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "\u00df\u1680\u001d\u001fRxlrr\udbf6\udeaf",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": ";\u0149\ub533r*L\ue997\udbfe\udcf9\u001c%"
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "metadata": {},
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.sequential.0015",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "b-2",
+        "writer",
+        "tech",
+        "reviewer"
+      ],
+      "replies": [
+        "",
+        "out \ud801\udc00\u89f6\u7775\u0085lt",
+        "out \r\udbf5\udf0c\u2005/\udbc2\uddb5\udbf4\ude51\u001f\u14ec\u652c\u2028W\ud881\udd300",
+        "\u0130\u9e53\t\u531e\u001b"
+      ],
+      "input": "\u8f0ad",
+      "full": true,
+      "fail": "continue",
+      "max_chars": 300,
+      "memory": true,
+      "session_id": "sess-1",
+      "trace": false,
+      "metadata": {
+        "k": "v"
+      }
+    },
+    "expected": {
+      "value": {
+        "content": "\u0130\u9e53\t\u531e\u001b",
+        "agent_name": "pipe",
+        "status": "success",
+        "run_id": "",
+        "turn_count": 4,
+        "agents_used": [
+          "b-2",
+          "writer",
+          "tech",
+          "reviewer"
+        ],
+        "usage": [
+          12,
+          8,
+          20
+        ]
+      },
+      "calls": [
+        {
+          "agent": "b-2",
+          "input": "\u8f0ad",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "writer",
+          "input": "Original request: \u8f0ad\n\nStep 1 (b-2): ",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "tech",
+          "input": "Original request: \u8f0ad\n\nStep 1 (b-2): \n\nStep 2 (writer): out \ud801\udc00\u89f6\u7775\u0085lt",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "reviewer",
+          "input": "Original request: \u8f0ad\n\nStep 1 (b-2): \n\nStep 2 (writer): out \ud801\udc00\u89f6\u7775\u0085lt\n\nStep 3 (tech): out \r\udbf5\udf0c\u2005/\udbc2\uddb5\udbf4\ude51\u001f\u14ec\u652c\u2028W\ud881\udd300",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [
+        [
+          "sess-1",
+          "\u8f0ad",
+          "\u0130\u9e53\t\u531e\u001b",
+          "mem"
+        ]
+      ],
+      "persisted": 0,
+      "trace": null,
+      "metadata": {
+        "k": "v"
+      },
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.sequential.0016",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "billing",
+        "a",
+        "a",
+        "billing"
+      ],
+      "replies": [
+        {
+          "raise": "]\u00e9\ufeff"
+        },
+        "out \udba6\udde3\udbba\udccbTF\udbb1\udc50\u4a40 cQ\u21d9+@\u2028\udbff\udfff(]\u478e$p\u00adc\u00c5\u2029t",
+        "\u2006",
+        ""
+      ],
+      "input": "\ua206",
+      "full": false,
+      "fail": "require_all",
+      "max_chars": 3,
+      "memory": true,
+      "session_id": "sess-1",
+      "trace": true,
+      "metadata": {}
+    },
+    "expected": {
+      "value": {
+        "content": "",
+        "agent_name": "pipe",
+        "status": "success",
+        "run_id": "",
+        "turn_count": 3,
+        "agents_used": [
+          "a",
+          "a",
+          "billing"
+        ],
+        "usage": [
+          9,
+          6,
+          15
+        ]
+      },
+      "calls": [
+        {
+          "agent": "billing",
+          "input": "\ua206",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "a",
+          "input": "Previous step failed: ]\u00e9\ufeff. Please handle this gracefully.",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "a",
+          "input": "out \udba6\udde3\udbba\udccbTF\udbb1\udc50\u4a40 cQ\u21d9+@\u2028\udbff\udfff(]\u478e$p\u00adc\u00c5\u2029t",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "billing",
+          "input": "\u2006",
+          "pipeline_context": "Prior pipeline steps in this request:\na: out",
+          "suppress": true
+        }
+      ],
+      "turns": [
+        [
+          "sess-1",
+          "\ua206",
+          "",
+          "mem"
+        ]
+      ],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "pipe",
+        "user_query": "\ua206",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "billing"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 1,
+              "label": "a"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "llm_call",
+            "agent_name": "a",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "a"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "out \udba6\udde3\udbba\udccbTF\udbb1\udc50\u4a40 cQ\u21d9+@\u2028\udbff\udfff(]\u478e$p\u00adc\u00c5\u2029t",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "Previous step failed: ]\u00e9\ufeff. Please handle this gracefully."
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 2,
+              "label": "a"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s5",
+            "kind": "llm_call",
+            "agent_name": "a",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "a"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "\u2006",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "out \udba6\udde3\udbba\udccbTF\udbb1\udc50\u4a40 cQ\u21d9+@\u2028\udbff\udfff(]\u478e$p\u00adc\u00c5\u2029t"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s6",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 3,
+              "label": "billing"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s7",
+            "kind": "llm_call",
+            "agent_name": "billing",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "billing"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\u2006"
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "metadata": {},
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.sequential.0017",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "billing-agent",
+        "billing-agent",
+        "reviewer",
+        "billing",
+        "writer"
+      ],
+      "replies": [
+        {
+          "raise": "\u0149D"
+        },
+        "out \ub443\u03c2\udbf6\udd99\u4e2d\\\ua221\udbcb\ude6f\u00ad[\udbb1\udcae\uc2f6\u851c\ud84d\udd69\u827c\ud445n9",
+        null,
+        "",
+        {
+          "raise": "\u2000\udbf8\udf0d\uc902\u3000\u8a69`"
+        }
+      ],
+      "input": "M\ubc21",
+      "full": true,
+      "fail": "fail_fast",
+      "max_chars": null,
+      "memory": false,
+      "session_id": null,
+      "trace": true,
+      "metadata": {}
+    },
+    "expected": {
+      "error": {
+        "error": "SequentialWorkflowError",
+        "message": "[ORCHESTRATOR_ERROR] Step 1 (billing-agent) failed: \u0149D | Context: run_id=run-1, workflow_type=sequential, step=1, failed_agent=billing-agent | Caused by: RuntimeError: \u0149D"
+      },
+      "calls": [
+        {
+          "agent": "billing-agent",
+          "input": "M\ubc21",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [],
+      "persisted": 0,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "pipe",
+        "user_query": "M\ubc21",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "billing-agent"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "metadata": {},
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.sequential.0018",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "reviewer",
+        "b-2"
+      ],
+      "replies": [
+        "",
+        "out \ud86d\udec2\u13a02\u001d"
+      ],
+      "input": "\rf\u4ca3/\u2003\udbdb\udf6b\uc20e6\\}0R\u007f",
+      "full": false,
+      "fail": "require_all",
+      "max_chars": 3,
+      "memory": false,
+      "session_id": "",
+      "trace": false,
+      "metadata": {
+        "k": "v"
+      }
+    },
+    "expected": {
+      "value": {
+        "content": "out \ud86d\udec2\u13a02\u001d",
+        "agent_name": "pipe",
+        "status": "success",
+        "run_id": "",
+        "turn_count": 2,
+        "agents_used": [
+          "reviewer",
+          "b-2"
+        ],
+        "usage": [
+          6,
+          4,
+          10
+        ]
+      },
+      "calls": [
+        {
+          "agent": "reviewer",
+          "input": "\rf\u4ca3/\u2003\udbdb\udf6b\uc20e6\\}0R\u007f",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "b-2",
+          "input": "",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [],
+      "persisted": 0,
+      "trace": null,
+      "metadata": {
+        "k": "v"
+      },
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.sequential.0019",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "a",
+        "a",
+        "intake"
+      ],
+      "replies": [
+        null,
+        "\u9d28)\u2004\u4c85'\udb40\udc01T\ub95b.U\u2028\ud4c1",
+        {
+          "raise": "\u2005"
+        }
+      ],
+      "input": ",\ud83d\ude00\u202f+U;\u419b\ud843\udc09\u205fA X\ud5f5",
+      "full": false,
+      "fail": "require_all",
+      "max_chars": null,
+      "memory": false,
+      "session_id": "sess-1",
+      "trace": true,
+      "metadata": {
+        "k": "v"
+      }
+    },
+    "expected": {
+      "value": {
+        "content": "\u9d28)\u2004\u4c85'\udb40\udc01T\ub95b.U\u2028\ud4c1",
+        "agent_name": "pipe",
+        "status": "success",
+        "run_id": "",
+        "turn_count": 2,
+        "agents_used": [
+          "a",
+          "a"
+        ],
+        "usage": [
+          6,
+          4,
+          10
+        ]
+      },
+      "calls": [
+        {
+          "agent": "a",
+          "input": ",\ud83d\ude00\u202f+U;\u419b\ud843\udc09\u205fA X\ud5f5",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "a",
+          "input": "",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "intake",
+          "input": "\u9d28)\u2004\u4c85'\udb40\udc01T\ub95b.U\u2028\ud4c1",
+          "pipeline_context": "Prior pipeline steps in this request:\na: ",
+          "suppress": true
+        }
+      ],
+      "turns": [
+        [
+          "sess-1",
+          ",\ud83d\ude00\u202f+U;\u419b\ud843\udc09\u205fA X\ud5f5",
+          "\u9d28)\u2004\u4c85'\udb40\udc01T\ub95b.U\u2028\ud4c1",
+          null
+        ]
+      ],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "pipe",
+        "user_query": ",\ud83d\ude00\u202f+U;\u419b\ud843\udc09\u205fA X\ud5f5",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "a"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "a",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "a"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": ",\ud83d\ude00\u202f+U;\u419b\ud843\udc09\u205fA X\ud5f5"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 1,
+              "label": "a"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "llm_call",
+            "agent_name": "a",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "a"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "\u9d28)\u2004\u4c85'\udb40\udc01T\ub95b.U\u2028\ud4c1",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": ""
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s5",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 2,
+              "label": "intake"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "metadata": {
+        "k": "v"
+      },
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.sequential.0020",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "a"
+      ],
+      "replies": [
+        {
+          "raise": " \ue1bf\ue51f\udba1\udf01@>"
+        }
+      ],
+      "input": "",
+      "full": false,
+      "fail": "require_all",
+      "max_chars": 300,
+      "memory": false,
+      "session_id": "",
+      "trace": false,
+      "metadata": {
+        "k": "v"
+      }
+    },
+    "expected": {
+      "value": {
+        "content": "No agents executed",
+        "agent_name": "pipe",
+        "status": "success",
+        "run_id": "",
+        "turn_count": 0,
+        "agents_used": [],
+        "usage": [
+          0,
+          0,
+          0
+        ]
+      },
+      "calls": [
+        {
+          "agent": "a",
+          "input": "",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [],
+      "persisted": 0,
+      "trace": null,
+      "metadata": {
+        "k": "v"
+      },
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.sequential.0021",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "reviewer",
+        "intake"
+      ],
+      "replies": [
+        "out \u910a\uca4e\ud869\udf60",
+        {
+          "raise": ""
+        }
+      ],
+      "input": "\u20bd",
+      "full": false,
+      "fail": "continue",
+      "max_chars": 300,
+      "memory": false,
+      "session_id": "",
+      "trace": false,
+      "metadata": {}
+    },
+    "expected": {
+      "value": {
+        "content": "out \u910a\uca4e\ud869\udf60",
+        "agent_name": "pipe",
+        "status": "success",
+        "run_id": "",
+        "turn_count": 1,
+        "agents_used": [
+          "reviewer"
+        ],
+        "usage": [
+          3,
+          2,
+          5
+        ]
+      },
+      "calls": [
+        {
+          "agent": "reviewer",
+          "input": "\u20bd",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "intake",
+          "input": "out \u910a\uca4e\ud869\udf60",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [],
+      "persisted": 0,
+      "trace": null,
+      "metadata": {},
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.sequential.0022",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "b-2"
+      ],
+      "replies": [
+        ""
+      ],
+      "input": "\u8965\ud878\udf69\udbff\udfff\t\udb40\udc01%\udb8e\udc3d\u7053S",
+      "full": false,
+      "fail": "require_all",
+      "max_chars": 3,
+      "memory": false,
+      "session_id": "",
+      "trace": true,
+      "metadata": {}
+    },
+    "expected": {
+      "value": {
+        "content": "",
+        "agent_name": "pipe",
+        "status": "success",
+        "run_id": "",
+        "turn_count": 1,
+        "agents_used": [
+          "b-2"
+        ],
+        "usage": [
+          3,
+          2,
+          5
+        ]
+      },
+      "calls": [
+        {
+          "agent": "b-2",
+          "input": "\u8965\ud878\udf69\udbff\udfff\t\udb40\udc01%\udb8e\udc3d\u7053S",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "pipe",
+        "user_query": "\u8965\ud878\udf69\udbff\udfff\t\udb40\udc01%\udb8e\udc3d\u7053S",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "b-2"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "b-2",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "b-2"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\u8965\ud878\udf69\udbff\udfff\t\udb40\udc01%\udb8e\udc3d\u7053S"
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "metadata": {},
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.sequential.0023",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "b-2",
+        "intake",
+        "intake",
+        "tech"
+      ],
+      "replies": [
+        "B\ua831\u4870\u1d4aQ-\uab73\u2000&K",
+        "\ufa61#\u5c7c\u202f\u8448\u531c?\udb87\udfbf",
+        "\u2001\udba4\udc61Q\uc748]#",
+        {
+          "raise": "\u353do\u03a3\u2468\u0007\u2028"
+        }
+      ],
+      "input": "\udb8e\udd27\u13a0\udbe0\udfa6e\udbcc\udd4c\u6383/ \u9c56\ua8a4\u00a0\u202f",
+      "full": false,
+      "fail": "require_all",
+      "max_chars": 0,
+      "memory": false,
+      "session_id": "",
+      "trace": true,
+      "metadata": {}
+    },
+    "expected": {
+      "value": {
+        "content": "\u2001\udba4\udc61Q\uc748]#",
+        "agent_name": "pipe",
+        "status": "success",
+        "run_id": "",
+        "turn_count": 3,
+        "agents_used": [
+          "b-2",
+          "intake",
+          "intake"
+        ],
+        "usage": [
+          9,
+          6,
+          15
+        ]
+      },
+      "calls": [
+        {
+          "agent": "b-2",
+          "input": "\udb8e\udd27\u13a0\udbe0\udfa6e\udbcc\udd4c\u6383/ \u9c56\ua8a4\u00a0\u202f",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "intake",
+          "input": "B\ua831\u4870\u1d4aQ-\uab73\u2000&K",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "intake",
+          "input": "\ufa61#\u5c7c\u202f\u8448\u531c?\udb87\udfbf",
+          "pipeline_context": "Prior pipeline steps in this request:\nb-2: ",
+          "suppress": true
+        },
+        {
+          "agent": "tech",
+          "input": "\u2001\udba4\udc61Q\uc748]#",
+          "pipeline_context": "Prior pipeline steps in this request:\nb-2: \nintake: ",
+          "suppress": true
+        }
+      ],
+      "turns": [],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "pipe",
+        "user_query": "\udb8e\udd27\u13a0\udbe0\udfa6e\udbcc\udd4c\u6383/ \u9c56\ua8a4\u00a0\u202f",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "b-2"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "b-2",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "b-2"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "B\ua831\u4870\u1d4aQ-\uab73\u2000&K",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\udb8e\udd27\u13a0\udbe0\udfa6e\udbcc\udd4c\u6383/ \u9c56\ua8a4\u00a0\u202f"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 1,
+              "label": "intake"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "llm_call",
+            "agent_name": "intake",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "intake"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "\ufa61#\u5c7c\u202f\u8448\u531c?\udb87\udfbf",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "B\ua831\u4870\u1d4aQ-\uab73\u2000&K"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s5",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 2,
+              "label": "intake"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s6",
+            "kind": "llm_call",
+            "agent_name": "intake",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "intake"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "\u2001\udba4\udc61Q\uc748]#",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\ufa61#\u5c7c\u202f\u8448\u531c?\udb87\udfbf"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s7",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 3,
+              "label": "tech"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "metadata": {},
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.sequential.0024",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "a",
+        "intake",
+        "writer",
+        "reviewer",
+        "intake"
+      ],
+      "replies": [
+        "out \ud836\udce4\ufa334\u597b^\uc0cd\ud83d\ude00!Mm\u0007",
+        "L",
+        null,
+        "\u5f9fB\u00a028<p\u7a0f\uce06\u202f\u2000l",
+        {
+          "raise": "J\uff94\u202f'"
+        }
+      ],
+      "input": "\"\ud866\udf96\ua664T%\u669bYLN\u473e0\u6f86",
+      "full": false,
+      "fail": "require_all",
+      "max_chars": 300,
+      "memory": false,
+      "session_id": null,
+      "trace": true,
+      "metadata": {
+        "k": "v"
+      }
+    },
+    "expected": {
+      "value": {
+        "content": "\u5f9fB\u00a028<p\u7a0f\uce06\u202f\u2000l",
+        "agent_name": "pipe",
+        "status": "success",
+        "run_id": "",
+        "turn_count": 4,
+        "agents_used": [
+          "a",
+          "intake",
+          "writer",
+          "reviewer"
+        ],
+        "usage": [
+          12,
+          8,
+          20
+        ]
+      },
+      "calls": [
+        {
+          "agent": "a",
+          "input": "\"\ud866\udf96\ua664T%\u669bYLN\u473e0\u6f86",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "intake",
+          "input": "out \ud836\udce4\ufa334\u597b^\uc0cd\ud83d\ude00!Mm\u0007",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "writer",
+          "input": "L",
+          "pipeline_context": "Prior pipeline steps in this request:\na: out \ud836\udce4\ufa334\u597b^\uc0cd\ud83d\ude00!Mm\u0007",
+          "suppress": true
+        },
+        {
+          "agent": "reviewer",
+          "input": "",
+          "pipeline_context": "Prior pipeline steps in this request:\na: out \ud836\udce4\ufa334\u597b^\uc0cd\ud83d\ude00!Mm\u0007\nintake: L",
+          "suppress": true
+        },
+        {
+          "agent": "intake",
+          "input": "\u5f9fB\u00a028<p\u7a0f\uce06\u202f\u2000l",
+          "pipeline_context": "Prior pipeline steps in this request:\na: out \ud836\udce4\ufa334\u597b^\uc0cd\ud83d\ude00!Mm\u0007\nintake: L\nwriter: ",
+          "suppress": true
+        }
+      ],
+      "turns": [],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "pipe",
+        "user_query": "\"\ud866\udf96\ua664T%\u669bYLN\u473e0\u6f86",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "a"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "a",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "a"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "out \ud836\udce4\ufa334\u597b^\uc0cd\ud83d\ude00!Mm\u0007",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\"\ud866\udf96\ua664T%\u669bYLN\u473e0\u6f86"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 1,
+              "label": "intake"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "llm_call",
+            "agent_name": "intake",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "intake"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "L",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "out \ud836\udce4\ufa334\u597b^\uc0cd\ud83d\ude00!Mm\u0007"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s5",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 2,
+              "label": "writer"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s6",
+            "kind": "llm_call",
+            "agent_name": "writer",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "writer"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "L"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s7",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 3,
+              "label": "reviewer"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s8",
+            "kind": "llm_call",
+            "agent_name": "reviewer",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "reviewer"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "\u5f9fB\u00a028<p\u7a0f\uce06\u202f\u2000l",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": ""
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s9",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 4,
+              "label": "intake"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "metadata": {
+        "k": "v"
+      },
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.sequential.0025",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "a",
+        "intake",
+        "writer",
+        "billing-agent",
+        "billing"
+      ],
+      "replies": [
+        "out \ud86c\uddea\u085a\ufeff\udbbf\ude60\u2028-\ud848\udc87\u00c5\ud871\udda8\ud83d\ude00\"~\udb8f\ude61Ga~\udb40\udc018\u20bc5}\u6f26`\u001d\ue000\uc8c4\u2028+DU",
+        "",
+        "",
+        "",
+        {
+          "raise": "\u3000K\u001f\ud87a\udfb8"
+        }
+      ],
+      "input": "\uac58x\ud83c\udf96\u200af\u001c\r6\ub995",
+      "full": true,
+      "fail": "continue",
+      "max_chars": null,
+      "memory": true,
+      "session_id": null,
+      "trace": false,
+      "metadata": {}
+    },
+    "expected": {
+      "value": {
+        "content": "",
+        "agent_name": "pipe",
+        "status": "success",
+        "run_id": "",
+        "turn_count": 4,
+        "agents_used": [
+          "a",
+          "intake",
+          "writer",
+          "billing-agent"
+        ],
+        "usage": [
+          12,
+          8,
+          20
+        ]
+      },
+      "calls": [
+        {
+          "agent": "a",
+          "input": "\uac58x\ud83c\udf96\u200af\u001c\r6\ub995",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "intake",
+          "input": "Original request: \uac58x\ud83c\udf96\u200af\u001c\r6\ub995\n\nStep 1 (a): out \ud86c\uddea\u085a\ufeff\udbbf\ude60\u2028-\ud848\udc87\u00c5\ud871\udda8\ud83d\ude00\"~\udb8f\ude61Ga~\udb40\udc018\u20bc5}\u6f26`\u001d\ue000\uc8c4\u2028+DU",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "writer",
+          "input": "Original request: \uac58x\ud83c\udf96\u200af\u001c\r6\ub995\n\nStep 1 (a): out \ud86c\uddea\u085a\ufeff\udbbf\ude60\u2028-\ud848\udc87\u00c5\ud871\udda8\ud83d\ude00\"~\udb8f\ude61Ga~\udb40\udc018\u20bc5}\u6f26`\u001d\ue000\uc8c4\u2028+DU\n\nStep 2 (intake): ",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "billing-agent",
+          "input": "Original request: \uac58x\ud83c\udf96\u200af\u001c\r6\ub995\n\nStep 1 (a): out \ud86c\uddea\u085a\ufeff\udbbf\ude60\u2028-\ud848\udc87\u00c5\ud871\udda8\ud83d\ude00\"~\udb8f\ude61Ga~\udb40\udc018\u20bc5}\u6f26`\u001d\ue000\uc8c4\u2028+DU\n\nStep 2 (intake): \n\nStep 3 (writer): ",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "billing",
+          "input": "Original request: \uac58x\ud83c\udf96\u200af\u001c\r6\ub995\n\nStep 1 (a): out \ud86c\uddea\u085a\ufeff\udbbf\ude60\u2028-\ud848\udc87\u00c5\ud871\udda8\ud83d\ude00\"~\udb8f\ude61Ga~\udb40\udc018\u20bc5}\u6f26`\u001d\ue000\uc8c4\u2028+DU\n\nStep 2 (intake): \n\nStep 3 (writer): \n\nStep 4 (billing-agent): ",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [],
+      "persisted": 0,
+      "trace": null,
+      "metadata": {},
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.sequential.0026",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "billing",
+        "tech"
+      ],
+      "replies": [
+        null,
+        null
+      ],
+      "input": "b\ufeff.q\"\u021d2",
+      "full": true,
+      "fail": "fail_fast",
+      "max_chars": 300,
+      "memory": false,
+      "session_id": "",
+      "trace": false,
+      "metadata": {
+        "k": "v"
+      }
+    },
+    "expected": {
+      "value": {
+        "content": null,
+        "agent_name": "pipe",
+        "status": "success",
+        "run_id": "",
+        "turn_count": 2,
+        "agents_used": [
+          "billing",
+          "tech"
+        ],
+        "usage": [
+          6,
+          4,
+          10
+        ]
+      },
+      "calls": [
+        {
+          "agent": "billing",
+          "input": "b\ufeff.q\"\u021d2",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "tech",
+          "input": "Original request: b\ufeff.q\"\u021d2\n\nStep 1 (billing): None",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [],
+      "persisted": 0,
+      "trace": null,
+      "metadata": {
+        "k": "v"
+      },
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.sequential.0027",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "billing-agent",
+        "intake"
+      ],
+      "replies": [
+        "out zw\u5d36\u20285\udba0\udf4b#\udbbf\udd13",
+        "v@\ud806\uddd2dQ\u3a6a^ "
+      ],
+      "input": "\ud853\udc5c\udb8f\udfad\ud12byI\u2000?d\udbff\udfff}\u001f",
+      "full": false,
+      "fail": "fail_fast",
+      "max_chars": 3,
+      "memory": false,
+      "session_id": null,
+      "trace": true,
+      "metadata": {}
+    },
+    "expected": {
+      "value": {
+        "content": "v@\ud806\uddd2dQ\u3a6a^ ",
+        "agent_name": "pipe",
+        "status": "success",
+        "run_id": "",
+        "turn_count": 2,
+        "agents_used": [
+          "billing-agent",
+          "intake"
+        ],
+        "usage": [
+          6,
+          4,
+          10
+        ]
+      },
+      "calls": [
+        {
+          "agent": "billing-agent",
+          "input": "\ud853\udc5c\udb8f\udfad\ud12byI\u2000?d\udbff\udfff}\u001f",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "intake",
+          "input": "out zw\u5d36\u20285\udba0\udf4b#\udbbf\udd13",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "pipe",
+        "user_query": "\ud853\udc5c\udb8f\udfad\ud12byI\u2000?d\udbff\udfff}\u001f",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "billing-agent"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "billing-agent",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "billing-agent"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "out zw\u5d36\u20285\udba0\udf4b#\udbbf\udd13",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\ud853\udc5c\udb8f\udfad\ud12byI\u2000?d\udbff\udfff}\u001f"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 1,
+              "label": "intake"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "llm_call",
+            "agent_name": "intake",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "intake"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "v@\ud806\uddd2dQ\u3a6a^ ",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "out zw\u5d36\u20285\udba0\udf4b#\udbbf\udd13"
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "metadata": {},
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.sequential.0028",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "writer",
+        "b-2",
+        "writer"
+      ],
+      "replies": [
+        "~\uab47\udb40\udc01y|\u2147\u3000\u4e2d\ud84c\udde0\ud888\udc03\udbe8\udf60`",
+        "",
+        "R\ud801\ude4aJU\u001f<\u2007K\u001e7"
+      ],
+      "input": "{\ua7c6\ud879\udc06\u36ed\udb9e\ude11\u2028ND{\udba1\udcf8\udba8\uddc9.\u2007N^",
+      "full": false,
+      "fail": "require_all",
+      "max_chars": 3,
+      "memory": false,
+      "session_id": "",
+      "trace": true,
+      "metadata": {
+        "k": "v"
+      }
+    },
+    "expected": {
+      "value": {
+        "content": "R\ud801\ude4aJU\u001f<\u2007K\u001e7",
+        "agent_name": "pipe",
+        "status": "success",
+        "run_id": "",
+        "turn_count": 3,
+        "agents_used": [
+          "writer",
+          "b-2",
+          "writer"
+        ],
+        "usage": [
+          9,
+          6,
+          15
+        ]
+      },
+      "calls": [
+        {
+          "agent": "writer",
+          "input": "{\ua7c6\ud879\udc06\u36ed\udb9e\ude11\u2028ND{\udba1\udcf8\udba8\uddc9.\u2007N^",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "b-2",
+          "input": "~\uab47\udb40\udc01y|\u2147\u3000\u4e2d\ud84c\udde0\ud888\udc03\udbe8\udf60`",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "writer",
+          "input": "",
+          "pipeline_context": "Prior pipeline steps in this request:\nwriter: ~\uab47\udb40\udc01",
+          "suppress": true
+        }
+      ],
+      "turns": [],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "pipe",
+        "user_query": "{\ua7c6\ud879\udc06\u36ed\udb9e\ude11\u2028ND{\udba1\udcf8\udba8\uddc9.\u2007N^",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "writer"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "writer",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "writer"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "~\uab47\udb40\udc01y|\u2147\u3000\u4e2d\ud84c\udde0\ud888\udc03\udbe8\udf60`",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "{\ua7c6\ud879\udc06\u36ed\udb9e\ude11\u2028ND{\udba1\udcf8\udba8\uddc9.\u2007N^"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 1,
+              "label": "b-2"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "llm_call",
+            "agent_name": "b-2",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "b-2"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "~\uab47\udb40\udc01y|\u2147\u3000\u4e2d\ud84c\udde0\ud888\udc03\udbe8\udf60`"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s5",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 2,
+              "label": "writer"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s6",
+            "kind": "llm_call",
+            "agent_name": "writer",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "writer"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "R\ud801\ude4aJU\u001f<\u2007K\u001e7",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": ""
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "metadata": {
+        "k": "v"
+      },
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.sequential.0029",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "billing-agent",
+        "writer",
+        "billing-agent",
+        "intake"
+      ],
+      "replies": [
+        "out \udbd8\udecbO",
+        "out \ue7da[\udbcc\udca3`\udb92\udcce;P\u0149\uc80b\u202f\u200a\f!\ud865\udedb\uab701Xi",
+        "",
+        "out N"
+      ],
+      "input": "J\u63b5t\ud85a\udc79i",
+      "full": false,
+      "fail": "require_all",
+      "max_chars": 300,
+      "memory": false,
+      "session_id": "sess-1",
+      "trace": true,
+      "metadata": {
+        "k": "v"
+      }
+    },
+    "expected": {
+      "value": {
+        "content": "out N",
+        "agent_name": "pipe",
+        "status": "success",
+        "run_id": "",
+        "turn_count": 4,
+        "agents_used": [
+          "billing-agent",
+          "writer",
+          "billing-agent",
+          "intake"
+        ],
+        "usage": [
+          12,
+          8,
+          20
+        ]
+      },
+      "calls": [
+        {
+          "agent": "billing-agent",
+          "input": "J\u63b5t\ud85a\udc79i",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "writer",
+          "input": "out \udbd8\udecbO",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "billing-agent",
+          "input": "out \ue7da[\udbcc\udca3`\udb92\udcce;P\u0149\uc80b\u202f\u200a\f!\ud865\udedb\uab701Xi",
+          "pipeline_context": "Prior pipeline steps in this request:\nbilling-agent: out \udbd8\udecbO",
+          "suppress": true
+        },
+        {
+          "agent": "intake",
+          "input": "",
+          "pipeline_context": "Prior pipeline steps in this request:\nbilling-agent: out \udbd8\udecbO\nwriter: out \ue7da[\udbcc\udca3`\udb92\udcce;P\u0149\uc80b\u202f\u200a\f!\ud865\udedb\uab701Xi",
+          "suppress": true
+        }
+      ],
+      "turns": [
+        [
+          "sess-1",
+          "J\u63b5t\ud85a\udc79i",
+          "out N",
+          null
+        ]
+      ],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "pipe",
+        "user_query": "J\u63b5t\ud85a\udc79i",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "billing-agent"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "billing-agent",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "billing-agent"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "out \udbd8\udecbO",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "J\u63b5t\ud85a\udc79i"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 1,
+              "label": "writer"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "llm_call",
+            "agent_name": "writer",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "writer"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "out \ue7da[\udbcc\udca3`\udb92\udcce;P\u0149\uc80b\u202f\u200a\f!\ud865\udedb\uab701Xi",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "out \udbd8\udecbO"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s5",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 2,
+              "label": "billing-agent"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s6",
+            "kind": "llm_call",
+            "agent_name": "billing-agent",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "billing-agent"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "out \ue7da[\udbcc\udca3`\udb92\udcce;P\u0149\uc80b\u202f\u200a\f!\ud865\udedb\uab701Xi"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s7",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 3,
+              "label": "intake"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s8",
+            "kind": "llm_call",
+            "agent_name": "intake",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "intake"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "out N",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": ""
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "metadata": {
+        "k": "v"
+      },
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.sequential.0030",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "a",
+        "reviewer",
+        "a",
+        "writer"
+      ],
+      "replies": [
+        "out \u001c\ud591`\udb97\udd96B\u0007h\u6b4a\ud863\udd44\udbfd\uddf8Q\u45e2\u8a6fHA\u702a\u817a\uc249F\ub799&C\f\u7bda\ud833\udf42\u628fe",
+        {
+          "raise": "*"
+        },
+        {
+          "raise": "3"
+        },
+        {
+          "raise": "\udbbb\udee9r\uc421=\u00adI"
+        }
+      ],
+      "input": "I\u00ad3",
+      "full": false,
+      "fail": "require_all",
+      "max_chars": 300,
+      "memory": false,
+      "session_id": "",
+      "trace": true,
+      "metadata": {
+        "k": "v"
+      }
+    },
+    "expected": {
+      "value": {
+        "content": "out \u001c\ud591`\udb97\udd96B\u0007h\u6b4a\ud863\udd44\udbfd\uddf8Q\u45e2\u8a6fHA\u702a\u817a\uc249F\ub799&C\f\u7bda\ud833\udf42\u628fe",
+        "agent_name": "pipe",
+        "status": "success",
+        "run_id": "",
+        "turn_count": 1,
+        "agents_used": [
+          "a"
+        ],
+        "usage": [
+          3,
+          2,
+          5
+        ]
+      },
+      "calls": [
+        {
+          "agent": "a",
+          "input": "I\u00ad3",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "reviewer",
+          "input": "out \u001c\ud591`\udb97\udd96B\u0007h\u6b4a\ud863\udd44\udbfd\uddf8Q\u45e2\u8a6fHA\u702a\u817a\uc249F\ub799&C\f\u7bda\ud833\udf42\u628fe",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "a",
+          "input": "Previous step failed: *. Please handle this gracefully.",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "writer",
+          "input": "Previous step failed: 3. Please handle this gracefully.",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "pipe",
+        "user_query": "I\u00ad3",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "a"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "a",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "a"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "out \u001c\ud591`\udb97\udd96B\u0007h\u6b4a\ud863\udd44\udbfd\uddf8Q\u45e2\u8a6fHA\u702a\u817a\uc249F\ub799&C\f\u7bda\ud833\udf42\u628fe",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "I\u00ad3"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 1,
+              "label": "reviewer"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 2,
+              "label": "a"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s5",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 3,
+              "label": "writer"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "metadata": {
+        "k": "v"
+      },
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.sequential.0031",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "billing",
+        "billing",
+        "c_3"
+      ],
+      "replies": [
+        "out t\u200a\u31a3\u3a71X9\u843b\u4d2f\u9a2cK\u001f\u2008a\u2c6b\n\ucbb1\uaf75\u1b09\udbde\udcde",
+        "",
+        {
+          "raise": "\ud883\udcad,\u7e5c0\u1e56"
+        }
+      ],
+      "input": "\u0007\uaa65GZ\uc7ae",
+      "full": true,
+      "fail": "continue",
+      "max_chars": null,
+      "memory": true,
+      "session_id": null,
+      "trace": true,
+      "metadata": {
+        "k": "v"
+      }
+    },
+    "expected": {
+      "value": {
+        "content": "",
+        "agent_name": "pipe",
+        "status": "success",
+        "run_id": "",
+        "turn_count": 2,
+        "agents_used": [
+          "billing",
+          "billing"
+        ],
+        "usage": [
+          6,
+          4,
+          10
+        ]
+      },
+      "calls": [
+        {
+          "agent": "billing",
+          "input": "\u0007\uaa65GZ\uc7ae",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "billing",
+          "input": "Original request: \u0007\uaa65GZ\uc7ae\n\nStep 1 (billing): out t\u200a\u31a3\u3a71X9\u843b\u4d2f\u9a2cK\u001f\u2008a\u2c6b\n\ucbb1\uaf75\u1b09\udbde\udcde",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "c_3",
+          "input": "Original request: \u0007\uaa65GZ\uc7ae\n\nStep 1 (billing): out t\u200a\u31a3\u3a71X9\u843b\u4d2f\u9a2cK\u001f\u2008a\u2c6b\n\ucbb1\uaf75\u1b09\udbde\udcde\n\nStep 2 (billing): ",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "pipe",
+        "user_query": "\u0007\uaa65GZ\uc7ae",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "billing"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "billing",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "billing"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "out t\u200a\u31a3\u3a71X9\u843b\u4d2f\u9a2cK\u001f\u2008a\u2c6b\n\ucbb1\uaf75\u1b09\udbde\udcde",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\u0007\uaa65GZ\uc7ae"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 1,
+              "label": "billing"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "llm_call",
+            "agent_name": "billing",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "billing"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "Original request: \u0007\uaa65GZ\uc7ae\n\nStep 1 (billing): out t\u200a\u31a3\u3a71X9\u843b\u4d2f\u9a2cK\u001f\u2008a\u2c6b\n\ucbb1\uaf75\u1b09\udbde\udcde"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s5",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 2,
+              "label": "c_3"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "metadata": {
+        "k": "v"
+      },
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.sequential.0032",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "c_3",
+        "b-2",
+        "intake",
+        "tech"
+      ],
+      "replies": [
+        null,
+        {
+          "raise": ""
+        },
+        "\uee69\u3fa0\ue154\u68cf\ud835\udd18\u200a1k\f!\u2001\udb9d\udd60",
+        null
+      ],
+      "input": "\udbc9\udeedu\u200a\u01c5\ud1d3*]\r",
+      "full": false,
+      "fail": "fail_fast",
+      "max_chars": 3,
+      "memory": false,
+      "session_id": null,
+      "trace": false,
+      "metadata": {
+        "k": "v"
+      }
+    },
+    "expected": {
+      "error": {
+        "error": "SequentialWorkflowError",
+        "message": "[ORCHESTRATOR_ERROR] Step 2 (b-2) failed:  | Context: run_id=run-1, workflow_type=sequential, step=2, failed_agent=b-2 | Caused by: RuntimeError: "
+      },
+      "calls": [
+        {
+          "agent": "c_3",
+          "input": "\udbc9\udeedu\u200a\u01c5\ud1d3*]\r",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "b-2",
+          "input": "",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [],
+      "persisted": 0,
+      "trace": null,
+      "metadata": {
+        "k": "v"
+      },
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.sequential.0033",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "tech",
+        "c_3"
+      ],
+      "replies": [
+        {
+          "raise": "\u001c"
+        },
+        "out \u01c5T\u000b0\udbfa\udf98\u7047DU"
+      ],
+      "input": "\f\u001dO\"\uf38c",
+      "full": false,
+      "fail": "continue",
+      "max_chars": 0,
+      "memory": false,
+      "session_id": null,
+      "trace": true,
+      "metadata": {
+        "k": "v"
+      }
+    },
+    "expected": {
+      "value": {
+        "content": "out \u01c5T\u000b0\udbfa\udf98\u7047DU",
+        "agent_name": "pipe",
+        "status": "success",
+        "run_id": "",
+        "turn_count": 1,
+        "agents_used": [
+          "c_3"
+        ],
+        "usage": [
+          3,
+          2,
+          5
+        ]
+      },
+      "calls": [
+        {
+          "agent": "tech",
+          "input": "\f\u001dO\"\uf38c",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "c_3",
+          "input": "Previous step failed: \u001c. Please handle this gracefully.",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "pipe",
+        "user_query": "\f\u001dO\"\uf38c",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "tech"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 1,
+              "label": "c_3"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "llm_call",
+            "agent_name": "c_3",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "c_3"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "out \u01c5T\u000b0\udbfa\udf98\u7047DU",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "Previous step failed: \u001c. Please handle this gracefully."
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "metadata": {
+        "k": "v"
+      },
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.sequential.0034",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "a",
+        "reviewer",
+        "billing"
+      ],
+      "replies": [
+        "out \ud83e\udf8f\u27a5^\u2028`\uefd8\uab9d\u2029\u0130\u0007\udbbc\ude30\udba1\ude0c\ud877\udd54\u202fs\ua8b9\u3000\ud849\udff2\ufeff\u205fC",
+        null,
+        {
+          "raise": "\ud833\udf8f\uef85"
+        }
+      ],
+      "input": "\tE\f",
+      "full": false,
+      "fail": "continue",
+      "max_chars": null,
+      "memory": false,
+      "session_id": null,
+      "trace": true,
+      "metadata": {
+        "k": "v"
+      }
+    },
+    "expected": {
+      "value": {
+        "content": null,
+        "agent_name": "pipe",
+        "status": "success",
+        "run_id": "",
+        "turn_count": 2,
+        "agents_used": [
+          "a",
+          "reviewer"
+        ],
+        "usage": [
+          6,
+          4,
+          10
+        ]
+      },
+      "calls": [
+        {
+          "agent": "a",
+          "input": "\tE\f",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "reviewer",
+          "input": "out \ud83e\udf8f\u27a5^\u2028`\uefd8\uab9d\u2029\u0130\u0007\udbbc\ude30\udba1\ude0c\ud877\udd54\u202fs\ua8b9\u3000\ud849\udff2\ufeff\u205fC",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "billing",
+          "input": "",
+          "pipeline_context": "Prior pipeline steps in this request:\na: out \ud83e\udf8f\u27a5^\u2028`\uefd8\uab9d\u2029\u0130\u0007\udbbc\ude30\udba1\ude0c\ud877\udd54\u202fs\ua8b9\u3000\ud849\udff2\ufeff\u205fC",
+          "suppress": true
+        }
+      ],
+      "turns": [],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "pipe",
+        "user_query": "\tE\f",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "a"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "a",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "a"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "out \ud83e\udf8f\u27a5^\u2028`\uefd8\uab9d\u2029\u0130\u0007\udbbc\ude30\udba1\ude0c\ud877\udd54\u202fs\ua8b9\u3000\ud849\udff2\ufeff\u205fC",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\tE\f"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 1,
+              "label": "reviewer"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "llm_call",
+            "agent_name": "reviewer",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "reviewer"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "out \ud83e\udf8f\u27a5^\u2028`\uefd8\uab9d\u2029\u0130\u0007\udbbc\ude30\udba1\ude0c\ud877\udd54\u202fs\ua8b9\u3000\ud849\udff2\ufeff\u205fC"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s5",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 2,
+              "label": "billing"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "metadata": {
+        "k": "v"
+      },
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.sequential.0035",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "c_3",
+        "tech",
+        "b-2"
+      ],
+      "replies": [
+        "",
+        "",
+        "out \udbb4\udc32|\u4435R\u2c77A"
+      ],
+      "input": "\u482b$l ",
+      "full": false,
+      "fail": "continue",
+      "max_chars": 0,
+      "memory": false,
+      "session_id": "sess-1",
+      "trace": true,
+      "metadata": {
+        "k": "v"
+      }
+    },
+    "expected": {
+      "value": {
+        "content": "out \udbb4\udc32|\u4435R\u2c77A",
+        "agent_name": "pipe",
+        "status": "success",
+        "run_id": "",
+        "turn_count": 3,
+        "agents_used": [
+          "c_3",
+          "tech",
+          "b-2"
+        ],
+        "usage": [
+          9,
+          6,
+          15
+        ]
+      },
+      "calls": [
+        {
+          "agent": "c_3",
+          "input": "\u482b$l ",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "tech",
+          "input": "",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "b-2",
+          "input": "",
+          "pipeline_context": "Prior pipeline steps in this request:\nc_3: ",
+          "suppress": true
+        }
+      ],
+      "turns": [
+        [
+          "sess-1",
+          "\u482b$l ",
+          "out \udbb4\udc32|\u4435R\u2c77A",
+          null
+        ]
+      ],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "pipe",
+        "user_query": "\u482b$l ",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "c_3"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "c_3",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "c_3"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\u482b$l "
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 1,
+              "label": "tech"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "llm_call",
+            "agent_name": "tech",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "tech"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": ""
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s5",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 2,
+              "label": "b-2"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s6",
+            "kind": "llm_call",
+            "agent_name": "b-2",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "b-2"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "out \udbb4\udc32|\u4435R\u2c77A",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": ""
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "metadata": {
+        "k": "v"
+      },
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.sequential.0036",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "writer",
+        "billing-agent"
+      ],
+      "replies": [
+        "",
+        "out \ubb63\udbee\udc00` GI\uf1e1!\u00c5\u2004\u13a0\u2028\uba71\udbff\udfff\udbf8\udcdb\u6279\udbb2\udda9\u2d09\u00a0Ew\u000be"
+      ],
+      "input": "",
+      "full": true,
+      "fail": "fail_fast",
+      "max_chars": 0,
+      "memory": false,
+      "session_id": "sess-1",
+      "trace": true,
+      "metadata": {
+        "k": "v"
+      }
+    },
+    "expected": {
+      "value": {
+        "content": "out \ubb63\udbee\udc00` GI\uf1e1!\u00c5\u2004\u13a0\u2028\uba71\udbff\udfff\udbf8\udcdb\u6279\udbb2\udda9\u2d09\u00a0Ew\u000be",
+        "agent_name": "pipe",
+        "status": "success",
+        "run_id": "",
+        "turn_count": 2,
+        "agents_used": [
+          "writer",
+          "billing-agent"
+        ],
+        "usage": [
+          6,
+          4,
+          10
+        ]
+      },
+      "calls": [
+        {
+          "agent": "writer",
+          "input": "",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "billing-agent",
+          "input": "Original request: \n\nStep 1 (writer): ",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [
+        [
+          "sess-1",
+          "",
+          "out \ubb63\udbee\udc00` GI\uf1e1!\u00c5\u2004\u13a0\u2028\uba71\udbff\udfff\udbf8\udcdb\u6279\udbb2\udda9\u2d09\u00a0Ew\u000be",
+          null
+        ]
+      ],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "pipe",
+        "user_query": "",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "writer"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "writer",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "writer"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": ""
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 1,
+              "label": "billing-agent"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "llm_call",
+            "agent_name": "billing-agent",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "billing-agent"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "out \ubb63\udbee\udc00` GI\uf1e1!\u00c5\u2004\u13a0\u2028\uba71\udbff\udfff\udbf8\udcdb\u6279\udbb2\udda9\u2d09\u00a0Ew\u000be",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "Original request: \n\nStep 1 (writer): "
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "metadata": {
+        "k": "v"
+      },
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.sequential.0037",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "intake"
+      ],
+      "replies": [
+        {
+          "raise": "\uc4c3\ud850\udd48"
+        }
+      ],
+      "input": "\tvA\u000b\u205f^3N",
+      "full": true,
+      "fail": "fail_fast",
+      "max_chars": null,
+      "memory": false,
+      "session_id": "",
+      "trace": true,
+      "metadata": {
+        "k": "v"
+      }
+    },
+    "expected": {
+      "error": {
+        "error": "SequentialWorkflowError",
+        "message": "[ORCHESTRATOR_ERROR] Step 1 (intake) failed: \uc4c3\ud850\udd48 | Context: run_id=run-1, workflow_type=sequential, step=1, failed_agent=intake | Caused by: RuntimeError: \uc4c3\ud850\udd48"
+      },
+      "calls": [
+        {
+          "agent": "intake",
+          "input": "\tvA\u000b\u205f^3N",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [],
+      "persisted": 0,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "pipe",
+        "user_query": "\tvA\u000b\u205f^3N",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "intake"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "metadata": {
+        "k": "v"
+      },
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.sequential.0038",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "billing-agent",
+        "tech"
+      ],
+      "replies": [
+        "t5\u001c\ufb01~\u205f",
+        ""
+      ],
+      "input": "R4~\udb80\udc07J\u5b91\u8e6ep\r\u0007\u1f0e\uad38",
+      "full": true,
+      "fail": "require_all",
+      "max_chars": 3,
+      "memory": true,
+      "session_id": null,
+      "trace": true,
+      "metadata": {
+        "k": "v"
+      }
+    },
+    "expected": {
+      "value": {
+        "content": "",
+        "agent_name": "pipe",
+        "status": "success",
+        "run_id": "",
+        "turn_count": 2,
+        "agents_used": [
+          "billing-agent",
+          "tech"
+        ],
+        "usage": [
+          6,
+          4,
+          10
+        ]
+      },
+      "calls": [
+        {
+          "agent": "billing-agent",
+          "input": "R4~\udb80\udc07J\u5b91\u8e6ep\r\u0007\u1f0e\uad38",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "tech",
+          "input": "Original request: R4~\udb80\udc07J\u5b91\u8e6ep\r\u0007\u1f0e\uad38\n\nStep 1 (billing-agent): t5\u001c\ufb01~\u205f",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "pipe",
+        "user_query": "R4~\udb80\udc07J\u5b91\u8e6ep\r\u0007\u1f0e\uad38",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "billing-agent"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "billing-agent",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "billing-agent"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "t5\u001c\ufb01~\u205f",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "R4~\udb80\udc07J\u5b91\u8e6ep\r\u0007\u1f0e\uad38"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "workflow_step",
+            "agent_name": "pipe",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "pipe"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 1,
+              "label": "tech"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "llm_call",
+            "agent_name": "tech",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "tech"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "Original request: R4~\udb80\udc07J\u5b91\u8e6ep\r\u0007\u1f0e\uad38\n\nStep 1 (billing-agent): t5\u001c\ufb01~\u205f"
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "metadata": {
+        "k": "v"
+      },
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.sequential.0039",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agents": [
+        "tech",
+        "b-2",
+        "billing",
+        "billing-agent"
+      ],
+      "replies": [
+        {
+          "raise": ""
+        },
+        "",
+        {
+          "raise": ""
+        },
+        ""
+      ],
+      "input": "\u0085\ud841\udc58\u2000Q,<\udba1\udf9b; \u0217\u007f1&\u00df",
+      "full": false,
+      "fail": "require_all",
+      "max_chars": 3,
+      "memory": true,
+      "session_id": "sess-1",
+      "trace": false,
+      "metadata": {}
+    },
+    "expected": {
+      "value": {
+        "content": "",
+        "agent_name": "pipe",
+        "status": "success",
+        "run_id": "",
+        "turn_count": 2,
+        "agents_used": [
+          "b-2",
+          "billing-agent"
+        ],
+        "usage": [
+          6,
+          4,
+          10
+        ]
+      },
+      "calls": [
+        {
+          "agent": "tech",
+          "input": "\u0085\ud841\udc58\u2000Q,<\udba1\udf9b; \u0217\u007f1&\u00df",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "b-2",
+          "input": "Previous step failed: . Please handle this gracefully.",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "billing",
+          "input": "",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "billing-agent",
+          "input": "Previous step failed: . Please handle this gracefully.",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "turns": [
+        [
+          "sess-1",
+          "\u0085\ud841\udc58\u2000Q,<\udba1\udf9b; \u0217\u007f1&\u00df",
+          "",
+          "mem"
+        ]
+      ],
+      "persisted": 0,
+      "trace": null,
+      "metadata": {},
+      "suppress": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  }
+]

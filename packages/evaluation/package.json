@@ -1,0 +1,101 @@
+{
+  "name": "@continuum/evaluation",
+  "version": "0.0.0",
+  "description": "Continuum evaluation: EvalCase/EvalResult types, the EvaluatorAgent LLM-as-judge and Langfuse dataset and score management.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shyftlabs/continuum-ts.git",
+    "directory": "packages/evaluation"
+  },
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22.12"
+  },
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./deepeval": {
+      "import": {
+        "types": "./dist/deepeval.d.ts",
+        "default": "./dist/deepeval.js"
+      },
+      "require": {
+        "types": "./dist/deepeval.d.cts",
+        "default": "./dist/deepeval.cjs"
+      }
+    },
+    "./ragas": {
+      "import": {
+        "types": "./dist/ragas.d.ts",
+        "default": "./dist/ragas.js"
+      },
+      "require": {
+        "types": "./dist/ragas.d.cts",
+        "default": "./dist/ragas.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "typesVersions": {
+    "*": {
+      "deepeval": [
+        "./dist/deepeval.d.cts"
+      ],
+      "ragas": [
+        "./dist/ragas.d.cts"
+      ]
+    }
+  },
+  "files": [
+    "dist",
+    "assets",
+    "LICENSE",
+    "NOTICE",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --project unit --dir test"
+  },
+  "dependencies": {
+    "@continuum/agent": "workspace:*",
+    "@continuum/core": "workspace:*",
+    "@continuum/llm": "workspace:*"
+  },
+  "peerDependencies": {
+    "deepeval": ">=0.9.26 <0.10",
+    "openai": ">=4.77.0 <5"
+  },
+  "peerDependenciesMeta": {
+    "deepeval": {
+      "optional": true
+    },
+    "openai": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@continuum/test-utils": "workspace:*",
+    "deepeval": "0.9.26",
+    "openai": "4.77.4",
+    "tsx": "4.23.15"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

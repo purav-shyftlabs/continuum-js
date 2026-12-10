@@ -1,0 +1,7734 @@
+[
+  {
+    "id": "observability-metrics.statsd.0000",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "error",
+          "op",
+          "KeyError",
+          "\u0007\u9741"
+        ]
+      ],
+      "prefix": "app.metrics"
+    },
+    "expected": "app.metrics.errors.total:1|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0001",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "latency",
+          "db.query",
+          40.360004604317325
+        ],
+        [
+          "latency",
+          "tool_x",
+          4943.792050640202
+        ],
+        [
+          "tokens",
+          "llm-call",
+          {
+            "prompt_tokens": 3418,
+            "completion_tokens": 429,
+            "total_tokens": 8066,
+            "model": "gpt-3.5-turbo-0125"
+          }
+        ],
+        [
+          "tokens",
+          "llm-call",
+          {
+            "prompt_tokens": 2516,
+            "completion_tokens": 2159,
+            "total_tokens": 8779,
+            "model": "openai/gpt-4o-mini"
+          }
+        ]
+      ],
+      "prefix": "app.metrics"
+    },
+    "expected": "app.metrics.latency.mean:2492.08|g\napp.metrics.latency.p95:4943.79|g\napp.metrics.latency.p99:4943.79|g\napp.metrics.latency.count:2|c\napp.metrics.tokens.prompt:5934|c\napp.metrics.tokens.completion:2588|c\napp.metrics.tokens.total:16845|c\napp.metrics.cost.usd_micro:30233|c\napp.metrics.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0002",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "latency",
+          "\u54fc\u2009\uf9d5",
+          3006.296097084768
+        ],
+        [
+          "latency",
+          "db.query",
+          2939.6882997294088
+        ]
+      ],
+      "prefix": "app.metrics"
+    },
+    "expected": "app.metrics.latency.mean:2972.99|g\napp.metrics.latency.p95:3006.30|g\napp.metrics.latency.p99:3006.30|g\napp.metrics.latency.count:2|c\napp.metrics.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0003",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "latency",
+          "*ou\"\u2349\uf93a",
+          13.680076101974482
+        ],
+        [
+          "metric",
+          "l\u2004",
+          -234.52956055075356
+        ],
+        [
+          "latency",
+          "\u1680\u7789",
+          4943.018750679449
+        ],
+        [
+          "tokens",
+          "op",
+          {
+            "prompt_tokens": 3361,
+            "completion_tokens": 2890,
+            "total_tokens": 8746,
+            "model": "gpt-3.5-turbo-0125"
+          }
+        ],
+        [
+          "metric",
+          "tool_x",
+          5.731801856281416e-08
+        ],
+        [
+          "latency",
+          "T\u9c0d\ud886\uddb8",
+          4183.9463953387585
+        ],
+        [
+          "tokens",
+          "agent.run-1",
+          {
+            "prompt_tokens": 2769,
+            "completion_tokens": 1726,
+            "total_tokens": 2417,
+            "model": ""
+          }
+        ],
+        [
+          "metric",
+          "tool_x",
+          -148.9524050466406
+        ]
+      ],
+      "prefix": "app.metrics"
+    },
+    "expected": "app.metrics.latency.mean:3046.88|g\napp.metrics.latency.p95:4943.02|g\napp.metrics.latency.p99:4943.02|g\napp.metrics.latency.count:3|c\napp.metrics.tokens.prompt:6130|c\napp.metrics.tokens.completion:4616|c\napp.metrics.tokens.total:11163|c\napp.metrics.cost.usd_micro:6016|c\napp.metrics.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0004",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "tokens",
+          "tool_x",
+          {
+            "prompt_tokens": 2482,
+            "completion_tokens": 2970
+          }
+        ],
+        [
+          "error",
+          "\u03dd\u1680_{x\u9ceb",
+          "TimeoutError",
+          "K"
+        ],
+        [
+          "tokens",
+          "op",
+          {
+            "prompt_tokens": 1532,
+            "completion_tokens": 1355,
+            "model": "google/gemini-2.5-flash-lite"
+          }
+        ],
+        [
+          "latency",
+          "agent.run-1",
+          3943.8432247585524
+        ],
+        [
+          "latency",
+          "db.query",
+          404.36887496893723
+        ]
+      ],
+      "prefix": "app.metrics"
+    },
+    "expected": "app.metrics.latency.mean:2174.11|g\napp.metrics.latency.p95:3943.84|g\napp.metrics.latency.p99:3943.84|g\napp.metrics.latency.count:2|c\napp.metrics.tokens.prompt:4014|c\napp.metrics.tokens.completion:4325|c\napp.metrics.tokens.total:8339|c\napp.metrics.cost.usd_micro:695|c\napp.metrics.errors.total:1|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0005",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "metric",
+          "",
+          -0.007221470031578048
+        ],
+        [
+          "tokens",
+          "llm-call",
+          {
+            "prompt_tokens": 2029,
+            "completion_tokens": 854,
+            "total_tokens": 5700,
+            "model": "gpt-3.5-turbo-0125"
+          }
+        ],
+        [
+          "tokens",
+          "tool_x",
+          {
+            "prompt_tokens": 3037,
+            "completion_tokens": 299
+          }
+        ],
+        [
+          "increment",
+          "tool_x",
+          1.5
+        ],
+        [
+          "latency",
+          "\u2dd5\ueae0",
+          2378.513170141556
+        ],
+        [
+          "tokens",
+          "\udbd8\udfaf\u205f\u316a",
+          {
+            "prompt_tokens": 1887,
+            "completion_tokens": 2963,
+            "total_tokens": 8618,
+            "model": "openai/gpt-4o-mini"
+          }
+        ],
+        [
+          "latency",
+          "llm-call",
+          3681.9112479315336
+        ],
+        [
+          "open_latency",
+          "\u03a3H\u6110\udb40\udc01\ud849\udede\u007f"
+        ],
+        [
+          "increment",
+          "op"
+        ],
+        [
+          "increment",
+          "\u001d\u30005/!",
+          1.0
+        ],
+        [
+          "error",
+          "\u00a0K\ucbbe\u1e9e\u021d",
+          "KeyError",
+          "g\ud87a\ude3b\u61a2\u00a0\u007f(\uc3b5\ud874\udfb6"
+        ]
+      ],
+      "prefix": "\u001b\"\u007fJ"
+    },
+    "expected": "\u001b\"\u007fJ.latency.mean:3030.21|g\n\u001b\"\u007fJ.latency.p95:3681.91|g\n\u001b\"\u007fJ.latency.p99:3681.91|g\n\u001b\"\u007fJ.latency.count:2|c\n\u001b\"\u007fJ.tokens.prompt:6953|c\n\u001b\"\u007fJ.tokens.completion:4116|c\n\u001b\"\u007fJ.tokens.total:17654|c\n\u001b\"\u007fJ.cost.usd_micro:36643|c\n\u001b\"\u007fJ.errors.total:1|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0006",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "metric",
+          "\u754ai\u00a0\u0149 \u3000",
+          0.006917770904573861
+        ],
+        [
+          "latency",
+          "\udbaa\udd59\ue378",
+          254.31203416933113
+        ],
+        [
+          "increment",
+          "tool_x"
+        ],
+        [
+          "tokens",
+          "op",
+          {
+            "prompt_tokens": 4019,
+            "completion_tokens": 2793,
+            "model": "gpt-4o-mini"
+          }
+        ],
+        [
+          "increment",
+          "agent.run-1"
+        ],
+        [
+          "error",
+          "llm-call",
+          "TimeoutError",
+          "j\u200b)\ud86c\ude13Hp"
+        ],
+        [
+          "tokens",
+          "\u5ca5",
+          {
+            "prompt_tokens": 2869,
+            "completion_tokens": 598,
+            "total_tokens": 4898,
+            "model": "claude-opus-4.5"
+          }
+        ],
+        [
+          "latency",
+          "llm-call",
+          856.9656724079844
+        ],
+        [
+          "latency",
+          "agent.run-1",
+          5.155457311868056e-05
+        ],
+        [
+          "latency",
+          "op",
+          877.7228543160815
+        ],
+        [
+          "latency",
+          "tool_x",
+          1925.6616450156182
+        ],
+        [
+          "error",
+          "agent.run-1",
+          "TypeError",
+          "X$\u971a4\ud61b_"
+        ]
+      ],
+      "prefix": "orchestrator"
+    },
+    "expected": "orchestrator.latency.mean:782.93|g\norchestrator.latency.p95:1925.66|g\norchestrator.latency.p99:1925.66|g\norchestrator.latency.count:5|c\norchestrator.tokens.prompt:6888|c\norchestrator.tokens.completion:3391|c\norchestrator.tokens.total:11710|c\norchestrator.cost.usd_micro:125862|c\norchestrator.errors.total:2|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0007",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "latency",
+          "\udbc2\udfa3",
+          2475.1278793756105
+        ],
+        [
+          "error",
+          "agent.run-1",
+          "KeyError",
+          "\u2006"
+        ],
+        [
+          "increment",
+          ""
+        ],
+        [
+          "latency",
+          "llm-call",
+          3435.2133195544343
+        ],
+        [
+          "tokens",
+          "j\u1680\ud867\udf51G\u202f\u200b",
+          {
+            "prompt_tokens": 2880,
+            "completion_tokens": 957,
+            "total_tokens": 4204,
+            "model": ""
+          }
+        ]
+      ],
+      "prefix": ""
+    },
+    "expected": ".latency.mean:2955.17|g\n.latency.p95:3435.21|g\n.latency.p99:3435.21|g\n.latency.count:2|c\n.tokens.prompt:2880|c\n.tokens.completion:957|c\n.tokens.total:4204|c\n.errors.total:1|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0008",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "tokens",
+          "db.query",
+          {
+            "prompt_tokens": 2168,
+            "completion_tokens": 2504,
+            "model": "unknown-model"
+          }
+        ],
+        [
+          "tokens",
+          "\ud84d\udee3A\u81e5g",
+          {
+            "prompt_tokens": 1909,
+            "completion_tokens": 1479,
+            "model": ""
+          }
+        ],
+        [
+          "metric",
+          "op",
+          28348.625
+        ],
+        [
+          "tokens",
+          "agent.run-1",
+          {
+            "prompt_tokens": 2594,
+            "completion_tokens": 400,
+            "model": ""
+          }
+        ],
+        [
+          "tokens",
+          "\u0bee\uee00\"5\uadaa\u2029",
+          {
+            "prompt_tokens": 2683,
+            "completion_tokens": 1984,
+            "model": "google/gemini-2.5-flash-lite"
+          }
+        ],
+        [
+          "tokens",
+          "llm-call",
+          {
+            "prompt_tokens": 1394,
+            "completion_tokens": 1391,
+            "total_tokens": 6247,
+            "model": "claude-opus-4.5"
+          }
+        ],
+        [
+          "latency",
+          "agent.run-1",
+          1446.908671783258
+        ],
+        [
+          "tokens",
+          "agent.run-1",
+          {
+            "prompt_tokens": 4609,
+            "completion_tokens": 40,
+            "model": "unknown-model"
+          }
+        ]
+      ],
+      "prefix": "app.metrics"
+    },
+    "expected": "app.metrics.latency.mean:1446.91|g\napp.metrics.latency.p95:1446.91|g\napp.metrics.latency.p99:1446.91|g\napp.metrics.latency.count:1|c\napp.metrics.tokens.prompt:15357|c\napp.metrics.tokens.completion:7798|c\napp.metrics.tokens.total:26617|c\napp.metrics.cost.usd_micro:126296|c\napp.metrics.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0009",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "tokens",
+          "\ub69f\u13a0\u00e9",
+          {
+            "prompt_tokens": 2385,
+            "completion_tokens": 352,
+            "total_tokens": 7125,
+            "model": "gpt-3.5-turbo-0125"
+          }
+        ]
+      ],
+      "prefix": "\udb95\udd99\u6f8a1\uf168\ud862\udd0f"
+    },
+    "expected": "\udb95\udd99\u6f8a1\uf168\ud862\udd0f.tokens.prompt:2385|c\n\udb95\udd99\u6f8a1\uf168\ud862\udd0f.tokens.completion:352|c\n\udb95\udd99\u6f8a1\uf168\ud862\udd0f.tokens.total:7125|c\n\udb95\udd99\u6f8a1\uf168\ud862\udd0f.cost.usd_micro:1721|c\n\udb95\udd99\u6f8a1\uf168\ud862\udd0f.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0010",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "latency",
+          "op",
+          4403.514114655136
+        ]
+      ],
+      "prefix": "app.metrics"
+    },
+    "expected": "app.metrics.latency.mean:4403.51|g\napp.metrics.latency.p95:4403.51|g\napp.metrics.latency.p99:4403.51|g\napp.metrics.latency.count:1|c\napp.metrics.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0011",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "latency",
+          "llm-call",
+          3971.78178829722
+        ],
+        [
+          "tokens",
+          "op",
+          {
+            "prompt_tokens": 3109,
+            "completion_tokens": 2612,
+            "model": "claude-haiku-4.5"
+          }
+        ]
+      ],
+      "prefix": "<\u3628J\uf04a\u00a0"
+    },
+    "expected": "<\u3628J\uf04a\u00a0.latency.mean:3971.78|g\n<\u3628J\uf04a\u00a0.latency.p95:3971.78|g\n<\u3628J\uf04a\u00a0.latency.p99:3971.78|g\n<\u3628J\uf04a\u00a0.latency.count:1|c\n<\u3628J\uf04a\u00a0.tokens.prompt:3109|c\n<\u3628J\uf04a\u00a0.tokens.completion:2612|c\n<\u3628J\uf04a\u00a0.tokens.total:5721|c\n<\u3628J\uf04a\u00a0.cost.usd_micro:16169|c\n<\u3628J\uf04a\u00a0.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0012",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "metric",
+          "tool_x",
+          882.4026944235281
+        ],
+        [
+          "tokens",
+          "agent.run-1",
+          {
+            "prompt_tokens": 3097,
+            "completion_tokens": 1664,
+            "total_tokens": 1109
+          }
+        ],
+        [
+          "tokens",
+          "\u3fd8\u7862\u7ec6",
+          {
+            "prompt_tokens": 353,
+            "completion_tokens": 1472
+          }
+        ],
+        [
+          "latency",
+          "\ud801\udc00",
+          4270.175475556211
+        ],
+        [
+          "increment",
+          "llm-call",
+          4.0
+        ],
+        [
+          "error",
+          "db.query",
+          "TimeoutError",
+          "\u000b\u2029 "
+        ],
+        [
+          "metric",
+          "op",
+          66.23798028213784
+        ],
+        [
+          "latency",
+          "db.query",
+          148.68575934305795
+        ]
+      ],
+      "prefix": "orchestrator"
+    },
+    "expected": "orchestrator.latency.mean:2209.43|g\norchestrator.latency.p95:4270.18|g\norchestrator.latency.p99:4270.18|g\norchestrator.latency.count:2|c\norchestrator.tokens.prompt:3450|c\norchestrator.tokens.completion:3136|c\norchestrator.tokens.total:2934|c\norchestrator.errors.total:1|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0013",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "latency",
+          "tool_x",
+          2795.518664111826
+        ],
+        [
+          "increment",
+          "",
+          2.0
+        ],
+        [
+          "error",
+          "\u0085\udb40\udc01;\uab70\u2008",
+          "TypeError",
+          "\u03f7\u2005T\uc9e0,g|s"
+        ],
+        [
+          "tokens",
+          "\u3343{\udbc5\udc0b\udbff\udfff",
+          {
+            "prompt_tokens": 558,
+            "completion_tokens": 1097,
+            "model": "openai/gpt-4o-mini"
+          }
+        ],
+        [
+          "latency",
+          "tool_x",
+          2049.5771412875733
+        ]
+      ],
+      "prefix": "app.metrics"
+    },
+    "expected": "app.metrics.latency.mean:2422.55|g\napp.metrics.latency.p95:2795.52|g\napp.metrics.latency.p99:2795.52|g\napp.metrics.latency.count:2|c\napp.metrics.tokens.prompt:558|c\napp.metrics.tokens.completion:1097|c\napp.metrics.tokens.total:1655|c\napp.metrics.cost.usd_micro:12365|c\napp.metrics.errors.total:1|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0014",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "error",
+          "db.query",
+          "TypeError",
+          "\u1e9e\udbba\udf56\u1e9e}\u7aaf"
+        ],
+        [
+          "increment",
+          "\udbb0\udc4cK\ud81e\udd6c\u001d",
+          3.0
+        ],
+        [
+          "error",
+          "op",
+          "ConnectionError",
+          "n\u001c\udbdb\udc72\u2009R\t"
+        ],
+        [
+          "latency",
+          "",
+          3391.89504500503
+        ],
+        [
+          "error",
+          "C\u200a",
+          "RuntimeError",
+          "}"
+        ],
+        [
+          "tokens",
+          "*b",
+          {
+            "prompt_tokens": 3002,
+            "completion_tokens": 980,
+            "total_tokens": 4833,
+            "model": ""
+          }
+        ],
+        [
+          "latency",
+          "db.query",
+          4367.471461165078
+        ]
+      ],
+      "prefix": "app.metrics"
+    },
+    "expected": "app.metrics.latency.mean:3879.68|g\napp.metrics.latency.p95:4367.47|g\napp.metrics.latency.p99:4367.47|g\napp.metrics.latency.count:2|c\napp.metrics.tokens.prompt:3002|c\napp.metrics.tokens.completion:980|c\napp.metrics.tokens.total:4833|c\napp.metrics.errors.total:3|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0015",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "open_latency",
+          "\uebff\u202f \u03c2"
+        ],
+        [
+          "tokens",
+          "agent.run-1",
+          {
+            "prompt_tokens": 4714,
+            "completion_tokens": 843,
+            "total_tokens": 2156,
+            "model": "unknown-model"
+          }
+        ],
+        [
+          "latency",
+          "",
+          8.260662517082512
+        ],
+        [
+          "latency",
+          "y\u2029#\ua495",
+          4250.097164443516
+        ],
+        [
+          "tokens",
+          "db.query",
+          {
+            "prompt_tokens": 2865,
+            "completion_tokens": 1268,
+            "total_tokens": 6005
+          }
+        ],
+        [
+          "tokens",
+          "db.query",
+          {
+            "prompt_tokens": 856,
+            "completion_tokens": 338,
+            "model": "claude-opus-4.5"
+          }
+        ],
+        [
+          "metric",
+          "agent.run-1",
+          -3280.57421875
+        ],
+        [
+          "error",
+          "db.query",
+          "ValueError",
+          "\ua72f\ueeff'\u5500\u2004j"
+        ],
+        [
+          "metric",
+          "\u2028\ud81c\udf70\u57d5\ubb19N",
+          4.0
+        ],
+        [
+          "tokens",
+          "tool_x",
+          {
+            "prompt_tokens": 451,
+            "completion_tokens": 1225,
+            "model": "gpt-4o"
+          }
+        ]
+      ],
+      "prefix": "app.metrics"
+    },
+    "expected": "app.metrics.latency.mean:2129.18|g\napp.metrics.latency.p95:4250.10|g\napp.metrics.latency.p99:4250.10|g\napp.metrics.latency.count:2|c\napp.metrics.tokens.prompt:8886|c\napp.metrics.tokens.completion:3674|c\napp.metrics.tokens.total:11031|c\napp.metrics.cost.usd_micro:51568|c\napp.metrics.errors.total:1|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0016",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "tokens",
+          "Ue>\u0b38\u6089",
+          {
+            "prompt_tokens": 2042,
+            "completion_tokens": 2173,
+            "model": "gpt-3.5-turbo-0125"
+          }
+        ],
+        [
+          "error",
+          "\udbf3\uddbf5",
+          "TypeError",
+          "\u4719$"
+        ],
+        [
+          "latency",
+          "\u0378\ufeff\ud801\udc00\udbf1\udf3f\u6ac6\udbc5\ude2e",
+          3433.598893762411
+        ],
+        [
+          "latency",
+          "\u001d\udba0\udcd9",
+          862.6441737232121
+        ],
+        [
+          "tokens",
+          "llm-call",
+          {
+            "prompt_tokens": 2140,
+            "completion_tokens": 2270,
+            "model": "gemini-2.5-pro"
+          }
+        ],
+        [
+          "latency",
+          "\u00e9G",
+          994866.7818454382
+        ],
+        [
+          "tokens",
+          "db.query",
+          {
+            "prompt_tokens": 3173,
+            "completion_tokens": 2098,
+            "model": "openai/gpt-4o-mini"
+          }
+        ],
+        [
+          "tokens",
+          "P)D\u0085v\u200b",
+          {
+            "prompt_tokens": 2969,
+            "completion_tokens": 2879,
+            "model": "claude-opus-4.5"
+          }
+        ]
+      ],
+      "prefix": "app.metrics"
+    },
+    "expected": "app.metrics.latency.mean:333054.34|g\napp.metrics.latency.p95:994866.78|g\napp.metrics.latency.p99:994866.78|g\napp.metrics.latency.count:3|c\napp.metrics.tokens.prompt:10324|c\napp.metrics.tokens.completion:9420|c\napp.metrics.tokens.total:19744|c\napp.metrics.cost.usd_micro:307678|c\napp.metrics.errors.total:1|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0017",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "metric",
+          "llm-call",
+          -23186.5
+        ],
+        [
+          "latency",
+          "x\u001f`\ud86b\udc1d",
+          1567.8845706353134
+        ],
+        [
+          "tokens",
+          "op",
+          {
+            "prompt_tokens": 1504,
+            "completion_tokens": 84,
+            "total_tokens": 4858,
+            "model": "gpt-4o"
+          }
+        ],
+        [
+          "tokens",
+          "db.query",
+          {
+            "prompt_tokens": 2532,
+            "completion_tokens": 1743,
+            "model": "google/gemini-2.5-flash-lite"
+          }
+        ],
+        [
+          "tokens",
+          "db.query",
+          {
+            "prompt_tokens": 4516,
+            "completion_tokens": 15,
+            "model": "google/gemini-2.5-flash-lite"
+          }
+        ],
+        [
+          "latency",
+          "Q\ud871\udfed\u200b\udb8d\udec2\uc51f\u1680",
+          3721.6893299708577
+        ],
+        [
+          "increment",
+          "op",
+          4.0
+        ],
+        [
+          "increment",
+          "Me"
+        ]
+      ],
+      "prefix": "\u4e2d\uf9f9\uf30a"
+    },
+    "expected": "\u4e2d\uf9f9\uf30a.latency.mean:2644.79|g\n\u4e2d\uf9f9\uf30a.latency.p95:3721.69|g\n\u4e2d\uf9f9\uf30a.latency.p99:3721.69|g\n\u4e2d\uf9f9\uf30a.latency.count:2|c\n\u4e2d\uf9f9\uf30a.tokens.prompt:8552|c\n\u4e2d\uf9f9\uf30a.tokens.completion:1842|c\n\u4e2d\uf9f9\uf30a.tokens.total:13664|c\n\u4e2d\uf9f9\uf30a.cost.usd_micro:6008|c\n\u4e2d\uf9f9\uf30a.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0018",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [],
+      "prefix": "orchestrator"
+    },
+    "expected": "orchestrator.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0019",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "error",
+          "tool_x",
+          "TypeError",
+          "\u30005\u76a7"
+        ],
+        [
+          "latency",
+          "op",
+          1.879922342446566
+        ],
+        [
+          "latency",
+          "llm-call",
+          3321.3879876764836
+        ]
+      ],
+      "prefix": ":\u001f\u7d19"
+    },
+    "expected": ":\u001f\u7d19.latency.mean:1661.63|g\n:\u001f\u7d19.latency.p95:3321.39|g\n:\u001f\u7d19.latency.p99:3321.39|g\n:\u001f\u7d19.latency.count:2|c\n:\u001f\u7d19.errors.total:1|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0020",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "error",
+          "\u2028\u3072\u2006",
+          "TypeError",
+          "p"
+        ],
+        [
+          "latency",
+          "^\ub2fc",
+          2.363272582492001e-05
+        ],
+        [
+          "latency",
+          "db.query",
+          40222.397429871446
+        ],
+        [
+          "tokens",
+          "agent.run-1",
+          {
+            "prompt_tokens": 3974,
+            "completion_tokens": 766,
+            "model": "GPT-4O-Turbo"
+          }
+        ],
+        [
+          "latency",
+          "W\u6313N\t#\ud872\udcc2",
+          317.89444722237323
+        ],
+        [
+          "latency",
+          "tool_x",
+          459.85215742352506
+        ],
+        [
+          "metric",
+          "agent.run-1",
+          -290.57540878062184
+        ],
+        [
+          "error",
+          "llm-call",
+          "KeyError",
+          "\u2028\uf39a"
+        ],
+        [
+          "metric",
+          "op",
+          2.0
+        ]
+      ],
+      "prefix": "orchestrator"
+    },
+    "expected": "orchestrator.latency.mean:10250.04|g\norchestrator.latency.p95:40222.40|g\norchestrator.latency.p99:40222.40|g\norchestrator.latency.count:4|c\norchestrator.tokens.prompt:3974|c\norchestrator.tokens.completion:766|c\norchestrator.tokens.total:4740|c\norchestrator.cost.usd_micro:17595|c\norchestrator.errors.total:2|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0021",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "open_latency",
+          "llm-call"
+        ],
+        [
+          "latency",
+          "",
+          0.02677173246252007
+        ],
+        [
+          "metric",
+          "agent.run-1",
+          140.2285014881054
+        ],
+        [
+          "increment",
+          "agent.run-1",
+          3.5
+        ],
+        [
+          "latency",
+          "agent.run-1",
+          4230.672805779926
+        ],
+        [
+          "error",
+          "",
+          "ConnectionError",
+          "\u0085A\uf638\u3000\u200a"
+        ],
+        [
+          "tokens",
+          "db.query",
+          {
+            "prompt_tokens": 2357,
+            "completion_tokens": 1095,
+            "model": "claude-opus-4.5"
+          }
+        ],
+        [
+          "tokens",
+          "tool_x",
+          {
+            "prompt_tokens": 4309,
+            "completion_tokens": 1377,
+            "model": "claude-opus-4.5"
+          }
+        ],
+        [
+          "tokens",
+          "tool_x",
+          {
+            "prompt_tokens": 1513,
+            "completion_tokens": 1760,
+            "total_tokens": 64,
+            "model": "gemini-2.5-pro"
+          }
+        ],
+        [
+          "increment",
+          "tool_x"
+        ],
+        [
+          "tokens",
+          "op",
+          {
+            "prompt_tokens": 60,
+            "completion_tokens": 674,
+            "total_tokens": 6550,
+            "model": "claude-haiku-4.5"
+          }
+        ],
+        [
+          "latency",
+          "db.query",
+          4514.174674302761
+        ]
+      ],
+      "prefix": "orchestrator"
+    },
+    "expected": "orchestrator.latency.mean:2914.96|g\norchestrator.latency.p95:4514.17|g\norchestrator.latency.p99:4514.17|g\norchestrator.latency.count:3|c\norchestrator.tokens.prompt:8239|c\norchestrator.tokens.completion:4906|c\norchestrator.tokens.total:15752|c\norchestrator.cost.usd_micro:299511|c\norchestrator.errors.total:1|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0022",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "latency",
+          "op",
+          2746.4241649554233
+        ],
+        [
+          "tokens",
+          "'Z\u5f31",
+          {
+            "prompt_tokens": 2155,
+            "completion_tokens": 514,
+            "model": ""
+          }
+        ]
+      ],
+      "prefix": "]\uad2f"
+    },
+    "expected": "]\uad2f.latency.mean:2746.42|g\n]\uad2f.latency.p95:2746.42|g\n]\uad2f.latency.p99:2746.42|g\n]\uad2f.latency.count:1|c\n]\uad2f.tokens.prompt:2155|c\n]\uad2f.tokens.completion:514|c\n]\uad2f.tokens.total:2669|c\n]\uad2f.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0023",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "open_latency",
+          "agent.run-1"
+        ],
+        [
+          "metric",
+          "\u27db\udbf3\udd3d\ud801\udc00Vqf",
+          -67879.5
+        ],
+        [
+          "open_latency",
+          "h\\\u3a02"
+        ],
+        [
+          "tokens",
+          "]",
+          {
+            "prompt_tokens": 79,
+            "completion_tokens": 84,
+            "model": null
+          }
+        ],
+        [
+          "latency",
+          "db.query",
+          4618.90674113685
+        ],
+        [
+          "error",
+          "",
+          "TypeError",
+          "\udbe0\udfa4f\ud85e\udf7b\n\ud884\udd65\u7cc0\u00a0"
+        ],
+        [
+          "metric",
+          "agent.run-1",
+          -4.0
+        ],
+        [
+          "metric",
+          "db.query",
+          -25.41748046875
+        ],
+        [
+          "error",
+          "db.query",
+          "TimeoutError",
+          "\u7c38\udbab\udd5d\u897f\ud84c\udd47"
+        ],
+        [
+          "tokens",
+          "db.query",
+          {
+            "prompt_tokens": 761,
+            "completion_tokens": 1287,
+            "model": "gpt-4o"
+          }
+        ],
+        [
+          "tokens",
+          "llm-call",
+          {
+            "prompt_tokens": 2930,
+            "completion_tokens": 2318,
+            "model": ""
+          }
+        ]
+      ],
+      "prefix": "c\ud86d\udcf3\ud863\ude64\u2002\u01c5\u01c5"
+    },
+    "expected": "c\ud86d\udcf3\ud863\ude64\u2002\u01c5\u01c5.latency.mean:4618.91|g\nc\ud86d\udcf3\ud863\ude64\u2002\u01c5\u01c5.latency.p95:4618.91|g\nc\ud86d\udcf3\ud863\ude64\u2002\u01c5\u01c5.latency.p99:4618.91|g\nc\ud86d\udcf3\ud863\ude64\u2002\u01c5\u01c5.latency.count:1|c\nc\ud86d\udcf3\ud863\ude64\u2002\u01c5\u01c5.tokens.prompt:3770|c\nc\ud86d\udcf3\ud863\ude64\u2002\u01c5\u01c5.tokens.completion:3689|c\nc\ud86d\udcf3\ud863\ude64\u2002\u01c5\u01c5.tokens.total:7459|c\nc\ud86d\udcf3\ud863\ude64\u2002\u01c5\u01c5.cost.usd_micro:14773|c\nc\ud86d\udcf3\ud863\ude64\u2002\u01c5\u01c5.errors.total:2|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0024",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "open_latency",
+          "\u53a9b"
+        ]
+      ],
+      "prefix": "orchestrator"
+    },
+    "expected": "orchestrator.latency.mean:0.00|g\norchestrator.latency.p95:0.00|g\norchestrator.latency.p99:0.00|g\norchestrator.latency.count:1|c\norchestrator.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0025",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "error",
+          "\udbde\udd14\udbfc\udfd0;",
+          "ConnectionError",
+          "=\uaea6f\u71fc"
+        ],
+        [
+          "tokens",
+          "agent.run-1",
+          {
+            "prompt_tokens": 4805,
+            "completion_tokens": 1524
+          }
+        ],
+        [
+          "error",
+          "agent.run-1",
+          "ConnectionError",
+          "J\u9e72\u001e\u63a8\u2004\\)"
+        ]
+      ],
+      "prefix": "\\\u00ad\\b\u2007"
+    },
+    "expected": "\\\u00ad\\b\u2007.tokens.prompt:4805|c\n\\\u00ad\\b\u2007.tokens.completion:1524|c\n\\\u00ad\\b\u2007.tokens.total:6329|c\n\\\u00ad\\b\u2007.errors.total:2|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0026",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "increment",
+          "llm-call",
+          4.0
+        ],
+        [
+          "metric",
+          "llm-call",
+          0.07131305588535818
+        ],
+        [
+          "error",
+          "op",
+          "TypeError",
+          "\u43c8\ub8a3"
+        ],
+        [
+          "error",
+          "agent.run-1",
+          "ConnectionError",
+          "\fC\"v"
+        ],
+        [
+          "error",
+          "",
+          "ValueError",
+          "\f\u7168\\\\\u2000G"
+        ]
+      ],
+      "prefix": "+\u99a2\ud87a\udf6d\ue2f9"
+    },
+    "expected": "+\u99a2\ud87a\udf6d\ue2f9.errors.total:3|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0027",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "tokens",
+          "db.query",
+          {
+            "prompt_tokens": 1061,
+            "completion_tokens": 2949,
+            "total_tokens": 472,
+            "model": "gpt-3.5-turbo-0125"
+          }
+        ],
+        [
+          "latency",
+          "db.query",
+          4129.970392852129
+        ],
+        [
+          "latency",
+          "tool_x",
+          523.0792244170736
+        ],
+        [
+          "tokens",
+          "agent.run-1",
+          {
+            "prompt_tokens": 4259,
+            "completion_tokens": 1093
+          }
+        ],
+        [
+          "open_latency",
+          "db.query"
+        ]
+      ],
+      "prefix": "app.metrics"
+    },
+    "expected": "app.metrics.latency.mean:2326.52|g\napp.metrics.latency.p95:4129.97|g\napp.metrics.latency.p99:4129.97|g\napp.metrics.latency.count:2|c\napp.metrics.tokens.prompt:5320|c\napp.metrics.tokens.completion:4042|c\napp.metrics.tokens.total:5824|c\napp.metrics.cost.usd_micro:4954|c\napp.metrics.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0028",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "metric",
+          "db.query",
+          0.0
+        ],
+        [
+          "error",
+          "\u2004Pc",
+          "RuntimeError",
+          "0\u1e9e\u202f\udbf4\udcacj\ue000\u63bc"
+        ]
+      ],
+      "prefix": "+\u111c"
+    },
+    "expected": "+\u111c.errors.total:1|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0029",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [],
+      "prefix": "app.metrics"
+    },
+    "expected": "app.metrics.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0030",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "tokens",
+          "tool_x",
+          {
+            "prompt_tokens": 4849,
+            "completion_tokens": 468,
+            "total_tokens": 7949,
+            "model": "claude-opus-4.5"
+          }
+        ],
+        [
+          "metric",
+          "llm-call",
+          -1.0
+        ],
+        [
+          "latency",
+          "op",
+          0.026176091709287277
+        ],
+        [
+          "latency",
+          "llm-call",
+          835928.8318946433
+        ],
+        [
+          "latency",
+          "",
+          3746.944073942923
+        ],
+        [
+          "tokens",
+          "db.query",
+          {
+            "prompt_tokens": 3743,
+            "completion_tokens": 2975,
+            "model": ""
+          }
+        ],
+        [
+          "tokens",
+          "tool_x",
+          {
+            "prompt_tokens": 364,
+            "completion_tokens": 840,
+            "model": "claude-haiku-4.5"
+          }
+        ],
+        [
+          "error",
+          "",
+          "TypeError",
+          "V\u0378"
+        ],
+        [
+          "error",
+          "op",
+          "TypeError",
+          "\u001f\u9b1b\u0149B7"
+        ],
+        [
+          "tokens",
+          "\u5eff|",
+          {
+            "prompt_tokens": 3935,
+            "completion_tokens": 808,
+            "model": "gemini-2.5-pro"
+          }
+        ],
+        [
+          "latency",
+          "M\ud868\udd60\ud847\udcfcF\u64ec",
+          473.7617330829513
+        ],
+        [
+          "tokens",
+          "",
+          {
+            "prompt_tokens": 653,
+            "completion_tokens": 2442,
+            "model": null
+          }
+        ]
+      ],
+      "prefix": "\u713fk\u147c"
+    },
+    "expected": "\u713fk\u147c.latency.mean:210037.39|g\n\u713fk\u147c.latency.p95:835928.83|g\n\u713fk\u147c.latency.p99:835928.83|g\n\u713fk\u147c.latency.count:4|c\n\u713fk\u147c.tokens.prompt:13544|c\n\u713fk\u147c.tokens.completion:7533|c\n\u713fk\u147c.tokens.total:23709|c\n\u713fk\u147c.cost.usd_micro:121358|c\n\u713fk\u147c.errors.total:2|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0031",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [],
+      "prefix": "\u7ece\u502f"
+    },
+    "expected": "\u7ece\u502f.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0032",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "error",
+          "tool_x",
+          "RuntimeError",
+          "{x9\udbf9\udec4"
+        ]
+      ],
+      "prefix": "orchestrator"
+    },
+    "expected": "orchestrator.errors.total:1|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0033",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "latency",
+          "llm-call",
+          346.46964974751285
+        ],
+        [
+          "tokens",
+          "llm-call",
+          {
+            "prompt_tokens": 1199,
+            "completion_tokens": 1412,
+            "model": "google/gemini-2.5-flash-lite"
+          }
+        ],
+        [
+          "error",
+          "agent.run-1",
+          "ValueError",
+          ""
+        ],
+        [
+          "metric",
+          "llm-call",
+          5.026648711290945
+        ],
+        [
+          "tokens",
+          "llm-call",
+          {
+            "prompt_tokens": 3653,
+            "completion_tokens": 1475,
+            "total_tokens": 4099,
+            "model": "claude-opus-4.5"
+          }
+        ],
+        [
+          "open_latency",
+          "tool_x"
+        ],
+        [
+          "latency",
+          "\fe6",
+          164.34083298944924
+        ],
+        [
+          "latency",
+          "tool_x",
+          977.7258882497208
+        ],
+        [
+          "increment",
+          "$|"
+        ],
+        [
+          "latency",
+          "tool_x",
+          99751.95858371459
+        ],
+        [
+          "tokens",
+          "agent.run-1",
+          {
+            "prompt_tokens": 1153,
+            "completion_tokens": 774,
+            "model": "google/gemini-2.5-flash-lite"
+          }
+        ]
+      ],
+      "prefix": "app.metrics"
+    },
+    "expected": "app.metrics.latency.mean:25310.12|g\napp.metrics.latency.p95:99751.96|g\napp.metrics.latency.p99:99751.96|g\napp.metrics.latency.count:4|c\napp.metrics.tokens.prompt:6005|c\napp.metrics.tokens.completion:3661|c\napp.metrics.tokens.total:8637|c\napp.metrics.cost.usd_micro:166530|c\napp.metrics.errors.total:1|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0034",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "latency",
+          "agent.run-1",
+          3558.1540104749633
+        ],
+        [
+          "latency",
+          "tool_x",
+          161.08859334725943
+        ],
+        [
+          "increment",
+          "tool_x"
+        ],
+        [
+          "error",
+          "agent.run-1",
+          "KeyError",
+          "\u00ad\u12a7\udbb6\ude58\u3017\u205f\u2028\u03a3"
+        ],
+        [
+          "tokens",
+          "v&\u70bd",
+          {
+            "prompt_tokens": 1023,
+            "completion_tokens": 446,
+            "model": "gpt-4o"
+          }
+        ],
+        [
+          "tokens",
+          "agent.run-1",
+          {
+            "prompt_tokens": 3743,
+            "completion_tokens": 2109,
+            "total_tokens": 3823,
+            "model": "a/b/claude-opus-4.5"
+          }
+        ],
+        [
+          "tokens",
+          "agent.run-1",
+          {
+            "prompt_tokens": 384,
+            "completion_tokens": 1174,
+            "model": "unknown-model"
+          }
+        ],
+        [
+          "increment",
+          "llm-call",
+          0.5
+        ],
+        [
+          "latency",
+          "agent.run-1",
+          383.55549862185865
+        ],
+        [
+          "latency",
+          "K",
+          1876.6539557436845
+        ],
+        [
+          "tokens",
+          "agent.run-1",
+          {
+            "prompt_tokens": 3435,
+            "completion_tokens": 602,
+            "model": "anthropic/claude-sonnet-4.5"
+          }
+        ]
+      ],
+      "prefix": "app.metrics"
+    },
+    "expected": "app.metrics.latency.mean:1494.86|g\napp.metrics.latency.p95:3558.15|g\napp.metrics.latency.p99:3558.15|g\napp.metrics.latency.count:4|c\napp.metrics.tokens.prompt:8585|c\napp.metrics.tokens.completion:4331|c\napp.metrics.tokens.total:10887|c\napp.metrics.cost.usd_micro:240672|c\napp.metrics.errors.total:1|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0035",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "increment",
+          "llm-call",
+          2.5
+        ],
+        [
+          "metric",
+          "tool_x",
+          -446.392220486048
+        ],
+        [
+          "increment",
+          "op"
+        ]
+      ],
+      "prefix": "app.metrics"
+    },
+    "expected": "app.metrics.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0036",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "increment",
+          "\u28b3\t)~",
+          0.5
+        ],
+        [
+          "latency",
+          "op",
+          1753.9090789425188
+        ],
+        [
+          "metric",
+          "llm-call",
+          1927.525390625
+        ]
+      ],
+      "prefix": "app.metrics"
+    },
+    "expected": "app.metrics.latency.mean:1753.91|g\napp.metrics.latency.p95:1753.91|g\napp.metrics.latency.p99:1753.91|g\napp.metrics.latency.count:1|c\napp.metrics.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0037",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "latency",
+          "\ued6b\ud800\udc97\ud880\udf9f",
+          407.06757224972466
+        ],
+        [
+          "error",
+          "op",
+          "ValueError",
+          "\u440d\u200a\ubc9a"
+        ],
+        [
+          "error",
+          "tool_x",
+          "ConnectionError",
+          "l,"
+        ],
+        [
+          "open_latency",
+          "`\u205fM\u001f\ubcc0\udb8f\ude76"
+        ]
+      ],
+      "prefix": "orchestrator"
+    },
+    "expected": "orchestrator.latency.mean:407.07|g\norchestrator.latency.p95:407.07|g\norchestrator.latency.p99:407.07|g\norchestrator.latency.count:1|c\norchestrator.errors.total:2|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0038",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "increment",
+          "db.query",
+          4.5
+        ]
+      ],
+      "prefix": "D\u00e9\u13a0\\\u200a\ufeff"
+    },
+    "expected": "D\u00e9\u13a0\\\u200a\ufeff.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0039",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "latency",
+          "db.query",
+          2325.9091036732284
+        ],
+        [
+          "error",
+          "agent.run-1",
+          "ValueError",
+          "\udbc2\udc0d\u2000U\ua804\ud842\udd7e$"
+        ],
+        [
+          "increment",
+          "agent.run-1"
+        ],
+        [
+          "tokens",
+          "db.query",
+          {
+            "prompt_tokens": 1913,
+            "completion_tokens": 1599,
+            "model": "gemini-2.5-pro"
+          }
+        ],
+        [
+          "tokens",
+          "tool_x",
+          {
+            "prompt_tokens": 2509,
+            "completion_tokens": 110,
+            "model": "unknown-model"
+          }
+        ],
+        [
+          "error",
+          "agent.run-1",
+          "ValueError",
+          "\u00e9O\u3566\ud86c\udcb7"
+        ],
+        [
+          "tokens",
+          "llm-call",
+          {
+            "prompt_tokens": 4183,
+            "completion_tokens": 117,
+            "model": "anthropic/claude-sonnet-4.5"
+          }
+        ],
+        [
+          "metric",
+          "\\=\u001f\u2d7f\uffe9",
+          8.81459647642875e-06
+        ]
+      ],
+      "prefix": "\u00a0\ud804\udd11\ue963\u2008e"
+    },
+    "expected": "\u00a0\ud804\udd11\ue963\u2008e.latency.mean:2325.91|g\n\u00a0\ud804\udd11\ue963\u2008e.latency.p95:2325.91|g\n\u00a0\ud804\udd11\ue963\u2008e.latency.p99:2325.91|g\n\u00a0\ud804\udd11\ue963\u2008e.latency.count:1|c\n\u00a0\ud804\udd11\ue963\u2008e.tokens.prompt:8605|c\n\u00a0\ud804\udd11\ue963\u2008e.tokens.completion:1826|c\n\u00a0\ud804\udd11\ue963\u2008e.tokens.total:10431|c\n\u00a0\ud804\udd11\ue963\u2008e.cost.usd_micro:24690|c\n\u00a0\ud804\udd11\ue963\u2008e.errors.total:2|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0040",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "latency",
+          "llm-call",
+          1297.9470995133113
+        ]
+      ],
+      "prefix": "\u8a21\u68bd\ud821\uddee6\ub8df{"
+    },
+    "expected": "\u8a21\u68bd\ud821\uddee6\ub8df{.latency.mean:1297.95|g\n\u8a21\u68bd\ud821\uddee6\ub8df{.latency.p95:1297.95|g\n\u8a21\u68bd\ud821\uddee6\ub8df{.latency.p99:1297.95|g\n\u8a21\u68bd\ud821\uddee6\ub8df{.latency.count:1|c\n\u8a21\u68bd\ud821\uddee6\ub8df{.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0041",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "error",
+          "op",
+          "TimeoutError",
+          "\uab70j\udbfb\udd92\u8163"
+        ],
+        [
+          "latency",
+          "\u007f\u759e\u001c\u0085\u0007",
+          1624.2298266053929
+        ],
+        [
+          "latency",
+          "",
+          2517.9914202830378
+        ],
+        [
+          "tokens",
+          "\ud846\ude33",
+          {
+            "prompt_tokens": 4200,
+            "completion_tokens": 1686,
+            "model": ""
+          }
+        ],
+        [
+          "tokens",
+          "agent.run-1",
+          {
+            "prompt_tokens": 705,
+            "completion_tokens": 1228,
+            "total_tokens": 5419,
+            "model": "google/gemini-2.5-flash-lite"
+          }
+        ],
+        [
+          "tokens",
+          "llm-call",
+          {
+            "prompt_tokens": 3324,
+            "completion_tokens": 1568,
+            "model": "gemini-2.5-pro"
+          }
+        ],
+        [
+          "metric",
+          "db.query",
+          772.3008080419945
+        ],
+        [
+          "error",
+          "llm-call",
+          "ValueError",
+          "w\u10ff\u8e4e\ue000\ue434\n\u0000\ud876\ude47"
+        ]
+      ],
+      "prefix": "2X"
+    },
+    "expected": "2X.latency.mean:2071.11|g\n2X.latency.p95:2517.99|g\n2X.latency.p99:2517.99|g\n2X.latency.count:2|c\n2X.tokens.prompt:8229|c\n2X.tokens.completion:4482|c\n2X.tokens.total:16197|c\n2X.cost.usd_micro:12557|c\n2X.errors.total:2|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0042",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "error",
+          "'KZ\udbca\udd26\udbbc\udee0K",
+          "RuntimeError",
+          "\uabf2\uc592b\ud873\udf8d\u1680 \uffff\u48cd"
+        ],
+        [
+          "tokens",
+          "llm-call",
+          {
+            "prompt_tokens": 2525,
+            "completion_tokens": 1174,
+            "model": "claude-opus-4.5"
+          }
+        ],
+        [
+          "tokens",
+          "",
+          {
+            "prompt_tokens": 2426,
+            "completion_tokens": 692,
+            "total_tokens": 3558,
+            "model": "openai/gpt-4o-mini"
+          }
+        ],
+        [
+          "latency",
+          "\n\f\u4f4b\u7a9d\ud865\udd9b",
+          0.000752692227858088
+        ]
+      ],
+      "prefix": "orchestrator"
+    },
+    "expected": "orchestrator.latency.mean:0.00|g\norchestrator.latency.p95:0.00|g\norchestrator.latency.p99:0.00|g\norchestrator.latency.count:1|c\norchestrator.tokens.prompt:4951|c\norchestrator.tokens.completion:1866|c\norchestrator.tokens.total:7257|c\norchestrator.cost.usd_micro:138910|c\norchestrator.errors.total:1|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0043",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "error",
+          "4\u00df-D\ud845\udc57\udbbb\ude04",
+          "ValueError",
+          "E"
+        ],
+        [
+          "latency",
+          "tool_x",
+          3645.5652633247114
+        ],
+        [
+          "metric",
+          "db.query",
+          -12815.328125
+        ],
+        [
+          "metric",
+          "agent.run-1",
+          7111188.413834427
+        ],
+        [
+          "metric",
+          "tool_x",
+          4.501312728157392e-11
+        ],
+        [
+          "metric",
+          "agent.run-1",
+          0.0
+        ],
+        [
+          "tokens",
+          "agent.run-1",
+          {
+            "prompt_tokens": 1309,
+            "completion_tokens": 1645,
+            "model": "google/gemini-2.5-flash-lite"
+          }
+        ],
+        [
+          "tokens",
+          "db.query",
+          {
+            "prompt_tokens": 2848,
+            "completion_tokens": 1853,
+            "model": ""
+          }
+        ],
+        [
+          "latency",
+          "op",
+          2790.9798420384745
+        ],
+        [
+          "latency",
+          "\udba2\udedb",
+          0.00035643178793463235
+        ],
+        [
+          "metric",
+          "agent.run-1",
+          -4.0
+        ]
+      ],
+      "prefix": "\ud864\udd83"
+    },
+    "expected": "\ud864\udd83.latency.mean:2145.52|g\n\ud864\udd83.latency.p95:3645.57|g\n\ud864\udd83.latency.p99:3645.57|g\n\ud864\udd83.latency.count:3|c\n\ud864\udd83.tokens.prompt:4157|c\n\ud864\udd83.tokens.completion:3498|c\n\ud864\udd83.tokens.total:7655|c\n\ud864\udd83.cost.usd_micro:789|c\n\ud864\udd83.errors.total:1|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0044",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "tokens",
+          "",
+          {
+            "prompt_tokens": 1286,
+            "completion_tokens": 1327,
+            "model": "gemini-2.5-pro"
+          }
+        ],
+        [
+          "metric",
+          "agent.run-1",
+          -1402.11328125
+        ],
+        [
+          "tokens",
+          "agent.run-1",
+          {
+            "prompt_tokens": 1718,
+            "completion_tokens": 1349,
+            "total_tokens": 5745,
+            "model": "gpt-3.5-turbo-0125"
+          }
+        ],
+        [
+          "tokens",
+          "",
+          {
+            "prompt_tokens": 268,
+            "completion_tokens": 2720,
+            "model": "gpt-4o-mini"
+          }
+        ],
+        [
+          "metric",
+          "\u287eb\u2977\ud801\udc00",
+          5.0
+        ],
+        [
+          "metric",
+          "",
+          0.07933958601479352
+        ],
+        [
+          "tokens",
+          "db.query",
+          {
+            "prompt_tokens": 2721,
+            "completion_tokens": 2558,
+            "model": "gpt-3.5-turbo-0125"
+          }
+        ],
+        [
+          "increment",
+          "db.query"
+        ],
+        [
+          "increment",
+          "agent.run-1"
+        ]
+      ],
+      "prefix": "app.metrics"
+    },
+    "expected": "app.metrics.tokens.prompt:5993|c\napp.metrics.tokens.completion:7954|c\napp.metrics.tokens.total:16625|c\napp.metrics.cost.usd_micro:44193|c\napp.metrics.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0045",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "error",
+          "\u9728",
+          "RuntimeError",
+          "\udb97\udd16\""
+        ],
+        [
+          "latency",
+          " r\ud85c\udf4d\u4722\u13a0\udbe5\udcb3",
+          7.535118829157417e-06
+        ],
+        [
+          "latency",
+          "db.query",
+          1359.9923921646985
+        ],
+        [
+          "latency",
+          "agent.run-1",
+          616225.8187097082
+        ],
+        [
+          "latency",
+          "tool_x",
+          396.75690123983753
+        ],
+        [
+          "open_latency",
+          "\u001b\uab70\u76c4"
+        ]
+      ],
+      "prefix": "\ud85c\udef1"
+    },
+    "expected": "\ud85c\udef1.latency.mean:154495.64|g\n\ud85c\udef1.latency.p95:616225.82|g\n\ud85c\udef1.latency.p99:616225.82|g\n\ud85c\udef1.latency.count:4|c\n\ud85c\udef1.errors.total:1|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0046",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "latency",
+          "db.query",
+          0.003420634728871954
+        ],
+        [
+          "metric",
+          "agent.run-1",
+          -3.0
+        ],
+        [
+          "increment",
+          "agent.run-1",
+          3.0
+        ],
+        [
+          "error",
+          "tool_x",
+          "TimeoutError",
+          "\u4734\ud370K.\ud85e\udde7\"\ud81e\udeb6"
+        ],
+        [
+          "tokens",
+          "agent.run-1",
+          {
+            "prompt_tokens": 498,
+            "completion_tokens": 2277,
+            "model": "gpt-3.5-turbo-0125"
+          }
+        ],
+        [
+          "latency",
+          "\ua5fb\u00a0\t\udb91\udf04",
+          3488.5039491811335
+        ],
+        [
+          "tokens",
+          "db.query",
+          {
+            "prompt_tokens": 1950,
+            "completion_tokens": 1396,
+            "model": ""
+          }
+        ],
+        [
+          "open_latency",
+          "\u8611\u60e4\u0378\u87f4\u202f\u200a"
+        ],
+        [
+          "metric",
+          "llm-call",
+          0.0010300154163970143
+        ],
+        [
+          "tokens",
+          "\u205fGM",
+          {
+            "prompt_tokens": 4686,
+            "completion_tokens": 874,
+            "total_tokens": 7378,
+            "model": "google/gemini-2.5-flash-lite"
+          }
+        ]
+      ],
+      "prefix": "orchestrator"
+    },
+    "expected": "orchestrator.latency.mean:1744.25|g\norchestrator.latency.p95:3488.50|g\norchestrator.latency.p99:3488.50|g\norchestrator.latency.count:2|c\norchestrator.tokens.prompt:7134|c\norchestrator.tokens.completion:4547|c\norchestrator.tokens.total:13499|c\norchestrator.cost.usd_micro:4483|c\norchestrator.errors.total:1|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0047",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "metric",
+          "db.query",
+          533.271484375
+        ],
+        [
+          "open_latency",
+          "tool_x"
+        ],
+        [
+          "metric",
+          "\udb40\udc01\ue000\ubfbf\u74a5",
+          -387.5703125
+        ]
+      ],
+      "prefix": ".\f\ud73b\ud079"
+    },
+    "expected": ".\f\ud73b\ud079.latency.mean:0.00|g\n.\f\ud73b\ud079.latency.p95:0.00|g\n.\f\ud73b\ud079.latency.p99:0.00|g\n.\f\ud73b\ud079.latency.count:1|c\n.\f\ud73b\ud079.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0048",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "tokens",
+          "agent.run-1",
+          {
+            "prompt_tokens": 3969,
+            "completion_tokens": 103,
+            "model": "a/b/claude-opus-4.5"
+          }
+        ],
+        [
+          "metric",
+          "llm-call",
+          0.07729362767112347
+        ],
+        [
+          "latency",
+          "\u73c7q",
+          2397.5685989260733
+        ],
+        [
+          "error",
+          "\ud86c\udcabE\u2001",
+          "TimeoutError",
+          "\u00a0\n"
+        ],
+        [
+          "latency",
+          "tool_x",
+          696.6648276025307
+        ],
+        [
+          "error",
+          "tool_x",
+          "TypeError",
+          "Vu\ud850\ude00\u0fca\ue10d\u1d6a\u2e3c"
+        ],
+        [
+          "latency",
+          "op",
+          1246.8885196709327
+        ],
+        [
+          "metric",
+          "llm-call",
+          784205.6301872954
+        ]
+      ],
+      "prefix": "orchestrator"
+    },
+    "expected": "orchestrator.latency.mean:1447.04|g\norchestrator.latency.p95:2397.57|g\norchestrator.latency.p99:2397.57|g\norchestrator.latency.count:3|c\norchestrator.tokens.prompt:3969|c\norchestrator.tokens.completion:103|c\norchestrator.tokens.total:4072|c\norchestrator.cost.usd_micro:67260|c\norchestrator.errors.total:2|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0049",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "metric",
+          "db.query",
+          -2747.4609375
+        ],
+        [
+          "increment",
+          "agent.run-1",
+          2.5
+        ],
+        [
+          "latency",
+          "op",
+          66.19253360478925
+        ],
+        [
+          "tokens",
+          "\udbf6\udee1N\ud801\udc00\u00c5",
+          {
+            "prompt_tokens": 3617,
+            "completion_tokens": 1130,
+            "model": "gemini-2.5-pro"
+          }
+        ],
+        [
+          "latency",
+          "llm-call",
+          81.2656512713239
+        ],
+        [
+          "error",
+          "op",
+          "ValueError",
+          "\\\udbd7\udf9a\udb8f\udd77@\u80c4\u8e13\uffff\u2f71"
+        ],
+        [
+          "tokens",
+          "llm-call",
+          {
+            "prompt_tokens": 3568,
+            "completion_tokens": 1221,
+            "total_tokens": 6292,
+            "model": null
+          }
+        ],
+        [
+          "error",
+          "op",
+          "RuntimeError",
+          "\u03a3\u202f\uc3ec\\"
+        ],
+        [
+          "metric",
+          "db.query",
+          0.07517285532034373
+        ]
+      ],
+      "prefix": "\u2029"
+    },
+    "expected": "\u2029.latency.mean:73.73|g\n\u2029.latency.p95:81.27|g\n\u2029.latency.p99:81.27|g\n\u2029.latency.count:2|c\n\u2029.tokens.prompt:7185|c\n\u2029.tokens.completion:2351|c\n\u2029.tokens.total:11039|c\n\u2029.cost.usd_micro:10171|c\n\u2029.errors.total:2|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0050",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "metric",
+          "llm-call",
+          2723.796875
+        ],
+        [
+          "latency",
+          "agent.run-1",
+          26.71601485256193
+        ],
+        [
+          "increment",
+          "+\u0e50\u0d6f\u0d7a",
+          3.0
+        ],
+        [
+          "latency",
+          "op",
+          3284.191400366699
+        ],
+        [
+          "metric",
+          "op",
+          -223.36502688433836
+        ],
+        [
+          "latency",
+          "\ub49d\udbff\udfff\uab97\u1f6f",
+          656.1856439819591
+        ]
+      ],
+      "prefix": "app.metrics"
+    },
+    "expected": "app.metrics.latency.mean:1322.36|g\napp.metrics.latency.p95:3284.19|g\napp.metrics.latency.p99:3284.19|g\napp.metrics.latency.count:3|c\napp.metrics.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0051",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "open_latency",
+          "tool_x"
+        ],
+        [
+          "tokens",
+          "tool_x",
+          {
+            "prompt_tokens": 1895,
+            "completion_tokens": 1841,
+            "model": "claude-opus-4.5"
+          }
+        ],
+        [
+          "latency",
+          "agent.run-1",
+          1015.6707297410911
+        ],
+        [
+          "open_latency",
+          "\u200b"
+        ],
+        [
+          "metric",
+          "op",
+          -0.0009591380000403311
+        ],
+        [
+          "tokens",
+          "llm-call",
+          {
+            "prompt_tokens": 2915,
+            "completion_tokens": 532,
+            "model": "claude-haiku-4.5"
+          }
+        ],
+        [
+          "tokens",
+          "agent.run-1",
+          {
+            "prompt_tokens": 1610,
+            "completion_tokens": 594,
+            "total_tokens": 4856,
+            "model": null
+          }
+        ]
+      ],
+      "prefix": ">"
+    },
+    "expected": ">.latency.mean:1015.67|g\n>.latency.p95:1015.67|g\n>.latency.p99:1015.67|g\n>.latency.count:1|c\n>.tokens.prompt:6420|c\n>.tokens.completion:2967|c\n>.tokens.total:12039|c\n>.cost.usd_micro:172075|c\n>.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0052",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "latency",
+          "\u5853h",
+          176.07773196020472
+        ],
+        [
+          "latency",
+          "op",
+          6.306795754574824e-07
+        ],
+        [
+          "tokens",
+          "tool_x",
+          {
+            "prompt_tokens": 4545,
+            "completion_tokens": 1994,
+            "model": "claude-haiku-4.5"
+          }
+        ],
+        [
+          "increment",
+          "tool_x"
+        ],
+        [
+          "error",
+          "tool_x",
+          "TimeoutError",
+          "\t\u200a\u9439\ud876\udedd7\u7404L"
+        ],
+        [
+          "latency",
+          "db.query",
+          0.08713348171214394
+        ],
+        [
+          "metric",
+          "db.query",
+          298.30543196101917
+        ],
+        [
+          "increment",
+          "op"
+        ],
+        [
+          "tokens",
+          "llm-call",
+          {
+            "prompt_tokens": 1590,
+            "completion_tokens": 974,
+            "model": "gpt-3.5-turbo-0125"
+          }
+        ],
+        [
+          "latency",
+          "I\u8633",
+          346.0605442049497
+        ]
+      ],
+      "prefix": "orchestrator"
+    },
+    "expected": "orchestrator.latency.mean:130.56|g\norchestrator.latency.p95:346.06|g\norchestrator.latency.p99:346.06|g\norchestrator.latency.count:4|c\norchestrator.tokens.prompt:6135|c\norchestrator.tokens.completion:2968|c\norchestrator.tokens.total:9103|c\norchestrator.cost.usd_micro:16771|c\norchestrator.errors.total:1|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0053",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "metric",
+          "agent.run-1",
+          0.0
+        ]
+      ],
+      "prefix": "\ud83d\ude00\u202f\u3cd2\u001c"
+    },
+    "expected": "\ud83d\ude00\u202f\u3cd2\u001c.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0054",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "tokens",
+          "op",
+          {
+            "prompt_tokens": 3909,
+            "completion_tokens": 2988,
+            "model": "claude-opus-4.5"
+          }
+        ],
+        [
+          "tokens",
+          "agent.run-1",
+          {
+            "prompt_tokens": 1836,
+            "completion_tokens": 455
+          }
+        ],
+        [
+          "tokens",
+          "agent.run-1",
+          {
+            "prompt_tokens": 467,
+            "completion_tokens": 584,
+            "model": "gpt-4o"
+          }
+        ]
+      ],
+      "prefix": "app.metrics"
+    },
+    "expected": "app.metrics.tokens.prompt:6212|c\napp.metrics.tokens.completion:4027|c\napp.metrics.tokens.total:10239|c\napp.metrics.cost.usd_micro:289743|c\napp.metrics.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0055",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "metric",
+          "agent.run-1",
+          -5.0
+        ],
+        [
+          "open_latency",
+          "\u2000(\u00e9\f\u5af8"
+        ],
+        [
+          "error",
+          "$\ue636R\u2003z",
+          "TimeoutError",
+          "\u78b7z=\uc49c\u0007\u2000 "
+        ],
+        [
+          "latency",
+          "op",
+          2825.0587856028974
+        ],
+        [
+          "error",
+          "db.query",
+          "ConnectionError",
+          "F"
+        ],
+        [
+          "latency",
+          "db.query",
+          566.8196969770988
+        ]
+      ],
+      "prefix": "orchestrator"
+    },
+    "expected": "orchestrator.latency.mean:1695.94|g\norchestrator.latency.p95:2825.06|g\norchestrator.latency.p99:2825.06|g\norchestrator.latency.count:2|c\norchestrator.errors.total:2|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0056",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "tokens",
+          "op",
+          {
+            "prompt_tokens": 3794,
+            "completion_tokens": 1426,
+            "model": "claude-haiku-4.5"
+          }
+        ],
+        [
+          "increment",
+          "tool_x",
+          4.0
+        ],
+        [
+          "increment",
+          "tool_x"
+        ],
+        [
+          "open_latency",
+          "agent.run-1"
+        ],
+        [
+          "increment",
+          "["
+        ],
+        [
+          "tokens",
+          "agent.run-1",
+          {
+            "prompt_tokens": 55,
+            "completion_tokens": 392,
+            "total_tokens": 6119,
+            "model": "claude-haiku-4.5"
+          }
+        ],
+        [
+          "error",
+          "db.query",
+          "ValueError",
+          ""
+        ],
+        [
+          "tokens",
+          "db.query",
+          {
+            "prompt_tokens": 1655,
+            "completion_tokens": 2787,
+            "model": "GPT-4O-Turbo"
+          }
+        ],
+        [
+          "tokens",
+          "op",
+          {
+            "prompt_tokens": 2144,
+            "completion_tokens": 626,
+            "total_tokens": 8198,
+            "model": "unknown-model"
+          }
+        ],
+        [
+          "metric",
+          "llm-call",
+          241.1455078125
+        ],
+        [
+          "latency",
+          "op",
+          1086.798536033351
+        ]
+      ],
+      "prefix": "app.metrics"
+    },
+    "expected": "app.metrics.latency.mean:1086.80|g\napp.metrics.latency.p95:1086.80|g\napp.metrics.latency.p99:1086.80|g\napp.metrics.latency.count:1|c\napp.metrics.tokens.prompt:7648|c\napp.metrics.tokens.completion:5231|c\napp.metrics.tokens.total:23979|c\napp.metrics.cost.usd_micro:44947|c\napp.metrics.errors.total:1|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0057",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "increment",
+          "op"
+        ],
+        [
+          "metric",
+          "3?\u00e9=",
+          131301.75
+        ],
+        [
+          "latency",
+          "op",
+          8189.52279669366
+        ],
+        [
+          "tokens",
+          "\u0378\nM?5",
+          {
+            "prompt_tokens": 1649,
+            "completion_tokens": 1266,
+            "model": null
+          }
+        ],
+        [
+          "tokens",
+          "+\u6d970",
+          {
+            "prompt_tokens": 1320,
+            "completion_tokens": 2449,
+            "total_tokens": 6235,
+            "model": null
+          }
+        ],
+        [
+          "latency",
+          "llm-call",
+          28.524420513347803
+        ],
+        [
+          "tokens",
+          "\u948d\ud886\udd93",
+          {
+            "prompt_tokens": 350,
+            "completion_tokens": 177,
+            "model": "anthropic/claude-sonnet-4.5"
+          }
+        ]
+      ],
+      "prefix": "D\u1eab7\u2001"
+    },
+    "expected": "D\u1eab7\u2001.latency.mean:4109.02|g\nD\u1eab7\u2001.latency.p95:8189.52|g\nD\u1eab7\u2001.latency.p99:8189.52|g\nD\u1eab7\u2001.latency.count:2|c\nD\u1eab7\u2001.tokens.prompt:3319|c\nD\u1eab7\u2001.tokens.completion:3892|c\nD\u1eab7\u2001.tokens.total:9677|c\nD\u1eab7\u2001.cost.usd_micro:3705|c\nD\u1eab7\u2001.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0058",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "tokens",
+          "db.query",
+          {
+            "prompt_tokens": 3091,
+            "completion_tokens": 34
+          }
+        ]
+      ],
+      "prefix": "app.metrics"
+    },
+    "expected": "app.metrics.tokens.prompt:3091|c\napp.metrics.tokens.completion:34|c\napp.metrics.tokens.total:3125|c\napp.metrics.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0059",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "error",
+          "",
+          "ValueError",
+          "\uf183yt\u77cb"
+        ],
+        [
+          "metric",
+          "db.query",
+          0.061491150927080754
+        ],
+        [
+          "tokens",
+          "agent.run-1",
+          {
+            "prompt_tokens": 2836,
+            "completion_tokens": 476
+          }
+        ],
+        [
+          "metric",
+          "\u202f\ua836",
+          4.0
+        ],
+        [
+          "metric",
+          "llm-call",
+          5e-324
+        ]
+      ],
+      "prefix": "\uc496\u8785\r\udbdd\udee2\uab70\udbe9\ude47"
+    },
+    "expected": "\uc496\u8785\r\udbdd\udee2\uab70\udbe9\ude47.tokens.prompt:2836|c\n\uc496\u8785\r\udbdd\udee2\uab70\udbe9\ude47.tokens.completion:476|c\n\uc496\u8785\r\udbdd\udee2\uab70\udbe9\ude47.tokens.total:3312|c\n\uc496\u8785\r\udbdd\udee2\uab70\udbe9\ude47.errors.total:1|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0060",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "latency",
+          "op",
+          4902.070623354654
+        ],
+        [
+          "error",
+          "\u9225\u202f",
+          "KeyError",
+          "\uccdb"
+        ],
+        [
+          "metric",
+          "llm-call",
+          -1.0
+        ],
+        [
+          "metric",
+          "agent.run-1",
+          929989.2530227165
+        ],
+        [
+          "error",
+          "db.query",
+          "RuntimeError",
+          "\u2000\u2000\u3000"
+        ],
+        [
+          "tokens",
+          "op",
+          {
+            "prompt_tokens": 648,
+            "completion_tokens": 1250,
+            "model": null
+          }
+        ],
+        [
+          "increment",
+          "op",
+          3.5
+        ],
+        [
+          "open_latency",
+          "llm-call"
+        ],
+        [
+          "latency",
+          "tool_x",
+          1289.1910607021962
+        ],
+        [
+          "tokens",
+          "\u1b1e\u2007\u3f27_\ue261{",
+          {
+            "prompt_tokens": 4279,
+            "completion_tokens": 601,
+            "model": "google/gemini-2.5-flash-lite"
+          }
+        ],
+        [
+          "tokens",
+          "op",
+          {
+            "prompt_tokens": 3660,
+            "completion_tokens": 2394,
+            "total_tokens": 5686,
+            "model": "google/gemini-2.5-flash-lite"
+          }
+        ],
+        [
+          "latency",
+          "d",
+          3388.0419516677644
+        ]
+      ],
+      "prefix": "orchestrator"
+    },
+    "expected": "orchestrator.latency.mean:3193.10|g\norchestrator.latency.p95:4902.07|g\norchestrator.latency.p99:4902.07|g\norchestrator.latency.count:3|c\norchestrator.tokens.prompt:8587|c\norchestrator.tokens.completion:4245|c\norchestrator.tokens.total:12464|c\norchestrator.cost.usd_micro:1991|c\norchestrator.errors.total:2|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0061",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "latency",
+          "db.query",
+          2144.2859797040887
+        ],
+        [
+          "metric",
+          "\u2006\ud804\udc58\uea6e\ua3b1 ",
+          -2.0
+        ],
+        [
+          "error",
+          "tool_x",
+          "TimeoutError",
+          "\ud846\ude9cm\u2029\u499b\u00ad\u0763F"
+        ],
+        [
+          "tokens",
+          "tool_x",
+          {
+            "prompt_tokens": 1711,
+            "completion_tokens": 1864,
+            "total_tokens": 7120,
+            "model": "gpt-4o"
+          }
+        ],
+        [
+          "tokens",
+          "agent.run-1",
+          {
+            "prompt_tokens": 2271,
+            "completion_tokens": 141,
+            "model": null
+          }
+        ],
+        [
+          "error",
+          "llm-call",
+          "TypeError",
+          ")1\u001f\ua433c\u0085\ue1c9"
+        ],
+        [
+          "error",
+          "\ud801\udc00\ud802\udfa9\u00ad",
+          "ValueError",
+          "y\u00a0"
+        ],
+        [
+          "increment",
+          "op"
+        ],
+        [
+          "error",
+          "db.query",
+          "ValueError",
+          "\u96a4\u200a\u0085"
+        ],
+        [
+          "tokens",
+          "op",
+          {
+            "prompt_tokens": 3295,
+            "completion_tokens": 345,
+            "model": "anthropic/claude-sonnet-4.5"
+          }
+        ]
+      ],
+      "prefix": "app.metrics"
+    },
+    "expected": "app.metrics.latency.mean:2144.29|g\napp.metrics.latency.p95:2144.29|g\napp.metrics.latency.p99:2144.29|g\napp.metrics.latency.count:1|c\napp.metrics.tokens.prompt:7277|c\napp.metrics.tokens.completion:2350|c\napp.metrics.tokens.total:13172|c\napp.metrics.cost.usd_micro:37977|c\napp.metrics.errors.total:4|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0062",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "metric",
+          "llm-call",
+          -0.09042836567942325
+        ],
+        [
+          "increment",
+          "op",
+          4.5
+        ],
+        [
+          "error",
+          "op",
+          "ValueError",
+          "O"
+        ],
+        [
+          "metric",
+          "agent.run-1",
+          2.0
+        ],
+        [
+          "tokens",
+          "db.query",
+          {
+            "prompt_tokens": 203,
+            "completion_tokens": 2662
+          }
+        ]
+      ],
+      "prefix": "app.metrics"
+    },
+    "expected": "app.metrics.tokens.prompt:203|c\napp.metrics.tokens.completion:2662|c\napp.metrics.tokens.total:2865|c\napp.metrics.errors.total:1|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0063",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "tokens",
+          "db.query",
+          {
+            "prompt_tokens": 1203,
+            "completion_tokens": 2503,
+            "total_tokens": 7321,
+            "model": "a/b/claude-opus-4.5"
+          }
+        ],
+        [
+          "error",
+          "'\u1680:",
+          "RuntimeError",
+          "\u6e3a"
+        ]
+      ],
+      "prefix": "orchestrator"
+    },
+    "expected": "orchestrator.tokens.prompt:1203|c\norchestrator.tokens.completion:2503|c\norchestrator.tokens.total:7321|c\norchestrator.cost.usd_micro:205770|c\norchestrator.errors.total:1|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0064",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "tokens",
+          "op",
+          {
+            "prompt_tokens": 255,
+            "completion_tokens": 2351,
+            "total_tokens": 5753,
+            "model": "gpt-4o"
+          }
+        ],
+        [
+          "tokens",
+          "agent.run-1",
+          {
+            "prompt_tokens": 1705,
+            "completion_tokens": 1152,
+            "model": "claude-haiku-4.5"
+          }
+        ],
+        [
+          "tokens",
+          "~\u001d\u00df",
+          {
+            "prompt_tokens": 435,
+            "completion_tokens": 1937
+          }
+        ]
+      ],
+      "prefix": "\udb92\udd3c"
+    },
+    "expected": "\udb92\udd3c.tokens.prompt:2395|c\n\udb92\udd3c.tokens.completion:5440|c\n\udb92\udd3c.tokens.total:10982|c\n\udb92\udd3c.cost.usd_micro:31613|c\n\udb92\udd3c.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0065",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "metric",
+          "agent.run-1",
+          5e-324
+        ],
+        [
+          "increment",
+          "llm-call",
+          4.0
+        ],
+        [
+          "latency",
+          "tool_x",
+          1979.5907425981206
+        ],
+        [
+          "error",
+          "F\u57e0Nc",
+          "ConnectionError",
+          ""
+        ],
+        [
+          "increment",
+          ""
+        ],
+        [
+          "error",
+          "'\ueecf\u202fY",
+          "TypeError",
+          "!\ud851\ude4c"
+        ],
+        [
+          "tokens",
+          "tool_x",
+          {
+            "prompt_tokens": 976,
+            "completion_tokens": 967,
+            "total_tokens": 6528,
+            "model": "claude-opus-4.5"
+          }
+        ],
+        [
+          "tokens",
+          "op",
+          {
+            "prompt_tokens": 1447,
+            "completion_tokens": 275,
+            "model": "claude-haiku-4.5"
+          }
+        ],
+        [
+          "increment",
+          "llm-call"
+        ],
+        [
+          "latency",
+          "\udbcf\udea7o\ud801\udc00|",
+          4658.512749692693
+        ]
+      ],
+      "prefix": "\u2029\u0378\u0378`_\u144a"
+    },
+    "expected": "\u2029\u0378\u0378`_\u144a.latency.mean:3319.05|g\n\u2029\u0378\u0378`_\u144a.latency.p95:4658.51|g\n\u2029\u0378\u0378`_\u144a.latency.p99:4658.51|g\n\u2029\u0378\u0378`_\u144a.latency.count:2|c\n\u2029\u0378\u0378`_\u144a.tokens.prompt:2423|c\n\u2029\u0378\u0378`_\u144a.tokens.completion:1242|c\n\u2029\u0378\u0378`_\u144a.tokens.total:8250|c\n\u2029\u0378\u0378`_\u144a.cost.usd_micro:89987|c\n\u2029\u0378\u0378`_\u144a.errors.total:2|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0066",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "tokens",
+          "tool_x",
+          {
+            "prompt_tokens": 354,
+            "completion_tokens": 799,
+            "total_tokens": 1022,
+            "model": "anthropic/claude-sonnet-4.5"
+          }
+        ],
+        [
+          "metric",
+          "agent.run-1",
+          -1.0
+        ],
+        [
+          "latency",
+          "agent.run-1",
+          0.5268750462750679
+        ],
+        [
+          "tokens",
+          "\u549d8",
+          {
+            "prompt_tokens": 826,
+            "completion_tokens": 118,
+            "model": "claude-opus-4.5"
+          }
+        ],
+        [
+          "latency",
+          "tool_x",
+          2675.0251391882275
+        ],
+        [
+          "metric",
+          "agent.run-1",
+          -7.728041678030413e-10
+        ],
+        [
+          "tokens",
+          "agent.run-1",
+          {
+            "prompt_tokens": 544,
+            "completion_tokens": 2531,
+            "total_tokens": 7849
+          }
+        ],
+        [
+          "error",
+          "db.query",
+          "RuntimeError",
+          "+"
+        ],
+        [
+          "latency",
+          "op",
+          4379.200228176598
+        ],
+        [
+          "increment",
+          "llm-call",
+          1.0
+        ],
+        [
+          "increment",
+          "db.query"
+        ]
+      ],
+      "prefix": "app.metrics"
+    },
+    "expected": "app.metrics.latency.mean:2351.58|g\napp.metrics.latency.p95:4379.20|g\napp.metrics.latency.p99:4379.20|g\napp.metrics.latency.count:3|c\napp.metrics.tokens.prompt:1724|c\napp.metrics.tokens.completion:3448|c\napp.metrics.tokens.total:9815|c\napp.metrics.cost.usd_micro:34287|c\napp.metrics.errors.total:1|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0067",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [],
+      "prefix": "app.metrics"
+    },
+    "expected": "app.metrics.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0068",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "metric",
+          "op",
+          449.45703125
+        ],
+        [
+          "increment",
+          "tool_x"
+        ],
+        [
+          "open_latency",
+          "3\t"
+        ],
+        [
+          "latency",
+          "tool_x",
+          6842.890234394013
+        ]
+      ],
+      "prefix": "\u000b\u2009V\u0000\u7696"
+    },
+    "expected": "\u000b\u2009V\u0000\u7696.latency.mean:6842.89|g\n\u000b\u2009V\u0000\u7696.latency.p95:6842.89|g\n\u000b\u2009V\u0000\u7696.latency.p99:6842.89|g\n\u000b\u2009V\u0000\u7696.latency.count:1|c\n\u000b\u2009V\u0000\u7696.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0069",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "tokens",
+          "\udbd5\uded0\ud859\udfa62\u4e2d\udb9b\udd05\u001e",
+          {
+            "prompt_tokens": 3388,
+            "completion_tokens": 1556,
+            "model": "a/b/claude-opus-4.5"
+          }
+        ],
+        [
+          "open_latency",
+          "agent.run-1"
+        ],
+        [
+          "error",
+          "tool_x",
+          "ValueError",
+          ""
+        ],
+        [
+          "latency",
+          "agent.run-1",
+          2211.0278241923706
+        ],
+        [
+          "tokens",
+          "db.query",
+          {
+            "prompt_tokens": 505,
+            "completion_tokens": 1090
+          }
+        ],
+        [
+          "tokens",
+          "tool_x",
+          {
+            "prompt_tokens": 1154,
+            "completion_tokens": 2865,
+            "model": "GPT-4O-Turbo"
+          }
+        ]
+      ],
+      "prefix": ""
+    },
+    "expected": ".latency.mean:2211.03|g\n.latency.p95:2211.03|g\n.latency.p99:2211.03|g\n.latency.count:1|c\n.tokens.prompt:5047|c\n.tokens.completion:5511|c\n.tokens.total:10558|c\n.cost.usd_micro:199055|c\n.errors.total:1|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0070",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "tokens",
+          "agent.run-1",
+          {
+            "prompt_tokens": 2275,
+            "completion_tokens": 2892,
+            "total_tokens": 8582,
+            "model": "gpt-4o-mini"
+          }
+        ],
+        [
+          "latency",
+          "agent.run-1",
+          1568.3834697958428
+        ]
+      ],
+      "prefix": "app.metrics"
+    },
+    "expected": "app.metrics.latency.mean:1568.38|g\napp.metrics.latency.p95:1568.38|g\napp.metrics.latency.p99:1568.38|g\napp.metrics.latency.count:1|c\napp.metrics.tokens.prompt:2275|c\napp.metrics.tokens.completion:2892|c\napp.metrics.tokens.total:8582|c\napp.metrics.cost.usd_micro:34607|c\napp.metrics.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0071",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "latency",
+          "db.query",
+          6611.120156346832
+        ]
+      ],
+      "prefix": "app.metrics"
+    },
+    "expected": "app.metrics.latency.mean:6611.12|g\napp.metrics.latency.p95:6611.12|g\napp.metrics.latency.p99:6611.12|g\napp.metrics.latency.count:1|c\napp.metrics.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0072",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [],
+      "prefix": "\u00856\ucca9<"
+    },
+    "expected": "\u00856\ucca9<.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0073",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "latency",
+          "tool_x",
+          0.0006459108657014935
+        ],
+        [
+          "latency",
+          "\ue9b8\u6b58\udb40\udc01\udb87\udfe2",
+          8.052237882762445e-05
+        ],
+        [
+          "error",
+          "db.query",
+          "TypeError",
+          "\u4e2d\ufeff\u01c5"
+        ],
+        [
+          "open_latency",
+          "llm-call"
+        ]
+      ],
+      "prefix": "orchestrator"
+    },
+    "expected": "orchestrator.latency.mean:0.00|g\norchestrator.latency.p95:0.00|g\norchestrator.latency.p99:0.00|g\norchestrator.latency.count:2|c\norchestrator.errors.total:1|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0074",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "error",
+          "llm-call",
+          "KeyError",
+          "s\u00a0y\u4254\ud853\udd496"
+        ],
+        [
+          "tokens",
+          "db.query",
+          {
+            "prompt_tokens": 111,
+            "completion_tokens": 2012,
+            "total_tokens": 5899,
+            "model": "google/gemini-2.5-flash-lite"
+          }
+        ]
+      ],
+      "prefix": "orchestrator"
+    },
+    "expected": "orchestrator.tokens.prompt:111|c\norchestrator.tokens.completion:2012|c\norchestrator.tokens.total:5899|c\norchestrator.cost.usd_micro:816|c\norchestrator.errors.total:1|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0075",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "latency",
+          "db.query",
+          4.249891665180332e-05
+        ],
+        [
+          "latency",
+          "s\u000b\u755e",
+          3.574185750166449
+        ],
+        [
+          "latency",
+          "\uebf5\udba2\udfd1\u000b",
+          3099.483637350246
+        ],
+        [
+          "increment",
+          "tool_x"
+        ],
+        [
+          "latency",
+          "llm-call",
+          4589.793677437187
+        ],
+        [
+          "increment",
+          "db.query",
+          2.0
+        ],
+        [
+          "latency",
+          "agent.run-1",
+          4747.088898122061
+        ],
+        [
+          "latency",
+          "\t",
+          247572.9185272819
+        ]
+      ],
+      "prefix": "\u9be6\u2002\u205fn"
+    },
+    "expected": "\u9be6\u2002\u205fn.latency.mean:43335.48|g\n\u9be6\u2002\u205fn.latency.p95:247572.92|g\n\u9be6\u2002\u205fn.latency.p99:247572.92|g\n\u9be6\u2002\u205fn.latency.count:6|c\n\u9be6\u2002\u205fn.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0076",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "latency",
+          "agent.run-1",
+          522.0733258067422
+        ],
+        [
+          "metric",
+          "op",
+          0.46505693854243435
+        ],
+        [
+          "metric",
+          "\n@$B0",
+          338.2647330141253
+        ],
+        [
+          "latency",
+          "\uc058",
+          876.2139616083031
+        ],
+        [
+          "error",
+          "llm-call",
+          "ValueError",
+          "\u3996J\udbff\udfff"
+        ],
+        [
+          "error",
+          "llm-call",
+          "KeyError",
+          "\ud85f\udc9d\\\udbdd\uddaa\ud858\uddab)@"
+        ],
+        [
+          "increment",
+          "db.query",
+          0.0
+        ],
+        [
+          "metric",
+          "llm-call",
+          5084.034283307437
+        ],
+        [
+          "increment",
+          "llm-call"
+        ],
+        [
+          "metric",
+          "llm-call",
+          819.4140625
+        ],
+        [
+          "metric",
+          "llm-call",
+          4833.509291674984
+        ],
+        [
+          "tokens",
+          "\u0130\udbde\udecd",
+          {
+            "prompt_tokens": 3690,
+            "completion_tokens": 1150,
+            "model": "google/gemini-2.5-flash-lite"
+          }
+        ]
+      ],
+      "prefix": "orchestrator"
+    },
+    "expected": "orchestrator.latency.mean:699.14|g\norchestrator.latency.p95:876.21|g\norchestrator.latency.p99:876.21|g\norchestrator.latency.count:2|c\norchestrator.tokens.prompt:3690|c\norchestrator.tokens.completion:1150|c\norchestrator.tokens.total:4840|c\norchestrator.cost.usd_micro:829|c\norchestrator.errors.total:2|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0077",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [],
+      "prefix": "orchestrator"
+    },
+    "expected": "orchestrator.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0078",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "latency",
+          "llm-call",
+          532.4551512558606
+        ],
+        [
+          "tokens",
+          "\ueeb5\ue000\u919d\u001e",
+          {
+            "prompt_tokens": 896,
+            "completion_tokens": 1820,
+            "model": "claude-haiku-4.5"
+          }
+        ]
+      ],
+      "prefix": "app.metrics"
+    },
+    "expected": "app.metrics.latency.mean:532.46|g\napp.metrics.latency.p95:532.46|g\napp.metrics.latency.p99:532.46|g\napp.metrics.latency.count:1|c\napp.metrics.tokens.prompt:896|c\napp.metrics.tokens.completion:1820|c\napp.metrics.tokens.total:2716|c\napp.metrics.cost.usd_micro:9996|c\napp.metrics.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0079",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "metric",
+          "llm-call",
+          -786.302734375
+        ],
+        [
+          "tokens",
+          "\u001f\ue000\u3c37",
+          {
+            "prompt_tokens": 4198,
+            "completion_tokens": 2232,
+            "model": "openai/gpt-4o-mini"
+          }
+        ],
+        [
+          "error",
+          "op",
+          "KeyError",
+          "\udb9a\udde4\u4519\u0000\udba6\udf2c\u205f/\u0149\u007f"
+        ],
+        [
+          "latency",
+          "op",
+          2694.981143255093
+        ],
+        [
+          "tokens",
+          "agent.run-1",
+          {
+            "prompt_tokens": 1217,
+            "completion_tokens": 2703,
+            "total_tokens": 5178,
+            "model": "GPT-4O-Turbo"
+          }
+        ],
+        [
+          "tokens",
+          "llm-call",
+          {
+            "prompt_tokens": 3072,
+            "completion_tokens": 472,
+            "model": "a/b/claude-opus-4.5"
+          }
+        ]
+      ],
+      "prefix": "orchestrator"
+    },
+    "expected": "orchestrator.latency.mean:2694.98|g\norchestrator.latency.p95:2694.98|g\norchestrator.latency.p99:2694.98|g\norchestrator.latency.count:1|c\norchestrator.tokens.prompt:8487|c\norchestrator.tokens.completion:5407|c\norchestrator.tokens.total:15152|c\norchestrator.cost.usd_micro:144368|c\norchestrator.errors.total:1|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0080",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "tokens",
+          "llm-call",
+          {
+            "prompt_tokens": 947,
+            "completion_tokens": 845,
+            "model": "gpt-4o-mini"
+          }
+        ],
+        [
+          "tokens",
+          "db.query",
+          {
+            "prompt_tokens": 16,
+            "completion_tokens": 1101,
+            "model": "anthropic/claude-sonnet-4.5"
+          }
+        ],
+        [
+          "latency",
+          "\u6d75\u75b0bM",
+          40879.69132609266
+        ],
+        [
+          "error",
+          "\r",
+          "TimeoutError",
+          "\u5804\ub3e0\u81d9\u0085\\\ub939\u8c3f\uab70"
+        ],
+        [
+          "metric",
+          "op",
+          -5.0
+        ],
+        [
+          "metric",
+          "op",
+          427.5052453282615
+        ],
+        [
+          "latency",
+          "tool_x",
+          2023.1453579790382
+        ],
+        [
+          "metric",
+          "agent.run-1",
+          2.0
+        ]
+      ],
+      "prefix": "\r{\""
+    },
+    "expected": "\r{\".latency.mean:21451.42|g\n\r{\".latency.p95:40879.69|g\n\r{\".latency.p99:40879.69|g\n\r{\".latency.count:2|c\n\r{\".tokens.prompt:963|c\n\r{\".tokens.completion:1946|c\n\r{\".tokens.total:2909|c\n\r{\".cost.usd_micro:27381|c\n\r{\".errors.total:1|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0081",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "latency",
+          "\ufb01\u567e",
+          0.9444096229232702
+        ],
+        [
+          "tokens",
+          "op",
+          {
+            "prompt_tokens": 996,
+            "completion_tokens": 334,
+            "model": "gpt-4o"
+          }
+        ],
+        [
+          "increment",
+          "\uab16\u0446\ud86f\ude36",
+          1.0
+        ],
+        [
+          "increment",
+          ""
+        ],
+        [
+          "error",
+          "agent.run-1",
+          "RuntimeError",
+          "[[$)\ud83d\ude00"
+        ],
+        [
+          "metric",
+          "tool_x",
+          123456789012345.6
+        ],
+        [
+          "metric",
+          "llm-call",
+          37.50257386011663
+        ],
+        [
+          "latency",
+          "agent.run-1",
+          0.000936030272417903
+        ],
+        [
+          "metric",
+          "",
+          -1.0
+        ]
+      ],
+      "prefix": "app.metrics"
+    },
+    "expected": "app.metrics.latency.mean:0.47|g\napp.metrics.latency.p95:0.94|g\napp.metrics.latency.p99:0.94|g\napp.metrics.latency.count:2|c\napp.metrics.tokens.prompt:996|c\napp.metrics.tokens.completion:334|c\napp.metrics.tokens.total:1330|c\napp.metrics.cost.usd_micro:5830|c\napp.metrics.errors.total:1|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0082",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "latency",
+          "tool_x",
+          4054.081831617719
+        ],
+        [
+          "open_latency",
+          "\u0000xg\t\u2002R"
+        ],
+        [
+          "open_latency",
+          "g\ud83c\udd73Js"
+        ],
+        [
+          "open_latency",
+          "\u2028\udbd4\ude05\ubfed,\udbec\udde9"
+        ],
+        [
+          "open_latency",
+          ""
+        ]
+      ],
+      "prefix": "app.metrics"
+    },
+    "expected": "app.metrics.latency.mean:4054.08|g\napp.metrics.latency.p95:4054.08|g\napp.metrics.latency.p99:4054.08|g\napp.metrics.latency.count:1|c\napp.metrics.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0083",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "latency",
+          "\uf903\u1e9e\u200bE",
+          0.818393311763227
+        ],
+        [
+          "error",
+          "db.query",
+          "ConnectionError",
+          "\ud849\ude1f\u1c71P\u13a0\u1509\u0085"
+        ],
+        [
+          "metric",
+          "llm-call",
+          -2.0
+        ],
+        [
+          "error",
+          "llm-call",
+          "RuntimeError",
+          "dR\ubd72\udbb2\ude46"
+        ],
+        [
+          "tokens",
+          "agent.run-1",
+          {
+            "prompt_tokens": 1422,
+            "completion_tokens": 1410,
+            "total_tokens": 1201,
+            "model": "gpt-4o-mini"
+          }
+        ],
+        [
+          "tokens",
+          "agent.run-1",
+          {
+            "prompt_tokens": 3959,
+            "completion_tokens": 1527,
+            "model": "anthropic/claude-sonnet-4.5"
+          }
+        ],
+        [
+          "tokens",
+          "llm-call",
+          {
+            "prompt_tokens": 1579,
+            "completion_tokens": 1605,
+            "model": "GPT-4O-Turbo"
+          }
+        ],
+        [
+          "error",
+          "agent.run-1",
+          "TypeError",
+          "n\u3c43\u00a0\udb87\udc95B\u2029"
+        ],
+        [
+          "latency",
+          "\u2000",
+          2629.8549800093647
+        ],
+        [
+          "latency",
+          "llm-call",
+          5429.182408920386
+        ],
+        [
+          "increment",
+          "db.query"
+        ]
+      ],
+      "prefix": "\uc747<\udbb4\ude51\u3000\ud847\udd98\u0085"
+    },
+    "expected": "\uc747<\udbb4\ude51\u3000\ud847\udd98\u0085.latency.mean:2686.62|g\n\uc747<\udbb4\ude51\u3000\ud847\udd98\u0085.latency.p95:5429.18|g\n\uc747<\udbb4\ude51\u3000\ud847\udd98\u0085.latency.p99:5429.18|g\n\uc747<\udbb4\ude51\u3000\ud847\udd98\u0085.latency.count:3|c\n\uc747<\udbb4\ude51\u3000\ud847\udd98\u0085.tokens.prompt:6960|c\n\uc747<\udbb4\ude51\u3000\ud847\udd98\u0085.tokens.completion:4542|c\n\uc747<\udbb4\ude51\u3000\ud847\udd98\u0085.tokens.total:9871|c\n\uc747<\udbb4\ude51\u3000\ud847\udd98\u0085.cost.usd_micro:72434|c\n\uc747<\udbb4\ude51\u3000\ud847\udd98\u0085.errors.total:3|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0084",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [],
+      "prefix": "orchestrator"
+    },
+    "expected": "orchestrator.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0085",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "tokens",
+          "op",
+          {
+            "prompt_tokens": 3726,
+            "completion_tokens": 863,
+            "model": "GPT-4O-Turbo"
+          }
+        ]
+      ],
+      "prefix": "orchestrator"
+    },
+    "expected": "orchestrator.tokens.prompt:3726|c\norchestrator.tokens.completion:863|c\norchestrator.tokens.total:4589|c\norchestrator.cost.usd_micro:17945|c\norchestrator.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0086",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "error",
+          "\\\udbcb\udfa0",
+          "TypeError",
+          "\ufab0"
+        ],
+        [
+          "open_latency",
+          "db.query"
+        ],
+        [
+          "error",
+          "llm-call",
+          "ValueError",
+          "\ufa28xD"
+        ],
+        [
+          "metric",
+          "\ud846\udcd3\u03a3\u6cbc\uaaf1\u001b\u00df",
+          -2.0
+        ],
+        [
+          "increment",
+          "tool_x"
+        ],
+        [
+          "increment",
+          "op"
+        ],
+        [
+          "open_latency",
+          "tool_x"
+        ],
+        [
+          "tokens",
+          "\ud879\udda5\udbfd\udc21\u2005\uf69do\ud809\udc47",
+          {
+            "prompt_tokens": 2973,
+            "completion_tokens": 321,
+            "model": ""
+          }
+        ],
+        [
+          "latency",
+          "db.query",
+          6.704587592817174e-05
+        ],
+        [
+          "metric",
+          "8\ufcb1\u1e648\ue2bf",
+          155845689598991.25
+        ]
+      ],
+      "prefix": "\u73e2Z\t"
+    },
+    "expected": "\u73e2Z\t.latency.mean:0.00|g\n\u73e2Z\t.latency.p95:0.00|g\n\u73e2Z\t.latency.p99:0.00|g\n\u73e2Z\t.latency.count:1|c\n\u73e2Z\t.tokens.prompt:2973|c\n\u73e2Z\t.tokens.completion:321|c\n\u73e2Z\t.tokens.total:3294|c\n\u73e2Z\t.errors.total:2|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0087",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "tokens",
+          "llm-call",
+          {
+            "prompt_tokens": 590,
+            "completion_tokens": 1869,
+            "model": "openai/gpt-4o-mini"
+          }
+        ],
+        [
+          "latency",
+          "op",
+          2335.333823844521
+        ]
+      ],
+      "prefix": "orchestrator"
+    },
+    "expected": "orchestrator.latency.mean:2335.33|g\norchestrator.latency.p95:2335.33|g\norchestrator.latency.p99:2335.33|g\norchestrator.latency.count:1|c\norchestrator.tokens.prompt:590|c\norchestrator.tokens.completion:1869|c\norchestrator.tokens.total:2459|c\norchestrator.cost.usd_micro:20165|c\norchestrator.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0088",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "latency",
+          "\udbcb\udf75O",
+          0.0018558956311345975
+        ],
+        [
+          "tokens",
+          "op",
+          {
+            "prompt_tokens": 2915,
+            "completion_tokens": 1980,
+            "model": "openai/gpt-4o-mini"
+          }
+        ],
+        [
+          "tokens",
+          " ",
+          {
+            "prompt_tokens": 15,
+            "completion_tokens": 57,
+            "total_tokens": 1975,
+            "model": "GPT-4O-Turbo"
+          }
+        ],
+        [
+          "error",
+          "z\u1e9e\u4d20\u001e\u2000",
+          "KeyError",
+          "h\ub7a4\uc406\u1297"
+        ],
+        [
+          "metric",
+          "Ke^\u2000",
+          12185.96875
+        ],
+        [
+          "open_latency",
+          "db.query"
+        ],
+        [
+          "latency",
+          "\udbc4\udf0d'\u46be",
+          0.20232956259529455
+        ],
+        [
+          "latency",
+          "\u00ad\u00a0",
+          2243.4122326370352
+        ],
+        [
+          "tokens",
+          "tool_x",
+          {
+            "prompt_tokens": 1086,
+            "completion_tokens": 1582,
+            "total_tokens": 5076,
+            "model": "GPT-4O-Turbo"
+          }
+        ],
+        [
+          "error",
+          "&",
+          "ConnectionError",
+          "\n.\u396aII\u45dc "
+        ],
+        [
+          "tokens",
+          "agent.run-1",
+          {
+            "prompt_tokens": 4305,
+            "completion_tokens": 1497,
+            "model": "claude-haiku-4.5"
+          }
+        ],
+        [
+          "error",
+          "agent.run-1",
+          "TypeError",
+          "}\ud87a\ude49\ucea8\uecee\u00df\uc83e%"
+        ]
+      ],
+      "prefix": "{"
+    },
+    "expected": "{.latency.mean:747.87|g\n{.latency.p95:2243.41|g\n{.latency.p99:2243.41|g\n{.latency.count:3|c\n{.tokens.prompt:8321|c\n{.tokens.completion:5116|c\n{.tokens.total:17748|c\n{.cost.usd_micro:58020|c\n{.errors.total:3|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0089",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "latency",
+          "op",
+          480.33254018891466
+        ],
+        [
+          "metric",
+          "\u00df\u000b\u016c ",
+          5.0
+        ],
+        [
+          "latency",
+          "tool_x",
+          1753.8451927731446
+        ],
+        [
+          "tokens",
+          "agent.run-1",
+          {
+            "prompt_tokens": 4532,
+            "completion_tokens": 1603,
+            "model": "gpt-4o-mini"
+          }
+        ],
+        [
+          "tokens",
+          "\u9163W\ud888\udd9f\u903b\u2008G",
+          {
+            "prompt_tokens": 4058,
+            "completion_tokens": 700,
+            "model": null
+          }
+        ],
+        [
+          "tokens",
+          "agent.run-1",
+          {
+            "prompt_tokens": 470,
+            "completion_tokens": 284,
+            "model": "google/gemini-2.5-flash-lite"
+          }
+        ],
+        [
+          "tokens",
+          "llm-call",
+          {
+            "prompt_tokens": 3128,
+            "completion_tokens": 1761,
+            "total_tokens": 6218,
+            "model": "anthropic/claude-sonnet-4.5"
+          }
+        ]
+      ],
+      "prefix": ""
+    },
+    "expected": ".latency.mean:1117.09|g\n.latency.p95:1753.85|g\n.latency.p99:1753.85|g\n.latency.count:2|c\n.tokens.prompt:12188|c\n.tokens.completion:4348|c\n.tokens.total:17865|c\n.cost.usd_micro:63320|c\n.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0090",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "tokens",
+          "op",
+          {
+            "prompt_tokens": 4301,
+            "completion_tokens": 2119,
+            "model": "claude-opus-4.5"
+          }
+        ],
+        [
+          "metric",
+          "op",
+          3.0
+        ],
+        [
+          "latency",
+          "llm-call",
+          3024.55845190918
+        ],
+        [
+          "tokens",
+          "op",
+          {
+            "prompt_tokens": 4556,
+            "completion_tokens": 1564,
+            "total_tokens": 2334,
+            "model": "claude-haiku-4.5"
+          }
+        ],
+        [
+          "tokens",
+          "op",
+          {
+            "prompt_tokens": 2388,
+            "completion_tokens": 2574,
+            "model": "a/b/claude-opus-4.5"
+          }
+        ],
+        [
+          "tokens",
+          "op",
+          {
+            "prompt_tokens": 3120,
+            "completion_tokens": 2503,
+            "model": "GPT-4O-Turbo"
+          }
+        ],
+        [
+          "metric",
+          "g\udbf1\udeb4",
+          -5.0
+        ],
+        [
+          "error",
+          "\uc619\uf37a2",
+          "TypeError",
+          ",Q"
+        ]
+      ],
+      "prefix": "orchestrator"
+    },
+    "expected": "orchestrator.latency.mean:3024.56|g\norchestrator.latency.p95:3024.56|g\norchestrator.latency.p99:3024.56|g\norchestrator.latency.count:1|c\norchestrator.tokens.prompt:14365|c\norchestrator.tokens.completion:8760|c\norchestrator.tokens.total:19339|c\norchestrator.cost.usd_micro:497516|c\norchestrator.errors.total:1|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0091",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "tokens",
+          "\ua593\u001c\u7035\u0085",
+          {
+            "prompt_tokens": 276,
+            "completion_tokens": 433,
+            "model": "gemini-2.5-pro"
+          }
+        ],
+        [
+          "tokens",
+          "db.query",
+          {
+            "prompt_tokens": 768,
+            "completion_tokens": 1524,
+            "model": "claude-opus-4.5"
+          }
+        ],
+        [
+          "latency",
+          "llm-call",
+          0.0008381051519961134
+        ],
+        [
+          "latency",
+          "op",
+          1987.2161281564754
+        ],
+        [
+          "metric",
+          "op",
+          1.0
+        ],
+        [
+          "metric",
+          "tool_x",
+          -3.0
+        ],
+        [
+          "metric",
+          "tool_x",
+          0.07671325376886658
+        ],
+        [
+          "tokens",
+          "agent.run-1",
+          {
+            "prompt_tokens": 1305,
+            "completion_tokens": 2481,
+            "model": "gpt-4o"
+          }
+        ],
+        [
+          "increment",
+          "llm-call",
+          0.5
+        ]
+      ],
+      "prefix": "app.metrics"
+    },
+    "expected": "app.metrics.latency.mean:993.61|g\napp.metrics.latency.p95:1987.22|g\napp.metrics.latency.p99:1987.22|g\napp.metrics.latency.count:2|c\napp.metrics.tokens.prompt:2349|c\napp.metrics.tokens.completion:4438|c\napp.metrics.tokens.total:6787|c\napp.metrics.cost.usd_micro:156402|c\napp.metrics.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0092",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "latency",
+          "db.query",
+          1521.8526605288191
+        ],
+        [
+          "tokens",
+          "V\udbf7\udd07",
+          {
+            "prompt_tokens": 4002,
+            "completion_tokens": 2045,
+            "total_tokens": 7576,
+            "model": "gpt-4o-mini"
+          }
+        ],
+        [
+          "error",
+          "\ud83d\ude00\u1f707\u900d\u2029",
+          "KeyError",
+          "v"
+        ],
+        [
+          "error",
+          "op",
+          "ValueError",
+          "i\uff12"
+        ],
+        [
+          "latency",
+          "tool_x",
+          0.06547940723579242
+        ],
+        [
+          "metric",
+          "tool_x",
+          1e-05
+        ],
+        [
+          "error",
+          "db.query",
+          "ConnectionError",
+          "\"\u00a0\u0007"
+        ],
+        [
+          "latency",
+          "db.query",
+          0.000980576606335533
+        ],
+        [
+          "open_latency",
+          "db.query"
+        ],
+        [
+          "metric",
+          "agent.run-1",
+          -193304.5
+        ],
+        [
+          "tokens",
+          "llm-call",
+          {
+            "prompt_tokens": 4139,
+            "completion_tokens": 397,
+            "model": "openai/gpt-4o-mini"
+          }
+        ]
+      ],
+      "prefix": "app.metrics"
+    },
+    "expected": "app.metrics.latency.mean:507.31|g\napp.metrics.latency.p95:1521.85|g\napp.metrics.latency.p99:1521.85|g\napp.metrics.latency.count:3|c\napp.metrics.tokens.prompt:8141|c\napp.metrics.tokens.completion:2442|c\napp.metrics.tokens.total:12112|c\napp.metrics.cost.usd_micro:44773|c\napp.metrics.errors.total:3|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0093",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "metric",
+          "agent.run-1",
+          0.0
+        ],
+        [
+          "tokens",
+          "agent.run-1",
+          {
+            "prompt_tokens": 4508,
+            "completion_tokens": 2797,
+            "total_tokens": 4719,
+            "model": "GPT-4O-Turbo"
+          }
+        ],
+        [
+          "metric",
+          "agent.run-1",
+          -2.566742556388668e-05
+        ],
+        [
+          "tokens",
+          "llm-call",
+          {
+            "prompt_tokens": 1830,
+            "completion_tokens": 1387,
+            "model": "claude-haiku-4.5"
+          }
+        ],
+        [
+          "metric",
+          "agent.run-1",
+          2.5e-308
+        ],
+        [
+          "latency",
+          "agent.run-1",
+          1662.1069638399515
+        ]
+      ],
+      "prefix": "orchestrator"
+    },
+    "expected": "orchestrator.latency.mean:1662.11|g\norchestrator.latency.p95:1662.11|g\norchestrator.latency.p99:1662.11|g\norchestrator.latency.count:1|c\norchestrator.tokens.prompt:6338|c\norchestrator.tokens.completion:4184|c\norchestrator.tokens.total:7936|c\norchestrator.cost.usd_micro:48005|c\norchestrator.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0094",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "latency",
+          "\u2003",
+          4885.259115725451
+        ],
+        [
+          "increment",
+          "db.query",
+          3.5
+        ],
+        [
+          "latency",
+          "op",
+          4398.803370774848
+        ],
+        [
+          "tokens",
+          "llm-call",
+          {
+            "prompt_tokens": 2630,
+            "completion_tokens": 1443,
+            "model": "gemini-2.5-pro"
+          }
+        ],
+        [
+          "error",
+          "op",
+          "KeyError",
+          "}\u9166\ucaff"
+        ],
+        [
+          "latency",
+          "llm-call",
+          1751.5791655662695
+        ],
+        [
+          "open_latency",
+          "agent.run-1"
+        ],
+        [
+          "increment",
+          "llm-call"
+        ],
+        [
+          "latency",
+          "op",
+          4917.251645165833
+        ],
+        [
+          "latency",
+          "",
+          2852.679782803775
+        ],
+        [
+          "open_latency",
+          "tool_x"
+        ],
+        [
+          "latency",
+          "tool_x",
+          3730.3495225009765
+        ]
+      ],
+      "prefix": ""
+    },
+    "expected": ".latency.mean:3755.99|g\n.latency.p95:4917.25|g\n.latency.p99:4917.25|g\n.latency.count:6|c\n.tokens.prompt:2630|c\n.tokens.completion:1443|c\n.tokens.total:4073|c\n.cost.usd_micro:10503|c\n.errors.total:1|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0095",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "open_latency",
+          "llm-call"
+        ],
+        [
+          "tokens",
+          "tool_x",
+          {
+            "prompt_tokens": 2108,
+            "completion_tokens": 2918,
+            "model": "openai/gpt-4o-mini"
+          }
+        ]
+      ],
+      "prefix": "app.metrics"
+    },
+    "expected": "app.metrics.latency.mean:0.00|g\napp.metrics.latency.p95:0.00|g\napp.metrics.latency.p99:0.00|g\napp.metrics.latency.count:1|c\napp.metrics.tokens.prompt:2108|c\napp.metrics.tokens.completion:2918|c\napp.metrics.tokens.total:5026|c\napp.metrics.cost.usd_micro:34450|c\napp.metrics.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0096",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "error",
+          "db.query",
+          "KeyError",
+          ":\u5f10\ud86e\uddc2h\ua808\ua09f\u007f"
+        ],
+        [
+          "metric",
+          "llm-call",
+          62.80749245091275
+        ],
+        [
+          "metric",
+          "X\ud83d\ude00\u2028",
+          1e-05
+        ]
+      ],
+      "prefix": "app.metrics"
+    },
+    "expected": "app.metrics.errors.total:1|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0097",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "latency",
+          "db.query",
+          4981.819621632743
+        ]
+      ],
+      "prefix": "orchestrator"
+    },
+    "expected": "orchestrator.latency.mean:4981.82|g\norchestrator.latency.p95:4981.82|g\norchestrator.latency.p99:4981.82|g\norchestrator.latency.count:1|c\norchestrator.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0098",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "error",
+          "op",
+          "ConnectionError",
+          "l\u084a\u01c5~\u60a3\ud806\udd00"
+        ],
+        [
+          "tokens",
+          "db.query",
+          {
+            "prompt_tokens": 3338,
+            "completion_tokens": 2327,
+            "model": "gpt-4o"
+          }
+        ],
+        [
+          "increment",
+          "db.query"
+        ],
+        [
+          "metric",
+          "\ud842\ude7b\udb80\udcee\ufb01\udbdd\udc2dGl",
+          -311.7921100081562
+        ],
+        [
+          "latency",
+          "db.query",
+          623.0809277356165
+        ],
+        [
+          "error",
+          "tool_x",
+          "KeyError",
+          "\u1e9e"
+        ],
+        [
+          "open_latency",
+          "llm-call"
+        ],
+        [
+          "tokens",
+          "op",
+          {
+            "prompt_tokens": 1019,
+            "completion_tokens": 677,
+            "model": "gpt-3.5-turbo-0125"
+          }
+        ],
+        [
+          "tokens",
+          "llm-call",
+          {
+            "prompt_tokens": 1513,
+            "completion_tokens": 1194,
+            "total_tokens": 2831,
+            "model": null
+          }
+        ]
+      ],
+      "prefix": "\u9d4eE_\u001b\ud83d\ude00\u2001"
+    },
+    "expected": "\u9d4eE_\u001b\ud83d\ude00\u2001.latency.mean:623.08|g\n\u9d4eE_\u001b\ud83d\ude00\u2001.latency.p95:623.08|g\n\u9d4eE_\u001b\ud83d\ude00\u2001.latency.p99:623.08|g\n\u9d4eE_\u001b\ud83d\ude00\u2001.latency.count:1|c\n\u9d4eE_\u001b\ud83d\ude00\u2001.tokens.prompt:5870|c\n\u9d4eE_\u001b\ud83d\ude00\u2001.tokens.completion:4198|c\n\u9d4eE_\u001b\ud83d\ude00\u2001.tokens.total:10192|c\n\u9d4eE_\u001b\ud83d\ude00\u2001.cost.usd_micro:33140|c\n\u9d4eE_\u001b\ud83d\ude00\u2001.errors.total:2|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0099",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "latency",
+          "llm-call",
+          1324.003546144059
+        ],
+        [
+          "tokens",
+          "llm-call",
+          {
+            "prompt_tokens": 2924,
+            "completion_tokens": 1404,
+            "total_tokens": 1,
+            "model": "google/gemini-2.5-flash-lite"
+          }
+        ],
+        [
+          "latency",
+          "op",
+          1141.3334964764715
+        ],
+        [
+          "increment",
+          "llm-call"
+        ],
+        [
+          "tokens",
+          "\ud85e\udf4b\u6a12A\u00df6",
+          {
+            "prompt_tokens": 137,
+            "completion_tokens": 17,
+            "total_tokens": 3752,
+            "model": "unknown-model"
+          }
+        ],
+        [
+          "latency",
+          "db.query",
+          1882.029785353926
+        ],
+        [
+          "open_latency",
+          "op"
+        ],
+        [
+          "increment",
+          "llm-call",
+          4.5
+        ],
+        [
+          "error",
+          "tool_x",
+          "ConnectionError",
+          "[;\udb87\udfd7\uce8e"
+        ],
+        [
+          "increment",
+          "tool_x"
+        ],
+        [
+          "tokens",
+          "",
+          {
+            "prompt_tokens": 1031,
+            "completion_tokens": 774,
+            "model": "a/b/claude-opus-4.5"
+          }
+        ]
+      ],
+      "prefix": "orchestrator"
+    },
+    "expected": "orchestrator.latency.mean:1449.12|g\norchestrator.latency.p95:1882.03|g\norchestrator.latency.p99:1882.03|g\norchestrator.latency.count:3|c\norchestrator.tokens.prompt:4092|c\norchestrator.tokens.completion:2195|c\norchestrator.tokens.total:5558|c\norchestrator.cost.usd_micro:74369|c\norchestrator.errors.total:1|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0100",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "latency",
+          "db.query",
+          2844.402876248317
+        ],
+        [
+          "error",
+          "db.query",
+          "KeyError",
+          ""
+        ],
+        [
+          "tokens",
+          "db.query",
+          {
+            "prompt_tokens": 3237,
+            "completion_tokens": 944,
+            "model": "claude-haiku-4.5"
+          }
+        ],
+        [
+          "tokens",
+          "\u0650\uf8f7\u00c5\udbf2\ude57@",
+          {
+            "prompt_tokens": 3648,
+            "completion_tokens": 1938,
+            "model": "gpt-4o"
+          }
+        ],
+        [
+          "tokens",
+          "db.query",
+          {
+            "prompt_tokens": 2126,
+            "completion_tokens": 384,
+            "model": "anthropic/claude-sonnet-4.5"
+          }
+        ]
+      ],
+      "prefix": "app.metrics"
+    },
+    "expected": "app.metrics.latency.mean:2844.40|g\napp.metrics.latency.p95:2844.40|g\napp.metrics.latency.p99:2844.40|g\napp.metrics.latency.count:1|c\napp.metrics.tokens.prompt:9011|c\napp.metrics.tokens.completion:3266|c\napp.metrics.tokens.total:12277|c\napp.metrics.cost.usd_micro:48595|c\napp.metrics.errors.total:1|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0101",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "latency",
+          "\u007fI\u1680\u289b6\u2000",
+          3410.28186370898
+        ],
+        [
+          "error",
+          "agent.run-1",
+          "TimeoutError",
+          "\u346c\u2373\u03a3\ubb47k"
+        ],
+        [
+          "tokens",
+          "db.query",
+          {
+            "prompt_tokens": 2186,
+            "completion_tokens": 2265
+          }
+        ]
+      ],
+      "prefix": "app.metrics"
+    },
+    "expected": "app.metrics.latency.mean:3410.28|g\napp.metrics.latency.p95:3410.28|g\napp.metrics.latency.p99:3410.28|g\napp.metrics.latency.count:1|c\napp.metrics.tokens.prompt:2186|c\napp.metrics.tokens.completion:2265|c\napp.metrics.tokens.total:4451|c\napp.metrics.errors.total:1|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0102",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "error",
+          "op",
+          "KeyError",
+          "\u1e9e\u2029\ue894\u7273\u270bW"
+        ],
+        [
+          "open_latency",
+          "agent.run-1"
+        ],
+        [
+          "tokens",
+          "\u66d0f\ufb01EZ\u03a3",
+          {
+            "prompt_tokens": 4597,
+            "completion_tokens": 1356,
+            "model": "claude-haiku-4.5"
+          }
+        ],
+        [
+          "increment",
+          "llm-call",
+          4.5
+        ],
+        [
+          "latency",
+          "tool_x",
+          230.53627486719853
+        ],
+        [
+          "latency",
+          "\u6014S\u026f\t",
+          3701.555022366402
+        ]
+      ],
+      "prefix": "app.metrics"
+    },
+    "expected": "app.metrics.latency.mean:1966.05|g\napp.metrics.latency.p95:3701.56|g\napp.metrics.latency.p99:3701.56|g\napp.metrics.latency.count:2|c\napp.metrics.tokens.prompt:4597|c\napp.metrics.tokens.completion:1356|c\napp.metrics.tokens.total:5953|c\napp.metrics.cost.usd_micro:11377|c\napp.metrics.errors.total:1|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0103",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [],
+      "prefix": "\u1e9e"
+    },
+    "expected": "\u1e9e.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0104",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "latency",
+          "llm-call",
+          6721.237416562821
+        ],
+        [
+          "tokens",
+          "[+\u17ce\u2006",
+          {
+            "prompt_tokens": 3842,
+            "completion_tokens": 1187
+          }
+        ],
+        [
+          "open_latency",
+          "tool_x"
+        ],
+        [
+          "tokens",
+          "op",
+          {
+            "prompt_tokens": 1350,
+            "completion_tokens": 2439,
+            "model": "gpt-3.5-turbo-0125"
+          }
+        ],
+        [
+          "metric",
+          "\ud835\udd18\u4c49",
+          -8.797744452008616e-05
+        ],
+        [
+          "error",
+          "agent.run-1",
+          "TypeError",
+          "6"
+        ]
+      ],
+      "prefix": "orchestrator"
+    },
+    "expected": "orchestrator.latency.mean:6721.24|g\norchestrator.latency.p95:6721.24|g\norchestrator.latency.p99:6721.24|g\norchestrator.latency.count:1|c\norchestrator.tokens.prompt:5192|c\norchestrator.tokens.completion:3626|c\norchestrator.tokens.total:8818|c\norchestrator.cost.usd_micro:4334|c\norchestrator.errors.total:1|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0105",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "tokens",
+          "op",
+          {
+            "prompt_tokens": 855,
+            "completion_tokens": 2630,
+            "model": "gpt-4o"
+          }
+        ],
+        [
+          "tokens",
+          "llm-call",
+          {
+            "prompt_tokens": 4233,
+            "completion_tokens": 228,
+            "model": "claude-haiku-4.5"
+          }
+        ],
+        [
+          "latency",
+          "\u200aw\uc23f\ud861\ude0e\r\udbef\udc16",
+          3282.6418347684057
+        ],
+        [
+          "tokens",
+          "\u9df00[",
+          {
+            "prompt_tokens": 520,
+            "completion_tokens": 437,
+            "model": "anthropic/claude-sonnet-4.5"
+          }
+        ]
+      ],
+      "prefix": "orchestrator"
+    },
+    "expected": "orchestrator.latency.mean:3282.64|g\norchestrator.latency.p95:3282.64|g\norchestrator.latency.p99:3282.64|g\norchestrator.latency.count:1|c\norchestrator.tokens.prompt:5608|c\norchestrator.tokens.completion:3295|c\norchestrator.tokens.total:8903|c\norchestrator.cost.usd_micro:41926|c\norchestrator.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0106",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "latency",
+          "",
+          1667.8101740985985
+        ],
+        [
+          "latency",
+          "db.query",
+          4085.845192542567
+        ],
+        [
+          "latency",
+          "agent.run-1",
+          3391.773491897863
+        ],
+        [
+          "error",
+          "db.query",
+          "TimeoutError",
+          ""
+        ],
+        [
+          "metric",
+          "",
+          -1.0
+        ],
+        [
+          "tokens",
+          "agent.run-1",
+          {
+            "prompt_tokens": 1046,
+            "completion_tokens": 36,
+            "model": "gpt-4o"
+          }
+        ],
+        [
+          "increment",
+          "\ue000",
+          1.5
+        ]
+      ],
+      "prefix": "7Y3D"
+    },
+    "expected": "7Y3D.latency.mean:3048.48|g\n7Y3D.latency.p95:4085.85|g\n7Y3D.latency.p99:4085.85|g\n7Y3D.latency.count:3|c\n7Y3D.tokens.prompt:1046|c\n7Y3D.tokens.completion:36|c\n7Y3D.tokens.total:1082|c\n7Y3D.cost.usd_micro:2975|c\n7Y3D.errors.total:1|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0107",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "error",
+          "n",
+          "TypeError",
+          "\u001e\u2006g"
+        ],
+        [
+          "tokens",
+          "tool_x",
+          {
+            "prompt_tokens": 1292,
+            "completion_tokens": 70,
+            "model": "gpt-4o-mini"
+          }
+        ],
+        [
+          "tokens",
+          "Z",
+          {
+            "prompt_tokens": 608,
+            "completion_tokens": 2707,
+            "model": "gpt-4o-mini"
+          }
+        ],
+        [
+          "latency",
+          "",
+          4905.353519163658
+        ],
+        [
+          "latency",
+          "db.query",
+          9380.523763184412
+        ],
+        [
+          "open_latency",
+          "\u9d79a\u55c1"
+        ],
+        [
+          "tokens",
+          "llm-call",
+          {
+            "prompt_tokens": 3759,
+            "completion_tokens": 2752,
+            "model": "gpt-3.5-turbo-0125"
+          }
+        ],
+        [
+          "metric",
+          "\ue2d1",
+          -696.3367585540636
+        ],
+        [
+          "latency",
+          "\u0149DOZ6",
+          40.877956512591304
+        ],
+        [
+          "error",
+          "db.query",
+          "TypeError",
+          "\f`\u1109\ufb01uw\""
+        ],
+        [
+          "metric",
+          "op",
+          0.0838753749551534
+        ],
+        [
+          "error",
+          "\u4e2d",
+          "TypeError",
+          ""
+        ]
+      ],
+      "prefix": ""
+    },
+    "expected": ".latency.mean:4775.59|g\n.latency.p95:9380.52|g\n.latency.p99:9380.52|g\n.latency.count:3|c\n.tokens.prompt:5659|c\n.tokens.completion:5529|c\n.tokens.total:11188|c\n.cost.usd_micro:38528|c\n.errors.total:3|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0108",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "tokens",
+          "agent.run-1",
+          {
+            "prompt_tokens": 1148,
+            "completion_tokens": 2269,
+            "model": "anthropic/claude-sonnet-4.5"
+          }
+        ],
+        [
+          "metric",
+          "M",
+          15056.6875
+        ],
+        [
+          "latency",
+          "\ud80d\udc4d\udbd6\udd8c\ud87a\udc80o",
+          52414.53341598488
+        ],
+        [
+          "latency",
+          "llm-call",
+          1006.0930324043449
+        ],
+        [
+          "latency",
+          "db.query",
+          4122.258595558081
+        ],
+        [
+          "open_latency",
+          "tool_x"
+        ]
+      ],
+      "prefix": "app.metrics"
+    },
+    "expected": "app.metrics.latency.mean:19180.96|g\napp.metrics.latency.p95:52414.53|g\napp.metrics.latency.p99:52414.53|g\napp.metrics.latency.count:3|c\napp.metrics.tokens.prompt:1148|c\napp.metrics.tokens.completion:2269|c\napp.metrics.tokens.total:3417|c\napp.metrics.cost.usd_micro:37479|c\napp.metrics.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0109",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "metric",
+          "op",
+          -3.0
+        ],
+        [
+          "tokens",
+          "db.query",
+          {
+            "prompt_tokens": 2463,
+            "completion_tokens": 1999,
+            "total_tokens": 7256,
+            "model": "google/gemini-2.5-flash-lite"
+          }
+        ],
+        [
+          "error",
+          "\u562f\u323b",
+          "RuntimeError",
+          "\udbfc\udc7c{JeA"
+        ],
+        [
+          "latency",
+          "llm-call",
+          104.8346262350286
+        ],
+        [
+          "tokens",
+          "\uf2b7\udbfb\udd15",
+          {
+            "prompt_tokens": 4709,
+            "completion_tokens": 1461,
+            "model": null
+          }
+        ],
+        [
+          "error",
+          "\r\u1e9e\u205f\u8d29\uac50\u2003",
+          "ValueError",
+          "\u0085\n\u4fc9&"
+        ],
+        [
+          "tokens",
+          "op",
+          {
+            "prompt_tokens": 3615,
+            "completion_tokens": 2407
+          }
+        ]
+      ],
+      "prefix": "\u872b\ud86c\ude9a\u1851\uffffno"
+    },
+    "expected": "\u872b\ud86c\ude9a\u1851\uffffno.latency.mean:104.83|g\n\u872b\ud86c\ude9a\u1851\uffffno.latency.p95:104.83|g\n\u872b\ud86c\ude9a\u1851\uffffno.latency.p99:104.83|g\n\u872b\ud86c\ude9a\u1851\uffffno.latency.count:1|c\n\u872b\ud86c\ude9a\u1851\uffffno.tokens.prompt:10787|c\n\u872b\ud86c\ude9a\u1851\uffffno.tokens.completion:5867|c\n\u872b\ud86c\ude9a\u1851\uffffno.tokens.total:19448|c\n\u872b\ud86c\ude9a\u1851\uffffno.cost.usd_micro:1046|c\n\u872b\ud86c\ude9a\u1851\uffffno.errors.total:2|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0110",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "tokens",
+          "agent.run-1",
+          {
+            "prompt_tokens": 1590,
+            "completion_tokens": 601,
+            "model": "gpt-4o-mini"
+          }
+        ],
+        [
+          "metric",
+          "\ud835\udd18\u0600k\u00008",
+          2.0
+        ]
+      ],
+      "prefix": "orchestrator"
+    },
+    "expected": "orchestrator.tokens.prompt:1590|c\norchestrator.tokens.completion:601|c\norchestrator.tokens.total:2191|c\norchestrator.cost.usd_micro:9985|c\norchestrator.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0111",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "open_latency",
+          "db.query"
+        ],
+        [
+          "tokens",
+          "db.query",
+          {
+            "prompt_tokens": 3458,
+            "completion_tokens": 1247,
+            "model": "google/gemini-2.5-flash-lite"
+          }
+        ],
+        [
+          "error",
+          "\ua04f\udbff\udfffX\udbd2\udffd%",
+          "ConnectionError",
+          "\u2005\u0085\udb97\ude8aqK"
+        ],
+        [
+          "increment",
+          "\u001c\u71c1\ud877\udd68\udbff\udfff"
+        ],
+        [
+          "increment",
+          "llm-call"
+        ],
+        [
+          "tokens",
+          "db.query",
+          {
+            "prompt_tokens": 2395,
+            "completion_tokens": 32
+          }
+        ],
+        [
+          "tokens",
+          ",\ud877\udf3auE",
+          {
+            "prompt_tokens": 201,
+            "completion_tokens": 683,
+            "total_tokens": 7676,
+            "model": "claude-haiku-4.5"
+          }
+        ],
+        [
+          "error",
+          "\uae17]\u2007\ue566\ud875\ude51'",
+          "RuntimeError",
+          "\u001cB\udbe7\udd65}\u000b"
+        ],
+        [
+          "increment",
+          "db.query"
+        ],
+        [
+          "open_latency",
+          "agent.run-1"
+        ],
+        [
+          "increment",
+          "agent.run-1",
+          1.5
+        ],
+        [
+          "latency",
+          "\u797f\ud85b\udcdf$\u4e2d",
+          0.0068549386954905814
+        ]
+      ],
+      "prefix": "app.metrics"
+    },
+    "expected": "app.metrics.latency.mean:0.01|g\napp.metrics.latency.p95:0.01|g\napp.metrics.latency.p99:0.01|g\napp.metrics.latency.count:1|c\napp.metrics.tokens.prompt:6054|c\napp.metrics.tokens.completion:1962|c\napp.metrics.tokens.total:14808|c\napp.metrics.cost.usd_micro:4461|c\napp.metrics.errors.total:2|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0112",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "metric",
+          "op",
+          50964082.73591655
+        ]
+      ],
+      "prefix": "app.metrics"
+    },
+    "expected": "app.metrics.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0113",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "latency",
+          "llm-call",
+          111.19407998750441
+        ],
+        [
+          "tokens",
+          "\\\udbb8\uddde\u2008\uceb4",
+          {
+            "prompt_tokens": 1319,
+            "completion_tokens": 741,
+            "total_tokens": 3227,
+            "model": "google/gemini-2.5-flash-lite"
+          }
+        ]
+      ],
+      "prefix": "\u2008"
+    },
+    "expected": "\u2008.latency.mean:111.19|g\n\u2008.latency.p95:111.19|g\n\u2008.latency.p99:111.19|g\n\u2008.latency.count:1|c\n\u2008.tokens.prompt:1319|c\n\u2008.tokens.completion:741|c\n\u2008.tokens.total:3227|c\n\u2008.cost.usd_micro:428|c\n\u2008.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0114",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "latency",
+          "llm-call",
+          1.7137394909884196
+        ]
+      ],
+      "prefix": "orchestrator"
+    },
+    "expected": "orchestrator.latency.mean:1.71|g\norchestrator.latency.p95:1.71|g\norchestrator.latency.p99:1.71|g\norchestrator.latency.count:1|c\norchestrator.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0115",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "latency",
+          "op",
+          4379.522822411865
+        ],
+        [
+          "latency",
+          "db.query",
+          2609.7274385912374
+        ],
+        [
+          "latency",
+          "",
+          0.00011201799023026071
+        ],
+        [
+          "tokens",
+          "\u0007\ud85d\udffa:\u98d2\ud811\udd55@",
+          {
+            "prompt_tokens": 2577,
+            "completion_tokens": 2222,
+            "model": "gpt-4o-mini"
+          }
+        ],
+        [
+          "tokens",
+          "db.query",
+          {
+            "prompt_tokens": 927,
+            "completion_tokens": 2399,
+            "model": "gpt-3.5-turbo-0125"
+          }
+        ],
+        [
+          "tokens",
+          "op",
+          {
+            "prompt_tokens": 3253,
+            "completion_tokens": 2595,
+            "total_tokens": 2285,
+            "model": "gemini-2.5-pro"
+          }
+        ]
+      ],
+      "prefix": "orchestrator"
+    },
+    "expected": "orchestrator.latency.mean:2329.75|g\norchestrator.latency.p95:4379.52|g\norchestrator.latency.p99:4379.52|g\norchestrator.latency.count:3|c\norchestrator.tokens.prompt:6757|c\norchestrator.tokens.completion:7216|c\norchestrator.tokens.total:10410|c\norchestrator.cost.usd_micro:49766|c\norchestrator.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0116",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "tokens",
+          "JA\n)\u8d0b",
+          {
+            "prompt_tokens": 4196,
+            "completion_tokens": 1230,
+            "model": "claude-opus-4.5"
+          }
+        ],
+        [
+          "latency",
+          "4g\u16801",
+          3016.0835127050923
+        ],
+        [
+          "latency",
+          "agent.run-1",
+          4200.899904410523
+        ],
+        [
+          "tokens",
+          "tool_x",
+          {
+            "prompt_tokens": 3002,
+            "completion_tokens": 2863,
+            "model": "claude-haiku-4.5"
+          }
+        ],
+        [
+          "metric",
+          "tool_x",
+          -5.0
+        ],
+        [
+          "latency",
+          "",
+          0.6203746986560158
+        ],
+        [
+          "metric",
+          "op",
+          435.40552725806947
+        ],
+        [
+          "metric",
+          "\u01c50\ud835\udd18>(",
+          -161.48103489292237
+        ],
+        [
+          "tokens",
+          "llm-call",
+          {
+            "prompt_tokens": 2033,
+            "completion_tokens": 2696,
+            "model": ""
+          }
+        ],
+        [
+          "latency",
+          "\u00df}\uc968s\ue7ca",
+          23.459762143779763
+        ],
+        [
+          "open_latency",
+          "tool_x"
+        ]
+      ],
+      "prefix": "\u205f\udbfd\uddb1\uef0a\u0df2\u6d87"
+    },
+    "expected": "\u205f\udbfd\uddb1\uef0a\u0df2\u6d87.latency.mean:1810.27|g\n\u205f\udbfd\uddb1\uef0a\u0df2\u6d87.latency.p95:4200.90|g\n\u205f\udbfd\uddb1\uef0a\u0df2\u6d87.latency.p99:4200.90|g\n\u205f\udbfd\uddb1\uef0a\u0df2\u6d87.latency.count:4|c\n\u205f\udbfd\uddb1\uef0a\u0df2\u6d87.tokens.prompt:9231|c\n\u205f\udbfd\uddb1\uef0a\u0df2\u6d87.tokens.completion:6789|c\n\u205f\udbfd\uddb1\uef0a\u0df2\u6d87.tokens.total:16020|c\n\u205f\udbfd\uddb1\uef0a\u0df2\u6d87.cost.usd_micro:172507|c\n\u205f\udbfd\uddb1\uef0a\u0df2\u6d87.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0117",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "latency",
+          "\rF\ud822\uddcf",
+          4140.182855837689
+        ],
+        [
+          "tokens",
+          "op",
+          {
+            "prompt_tokens": 680,
+            "completion_tokens": 1962
+          }
+        ]
+      ],
+      "prefix": "|\u7a4eH6"
+    },
+    "expected": "|\u7a4eH6.latency.mean:4140.18|g\n|\u7a4eH6.latency.p95:4140.18|g\n|\u7a4eH6.latency.p99:4140.18|g\n|\u7a4eH6.latency.count:1|c\n|\u7a4eH6.tokens.prompt:680|c\n|\u7a4eH6.tokens.completion:1962|c\n|\u7a4eH6.tokens.total:2642|c\n|\u7a4eH6.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0118",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "tokens",
+          "\f",
+          {
+            "prompt_tokens": 569,
+            "completion_tokens": 2629,
+            "model": "unknown-model"
+          }
+        ],
+        [
+          "latency",
+          "tool_x",
+          2739.362343016105
+        ],
+        [
+          "error",
+          "",
+          "ValueError",
+          "\uc4f9\uebb4\u503bY\u001e\rC*"
+        ]
+      ],
+      "prefix": "orchestrator"
+    },
+    "expected": "orchestrator.latency.mean:2739.36|g\norchestrator.latency.p95:2739.36|g\norchestrator.latency.p99:2739.36|g\norchestrator.latency.count:1|c\norchestrator.tokens.prompt:569|c\norchestrator.tokens.completion:2629|c\norchestrator.tokens.total:3198|c\norchestrator.errors.total:1|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0119",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "tokens",
+          "op",
+          {
+            "prompt_tokens": 2640,
+            "completion_tokens": 314,
+            "model": "gpt-3.5-turbo-0125"
+          }
+        ],
+        [
+          "tokens",
+          "\ud86d\udff9",
+          {
+            "prompt_tokens": 3917,
+            "completion_tokens": 1893,
+            "model": "gpt-3.5-turbo-0125"
+          }
+        ],
+        [
+          "metric",
+          "tool_x",
+          3.2828522498932194e-05
+        ],
+        [
+          "latency",
+          "tool_x",
+          3564.3801678491154
+        ],
+        [
+          "tokens",
+          "llm-call",
+          {
+            "prompt_tokens": 2292,
+            "completion_tokens": 188,
+            "model": null
+          }
+        ],
+        [
+          "latency",
+          "llm-call",
+          2691.3636778629825
+        ],
+        [
+          "latency",
+          "",
+          836.9014350234521
+        ],
+        [
+          "tokens",
+          "db.query",
+          {
+            "prompt_tokens": 1928,
+            "completion_tokens": 414
+          }
+        ],
+        [
+          "latency",
+          "op",
+          3840.274089135958
+        ]
+      ],
+      "prefix": "orchestrator"
+    },
+    "expected": "orchestrator.latency.mean:2733.23|g\norchestrator.latency.p95:3840.27|g\norchestrator.latency.p99:3840.27|g\norchestrator.latency.count:4|c\norchestrator.tokens.prompt:10777|c\norchestrator.tokens.completion:2809|c\norchestrator.tokens.total:13586|c\norchestrator.cost.usd_micro:6589|c\norchestrator.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0120",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "tokens",
+          "agent.run-1",
+          {
+            "prompt_tokens": 2802,
+            "completion_tokens": 1821,
+            "model": "gemini-2.5-pro"
+          }
+        ],
+        [
+          "error",
+          "agent.run-1",
+          "TypeError",
+          "\u205f\u200b<p&"
+        ]
+      ],
+      "prefix": "app.metrics"
+    },
+    "expected": "app.metrics.tokens.prompt:2802|c\napp.metrics.tokens.completion:1821|c\napp.metrics.tokens.total:4623|c\napp.metrics.cost.usd_micro:12608|c\napp.metrics.errors.total:1|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0121",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "increment",
+          "m\ufb01\u0149\u202f\n"
+        ],
+        [
+          "metric",
+          "op",
+          97.670166015625
+        ]
+      ],
+      "prefix": "orchestrator"
+    },
+    "expected": "orchestrator.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0122",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "tokens",
+          "db.query",
+          {
+            "prompt_tokens": 3945,
+            "completion_tokens": 2208,
+            "model": "unknown-model"
+          }
+        ],
+        [
+          "increment",
+          "agent.run-1"
+        ],
+        [
+          "latency",
+          "\u6170X\u3000(\ua6eb",
+          3970.2905426933603
+        ]
+      ],
+      "prefix": "app.metrics"
+    },
+    "expected": "app.metrics.latency.mean:3970.29|g\napp.metrics.latency.p95:3970.29|g\napp.metrics.latency.p99:3970.29|g\napp.metrics.latency.count:1|c\napp.metrics.tokens.prompt:3945|c\napp.metrics.tokens.completion:2208|c\napp.metrics.tokens.total:6153|c\napp.metrics.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0123",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "metric",
+          "\u5ebe\udbb1\uded4K2",
+          879.3996233039895
+        ],
+        [
+          "latency",
+          "agent.run-1",
+          2306.17709505407
+        ],
+        [
+          "latency",
+          "llm-call",
+          3751.922570420628
+        ],
+        [
+          "increment",
+          ",\ub3a0)\u2029J"
+        ],
+        [
+          "tokens",
+          "agent.run-1",
+          {
+            "prompt_tokens": 422,
+            "completion_tokens": 665,
+            "model": "anthropic/claude-sonnet-4.5"
+          }
+        ],
+        [
+          "increment",
+          "tool_x",
+          4.0
+        ],
+        [
+          "metric",
+          "tool_x",
+          -113.32486006464455
+        ],
+        [
+          "latency",
+          "op",
+          544.7598511607821
+        ],
+        [
+          "increment",
+          "agent.run-1"
+        ],
+        [
+          "error",
+          "db.query",
+          "ConnectionError",
+          "\udbc0\udefd"
+        ]
+      ],
+      "prefix": "orchestrator"
+    },
+    "expected": "orchestrator.latency.mean:2200.95|g\norchestrator.latency.p95:3751.92|g\norchestrator.latency.p99:3751.92|g\norchestrator.latency.count:3|c\norchestrator.tokens.prompt:422|c\norchestrator.tokens.completion:665|c\norchestrator.tokens.total:1087|c\norchestrator.cost.usd_micro:11241|c\norchestrator.errors.total:1|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0124",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [],
+      "prefix": "k\udbb5\uddb0\u001b\udbd7\uddcbl"
+    },
+    "expected": "k\udbb5\uddb0\u001b\udbd7\uddcbl.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0125",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "latency",
+          "e\ufb01D\udbc2\ude36\u00ad?",
+          2762.2674532219858
+        ],
+        [
+          "open_latency",
+          "db.query"
+        ],
+        [
+          "increment",
+          "agent.run-1"
+        ],
+        [
+          "metric",
+          "z6\u6bd0\ud84a\udfc2\udbd6\udfb0",
+          -2.104324239554445e-14
+        ],
+        [
+          "latency",
+          "\udbd2\udd3e\udba0\udcf7\u7267\u205f\u2029",
+          3678.0143347910425
+        ],
+        [
+          "open_latency",
+          "agent.run-1"
+        ],
+        [
+          "tokens",
+          "tool_x",
+          {
+            "prompt_tokens": 3269,
+            "completion_tokens": 134,
+            "model": "openai/gpt-4o-mini"
+          }
+        ],
+        [
+          "error",
+          "tool_x",
+          "KeyError",
+          "\ud87e\udd16"
+        ],
+        [
+          "latency",
+          "llm-call",
+          2213.145113347901
+        ],
+        [
+          "tokens",
+          "tool_x",
+          {
+            "prompt_tokens": 331,
+            "completion_tokens": 309,
+            "model": "gpt-3.5-turbo-0125"
+          }
+        ],
+        [
+          "open_latency",
+          "llm-call"
+        ],
+        [
+          "latency",
+          "llm-call",
+          410.29301189341004
+        ]
+      ],
+      "prefix": "\ud80c\udc2d\u205f)"
+    },
+    "expected": "\ud80c\udc2d\u205f).latency.mean:2265.93|g\n\ud80c\udc2d\u205f).latency.p95:3678.01|g\n\ud80c\udc2d\u205f).latency.p99:3678.01|g\n\ud80c\udc2d\u205f).latency.count:4|c\n\ud80c\udc2d\u205f).tokens.prompt:3600|c\n\ud80c\udc2d\u205f).tokens.completion:443|c\n\ud80c\udc2d\u205f).tokens.total:4043|c\n\ud80c\udc2d\u205f).cost.usd_micro:10141|c\n\ud80c\udc2d\u205f).errors.total:1|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0126",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "error",
+          "Z\u391f\u5658\u95d9A",
+          "TimeoutError",
+          ""
+        ],
+        [
+          "metric",
+          "op",
+          173.5380859375
+        ],
+        [
+          "metric",
+          "=",
+          41.7419249969696
+        ],
+        [
+          "tokens",
+          "agent.run-1",
+          {
+            "prompt_tokens": 206,
+            "completion_tokens": 863,
+            "model": "GPT-4O-Turbo"
+          }
+        ],
+        [
+          "error",
+          "\\6\u06bd\ud82f\udc82\u2000\u1d04",
+          "RuntimeError",
+          ":"
+        ],
+        [
+          "latency",
+          "llm-call",
+          1088.8628573985409
+        ],
+        [
+          "increment",
+          "\u0085\udbf5\uddc6w\ud805\udf20\ud81c\udd75!"
+        ],
+        [
+          "metric",
+          "db.query",
+          0.009909830001164336
+        ]
+      ],
+      "prefix": ";\udbff\udfff"
+    },
+    "expected": ";\udbff\udfff.latency.mean:1088.86|g\n;\udbff\udfff.latency.p95:1088.86|g\n;\udbff\udfff.latency.p99:1088.86|g\n;\udbff\udfff.latency.count:1|c\n;\udbff\udfff.tokens.prompt:206|c\n;\udbff\udfff.tokens.completion:863|c\n;\udbff\udfff.tokens.total:1069|c\n;\udbff\udfff.cost.usd_micro:9145|c\n;\udbff\udfff.errors.total:2|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0127",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "error",
+          "=",
+          "KeyError",
+          "\ud83c\udccd\u81d9\u00e9\ud878\ude39\u5d1d\ud03d\udb8f\udfb4"
+        ],
+        [
+          "latency",
+          "tool_x",
+          1808.1459159388357
+        ],
+        [
+          "error",
+          "db.query",
+          "TimeoutError",
+          "Dz]Z"
+        ],
+        [
+          "tokens",
+          "op",
+          {
+            "prompt_tokens": 3733,
+            "completion_tokens": 2671,
+            "total_tokens": 4757,
+            "model": "gpt-4o-mini"
+          }
+        ],
+        [
+          "error",
+          "\u9d9c\ua29d\ud850\uddd5QB\ud881\ude66",
+          "ValueError",
+          "\u45a9\u6d57[\u007f\u0007"
+        ],
+        [
+          "increment",
+          "agent.run-1",
+          4.5
+        ],
+        [
+          "metric",
+          "agent.run-1",
+          -67660352432046.84
+        ],
+        [
+          "tokens",
+          "tool_x",
+          {
+            "prompt_tokens": 2800,
+            "completion_tokens": 818,
+            "model": "claude-opus-4.5"
+          }
+        ],
+        [
+          "latency",
+          "agent.run-1",
+          1105.1790062030032
+        ],
+        [
+          "latency",
+          "llm-call",
+          1895.145882883577
+        ]
+      ],
+      "prefix": "app.metrics"
+    },
+    "expected": "app.metrics.latency.mean:1602.82|g\napp.metrics.latency.p95:1895.15|g\napp.metrics.latency.p99:1895.15|g\napp.metrics.latency.count:3|c\napp.metrics.tokens.prompt:6533|c\napp.metrics.tokens.completion:3489|c\napp.metrics.tokens.total:8375|c\napp.metrics.cost.usd_micro:139393|c\napp.metrics.errors.total:3|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0128",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "metric",
+          "llm-call",
+          -2.0
+        ]
+      ],
+      "prefix": "app.metrics"
+    },
+    "expected": "app.metrics.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0129",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "latency",
+          "agent.run-1",
+          0.0049239316430525395
+        ],
+        [
+          "metric",
+          "llm-call",
+          -5.0
+        ],
+        [
+          "tokens",
+          "\u001c\ud887\udfc0[z\uc4d5",
+          {
+            "prompt_tokens": 594,
+            "completion_tokens": 1550,
+            "model": "claude-haiku-4.5"
+          }
+        ],
+        [
+          "error",
+          "tool_x",
+          "ConnectionError",
+          "\ud859\uddf9"
+        ],
+        [
+          "tokens",
+          "\u3000c\u001dK\u2002d",
+          {
+            "prompt_tokens": 879,
+            "completion_tokens": 624
+          }
+        ]
+      ],
+      "prefix": "orchestrator"
+    },
+    "expected": "orchestrator.latency.mean:0.00|g\norchestrator.latency.p95:0.00|g\norchestrator.latency.p99:0.00|g\norchestrator.latency.count:1|c\norchestrator.tokens.prompt:1473|c\norchestrator.tokens.completion:2174|c\norchestrator.tokens.total:3647|c\norchestrator.cost.usd_micro:8344|c\norchestrator.errors.total:1|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0130",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "latency",
+          "\u986e\u1680*\ud6cb\ucb7d",
+          0.00010021324049343472
+        ],
+        [
+          "tokens",
+          "\u4478QQF{",
+          {
+            "prompt_tokens": 4491,
+            "completion_tokens": 1002,
+            "model": "gemini-2.5-pro"
+          }
+        ],
+        [
+          "increment",
+          "llm-call"
+        ],
+        [
+          "error",
+          "\ud865\udc33\u0149",
+          "TimeoutError",
+          ""
+        ],
+        [
+          "latency",
+          "tool_x",
+          3437.092886897497
+        ],
+        [
+          "metric",
+          "op",
+          0.0
+        ],
+        [
+          "latency",
+          "\u17f7\ud86b\udd42",
+          2385.316106951844
+        ],
+        [
+          "increment",
+          "\u205f",
+          3.0
+        ],
+        [
+          "open_latency",
+          "op"
+        ]
+      ],
+      "prefix": "Y\ud5b7tt\u202f2"
+    },
+    "expected": "Y\ud5b7tt\u202f2.latency.mean:1940.80|g\nY\ud5b7tt\u202f2.latency.p95:3437.09|g\nY\ud5b7tt\u202f2.latency.p99:3437.09|g\nY\ud5b7tt\u202f2.latency.count:3|c\nY\ud5b7tt\u202f2.tokens.prompt:4491|c\nY\ud5b7tt\u202f2.tokens.completion:1002|c\nY\ud5b7tt\u202f2.tokens.total:5493|c\nY\ud5b7tt\u202f2.cost.usd_micro:10624|c\nY\ud5b7tt\u202f2.errors.total:1|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0131",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "latency",
+          "W\ue000\ubacc{\\",
+          4624.101869937289
+        ],
+        [
+          "tokens",
+          "agent.run-1",
+          {
+            "prompt_tokens": 771,
+            "completion_tokens": 2630,
+            "total_tokens": 6167,
+            "model": null
+          }
+        ],
+        [
+          "latency",
+          "agent.run-1",
+          1504.1887543700889
+        ],
+        [
+          "tokens",
+          "db.query",
+          {
+            "prompt_tokens": 1956,
+            "completion_tokens": 1205,
+            "model": ""
+          }
+        ],
+        [
+          "error",
+          "ZE\u001fN\ufb01\udb40\udd6d",
+          "ConnectionError",
+          "[\ud864\udfddB\ud801\udc00"
+        ],
+        [
+          "tokens",
+          "tool_x",
+          {
+            "prompt_tokens": 1046,
+            "completion_tokens": 1773,
+            "total_tokens": 2755,
+            "model": "claude-haiku-4.5"
+          }
+        ]
+      ],
+      "prefix": ""
+    },
+    "expected": ".latency.mean:3064.15|g\n.latency.p95:4624.10|g\n.latency.p99:4624.10|g\n.latency.count:2|c\n.tokens.prompt:3773|c\n.tokens.completion:5608|c\n.tokens.total:12083|c\n.cost.usd_micro:9911|c\n.errors.total:1|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0132",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "latency",
+          "db.query",
+          3721.2491866439377
+        ],
+        [
+          "tokens",
+          "agent.run-1",
+          {
+            "prompt_tokens": 496,
+            "completion_tokens": 2102,
+            "model": "gpt-3.5-turbo-0125"
+          }
+        ],
+        [
+          "tokens",
+          "agent.run-1",
+          {
+            "prompt_tokens": 4814,
+            "completion_tokens": 2614,
+            "total_tokens": 454
+          }
+        ],
+        [
+          "tokens",
+          "agent.run-1",
+          {
+            "prompt_tokens": 1839,
+            "completion_tokens": 2757,
+            "total_tokens": 7847,
+            "model": "google/gemini-2.5-flash-lite"
+          }
+        ],
+        [
+          "metric",
+          "op",
+          173.68416140156614
+        ],
+        [
+          "tokens",
+          "tool_x",
+          {
+            "prompt_tokens": 2834,
+            "completion_tokens": 2971,
+            "total_tokens": 7806,
+            "model": "openai/gpt-4o-mini"
+          }
+        ],
+        [
+          "tokens",
+          "llm-call",
+          {
+            "prompt_tokens": 4419,
+            "completion_tokens": 1833,
+            "model": "GPT-4O-Turbo"
+          }
+        ]
+      ],
+      "prefix": "app.metrics"
+    },
+    "expected": "app.metrics.latency.mean:3721.25|g\napp.metrics.latency.p95:3721.25|g\napp.metrics.latency.p99:3721.25|g\napp.metrics.latency.count:1|c\napp.metrics.tokens.prompt:14402|c\napp.metrics.tokens.completion:12277|c\napp.metrics.tokens.total:24957|c\napp.metrics.cost.usd_micro:70860|c\napp.metrics.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0133",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "latency",
+          "\u0626\ud168\uf1a0(\uf353",
+          4011.999999548306
+        ],
+        [
+          "error",
+          "L\ud801\udc00",
+          "TypeError",
+          "\udbf0\ude75"
+        ],
+        [
+          "error",
+          "llm-call",
+          "ConnectionError",
+          "\uab70\ub379o\u3223[\ud83d\ude00B"
+        ],
+        [
+          "increment",
+          "llm-call"
+        ],
+        [
+          "tokens",
+          "x\u151f",
+          {
+            "prompt_tokens": 1468,
+            "completion_tokens": 2085,
+            "model": "GPT-4O-Turbo"
+          }
+        ],
+        [
+          "metric",
+          "op",
+          35249.1875
+        ],
+        [
+          "metric",
+          "\u2000z",
+          1.0
+        ],
+        [
+          "error",
+          "llm-call",
+          "KeyError",
+          "\tv\udbff\udfff\"\udba7\udfa4\u1783\u200aw"
+        ],
+        [
+          "tokens",
+          "\u001bd\udbf7\udc5f",
+          {
+            "prompt_tokens": 324,
+            "completion_tokens": 1449,
+            "model": ""
+          }
+        ],
+        [
+          "error",
+          "",
+          "ValueError",
+          "-\u21f6D\ud801\udc00:"
+        ]
+      ],
+      "prefix": "orchestrator"
+    },
+    "expected": "orchestrator.latency.mean:4012.00|g\norchestrator.latency.p95:4012.00|g\norchestrator.latency.p99:4012.00|g\norchestrator.latency.count:1|c\norchestrator.tokens.prompt:1792|c\norchestrator.tokens.completion:3534|c\norchestrator.tokens.total:5326|c\norchestrator.cost.usd_micro:24520|c\norchestrator.errors.total:4|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0134",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "tokens",
+          "llm-call",
+          {
+            "prompt_tokens": 1980,
+            "completion_tokens": 588,
+            "model": "a/b/claude-opus-4.5"
+          }
+        ],
+        [
+          "latency",
+          "agent.run-1",
+          195.36060133542088
+        ],
+        [
+          "tokens",
+          "tool_x",
+          {
+            "prompt_tokens": 3356,
+            "completion_tokens": 1544
+          }
+        ],
+        [
+          "latency",
+          "op",
+          0.0009728452685848542
+        ],
+        [
+          "latency",
+          "op",
+          0.0008040105771615239
+        ],
+        [
+          "latency",
+          "db.query",
+          2147.8764188078935
+        ],
+        [
+          "metric",
+          "tool_x",
+          0.0
+        ],
+        [
+          "latency",
+          ";\u41a2K\u4e2d",
+          1496.219876885897
+        ],
+        [
+          "error",
+          "op",
+          "ConnectionError",
+          "\u205f;Z"
+        ],
+        [
+          "increment",
+          "db.query",
+          2.0
+        ]
+      ],
+      "prefix": "orchestrator"
+    },
+    "expected": "orchestrator.latency.mean:767.89|g\norchestrator.latency.p95:2147.88|g\norchestrator.latency.p99:2147.88|g\norchestrator.latency.count:5|c\norchestrator.tokens.prompt:5336|c\norchestrator.tokens.completion:2132|c\norchestrator.tokens.total:7468|c\norchestrator.cost.usd_micro:73800|c\norchestrator.errors.total:1|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0135",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "latency",
+          "tool_x",
+          2717.1800394020984
+        ],
+        [
+          "latency",
+          "llm-call",
+          169.08340969111592
+        ],
+        [
+          "error",
+          "op",
+          "TypeError",
+          "\u2006\uf2a5p"
+        ],
+        [
+          "increment",
+          "tool_x"
+        ],
+        [
+          "increment",
+          "db.query",
+          4.5
+        ],
+        [
+          "latency",
+          "tool_x",
+          4710.514660000387
+        ]
+      ],
+      "prefix": "app.metrics"
+    },
+    "expected": "app.metrics.latency.mean:2532.26|g\napp.metrics.latency.p95:4710.51|g\napp.metrics.latency.p99:4710.51|g\napp.metrics.latency.count:3|c\napp.metrics.errors.total:1|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0136",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "tokens",
+          "agent.run-1",
+          {
+            "prompt_tokens": 1349,
+            "completion_tokens": 968
+          }
+        ]
+      ],
+      "prefix": "orchestrator"
+    },
+    "expected": "orchestrator.tokens.prompt:1349|c\norchestrator.tokens.completion:968|c\norchestrator.tokens.total:2317|c\norchestrator.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0137",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "error",
+          "\u695c\udbae\udca7\u6c69\ue000;",
+          "ValueError",
+          "N\\U\f\n\u5640"
+        ]
+      ],
+      "prefix": "app.metrics"
+    },
+    "expected": "app.metrics.errors.total:1|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0138",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "latency",
+          "db.query",
+          1393.9271208347097
+        ],
+        [
+          "error",
+          "db.query",
+          "TypeError",
+          "<\ud888\udf07"
+        ],
+        [
+          "tokens",
+          "db.query",
+          {
+            "prompt_tokens": 2840,
+            "completion_tokens": 1143,
+            "model": "anthropic/claude-sonnet-4.5"
+          }
+        ],
+        [
+          "latency",
+          "agent.run-1",
+          4909.678377516568
+        ],
+        [
+          "latency",
+          "<\udb93\uded8\"\u122f",
+          2096.4501113212386
+        ],
+        [
+          "latency",
+          "op",
+          3662.011185459189
+        ],
+        [
+          "latency",
+          "",
+          409.5366588494032
+        ],
+        [
+          "latency",
+          "\u6474\u0007\u1e9es",
+          236.08556417869963
+        ],
+        [
+          "tokens",
+          "\ud844\uddf50/\u2029",
+          {
+            "prompt_tokens": 3184,
+            "completion_tokens": 638,
+            "model": ""
+          }
+        ],
+        [
+          "tokens",
+          "db.query",
+          {
+            "prompt_tokens": 1079,
+            "completion_tokens": 2095,
+            "total_tokens": 4435,
+            "model": "GPT-4O-Turbo"
+          }
+        ],
+        [
+          "tokens",
+          "\r\u2ad1\udbd2\udcecR\ub355",
+          {
+            "prompt_tokens": 3602,
+            "completion_tokens": 2179,
+            "total_tokens": 7212,
+            "model": "gpt-3.5-turbo-0125"
+          }
+        ],
+        [
+          "latency",
+          "nN\u03c2H\u2000",
+          857.2020871193431
+        ]
+      ],
+      "prefix": "orchestrator"
+    },
+    "expected": "orchestrator.latency.mean:1937.84|g\norchestrator.latency.p95:4909.68|g\norchestrator.latency.p99:4909.68|g\norchestrator.latency.count:7|c\norchestrator.tokens.prompt:10705|c\norchestrator.tokens.completion:6055|c\norchestrator.tokens.total:19452|c\norchestrator.cost.usd_micro:54382|c\norchestrator.errors.total:1|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0139",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "metric",
+          "tool_x",
+          -5.0
+        ],
+        [
+          "metric",
+          "agent.run-1",
+          710.2838538457166
+        ]
+      ],
+      "prefix": "orchestrator"
+    },
+    "expected": "orchestrator.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0140",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "metric",
+          "db.query",
+          3.0
+        ],
+        [
+          "latency",
+          "agent.run-1",
+          4168.017679097693
+        ],
+        [
+          "metric",
+          "op",
+          70009.2947631785
+        ]
+      ],
+      "prefix": "app.metrics"
+    },
+    "expected": "app.metrics.latency.mean:4168.02|g\napp.metrics.latency.p95:4168.02|g\napp.metrics.latency.p99:4168.02|g\napp.metrics.latency.count:1|c\napp.metrics.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0141",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "latency",
+          "t-(",
+          277.3648798890355
+        ],
+        [
+          "latency",
+          "\u5677\ufeffKd",
+          1369.2506920896985
+        ],
+        [
+          "tokens",
+          "tool_x",
+          {
+            "prompt_tokens": 1614,
+            "completion_tokens": 1967,
+            "total_tokens": 8308,
+            "model": "google/gemini-2.5-flash-lite"
+          }
+        ],
+        [
+          "error",
+          "llm-call",
+          "KeyError",
+          "T+\ua70e\ud83d\ude00"
+        ],
+        [
+          "latency",
+          "tool_x",
+          109.08642278986413
+        ],
+        [
+          "latency",
+          "llm-call",
+          554.6439737475722
+        ],
+        [
+          "latency",
+          "tool_x",
+          2824.002620730901
+        ],
+        [
+          "tokens",
+          "agent.run-1",
+          {
+            "prompt_tokens": 4599,
+            "completion_tokens": 372,
+            "model": "gpt-3.5-turbo-0125"
+          }
+        ],
+        [
+          "latency",
+          "db.query",
+          49296.23073878752
+        ]
+      ],
+      "prefix": "X\u1680B"
+    },
+    "expected": "X\u1680B.latency.mean:9071.76|g\nX\u1680B.latency.p95:49296.23|g\nX\u1680B.latency.p99:49296.23|g\nX\u1680B.latency.count:6|c\nX\u1680B.tokens.prompt:6213|c\nX\u1680B.tokens.completion:2339|c\nX\u1680B.tokens.total:13279|c\nX\u1680B.cost.usd_micro:3806|c\nX\u1680B.errors.total:1|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0142",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "latency",
+          "tool_x",
+          2365.715121009019
+        ],
+        [
+          "tokens",
+          "llm-call",
+          {
+            "prompt_tokens": 593,
+            "completion_tokens": 478,
+            "model": "unknown-model"
+          }
+        ],
+        [
+          "tokens",
+          "db.query",
+          {
+            "prompt_tokens": 1255,
+            "completion_tokens": 1146,
+            "model": "gpt-3.5-turbo-0125"
+          }
+        ],
+        [
+          "tokens",
+          "agent.run-1",
+          {
+            "prompt_tokens": 2423,
+            "completion_tokens": 737,
+            "model": "claude-haiku-4.5"
+          }
+        ],
+        [
+          "error",
+          "\ufaa53!\u202f\uab70",
+          "ValueError",
+          "\u2029\u30fa\uab70\uc886\ud801\udc00\udb8a\udd38)\u000b"
+        ],
+        [
+          "tokens",
+          "\u0007iG0\u0000",
+          {
+            "prompt_tokens": 4034,
+            "completion_tokens": 1886,
+            "model": "openai/gpt-4o-mini"
+          }
+        ],
+        [
+          "tokens",
+          "agent.run-1",
+          {
+            "prompt_tokens": 2313,
+            "completion_tokens": 944
+          }
+        ],
+        [
+          "increment",
+          "agent.run-1",
+          2.5
+        ],
+        [
+          "latency",
+          "tool_x",
+          4621.266564057539
+        ]
+      ],
+      "prefix": "\""
+    },
+    "expected": "\".latency.mean:3493.49|g\n\".latency.p95:4621.27|g\n\".latency.p99:4621.27|g\n\".latency.count:2|c\n\".tokens.prompt:10618|c\n\".tokens.completion:5191|c\n\".tokens.total:15809|c\n\".cost.usd_micro:37400|c\n\".errors.total:1|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0143",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "latency",
+          "op",
+          781.9011502059248
+        ],
+        [
+          "tokens",
+          "agent.run-1",
+          {
+            "prompt_tokens": 4323,
+            "completion_tokens": 924,
+            "total_tokens": 8118,
+            "model": "anthropic/claude-sonnet-4.5"
+          }
+        ],
+        [
+          "latency",
+          ",\udbfc\udd67\udbd6\udcc6\uc3c7\u2000",
+          3727.2905197594496
+        ],
+        [
+          "latency",
+          "\u0155\ua9e2t",
+          505.403773067982
+        ],
+        [
+          "latency",
+          "agent.run-1",
+          1193.08345587876
+        ]
+      ],
+      "prefix": "orchestrator"
+    },
+    "expected": "orchestrator.latency.mean:1551.92|g\norchestrator.latency.p95:3727.29|g\norchestrator.latency.p99:3727.29|g\norchestrator.latency.count:4|c\norchestrator.tokens.prompt:4323|c\norchestrator.tokens.completion:924|c\norchestrator.tokens.total:8118|c\norchestrator.cost.usd_micro:26829|c\norchestrator.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0144",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "latency",
+          "db.query",
+          979.1159441741714
+        ],
+        [
+          "latency",
+          "agent.run-1",
+          5.324740178896814
+        ],
+        [
+          "tokens",
+          "\uad96\ud86e\udda7r",
+          {
+            "prompt_tokens": 2806,
+            "completion_tokens": 1973,
+            "total_tokens": 355,
+            "model": null
+          }
+        ],
+        [
+          "latency",
+          "agent.run-1",
+          6.0794499124698635
+        ],
+        [
+          "tokens",
+          "\u0000\u007f7'G",
+          {
+            "prompt_tokens": 3266,
+            "completion_tokens": 2975,
+            "model": ""
+          }
+        ],
+        [
+          "metric",
+          "o'\u00a0",
+          -58.6123046875
+        ],
+        [
+          "latency",
+          "agent.run-1",
+          2289.3614669735744
+        ]
+      ],
+      "prefix": "orchestrator"
+    },
+    "expected": "orchestrator.latency.mean:819.97|g\norchestrator.latency.p95:2289.36|g\norchestrator.latency.p99:2289.36|g\norchestrator.latency.count:4|c\norchestrator.tokens.prompt:6072|c\norchestrator.tokens.completion:4948|c\norchestrator.tokens.total:6596|c\norchestrator.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0145",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "metric",
+          "llm-call",
+          960.462890625
+        ],
+        [
+          "open_latency",
+          "\u3000\udbaf\udc64"
+        ]
+      ],
+      "prefix": "orchestrator"
+    },
+    "expected": "orchestrator.latency.mean:0.00|g\norchestrator.latency.p95:0.00|g\norchestrator.latency.p99:0.00|g\norchestrator.latency.count:1|c\norchestrator.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0146",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [],
+      "prefix": "app.metrics"
+    },
+    "expected": "app.metrics.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0147",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [],
+      "prefix": "app.metrics"
+    },
+    "expected": "app.metrics.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0148",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [
+        [
+          "tokens",
+          "\u6e70<\t",
+          {
+            "prompt_tokens": 4597,
+            "completion_tokens": 2308,
+            "model": "google/gemini-2.5-flash-lite"
+          }
+        ],
+        [
+          "latency",
+          "tool_x",
+          74609.34280915682
+        ],
+        [
+          "latency",
+          "tool_x",
+          0.006152184998689614
+        ],
+        [
+          "error",
+          "db.query",
+          "KeyError",
+          "\u443a\ud801\udc00\u4e2d.\ua950l\u6ed2s"
+        ],
+        [
+          "metric",
+          "|",
+          275.705078125
+        ],
+        [
+          "latency",
+          "",
+          2834.7734912700766
+        ]
+      ],
+      "prefix": "app.metrics"
+    },
+    "expected": "app.metrics.latency.mean:25814.71|g\napp.metrics.latency.p95:74609.34|g\napp.metrics.latency.p99:74609.34|g\napp.metrics.latency.count:3|c\napp.metrics.tokens.prompt:4597|c\napp.metrics.tokens.completion:2308|c\napp.metrics.tokens.total:6905|c\napp.metrics.cost.usd_micro:1383|c\napp.metrics.errors.total:1|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "observability-metrics.statsd.0149",
+    "area": "observability-metrics",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "ops": [],
+      "prefix": "\u2333"
+    },
+    "expected": "\u2333.errors.total:0|c",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  }
+]

@@ -1,0 +1,122 @@
+{
+  "name": "@continuum/system-one",
+  "version": "0.0.0",
+  "description": "Continuum System One: fast typed classifiers (binary, choice, score questions) behind one validated classify() layer, with a backend registry.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shyftlabs/continuum-ts.git",
+    "directory": "packages/system-one"
+  },
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22.12"
+  },
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./backends/jev": {
+      "import": {
+        "types": "./dist/backends/jev.d.ts",
+        "default": "./dist/backends/jev.js"
+      },
+      "require": {
+        "types": "./dist/backends/jev.d.cts",
+        "default": "./dist/backends/jev.cjs"
+      }
+    },
+    "./backends/local-nli": {
+      "import": {
+        "types": "./dist/backends/local-nli.d.ts",
+        "default": "./dist/backends/local-nli.js"
+      },
+      "require": {
+        "types": "./dist/backends/local-nli.d.cts",
+        "default": "./dist/backends/local-nli.cjs"
+      }
+    },
+    "./backends/typed-wire": {
+      "import": {
+        "types": "./dist/backends/typed-wire.d.ts",
+        "default": "./dist/backends/typed-wire.js"
+      },
+      "require": {
+        "types": "./dist/backends/typed-wire.d.cts",
+        "default": "./dist/backends/typed-wire.cjs"
+      }
+    },
+    "./testing": {
+      "import": {
+        "types": "./dist/testing.d.ts",
+        "default": "./dist/testing.js"
+      },
+      "require": {
+        "types": "./dist/testing.d.cts",
+        "default": "./dist/testing.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "typesVersions": {
+    "*": {
+      "backends/jev": [
+        "./dist/backends/jev.d.cts"
+      ],
+      "backends/local-nli": [
+        "./dist/backends/local-nli.d.cts"
+      ],
+      "backends/typed-wire": [
+        "./dist/backends/typed-wire.d.cts"
+      ],
+      "testing": [
+        "./dist/testing.d.cts"
+      ]
+    }
+  },
+  "files": [
+    "dist",
+    "assets",
+    "LICENSE",
+    "NOTICE",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --project unit --dir test"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "dependencies": {
+    "@continuum/core": "workspace:*"
+  },
+  "peerDependencies": {
+    "@huggingface/transformers": "4.3.2",
+    "vitest": ">=5"
+  },
+  "peerDependenciesMeta": {
+    "@huggingface/transformers": {
+      "optional": true
+    },
+    "vitest": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@continuum/test-utils": "workspace:*"
+  }
+}

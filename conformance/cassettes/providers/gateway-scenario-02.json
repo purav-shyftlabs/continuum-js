@@ -1,0 +1,180 @@
+{
+  "schema": "continuum-cassette/1",
+  "recorded_with": {
+    "sdk": "python",
+    "version": "2.1.0",
+    "at": "2026-12-10T07:27:50.256270+00:00",
+    "synthetic": true,
+    "note": "synthetic, re-record in nightly"
+  },
+  "interactions": [
+    {
+      "provider": "gateway",
+      "request": {
+        "method": "POST",
+        "url": "https://gateway.example.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "auto/quality",
+          "stream": true,
+          "messages": [
+            {
+              "role": "system",
+              "content": "quote \"x\" \\ back"
+            },
+            {
+              "role": "user",
+              "content": "line\nbreak"
+            }
+          ],
+          "tool_choice": "required",
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "tool_lookup_0",
+                "description": "café ☕ naïve",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "p0": {
+                      "type": "number"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "tool_search_1",
+                "description": "日本語で",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "p0": {
+                      "type": "boolean"
+                    },
+                    "p1": {
+                      "type": "integer"
+                    },
+                    "p2": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "top_p": 0.5
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream"
+        },
+        "body": null,
+        "sse": [
+          "data: {\"id\": \"chatcmpl-7110a592d74f6161\", \"object\": \"chat.completion.chunk\", \"created\": 1765744516, \"model\": \"auto/quality\", \"choices\": [{\"index\": 0, \"delta\": {\"role\": \"assistant\", \"content\": \"\"}, \"logprobs\": null, \"finish_reason\": null}]}",
+          "data: {\"id\": \"chatcmpl-7110a592d74f6161\", \"object\": \"chat.completion.chunk\", \"created\": 1765744516, \"model\": \"auto/quality\", \"choices\": [{\"index\": 0, \"delta\": {\"tool_calls\": [{\"index\": 0, \"id\": \"call_caaf4e77519d\", \"type\": \"function\", \"function\": {\"name\": \"tool_lookup_0\", \"arguments\": \"\"}}]}, \"logprobs\": null, \"finish_reason\": null}]}",
+          "data: {\"id\": \"chatcmpl-7110a592d74f6161\", \"object\": \"chat.completion.chunk\", \"created\": 1765744516, \"model\": \"auto/quality\", \"choices\": [{\"index\": 0, \"delta\": {\"tool_calls\": [{\"index\": 0, \"function\": {\"arguments\": \"{\\\"p0\\\": -8.939}\"}}]}, \"logprobs\": null, \"finish_reason\": null}]}",
+          "data: {\"id\": \"chatcmpl-7110a592d74f6161\", \"object\": \"chat.completion.chunk\", \"created\": 1765744516, \"model\": \"auto/quality\", \"choices\": [{\"index\": 0, \"delta\": {}, \"logprobs\": null, \"finish_reason\": \"tool_calls\"}]}",
+          "data: [DONE]"
+        ]
+      }
+    }
+  ],
+  "call": {
+    "provider": "gateway",
+    "provider_options": {
+      "gateway_url": "https://gateway.example.com/v1",
+      "router_mode": "quality"
+    },
+    "kind": "astream",
+    "messages": [
+      {
+        "role": "system",
+        "content": "quote \"x\" \\ back"
+      },
+      {
+        "role": "user",
+        "content": "line\nbreak"
+      }
+    ],
+    "config": {
+      "model": "gpt-4o-mini",
+      "temperature": 0.7,
+      "max_tokens": null,
+      "top_p": 0.5
+    },
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "tool_lookup_0",
+          "description": "café ☕ naïve",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "p0": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "tool_search_1",
+          "description": "日本語で",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "p0": {
+                "type": "boolean"
+              },
+              "p1": {
+                "type": "integer"
+              },
+              "p2": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "tool_choice": "required",
+    "expected": [
+      {
+        "id": null,
+        "model": null,
+        "content": null,
+        "role": null,
+        "tool_calls": [
+          {
+            "id": "call_caaf4e77519d",
+            "type": "function",
+            "function": {
+              "name": "tool_lookup_0",
+              "arguments": "{\"p0\": -8.939}"
+            }
+          }
+        ],
+        "finish_reason": "tool_calls",
+        "is_finished": true
+      }
+    ]
+  }
+}

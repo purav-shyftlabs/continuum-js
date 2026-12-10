@@ -1,0 +1,121 @@
+{
+  "name": "@continuum/observability",
+  "version": "0.0.0",
+  "description": "Continuum observability: config, telemetry redaction, provider registry and the Langfuse provider.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shyftlabs/continuum-ts.git",
+    "directory": "packages/observability"
+  },
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22.12"
+  },
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./providers": {
+      "import": {
+        "types": "./dist/providers/index.d.ts",
+        "default": "./dist/providers/index.js"
+      },
+      "require": {
+        "types": "./dist/providers/index.d.cts",
+        "default": "./dist/providers/index.cjs"
+      }
+    },
+    "./data-redaction": {
+      "import": {
+        "types": "./dist/data-redaction.d.ts",
+        "default": "./dist/data-redaction.js"
+      },
+      "require": {
+        "types": "./dist/data-redaction.d.cts",
+        "default": "./dist/data-redaction.cjs"
+      }
+    },
+    "./metrics": {
+      "import": {
+        "types": "./dist/metrics/index.d.ts",
+        "default": "./dist/metrics/index.js"
+      },
+      "require": {
+        "types": "./dist/metrics/index.d.cts",
+        "default": "./dist/metrics/index.cjs"
+      }
+    },
+    "./compat": {
+      "import": {
+        "types": "./dist/compat.d.ts",
+        "default": "./dist/compat.js"
+      },
+      "require": {
+        "types": "./dist/compat.d.cts",
+        "default": "./dist/compat.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "typesVersions": {
+    "*": {
+      "providers": [
+        "./dist/providers/index.d.cts"
+      ],
+      "data-redaction": [
+        "./dist/data-redaction.d.cts"
+      ],
+      "metrics": [
+        "./dist/metrics/index.d.cts"
+      ],
+      "compat": [
+        "./dist/compat.d.cts"
+      ]
+    }
+  },
+  "files": [
+    "dist",
+    "assets",
+    "LICENSE",
+    "NOTICE",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --project unit --dir test"
+  },
+  "dependencies": {
+    "@continuum/core": "workspace:*",
+    "zod": "~3.23.8"
+  },
+  "peerDependencies": {
+    "langfuse": ">=3.38.0 <4"
+  },
+  "peerDependenciesMeta": {
+    "langfuse": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@continuum/test-utils": "workspace:*",
+    "fast-check": "4.11.0",
+    "langfuse": "3.39.2"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

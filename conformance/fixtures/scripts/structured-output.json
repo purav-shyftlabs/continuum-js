@@ -1,0 +1,1726 @@
+[
+  {
+    "id": "scripts.structured-output.0000",
+    "area": "scripts",
+    "kind": "evaluate",
+    "compare": "bytes",
+    "input": {
+      "argv": [
+        "claude-haiku-4-5-20251001",
+        "claude-haiku-4-5-20251001",
+        "gemini/gemini-2.5-flash"
+      ],
+      "scenarios": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "run": {
+            "raise": {
+              "type": "ValueError",
+              "message": "bad key'a'i\nigl\u2713"
+            }
+          },
+          "stream": {
+            "deltas": [
+              "lkkmdad hb l",
+              "\ud83d\ude00fde\u2713j\ud83d\ude00",
+              "a\\ \ud83d\ude00'f\n\\hgclm\u2713f\u00e9ik",
+              "\u2713h'l\ud83d\ude00\\feeil\\e\"\ud83d\ude00\ud83d\ude00m"
+            ],
+            "key": "parsed",
+            "structured": {
+              "sentiment": "n\u00e9gatif",
+              "score": 10,
+              "summary": "fggl\"\ud83d\ude00fcbd\u00e9m\""
+            }
+          }
+        },
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "run": {
+            "content": null,
+            "structured": "fc  ja\n"
+          },
+          "stream": {
+            "deltas": [
+              "m\"acl\n\u00e9idj\u2713 mif\u00e9\nl\n\u00e9bicef\u2713maj\\h'\n",
+              "mhbe\"\\\n\u00e9",
+              "\u00e9fla\u00e9f\u2713gkei\"\"\u00e9m\\b"
+            ],
+            "key": "structured_output",
+            "structured": {
+              "sentiment": "mixed",
+              "score": 8,
+              "summary": "f\u2713m\ud83d\ude00bm'\u2713jdhidcicmfiifkjlmjl\nk\u00e9cbi\u00e9kfdcg'ee aj\\ gf\"e"
+            }
+          }
+        },
+        {
+          "model": "gemini/gemini-2.5-flash",
+          "run": {
+            "raise": {
+              "type": "RuntimeError",
+              "message": "connection reset eeja\u00e9fjhi\\gbe\n\ud83d\ude00d"
+            }
+          },
+          "stream": {
+            "raise": {
+              "type": "ValueError",
+              "message": "Invalid x-api-KEY headerh ehemkmc\\"
+            }
+          }
+        }
+      ]
+    },
+    "expected": "======================================================================\n  STRUCTURED OUTPUT \u2014 live-provider acceptance (docs example)\n======================================================================\n  prompt : 'The hotel was fantastic but expensive.'\n  schema : Review(sentiment: str, score: float, summary: str)\n  models : claude-haiku-4-5-20251001, claude-haiku-4-5-20251001, gemini/gemini-2.5-flash\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  MODEL: claude-haiku-4-5-20251001\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  [non-streaming]  runner.run()\n    \u274c ERROR \u2014 ValueError: bad key'a'i\nigl\u2713\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  MODEL: claude-haiku-4-5-20251001\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  [non-streaming]  runner.run()\n    raw content : ''\n    parsed      : str (NOT a Review!) -> 'fc  ja\\n'\n    \u274c FAIL  run()          structured_output populated as Review\n  [streaming]      runner.run_stream()\n    streamed    : 'm\"acl\\n\u00e9idj\u2713 mif\u00e9\\nl\\n\u00e9bicef\u2713maj\\\\h\\'\\nmhbe\"\\\\\\n\u00e9\u00e9fla\u00e9f\u2713gkei\"\"\u00e9m\\\\b'\n    parsed      : Review(sentiment='mixed', score=8.0, summary=\"f\u2713m\ud83d\ude00bm'\u2713jdhidcicmfiifkjlmjl\\nk\u00e9cbi\u00e9kfdcg'\")\n    \u2705 PASS  run_stream()   structured object exposed in stream\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  MODEL: gemini/gemini-2.5-flash\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  [non-streaming]  runner.run()\n    \u274c ERROR \u2014 RuntimeError: connection reset eeja\u00e9fjhi\\gbe\n\ud83d\ude00d\n\n======================================================================\n  SUMMARY\n======================================================================\n  model                        run()      run_stream()  \n  claude-haiku-4-5-20251001    SKIPPED    SKIPPED        (error: ValueError)\n  claude-haiku-4-5-20251001    \u274c          \u2705             \n  gemini/gemini-2.5-flash      SKIPPED    SKIPPED        (error: RuntimeError)\n\n  Legend: \u2705 = structured_output is a populated Review\n          \u274c = None or wrong shape (the reported bug)\n<exit 1>",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "stdout of main() with a stub runner per model, then <exit N>"
+  },
+  {
+    "id": "scripts.structured-output.0001",
+    "area": "scripts",
+    "kind": "evaluate",
+    "compare": "bytes",
+    "input": {
+      "argv": [
+        "claude-haiku-4-5-20251001",
+        "m-543d"
+      ],
+      "scenarios": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "run": {
+            "raise": {
+              "type": "ValueError",
+              "message": "Missing API key for provider\u00e9bklh \ud83d\ude00i\ud83d\ude00\u2713je\ud83d\ude00f \"\"\\g hl\u00e9fe\\lmchajcdmfcegh''alj\nela\u2713\ud83d\ude00h\\\\lm'lehh ' \ud83d\ude00iefmmiaahlmi\n'g\u00e9g kiiflacbi'\\\u00e9k\u00e9\u2713fa"
+            }
+          },
+          "stream": {
+            "raise": {
+              "type": "AgentExecutionError",
+              "message": "Invalid x-api-KEY headerimmf'ff l\n'h\\k\n mmj'\\mhii\ud83d\ude00eh\\hliidj\"l\u2713\u2713ea\u2713bell j\nh"
+            }
+          }
+        },
+        {
+          "model": "m-543d",
+          "run": {
+            "content": "c\u2713k\ud83d\ude00\"kiaik\u2713\\kicl'm f\"fclcf\"bal\\ci\u00e9hfmb 'dcmc\u2713i\u2713\"c\u2713 \nkk\"kg'\ni a\u2713\"mk\u2713\ud83d\ude00hmjb\\fh\u2713'a\u2713j '\\\u2713bhf\nf\u2713h \u2713",
+            "structured": null
+          },
+          "stream": {
+            "deltas": [
+              " \"mfb d'\nhj\\ddfaig'bjlk\ud83d\ude00 ",
+              "hj\n mi' f\nc\ud83d\ude00\u00e9\u00e9\nfiacbb\"jghh \\c\u2713m\ud83d\ude00 gk",
+              "ckm\u00e9gm\u00e9gi'\nd\ud83d\ude00''m\u00e9l\u2713cf ",
+              "\\\u00e9\\\ud83d\ude00\\d\u00e9iegil\u2713\nj\" "
+            ],
+            "key": "structured_output",
+            "structured": {
+              "sentiment": "it's ok",
+              "score": 0.30000000000000004,
+              "summary": "hcl\u00e9gl\\e\\la\ud83d\ude00\u2713\ud83d\ude00i\\a\ud83d\ude00ge'"
+            }
+          }
+        }
+      ]
+    },
+    "expected": "======================================================================\n  STRUCTURED OUTPUT \u2014 live-provider acceptance (docs example)\n======================================================================\n  prompt : 'The hotel was fantastic but expensive.'\n  schema : Review(sentiment: str, score: float, summary: str)\n  models : claude-haiku-4-5-20251001, m-543d\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  MODEL: claude-haiku-4-5-20251001\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  [non-streaming]  runner.run()\n    \u23ed\ufe0f  SKIPPED \u2014 no API key for this provider (Missing API key for provider\u00e9bklh \ud83d\ude00i\ud83d\ude00\u2713je\ud83d\ude00f \"\"\\g hl\u00e9fe\\lmchaj)\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  MODEL: m-543d\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  [non-streaming]  runner.run()\n    raw content : 'c\u2713k\ud83d\ude00\"kiaik\u2713\\\\kicl\\'m f\"fclcf\"bal\\\\ci\u00e9hfmb \\'dcmc\u2713i\u2713\"c\u2713 \\nkk\"kg\\'\\ni a\u2713\"mk\u2713\ud83d\ude00hmjb\\\\fh\u2713\\'a\u2713j'\n    parsed      : structured_output = None\n    \u274c FAIL  run()          structured_output populated as Review\n  [streaming]      runner.run_stream()\n    streamed    : ' \"mfb d\\'\\nhj\\\\ddfaig\\'bjlk\ud83d\ude00 hj\\n mi\\' f\\nc\ud83d\ude00\u00e9\u00e9\\nfiacbb\"jghh \\\\c\u2713m\ud83d\ude00 gkckm\u00e9gm\u00e9gi\\'\\nd\ud83d\ude00\\'\\'m\u00e9l\u2713c'\n    parsed      : Review(sentiment=\"it's ok\", score=0.30000000000000004, summary=\"hcl\u00e9gl\\\\e\\\\la\ud83d\ude00\u2713\ud83d\ude00i\\\\a\ud83d\ude00ge'\")\n    \u2705 PASS  run_stream()   structured object exposed in stream\n\n======================================================================\n  SUMMARY\n======================================================================\n  model                        run()      run_stream()  \n  claude-haiku-4-5-20251001    SKIPPED    SKIPPED        (no api key)\n  m-543d                       \u274c          \u2705             \n\n  Legend: \u2705 = structured_output is a populated Review\n          \u274c = None or wrong shape (the reported bug)\n<exit 1>",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "stdout of main() with a stub runner per model, then <exit N>"
+  },
+  {
+    "id": "scripts.structured-output.0002",
+    "area": "scripts",
+    "kind": "evaluate",
+    "compare": "bytes",
+    "input": {
+      "argv": [
+        "gpt-4o-mini",
+        "m-407a"
+      ],
+      "scenarios": [
+        {
+          "model": "gpt-4o-mini",
+          "run": {
+            "raise": {
+              "type": "RuntimeError",
+              "message": "bad keyif abch\u00e9a\\\u2713bkh did\ud83d\ude00\n'k\nf'lg\u2713kk\ne\u00e9\nikm\ud83d\ude00j\"ckb ek \u2713\"h\u2713\"ckgkj 'bgm\\'l\u2713d\"e\u2713cb'a\ud83d\ude00lk\u2713jcaa\ud83d\ude00 \"afc\n\u2713l\"akbg\nai\u2713g\"\\ j\u00e9c"
+            }
+          },
+          "stream": {
+            "raise": {
+              "type": "AgentExecutionError",
+              "message": "bad keyj\u2713c\u00e9mhac\u00e9ecm\u00e9agah\n'c\ud83d\ude00\ud83d\ude00e\u00e9ali\nca\u00e9d ei\"h\u00e9\u00e9k'm\nj\u00e9ll'mh\\mckfghd\necmjm m\u00e9eb\njjej\u2713kdcmk\u2713dab \u00e9\u2713fgfb\u00e9bk\ndeh\u00e9'\na\"\u2713\ncimmg\u00e9mi\u2713\\ebija"
+            }
+          }
+        },
+        {
+          "model": "m-407a",
+          "run": {
+            "raise": {
+              "type": "ValueError",
+              "message": "Missing API key for providerk\u00e9\\h\ngf'h\nced gdcha\"g\\ mk'k\ud83d\ude00gig\\ mhi\u00e9jcj\""
+            }
+          },
+          "stream": {
+            "deltas": [
+              "e\u2713g\u2713\"fedfjddgalb\n\u2713l k",
+              "l\u2713'b\"km\\\na\u00e9fdmhh f 'e\"h",
+              "\nea c\u2713'\u2713\u00e9'\"",
+              "fc\ud83d\ude00mgf\u2713b\\h\\eah'ggbl\nkkjk\u00e9de\u00e9g'kfd"
+            ],
+            "key": "structured",
+            "structured": {
+              "sentiment": "positive",
+              "score": 6,
+              "summary": "ei\u2713hejfh\ud83d\ude00\\kkak"
+            }
+          }
+        }
+      ]
+    },
+    "expected": "======================================================================\n  STRUCTURED OUTPUT \u2014 live-provider acceptance (docs example)\n======================================================================\n  prompt : 'The hotel was fantastic but expensive.'\n  schema : Review(sentiment: str, score: float, summary: str)\n  models : gpt-4o-mini, m-407a\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  MODEL: gpt-4o-mini\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  [non-streaming]  runner.run()\n    \u274c ERROR \u2014 RuntimeError: bad keyif abch\u00e9a\\\u2713bkh did\ud83d\ude00\n'k\nf'lg\u2713kk\ne\u00e9\nikm\ud83d\ude00j\"ckb ek \u2713\"h\u2713\"ckgkj 'bgm\\'l\u2713d\"e\u2713cb'a\ud83d\ude00lk\u2713jcaa\ud83d\ude00 \"afc\n\u2713l\"akbg\nai\u2713g\"\\ j\u00e9c\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  MODEL: m-407a\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  [non-streaming]  runner.run()\n    \u23ed\ufe0f  SKIPPED \u2014 no API key for this provider (Missing API key for providerk\u00e9\\h\ngf'h\nced gdcha\"g\\ mk'k\ud83d\ude00gig\\)\n\n======================================================================\n  SUMMARY\n======================================================================\n  model                        run()      run_stream()  \n  gpt-4o-mini                  SKIPPED    SKIPPED        (error: RuntimeError)\n  m-407a                       SKIPPED    SKIPPED        (no api key)\n\n  Legend: \u2705 = structured_output is a populated Review\n          \u274c = None or wrong shape (the reported bug)\n<exit 0>",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "stdout of main() with a stub runner per model, then <exit N>"
+  },
+  {
+    "id": "scripts.structured-output.0003",
+    "area": "scripts",
+    "kind": "evaluate",
+    "compare": "bytes",
+    "input": {
+      "argv": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "scenarios": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "run": {
+            "content": "\"eggejk\\\nibfki' fb' mi\\\u2713bek\\gd km\ud83d\ude00heige\u2713mk'\\ ''\\\ud83d\ude00gk",
+            "structured": {
+              "sentiment": "positive",
+              "score": 1.0,
+              "summary": "\u2713"
+            }
+          },
+          "stream": {
+            "deltas": [],
+            "key": "parsed",
+            "structured": {
+              "sentiment": "mixed",
+              "score": 8,
+              "summary": "e\\bmlb\n\"hmliff\"jhhh\nl ajl"
+            }
+          }
+        }
+      ]
+    },
+    "expected": "======================================================================\n  STRUCTURED OUTPUT \u2014 live-provider acceptance (docs example)\n======================================================================\n  prompt : 'The hotel was fantastic but expensive.'\n  schema : Review(sentiment: str, score: float, summary: str)\n  models : claude-haiku-4-5-20251001\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  MODEL: claude-haiku-4-5-20251001\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  [non-streaming]  runner.run()\n    raw content : '\"eggejk\\\\\\nibfki\\' fb\\' mi\\\\\u2713bek\\\\gd km\ud83d\ude00heige\u2713mk\\'\\\\ \\'\\'\\\\\ud83d\ude00gk'\n    parsed      : Review(sentiment='positive', score=1.0, summary='\u2713')\n    \u2705 PASS  run()          structured_output populated as Review\n  [streaming]      runner.run_stream()\n    streamed    : ''\n    parsed      : Review(sentiment='mixed', score=8.0, summary='e\\\\bmlb\\n\"hmliff\"jhhh\\nl ajl')\n    \u2705 PASS  run_stream()   structured object exposed in stream\n\n======================================================================\n  SUMMARY\n======================================================================\n  model                        run()      run_stream()  \n  claude-haiku-4-5-20251001    \u2705          \u2705             \n\n  Legend: \u2705 = structured_output is a populated Review\n          \u274c = None or wrong shape (the reported bug)\n<exit 0>",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "stdout of main() with a stub runner per model, then <exit N>"
+  },
+  {
+    "id": "scripts.structured-output.0004",
+    "area": "scripts",
+    "kind": "evaluate",
+    "compare": "bytes",
+    "input": {
+      "argv": [
+        "gpt-4o-mini"
+      ],
+      "scenarios": [
+        {
+          "model": "gpt-4o-mini",
+          "run": {
+            "content": null,
+            "structured": {
+              "sentiment": "n\u00e9gatif",
+              "score": 9,
+              "summary": "ch\ud83d\ude00k\n\ni\u00e9\u00e9c\u2713ejikm\\mmccbem\ud83d\ude00j'd\n\n"
+            }
+          },
+          "stream": {
+            "deltas": [],
+            "key": "parsed",
+            "structured": null
+          }
+        }
+      ]
+    },
+    "expected": "======================================================================\n  STRUCTURED OUTPUT \u2014 live-provider acceptance (docs example)\n======================================================================\n  prompt : 'The hotel was fantastic but expensive.'\n  schema : Review(sentiment: str, score: float, summary: str)\n  models : gpt-4o-mini\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  MODEL: gpt-4o-mini\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  [non-streaming]  runner.run()\n    raw content : ''\n    parsed      : Review(sentiment='n\u00e9gatif', score=9.0, summary=\"ch\ud83d\ude00k\\n\\ni\u00e9\u00e9c\u2713ejikm\\\\mmccbem\ud83d\ude00j'd\\n\\n\")\n    \u2705 PASS  run()          structured_output populated as Review\n  [streaming]      runner.run_stream()\n    streamed    : ''\n    parsed      : structured_output = None\n    \u274c FAIL  run_stream()   structured object exposed in stream\n\n======================================================================\n  SUMMARY\n======================================================================\n  model                        run()      run_stream()  \n  gpt-4o-mini                  \u2705          \u274c             \n\n  Legend: \u2705 = structured_output is a populated Review\n          \u274c = None or wrong shape (the reported bug)\n<exit 1>",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "stdout of main() with a stub runner per model, then <exit N>"
+  },
+  {
+    "id": "scripts.structured-output.0005",
+    "area": "scripts",
+    "kind": "evaluate",
+    "compare": "bytes",
+    "input": {
+      "argv": [
+        "m-d671"
+      ],
+      "scenarios": [
+        {
+          "model": "m-d671",
+          "run": {
+            "raise": {
+              "type": "RuntimeError",
+              "message": "rate limited\"\u00e9\nh \"\"\u00e9lgmagmlcib\\c 'hlb"
+            }
+          },
+          "stream": {
+            "deltas": [
+              "\u00e9' e\u2713\ud83d\ude00e\\ikiebha\ud83d\ude00'k\\agk\u00e9\u00e9ckg\ud83d\ude00em\ud83d\ude00'",
+              "\u2713\u00e9\ud83d\ude00l\ud83d\ude00f\"i\nh'\nd\u00e9km\ud83d\ude00k"
+            ],
+            "key": "parsed",
+            "structured": {
+              "sentiment": "positive",
+              "score": 0.6,
+              "summary": "g\\\ud83d\ude00m e\u2713\u2713hl\u00e9i\ud83d\ude00i\u00e9\u00e9\u00e9i\u00e9f'mcdk\"\u2713ag' gkeffkj\ud83d\ude00i\"e\u2713g"
+            }
+          }
+        }
+      ]
+    },
+    "expected": "======================================================================\n  STRUCTURED OUTPUT \u2014 live-provider acceptance (docs example)\n======================================================================\n  prompt : 'The hotel was fantastic but expensive.'\n  schema : Review(sentiment: str, score: float, summary: str)\n  models : m-d671\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  MODEL: m-d671\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  [non-streaming]  runner.run()\n    \u274c ERROR \u2014 RuntimeError: rate limited\"\u00e9\nh \"\"\u00e9lgmagmlcib\\c 'hlb\n\n======================================================================\n  SUMMARY\n======================================================================\n  model                        run()      run_stream()  \n  m-d671                       SKIPPED    SKIPPED        (error: RuntimeError)\n\n  Legend: \u2705 = structured_output is a populated Review\n          \u274c = None or wrong shape (the reported bug)\n<exit 0>",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "stdout of main() with a stub runner per model, then <exit N>"
+  },
+  {
+    "id": "scripts.structured-output.0006",
+    "area": "scripts",
+    "kind": "evaluate",
+    "compare": "bytes",
+    "input": {
+      "argv": [
+        "claude-haiku-4-5-20251001",
+        "claude-haiku-4-5-20251001",
+        "gemini/gemini-2.5-flash"
+      ],
+      "scenarios": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "run": {
+            "content": null,
+            "structured": null
+          },
+          "stream": {
+            "deltas": [
+              "f\\imccjj dlk\u00e9idd\"fc\ndi\n'\ud83d\ude00mjd\ud83d\ude00\ud83d\ude00ledk",
+              "e",
+              "\u2713\"cgg\\djggmd\ud83d\ude00becef\\",
+              " kehfja k\"\u2713  \u00e9\ud83d\ude00f' "
+            ],
+            "key": "structured_output",
+            "structured": {
+              "sentiment": "n\u00e9gatif",
+              "score": 0.30000000000000004,
+              "summary": "a ia\u00e9 \u2713adk\ngg  \ud83d\ude00\\i\"glj\ud83d\ude00"
+            }
+          }
+        },
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "run": {
+            "content": null,
+            "structured": {
+              "sentiment": "n\u00e9gatif",
+              "score": 4.2,
+              "summary": "hk\ud83d\ude00kmi \u00e9felkb\"c\ud83d\ude00a\nh"
+            }
+          },
+          "stream": {
+            "deltas": [],
+            "key": "structured_output",
+            "structured": null
+          }
+        },
+        {
+          "model": "gemini/gemini-2.5-flash",
+          "run": {
+            "raise": {
+              "type": "RuntimeError",
+              "message": "Invalid x-api-KEY headerb\ud83d\ude00fjmil\\\u2713\nehedm\"\"hcei\"efhh\"\ud83d\ude00\ud83d\ude00g'\\afh\u2713g\u2713\u00e9h l\u2713c\u00e9j\u2713\nc\n k\u00e9ik hhgh\\a\nki\\bk \ud83d\ude00dkja gg\ud83d\ude00ae\\d \u2713   \\jk\u2713\\ \u00e9l\\"
+            }
+          },
+          "stream": {
+            "deltas": [
+              " ",
+              "\u00e9fc\u2713hd",
+              "gi\nabme\u2713jhf'\n\u00e9'm",
+              "kkkdakce\"'f\n ad \n l\u00e9\nea\"\\fa"
+            ],
+            "key": "structured",
+            "structured": {
+              "sentiment": "mixed",
+              "score": 0,
+              "summary": " \n\ud83d\ude00gk\ud83d\ude00m \\amhkk\ud83d\ude00gg\u00e9ef\u2713maa\n\ud83d\ude00g\u00e9bga\\fe\u00e9\"l\nk"
+            }
+          }
+        }
+      ]
+    },
+    "expected": "======================================================================\n  STRUCTURED OUTPUT \u2014 live-provider acceptance (docs example)\n======================================================================\n  prompt : 'The hotel was fantastic but expensive.'\n  schema : Review(sentiment: str, score: float, summary: str)\n  models : claude-haiku-4-5-20251001, claude-haiku-4-5-20251001, gemini/gemini-2.5-flash\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  MODEL: claude-haiku-4-5-20251001\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  [non-streaming]  runner.run()\n    raw content : ''\n    parsed      : structured_output = None\n    \u274c FAIL  run()          structured_output populated as Review\n  [streaming]      runner.run_stream()\n    streamed    : 'f\\\\imccjj dlk\u00e9idd\"fc\\ndi\\n\\'\ud83d\ude00mjd\ud83d\ude00\ud83d\ude00ledke\u2713\"cgg\\\\djggmd\ud83d\ude00becef\\\\ kehfja k\"\u2713  \u00e9\ud83d\ude00f\\' '\n    parsed      : Review(sentiment='n\u00e9gatif', score=0.30000000000000004, summary='a ia\u00e9 \u2713adk\\ngg  \ud83d\ude00\\\\i\"glj\ud83d\ude00')\n    \u2705 PASS  run_stream()   structured object exposed in stream\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  MODEL: claude-haiku-4-5-20251001\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  [non-streaming]  runner.run()\n    raw content : ''\n    parsed      : Review(sentiment='n\u00e9gatif', score=4.2, summary='hk\ud83d\ude00kmi \u00e9felkb\"c\ud83d\ude00a\\nh')\n    \u2705 PASS  run()          structured_output populated as Review\n  [streaming]      runner.run_stream()\n    streamed    : ''\n    parsed      : structured_output = None\n    \u274c FAIL  run_stream()   structured object exposed in stream\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  MODEL: gemini/gemini-2.5-flash\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  [non-streaming]  runner.run()\n    \u23ed\ufe0f  SKIPPED \u2014 no API key for this provider (Invalid x-api-KEY headerb\ud83d\ude00fjmil\\\u2713\nehedm\"\"hcei\"efhh\"\ud83d\ude00\ud83d\ude00g'\\afh\u2713)\n\n======================================================================\n  SUMMARY\n======================================================================\n  model                        run()      run_stream()  \n  claude-haiku-4-5-20251001    \u274c          \u2705             \n  claude-haiku-4-5-20251001    \u2705          \u274c             \n  gemini/gemini-2.5-flash      SKIPPED    SKIPPED        (no api key)\n\n  Legend: \u2705 = structured_output is a populated Review\n          \u274c = None or wrong shape (the reported bug)\n<exit 1>",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "stdout of main() with a stub runner per model, then <exit N>"
+  },
+  {
+    "id": "scripts.structured-output.0007",
+    "area": "scripts",
+    "kind": "evaluate",
+    "compare": "bytes",
+    "input": {
+      "argv": [
+        "gemini/gemini-2.5-flash",
+        "gpt-4o-mini"
+      ],
+      "scenarios": [
+        {
+          "model": "gemini/gemini-2.5-flash",
+          "run": {
+            "content": "\"c\u00e9 b\n\"f\ni\ndic\n\u00e9\u2713a\u2713\u00e9iih\ud83d\ude00\u2713fc\u00e9 fm \"'g\\\u00e9j'i\u2713\ud83d\ude00f\u2713\ud83d\ude00m \u2713bcj\"d\nmeglfd\n\"ceglebdgbkcg\u00e9\"jaf",
+            "structured": {
+              "sentiment": "it's ok",
+              "score": 2.01,
+              "summary": "\u00e9\u2713 \n l\nfgfig"
+            }
+          },
+          "stream": {
+            "deltas": [
+              "\"dfjf glba\"\"kejbihecij \u00e9\\kd\u00e9am\"g \"i\ud83d\ude00",
+              " eigidf\\'ae\\c\u00e9\nem",
+              "m\u00e9ke\ud83d\ude00gi",
+              "mijca''h\\c\n'\"c\nf\\lfj'\\fcdg\u2713"
+            ],
+            "key": "structured",
+            "structured": null
+          }
+        },
+        {
+          "model": "gpt-4o-mini",
+          "run": {
+            "content": "\ud83d\ude00\u2713mc\u2713 l\u00e9k'k",
+            "structured": {
+              "sentiment": "positive",
+              "score": 0.30000000000000004,
+              "summary": "\u00e9h \u00e9' bbg\u00e9h\n\"d\u00e9kk \nh' \u00e9af\\\ud83d\ude00k\n\ud83d\ude00c'ke\u2713\n\"fak \"dfl\n\u00e9\\\u00e9"
+            }
+          },
+          "stream": {
+            "deltas": [
+              "h\njcc\u2713\n\"\"m\"'\n\nc  hl\u00e9\"la\u2713h"
+            ],
+            "key": "structured",
+            "structured": null
+          }
+        }
+      ]
+    },
+    "expected": "======================================================================\n  STRUCTURED OUTPUT \u2014 live-provider acceptance (docs example)\n======================================================================\n  prompt : 'The hotel was fantastic but expensive.'\n  schema : Review(sentiment: str, score: float, summary: str)\n  models : gemini/gemini-2.5-flash, gpt-4o-mini\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  MODEL: gemini/gemini-2.5-flash\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  [non-streaming]  runner.run()\n    raw content : '\"c\u00e9 b\\n\"f\\ni\\ndic\\n\u00e9\u2713a\u2713\u00e9iih\ud83d\ude00\u2713fc\u00e9 fm \"\\'g\\\\\u00e9j\\'i\u2713\ud83d\ude00f\u2713\ud83d\ude00m \u2713bcj\"d\\nmeglfd\\n\"ceglebdgbkcg\u00e9\"jaf'\n    parsed      : Review(sentiment=\"it's ok\", score=2.01, summary='\u00e9\u2713 \\n l\\nfgfig')\n    \u2705 PASS  run()          structured_output populated as Review\n  [streaming]      runner.run_stream()\n    streamed    : '\"dfjf glba\"\"kejbihecij \u00e9\\\\kd\u00e9am\"g \"i\ud83d\ude00 eigidf\\\\\\'ae\\\\c\u00e9\\nemm\u00e9ke\ud83d\ude00gimijca\\'\\'h\\\\c\\n\\'\"c\\nf\\\\lfj'\n    parsed      : structured_output = None\n    \u274c FAIL  run_stream()   structured object exposed in stream\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  MODEL: gpt-4o-mini\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  [non-streaming]  runner.run()\n    raw content : \"\ud83d\ude00\u2713mc\u2713 l\u00e9k'k\"\n    parsed      : Review(sentiment='positive', score=0.30000000000000004, summary='\u00e9h \u00e9\\' bbg\u00e9h\\n\"d\u00e9kk \\nh\\' \u00e9af\\\\\ud83d\ude00k\\n\ud83d\ude00c\\'ke\u2713\\n\"fak')\n    \u2705 PASS  run()          structured_output populated as Review\n  [streaming]      runner.run_stream()\n    streamed    : 'h\\njcc\u2713\\n\"\"m\"\\'\\n\\nc  hl\u00e9\"la\u2713h'\n    parsed      : structured_output = None\n    \u274c FAIL  run_stream()   structured object exposed in stream\n\n======================================================================\n  SUMMARY\n======================================================================\n  model                        run()      run_stream()  \n  gemini/gemini-2.5-flash      \u2705          \u274c             \n  gpt-4o-mini                  \u2705          \u274c             \n\n  Legend: \u2705 = structured_output is a populated Review\n          \u274c = None or wrong shape (the reported bug)\n<exit 1>",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "stdout of main() with a stub runner per model, then <exit N>"
+  },
+  {
+    "id": "scripts.structured-output.0008",
+    "area": "scripts",
+    "kind": "evaluate",
+    "compare": "bytes",
+    "input": {
+      "argv": [
+        "claude-haiku-4-5-20251001",
+        "gemini/gemini-2.5-flash"
+      ],
+      "scenarios": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "run": {
+            "content": null,
+            "structured": {
+              "sentiment": "mixed",
+              "score": 0.30000000000000004,
+              "summary": "ff"
+            }
+          },
+          "stream": {
+            "deltas": [
+              "a'ecamc\"i\n",
+              "\ud83d\ude00cgf\u00e9\u00e9lhb'\\ ceij\\\u2713fak\u00e9f",
+              "hi\u2713\\ji\"\\kl\ud83d\ude00hc\ud83d\ude00d\nh lfk'"
+            ],
+            "key": "structured",
+            "structured": {
+              "sentiment": "mixed",
+              "score": 4.9,
+              "summary": "c\u2713e\u00e9f\u00e9gemdehbjmk\\k\"eb\\\u00e9i\ud83d\ude00e \u00e9mjj"
+            }
+          }
+        },
+        {
+          "model": "gemini/gemini-2.5-flash",
+          "run": {
+            "raise": {
+              "type": "AgentExecutionError",
+              "message": "rate limited\\d\ud83d\ude00e\ud83d\ude00il'h\u2713ll\u00e9i\"j\ud83d\ude00\"\ngd\ncail\u2713bbmb\u00e9cmbafhlbg\nem\u2713'cgb\u2713\u00e9mkd\\e'm fi fm'\"f\"aj\nggjekimeg'"
+            }
+          },
+          "stream": {
+            "deltas": [
+              "beha \u00e9i\u00e9dckdg",
+              "c' \\meif\u2713c\u2713mai\\l"
+            ],
+            "key": "structured_output",
+            "structured": {
+              "sentiment": "positive",
+              "score": 0,
+              "summary": "m\u00e9mmkjgjmhjhf\\ca\u00e9\u2713\" ka\n\ud83d\ude00 d\"lk\ng'gd\u2713\"m\"\n"
+            }
+          }
+        }
+      ]
+    },
+    "expected": "======================================================================\n  STRUCTURED OUTPUT \u2014 live-provider acceptance (docs example)\n======================================================================\n  prompt : 'The hotel was fantastic but expensive.'\n  schema : Review(sentiment: str, score: float, summary: str)\n  models : claude-haiku-4-5-20251001, gemini/gemini-2.5-flash\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  MODEL: claude-haiku-4-5-20251001\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  [non-streaming]  runner.run()\n    raw content : ''\n    parsed      : Review(sentiment='mixed', score=0.30000000000000004, summary='ff')\n    \u2705 PASS  run()          structured_output populated as Review\n  [streaming]      runner.run_stream()\n    streamed    : 'a\\'ecamc\"i\\n\ud83d\ude00cgf\u00e9\u00e9lhb\\'\\\\ ceij\\\\\u2713fak\u00e9fhi\u2713\\\\ji\"\\\\kl\ud83d\ude00hc\ud83d\ude00d\\nh lfk\\''\n    parsed      : Review(sentiment='mixed', score=4.9, summary='c\u2713e\u00e9f\u00e9gemdehbjmk\\\\k\"eb\\\\\u00e9i\ud83d\ude00e \u00e9mjj')\n    \u2705 PASS  run_stream()   structured object exposed in stream\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  MODEL: gemini/gemini-2.5-flash\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  [non-streaming]  runner.run()\n    \u274c ERROR \u2014 AgentExecutionError: rate limited\\d\ud83d\ude00e\ud83d\ude00il'h\u2713ll\u00e9i\"j\ud83d\ude00\"\ngd\ncail\u2713bbmb\u00e9cmbafhlbg\nem\u2713'cgb\u2713\u00e9mkd\\e'm fi fm'\"f\"aj\nggjekimeg'\n\n======================================================================\n  SUMMARY\n======================================================================\n  model                        run()      run_stream()  \n  claude-haiku-4-5-20251001    \u2705          \u2705             \n  gemini/gemini-2.5-flash      SKIPPED    SKIPPED        (error: AgentExecutionError)\n\n  Legend: \u2705 = structured_output is a populated Review\n          \u274c = None or wrong shape (the reported bug)\n<exit 0>",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "stdout of main() with a stub runner per model, then <exit N>"
+  },
+  {
+    "id": "scripts.structured-output.0009",
+    "area": "scripts",
+    "kind": "evaluate",
+    "compare": "bytes",
+    "input": {
+      "argv": [
+        "gemini/gemini-2.5-flash",
+        "gemini/gemini-2.5-flash",
+        "claude-haiku-4-5-20251001"
+      ],
+      "scenarios": [
+        {
+          "model": "gemini/gemini-2.5-flash",
+          "run": {
+            "raise": {
+              "type": "ValueError",
+              "message": "API unavailable\ud83d\ude00liaib\u2713j"
+            }
+          },
+          "stream": {
+            "raise": {
+              "type": "ValueError",
+              "message": "Missing API key for providermfmd\u2713kehilk\u00e9g'b\u2713h\"khmb  'l"
+            }
+          }
+        },
+        {
+          "model": "gemini/gemini-2.5-flash",
+          "run": {
+            "content": " \\\u00e9\u00e9lb\\\ud83d\ude00dmgkk\u00e9\\\u2713k\\k\\j\u00e9\"\ud83d\ude00e le\u2713\u2713ce\u2713\"\\\u2713 \\\u00e9c\u00e9mg\n \u2713c\u2713c\u2713\u2713\ud83d\ude00\nlgd\\\"bf \nk\"\ud83d\ude00\ud83d\ude00\u2713ghagm\u00e9af\u2713\\\"\"j\\\n\\ f\u00e9fk j\u2713kja\u00e9\u2713",
+            "structured": ""
+          },
+          "stream": {
+            "deltas": [
+              "'\u00e9bk",
+              "\ud83d\ude00bgakc\n\u2713\n\"gi'adcjee\nac\nelkba j\u2713ifgal\\f\ud83d\ude00a",
+              "f h",
+              "bf\ud83d\ude00e\u00e9 lfh\ud83d\ude00fcajimf\ud83d\ude00"
+            ],
+            "key": "structured_output",
+            "structured": {
+              "sentiment": "positive",
+              "score": 8.7,
+              "summary": "f\"\ncmf\"\ni\"\\c\ud83d\ude00ijmdbfb\u00e9dl\nc\\\ud83d\ude00'e\\e\u2713\u00e9\njc\\bh\\\n\\\"'\\\ud83d\ude00\\liadg\"k '\u00e9'"
+            }
+          }
+        },
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "run": {
+            "content": "g",
+            "structured": "k"
+          },
+          "stream": {
+            "deltas": [
+              "b\na i  \nja\u2713ggbk"
+            ],
+            "key": "parsed",
+            "structured": {
+              "sentiment": "positive",
+              "score": 5.59,
+              "summary": "a\u00e9'jmimdalf'\"\nfheg\ud83d\ude00fd ib\\'"
+            }
+          }
+        }
+      ]
+    },
+    "expected": "======================================================================\n  STRUCTURED OUTPUT \u2014 live-provider acceptance (docs example)\n======================================================================\n  prompt : 'The hotel was fantastic but expensive.'\n  schema : Review(sentiment: str, score: float, summary: str)\n  models : gemini/gemini-2.5-flash, gemini/gemini-2.5-flash, claude-haiku-4-5-20251001\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  MODEL: gemini/gemini-2.5-flash\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  [non-streaming]  runner.run()\n    \u274c ERROR \u2014 ValueError: API unavailable\ud83d\ude00liaib\u2713j\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  MODEL: gemini/gemini-2.5-flash\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  [non-streaming]  runner.run()\n    raw content : ' \\\\\u00e9\u00e9lb\\\\\ud83d\ude00dmgkk\u00e9\\\\\u2713k\\\\k\\\\j\u00e9\"\ud83d\ude00e le\u2713\u2713ce\u2713\"\\\\\u2713 \\\\\u00e9c\u00e9mg\\n \u2713c\u2713c\u2713\u2713\ud83d\ude00\\nlgd\\\\\"bf \\nk\"\ud83d\ude00\ud83d\ude00\u2713ghagm\u00e9af\u2713\\\\\"\"j'\n    parsed      : str (NOT a Review!) -> ''\n    \u274c FAIL  run()          structured_output populated as Review\n  [streaming]      runner.run_stream()\n    streamed    : '\\'\u00e9bk\ud83d\ude00bgakc\\n\u2713\\n\"gi\\'adcjee\\nac\\nelkba j\u2713ifgal\\\\f\ud83d\ude00af hbf\ud83d\ude00e\u00e9 lfh\ud83d\ude00fcajimf\ud83d\ude00'\n    parsed      : Review(sentiment='positive', score=8.7, summary='f\"\\ncmf\"\\ni\"\\\\c\ud83d\ude00ijmdbfb\u00e9dl\\nc\\\\\ud83d\ude00\\'e\\\\e\u2713\u00e9\\njc\\\\bh\\\\')\n    \u2705 PASS  run_stream()   structured object exposed in stream\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  MODEL: claude-haiku-4-5-20251001\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  [non-streaming]  runner.run()\n    raw content : 'g'\n    parsed      : str (NOT a Review!) -> 'k'\n    \u274c FAIL  run()          structured_output populated as Review\n  [streaming]      runner.run_stream()\n    streamed    : 'b\\na i  \\nja\u2713ggbk'\n    parsed      : Review(sentiment='positive', score=5.59, summary='a\u00e9\\'jmimdalf\\'\"\\nfheg\ud83d\ude00fd ib\\\\\\'')\n    \u2705 PASS  run_stream()   structured object exposed in stream\n\n======================================================================\n  SUMMARY\n======================================================================\n  model                        run()      run_stream()  \n  gemini/gemini-2.5-flash      SKIPPED    SKIPPED        (error: ValueError)\n  gemini/gemini-2.5-flash      \u274c          \u2705             \n  claude-haiku-4-5-20251001    \u274c          \u2705             \n\n  Legend: \u2705 = structured_output is a populated Review\n          \u274c = None or wrong shape (the reported bug)\n<exit 1>",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "stdout of main() with a stub runner per model, then <exit N>"
+  },
+  {
+    "id": "scripts.structured-output.0010",
+    "area": "scripts",
+    "kind": "evaluate",
+    "compare": "bytes",
+    "input": {
+      "argv": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "scenarios": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "run": {
+            "content": null,
+            "structured": "h'"
+          },
+          "stream": {
+            "deltas": [
+              "j",
+              "\\\\\ud83d\ude00'hc",
+              "m \nimj\u00e9\u2713"
+            ],
+            "key": "parsed",
+            "structured": "jhkmekmd\"\ud83d\ude00\ud83d\ude00\u2713j l\"j\u2713\ud83d\ude00l"
+          }
+        }
+      ]
+    },
+    "expected": "======================================================================\n  STRUCTURED OUTPUT \u2014 live-provider acceptance (docs example)\n======================================================================\n  prompt : 'The hotel was fantastic but expensive.'\n  schema : Review(sentiment: str, score: float, summary: str)\n  models : claude-haiku-4-5-20251001\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  MODEL: claude-haiku-4-5-20251001\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  [non-streaming]  runner.run()\n    raw content : ''\n    parsed      : str (NOT a Review!) -> \"h'\"\n    \u274c FAIL  run()          structured_output populated as Review\n  [streaming]      runner.run_stream()\n    streamed    : \"j\\\\\\\\\ud83d\ude00'hcm \\nimj\u00e9\u2713\"\n    parsed      : str (NOT a Review!) -> 'jhkmekmd\"\ud83d\ude00\ud83d\ude00\u2713j l\"j\u2713\ud83d\ude00l'\n    \u274c FAIL  run_stream()   structured object exposed in stream\n\n======================================================================\n  SUMMARY\n======================================================================\n  model                        run()      run_stream()  \n  claude-haiku-4-5-20251001    \u274c          \u274c             \n\n  Legend: \u2705 = structured_output is a populated Review\n          \u274c = None or wrong shape (the reported bug)\n<exit 1>",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "stdout of main() with a stub runner per model, then <exit N>"
+  },
+  {
+    "id": "scripts.structured-output.0011",
+    "area": "scripts",
+    "kind": "evaluate",
+    "compare": "bytes",
+    "input": {
+      "argv": [
+        "gemini/gemini-2.5-flash",
+        "gpt-4o-mini"
+      ],
+      "scenarios": [
+        {
+          "model": "gemini/gemini-2.5-flash",
+          "run": {
+            "raise": {
+              "type": "ValueError",
+              "message": "bad key\"\"d\ud83d\ude00h\ud83d\ude00\u00e9c l\"\nag\ud83d\ude00ah\njklh\\\u00e9\u2713 '\\b \\mbkfkh'l\\h\nfai\u00e9'dil\n'aa\ud83d\ude00dh\u00e9  mh\nlb\u2713hckj\u2713'cfmhlek''g\"\u00e9\\klahhdfkg\ud83d\ude00\\ jd eemd jm\ud83d\ude00f\u2713\ud83d\ude00\u00e9bbdb\\e\" g gjmc"
+            }
+          },
+          "stream": {
+            "deltas": [
+              "a \\hibc\u00e9ecg\ne'e\n feil'\ud83d\ude00\n''\n"
+            ],
+            "key": "parsed",
+            "structured": {
+              "sentiment": "n\u00e9gatif",
+              "score": 8,
+              "summary": "'jc\u00e9\u00e9jf\\\u2713\ud83d\ude00lda\" bbl\u2713\u00e9\ud83d\ude00km\nhd"
+            }
+          }
+        },
+        {
+          "model": "gpt-4o-mini",
+          "run": {
+            "content": null,
+            "structured": null
+          },
+          "stream": {
+            "deltas": [
+              "\nfba",
+              "c\ud83d\ude00\\\u00e9\\e'\u2713cb\ud83d\ude00cf\nklc\u2713'laklfhieaifd'cckh"
+            ],
+            "key": "structured_output",
+            "structured": null
+          }
+        }
+      ]
+    },
+    "expected": "======================================================================\n  STRUCTURED OUTPUT \u2014 live-provider acceptance (docs example)\n======================================================================\n  prompt : 'The hotel was fantastic but expensive.'\n  schema : Review(sentiment: str, score: float, summary: str)\n  models : gemini/gemini-2.5-flash, gpt-4o-mini\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  MODEL: gemini/gemini-2.5-flash\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  [non-streaming]  runner.run()\n    \u274c ERROR \u2014 ValueError: bad key\"\"d\ud83d\ude00h\ud83d\ude00\u00e9c l\"\nag\ud83d\ude00ah\njklh\\\u00e9\u2713 '\\b \\mbkfkh'l\\h\nfai\u00e9'dil\n'aa\ud83d\ude00dh\u00e9  mh\nlb\u2713hckj\u2713'cfmhlek''g\"\u00e9\\klahhdfkg\ud83d\ude00\\ jd eemd jm\ud83d\ude00f\u2713\ud83d\ude00\u00e9b\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  MODEL: gpt-4o-mini\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  [non-streaming]  runner.run()\n    raw content : ''\n    parsed      : structured_output = None\n    \u274c FAIL  run()          structured_output populated as Review\n  [streaming]      runner.run_stream()\n    streamed    : \"\\nfbac\ud83d\ude00\\\\\u00e9\\\\e'\u2713cb\ud83d\ude00cf\\nklc\u2713'laklfhieaifd'cckh\"\n    parsed      : structured_output = None\n    \u274c FAIL  run_stream()   structured object exposed in stream\n\n======================================================================\n  SUMMARY\n======================================================================\n  model                        run()      run_stream()  \n  gemini/gemini-2.5-flash      SKIPPED    SKIPPED        (error: ValueError)\n  gpt-4o-mini                  \u274c          \u274c             \n\n  Legend: \u2705 = structured_output is a populated Review\n          \u274c = None or wrong shape (the reported bug)\n<exit 1>",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "stdout of main() with a stub runner per model, then <exit N>"
+  },
+  {
+    "id": "scripts.structured-output.0012",
+    "area": "scripts",
+    "kind": "evaluate",
+    "compare": "bytes",
+    "input": {
+      "argv": [
+        "gemini/gemini-2.5-flash",
+        "m-bd81",
+        "gpt-4o-mini"
+      ],
+      "scenarios": [
+        {
+          "model": "gemini/gemini-2.5-flash",
+          "run": {
+            "raise": {
+              "type": "RuntimeError",
+              "message": "connection resetcah\"mk'\u2713j\ud83d\ude00\ud83d\ude00jhdf\"i\"'maj\"i\n 'ema\ncbf\u00e9c\\'cjmgh\nf\"k\u00e9l\u2713khk\u2713 \\a\ud83d\ude00\u2713g\ud83d\ude00e\n\"\u00e9\naj\u00e9\\l\u2713ga c\nib\ud83d\ude00ie\nad\ud83d\ude00\u00e9icl\"\ndi\n"
+            }
+          },
+          "stream": {
+            "deltas": [],
+            "key": "parsed",
+            "structured": {
+              "sentiment": "positive",
+              "score": 7
+            }
+          }
+        },
+        {
+          "model": "m-bd81",
+          "run": {
+            "content": " \u00e9l\\i\\\u2713h'\ud83d\ude00f\"\u2713\\\ud83d\ude00ig\\eb\ud83d\ude00jgf\ud83d\ude00 \\kmbj h\ud83d\ude00 \\fbg\u00e9'ibghaffgccmkhjkkh '\u00e9je'a\u00e9aec\\d\n \\h\u00e9d\u2713a",
+            "structured": "   '"
+          },
+          "stream": {
+            "deltas": [],
+            "key": "structured_output",
+            "structured": {
+              "sentiment": "n\u00e9gatif",
+              "score": 1,
+              "summary": "gm\\d\"m\ni\ud83d\ude00\"a\"ic\u00e9'\u00e9k\u2713hi"
+            }
+          }
+        },
+        {
+          "model": "gpt-4o-mini",
+          "run": {
+            "raise": {
+              "type": "RuntimeError",
+              "message": "Missing API key for provider \u00e9eb\nbe\u00e9mlejbcjl\u00e9b bkl\ud83d\ude00ae\ud83d\ude00\na\nh\\baidf\nbaj\"\ud83d\ude00fjim\"\u00e9ih\"k\ud83d\ude00\n"
+            }
+          },
+          "stream": {
+            "deltas": [],
+            "key": "structured",
+            "structured": {
+              "sentiment": "it's ok",
+              "score": 0.30000000000000004,
+              "summary": "bfl''\\gebkk\n\u2713\ni\u00e9a'b' \\"
+            }
+          }
+        }
+      ]
+    },
+    "expected": "======================================================================\n  STRUCTURED OUTPUT \u2014 live-provider acceptance (docs example)\n======================================================================\n  prompt : 'The hotel was fantastic but expensive.'\n  schema : Review(sentiment: str, score: float, summary: str)\n  models : gemini/gemini-2.5-flash, m-bd81, gpt-4o-mini\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  MODEL: gemini/gemini-2.5-flash\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  [non-streaming]  runner.run()\n    \u274c ERROR \u2014 RuntimeError: connection resetcah\"mk'\u2713j\ud83d\ude00\ud83d\ude00jhdf\"i\"'maj\"i\n 'ema\ncbf\u00e9c\\'cjmgh\nf\"k\u00e9l\u2713khk\u2713 \\a\ud83d\ude00\u2713g\ud83d\ude00e\n\"\u00e9\naj\u00e9\\l\u2713ga c\nib\ud83d\ude00ie\nad\ud83d\ude00\u00e9icl\"\ndi\n\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  MODEL: m-bd81\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  [non-streaming]  runner.run()\n    raw content : ' \u00e9l\\\\i\\\\\u2713h\\'\ud83d\ude00f\"\u2713\\\\\ud83d\ude00ig\\\\eb\ud83d\ude00jgf\ud83d\ude00 \\\\kmbj h\ud83d\ude00 \\\\fbg\u00e9\\'ibghaffgccmkhjkkh \\'\u00e9je\\'a\u00e9aec\\\\d\\n \\\\h\u00e9d\u2713a'\n    parsed      : str (NOT a Review!) -> \"   '\"\n    \u274c FAIL  run()          structured_output populated as Review\n  [streaming]      runner.run_stream()\n    streamed    : ''\n    parsed      : Review(sentiment='n\u00e9gatif', score=1.0, summary='gm\\\\d\"m\\ni\ud83d\ude00\"a\"ic\u00e9\\'\u00e9k\u2713hi')\n    \u2705 PASS  run_stream()   structured object exposed in stream\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  MODEL: gpt-4o-mini\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  [non-streaming]  runner.run()\n    \u23ed\ufe0f  SKIPPED \u2014 no API key for this provider (Missing API key for provider \u00e9eb\nbe\u00e9mlejbcjl\u00e9b bkl\ud83d\ude00ae\ud83d\ude00\na\nh\\b)\n\n======================================================================\n  SUMMARY\n======================================================================\n  model                        run()      run_stream()  \n  gemini/gemini-2.5-flash      SKIPPED    SKIPPED        (error: RuntimeError)\n  m-bd81                       \u274c          \u2705             \n  gpt-4o-mini                  SKIPPED    SKIPPED        (no api key)\n\n  Legend: \u2705 = structured_output is a populated Review\n          \u274c = None or wrong shape (the reported bug)\n<exit 1>",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "stdout of main() with a stub runner per model, then <exit N>"
+  },
+  {
+    "id": "scripts.structured-output.0013",
+    "area": "scripts",
+    "kind": "evaluate",
+    "compare": "bytes",
+    "input": {
+      "argv": [
+        "gemini/gemini-2.5-flash",
+        "gemini/gemini-2.5-flash",
+        "gpt-4o-mini"
+      ],
+      "scenarios": [
+        {
+          "model": "gemini/gemini-2.5-flash",
+          "run": {
+            "content": "k aj\u00e9e",
+            "structured": {
+              "sentiment": "positive",
+              "score": 0.30000000000000004,
+              "summary": "''kc"
+            }
+          },
+          "stream": {
+            "deltas": [
+              "a\" ibg\\\\\"dk\u00e9a"
+            ],
+            "key": "structured",
+            "structured": null
+          }
+        },
+        {
+          "model": "gemini/gemini-2.5-flash",
+          "run": {
+            "content": "'ce\u2713g'cd\\\u00e9lebkjgh ckfddbi\"\u2713c\\bgdjkibb\"l\ud83d\ude00jgc\ud83d\ude00'ei'c\u2713'",
+            "structured": {
+              "sentiment": "n\u00e9gatif",
+              "score": 6,
+              "summary": "bjmf\"m\u2713c\\miiea\nhf'e\nd\\'lgffa\ud83d\ude00'bbdf\u00e9ab\u2713ki\u00e9g\u2713\n bhdkja\\daj\"\\\u2713"
+            }
+          },
+          "stream": {
+            "deltas": [
+              "j'd\u00e9\\\nf'\"gdc\"lk\ud83d\ude00\ud83d\ude00ji\\g"
+            ],
+            "key": "structured",
+            "structured": {
+              "score": 0.30000000000000004,
+              "summary": "hee\ud83d\ude00igacglcg lgm' \u2713\ud83d\ude00'ga lah\u2713\u00e9bee\"mkfli\ud83d\ude00bdigi\ud83d\ude00 "
+            }
+          }
+        },
+        {
+          "model": "gpt-4o-mini",
+          "run": {
+            "content": "g\"\\k'm\n\u00e9gdfgljmidgibk\u00e9e\u00e9\nb'k\u2713j\nel\u00e9\u00e9g\n''ff\\ e\u2713e\ud83d\ude00lm\"i\u00e9\u00e9\ud83d\ude00i\ud83d\ude00c\"jhf\ud83d\ude00eh\"iemi\u2713ejg",
+            "structured": {
+              "sentiment": "positive",
+              "score": 9,
+              "summary": "'e\n\u00e9\"mhibc\u00e9e\u00e9f j gb\\hillmmbl\"\"kbgbcb\ncdhik\ud83d\ude00i\\adiejkg\\"
+            }
+          },
+          "stream": {
+            "deltas": [
+              "'g\u2713g\u2713\"\u2713b\\g\u00e9 i\""
+            ],
+            "key": "parsed",
+            "structured": {
+              "sentiment": "positive",
+              "score": 0.30000000000000004,
+              "summary": "j\ud83d\ude00hic\ud83d\ude00\"l"
+            }
+          }
+        }
+      ]
+    },
+    "expected": "======================================================================\n  STRUCTURED OUTPUT \u2014 live-provider acceptance (docs example)\n======================================================================\n  prompt : 'The hotel was fantastic but expensive.'\n  schema : Review(sentiment: str, score: float, summary: str)\n  models : gemini/gemini-2.5-flash, gemini/gemini-2.5-flash, gpt-4o-mini\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  MODEL: gemini/gemini-2.5-flash\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  [non-streaming]  runner.run()\n    raw content : 'k aj\u00e9e'\n    parsed      : Review(sentiment='positive', score=0.30000000000000004, summary=\"''kc\")\n    \u2705 PASS  run()          structured_output populated as Review\n  [streaming]      runner.run_stream()\n    streamed    : 'a\" ibg\\\\\\\\\"dk\u00e9a'\n    parsed      : structured_output = None\n    \u274c FAIL  run_stream()   structured object exposed in stream\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  MODEL: gemini/gemini-2.5-flash\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  [non-streaming]  runner.run()\n    raw content : '\\'ce\u2713g\\'cd\\\\\u00e9lebkjgh ckfddbi\"\u2713c\\\\bgdjkibb\"l\ud83d\ude00jgc\ud83d\ude00\\'ei\\'c\u2713\\''\n    parsed      : Review(sentiment='n\u00e9gatif', score=6.0, summary='bjmf\"m\u2713c\\\\miiea\\nhf\\'e\\nd\\\\\\'lgffa\ud83d\ude00\\'bbdf\u00e9ab\u2713ki')\n    \u2705 PASS  run()          structured_output populated as Review\n  [streaming]      runner.run_stream()\n    streamed    : 'j\\'d\u00e9\\\\\\nf\\'\"gdc\"lk\ud83d\ude00\ud83d\ude00ji\\\\g'\n    parsed      : dict (NOT a Review!) -> {'score': 0.30000000000000004, 'summary': 'hee\ud83d\ude00igacglcg lgm\\' \u2713\ud83d\ude00\\'ga lah\u2713\u00e9bee\"mkfli\ud83d\ude00bdigi\ud83d\ude00 '}\n    \u274c FAIL  run_stream()   structured object exposed in stream\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  MODEL: gpt-4o-mini\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  [non-streaming]  runner.run()\n    raw content : 'g\"\\\\k\\'m\\n\u00e9gdfgljmidgibk\u00e9e\u00e9\\nb\\'k\u2713j\\nel\u00e9\u00e9g\\n\\'\\'ff\\\\ e\u2713e\ud83d\ude00lm\"i\u00e9\u00e9\ud83d\ude00i\ud83d\ude00c\"jhf\ud83d\ude00eh\"iemi\u2713ejg'\n    parsed      : Review(sentiment='positive', score=9.0, summary='\\'e\\n\u00e9\"mhibc\u00e9e\u00e9f j gb\\\\hillmmbl\"\"kbgbcb\\ncdh')\n    \u2705 PASS  run()          structured_output populated as Review\n  [streaming]      runner.run_stream()\n    streamed    : '\\'g\u2713g\u2713\"\u2713b\\\\g\u00e9 i\"'\n    parsed      : Review(sentiment='positive', score=0.30000000000000004, summary='j\ud83d\ude00hic\ud83d\ude00\"l')\n    \u2705 PASS  run_stream()   structured object exposed in stream\n\n======================================================================\n  SUMMARY\n======================================================================\n  model                        run()      run_stream()  \n  gemini/gemini-2.5-flash      \u2705          \u274c             \n  gemini/gemini-2.5-flash      \u2705          \u274c             \n  gpt-4o-mini                  \u2705          \u2705             \n\n  Legend: \u2705 = structured_output is a populated Review\n          \u274c = None or wrong shape (the reported bug)\n<exit 1>",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "stdout of main() with a stub runner per model, then <exit N>"
+  },
+  {
+    "id": "scripts.structured-output.0014",
+    "area": "scripts",
+    "kind": "evaluate",
+    "compare": "bytes",
+    "input": {
+      "argv": [
+        "gemini/gemini-2.5-flash",
+        "gemini/gemini-2.5-flash"
+      ],
+      "scenarios": [
+        {
+          "model": "gemini/gemini-2.5-flash",
+          "run": {
+            "content": null,
+            "structured": "e "
+          },
+          "stream": {
+            "deltas": [
+              "lb'\u00e9jh\"em\\\u2713dgmca\u2713k\u00e9ejef\ud83d\ude00b'\ni\u2713"
+            ],
+            "key": "structured",
+            "structured": {
+              "sentiment": "it's ok",
+              "score": 0.30000000000000004,
+              "summary": "l h ebaik\"jjf\u00e9mhi'\ud83d\ude00\ud83d\ude00\n\"bdlf'\"\"\\\u00e9\u2713a\\c\u00e9\u2713adkdl'd\nma\"'"
+            }
+          }
+        },
+        {
+          "model": "gemini/gemini-2.5-flash",
+          "run": {
+            "raise": {
+              "type": "RuntimeError",
+              "message": "API unavailablee\n\\ce\nimj\n\"\n\\hfk\ud83d\ude00a\ud83d\ude00lj\u00e9'mbcb\u00e9\u2713jjkj\\dea'ajbegm b \nl\"\ud83d\ude00\u00e9i\\mekjmj\"gh\ud83d\ude00ljdhdil h'e\n'jebda\ud83d\ude00ccf\"\nc da\\m\u2713jc\"\u2713mj\u00e9\u00e9 leafj\" m\"\"bg\u00e9dlmkj\ud83d\ude00ah\n'\\ca i' gh\u00e9"
+            }
+          },
+          "stream": {
+            "deltas": [
+              "\\egbebf\u2713'jej",
+              "l",
+              "jdi\u2713'h\"\u00e9m\\ihf"
+            ],
+            "key": "parsed",
+            "structured": {
+              "sentiment": "it's ok",
+              "score": 1.8,
+              "summary": "\u00e9"
+            }
+          }
+        }
+      ]
+    },
+    "expected": "======================================================================\n  STRUCTURED OUTPUT \u2014 live-provider acceptance (docs example)\n======================================================================\n  prompt : 'The hotel was fantastic but expensive.'\n  schema : Review(sentiment: str, score: float, summary: str)\n  models : gemini/gemini-2.5-flash, gemini/gemini-2.5-flash\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  MODEL: gemini/gemini-2.5-flash\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  [non-streaming]  runner.run()\n    raw content : ''\n    parsed      : str (NOT a Review!) -> 'e '\n    \u274c FAIL  run()          structured_output populated as Review\n  [streaming]      runner.run_stream()\n    streamed    : 'lb\\'\u00e9jh\"em\\\\\u2713dgmca\u2713k\u00e9ejef\ud83d\ude00b\\'\\ni\u2713'\n    parsed      : Review(sentiment=\"it's ok\", score=0.30000000000000004, summary='l h ebaik\"jjf\u00e9mhi\\'\ud83d\ude00\ud83d\ude00\\n\"bdlf\\'\"\"\\\\\u00e9\u2713a\\\\c\u00e9\u2713adk')\n    \u2705 PASS  run_stream()   structured object exposed in stream\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  MODEL: gemini/gemini-2.5-flash\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  [non-streaming]  runner.run()\n    \u274c ERROR \u2014 RuntimeError: API unavailablee\n\\ce\nimj\n\"\n\\hfk\ud83d\ude00a\ud83d\ude00lj\u00e9'mbcb\u00e9\u2713jjkj\\dea'ajbegm b \nl\"\ud83d\ude00\u00e9i\\mekjmj\"gh\ud83d\ude00ljdhdil h'e\n'jebda\ud83d\ude00ccf\"\nc da\\m\u2713jc\"\u2713mj\u00e9\u00e9 l\n\n======================================================================\n  SUMMARY\n======================================================================\n  model                        run()      run_stream()  \n  gemini/gemini-2.5-flash      \u274c          \u2705             \n  gemini/gemini-2.5-flash      SKIPPED    SKIPPED        (error: RuntimeError)\n\n  Legend: \u2705 = structured_output is a populated Review\n          \u274c = None or wrong shape (the reported bug)\n<exit 1>",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "stdout of main() with a stub runner per model, then <exit N>"
+  },
+  {
+    "id": "scripts.structured-output.0015",
+    "area": "scripts",
+    "kind": "evaluate",
+    "compare": "bytes",
+    "input": {
+      "argv": [
+        "gemini/gemini-2.5-flash"
+      ],
+      "scenarios": [
+        {
+          "model": "gemini/gemini-2.5-flash",
+          "run": {
+            "content": "b\\hamd'\"'m\"\u00e9\"g'mb\u00e9mm \"\"m\u2713db'kd\u00e9f\u2713fl\ud83d\ude00\nfle\u2713clam\u2713llld' \u2713\u2713\n jmjaf\\j\u2713eih \ni\n\\bgk\\\u2713m\\gceg\\ckkkelg 'kfg'gf\u00e9\u00e9fcdcl",
+            "structured": null
+          },
+          "stream": {
+            "deltas": [
+              "mda\n\u00e9\"eegb'g ",
+              "g \ud83d\ude00ml\u00e9\ud83d\ude00ejljb'\"\u2713ki c hefd\ud83d\ude00\ud83d\ude00mh",
+              "\"a\u2713cmlde\ud83d\ude00g\u2713hbjii\u2713je\\ihji\u00e9llmcgdm\n\ud83d\ude00\ud83d\ude00",
+              "ah\u00e9 m'famebia\"fd\u00e9a\n \\\ud83d\ude00 g ihe\nhh\\\ud83d\ude00f f\n\nd"
+            ],
+            "key": "parsed",
+            "structured": {
+              "sentiment": "it's ok",
+              "score": 0.30000000000000004
+            }
+          }
+        }
+      ]
+    },
+    "expected": "======================================================================\n  STRUCTURED OUTPUT \u2014 live-provider acceptance (docs example)\n======================================================================\n  prompt : 'The hotel was fantastic but expensive.'\n  schema : Review(sentiment: str, score: float, summary: str)\n  models : gemini/gemini-2.5-flash\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  MODEL: gemini/gemini-2.5-flash\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  [non-streaming]  runner.run()\n    raw content : 'b\\\\hamd\\'\"\\'m\"\u00e9\"g\\'mb\u00e9mm \"\"m\u2713db\\'kd\u00e9f\u2713fl\ud83d\ude00\\nfle\u2713clam\u2713llld\\' \u2713\u2713\\n jmjaf\\\\j\u2713eih \\ni\\n\\\\bgk\\\\\u2713m\\\\g'\n    parsed      : structured_output = None\n    \u274c FAIL  run()          structured_output populated as Review\n  [streaming]      runner.run_stream()\n    streamed    : 'mda\\n\u00e9\"eegb\\'g g \ud83d\ude00ml\u00e9\ud83d\ude00ejljb\\'\"\u2713ki c hefd\ud83d\ude00\ud83d\ude00mh\"a\u2713cmlde\ud83d\ude00g\u2713hbjii\u2713je\\\\ihji\u00e9llmcgdm\\n\ud83d\ude00\ud83d\ude00ah\u00e9 '\n    parsed      : dict (NOT a Review!) -> {'sentiment': \"it's ok\", 'score': 0.30000000000000004}\n    \u274c FAIL  run_stream()   structured object exposed in stream\n\n======================================================================\n  SUMMARY\n======================================================================\n  model                        run()      run_stream()  \n  gemini/gemini-2.5-flash      \u274c          \u274c             \n\n  Legend: \u2705 = structured_output is a populated Review\n          \u274c = None or wrong shape (the reported bug)\n<exit 1>",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "stdout of main() with a stub runner per model, then <exit N>"
+  },
+  {
+    "id": "scripts.structured-output.0016",
+    "area": "scripts",
+    "kind": "evaluate",
+    "compare": "bytes",
+    "input": {
+      "argv": [
+        "m-d1af"
+      ],
+      "scenarios": [
+        {
+          "model": "m-d1af",
+          "run": {
+            "content": null,
+            "structured": {
+              "sentiment": "mixed",
+              "score": 2,
+              "summary": " eh cg'\u00e9fleg'\\\"jae \u2713"
+            }
+          },
+          "stream": {
+            "deltas": [
+              "\n\ud83d\ude00jfaihh\n \n\"\\\nj",
+              "kk\n",
+              "\u00e9ie",
+              "jhb\u2713d"
+            ],
+            "key": "structured_output",
+            "structured": {
+              "sentiment": "positive",
+              "score": 6.0,
+              "summary": "'l mf'\u00e9edmkgdfj\"jedhkkfi\u2713gefl\\ bj\\\ud83d\ude00ma 'lid f "
+            }
+          }
+        }
+      ]
+    },
+    "expected": "======================================================================\n  STRUCTURED OUTPUT \u2014 live-provider acceptance (docs example)\n======================================================================\n  prompt : 'The hotel was fantastic but expensive.'\n  schema : Review(sentiment: str, score: float, summary: str)\n  models : m-d1af\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  MODEL: m-d1af\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  [non-streaming]  runner.run()\n    raw content : ''\n    parsed      : Review(sentiment='mixed', score=2.0, summary=' eh cg\\'\u00e9fleg\\'\\\\\"jae \u2713')\n    \u2705 PASS  run()          structured_output populated as Review\n  [streaming]      runner.run_stream()\n    streamed    : '\\n\ud83d\ude00jfaihh\\n \\n\"\\\\\\njkk\\n\u00e9iejhb\u2713d'\n    parsed      : Review(sentiment='positive', score=6.0, summary='\\'l mf\\'\u00e9edmkgdfj\"jedhkkfi\u2713gefl\\\\ bj\\\\\ud83d\ude00ma \\'l')\n    \u2705 PASS  run_stream()   structured object exposed in stream\n\n======================================================================\n  SUMMARY\n======================================================================\n  model                        run()      run_stream()  \n  m-d1af                       \u2705          \u2705             \n\n  Legend: \u2705 = structured_output is a populated Review\n          \u274c = None or wrong shape (the reported bug)\n<exit 0>",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "stdout of main() with a stub runner per model, then <exit N>"
+  },
+  {
+    "id": "scripts.structured-output.0017",
+    "area": "scripts",
+    "kind": "evaluate",
+    "compare": "bytes",
+    "input": {
+      "argv": [
+        "gemini/gemini-2.5-flash",
+        "m-7d89",
+        "gemini/gemini-2.5-flash"
+      ],
+      "scenarios": [
+        {
+          "model": "gemini/gemini-2.5-flash",
+          "run": {
+            "content": "hg\"\"g\"\u00e9\niihjmada\ud83d\ude00'\u2713klam jiied",
+            "structured": {
+              "sentiment": "n\u00e9gatif",
+              "score": 6.0,
+              "summary": "\"\"\ud83d\ude00'he\ud83d\ude00\\k\u00e9\u2713\\\njhj  mk\u2713kdke\n\ud83d\ude00am\\\"\\\n\"a"
+            }
+          },
+          "stream": {
+            "deltas": [
+              "\ud83d\ude00jkick amibhl\"\n\u2713mieb\u00e9lk\\egb\"abigch"
+            ],
+            "key": "structured_output",
+            "structured": {
+              "sentiment": "mixed",
+              "score": 6,
+              "summary": " jigm\\ljfhkgj\n \u00e9d'\u2713m \"'ec'lledcd\ud83d\ude00ja  l'\\gg'de\"ga\u2713hk\u2713\"gg"
+            }
+          }
+        },
+        {
+          "model": "m-7d89",
+          "run": {
+            "content": " \\'\\\\bf\ud83d\ude00eh\"c\u2713a\\\u2713edc\ud83d\ude00bcm\u00e9d\u2713kj l\n\u00e9 'k\u2713cjce\u00e9\n\\h\nkc\"ml\\m bb'e\ud83d\ude00\u00e9d\u00e9j\\d \"kkfdhc'ilb\"h\\d\\l\u2713\"\ud83d\ude00c\"\"clf\ud83d\ude00cd''\\lh",
+            "structured": "\u2713\\"
+          },
+          "stream": {
+            "deltas": [
+              "\"ee\"'f'a\n \u00e9\u2713\u00e9l \"\"\ud83d\ude00",
+              "\ud83d\ude00jm\u00e9hcdgdcl\"bb\"ck\\\"a'fd\u00e9'b'll'\\\"aclll",
+              "\n\u00e9\n\u2713kih\\ec\u00e9fkdb\\dlkb db\nb\u00e9jh\"d'\"h"
+            ],
+            "key": "structured",
+            "structured": {
+              "sentiment": "n\u00e9gatif",
+              "score": 5.0,
+              "summary": "\u2713f\nfa'\u2713a\ud83d\ude00\u00e9e\u2713 ",
+              "extra": "ignored"
+            }
+          }
+        },
+        {
+          "model": "gemini/gemini-2.5-flash",
+          "run": {
+            "content": null,
+            "structured": "'c\nj"
+          },
+          "stream": {
+            "deltas": [
+              "\n a\n'i'ejdbaj\ng \ud83d\ude00bf\u00e9\nejb\ud83d\ude00\u2713lldei\ud83d\ude00\u00e9 d'i",
+              "\u2713e\u00e9\u2713k\\d\\\ud83d\ude00ajg'hc\ud83d\ude00mb",
+              "gg'gegcea'd\u2713k\u2713da'bddi\"\\mkb'",
+              "k\u00e9d\\edl a\"d'h\u2713gmc\u2713\u2713hk\\kakg"
+            ],
+            "key": "structured_output",
+            "structured": {
+              "sentiment": "positive",
+              "score": 7,
+              "summary": "ea\\\\le'hic\na"
+            }
+          }
+        }
+      ]
+    },
+    "expected": "======================================================================\n  STRUCTURED OUTPUT \u2014 live-provider acceptance (docs example)\n======================================================================\n  prompt : 'The hotel was fantastic but expensive.'\n  schema : Review(sentiment: str, score: float, summary: str)\n  models : gemini/gemini-2.5-flash, m-7d89, gemini/gemini-2.5-flash\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  MODEL: gemini/gemini-2.5-flash\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  [non-streaming]  runner.run()\n    raw content : 'hg\"\"g\"\u00e9\\niihjmada\ud83d\ude00\\'\u2713klam jiied'\n    parsed      : Review(sentiment='n\u00e9gatif', score=6.0, summary='\"\"\ud83d\ude00\\'he\ud83d\ude00\\\\k\u00e9\u2713\\\\\\njhj  mk\u2713kdke\\n\ud83d\ude00am\\\\\"\\\\\\n\"a')\n    \u2705 PASS  run()          structured_output populated as Review\n  [streaming]      runner.run_stream()\n    streamed    : '\ud83d\ude00jkick amibhl\"\\n\u2713mieb\u00e9lk\\\\egb\"abigch'\n    parsed      : Review(sentiment='mixed', score=6.0, summary=' jigm\\\\ljfhkgj\\n \u00e9d\\'\u2713m \"\\'ec\\'lledcd\ud83d\ude00ja  l\\'\\\\')\n    \u2705 PASS  run_stream()   structured object exposed in stream\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  MODEL: m-7d89\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  [non-streaming]  runner.run()\n    raw content : ' \\\\\\'\\\\\\\\bf\ud83d\ude00eh\"c\u2713a\\\\\u2713edc\ud83d\ude00bcm\u00e9d\u2713kj l\\n\u00e9 \\'k\u2713cjce\u00e9\\n\\\\h\\nkc\"ml\\\\m bb\\'e\ud83d\ude00\u00e9d\u00e9j\\\\d \"kkfdhc\\'ilb\"h\\\\d'\n    parsed      : str (NOT a Review!) -> '\u2713\\\\'\n    \u274c FAIL  run()          structured_output populated as Review\n  [streaming]      runner.run_stream()\n    streamed    : '\"ee\"\\'f\\'a\\n \u00e9\u2713\u00e9l \"\"\ud83d\ude00\ud83d\ude00jm\u00e9hcdgdcl\"bb\"ck\\\\\"a\\'fd\u00e9\\'b\\'ll\\'\\\\\"aclll\\n\u00e9\\n\u2713kih\\\\ec\u00e9fkdb\\\\dlkb db\\nb'\n    parsed      : Review(sentiment='n\u00e9gatif', score=5.0, summary=\"\u2713f\\nfa'\u2713a\ud83d\ude00\u00e9e\u2713 \")\n    \u2705 PASS  run_stream()   structured object exposed in stream\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  MODEL: gemini/gemini-2.5-flash\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  [non-streaming]  runner.run()\n    raw content : ''\n    parsed      : str (NOT a Review!) -> \"'c\\nj\"\n    \u274c FAIL  run()          structured_output populated as Review\n  [streaming]      runner.run_stream()\n    streamed    : '\\n a\\n\\'i\\'ejdbaj\\ng \ud83d\ude00bf\u00e9\\nejb\ud83d\ude00\u2713lldei\ud83d\ude00\u00e9 d\\'i\u2713e\u00e9\u2713k\\\\d\\\\\ud83d\ude00ajg\\'hc\ud83d\ude00mbgg\\'gegcea\\'d\u2713k\u2713da\\'bddi\"\\\\mk'\n    parsed      : Review(sentiment='positive', score=7.0, summary=\"ea\\\\\\\\le'hic\\na\")\n    \u2705 PASS  run_stream()   structured object exposed in stream\n\n======================================================================\n  SUMMARY\n======================================================================\n  model                        run()      run_stream()  \n  gemini/gemini-2.5-flash      \u2705          \u2705             \n  m-7d89                       \u274c          \u2705             \n  gemini/gemini-2.5-flash      \u274c          \u2705             \n\n  Legend: \u2705 = structured_output is a populated Review\n          \u274c = None or wrong shape (the reported bug)\n<exit 1>",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "stdout of main() with a stub runner per model, then <exit N>"
+  },
+  {
+    "id": "scripts.structured-output.0018",
+    "area": "scripts",
+    "kind": "evaluate",
+    "compare": "bytes",
+    "input": {
+      "argv": [
+        "gpt-4o-mini",
+        "gpt-4o-mini"
+      ],
+      "scenarios": [
+        {
+          "model": "gpt-4o-mini",
+          "run": {
+            "content": "\u2713\\lck\n\u2713 c f\"\ud83d\ude00hkh\u00e9igih\ud83d\ude00b '\u2713h\"dje\u00e9ki\u2713e\\kj \\\"fkmib\ud83d\ude00i\\l\nm\ud83d\ude00 lam",
+            "structured": {
+              "sentiment": "mixed",
+              "score": 4.143,
+              "summary": "h\u00e9 ggja'\u2713\"h\n'be \nj\\i'jji\u2713 d\\c\u2713d\u2713\"c\u00e9\\kidi\"a\ud83d\ude00"
+            }
+          },
+          "stream": {
+            "deltas": [
+              "mc\u00e9dcddfkflame\ud83d\ude00ijjcf k'\u00e9\ud83d\ude00lkg\ud83d\ude00i\ud83d\ude00\u00e9mljdhcak",
+              "\nlf\u00e9\u00e9h\ne\ud83d\ude00\ud83d\ude00mgkh\ud83d\ude00 ellbcccg'm\nfjjea'\u2713h\\ldeg"
+            ],
+            "key": "structured_output",
+            "structured": "\u2713"
+          }
+        },
+        {
+          "model": "gpt-4o-mini",
+          "run": {
+            "raise": {
+              "type": "ValueError",
+              "message": "connection reseta\u00e9gacf\"f'\ndbh\u2713ahbeaei'bgag  g\u2713'efgjal\ud83d\ude00jb  'kl\ud83d\ude00mlb\u2713fcbikd'm\nbde \n\ni\ud83d\ude00'mh\u2713jei\u2713\u00e9 \\\u00e9k\u2713iffda\u2713kljh\u2713kk\ng\\\u2713d"
+            }
+          },
+          "stream": {
+            "deltas": [
+              "\ud83d\ude00akhgb",
+              "\"ehkj\\ffk\\h\nek\\li l\nfhjlha\naji\\ f",
+              "a\"\u2713\n\nb",
+              "ac\ud83d\ude00ej'gjd\"a\"dkj "
+            ],
+            "key": "parsed",
+            "structured": {
+              "sentiment": "positive",
+              "score": 10,
+              "summary": " jj\u00e9bbjebcg\u00e9egaa\u00e9 kmgigdei\u2713bl\u00e9\"ble\n\u2713geffdcilkabeg"
+            }
+          }
+        }
+      ]
+    },
+    "expected": "======================================================================\n  STRUCTURED OUTPUT \u2014 live-provider acceptance (docs example)\n======================================================================\n  prompt : 'The hotel was fantastic but expensive.'\n  schema : Review(sentiment: str, score: float, summary: str)\n  models : gpt-4o-mini, gpt-4o-mini\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  MODEL: gpt-4o-mini\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  [non-streaming]  runner.run()\n    raw content : '\u2713\\\\lck\\n\u2713 c f\"\ud83d\ude00hkh\u00e9igih\ud83d\ude00b \\'\u2713h\"dje\u00e9ki\u2713e\\\\kj \\\\\"fkmib\ud83d\ude00i\\\\l\\nm\ud83d\ude00 lam'\n    parsed      : Review(sentiment='mixed', score=4.143, summary='h\u00e9 ggja\\'\u2713\"h\\n\\'be \\nj\\\\i\\'jji\u2713 d\\\\c\u2713d\u2713\"c\u00e9\\\\kidi')\n    \u2705 PASS  run()          structured_output populated as Review\n  [streaming]      runner.run_stream()\n    streamed    : \"mc\u00e9dcddfkflame\ud83d\ude00ijjcf k'\u00e9\ud83d\ude00lkg\ud83d\ude00i\ud83d\ude00\u00e9mljdhcak\\nlf\u00e9\u00e9h\\ne\ud83d\ude00\ud83d\ude00mgkh\ud83d\ude00 ellbcccg'm\\nfjjea'\u2713h\\\\ldeg\"\n    parsed      : str (NOT a Review!) -> '\u2713'\n    \u274c FAIL  run_stream()   structured object exposed in stream\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  MODEL: gpt-4o-mini\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  [non-streaming]  runner.run()\n    \u274c ERROR \u2014 ValueError: connection reseta\u00e9gacf\"f'\ndbh\u2713ahbeaei'bgag  g\u2713'efgjal\ud83d\ude00jb  'kl\ud83d\ude00mlb\u2713fcbikd'm\nbde \n\ni\ud83d\ude00'mh\u2713jei\u2713\u00e9 \\\u00e9k\u2713iffda\u2713kljh\u2713kk\ng\\\u2713d\n\n======================================================================\n  SUMMARY\n======================================================================\n  model                        run()      run_stream()  \n  gpt-4o-mini                  \u2705          \u274c             \n  gpt-4o-mini                  SKIPPED    SKIPPED        (error: ValueError)\n\n  Legend: \u2705 = structured_output is a populated Review\n          \u274c = None or wrong shape (the reported bug)\n<exit 1>",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "stdout of main() with a stub runner per model, then <exit N>"
+  },
+  {
+    "id": "scripts.structured-output.0019",
+    "area": "scripts",
+    "kind": "evaluate",
+    "compare": "bytes",
+    "input": {
+      "argv": [
+        "gemini/gemini-2.5-flash",
+        "m-47d4",
+        "gemini/gemini-2.5-flash"
+      ],
+      "scenarios": [
+        {
+          "model": "gemini/gemini-2.5-flash",
+          "run": {
+            "raise": {
+              "type": "ValueError",
+              "message": "API unavailable\u2713fikm lj\\i"
+            }
+          },
+          "stream": {
+            "deltas": [
+              "gi \u2713ai\ud83d\ude00g\\\ud83d\ude00ef\u2713\u2713chcf\"\ng\nkfl\u2713mgk\u00e9j\ud83d\ude00\"\u00e9ail'h",
+              "j\"ad"
+            ],
+            "key": "structured",
+            "structured": {
+              "sentiment": "positive",
+              "score": 6,
+              "summary": ""
+            }
+          }
+        },
+        {
+          "model": "m-47d4",
+          "run": {
+            "raise": {
+              "type": "AgentExecutionError",
+              "message": "API unavailable 'ha\u2713ai\u00e9ifg"
+            }
+          },
+          "stream": {
+            "deltas": [
+              "l'k g\\\\bdmjhf",
+              "f fbl\u2713\"",
+              "ihfg\u2713a\n'iemj\"\u00e9jejgljm"
+            ],
+            "key": "structured_output",
+            "structured": null
+          }
+        },
+        {
+          "model": "gemini/gemini-2.5-flash",
+          "run": {
+            "content": "\\h\\h\u2713\ud83d\ude00\"bh\n klei\ud83d\ude00cl\"i\u2713jl\ud83d\ude00ki \"ck\"d\ud83d\ude00\n\"ba\ud83d\ude00l\u00e9j",
+            "structured": null
+          },
+          "stream": {
+            "deltas": [
+              "dfa\u2713gee''\\j'\ud83d\ude00deikmj",
+              "'\\dmb\\ec\u00e9h kmgacm"
+            ],
+            "key": "structured",
+            "structured": {
+              "score": 6.197,
+              "summary": "\ud83d\ude00\u00e9lcg\"\"j\"me"
+            }
+          }
+        }
+      ]
+    },
+    "expected": "======================================================================\n  STRUCTURED OUTPUT \u2014 live-provider acceptance (docs example)\n======================================================================\n  prompt : 'The hotel was fantastic but expensive.'\n  schema : Review(sentiment: str, score: float, summary: str)\n  models : gemini/gemini-2.5-flash, m-47d4, gemini/gemini-2.5-flash\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  MODEL: gemini/gemini-2.5-flash\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  [non-streaming]  runner.run()\n    \u274c ERROR \u2014 ValueError: API unavailable\u2713fikm lj\\i\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  MODEL: m-47d4\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  [non-streaming]  runner.run()\n    \u274c ERROR \u2014 AgentExecutionError: API unavailable 'ha\u2713ai\u00e9ifg\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  MODEL: gemini/gemini-2.5-flash\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  [non-streaming]  runner.run()\n    raw content : '\\\\h\\\\h\u2713\ud83d\ude00\"bh\\n klei\ud83d\ude00cl\"i\u2713jl\ud83d\ude00ki \"ck\"d\ud83d\ude00\\n\"ba\ud83d\ude00l\u00e9j'\n    parsed      : structured_output = None\n    \u274c FAIL  run()          structured_output populated as Review\n  [streaming]      runner.run_stream()\n    streamed    : \"dfa\u2713gee''\\\\j'\ud83d\ude00deikmj'\\\\dmb\\\\ec\u00e9h kmgacm\"\n    parsed      : dict (NOT a Review!) -> {'score': 6.197, 'summary': '\ud83d\ude00\u00e9lcg\"\"j\"me'}\n    \u274c FAIL  run_stream()   structured object exposed in stream\n\n======================================================================\n  SUMMARY\n======================================================================\n  model                        run()      run_stream()  \n  gemini/gemini-2.5-flash      SKIPPED    SKIPPED        (error: ValueError)\n  m-47d4                       SKIPPED    SKIPPED        (error: AgentExecutionError)\n  gemini/gemini-2.5-flash      \u274c          \u274c             \n\n  Legend: \u2705 = structured_output is a populated Review\n          \u274c = None or wrong shape (the reported bug)\n<exit 1>",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "stdout of main() with a stub runner per model, then <exit N>"
+  },
+  {
+    "id": "scripts.structured-output.0020",
+    "area": "scripts",
+    "kind": "evaluate",
+    "compare": "bytes",
+    "input": {
+      "argv": [
+        "gpt-4o-mini",
+        "claude-haiku-4-5-20251001"
+      ],
+      "scenarios": [
+        {
+          "model": "gpt-4o-mini",
+          "run": {
+            "content": "\"jjklegggc\ud83d\ude00hbhege\u2713c\nb l\\fkh\u2713\"kjc\u00e9\ud83d\ude00\u2713\ud83d\ude00hfi gam\n\u2713\ud83d\ude00\u2713kmb\nd \n\nlhklk'h\ud83d\ude00\u00e9'\n\ud83d\ude00\\h\"f\\jjcl\u2713\u2713\\icieej\nek\n''abgg\\\\fgdeljcaa\" \u00e9k",
+            "structured": {
+              "sentiment": "mixed",
+              "score": 6.586,
+              "summary": "\n"
+            }
+          },
+          "stream": {
+            "deltas": [
+              "\"k\ud83d\ude00h\\'lk'\nmckmmekdfb\"ejl\u00e9 ma\\a\""
+            ],
+            "key": "structured",
+            "structured": {
+              "sentiment": "mixed",
+              "score": [
+                1
+              ],
+              "summary": "md"
+            }
+          }
+        },
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "run": {
+            "content": null,
+            "structured": "b\""
+          },
+          "stream": {
+            "deltas": [],
+            "key": "structured_output",
+            "structured": {
+              "sentiment": "positive",
+              "score": 4
+            }
+          }
+        }
+      ]
+    },
+    "expected": "======================================================================\n  STRUCTURED OUTPUT \u2014 live-provider acceptance (docs example)\n======================================================================\n  prompt : 'The hotel was fantastic but expensive.'\n  schema : Review(sentiment: str, score: float, summary: str)\n  models : gpt-4o-mini, claude-haiku-4-5-20251001\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  MODEL: gpt-4o-mini\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  [non-streaming]  runner.run()\n    raw content : '\"jjklegggc\ud83d\ude00hbhege\u2713c\\nb l\\\\fkh\u2713\"kjc\u00e9\ud83d\ude00\u2713\ud83d\ude00hfi gam\\n\u2713\ud83d\ude00\u2713kmb\\nd \\n\\nlhklk\\'h\ud83d\ude00\u00e9\\'\\n\ud83d\ude00\\\\h\"f\\\\jjcl\u2713\u2713\\\\i'\n    parsed      : Review(sentiment='mixed', score=6.586, summary='\\n')\n    \u2705 PASS  run()          structured_output populated as Review\n  [streaming]      runner.run_stream()\n    streamed    : '\"k\ud83d\ude00h\\\\\\'lk\\'\\nmckmmekdfb\"ejl\u00e9 ma\\\\a\"'\n    parsed      : dict (NOT a Review!) -> {'sentiment': 'mixed', 'score': [1], 'summary': 'md'}\n    \u274c FAIL  run_stream()   structured object exposed in stream\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  MODEL: claude-haiku-4-5-20251001\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  [non-streaming]  runner.run()\n    raw content : ''\n    parsed      : str (NOT a Review!) -> 'b\"'\n    \u274c FAIL  run()          structured_output populated as Review\n  [streaming]      runner.run_stream()\n    streamed    : ''\n    parsed      : dict (NOT a Review!) -> {'sentiment': 'positive', 'score': 4}\n    \u274c FAIL  run_stream()   structured object exposed in stream\n\n======================================================================\n  SUMMARY\n======================================================================\n  model                        run()      run_stream()  \n  gpt-4o-mini                  \u2705          \u274c             \n  claude-haiku-4-5-20251001    \u274c          \u274c             \n\n  Legend: \u2705 = structured_output is a populated Review\n          \u274c = None or wrong shape (the reported bug)\n<exit 1>",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "stdout of main() with a stub runner per model, then <exit N>"
+  },
+  {
+    "id": "scripts.structured-output.0021",
+    "area": "scripts",
+    "kind": "evaluate",
+    "compare": "bytes",
+    "input": {
+      "argv": [
+        "gpt-4o-mini"
+      ],
+      "scenarios": [
+        {
+          "model": "gpt-4o-mini",
+          "run": {
+            "raise": {
+              "type": "AgentExecutionError",
+              "message": "connection resethl\ud83d\ude00\n\nhclb\ud83d\ude00'ajmji\\dgbbf\u2713 k\ud83d\ude00\ud83d\ude00el\u00e9hdgd\u00e9\n h\"cia\\dkffhhg \u00e9\u00e9\u2713md'\u00e9\"ddjjhi  klce\n\u2713m\nj\u2713ghfgiafdj\ud83d\ude00f\u2713la''\"da\\e\\cj\ndb\u00e9ama\\cd\u2713\\\ud83d\ude00lh\"ea'mf'b fd"
+            }
+          },
+          "stream": {
+            "deltas": [
+              "i'i\ud83d\ude00f\nba\"b\u2713ga\nk\ud83d\ude00ec\u2713\u00e9i g \u2713k\nfe\ud83d\ude00h\na",
+              " i\u2713'emhcbfe\\hikcjd",
+              "e\ud83d\ude00g\\ckg jgcekhehkbal\u00e9h\"gicmhc\n\ud83d\ude00m hdkcag",
+              "h\u2713b\u00e9g i"
+            ],
+            "key": "structured",
+            "structured": {
+              "sentiment": "positive",
+              "score": 0.30000000000000004,
+              "summary": "'d'm\"f\ud83d\ude00"
+            }
+          }
+        }
+      ]
+    },
+    "expected": "======================================================================\n  STRUCTURED OUTPUT \u2014 live-provider acceptance (docs example)\n======================================================================\n  prompt : 'The hotel was fantastic but expensive.'\n  schema : Review(sentiment: str, score: float, summary: str)\n  models : gpt-4o-mini\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  MODEL: gpt-4o-mini\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  [non-streaming]  runner.run()\n    \u274c ERROR \u2014 AgentExecutionError: connection resethl\ud83d\ude00\n\nhclb\ud83d\ude00'ajmji\\dgbbf\u2713 k\ud83d\ude00\ud83d\ude00el\u00e9hdgd\u00e9\n h\"cia\\dkffhhg \u00e9\u00e9\u2713md'\u00e9\"ddjjhi  klce\n\u2713m\nj\u2713ghfgiafdj\ud83d\ude00f\u2713la''\"da\\e\\cj\ndb\n\n======================================================================\n  SUMMARY\n======================================================================\n  model                        run()      run_stream()  \n  gpt-4o-mini                  SKIPPED    SKIPPED        (error: AgentExecutionError)\n\n  Legend: \u2705 = structured_output is a populated Review\n          \u274c = None or wrong shape (the reported bug)\n<exit 0>",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "stdout of main() with a stub runner per model, then <exit N>"
+  },
+  {
+    "id": "scripts.structured-output.0022",
+    "area": "scripts",
+    "kind": "evaluate",
+    "compare": "bytes",
+    "input": {
+      "argv": [
+        "gemini/gemini-2.5-flash"
+      ],
+      "scenarios": [
+        {
+          "model": "gemini/gemini-2.5-flash",
+          "run": {
+            "raise": {
+              "type": "AgentExecutionError",
+              "message": "rate limited\"'gi \n\\edm\"k'be g\"'cla d\u00e9eefc\nf ' kl\ud83d\ude00fggkj"
+            }
+          },
+          "stream": {
+            "deltas": [
+              "\u2713\u2713",
+              "\u2713\u00e9lb\u00e9\nmg\\\u2713eccdfmfc\\ki\u2713\u00e9 \n\ud83d\ude00hgjhe\u00e9c\""
+            ],
+            "key": "structured",
+            "structured": {
+              "sentiment": "it's ok",
+              "summary": "ki\u2713jhdgh\ni'b\\ef\"\\chem dld\"\ncch\u00e9'g\ud83d\ude00j\ud83d\ude00\u00e9k\"\u2713\na\\a\\cbbk"
+            }
+          }
+        }
+      ]
+    },
+    "expected": "======================================================================\n  STRUCTURED OUTPUT \u2014 live-provider acceptance (docs example)\n======================================================================\n  prompt : 'The hotel was fantastic but expensive.'\n  schema : Review(sentiment: str, score: float, summary: str)\n  models : gemini/gemini-2.5-flash\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  MODEL: gemini/gemini-2.5-flash\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  [non-streaming]  runner.run()\n    \u274c ERROR \u2014 AgentExecutionError: rate limited\"'gi \n\\edm\"k'be g\"'cla d\u00e9eefc\nf ' kl\ud83d\ude00fggkj\n\n======================================================================\n  SUMMARY\n======================================================================\n  model                        run()      run_stream()  \n  gemini/gemini-2.5-flash      SKIPPED    SKIPPED        (error: AgentExecutionError)\n\n  Legend: \u2705 = structured_output is a populated Review\n          \u274c = None or wrong shape (the reported bug)\n<exit 0>",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "stdout of main() with a stub runner per model, then <exit N>"
+  },
+  {
+    "id": "scripts.structured-output.0023",
+    "area": "scripts",
+    "kind": "evaluate",
+    "compare": "bytes",
+    "input": {
+      "argv": [
+        "gpt-4o-mini"
+      ],
+      "scenarios": [
+        {
+          "model": "gpt-4o-mini",
+          "run": {
+            "raise": {
+              "type": "ValueError",
+              "message": "Missing API key for provider'\u00e9ca'dmbh\u00e9dj\ud83d\ude00ci\u2713\\\u00e9\ud83d\ude00edb'l\ndmhd\u2713\ud83d\ude00hhe\n\\\ud83d\ude00\"ake\u00e9b\n\"l\u2713m mcahkf\"a\ud83d\ude00\\b\u2713b\u2713chbdjmihdk \ngifmad\"'fdmlglceg\u00e9acg'\n'amb\\b'cibb'ige\n\ud83d\ude00\\\u00e9e"
+            }
+          },
+          "stream": {
+            "raise": {
+              "type": "AgentExecutionError",
+              "message": "API unavailable\u2713'\"hii\\\"'\nl i\u00e9\u2713ji\u2713\\\ud83d\ude00f\nk\ud83d\ude00hki''ebej\u2713f\\h\u00e9c 'h\n\n\ud83d\ude00c\\f\ud83d\ude00ij\n\"\ud83d\ude00b\ud83d\ude00ajajmcjf\u00e9dc"
+            }
+          }
+        }
+      ]
+    },
+    "expected": "======================================================================\n  STRUCTURED OUTPUT \u2014 live-provider acceptance (docs example)\n======================================================================\n  prompt : 'The hotel was fantastic but expensive.'\n  schema : Review(sentiment: str, score: float, summary: str)\n  models : gpt-4o-mini\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  MODEL: gpt-4o-mini\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  [non-streaming]  runner.run()\n    \u23ed\ufe0f  SKIPPED \u2014 no API key for this provider (Missing API key for provider'\u00e9ca'dmbh\u00e9dj\ud83d\ude00ci\u2713\\\u00e9\ud83d\ude00edb'l\ndmhd\u2713\ud83d\ude00h)\n\n======================================================================\n  SUMMARY\n======================================================================\n  model                        run()      run_stream()  \n  gpt-4o-mini                  SKIPPED    SKIPPED        (no api key)\n\n  Legend: \u2705 = structured_output is a populated Review\n          \u274c = None or wrong shape (the reported bug)\n<exit 0>",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "stdout of main() with a stub runner per model, then <exit N>"
+  },
+  {
+    "id": "scripts.structured-output.0024",
+    "area": "scripts",
+    "kind": "evaluate",
+    "compare": "bytes",
+    "input": {
+      "argv": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "scenarios": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "run": {
+            "raise": {
+              "type": "RuntimeError",
+              "message": "API unavailablecaebmb\\\ud83d\ude00'gff'\n m\u2713c\ud83d\ude00ibcdjjj\\e\u2713\"h \\g\u00e9k\u2713jh\"fc\u2713hf\n\ud83d\ude00i\" lf\u00e9\u2713ilm\"khd \nch\u2713\u00e9jjl\ud83d\ude00d\\gllh\u00e9\u00e9hgiefaeccc\"\ud83d\ude00mbkajg\u2713\"l\\he\\ggfi'aljdj\ud83d\ude00\u00e9\ne"
+            }
+          },
+          "stream": {
+            "deltas": [
+              "emhelf\\ci h'\\h\"dmf\"k\"l\\\"gbhi\"",
+              "\neaa\u2713ddgce\"",
+              "\n",
+              "\\i \ud83d\ude00e\u00e9ch'h  mdh\""
+            ],
+            "key": "structured",
+            "structured": {
+              "sentiment": "it's ok",
+              "score": 6,
+              "summary": "\u00e9klh bl\\ 'h'hai\u2713\ud83d\ude00f iakf\u00e9\n'l a\n"
+            }
+          }
+        }
+      ]
+    },
+    "expected": "======================================================================\n  STRUCTURED OUTPUT \u2014 live-provider acceptance (docs example)\n======================================================================\n  prompt : 'The hotel was fantastic but expensive.'\n  schema : Review(sentiment: str, score: float, summary: str)\n  models : claude-haiku-4-5-20251001\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  MODEL: claude-haiku-4-5-20251001\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  [non-streaming]  runner.run()\n    \u274c ERROR \u2014 RuntimeError: API unavailablecaebmb\\\ud83d\ude00'gff'\n m\u2713c\ud83d\ude00ibcdjjj\\e\u2713\"h \\g\u00e9k\u2713jh\"fc\u2713hf\n\ud83d\ude00i\" lf\u00e9\u2713ilm\"khd \nch\u2713\u00e9jjl\ud83d\ude00d\\gllh\u00e9\u00e9hgiefaeccc\"\ud83d\ude00mbkajg\u2713\"l\\he\\g\n\n======================================================================\n  SUMMARY\n======================================================================\n  model                        run()      run_stream()  \n  claude-haiku-4-5-20251001    SKIPPED    SKIPPED        (error: RuntimeError)\n\n  Legend: \u2705 = structured_output is a populated Review\n          \u274c = None or wrong shape (the reported bug)\n<exit 0>",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "stdout of main() with a stub runner per model, then <exit N>"
+  },
+  {
+    "id": "scripts.structured-output.0025",
+    "area": "scripts",
+    "kind": "evaluate",
+    "compare": "bytes",
+    "input": {
+      "argv": [
+        "m-d458"
+      ],
+      "scenarios": [
+        {
+          "model": "m-d458",
+          "run": {
+            "content": null,
+            "structured": {
+              "sentiment": "it's ok",
+              "score": 0.30000000000000004,
+              "summary": "kmlm\"'\"f\u2713dek\"mmda\u2713'\"\u00e9\ud83d\ude00c\ud83d\ude00hemjl'l \"i\u00e9\"\"\\i\\dfla\"ka\ud83d\ude00 "
+            }
+          },
+          "stream": {
+            "deltas": [],
+            "key": "parsed",
+            "structured": {
+              "sentiment": "positive",
+              "score": [
+                1
+              ],
+              "summary": "hm\n'kfa\"a\\\u2713\ud83d\ude00i\\i\u00e9m\"kbk'd\u00e9 fd\\"
+            }
+          }
+        }
+      ]
+    },
+    "expected": "======================================================================\n  STRUCTURED OUTPUT \u2014 live-provider acceptance (docs example)\n======================================================================\n  prompt : 'The hotel was fantastic but expensive.'\n  schema : Review(sentiment: str, score: float, summary: str)\n  models : m-d458\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  MODEL: m-d458\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  [non-streaming]  runner.run()\n    raw content : ''\n    parsed      : Review(sentiment=\"it's ok\", score=0.30000000000000004, summary='kmlm\"\\'\"f\u2713dek\"mmda\u2713\\'\"\u00e9\ud83d\ude00c\ud83d\ude00hemjl\\'l \"i\u00e9\"\"\\\\i\\\\')\n    \u2705 PASS  run()          structured_output populated as Review\n  [streaming]      runner.run_stream()\n    streamed    : ''\n    parsed      : dict (NOT a Review!) -> {'sentiment': 'positive', 'score': [1], 'summary': 'hm\\n\\'kfa\"a\\\\\u2713\ud83d\ude00i\\\\i\u00e9m\"kbk\\'d\u00e9 fd\\\\'}\n    \u274c FAIL  run_stream()   structured object exposed in stream\n\n======================================================================\n  SUMMARY\n======================================================================\n  model                        run()      run_stream()  \n  m-d458                       \u2705          \u274c             \n\n  Legend: \u2705 = structured_output is a populated Review\n          \u274c = None or wrong shape (the reported bug)\n<exit 1>",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "stdout of main() with a stub runner per model, then <exit N>"
+  },
+  {
+    "id": "scripts.structured-output.0026",
+    "area": "scripts",
+    "kind": "evaluate",
+    "compare": "bytes",
+    "input": {
+      "argv": [
+        "m-4d17"
+      ],
+      "scenarios": [
+        {
+          "model": "m-4d17",
+          "run": {
+            "content": null,
+            "structured": {
+              "sentiment": "n\u00e9gatif",
+              "score": 7.4,
+              "summary": "\\g\u00e9ck ebkig\ud83d\ude00\u00e9m\u00e9\nia\"g\ud83d\ude00lkb\u2713\"i\nbk'"
+            }
+          },
+          "stream": {
+            "deltas": [],
+            "key": "structured",
+            "structured": {
+              "sentiment": "it's ok",
+              "score": 2.0,
+              "summary": "k\ud83d\ude00\u00e9ii\u00e9jbiac\"g\\kh\\dk\ud83d\ude00\"ka'lie'\n'hb"
+            }
+          }
+        }
+      ]
+    },
+    "expected": "======================================================================\n  STRUCTURED OUTPUT \u2014 live-provider acceptance (docs example)\n======================================================================\n  prompt : 'The hotel was fantastic but expensive.'\n  schema : Review(sentiment: str, score: float, summary: str)\n  models : m-4d17\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  MODEL: m-4d17\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  [non-streaming]  runner.run()\n    raw content : ''\n    parsed      : Review(sentiment='n\u00e9gatif', score=7.4, summary='\\\\g\u00e9ck ebkig\ud83d\ude00\u00e9m\u00e9\\nia\"g\ud83d\ude00lkb\u2713\"i\\nbk\\'')\n    \u2705 PASS  run()          structured_output populated as Review\n  [streaming]      runner.run_stream()\n    streamed    : ''\n    parsed      : Review(sentiment=\"it's ok\", score=2.0, summary='k\ud83d\ude00\u00e9ii\u00e9jbiac\"g\\\\kh\\\\dk\ud83d\ude00\"ka\\'lie\\'\\n\\'hb')\n    \u2705 PASS  run_stream()   structured object exposed in stream\n\n======================================================================\n  SUMMARY\n======================================================================\n  model                        run()      run_stream()  \n  m-4d17                       \u2705          \u2705             \n\n  Legend: \u2705 = structured_output is a populated Review\n          \u274c = None or wrong shape (the reported bug)\n<exit 0>",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "stdout of main() with a stub runner per model, then <exit N>"
+  },
+  {
+    "id": "scripts.structured-output.0027",
+    "area": "scripts",
+    "kind": "evaluate",
+    "compare": "bytes",
+    "input": {
+      "argv": [
+        "gpt-4o-mini",
+        "gpt-4o-mini",
+        "claude-haiku-4-5-20251001"
+      ],
+      "scenarios": [
+        {
+          "model": "gpt-4o-mini",
+          "run": {
+            "content": "\"l\"dcg ",
+            "structured": null
+          },
+          "stream": {
+            "deltas": [
+              "h \u2713fia\ud83d\ude00l\ngjll\u2713\\\u2713'\ni'i"
+            ],
+            "key": "parsed",
+            "structured": null
+          }
+        },
+        {
+          "model": "gpt-4o-mini",
+          "run": {
+            "content": null,
+            "structured": "' l\"idacgc"
+          },
+          "stream": {
+            "deltas": [
+              "\"alk\u00e9\\\nh"
+            ],
+            "key": "structured_output",
+            "structured": {
+              "sentiment": "n\u00e9gatif",
+              "score": 8.02,
+              "summary": "\ud83d\ude00'\nfj\ud83d\ude00cmil g\\ll"
+            }
+          }
+        },
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "run": {
+            "raise": {
+              "type": "AgentExecutionError",
+              "message": "connection reset\\hle\ud83d\ude00bm'\nh\nm\ud83d\ude00\\ldbc\\b\ud83d\ude00\ud83d\ude00 bke\\cjblmgdc\u00e9chbk fbii'g\nme cjmj\\\\ \u00e9e\njell \u2713lg\u2713\u00e9d\u2713egdfke\ud83d\ude00k'\u00e9"
+            }
+          },
+          "stream": {
+            "raise": {
+              "type": "RuntimeError",
+              "message": "rate limitedmhjhc\ud83d\ude00\ud83d\ude00fchl\ud83d\ude00\n\\\\\ud83d\ude00 h\u2713j\u00e9d\ud83d\ude00\na'ab \u00e9imcf\"\ncmgmmf\ud83d\ude00\\fd\"dmbf\u2713'\u00e9 m m\ud83d\ude00\ud83d\ude00li'dalebelcal\nhdi\ud83d\ude00\\dil\n\ud83d\ude00\u2713f\ngbe"
+            }
+          }
+        }
+      ]
+    },
+    "expected": "======================================================================\n  STRUCTURED OUTPUT \u2014 live-provider acceptance (docs example)\n======================================================================\n  prompt : 'The hotel was fantastic but expensive.'\n  schema : Review(sentiment: str, score: float, summary: str)\n  models : gpt-4o-mini, gpt-4o-mini, claude-haiku-4-5-20251001\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  MODEL: gpt-4o-mini\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  [non-streaming]  runner.run()\n    raw content : '\"l\"dcg '\n    parsed      : structured_output = None\n    \u274c FAIL  run()          structured_output populated as Review\n  [streaming]      runner.run_stream()\n    streamed    : \"h \u2713fia\ud83d\ude00l\\ngjll\u2713\\\\\u2713'\\ni'i\"\n    parsed      : structured_output = None\n    \u274c FAIL  run_stream()   structured object exposed in stream\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  MODEL: gpt-4o-mini\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  [non-streaming]  runner.run()\n    raw content : ''\n    parsed      : str (NOT a Review!) -> '\\' l\"idacgc'\n    \u274c FAIL  run()          structured_output populated as Review\n  [streaming]      runner.run_stream()\n    streamed    : '\"alk\u00e9\\\\\\nh'\n    parsed      : Review(sentiment='n\u00e9gatif', score=8.02, summary=\"\ud83d\ude00'\\nfj\ud83d\ude00cmil g\\\\ll\")\n    \u2705 PASS  run_stream()   structured object exposed in stream\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  MODEL: claude-haiku-4-5-20251001\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  [non-streaming]  runner.run()\n    \u274c ERROR \u2014 AgentExecutionError: connection reset\\hle\ud83d\ude00bm'\nh\nm\ud83d\ude00\\ldbc\\b\ud83d\ude00\ud83d\ude00 bke\\cjblmgdc\u00e9chbk fbii'g\nme cjmj\\\\ \u00e9e\njell \u2713lg\u2713\u00e9d\u2713egdfke\ud83d\ude00k'\u00e9\n\n======================================================================\n  SUMMARY\n======================================================================\n  model                        run()      run_stream()  \n  gpt-4o-mini                  \u274c          \u274c             \n  gpt-4o-mini                  \u274c          \u2705             \n  claude-haiku-4-5-20251001    SKIPPED    SKIPPED        (error: AgentExecutionError)\n\n  Legend: \u2705 = structured_output is a populated Review\n          \u274c = None or wrong shape (the reported bug)\n<exit 1>",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "stdout of main() with a stub runner per model, then <exit N>"
+  },
+  {
+    "id": "scripts.structured-output.0028",
+    "area": "scripts",
+    "kind": "evaluate",
+    "compare": "bytes",
+    "input": {
+      "argv": [
+        "gemini/gemini-2.5-flash",
+        "m-4b14"
+      ],
+      "scenarios": [
+        {
+          "model": "gemini/gemini-2.5-flash",
+          "run": {
+            "raise": {
+              "type": "RuntimeError",
+              "message": "rate limited\"f\"fm \n\\\ud83d\ude00i\\igk\u00e9ca\\\ud83d\ude00\u2713k 'e\n\u2713a\u2713kbmkkaa\u00e9gjflal'dia\u2713\u00e9 \u2713e\\g\nafgib'dfh\u2713a\n\\eb\\\\\n \\fjlld\u2713\u00e9lb\ndbakd'\n\\ haa\n\u00e9f'''jejl\nhl\"hajahdk"
+            }
+          },
+          "stream": {
+            "raise": {
+              "type": "RuntimeError",
+              "message": "Invalid x-api-KEY headercidge\"\nb\u2713"
+            }
+          }
+        },
+        {
+          "model": "m-4b14",
+          "run": {
+            "content": "\u00e9\ud83d\ude00cjim\n' jj\\ejjal",
+            "structured": {
+              "sentiment": "positive",
+              "score": 3.37,
+              "summary": "k\"\u2713\ud83d\ude00flm \"\ud83d\ude00m'e"
+            }
+          },
+          "stream": {
+            "raise": {
+              "type": "AgentExecutionError",
+              "message": "bad keyk bkdb\\\ud83d\ude00\u00e9le"
+            }
+          }
+        }
+      ]
+    },
+    "expected": "======================================================================\n  STRUCTURED OUTPUT \u2014 live-provider acceptance (docs example)\n======================================================================\n  prompt : 'The hotel was fantastic but expensive.'\n  schema : Review(sentiment: str, score: float, summary: str)\n  models : gemini/gemini-2.5-flash, m-4b14\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  MODEL: gemini/gemini-2.5-flash\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  [non-streaming]  runner.run()\n    \u274c ERROR \u2014 RuntimeError: rate limited\"f\"fm \n\\\ud83d\ude00i\\igk\u00e9ca\\\ud83d\ude00\u2713k 'e\n\u2713a\u2713kbmkkaa\u00e9gjflal'dia\u2713\u00e9 \u2713e\\g\nafgib'dfh\u2713a\n\\eb\\\\\n \\fjlld\u2713\u00e9lb\ndbakd'\n\\ haa\n\u00e9f'''jejl\nh\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  MODEL: m-4b14\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  [non-streaming]  runner.run()\n    raw content : \"\u00e9\ud83d\ude00cjim\\n' jj\\\\ejjal\"\n    parsed      : Review(sentiment='positive', score=3.37, summary='k\"\u2713\ud83d\ude00flm \"\ud83d\ude00m\\'e')\n    \u2705 PASS  run()          structured_output populated as Review\n  [streaming]      runner.run_stream()\n    \u274c ERROR \u2014 AgentExecutionError: bad keyk bkdb\\\ud83d\ude00\u00e9le\n\n======================================================================\n  SUMMARY\n======================================================================\n  model                        run()      run_stream()  \n  gemini/gemini-2.5-flash      SKIPPED    SKIPPED        (error: RuntimeError)\n  m-4b14                       \u2705          \u274c             \n\n  Legend: \u2705 = structured_output is a populated Review\n          \u274c = None or wrong shape (the reported bug)\n<exit 1>",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "stdout of main() with a stub runner per model, then <exit N>"
+  },
+  {
+    "id": "scripts.structured-output.0029",
+    "area": "scripts",
+    "kind": "evaluate",
+    "compare": "bytes",
+    "input": {
+      "argv": [
+        "gemini/gemini-2.5-flash",
+        "gemini/gemini-2.5-flash",
+        "m-871e"
+      ],
+      "scenarios": [
+        {
+          "model": "gemini/gemini-2.5-flash",
+          "run": {
+            "content": null,
+            "structured": null
+          },
+          "stream": {
+            "deltas": [
+              "f\u00e9\u00e9m\u00e9 ei'\"mbke\ud83d\ude00ej\u2713\nc\"\u00e9cgd",
+              "aghgech\\cljak''\ud83d\ude00fdbi\\ejf\ud83d\ude00\ud83d\ude00\u2713jehjb",
+              "lfjgk\"\ne ",
+              "mma'a\n\ud83d\ude00gil\"\u00e9iee\"\u2713g\u00e9' \\\nd\"h\u00e9\""
+            ],
+            "key": "structured_output",
+            "structured": null
+          }
+        },
+        {
+          "model": "gemini/gemini-2.5-flash",
+          "run": {
+            "raise": {
+              "type": "ValueError",
+              "message": "bad keyd\u00e9ab\u00e9 \"j lle\\ekkhac\\i\"b\\ajm\"cdcf \u00e9a'dj\"f\"ba\" '\u2713e\"ki\u00e9\"hf\\\u2713k eg\u2713fm\"md\\i d\ud83d\ude00d \ud83d\ude00\u2713\"\\k'jlf\u00e9mb\u00e9'mhbielgk\n  d "
+            }
+          },
+          "stream": {
+            "deltas": [
+              "lecm\"'\\\u00e9\\b\\kfgfi\"\u2713lebffikc\nbc\u2713",
+              "j\u00e9malf 'aik\n\\\u2713\nef\u2713 gj '\na \u00e9djmf\u00e9a'\ni f\u2713",
+              "\ni\"e ehj\ud83d\ude00hh k'\u2713d\u00e9\\j ",
+              "e\u2713'hl\ud83d\ude00"
+            ],
+            "key": "parsed",
+            "structured": {
+              "sentiment": "positive",
+              "score": 5,
+              "summary": "\\gh\""
+            }
+          }
+        },
+        {
+          "model": "m-871e",
+          "run": {
+            "raise": {
+              "type": "RuntimeError",
+              "message": "bad key\\e\u00e9 d d\ndhc\n aic\ud83d\ude00ij\u2713\u2713\n\\\u2713eeb\nf\u2713hm\u2713edl\u2713dicd'fe'kb\u2713\u2713bkbkiclhlahl'di'db 'lm\ud83d\ude00\naahiil'\u2713 \ud83d\ude00 ikged\ud83d\ude00i\u2713ha\"mcd\u00e9gkjkhik\" \"cb\\fm\u00e9a\ud83d\ude00l \ngk'jal"
+            }
+          },
+          "stream": {
+            "deltas": [],
+            "key": "structured",
+            "structured": {
+              "sentiment": "mixed",
+              "score": 8,
+              "summary": "dmimiijbch'g\n\ud83d\ude00\"j\n \u00e9\u00e9\ud83d\ude00fg\ud83d\ude00\u00e9\u00e9"
+            }
+          }
+        }
+      ]
+    },
+    "expected": "======================================================================\n  STRUCTURED OUTPUT \u2014 live-provider acceptance (docs example)\n======================================================================\n  prompt : 'The hotel was fantastic but expensive.'\n  schema : Review(sentiment: str, score: float, summary: str)\n  models : gemini/gemini-2.5-flash, gemini/gemini-2.5-flash, m-871e\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  MODEL: gemini/gemini-2.5-flash\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  [non-streaming]  runner.run()\n    raw content : ''\n    parsed      : structured_output = None\n    \u274c FAIL  run()          structured_output populated as Review\n  [streaming]      runner.run_stream()\n    streamed    : 'f\u00e9\u00e9m\u00e9 ei\\'\"mbke\ud83d\ude00ej\u2713\\nc\"\u00e9cgdaghgech\\\\cljak\\'\\'\ud83d\ude00fdbi\\\\ejf\ud83d\ude00\ud83d\ude00\u2713jehjblfjgk\"\\ne mma\\'a\\n\ud83d\ude00gil\"\u00e9ie'\n    parsed      : structured_output = None\n    \u274c FAIL  run_stream()   structured object exposed in stream\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  MODEL: gemini/gemini-2.5-flash\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  [non-streaming]  runner.run()\n    \u274c ERROR \u2014 ValueError: bad keyd\u00e9ab\u00e9 \"j lle\\ekkhac\\i\"b\\ajm\"cdcf \u00e9a'dj\"f\"ba\" '\u2713e\"ki\u00e9\"hf\\\u2713k eg\u2713fm\"md\\i d\ud83d\ude00d \ud83d\ude00\u2713\"\\k'jlf\u00e9mb\u00e9'mhbielgk\n  d \n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  MODEL: m-871e\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  [non-streaming]  runner.run()\n    \u274c ERROR \u2014 RuntimeError: bad key\\e\u00e9 d d\ndhc\n aic\ud83d\ude00ij\u2713\u2713\n\\\u2713eeb\nf\u2713hm\u2713edl\u2713dicd'fe'kb\u2713\u2713bkbkiclhlahl'di'db 'lm\ud83d\ude00\naahiil'\u2713 \ud83d\ude00 ikged\ud83d\ude00i\u2713ha\"mcd\u00e9gkjkhik\" \"cb\\f\n\n======================================================================\n  SUMMARY\n======================================================================\n  model                        run()      run_stream()  \n  gemini/gemini-2.5-flash      \u274c          \u274c             \n  gemini/gemini-2.5-flash      SKIPPED    SKIPPED        (error: ValueError)\n  m-871e                       SKIPPED    SKIPPED        (error: RuntimeError)\n\n  Legend: \u2705 = structured_output is a populated Review\n          \u274c = None or wrong shape (the reported bug)\n<exit 1>",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "stdout of main() with a stub runner per model, then <exit N>"
+  }
+]

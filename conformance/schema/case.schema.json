@@ -1,0 +1,55 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://continuum.dev/conformance/case.schema.json",
+  "title": "Conformance case file (spec 08 section 4.2)",
+  "description": "A case file holds one case or an array of cases. An expected value of {\"error\": \"<Python exception name>\"} means the call raises.",
+  "oneOf": [
+    { "$ref": "#/definitions/case" },
+    { "type": "array", "items": { "$ref": "#/definitions/case" }, "minItems": 1 }
+  ],
+  "definitions": {
+    "error": {
+      "type": "object",
+      "required": ["error"],
+      "properties": {
+        "error": { "type": "string", "minLength": 1 },
+        "message": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "case": {
+      "type": "object",
+      "required": ["id", "area", "kind", "compare", "input", "expected", "generated_by"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+(\\.[A-Za-z0-9_-]+)+$" },
+        "area": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "kind": { "enum": ["encode", "decode", "roundtrip", "derive", "evaluate", "stream"] },
+        "compare": { "enum": ["bytes", "json-ordered", "json", "semantic", "regex"] },
+        "input": {},
+        "expected": {},
+        "generated_by": {
+          "type": "object",
+          "required": ["sdk", "version", "sha"],
+          "additionalProperties": false,
+          "properties": {
+            "sdk": { "enum": ["python", "ts"] },
+            "version": { "type": "string", "minLength": 1 },
+            "sha": { "type": "string", "minLength": 1 }
+          }
+        },
+        "notes": { "type": "string" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "compare": { "enum": ["bytes", "regex"] } } },
+          "then": {
+            "properties": {
+              "expected": { "oneOf": [{ "type": "string" }, { "$ref": "#/definitions/error" }] }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

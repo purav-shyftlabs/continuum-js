@@ -1,0 +1,123 @@
+{
+  "schema": "continuum-cassette/1",
+  "recorded_with": {
+    "sdk": "python",
+    "version": "2.1.0",
+    "at": "2026-12-10T18:57:42.230753+00:00",
+    "synthetic": true,
+    "note": "synthetic, re-record in nightly"
+  },
+  "interactions": [
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "system",
+              "content": "naïve back\\slash gamma beta gamma"
+            },
+            {
+              "role": "user",
+              "content": "back\\slash q\"uote gamma café 42 server outage"
+            }
+          ],
+          "temperature": 0.7
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wf1717ed71",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "hello 42 🙂 alpha x naïve café hello",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 10,
+            "completion_tokens": 5,
+            "total_tokens": 15
+          }
+        },
+        "sse": null
+      }
+    }
+  ],
+  "call": {
+    "name": "router_rule-02",
+    "pattern": "router_rule",
+    "base": "router_rule",
+    "input": "back\\slash q\"uote gamma café 42 server outage",
+    "agents": [
+      {
+        "name": "w0-b",
+        "instructions": "hello 日本 🙂 42 🙂"
+      },
+      {
+        "name": "w1-b",
+        "instructions": "naïve back\\slash gamma beta gamma"
+      },
+      {
+        "name": "w2-a",
+        "instructions": "naïve"
+      }
+    ],
+    "merge": "structured",
+    "pass_full_history": true,
+    "max_iterations": 1,
+    "max_reflections": 1,
+    "summarise": false,
+    "truncate_chars": null,
+    "replanning": true,
+    "max_steps": 3,
+    "fork_pick": 0.7570318411672963,
+    "fork_edit": "🙂 x café",
+    "seed": "20261211:router_rule:2",
+    "expected": {
+      "response": {
+        "content": "hello 42 🙂 alpha x naïve café hello",
+        "status": "success",
+        "error": null,
+        "turn_count": 1,
+        "agent_name": "wf-router_rule",
+        "agents_used": [
+          "wf-router_rule",
+          "w1-b"
+        ],
+        "usage": [
+          10,
+          5,
+          15
+        ],
+        "trace": "{\"completed_at\": \"<ts>\", \"created_at\": \"<ts>\", \"edit\": null, \"final_response\": \"hello 42 🙂 alpha x naïve café hello\", \"forked_from_step\": null, \"handoff_chain\": [], \"metrics\": {\"agents\": [\"w1-b\", \"wf-router_rule\"], \"error_count\": 0, \"step_count\": 2, \"total_latency_ms\": 0, \"total_tokens\": 15, \"turn_count\": 1}, \"parent_run_id\": null, \"root_agent\": \"wf-router_rule\", \"run_id\": \"<id>\", \"schema_version\": 2, \"status\": \"success\", \"steps\": [{\"agent_name\": \"wf-router_rule\", \"agent_stack\": [\"wf-router_rule\"], \"completion_tokens\": 0, \"data_labels\": [], \"decision\": {\"forced\": false, \"route\": \"w1-b\"}, \"error\": null, \"input\": \"back\\\\slash q\\\"uote gamma café 42 server outage\", \"kind\": \"routing\", \"latency_ms\": 0, \"messages_snapshot\": null, \"output\": null, \"parent_id\": null, \"prompt_tokens\": 0, \"rationale\": \"routed to w1-b\", \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s1\", \"total_tokens\": 0, \"turn\": 0}, {\"agent_name\": \"w1-b\", \"agent_stack\": [\"w1-b\"], \"completion_tokens\": 5, \"data_labels\": [], \"decision\": \"final_answer\", \"error\": null, \"input\": null, \"kind\": \"llm_call\", \"latency_ms\": 0, \"messages_snapshot\": [{\"content\": \"naïve back\\\\slash gamma beta gamma\", \"role\": \"system\"}, {\"content\": \"back\\\\slash q\\\"uote gamma café 42 server outage\", \"role\": \"user\"}], \"output\": \"hello 42 🙂 alpha x naïve café hello\", \"parent_id\": null, \"prompt_tokens\": 10, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s2\", \"total_tokens\": 15, \"turn\": 1}], \"user_query\": \"back\\\\slash q\\\"uote gamma café 42 server outage\"}"
+      }
+    }
+  }
+}

@@ -1,0 +1,3362 @@
+[
+  {
+    "id": "workflow.model-tier.0000",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "config": {
+        "tier_classifier": "light_only",
+        "tier_classifier_heuristic_shortcut": true,
+        "tier_force_completion_model": "forced-model",
+        "tier_balanced_model": "bal",
+        "tier_completion_max_tokens": 900
+      },
+      "stream": true,
+      "instructions": "  Be brief. ",
+      "text": "\u571b\"\u03c2\ud835\udd18y\ue201\u0c38X\ud67fX\u202f\udb40\udc01\u4e2d",
+      "forced": "balanced",
+      "classifier": "nano",
+      "chunks": [
+        "Hel",
+        "lo"
+      ],
+      "fallback": ""
+    },
+    "expected": {
+      "value": [
+        {
+          "kind": "routing",
+          "text": null,
+          "routing": {
+            "tier": "balanced",
+            "routed_model": "bal",
+            "execution_model": "forced-model",
+            "skipped_classifier": true,
+            "classifier_skip_reason": "forced_tier",
+            "tier_classifier": "light_only",
+            "cache_hit": false,
+            "similarity": null,
+            "done": false
+          }
+        },
+        {
+          "kind": "content_delta",
+          "text": "Hel",
+          "routing": null
+        },
+        {
+          "kind": "content_delta",
+          "text": "lo",
+          "routing": null
+        },
+        {
+          "kind": "routing",
+          "text": null,
+          "routing": {
+            "tier": "balanced",
+            "routed_model": "bal",
+            "execution_model": "forced-model",
+            "skipped_classifier": true,
+            "classifier_skip_reason": "forced_tier",
+            "tier_classifier": "light_only",
+            "cache_hit": false,
+            "similarity": null,
+            "done": true
+          }
+        },
+        {
+          "kind": "done",
+          "text": null,
+          "routing": {
+            "tier": "balanced",
+            "routed_model": "bal",
+            "execution_model": "forced-model",
+            "skipped_classifier": true,
+            "classifier_skip_reason": "forced_tier",
+            "tier_classifier": "light_only",
+            "cache_hit": false,
+            "similarity": null,
+            "done": true
+          }
+        }
+      ],
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "Be brief."
+            },
+            {
+              "role": "user",
+              "content": "\u571b\"\u03c2\ud835\udd18y\ue201\u0c38X\ud67fX\u202f\udb40\udc01\u4e2d"
+            }
+          ],
+          "model": "forced-model",
+          "temperature": 0.5,
+          "max_tokens": 900,
+          "stream": true
+        }
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.model-tier.0001",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "config": {
+        "tier_classifier": "gpt_4o_mini",
+        "tier_classifier_heuristic_shortcut": true,
+        "tier_force_completion_model": null,
+        "tier_balanced_model": "bal",
+        "tier_completion_max_tokens": 128
+      },
+      "stream": false,
+      "instructions": "",
+      "text": "\ud888\udda5\\\u200b\u34c6&S\u205f\ue2a1o9D\udb9b\udd65\u1680\u12d4\udba9\udca2K\ud843\ude09",
+      "forced": null,
+      "classifier": "nano",
+      "chunks": [],
+      "fallback": {
+        "raise": "fb down"
+      }
+    },
+    "expected": {
+      "error": {
+        "error": "RuntimeError",
+        "message": "fb down"
+      },
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are a helpful assistant. Answer clearly and concisely based on the user's message."
+            },
+            {
+              "role": "user",
+              "content": "\ud888\udda5\\\u200b\u34c6&S\u205f\ue2a1o9D\udb9b\udd65\u1680\u12d4\udba9\udca2K\ud843\ude09"
+            }
+          ],
+          "model": "gpt-4o-mini",
+          "temperature": 0.5,
+          "max_tokens": 128,
+          "stream": true
+        },
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are a helpful assistant. Answer clearly and concisely based on the user's message."
+            },
+            {
+              "role": "user",
+              "content": "\ud888\udda5\\\u200b\u34c6&S\u205f\ue2a1o9D\udb9b\udd65\u1680\u12d4\udba9\udca2K\ud843\ude09"
+            }
+          ],
+          "model": "gpt-4o-mini",
+          "temperature": 0.5,
+          "max_tokens": 128,
+          "auto_session": false,
+          "priority": 2
+        }
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.model-tier.0002",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "config": {
+        "tier_classifier": "heavy_only",
+        "tier_classifier_heuristic_shortcut": false,
+        "tier_force_completion_model": null,
+        "tier_balanced_model": null,
+        "tier_completion_max_tokens": 900
+      },
+      "stream": true,
+      "instructions": "",
+      "text": "0",
+      "forced": "nano",
+      "classifier": "{\"tier\": \"fast\"}",
+      "chunks": [
+        "Hel",
+        "lo"
+      ],
+      "fallback": ""
+    },
+    "expected": {
+      "value": [
+        {
+          "kind": "routing",
+          "text": null,
+          "routing": {
+            "tier": "nano",
+            "routed_model": "gpt-4o-mini",
+            "execution_model": "gpt-4o-mini",
+            "skipped_classifier": true,
+            "classifier_skip_reason": "forced_tier",
+            "tier_classifier": "heavy_only",
+            "cache_hit": false,
+            "similarity": null,
+            "done": false
+          }
+        },
+        {
+          "kind": "content_delta",
+          "text": "Hel",
+          "routing": null
+        },
+        {
+          "kind": "content_delta",
+          "text": "lo",
+          "routing": null
+        },
+        {
+          "kind": "routing",
+          "text": null,
+          "routing": {
+            "tier": "nano",
+            "routed_model": "gpt-4o-mini",
+            "execution_model": "gpt-4o-mini",
+            "skipped_classifier": true,
+            "classifier_skip_reason": "forced_tier",
+            "tier_classifier": "heavy_only",
+            "cache_hit": false,
+            "similarity": null,
+            "done": true
+          }
+        },
+        {
+          "kind": "done",
+          "text": null,
+          "routing": {
+            "tier": "nano",
+            "routed_model": "gpt-4o-mini",
+            "execution_model": "gpt-4o-mini",
+            "skipped_classifier": true,
+            "classifier_skip_reason": "forced_tier",
+            "tier_classifier": "heavy_only",
+            "cache_hit": false,
+            "similarity": null,
+            "done": true
+          }
+        }
+      ],
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are a helpful assistant. Answer clearly and concisely based on the user's message."
+            },
+            {
+              "role": "user",
+              "content": "0"
+            }
+          ],
+          "model": "gpt-4o-mini",
+          "temperature": 0.5,
+          "max_tokens": 900,
+          "stream": true
+        }
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.model-tier.0003",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "config": {
+        "tier_classifier": "gpt_4o_mini",
+        "tier_classifier_heuristic_shortcut": false,
+        "tier_force_completion_model": "",
+        "tier_balanced_model": "bal",
+        "tier_completion_max_tokens": 128
+      },
+      "stream": true,
+      "instructions": "",
+      "text": "hi",
+      "forced": "fast",
+      "classifier": "???",
+      "chunks": [
+        "  "
+      ],
+      "fallback": "fb answer"
+    },
+    "expected": {
+      "value": [
+        {
+          "kind": "routing",
+          "text": null,
+          "routing": {
+            "tier": "fast",
+            "routed_model": "gpt-4o-mini",
+            "execution_model": "gpt-4o-mini",
+            "skipped_classifier": true,
+            "classifier_skip_reason": "forced_tier",
+            "tier_classifier": "gpt_4o_mini",
+            "cache_hit": false,
+            "similarity": null,
+            "done": false
+          }
+        },
+        {
+          "kind": "content_delta",
+          "text": "  ",
+          "routing": null
+        },
+        {
+          "kind": "content_delta",
+          "text": "fb answer",
+          "routing": null
+        },
+        {
+          "kind": "routing",
+          "text": null,
+          "routing": {
+            "tier": "fast",
+            "routed_model": "gpt-4o-mini",
+            "execution_model": "gpt-4o-mini",
+            "skipped_classifier": true,
+            "classifier_skip_reason": "forced_tier",
+            "tier_classifier": "gpt_4o_mini",
+            "cache_hit": false,
+            "similarity": null,
+            "done": true
+          }
+        },
+        {
+          "kind": "done",
+          "text": null,
+          "routing": {
+            "tier": "fast",
+            "routed_model": "gpt-4o-mini",
+            "execution_model": "gpt-4o-mini",
+            "skipped_classifier": true,
+            "classifier_skip_reason": "forced_tier",
+            "tier_classifier": "gpt_4o_mini",
+            "cache_hit": false,
+            "similarity": null,
+            "done": true
+          }
+        }
+      ],
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are a helpful assistant. Answer clearly and concisely based on the user's message."
+            },
+            {
+              "role": "user",
+              "content": "hi"
+            }
+          ],
+          "model": "gpt-4o-mini",
+          "temperature": 0.5,
+          "max_tokens": 128,
+          "stream": true
+        },
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are a helpful assistant. Answer clearly and concisely based on the user's message."
+            },
+            {
+              "role": "user",
+              "content": "hi"
+            }
+          ],
+          "model": "gpt-4o-mini",
+          "temperature": 0.5,
+          "max_tokens": 128,
+          "auto_session": false,
+          "priority": 4
+        }
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.model-tier.0004",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "config": {
+        "tier_classifier": "gpt_4o_mini",
+        "tier_classifier_heuristic_shortcut": true,
+        "tier_force_completion_model": "forced-model",
+        "tier_balanced_model": null,
+        "tier_completion_max_tokens": 128
+      },
+      "stream": true,
+      "instructions": "",
+      "text": "",
+      "forced": null,
+      "classifier": "{\"complexity\": \"complex\"}",
+      "chunks": [],
+      "fallback": {
+        "raise": "fb down"
+      }
+    },
+    "expected": {
+      "error": {
+        "error": "RuntimeError",
+        "message": "fb down"
+      },
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are a helpful assistant. Answer clearly and concisely based on the user's message."
+            },
+            {
+              "role": "user",
+              "content": ""
+            }
+          ],
+          "model": "forced-model",
+          "temperature": 0.5,
+          "max_tokens": 128,
+          "stream": true
+        },
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are a helpful assistant. Answer clearly and concisely based on the user's message."
+            },
+            {
+              "role": "user",
+              "content": ""
+            }
+          ],
+          "model": "forced-model",
+          "temperature": 0.5,
+          "max_tokens": 128,
+          "auto_session": false,
+          "priority": 2
+        }
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.model-tier.0005",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "config": {
+        "tier_classifier": "gpt_4o_mini",
+        "tier_classifier_heuristic_shortcut": false,
+        "tier_force_completion_model": "",
+        "tier_balanced_model": null,
+        "tier_completion_max_tokens": 900
+      },
+      "stream": false,
+      "instructions": "",
+      "text": "  prove the theorem rigorously  ",
+      "forced": "balanced",
+      "classifier": "nano",
+      "chunks": [
+        "  "
+      ],
+      "fallback": "fb answer"
+    },
+    "expected": {
+      "value": {
+        "content": "fb answer",
+        "routing": {
+          "tier": "balanced",
+          "routed_model": "gpt-4o",
+          "execution_model": "gpt-4o",
+          "skipped_classifier": true,
+          "classifier_skip_reason": "forced_tier",
+          "tier_classifier": "gpt_4o_mini",
+          "cache_hit": false,
+          "similarity": null,
+          "done": true
+        },
+        "timings": [
+          "classify",
+          "llm"
+        ]
+      },
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are a helpful assistant. Answer clearly and concisely based on the user's message."
+            },
+            {
+              "role": "user",
+              "content": "prove the theorem rigorously"
+            }
+          ],
+          "model": "gpt-4o",
+          "temperature": 0.5,
+          "max_tokens": 900,
+          "stream": true
+        },
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are a helpful assistant. Answer clearly and concisely based on the user's message."
+            },
+            {
+              "role": "user",
+              "content": "prove the theorem rigorously"
+            }
+          ],
+          "model": "gpt-4o",
+          "temperature": 0.5,
+          "max_tokens": 900,
+          "auto_session": false,
+          "priority": 5
+        }
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.model-tier.0006",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "config": {
+        "tier_classifier": "light_only",
+        "tier_classifier_heuristic_shortcut": true,
+        "tier_force_completion_model": "",
+        "tier_balanced_model": "bal",
+        "tier_completion_max_tokens": 900
+      },
+      "stream": true,
+      "instructions": "  Be brief. ",
+      "text": "hi",
+      "forced": null,
+      "classifier": "",
+      "chunks": [
+        "  "
+      ],
+      "fallback": ""
+    },
+    "expected": {
+      "error": {
+        "error": "RuntimeError",
+        "message": "model_tier completion produced no assistant text"
+      },
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "Be brief."
+            },
+            {
+              "role": "user",
+              "content": "hi"
+            }
+          ],
+          "model": "gpt-4o-mini",
+          "temperature": 0.5,
+          "max_tokens": 900,
+          "stream": true
+        },
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "Be brief."
+            },
+            {
+              "role": "user",
+              "content": "hi"
+            }
+          ],
+          "model": "gpt-4o-mini",
+          "temperature": 0.5,
+          "max_tokens": 900,
+          "auto_session": false,
+          "priority": 4
+        }
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.model-tier.0007",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "config": {
+        "tier_classifier": "gpt_4o_mini",
+        "tier_classifier_heuristic_shortcut": true,
+        "tier_force_completion_model": null,
+        "tier_balanced_model": null,
+        "tier_completion_max_tokens": 900
+      },
+      "stream": false,
+      "instructions": "",
+      "text": "\u001f\u000b\udbcb\udfe0@\u88a5^t\ud81f\udea6\u5f44L^\uc31c\u2000\u2000-\u3ce4\u1780n~c\u8022D\u110d\u2003V\u1021\udb88\udc44",
+      "forced": "fast",
+      "classifier": "",
+      "chunks": [
+        "",
+        ""
+      ],
+      "fallback": ""
+    },
+    "expected": {
+      "error": {
+        "error": "RuntimeError",
+        "message": "model_tier completion produced no assistant text"
+      },
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are a helpful assistant. Answer clearly and concisely based on the user's message."
+            },
+            {
+              "role": "user",
+              "content": "\udbcb\udfe0@\u88a5^t\ud81f\udea6\u5f44L^\uc31c\u2000\u2000-\u3ce4\u1780n~c\u8022D\u110d\u2003V\u1021\udb88\udc44"
+            }
+          ],
+          "model": "gpt-4o-mini",
+          "temperature": 0.5,
+          "max_tokens": 900,
+          "stream": true
+        },
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are a helpful assistant. Answer clearly and concisely based on the user's message."
+            },
+            {
+              "role": "user",
+              "content": "\udbcb\udfe0@\u88a5^t\ud81f\udea6\u5f44L^\uc31c\u2000\u2000-\u3ce4\u1780n~c\u8022D\u110d\u2003V\u1021\udb88\udc44"
+            }
+          ],
+          "model": "gpt-4o-mini",
+          "temperature": 0.5,
+          "max_tokens": 900,
+          "auto_session": false,
+          "priority": 4
+        }
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.model-tier.0008",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "config": {
+        "tier_classifier": "gpt_4o_mini",
+        "tier_classifier_heuristic_shortcut": false,
+        "tier_force_completion_model": "",
+        "tier_balanced_model": "bal",
+        "tier_completion_max_tokens": 128
+      },
+      "stream": false,
+      "instructions": "",
+      "text": "legal contract review",
+      "forced": "balanced",
+      "classifier": "{\"complexity\": \"complex\"}",
+      "chunks": [
+        "",
+        ""
+      ],
+      "fallback": {
+        "raise": "fb down"
+      }
+    },
+    "expected": {
+      "error": {
+        "error": "RuntimeError",
+        "message": "fb down"
+      },
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are a helpful assistant. Answer clearly and concisely based on the user's message."
+            },
+            {
+              "role": "user",
+              "content": "legal contract review"
+            }
+          ],
+          "model": "bal",
+          "temperature": 0.5,
+          "max_tokens": 128,
+          "stream": true
+        },
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are a helpful assistant. Answer clearly and concisely based on the user's message."
+            },
+            {
+              "role": "user",
+              "content": "legal contract review"
+            }
+          ],
+          "model": "bal",
+          "temperature": 0.5,
+          "max_tokens": 128,
+          "auto_session": false,
+          "priority": 5
+        }
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.model-tier.0009",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "config": {
+        "tier_classifier": "heavy_only",
+        "tier_classifier_heuristic_shortcut": false,
+        "tier_force_completion_model": "forced-model",
+        "tier_balanced_model": "bal",
+        "tier_completion_max_tokens": 900
+      },
+      "stream": false,
+      "instructions": "",
+      "text": "legal contract review",
+      "forced": null,
+      "classifier": "{\"complexity\": \"complex\"}",
+      "chunks": [
+        "Hel",
+        "lo"
+      ],
+      "fallback": "fb answer"
+    },
+    "expected": {
+      "value": {
+        "content": "Hello",
+        "routing": {
+          "tier": "balanced",
+          "routed_model": "bal",
+          "execution_model": "forced-model",
+          "skipped_classifier": true,
+          "classifier_skip_reason": "heavy_only",
+          "tier_classifier": "heavy_only",
+          "cache_hit": false,
+          "similarity": null,
+          "done": true
+        },
+        "timings": [
+          "classify",
+          "llm"
+        ]
+      },
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are a helpful assistant. Answer clearly and concisely based on the user's message."
+            },
+            {
+              "role": "user",
+              "content": "legal contract review"
+            }
+          ],
+          "model": "forced-model",
+          "temperature": 0.5,
+          "max_tokens": 900,
+          "stream": true
+        }
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.model-tier.0010",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "config": {
+        "tier_classifier": "gpt_4o_mini",
+        "tier_classifier_heuristic_shortcut": true,
+        "tier_force_completion_model": "forced-model",
+        "tier_balanced_model": "bal",
+        "tier_completion_max_tokens": 900
+      },
+      "stream": false,
+      "instructions": "",
+      "text": "\uab70\ubb51\u205f\u200a\udb8d\udf41\u000b\udb91\udcf19\ud821\udd4d\n\u200a\u0730\u00a0WX\uf8bf@u\u5f00\u2001Y\u156cc\u6557*",
+      "forced": null,
+      "classifier": "???",
+      "chunks": [
+        "*\u534a"
+      ],
+      "fallback": ""
+    },
+    "expected": {
+      "value": {
+        "content": "*\u534a",
+        "routing": {
+          "tier": "fast",
+          "routed_model": "gpt-4o-mini",
+          "execution_model": "forced-model",
+          "skipped_classifier": true,
+          "classifier_skip_reason": "heuristic_shortcut",
+          "tier_classifier": "gpt_4o_mini",
+          "cache_hit": false,
+          "similarity": null,
+          "done": true
+        },
+        "timings": [
+          "classify",
+          "llm"
+        ]
+      },
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are a helpful assistant. Answer clearly and concisely based on the user's message."
+            },
+            {
+              "role": "user",
+              "content": "\uab70\ubb51\u205f\u200a\udb8d\udf41\u000b\udb91\udcf19\ud821\udd4d\n\u200a\u0730\u00a0WX\uf8bf@u\u5f00\u2001Y\u156cc\u6557*"
+            }
+          ],
+          "model": "forced-model",
+          "temperature": 0.5,
+          "max_tokens": 900,
+          "stream": true
+        }
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.model-tier.0011",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "config": {
+        "tier_classifier": "gpt_4o_mini",
+        "tier_classifier_heuristic_shortcut": false,
+        "tier_force_completion_model": "",
+        "tier_balanced_model": null,
+        "tier_completion_max_tokens": 900
+      },
+      "stream": true,
+      "instructions": "  Be brief. ",
+      "text": "legal contract review",
+      "forced": "specialist",
+      "classifier": "nano",
+      "chunks": [],
+      "fallback": "fb answer"
+    },
+    "expected": {
+      "value": [
+        {
+          "kind": "routing",
+          "text": null,
+          "routing": {
+            "tier": "specialist",
+            "routed_model": "gpt-4o",
+            "execution_model": "gpt-4o",
+            "skipped_classifier": true,
+            "classifier_skip_reason": "forced_tier",
+            "tier_classifier": "gpt_4o_mini",
+            "cache_hit": false,
+            "similarity": null,
+            "done": false
+          }
+        },
+        {
+          "kind": "content_delta",
+          "text": "fb answer",
+          "routing": null
+        },
+        {
+          "kind": "routing",
+          "text": null,
+          "routing": {
+            "tier": "specialist",
+            "routed_model": "gpt-4o",
+            "execution_model": "gpt-4o",
+            "skipped_classifier": true,
+            "classifier_skip_reason": "forced_tier",
+            "tier_classifier": "gpt_4o_mini",
+            "cache_hit": false,
+            "similarity": null,
+            "done": true
+          }
+        },
+        {
+          "kind": "done",
+          "text": null,
+          "routing": {
+            "tier": "specialist",
+            "routed_model": "gpt-4o",
+            "execution_model": "gpt-4o",
+            "skipped_classifier": true,
+            "classifier_skip_reason": "forced_tier",
+            "tier_classifier": "gpt_4o_mini",
+            "cache_hit": false,
+            "similarity": null,
+            "done": true
+          }
+        }
+      ],
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "Be brief."
+            },
+            {
+              "role": "user",
+              "content": "legal contract review"
+            }
+          ],
+          "model": "gpt-4o",
+          "temperature": 0.3,
+          "max_tokens": 900,
+          "stream": true
+        },
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "Be brief."
+            },
+            {
+              "role": "user",
+              "content": "legal contract review"
+            }
+          ],
+          "model": "gpt-4o",
+          "temperature": 0.3,
+          "max_tokens": 900,
+          "auto_session": false,
+          "priority": 8
+        }
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.model-tier.0012",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "config": {
+        "tier_classifier": "gpt_4o_mini",
+        "tier_classifier_heuristic_shortcut": false,
+        "tier_force_completion_model": null,
+        "tier_balanced_model": "bal",
+        "tier_completion_max_tokens": 900
+      },
+      "stream": false,
+      "instructions": "",
+      "text": "\t\u5150\"4\u2007m\u200a\u225c\u00dfH\u001f\u3f36\udb93\udc8c",
+      "forced": null,
+      "classifier": "???",
+      "chunks": [
+        "",
+        ""
+      ],
+      "fallback": ""
+    },
+    "expected": {
+      "error": {
+        "error": "TierClassifierError",
+        "message": "Tier classifier output did not contain a valid tier (snippet): '???'"
+      },
+      "llm": [
+        {
+          "classifier": true,
+          "model": "gpt-4o-mini",
+          "temperature": 0.1,
+          "max_tokens": 128,
+          "auto_session": false
+        }
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.model-tier.0013",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "config": {
+        "tier_classifier": "heavy_only",
+        "tier_classifier_heuristic_shortcut": true,
+        "tier_force_completion_model": "",
+        "tier_balanced_model": "bal",
+        "tier_completion_max_tokens": 900
+      },
+      "stream": false,
+      "instructions": "",
+      "text": "hi",
+      "forced": null,
+      "classifier": "",
+      "chunks": [
+        "\r\uedc6\u1504\ucbe2"
+      ],
+      "fallback": "fb answer"
+    },
+    "expected": {
+      "value": {
+        "content": "\uedc6\u1504\ucbe2",
+        "routing": {
+          "tier": "balanced",
+          "routed_model": "bal",
+          "execution_model": "bal",
+          "skipped_classifier": true,
+          "classifier_skip_reason": "heavy_only",
+          "tier_classifier": "heavy_only",
+          "cache_hit": false,
+          "similarity": null,
+          "done": true
+        },
+        "timings": [
+          "classify",
+          "llm"
+        ]
+      },
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are a helpful assistant. Answer clearly and concisely based on the user's message."
+            },
+            {
+              "role": "user",
+              "content": "hi"
+            }
+          ],
+          "model": "bal",
+          "temperature": 0.5,
+          "max_tokens": 900,
+          "stream": true
+        }
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.model-tier.0014",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "config": {
+        "tier_classifier": "heavy_only",
+        "tier_classifier_heuristic_shortcut": true,
+        "tier_force_completion_model": "",
+        "tier_balanced_model": null,
+        "tier_completion_max_tokens": 900
+      },
+      "stream": true,
+      "instructions": "",
+      "text": "7\ub3f5\udb8a\udff0R\u001c\ue28e\n\r;\n\"[>\u2029(T\udbbe\udecc\u308ffV\udb88\udc38d\u1640\u0085^,\udbe7\ude04\u00ad\u22a7\u0007",
+      "forced": null,
+      "classifier": "{\"complexity\": \"complex\"}",
+      "chunks": [
+        "\udbe1\ude0c\udb8a\udf65"
+      ],
+      "fallback": ""
+    },
+    "expected": {
+      "value": [
+        {
+          "kind": "routing",
+          "text": null,
+          "routing": {
+            "tier": "balanced",
+            "routed_model": "gpt-4o",
+            "execution_model": "gpt-4o",
+            "skipped_classifier": true,
+            "classifier_skip_reason": "heavy_only",
+            "tier_classifier": "heavy_only",
+            "cache_hit": false,
+            "similarity": null,
+            "done": false
+          }
+        },
+        {
+          "kind": "content_delta",
+          "text": "\udbe1\ude0c\udb8a\udf65",
+          "routing": null
+        },
+        {
+          "kind": "routing",
+          "text": null,
+          "routing": {
+            "tier": "balanced",
+            "routed_model": "gpt-4o",
+            "execution_model": "gpt-4o",
+            "skipped_classifier": true,
+            "classifier_skip_reason": "heavy_only",
+            "tier_classifier": "heavy_only",
+            "cache_hit": false,
+            "similarity": null,
+            "done": true
+          }
+        },
+        {
+          "kind": "done",
+          "text": null,
+          "routing": {
+            "tier": "balanced",
+            "routed_model": "gpt-4o",
+            "execution_model": "gpt-4o",
+            "skipped_classifier": true,
+            "classifier_skip_reason": "heavy_only",
+            "tier_classifier": "heavy_only",
+            "cache_hit": false,
+            "similarity": null,
+            "done": true
+          }
+        }
+      ],
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are a helpful assistant. Answer clearly and concisely based on the user's message."
+            },
+            {
+              "role": "user",
+              "content": "7\ub3f5\udb8a\udff0R\u001c\ue28e\n\r;\n\"[>\u2029(T\udbbe\udecc\u308ffV\udb88\udc38d\u1640\u0085^,\udbe7\ude04\u00ad\u22a7\u0007"
+            }
+          ],
+          "model": "gpt-4o",
+          "temperature": 0.5,
+          "max_tokens": 900,
+          "stream": true
+        }
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.model-tier.0015",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "config": {
+        "tier_classifier": "heavy_only",
+        "tier_classifier_heuristic_shortcut": true,
+        "tier_force_completion_model": null,
+        "tier_balanced_model": null,
+        "tier_completion_max_tokens": 900
+      },
+      "stream": false,
+      "instructions": "",
+      "text": "legal contract review",
+      "forced": null,
+      "classifier": "",
+      "chunks": [
+        "  "
+      ],
+      "fallback": ""
+    },
+    "expected": {
+      "error": {
+        "error": "RuntimeError",
+        "message": "model_tier completion produced no assistant text"
+      },
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are a helpful assistant. Answer clearly and concisely based on the user's message."
+            },
+            {
+              "role": "user",
+              "content": "legal contract review"
+            }
+          ],
+          "model": "gpt-4o",
+          "temperature": 0.5,
+          "max_tokens": 900,
+          "stream": true
+        },
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are a helpful assistant. Answer clearly and concisely based on the user's message."
+            },
+            {
+              "role": "user",
+              "content": "legal contract review"
+            }
+          ],
+          "model": "gpt-4o",
+          "temperature": 0.5,
+          "max_tokens": 900,
+          "auto_session": false,
+          "priority": 5
+        }
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.model-tier.0016",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "config": {
+        "tier_classifier": "gpt_4o_mini",
+        "tier_classifier_heuristic_shortcut": false,
+        "tier_force_completion_model": null,
+        "tier_balanced_model": null,
+        "tier_completion_max_tokens": 900
+      },
+      "stream": false,
+      "instructions": "",
+      "text": "  prove the theorem rigorously  ",
+      "forced": "nano",
+      "classifier": "nano",
+      "chunks": [],
+      "fallback": ""
+    },
+    "expected": {
+      "error": {
+        "error": "RuntimeError",
+        "message": "model_tier completion produced no assistant text"
+      },
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are a helpful assistant. Answer clearly and concisely based on the user's message."
+            },
+            {
+              "role": "user",
+              "content": "prove the theorem rigorously"
+            }
+          ],
+          "model": "gpt-4o-mini",
+          "temperature": 0.5,
+          "max_tokens": 900,
+          "stream": true
+        },
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are a helpful assistant. Answer clearly and concisely based on the user's message."
+            },
+            {
+              "role": "user",
+              "content": "prove the theorem rigorously"
+            }
+          ],
+          "model": "gpt-4o-mini",
+          "temperature": 0.5,
+          "max_tokens": 900,
+          "auto_session": false,
+          "priority": 2
+        }
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.model-tier.0017",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "config": {
+        "tier_classifier": "light_only",
+        "tier_classifier_heuristic_shortcut": false,
+        "tier_force_completion_model": "forced-model",
+        "tier_balanced_model": "bal",
+        "tier_completion_max_tokens": 900
+      },
+      "stream": false,
+      "instructions": "  Be brief. ",
+      "text": "hi",
+      "forced": "frontier",
+      "classifier": "{\"complexity\": \"complex\"}",
+      "chunks": [
+        "  "
+      ],
+      "fallback": "fb answer"
+    },
+    "expected": {
+      "value": {
+        "content": "fb answer",
+        "routing": {
+          "tier": "frontier",
+          "routed_model": "gpt-4o-turbo",
+          "execution_model": "forced-model",
+          "skipped_classifier": true,
+          "classifier_skip_reason": "forced_tier",
+          "tier_classifier": "light_only",
+          "cache_hit": false,
+          "similarity": null,
+          "done": true
+        },
+        "timings": [
+          "classify",
+          "llm"
+        ]
+      },
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "Be brief."
+            },
+            {
+              "role": "user",
+              "content": "hi"
+            }
+          ],
+          "model": "forced-model",
+          "temperature": 0.3,
+          "max_tokens": 900,
+          "stream": true
+        },
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "Be brief."
+            },
+            {
+              "role": "user",
+              "content": "hi"
+            }
+          ],
+          "model": "forced-model",
+          "temperature": 0.3,
+          "max_tokens": 900,
+          "auto_session": false,
+          "priority": 10
+        }
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.model-tier.0018",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "config": {
+        "tier_classifier": "light_only",
+        "tier_classifier_heuristic_shortcut": false,
+        "tier_force_completion_model": "",
+        "tier_balanced_model": null,
+        "tier_completion_max_tokens": 900
+      },
+      "stream": false,
+      "instructions": "  Be brief. ",
+      "text": "b\u2124",
+      "forced": null,
+      "classifier": "???",
+      "chunks": [
+        "\udbc7\ude33l"
+      ],
+      "fallback": ""
+    },
+    "expected": {
+      "value": {
+        "content": "\udbc7\ude33l",
+        "routing": {
+          "tier": "fast",
+          "routed_model": "gpt-4o-mini",
+          "execution_model": "gpt-4o-mini",
+          "skipped_classifier": true,
+          "classifier_skip_reason": "light_only",
+          "tier_classifier": "light_only",
+          "cache_hit": false,
+          "similarity": null,
+          "done": true
+        },
+        "timings": [
+          "classify",
+          "llm"
+        ]
+      },
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "Be brief."
+            },
+            {
+              "role": "user",
+              "content": "b\u2124"
+            }
+          ],
+          "model": "gpt-4o-mini",
+          "temperature": 0.5,
+          "max_tokens": 900,
+          "stream": true
+        }
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.model-tier.0019",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "config": {
+        "tier_classifier": "gpt_4o_mini",
+        "tier_classifier_heuristic_shortcut": true,
+        "tier_force_completion_model": "forced-model",
+        "tier_balanced_model": "bal",
+        "tier_completion_max_tokens": 128
+      },
+      "stream": false,
+      "instructions": "",
+      "text": "  prove the theorem rigorously  ",
+      "forced": "balanced",
+      "classifier": "nano",
+      "chunks": [
+        "\udb89\ude75\udbe0\ude26\u001bv\u00a0"
+      ],
+      "fallback": {
+        "raise": "fb down"
+      }
+    },
+    "expected": {
+      "value": {
+        "content": "\udb89\ude75\udbe0\ude26\u001bv",
+        "routing": {
+          "tier": "balanced",
+          "routed_model": "bal",
+          "execution_model": "forced-model",
+          "skipped_classifier": true,
+          "classifier_skip_reason": "forced_tier",
+          "tier_classifier": "gpt_4o_mini",
+          "cache_hit": false,
+          "similarity": null,
+          "done": true
+        },
+        "timings": [
+          "classify",
+          "llm"
+        ]
+      },
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are a helpful assistant. Answer clearly and concisely based on the user's message."
+            },
+            {
+              "role": "user",
+              "content": "prove the theorem rigorously"
+            }
+          ],
+          "model": "forced-model",
+          "temperature": 0.5,
+          "max_tokens": 128,
+          "stream": true
+        }
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.model-tier.0020",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "config": {
+        "tier_classifier": "light_only",
+        "tier_classifier_heuristic_shortcut": true,
+        "tier_force_completion_model": "",
+        "tier_balanced_model": null,
+        "tier_completion_max_tokens": 128
+      },
+      "stream": true,
+      "instructions": "  Be brief. ",
+      "text": "hi",
+      "forced": "nano",
+      "classifier": "",
+      "chunks": [
+        "Hel",
+        "lo"
+      ],
+      "fallback": {
+        "raise": "fb down"
+      }
+    },
+    "expected": {
+      "value": [
+        {
+          "kind": "routing",
+          "text": null,
+          "routing": {
+            "tier": "nano",
+            "routed_model": "gpt-4o-mini",
+            "execution_model": "gpt-4o-mini",
+            "skipped_classifier": true,
+            "classifier_skip_reason": "forced_tier",
+            "tier_classifier": "light_only",
+            "cache_hit": false,
+            "similarity": null,
+            "done": false
+          }
+        },
+        {
+          "kind": "content_delta",
+          "text": "Hel",
+          "routing": null
+        },
+        {
+          "kind": "content_delta",
+          "text": "lo",
+          "routing": null
+        },
+        {
+          "kind": "routing",
+          "text": null,
+          "routing": {
+            "tier": "nano",
+            "routed_model": "gpt-4o-mini",
+            "execution_model": "gpt-4o-mini",
+            "skipped_classifier": true,
+            "classifier_skip_reason": "forced_tier",
+            "tier_classifier": "light_only",
+            "cache_hit": false,
+            "similarity": null,
+            "done": true
+          }
+        },
+        {
+          "kind": "done",
+          "text": null,
+          "routing": {
+            "tier": "nano",
+            "routed_model": "gpt-4o-mini",
+            "execution_model": "gpt-4o-mini",
+            "skipped_classifier": true,
+            "classifier_skip_reason": "forced_tier",
+            "tier_classifier": "light_only",
+            "cache_hit": false,
+            "similarity": null,
+            "done": true
+          }
+        }
+      ],
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "Be brief."
+            },
+            {
+              "role": "user",
+              "content": "hi"
+            }
+          ],
+          "model": "gpt-4o-mini",
+          "temperature": 0.5,
+          "max_tokens": 128,
+          "stream": true
+        }
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.model-tier.0021",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "config": {
+        "tier_classifier": "heavy_only",
+        "tier_classifier_heuristic_shortcut": true,
+        "tier_force_completion_model": null,
+        "tier_balanced_model": "bal",
+        "tier_completion_max_tokens": 128
+      },
+      "stream": true,
+      "instructions": "  Be brief. ",
+      "text": "legal contract review",
+      "forced": null,
+      "classifier": "{\"complexity\": \"complex\"}",
+      "chunks": [
+        "",
+        ""
+      ],
+      "fallback": "fb answer"
+    },
+    "expected": {
+      "value": [
+        {
+          "kind": "routing",
+          "text": null,
+          "routing": {
+            "tier": "balanced",
+            "routed_model": "bal",
+            "execution_model": "bal",
+            "skipped_classifier": true,
+            "classifier_skip_reason": "heavy_only",
+            "tier_classifier": "heavy_only",
+            "cache_hit": false,
+            "similarity": null,
+            "done": false
+          }
+        },
+        {
+          "kind": "content_delta",
+          "text": "fb answer",
+          "routing": null
+        },
+        {
+          "kind": "routing",
+          "text": null,
+          "routing": {
+            "tier": "balanced",
+            "routed_model": "bal",
+            "execution_model": "bal",
+            "skipped_classifier": true,
+            "classifier_skip_reason": "heavy_only",
+            "tier_classifier": "heavy_only",
+            "cache_hit": false,
+            "similarity": null,
+            "done": true
+          }
+        },
+        {
+          "kind": "done",
+          "text": null,
+          "routing": {
+            "tier": "balanced",
+            "routed_model": "bal",
+            "execution_model": "bal",
+            "skipped_classifier": true,
+            "classifier_skip_reason": "heavy_only",
+            "tier_classifier": "heavy_only",
+            "cache_hit": false,
+            "similarity": null,
+            "done": true
+          }
+        }
+      ],
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "Be brief."
+            },
+            {
+              "role": "user",
+              "content": "legal contract review"
+            }
+          ],
+          "model": "bal",
+          "temperature": 0.5,
+          "max_tokens": 128,
+          "stream": true
+        },
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "Be brief."
+            },
+            {
+              "role": "user",
+              "content": "legal contract review"
+            }
+          ],
+          "model": "bal",
+          "temperature": 0.5,
+          "max_tokens": 128,
+          "auto_session": false,
+          "priority": 5
+        }
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.model-tier.0022",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "config": {
+        "tier_classifier": "light_only",
+        "tier_classifier_heuristic_shortcut": false,
+        "tier_force_completion_model": "",
+        "tier_balanced_model": null,
+        "tier_completion_max_tokens": 128
+      },
+      "stream": true,
+      "instructions": "  Be brief. ",
+      "text": "legal contract review",
+      "forced": null,
+      "classifier": "{\"tier\": \"fast\"}",
+      "chunks": [
+        "  "
+      ],
+      "fallback": {
+        "raise": "fb down"
+      }
+    },
+    "expected": {
+      "error": {
+        "error": "RuntimeError",
+        "message": "fb down"
+      },
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "Be brief."
+            },
+            {
+              "role": "user",
+              "content": "legal contract review"
+            }
+          ],
+          "model": "gpt-4o-mini",
+          "temperature": 0.5,
+          "max_tokens": 128,
+          "stream": true
+        },
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "Be brief."
+            },
+            {
+              "role": "user",
+              "content": "legal contract review"
+            }
+          ],
+          "model": "gpt-4o-mini",
+          "temperature": 0.5,
+          "max_tokens": 128,
+          "auto_session": false,
+          "priority": 4
+        }
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.model-tier.0023",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "config": {
+        "tier_classifier": "light_only",
+        "tier_classifier_heuristic_shortcut": true,
+        "tier_force_completion_model": "",
+        "tier_balanced_model": "bal",
+        "tier_completion_max_tokens": 900
+      },
+      "stream": false,
+      "instructions": "  Be brief. ",
+      "text": "hi",
+      "forced": null,
+      "classifier": "nano",
+      "chunks": [],
+      "fallback": "fb answer"
+    },
+    "expected": {
+      "value": {
+        "content": "fb answer",
+        "routing": {
+          "tier": "fast",
+          "routed_model": "gpt-4o-mini",
+          "execution_model": "gpt-4o-mini",
+          "skipped_classifier": true,
+          "classifier_skip_reason": "light_only",
+          "tier_classifier": "light_only",
+          "cache_hit": false,
+          "similarity": null,
+          "done": true
+        },
+        "timings": [
+          "classify",
+          "llm"
+        ]
+      },
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "Be brief."
+            },
+            {
+              "role": "user",
+              "content": "hi"
+            }
+          ],
+          "model": "gpt-4o-mini",
+          "temperature": 0.5,
+          "max_tokens": 900,
+          "stream": true
+        },
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "Be brief."
+            },
+            {
+              "role": "user",
+              "content": "hi"
+            }
+          ],
+          "model": "gpt-4o-mini",
+          "temperature": 0.5,
+          "max_tokens": 900,
+          "auto_session": false,
+          "priority": 4
+        }
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.model-tier.0024",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "config": {
+        "tier_classifier": "gpt_4o_mini",
+        "tier_classifier_heuristic_shortcut": false,
+        "tier_force_completion_model": "",
+        "tier_balanced_model": null,
+        "tier_completion_max_tokens": 900
+      },
+      "stream": false,
+      "instructions": "",
+      "text": "hi",
+      "forced": null,
+      "classifier": "{\"tier\": \"fast\"}",
+      "chunks": [
+        "\u0149"
+      ],
+      "fallback": "fb answer"
+    },
+    "expected": {
+      "value": {
+        "content": "\u0149",
+        "routing": {
+          "tier": "fast",
+          "routed_model": "gpt-4o-mini",
+          "execution_model": "gpt-4o-mini",
+          "skipped_classifier": false,
+          "classifier_skip_reason": "classifier_llm",
+          "tier_classifier": "gpt_4o_mini",
+          "cache_hit": false,
+          "similarity": null,
+          "done": true
+        },
+        "timings": [
+          "classify",
+          "llm"
+        ]
+      },
+      "llm": [
+        {
+          "classifier": true,
+          "model": "gpt-4o-mini",
+          "temperature": 0.1,
+          "max_tokens": 128,
+          "auto_session": false
+        },
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are a helpful assistant. Answer clearly and concisely based on the user's message."
+            },
+            {
+              "role": "user",
+              "content": "hi"
+            }
+          ],
+          "model": "gpt-4o-mini",
+          "temperature": 0.5,
+          "max_tokens": 900,
+          "stream": true
+        }
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.model-tier.0025",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "config": {
+        "tier_classifier": "gpt_4o_mini",
+        "tier_classifier_heuristic_shortcut": true,
+        "tier_force_completion_model": "forced-model",
+        "tier_balanced_model": null,
+        "tier_completion_max_tokens": 128
+      },
+      "stream": false,
+      "instructions": "",
+      "text": "\uee5a\udbb7\udd62I\u202f\ud87a\udf62",
+      "forced": null,
+      "classifier": "{\"tier\": \"fast\"}",
+      "chunks": [
+        "Hel",
+        "lo"
+      ],
+      "fallback": {
+        "raise": "fb down"
+      }
+    },
+    "expected": {
+      "value": {
+        "content": "Hello",
+        "routing": {
+          "tier": "nano",
+          "routed_model": "gpt-4o-mini",
+          "execution_model": "forced-model",
+          "skipped_classifier": true,
+          "classifier_skip_reason": "heuristic_shortcut",
+          "tier_classifier": "gpt_4o_mini",
+          "cache_hit": false,
+          "similarity": null,
+          "done": true
+        },
+        "timings": [
+          "classify",
+          "llm"
+        ]
+      },
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are a helpful assistant. Answer clearly and concisely based on the user's message."
+            },
+            {
+              "role": "user",
+              "content": "\uee5a\udbb7\udd62I\u202f\ud87a\udf62"
+            }
+          ],
+          "model": "forced-model",
+          "temperature": 0.5,
+          "max_tokens": 128,
+          "stream": true
+        }
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.model-tier.0026",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "config": {
+        "tier_classifier": "light_only",
+        "tier_classifier_heuristic_shortcut": true,
+        "tier_force_completion_model": "forced-model",
+        "tier_balanced_model": null,
+        "tier_completion_max_tokens": 128
+      },
+      "stream": true,
+      "instructions": "",
+      "text": "\uac47Kh&\u200a\ud800\udec0\u2006\ubabcBcxz\u007fY\udb9c\udc54",
+      "forced": null,
+      "classifier": "???",
+      "chunks": [
+        "  "
+      ],
+      "fallback": "fb answer"
+    },
+    "expected": {
+      "value": [
+        {
+          "kind": "routing",
+          "text": null,
+          "routing": {
+            "tier": "fast",
+            "routed_model": "gpt-4o-mini",
+            "execution_model": "forced-model",
+            "skipped_classifier": true,
+            "classifier_skip_reason": "light_only",
+            "tier_classifier": "light_only",
+            "cache_hit": false,
+            "similarity": null,
+            "done": false
+          }
+        },
+        {
+          "kind": "content_delta",
+          "text": "  ",
+          "routing": null
+        },
+        {
+          "kind": "content_delta",
+          "text": "fb answer",
+          "routing": null
+        },
+        {
+          "kind": "routing",
+          "text": null,
+          "routing": {
+            "tier": "fast",
+            "routed_model": "gpt-4o-mini",
+            "execution_model": "forced-model",
+            "skipped_classifier": true,
+            "classifier_skip_reason": "light_only",
+            "tier_classifier": "light_only",
+            "cache_hit": false,
+            "similarity": null,
+            "done": true
+          }
+        },
+        {
+          "kind": "done",
+          "text": null,
+          "routing": {
+            "tier": "fast",
+            "routed_model": "gpt-4o-mini",
+            "execution_model": "forced-model",
+            "skipped_classifier": true,
+            "classifier_skip_reason": "light_only",
+            "tier_classifier": "light_only",
+            "cache_hit": false,
+            "similarity": null,
+            "done": true
+          }
+        }
+      ],
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are a helpful assistant. Answer clearly and concisely based on the user's message."
+            },
+            {
+              "role": "user",
+              "content": "\uac47Kh&\u200a\ud800\udec0\u2006\ubabcBcxz\u007fY\udb9c\udc54"
+            }
+          ],
+          "model": "forced-model",
+          "temperature": 0.5,
+          "max_tokens": 128,
+          "stream": true
+        },
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are a helpful assistant. Answer clearly and concisely based on the user's message."
+            },
+            {
+              "role": "user",
+              "content": "\uac47Kh&\u200a\ud800\udec0\u2006\ubabcBcxz\u007fY\udb9c\udc54"
+            }
+          ],
+          "model": "forced-model",
+          "temperature": 0.5,
+          "max_tokens": 128,
+          "auto_session": false,
+          "priority": 4
+        }
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.model-tier.0027",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "config": {
+        "tier_classifier": "heavy_only",
+        "tier_classifier_heuristic_shortcut": false,
+        "tier_force_completion_model": "forced-model",
+        "tier_balanced_model": null,
+        "tier_completion_max_tokens": 128
+      },
+      "stream": false,
+      "instructions": "",
+      "text": "K\ua6f6;\u2007d\udbe0\udefeC\u2006\u13a0/\udbff\udfff\u00df\u2004\u0085\u200a\u001b8\ud854\udc541\u9b91\ud85a\ude3a\udb9c\uddc4\u7680\u2028\u00e9\u881eOL\ua694\u7e3d",
+      "forced": "frontier",
+      "classifier": "nano",
+      "chunks": [
+        "  "
+      ],
+      "fallback": {
+        "raise": "fb down"
+      }
+    },
+    "expected": {
+      "error": {
+        "error": "RuntimeError",
+        "message": "fb down"
+      },
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are a helpful assistant. Answer clearly and concisely based on the user's message."
+            },
+            {
+              "role": "user",
+              "content": "K\ua6f6;\u2007d\udbe0\udefeC\u2006\u13a0/\udbff\udfff\u00df\u2004\u0085\u200a\u001b8\ud854\udc541\u9b91\ud85a\ude3a\udb9c\uddc4\u7680\u2028\u00e9\u881eOL\ua694\u7e3d"
+            }
+          ],
+          "model": "forced-model",
+          "temperature": 0.3,
+          "max_tokens": 128,
+          "stream": true
+        },
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are a helpful assistant. Answer clearly and concisely based on the user's message."
+            },
+            {
+              "role": "user",
+              "content": "K\ua6f6;\u2007d\udbe0\udefeC\u2006\u13a0/\udbff\udfff\u00df\u2004\u0085\u200a\u001b8\ud854\udc541\u9b91\ud85a\ude3a\udb9c\uddc4\u7680\u2028\u00e9\u881eOL\ua694\u7e3d"
+            }
+          ],
+          "model": "forced-model",
+          "temperature": 0.3,
+          "max_tokens": 128,
+          "auto_session": false,
+          "priority": 10
+        }
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.model-tier.0028",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "config": {
+        "tier_classifier": "light_only",
+        "tier_classifier_heuristic_shortcut": true,
+        "tier_force_completion_model": "forced-model",
+        "tier_balanced_model": null,
+        "tier_completion_max_tokens": 900
+      },
+      "stream": true,
+      "instructions": "  Be brief. ",
+      "text": "  prove the theorem rigorously  ",
+      "forced": null,
+      "classifier": "{\"complexity\": \"complex\"}",
+      "chunks": [
+        "_1\u200b"
+      ],
+      "fallback": {
+        "raise": "fb down"
+      }
+    },
+    "expected": {
+      "value": [
+        {
+          "kind": "routing",
+          "text": null,
+          "routing": {
+            "tier": "fast",
+            "routed_model": "gpt-4o-mini",
+            "execution_model": "forced-model",
+            "skipped_classifier": true,
+            "classifier_skip_reason": "light_only",
+            "tier_classifier": "light_only",
+            "cache_hit": false,
+            "similarity": null,
+            "done": false
+          }
+        },
+        {
+          "kind": "content_delta",
+          "text": "_1\u200b",
+          "routing": null
+        },
+        {
+          "kind": "routing",
+          "text": null,
+          "routing": {
+            "tier": "fast",
+            "routed_model": "gpt-4o-mini",
+            "execution_model": "forced-model",
+            "skipped_classifier": true,
+            "classifier_skip_reason": "light_only",
+            "tier_classifier": "light_only",
+            "cache_hit": false,
+            "similarity": null,
+            "done": true
+          }
+        },
+        {
+          "kind": "done",
+          "text": null,
+          "routing": {
+            "tier": "fast",
+            "routed_model": "gpt-4o-mini",
+            "execution_model": "forced-model",
+            "skipped_classifier": true,
+            "classifier_skip_reason": "light_only",
+            "tier_classifier": "light_only",
+            "cache_hit": false,
+            "similarity": null,
+            "done": true
+          }
+        }
+      ],
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "Be brief."
+            },
+            {
+              "role": "user",
+              "content": "prove the theorem rigorously"
+            }
+          ],
+          "model": "forced-model",
+          "temperature": 0.5,
+          "max_tokens": 900,
+          "stream": true
+        }
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.model-tier.0029",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "config": {
+        "tier_classifier": "heavy_only",
+        "tier_classifier_heuristic_shortcut": true,
+        "tier_force_completion_model": "forced-model",
+        "tier_balanced_model": null,
+        "tier_completion_max_tokens": 900
+      },
+      "stream": true,
+      "instructions": "  Be brief. ",
+      "text": "\u0cb1\u01c53\u0c0c\u3c8a5T\u25bb\u20040M'\ud806\ude77C\udbbc\udfbe\u200b\u00859\u13a0\u001e\u2008",
+      "forced": null,
+      "classifier": "{\"tier\": \"fast\"}",
+      "chunks": [
+        "\ud85d\udca9"
+      ],
+      "fallback": "fb answer"
+    },
+    "expected": {
+      "value": [
+        {
+          "kind": "routing",
+          "text": null,
+          "routing": {
+            "tier": "balanced",
+            "routed_model": "gpt-4o",
+            "execution_model": "forced-model",
+            "skipped_classifier": true,
+            "classifier_skip_reason": "heavy_only",
+            "tier_classifier": "heavy_only",
+            "cache_hit": false,
+            "similarity": null,
+            "done": false
+          }
+        },
+        {
+          "kind": "content_delta",
+          "text": "\ud85d\udca9",
+          "routing": null
+        },
+        {
+          "kind": "routing",
+          "text": null,
+          "routing": {
+            "tier": "balanced",
+            "routed_model": "gpt-4o",
+            "execution_model": "forced-model",
+            "skipped_classifier": true,
+            "classifier_skip_reason": "heavy_only",
+            "tier_classifier": "heavy_only",
+            "cache_hit": false,
+            "similarity": null,
+            "done": true
+          }
+        },
+        {
+          "kind": "done",
+          "text": null,
+          "routing": {
+            "tier": "balanced",
+            "routed_model": "gpt-4o",
+            "execution_model": "forced-model",
+            "skipped_classifier": true,
+            "classifier_skip_reason": "heavy_only",
+            "tier_classifier": "heavy_only",
+            "cache_hit": false,
+            "similarity": null,
+            "done": true
+          }
+        }
+      ],
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "Be brief."
+            },
+            {
+              "role": "user",
+              "content": "\u0cb1\u01c53\u0c0c\u3c8a5T\u25bb\u20040M'\ud806\ude77C\udbbc\udfbe\u200b\u00859\u13a0"
+            }
+          ],
+          "model": "forced-model",
+          "temperature": 0.5,
+          "max_tokens": 900,
+          "stream": true
+        }
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.model-tier.0030",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "config": {
+        "tier_classifier": "gpt_4o_mini",
+        "tier_classifier_heuristic_shortcut": true,
+        "tier_force_completion_model": null,
+        "tier_balanced_model": null,
+        "tier_completion_max_tokens": 900
+      },
+      "stream": false,
+      "instructions": "",
+      "text": "  prove the theorem rigorously  ",
+      "forced": "specialist",
+      "classifier": "",
+      "chunks": [
+        "  "
+      ],
+      "fallback": {
+        "raise": "fb down"
+      }
+    },
+    "expected": {
+      "error": {
+        "error": "RuntimeError",
+        "message": "fb down"
+      },
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are a helpful assistant. Answer clearly and concisely based on the user's message."
+            },
+            {
+              "role": "user",
+              "content": "prove the theorem rigorously"
+            }
+          ],
+          "model": "gpt-4o",
+          "temperature": 0.3,
+          "max_tokens": 900,
+          "stream": true
+        },
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are a helpful assistant. Answer clearly and concisely based on the user's message."
+            },
+            {
+              "role": "user",
+              "content": "prove the theorem rigorously"
+            }
+          ],
+          "model": "gpt-4o",
+          "temperature": 0.3,
+          "max_tokens": 900,
+          "auto_session": false,
+          "priority": 8
+        }
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.model-tier.0031",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "config": {
+        "tier_classifier": "heavy_only",
+        "tier_classifier_heuristic_shortcut": true,
+        "tier_force_completion_model": null,
+        "tier_balanced_model": null,
+        "tier_completion_max_tokens": 900
+      },
+      "stream": true,
+      "instructions": "",
+      "text": "hi",
+      "forced": null,
+      "classifier": "???",
+      "chunks": [
+        "\u202f\udbc3\udde2l"
+      ],
+      "fallback": "fb answer"
+    },
+    "expected": {
+      "value": [
+        {
+          "kind": "routing",
+          "text": null,
+          "routing": {
+            "tier": "balanced",
+            "routed_model": "gpt-4o",
+            "execution_model": "gpt-4o",
+            "skipped_classifier": true,
+            "classifier_skip_reason": "heavy_only",
+            "tier_classifier": "heavy_only",
+            "cache_hit": false,
+            "similarity": null,
+            "done": false
+          }
+        },
+        {
+          "kind": "content_delta",
+          "text": "\u202f\udbc3\udde2l",
+          "routing": null
+        },
+        {
+          "kind": "routing",
+          "text": null,
+          "routing": {
+            "tier": "balanced",
+            "routed_model": "gpt-4o",
+            "execution_model": "gpt-4o",
+            "skipped_classifier": true,
+            "classifier_skip_reason": "heavy_only",
+            "tier_classifier": "heavy_only",
+            "cache_hit": false,
+            "similarity": null,
+            "done": true
+          }
+        },
+        {
+          "kind": "done",
+          "text": null,
+          "routing": {
+            "tier": "balanced",
+            "routed_model": "gpt-4o",
+            "execution_model": "gpt-4o",
+            "skipped_classifier": true,
+            "classifier_skip_reason": "heavy_only",
+            "tier_classifier": "heavy_only",
+            "cache_hit": false,
+            "similarity": null,
+            "done": true
+          }
+        }
+      ],
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are a helpful assistant. Answer clearly and concisely based on the user's message."
+            },
+            {
+              "role": "user",
+              "content": "hi"
+            }
+          ],
+          "model": "gpt-4o",
+          "temperature": 0.5,
+          "max_tokens": 900,
+          "stream": true
+        }
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.model-tier.0032",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "config": {
+        "tier_classifier": "light_only",
+        "tier_classifier_heuristic_shortcut": true,
+        "tier_force_completion_model": "",
+        "tier_balanced_model": "bal",
+        "tier_completion_max_tokens": 900
+      },
+      "stream": false,
+      "instructions": "  Be brief. ",
+      "text": "  prove the theorem rigorously  ",
+      "forced": null,
+      "classifier": "???",
+      "chunks": [
+        "3"
+      ],
+      "fallback": "fb answer"
+    },
+    "expected": {
+      "value": {
+        "content": "3",
+        "routing": {
+          "tier": "fast",
+          "routed_model": "gpt-4o-mini",
+          "execution_model": "gpt-4o-mini",
+          "skipped_classifier": true,
+          "classifier_skip_reason": "light_only",
+          "tier_classifier": "light_only",
+          "cache_hit": false,
+          "similarity": null,
+          "done": true
+        },
+        "timings": [
+          "classify",
+          "llm"
+        ]
+      },
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "Be brief."
+            },
+            {
+              "role": "user",
+              "content": "prove the theorem rigorously"
+            }
+          ],
+          "model": "gpt-4o-mini",
+          "temperature": 0.5,
+          "max_tokens": 900,
+          "stream": true
+        }
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.model-tier.0033",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "config": {
+        "tier_classifier": "heavy_only",
+        "tier_classifier_heuristic_shortcut": false,
+        "tier_force_completion_model": null,
+        "tier_balanced_model": null,
+        "tier_completion_max_tokens": 128
+      },
+      "stream": true,
+      "instructions": "",
+      "text": "hi",
+      "forced": "fast",
+      "classifier": "{\"complexity\": \"complex\"}",
+      "chunks": [
+        "",
+        ""
+      ],
+      "fallback": "fb answer"
+    },
+    "expected": {
+      "value": [
+        {
+          "kind": "routing",
+          "text": null,
+          "routing": {
+            "tier": "fast",
+            "routed_model": "gpt-4o-mini",
+            "execution_model": "gpt-4o-mini",
+            "skipped_classifier": true,
+            "classifier_skip_reason": "forced_tier",
+            "tier_classifier": "heavy_only",
+            "cache_hit": false,
+            "similarity": null,
+            "done": false
+          }
+        },
+        {
+          "kind": "content_delta",
+          "text": "fb answer",
+          "routing": null
+        },
+        {
+          "kind": "routing",
+          "text": null,
+          "routing": {
+            "tier": "fast",
+            "routed_model": "gpt-4o-mini",
+            "execution_model": "gpt-4o-mini",
+            "skipped_classifier": true,
+            "classifier_skip_reason": "forced_tier",
+            "tier_classifier": "heavy_only",
+            "cache_hit": false,
+            "similarity": null,
+            "done": true
+          }
+        },
+        {
+          "kind": "done",
+          "text": null,
+          "routing": {
+            "tier": "fast",
+            "routed_model": "gpt-4o-mini",
+            "execution_model": "gpt-4o-mini",
+            "skipped_classifier": true,
+            "classifier_skip_reason": "forced_tier",
+            "tier_classifier": "heavy_only",
+            "cache_hit": false,
+            "similarity": null,
+            "done": true
+          }
+        }
+      ],
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are a helpful assistant. Answer clearly and concisely based on the user's message."
+            },
+            {
+              "role": "user",
+              "content": "hi"
+            }
+          ],
+          "model": "gpt-4o-mini",
+          "temperature": 0.5,
+          "max_tokens": 128,
+          "stream": true
+        },
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are a helpful assistant. Answer clearly and concisely based on the user's message."
+            },
+            {
+              "role": "user",
+              "content": "hi"
+            }
+          ],
+          "model": "gpt-4o-mini",
+          "temperature": 0.5,
+          "max_tokens": 128,
+          "auto_session": false,
+          "priority": 4
+        }
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.model-tier.0034",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "config": {
+        "tier_classifier": "light_only",
+        "tier_classifier_heuristic_shortcut": false,
+        "tier_force_completion_model": "",
+        "tier_balanced_model": null,
+        "tier_completion_max_tokens": 128
+      },
+      "stream": true,
+      "instructions": "",
+      "text": "  prove the theorem rigorously  ",
+      "forced": null,
+      "classifier": "{\"complexity\": \"complex\"}",
+      "chunks": [
+        ""
+      ],
+      "fallback": {
+        "raise": "fb down"
+      }
+    },
+    "expected": {
+      "error": {
+        "error": "RuntimeError",
+        "message": "fb down"
+      },
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are a helpful assistant. Answer clearly and concisely based on the user's message."
+            },
+            {
+              "role": "user",
+              "content": "prove the theorem rigorously"
+            }
+          ],
+          "model": "gpt-4o-mini",
+          "temperature": 0.5,
+          "max_tokens": 128,
+          "stream": true
+        },
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are a helpful assistant. Answer clearly and concisely based on the user's message."
+            },
+            {
+              "role": "user",
+              "content": "prove the theorem rigorously"
+            }
+          ],
+          "model": "gpt-4o-mini",
+          "temperature": 0.5,
+          "max_tokens": 128,
+          "auto_session": false,
+          "priority": 4
+        }
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.model-tier.0035",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "config": {
+        "tier_classifier": "gpt_4o_mini",
+        "tier_classifier_heuristic_shortcut": false,
+        "tier_force_completion_model": null,
+        "tier_balanced_model": null,
+        "tier_completion_max_tokens": 900
+      },
+      "stream": true,
+      "instructions": "  Be brief. ",
+      "text": "hi",
+      "forced": null,
+      "classifier": "nano",
+      "chunks": [
+        "Hel",
+        "lo"
+      ],
+      "fallback": {
+        "raise": "fb down"
+      }
+    },
+    "expected": {
+      "value": [
+        {
+          "kind": "routing",
+          "text": null,
+          "routing": {
+            "tier": "nano",
+            "routed_model": "gpt-4o-mini",
+            "execution_model": "gpt-4o-mini",
+            "skipped_classifier": false,
+            "classifier_skip_reason": "classifier_llm",
+            "tier_classifier": "gpt_4o_mini",
+            "cache_hit": false,
+            "similarity": null,
+            "done": false
+          }
+        },
+        {
+          "kind": "content_delta",
+          "text": "Hel",
+          "routing": null
+        },
+        {
+          "kind": "content_delta",
+          "text": "lo",
+          "routing": null
+        },
+        {
+          "kind": "routing",
+          "text": null,
+          "routing": {
+            "tier": "nano",
+            "routed_model": "gpt-4o-mini",
+            "execution_model": "gpt-4o-mini",
+            "skipped_classifier": false,
+            "classifier_skip_reason": "classifier_llm",
+            "tier_classifier": "gpt_4o_mini",
+            "cache_hit": false,
+            "similarity": null,
+            "done": true
+          }
+        },
+        {
+          "kind": "done",
+          "text": null,
+          "routing": {
+            "tier": "nano",
+            "routed_model": "gpt-4o-mini",
+            "execution_model": "gpt-4o-mini",
+            "skipped_classifier": false,
+            "classifier_skip_reason": "classifier_llm",
+            "tier_classifier": "gpt_4o_mini",
+            "cache_hit": false,
+            "similarity": null,
+            "done": true
+          }
+        }
+      ],
+      "llm": [
+        {
+          "classifier": true,
+          "model": "gpt-4o-mini",
+          "temperature": 0.1,
+          "max_tokens": 128,
+          "auto_session": false
+        },
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "Be brief."
+            },
+            {
+              "role": "user",
+              "content": "hi"
+            }
+          ],
+          "model": "gpt-4o-mini",
+          "temperature": 0.5,
+          "max_tokens": 900,
+          "stream": true
+        }
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.model-tier.0036",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "config": {
+        "tier_classifier": "gpt_4o_mini",
+        "tier_classifier_heuristic_shortcut": true,
+        "tier_force_completion_model": "forced-model",
+        "tier_balanced_model": "bal",
+        "tier_completion_max_tokens": 900
+      },
+      "stream": true,
+      "instructions": "  Be brief. ",
+      "text": " (\u00df\u205f\ud834\udee3;J\u3cfbt\ub2b3\u202f\udbd7\udfc5 \u9efb\uf7e9\ud887\udcc3u",
+      "forced": null,
+      "classifier": "",
+      "chunks": [
+        "Hel",
+        "lo"
+      ],
+      "fallback": {
+        "raise": "fb down"
+      }
+    },
+    "expected": {
+      "value": [
+        {
+          "kind": "routing",
+          "text": null,
+          "routing": {
+            "tier": "fast",
+            "routed_model": "gpt-4o-mini",
+            "execution_model": "forced-model",
+            "skipped_classifier": true,
+            "classifier_skip_reason": "heuristic_shortcut",
+            "tier_classifier": "gpt_4o_mini",
+            "cache_hit": false,
+            "similarity": null,
+            "done": false
+          }
+        },
+        {
+          "kind": "content_delta",
+          "text": "Hel",
+          "routing": null
+        },
+        {
+          "kind": "content_delta",
+          "text": "lo",
+          "routing": null
+        },
+        {
+          "kind": "routing",
+          "text": null,
+          "routing": {
+            "tier": "fast",
+            "routed_model": "gpt-4o-mini",
+            "execution_model": "forced-model",
+            "skipped_classifier": true,
+            "classifier_skip_reason": "heuristic_shortcut",
+            "tier_classifier": "gpt_4o_mini",
+            "cache_hit": false,
+            "similarity": null,
+            "done": true
+          }
+        },
+        {
+          "kind": "done",
+          "text": null,
+          "routing": {
+            "tier": "fast",
+            "routed_model": "gpt-4o-mini",
+            "execution_model": "forced-model",
+            "skipped_classifier": true,
+            "classifier_skip_reason": "heuristic_shortcut",
+            "tier_classifier": "gpt_4o_mini",
+            "cache_hit": false,
+            "similarity": null,
+            "done": true
+          }
+        }
+      ],
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "Be brief."
+            },
+            {
+              "role": "user",
+              "content": "(\u00df\u205f\ud834\udee3;J\u3cfbt\ub2b3\u202f\udbd7\udfc5 \u9efb\uf7e9\ud887\udcc3u"
+            }
+          ],
+          "model": "forced-model",
+          "temperature": 0.5,
+          "max_tokens": 900,
+          "stream": true
+        }
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.model-tier.0037",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "config": {
+        "tier_classifier": "gpt_4o_mini",
+        "tier_classifier_heuristic_shortcut": true,
+        "tier_force_completion_model": "forced-model",
+        "tier_balanced_model": "bal",
+        "tier_completion_max_tokens": 128
+      },
+      "stream": true,
+      "instructions": "",
+      "text": "\t\f\u2005\ud84e\udfa3\u0354\u7187\"\udbc0\uddb5\u5094\u2001\u86e8\f\t",
+      "forced": null,
+      "classifier": "nano",
+      "chunks": [],
+      "fallback": ""
+    },
+    "expected": {
+      "error": {
+        "error": "RuntimeError",
+        "message": "model_tier completion produced no assistant text"
+      },
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are a helpful assistant. Answer clearly and concisely based on the user's message."
+            },
+            {
+              "role": "user",
+              "content": "\ud84e\udfa3\u0354\u7187\"\udbc0\uddb5\u5094\u2001\u86e8"
+            }
+          ],
+          "model": "forced-model",
+          "temperature": 0.5,
+          "max_tokens": 128,
+          "stream": true
+        },
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are a helpful assistant. Answer clearly and concisely based on the user's message."
+            },
+            {
+              "role": "user",
+              "content": "\ud84e\udfa3\u0354\u7187\"\udbc0\uddb5\u5094\u2001\u86e8"
+            }
+          ],
+          "model": "forced-model",
+          "temperature": 0.5,
+          "max_tokens": 128,
+          "auto_session": false,
+          "priority": 2
+        }
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.model-tier.0038",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "config": {
+        "tier_classifier": "gpt_4o_mini",
+        "tier_classifier_heuristic_shortcut": true,
+        "tier_force_completion_model": "forced-model",
+        "tier_balanced_model": null,
+        "tier_completion_max_tokens": 900
+      },
+      "stream": false,
+      "instructions": "  Be brief. ",
+      "text": "  prove the theorem rigorously  ",
+      "forced": null,
+      "classifier": "",
+      "chunks": [
+        "Hel",
+        "lo"
+      ],
+      "fallback": {
+        "raise": "fb down"
+      }
+    },
+    "expected": {
+      "error": {
+        "error": "TierClassifierError",
+        "message": "Tier classifier returned empty content"
+      },
+      "llm": [
+        {
+          "classifier": true,
+          "model": "gpt-4o-mini",
+          "temperature": 0.1,
+          "max_tokens": 128,
+          "auto_session": false
+        }
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.model-tier.0039",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "config": {
+        "tier_classifier": "heavy_only",
+        "tier_classifier_heuristic_shortcut": false,
+        "tier_force_completion_model": "forced-model",
+        "tier_balanced_model": "bal",
+        "tier_completion_max_tokens": 128
+      },
+      "stream": false,
+      "instructions": "  Be brief. ",
+      "text": "hi",
+      "forced": "balanced",
+      "classifier": "nano",
+      "chunks": [
+        "\u4bb0"
+      ],
+      "fallback": ""
+    },
+    "expected": {
+      "value": {
+        "content": "\u4bb0",
+        "routing": {
+          "tier": "balanced",
+          "routed_model": "bal",
+          "execution_model": "forced-model",
+          "skipped_classifier": true,
+          "classifier_skip_reason": "forced_tier",
+          "tier_classifier": "heavy_only",
+          "cache_hit": false,
+          "similarity": null,
+          "done": true
+        },
+        "timings": [
+          "classify",
+          "llm"
+        ]
+      },
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "Be brief."
+            },
+            {
+              "role": "user",
+              "content": "hi"
+            }
+          ],
+          "model": "forced-model",
+          "temperature": 0.5,
+          "max_tokens": 128,
+          "stream": true
+        }
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  }
+]

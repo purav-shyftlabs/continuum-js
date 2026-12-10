@@ -1,0 +1,2189 @@
+[
+  {
+    "id": "memory.scopes-registry.0000",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "register": [
+        {
+          "name": "team",
+          "required_field": "team_id",
+          "description": "Memories isolated per team",
+          "default_identifier": null
+        },
+        {
+          "name": "org",
+          "required_field": "org_id",
+          "description": "",
+          "default_identifier": null
+        },
+        {
+          "name": "global",
+          "required_field": null,
+          "description": "Global memories",
+          "default_identifier": {
+            "agent_id": "global"
+          }
+        },
+        {
+          "name": "tenant",
+          "required_field": null,
+          "description": "",
+          "default_identifier": {
+            "agent_id": "t",
+            "tenant_id": "acme"
+          }
+        },
+        {
+          "name": "by_user",
+          "required_field": "user_id",
+          "description": "custom scope on a built-in field",
+          "default_identifier": null
+        },
+        {
+          "name": "open",
+          "required_field": null,
+          "description": "",
+          "default_identifier": null
+        },
+        {
+          "name": "falsy_default",
+          "required_field": "team_id",
+          "description": "",
+          "default_identifier": {}
+        }
+      ],
+      "name": "shared"
+    },
+    "expected": {
+      "registered": true,
+      "definition": {
+        "name": "shared",
+        "required_field": null,
+        "description": "Shared across all users/agents",
+        "default_identifier": {
+          "agent_id": "shared"
+        }
+      },
+      "scopes": [
+        "shared",
+        "user",
+        "agent",
+        "conversation",
+        "team",
+        "org",
+        "global",
+        "tenant",
+        "by_user",
+        "open",
+        "falsy_default"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.scopes-registry.0001",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "register": [
+        {
+          "name": "team",
+          "required_field": "team_id",
+          "description": "Memories isolated per team",
+          "default_identifier": null
+        },
+        {
+          "name": "org",
+          "required_field": "org_id",
+          "description": "",
+          "default_identifier": null
+        },
+        {
+          "name": "global",
+          "required_field": null,
+          "description": "Global memories",
+          "default_identifier": {
+            "agent_id": "global"
+          }
+        },
+        {
+          "name": "tenant",
+          "required_field": null,
+          "description": "",
+          "default_identifier": {
+            "agent_id": "t",
+            "tenant_id": "acme"
+          }
+        },
+        {
+          "name": "by_user",
+          "required_field": "user_id",
+          "description": "custom scope on a built-in field",
+          "default_identifier": null
+        },
+        {
+          "name": "open",
+          "required_field": null,
+          "description": "",
+          "default_identifier": null
+        },
+        {
+          "name": "falsy_default",
+          "required_field": "team_id",
+          "description": "",
+          "default_identifier": {}
+        }
+      ],
+      "name": "user"
+    },
+    "expected": {
+      "registered": true,
+      "definition": {
+        "name": "user",
+        "required_field": "user_id",
+        "description": "Memories isolated per user",
+        "default_identifier": null
+      },
+      "scopes": [
+        "shared",
+        "user",
+        "agent",
+        "conversation",
+        "team",
+        "org",
+        "global",
+        "tenant",
+        "by_user",
+        "open",
+        "falsy_default"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.scopes-registry.0002",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "register": [
+        {
+          "name": "team",
+          "required_field": "team_id",
+          "description": "Memories isolated per team",
+          "default_identifier": null
+        },
+        {
+          "name": "org",
+          "required_field": "org_id",
+          "description": "",
+          "default_identifier": null
+        },
+        {
+          "name": "global",
+          "required_field": null,
+          "description": "Global memories",
+          "default_identifier": {
+            "agent_id": "global"
+          }
+        },
+        {
+          "name": "tenant",
+          "required_field": null,
+          "description": "",
+          "default_identifier": {
+            "agent_id": "t",
+            "tenant_id": "acme"
+          }
+        },
+        {
+          "name": "by_user",
+          "required_field": "user_id",
+          "description": "custom scope on a built-in field",
+          "default_identifier": null
+        },
+        {
+          "name": "open",
+          "required_field": null,
+          "description": "",
+          "default_identifier": null
+        },
+        {
+          "name": "falsy_default",
+          "required_field": "team_id",
+          "description": "",
+          "default_identifier": {}
+        }
+      ],
+      "name": "agent"
+    },
+    "expected": {
+      "registered": true,
+      "definition": {
+        "name": "agent",
+        "required_field": "agent_id",
+        "description": "Memories isolated per agent",
+        "default_identifier": null
+      },
+      "scopes": [
+        "shared",
+        "user",
+        "agent",
+        "conversation",
+        "team",
+        "org",
+        "global",
+        "tenant",
+        "by_user",
+        "open",
+        "falsy_default"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.scopes-registry.0003",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "register": [
+        {
+          "name": "team",
+          "required_field": "team_id",
+          "description": "Memories isolated per team",
+          "default_identifier": null
+        },
+        {
+          "name": "org",
+          "required_field": "org_id",
+          "description": "",
+          "default_identifier": null
+        },
+        {
+          "name": "global",
+          "required_field": null,
+          "description": "Global memories",
+          "default_identifier": {
+            "agent_id": "global"
+          }
+        },
+        {
+          "name": "tenant",
+          "required_field": null,
+          "description": "",
+          "default_identifier": {
+            "agent_id": "t",
+            "tenant_id": "acme"
+          }
+        },
+        {
+          "name": "by_user",
+          "required_field": "user_id",
+          "description": "custom scope on a built-in field",
+          "default_identifier": null
+        },
+        {
+          "name": "open",
+          "required_field": null,
+          "description": "",
+          "default_identifier": null
+        },
+        {
+          "name": "falsy_default",
+          "required_field": "team_id",
+          "description": "",
+          "default_identifier": {}
+        }
+      ],
+      "name": "conversation"
+    },
+    "expected": {
+      "registered": true,
+      "definition": {
+        "name": "conversation",
+        "required_field": "conversation_id",
+        "description": "Memories isolated per conversation",
+        "default_identifier": null
+      },
+      "scopes": [
+        "shared",
+        "user",
+        "agent",
+        "conversation",
+        "team",
+        "org",
+        "global",
+        "tenant",
+        "by_user",
+        "open",
+        "falsy_default"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.scopes-registry.0004",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "register": [
+        {
+          "name": "team",
+          "required_field": "team_id",
+          "description": "Memories isolated per team",
+          "default_identifier": null
+        },
+        {
+          "name": "org",
+          "required_field": "org_id",
+          "description": "",
+          "default_identifier": null
+        },
+        {
+          "name": "global",
+          "required_field": null,
+          "description": "Global memories",
+          "default_identifier": {
+            "agent_id": "global"
+          }
+        },
+        {
+          "name": "tenant",
+          "required_field": null,
+          "description": "",
+          "default_identifier": {
+            "agent_id": "t",
+            "tenant_id": "acme"
+          }
+        },
+        {
+          "name": "by_user",
+          "required_field": "user_id",
+          "description": "custom scope on a built-in field",
+          "default_identifier": null
+        },
+        {
+          "name": "open",
+          "required_field": null,
+          "description": "",
+          "default_identifier": null
+        },
+        {
+          "name": "falsy_default",
+          "required_field": "team_id",
+          "description": "",
+          "default_identifier": {}
+        }
+      ],
+      "name": "team"
+    },
+    "expected": {
+      "registered": true,
+      "definition": {
+        "name": "team",
+        "required_field": "team_id",
+        "description": "Memories isolated per team",
+        "default_identifier": null
+      },
+      "scopes": [
+        "shared",
+        "user",
+        "agent",
+        "conversation",
+        "team",
+        "org",
+        "global",
+        "tenant",
+        "by_user",
+        "open",
+        "falsy_default"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.scopes-registry.0005",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "register": [
+        {
+          "name": "team",
+          "required_field": "team_id",
+          "description": "Memories isolated per team",
+          "default_identifier": null
+        },
+        {
+          "name": "org",
+          "required_field": "org_id",
+          "description": "",
+          "default_identifier": null
+        },
+        {
+          "name": "global",
+          "required_field": null,
+          "description": "Global memories",
+          "default_identifier": {
+            "agent_id": "global"
+          }
+        },
+        {
+          "name": "tenant",
+          "required_field": null,
+          "description": "",
+          "default_identifier": {
+            "agent_id": "t",
+            "tenant_id": "acme"
+          }
+        },
+        {
+          "name": "by_user",
+          "required_field": "user_id",
+          "description": "custom scope on a built-in field",
+          "default_identifier": null
+        },
+        {
+          "name": "open",
+          "required_field": null,
+          "description": "",
+          "default_identifier": null
+        },
+        {
+          "name": "falsy_default",
+          "required_field": "team_id",
+          "description": "",
+          "default_identifier": {}
+        }
+      ],
+      "name": "org"
+    },
+    "expected": {
+      "registered": true,
+      "definition": {
+        "name": "org",
+        "required_field": "org_id",
+        "description": "",
+        "default_identifier": null
+      },
+      "scopes": [
+        "shared",
+        "user",
+        "agent",
+        "conversation",
+        "team",
+        "org",
+        "global",
+        "tenant",
+        "by_user",
+        "open",
+        "falsy_default"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.scopes-registry.0006",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "register": [
+        {
+          "name": "team",
+          "required_field": "team_id",
+          "description": "Memories isolated per team",
+          "default_identifier": null
+        },
+        {
+          "name": "org",
+          "required_field": "org_id",
+          "description": "",
+          "default_identifier": null
+        },
+        {
+          "name": "global",
+          "required_field": null,
+          "description": "Global memories",
+          "default_identifier": {
+            "agent_id": "global"
+          }
+        },
+        {
+          "name": "tenant",
+          "required_field": null,
+          "description": "",
+          "default_identifier": {
+            "agent_id": "t",
+            "tenant_id": "acme"
+          }
+        },
+        {
+          "name": "by_user",
+          "required_field": "user_id",
+          "description": "custom scope on a built-in field",
+          "default_identifier": null
+        },
+        {
+          "name": "open",
+          "required_field": null,
+          "description": "",
+          "default_identifier": null
+        },
+        {
+          "name": "falsy_default",
+          "required_field": "team_id",
+          "description": "",
+          "default_identifier": {}
+        }
+      ],
+      "name": "global"
+    },
+    "expected": {
+      "registered": true,
+      "definition": {
+        "name": "global",
+        "required_field": null,
+        "description": "Global memories",
+        "default_identifier": {
+          "agent_id": "global"
+        }
+      },
+      "scopes": [
+        "shared",
+        "user",
+        "agent",
+        "conversation",
+        "team",
+        "org",
+        "global",
+        "tenant",
+        "by_user",
+        "open",
+        "falsy_default"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.scopes-registry.0007",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "register": [
+        {
+          "name": "team",
+          "required_field": "team_id",
+          "description": "Memories isolated per team",
+          "default_identifier": null
+        },
+        {
+          "name": "org",
+          "required_field": "org_id",
+          "description": "",
+          "default_identifier": null
+        },
+        {
+          "name": "global",
+          "required_field": null,
+          "description": "Global memories",
+          "default_identifier": {
+            "agent_id": "global"
+          }
+        },
+        {
+          "name": "tenant",
+          "required_field": null,
+          "description": "",
+          "default_identifier": {
+            "agent_id": "t",
+            "tenant_id": "acme"
+          }
+        },
+        {
+          "name": "by_user",
+          "required_field": "user_id",
+          "description": "custom scope on a built-in field",
+          "default_identifier": null
+        },
+        {
+          "name": "open",
+          "required_field": null,
+          "description": "",
+          "default_identifier": null
+        },
+        {
+          "name": "falsy_default",
+          "required_field": "team_id",
+          "description": "",
+          "default_identifier": {}
+        }
+      ],
+      "name": "tenant"
+    },
+    "expected": {
+      "registered": true,
+      "definition": {
+        "name": "tenant",
+        "required_field": null,
+        "description": "",
+        "default_identifier": {
+          "agent_id": "t",
+          "tenant_id": "acme"
+        }
+      },
+      "scopes": [
+        "shared",
+        "user",
+        "agent",
+        "conversation",
+        "team",
+        "org",
+        "global",
+        "tenant",
+        "by_user",
+        "open",
+        "falsy_default"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.scopes-registry.0008",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "register": [
+        {
+          "name": "team",
+          "required_field": "team_id",
+          "description": "Memories isolated per team",
+          "default_identifier": null
+        },
+        {
+          "name": "org",
+          "required_field": "org_id",
+          "description": "",
+          "default_identifier": null
+        },
+        {
+          "name": "global",
+          "required_field": null,
+          "description": "Global memories",
+          "default_identifier": {
+            "agent_id": "global"
+          }
+        },
+        {
+          "name": "tenant",
+          "required_field": null,
+          "description": "",
+          "default_identifier": {
+            "agent_id": "t",
+            "tenant_id": "acme"
+          }
+        },
+        {
+          "name": "by_user",
+          "required_field": "user_id",
+          "description": "custom scope on a built-in field",
+          "default_identifier": null
+        },
+        {
+          "name": "open",
+          "required_field": null,
+          "description": "",
+          "default_identifier": null
+        },
+        {
+          "name": "falsy_default",
+          "required_field": "team_id",
+          "description": "",
+          "default_identifier": {}
+        }
+      ],
+      "name": "by_user"
+    },
+    "expected": {
+      "registered": true,
+      "definition": {
+        "name": "by_user",
+        "required_field": "user_id",
+        "description": "custom scope on a built-in field",
+        "default_identifier": null
+      },
+      "scopes": [
+        "shared",
+        "user",
+        "agent",
+        "conversation",
+        "team",
+        "org",
+        "global",
+        "tenant",
+        "by_user",
+        "open",
+        "falsy_default"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.scopes-registry.0009",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "register": [
+        {
+          "name": "team",
+          "required_field": "team_id",
+          "description": "Memories isolated per team",
+          "default_identifier": null
+        },
+        {
+          "name": "org",
+          "required_field": "org_id",
+          "description": "",
+          "default_identifier": null
+        },
+        {
+          "name": "global",
+          "required_field": null,
+          "description": "Global memories",
+          "default_identifier": {
+            "agent_id": "global"
+          }
+        },
+        {
+          "name": "tenant",
+          "required_field": null,
+          "description": "",
+          "default_identifier": {
+            "agent_id": "t",
+            "tenant_id": "acme"
+          }
+        },
+        {
+          "name": "by_user",
+          "required_field": "user_id",
+          "description": "custom scope on a built-in field",
+          "default_identifier": null
+        },
+        {
+          "name": "open",
+          "required_field": null,
+          "description": "",
+          "default_identifier": null
+        },
+        {
+          "name": "falsy_default",
+          "required_field": "team_id",
+          "description": "",
+          "default_identifier": {}
+        }
+      ],
+      "name": "open"
+    },
+    "expected": {
+      "registered": true,
+      "definition": {
+        "name": "open",
+        "required_field": null,
+        "description": "",
+        "default_identifier": null
+      },
+      "scopes": [
+        "shared",
+        "user",
+        "agent",
+        "conversation",
+        "team",
+        "org",
+        "global",
+        "tenant",
+        "by_user",
+        "open",
+        "falsy_default"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.scopes-registry.0010",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "register": [
+        {
+          "name": "team",
+          "required_field": "team_id",
+          "description": "Memories isolated per team",
+          "default_identifier": null
+        },
+        {
+          "name": "org",
+          "required_field": "org_id",
+          "description": "",
+          "default_identifier": null
+        },
+        {
+          "name": "global",
+          "required_field": null,
+          "description": "Global memories",
+          "default_identifier": {
+            "agent_id": "global"
+          }
+        },
+        {
+          "name": "tenant",
+          "required_field": null,
+          "description": "",
+          "default_identifier": {
+            "agent_id": "t",
+            "tenant_id": "acme"
+          }
+        },
+        {
+          "name": "by_user",
+          "required_field": "user_id",
+          "description": "custom scope on a built-in field",
+          "default_identifier": null
+        },
+        {
+          "name": "open",
+          "required_field": null,
+          "description": "",
+          "default_identifier": null
+        },
+        {
+          "name": "falsy_default",
+          "required_field": "team_id",
+          "description": "",
+          "default_identifier": {}
+        }
+      ],
+      "name": "falsy_default"
+    },
+    "expected": {
+      "registered": true,
+      "definition": {
+        "name": "falsy_default",
+        "required_field": "team_id",
+        "description": "",
+        "default_identifier": {}
+      },
+      "scopes": [
+        "shared",
+        "user",
+        "agent",
+        "conversation",
+        "team",
+        "org",
+        "global",
+        "tenant",
+        "by_user",
+        "open",
+        "falsy_default"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.scopes-registry.0011",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "register": [
+        {
+          "name": "team",
+          "required_field": "team_id",
+          "description": "Memories isolated per team",
+          "default_identifier": null
+        },
+        {
+          "name": "org",
+          "required_field": "org_id",
+          "description": "",
+          "default_identifier": null
+        },
+        {
+          "name": "global",
+          "required_field": null,
+          "description": "Global memories",
+          "default_identifier": {
+            "agent_id": "global"
+          }
+        },
+        {
+          "name": "tenant",
+          "required_field": null,
+          "description": "",
+          "default_identifier": {
+            "agent_id": "t",
+            "tenant_id": "acme"
+          }
+        },
+        {
+          "name": "by_user",
+          "required_field": "user_id",
+          "description": "custom scope on a built-in field",
+          "default_identifier": null
+        },
+        {
+          "name": "open",
+          "required_field": null,
+          "description": "",
+          "default_identifier": null
+        },
+        {
+          "name": "falsy_default",
+          "required_field": "team_id",
+          "description": "",
+          "default_identifier": {}
+        }
+      ],
+      "name": "galaxy"
+    },
+    "expected": {
+      "registered": false,
+      "definition": {
+        "error": "ValueError",
+        "message": "Unknown scope type: galaxy. Available scopes: shared, user, agent, conversation, team, org, global, tenant, by_user, open, falsy_default. Use register_scope() to add new scope types."
+      },
+      "scopes": [
+        "shared",
+        "user",
+        "agent",
+        "conversation",
+        "team",
+        "org",
+        "global",
+        "tenant",
+        "by_user",
+        "open",
+        "falsy_default"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.scopes-registry.0012",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "register": [
+        {
+          "name": "team",
+          "required_field": "team_id",
+          "description": "Memories isolated per team",
+          "default_identifier": null
+        },
+        {
+          "name": "org",
+          "required_field": "org_id",
+          "description": "",
+          "default_identifier": null
+        },
+        {
+          "name": "global",
+          "required_field": null,
+          "description": "Global memories",
+          "default_identifier": {
+            "agent_id": "global"
+          }
+        },
+        {
+          "name": "tenant",
+          "required_field": null,
+          "description": "",
+          "default_identifier": {
+            "agent_id": "t",
+            "tenant_id": "acme"
+          }
+        },
+        {
+          "name": "by_user",
+          "required_field": "user_id",
+          "description": "custom scope on a built-in field",
+          "default_identifier": null
+        },
+        {
+          "name": "open",
+          "required_field": null,
+          "description": "",
+          "default_identifier": null
+        },
+        {
+          "name": "falsy_default",
+          "required_field": "team_id",
+          "description": "",
+          "default_identifier": {}
+        }
+      ],
+      "name": "\u5d2e"
+    },
+    "expected": {
+      "registered": false,
+      "definition": {
+        "error": "ValueError",
+        "message": "Unknown scope type: \u5d2e. Available scopes: shared, user, agent, conversation, team, org, global, tenant, by_user, open, falsy_default. Use register_scope() to add new scope types."
+      },
+      "scopes": [
+        "shared",
+        "user",
+        "agent",
+        "conversation",
+        "team",
+        "org",
+        "global",
+        "tenant",
+        "by_user",
+        "open",
+        "falsy_default"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.scopes-registry.0013",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "register": [
+        {
+          "name": "team",
+          "required_field": "team_id",
+          "description": "Memories isolated per team",
+          "default_identifier": null
+        },
+        {
+          "name": "org",
+          "required_field": "org_id",
+          "description": "",
+          "default_identifier": null
+        },
+        {
+          "name": "global",
+          "required_field": null,
+          "description": "Global memories",
+          "default_identifier": {
+            "agent_id": "global"
+          }
+        },
+        {
+          "name": "tenant",
+          "required_field": null,
+          "description": "",
+          "default_identifier": {
+            "agent_id": "t",
+            "tenant_id": "acme"
+          }
+        },
+        {
+          "name": "by_user",
+          "required_field": "user_id",
+          "description": "custom scope on a built-in field",
+          "default_identifier": null
+        },
+        {
+          "name": "open",
+          "required_field": null,
+          "description": "",
+          "default_identifier": null
+        },
+        {
+          "name": "falsy_default",
+          "required_field": "team_id",
+          "description": "",
+          "default_identifier": {}
+        }
+      ],
+      "name": "\uc957\ua402y!"
+    },
+    "expected": {
+      "registered": false,
+      "definition": {
+        "error": "ValueError",
+        "message": "Unknown scope type: \uc957\ua402y!. Available scopes: shared, user, agent, conversation, team, org, global, tenant, by_user, open, falsy_default. Use register_scope() to add new scope types."
+      },
+      "scopes": [
+        "shared",
+        "user",
+        "agent",
+        "conversation",
+        "team",
+        "org",
+        "global",
+        "tenant",
+        "by_user",
+        "open",
+        "falsy_default"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.scopes-registry.0014",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "register": [
+        {
+          "name": "team",
+          "required_field": "team_id",
+          "description": "Memories isolated per team",
+          "default_identifier": null
+        },
+        {
+          "name": "org",
+          "required_field": "org_id",
+          "description": "",
+          "default_identifier": null
+        },
+        {
+          "name": "global",
+          "required_field": null,
+          "description": "Global memories",
+          "default_identifier": {
+            "agent_id": "global"
+          }
+        },
+        {
+          "name": "tenant",
+          "required_field": null,
+          "description": "",
+          "default_identifier": {
+            "agent_id": "t",
+            "tenant_id": "acme"
+          }
+        },
+        {
+          "name": "by_user",
+          "required_field": "user_id",
+          "description": "custom scope on a built-in field",
+          "default_identifier": null
+        },
+        {
+          "name": "open",
+          "required_field": null,
+          "description": "",
+          "default_identifier": null
+        },
+        {
+          "name": "falsy_default",
+          "required_field": "team_id",
+          "description": "",
+          "default_identifier": {}
+        }
+      ],
+      "name": "\u39ae\u9b27\ua3ce\u40e8\u8330\"\u000b"
+    },
+    "expected": {
+      "registered": false,
+      "definition": {
+        "error": "ValueError",
+        "message": "Unknown scope type: \u39ae\u9b27\ua3ce\u40e8\u8330\"\u000b. Available scopes: shared, user, agent, conversation, team, org, global, tenant, by_user, open, falsy_default. Use register_scope() to add new scope types."
+      },
+      "scopes": [
+        "shared",
+        "user",
+        "agent",
+        "conversation",
+        "team",
+        "org",
+        "global",
+        "tenant",
+        "by_user",
+        "open",
+        "falsy_default"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.scopes-registry.0015",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "register": [
+        {
+          "name": "team",
+          "required_field": "team_id",
+          "description": "Memories isolated per team",
+          "default_identifier": null
+        },
+        {
+          "name": "org",
+          "required_field": "org_id",
+          "description": "",
+          "default_identifier": null
+        },
+        {
+          "name": "global",
+          "required_field": null,
+          "description": "Global memories",
+          "default_identifier": {
+            "agent_id": "global"
+          }
+        },
+        {
+          "name": "tenant",
+          "required_field": null,
+          "description": "",
+          "default_identifier": {
+            "agent_id": "t",
+            "tenant_id": "acme"
+          }
+        },
+        {
+          "name": "by_user",
+          "required_field": "user_id",
+          "description": "custom scope on a built-in field",
+          "default_identifier": null
+        },
+        {
+          "name": "open",
+          "required_field": null,
+          "description": "",
+          "default_identifier": null
+        },
+        {
+          "name": "falsy_default",
+          "required_field": "team_id",
+          "description": "",
+          "default_identifier": {}
+        }
+      ],
+      "name": "\udbe8\udeea--"
+    },
+    "expected": {
+      "registered": false,
+      "definition": {
+        "error": "ValueError",
+        "message": "Unknown scope type: \udbe8\udeea--. Available scopes: shared, user, agent, conversation, team, org, global, tenant, by_user, open, falsy_default. Use register_scope() to add new scope types."
+      },
+      "scopes": [
+        "shared",
+        "user",
+        "agent",
+        "conversation",
+        "team",
+        "org",
+        "global",
+        "tenant",
+        "by_user",
+        "open",
+        "falsy_default"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.scopes-registry.0016",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "register": [
+        {
+          "name": "team",
+          "required_field": "team_id",
+          "description": "Memories isolated per team",
+          "default_identifier": null
+        },
+        {
+          "name": "org",
+          "required_field": "org_id",
+          "description": "",
+          "default_identifier": null
+        },
+        {
+          "name": "global",
+          "required_field": null,
+          "description": "Global memories",
+          "default_identifier": {
+            "agent_id": "global"
+          }
+        },
+        {
+          "name": "tenant",
+          "required_field": null,
+          "description": "",
+          "default_identifier": {
+            "agent_id": "t",
+            "tenant_id": "acme"
+          }
+        },
+        {
+          "name": "by_user",
+          "required_field": "user_id",
+          "description": "custom scope on a built-in field",
+          "default_identifier": null
+        },
+        {
+          "name": "open",
+          "required_field": null,
+          "description": "",
+          "default_identifier": null
+        },
+        {
+          "name": "falsy_default",
+          "required_field": "team_id",
+          "description": "",
+          "default_identifier": {}
+        }
+      ],
+      "name": "\u4514 T\ud26f\u001f$^"
+    },
+    "expected": {
+      "registered": false,
+      "definition": {
+        "error": "ValueError",
+        "message": "Unknown scope type: \u4514 T\ud26f\u001f$^. Available scopes: shared, user, agent, conversation, team, org, global, tenant, by_user, open, falsy_default. Use register_scope() to add new scope types."
+      },
+      "scopes": [
+        "shared",
+        "user",
+        "agent",
+        "conversation",
+        "team",
+        "org",
+        "global",
+        "tenant",
+        "by_user",
+        "open",
+        "falsy_default"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.scopes-registry.0017",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "register": [
+        {
+          "name": "team",
+          "required_field": "team_id",
+          "description": "Memories isolated per team",
+          "default_identifier": null
+        },
+        {
+          "name": "org",
+          "required_field": "org_id",
+          "description": "",
+          "default_identifier": null
+        },
+        {
+          "name": "global",
+          "required_field": null,
+          "description": "Global memories",
+          "default_identifier": {
+            "agent_id": "global"
+          }
+        },
+        {
+          "name": "tenant",
+          "required_field": null,
+          "description": "",
+          "default_identifier": {
+            "agent_id": "t",
+            "tenant_id": "acme"
+          }
+        },
+        {
+          "name": "by_user",
+          "required_field": "user_id",
+          "description": "custom scope on a built-in field",
+          "default_identifier": null
+        },
+        {
+          "name": "open",
+          "required_field": null,
+          "description": "",
+          "default_identifier": null
+        },
+        {
+          "name": "falsy_default",
+          "required_field": "team_id",
+          "description": "",
+          "default_identifier": {}
+        }
+      ],
+      "name": "\u0149"
+    },
+    "expected": {
+      "registered": false,
+      "definition": {
+        "error": "ValueError",
+        "message": "Unknown scope type: \u0149. Available scopes: shared, user, agent, conversation, team, org, global, tenant, by_user, open, falsy_default. Use register_scope() to add new scope types."
+      },
+      "scopes": [
+        "shared",
+        "user",
+        "agent",
+        "conversation",
+        "team",
+        "org",
+        "global",
+        "tenant",
+        "by_user",
+        "open",
+        "falsy_default"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.scopes-registry.0018",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "register": [
+        {
+          "name": "team",
+          "required_field": "team_id",
+          "description": "Memories isolated per team",
+          "default_identifier": null
+        },
+        {
+          "name": "org",
+          "required_field": "org_id",
+          "description": "",
+          "default_identifier": null
+        },
+        {
+          "name": "global",
+          "required_field": null,
+          "description": "Global memories",
+          "default_identifier": {
+            "agent_id": "global"
+          }
+        },
+        {
+          "name": "tenant",
+          "required_field": null,
+          "description": "",
+          "default_identifier": {
+            "agent_id": "t",
+            "tenant_id": "acme"
+          }
+        },
+        {
+          "name": "by_user",
+          "required_field": "user_id",
+          "description": "custom scope on a built-in field",
+          "default_identifier": null
+        },
+        {
+          "name": "open",
+          "required_field": null,
+          "description": "",
+          "default_identifier": null
+        },
+        {
+          "name": "falsy_default",
+          "required_field": "team_id",
+          "description": "",
+          "default_identifier": {}
+        }
+      ],
+      "name": "!\u1680X(\u65b4\u2002A"
+    },
+    "expected": {
+      "registered": false,
+      "definition": {
+        "error": "ValueError",
+        "message": "Unknown scope type: !\u1680X(\u65b4\u2002A. Available scopes: shared, user, agent, conversation, team, org, global, tenant, by_user, open, falsy_default. Use register_scope() to add new scope types."
+      },
+      "scopes": [
+        "shared",
+        "user",
+        "agent",
+        "conversation",
+        "team",
+        "org",
+        "global",
+        "tenant",
+        "by_user",
+        "open",
+        "falsy_default"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.scopes-registry.0019",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "register": [
+        {
+          "name": "team",
+          "required_field": "team_id",
+          "description": "Memories isolated per team",
+          "default_identifier": null
+        },
+        {
+          "name": "org",
+          "required_field": "org_id",
+          "description": "",
+          "default_identifier": null
+        },
+        {
+          "name": "global",
+          "required_field": null,
+          "description": "Global memories",
+          "default_identifier": {
+            "agent_id": "global"
+          }
+        },
+        {
+          "name": "tenant",
+          "required_field": null,
+          "description": "",
+          "default_identifier": {
+            "agent_id": "t",
+            "tenant_id": "acme"
+          }
+        },
+        {
+          "name": "by_user",
+          "required_field": "user_id",
+          "description": "custom scope on a built-in field",
+          "default_identifier": null
+        },
+        {
+          "name": "open",
+          "required_field": null,
+          "description": "",
+          "default_identifier": null
+        },
+        {
+          "name": "falsy_default",
+          "required_field": "team_id",
+          "description": "",
+          "default_identifier": {}
+        }
+      ],
+      "name": "\u3134l"
+    },
+    "expected": {
+      "registered": false,
+      "definition": {
+        "error": "ValueError",
+        "message": "Unknown scope type: \u3134l. Available scopes: shared, user, agent, conversation, team, org, global, tenant, by_user, open, falsy_default. Use register_scope() to add new scope types."
+      },
+      "scopes": [
+        "shared",
+        "user",
+        "agent",
+        "conversation",
+        "team",
+        "org",
+        "global",
+        "tenant",
+        "by_user",
+        "open",
+        "falsy_default"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.scopes-registry.0020",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "register": [
+        {
+          "name": "team",
+          "required_field": "team_id",
+          "description": "Memories isolated per team",
+          "default_identifier": null
+        },
+        {
+          "name": "org",
+          "required_field": "org_id",
+          "description": "",
+          "default_identifier": null
+        },
+        {
+          "name": "global",
+          "required_field": null,
+          "description": "Global memories",
+          "default_identifier": {
+            "agent_id": "global"
+          }
+        },
+        {
+          "name": "tenant",
+          "required_field": null,
+          "description": "",
+          "default_identifier": {
+            "agent_id": "t",
+            "tenant_id": "acme"
+          }
+        },
+        {
+          "name": "by_user",
+          "required_field": "user_id",
+          "description": "custom scope on a built-in field",
+          "default_identifier": null
+        },
+        {
+          "name": "open",
+          "required_field": null,
+          "description": "",
+          "default_identifier": null
+        },
+        {
+          "name": "falsy_default",
+          "required_field": "team_id",
+          "description": "",
+          "default_identifier": {}
+        }
+      ],
+      "name": "\u2000&DA\udbee\udf91\u0130"
+    },
+    "expected": {
+      "registered": false,
+      "definition": {
+        "error": "ValueError",
+        "message": "Unknown scope type: \u2000&DA\udbee\udf91\u0130. Available scopes: shared, user, agent, conversation, team, org, global, tenant, by_user, open, falsy_default. Use register_scope() to add new scope types."
+      },
+      "scopes": [
+        "shared",
+        "user",
+        "agent",
+        "conversation",
+        "team",
+        "org",
+        "global",
+        "tenant",
+        "by_user",
+        "open",
+        "falsy_default"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.scopes-registry.0021",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "register": [
+        {
+          "name": "team",
+          "required_field": "team_id",
+          "description": "Memories isolated per team",
+          "default_identifier": null
+        },
+        {
+          "name": "org",
+          "required_field": "org_id",
+          "description": "",
+          "default_identifier": null
+        },
+        {
+          "name": "global",
+          "required_field": null,
+          "description": "Global memories",
+          "default_identifier": {
+            "agent_id": "global"
+          }
+        },
+        {
+          "name": "tenant",
+          "required_field": null,
+          "description": "",
+          "default_identifier": {
+            "agent_id": "t",
+            "tenant_id": "acme"
+          }
+        },
+        {
+          "name": "by_user",
+          "required_field": "user_id",
+          "description": "custom scope on a built-in field",
+          "default_identifier": null
+        },
+        {
+          "name": "open",
+          "required_field": null,
+          "description": "",
+          "default_identifier": null
+        },
+        {
+          "name": "falsy_default",
+          "required_field": "team_id",
+          "description": "",
+          "default_identifier": {}
+        }
+      ],
+      "name": "\u4577\uf7a5\uaed88\uac37[{o"
+    },
+    "expected": {
+      "registered": false,
+      "definition": {
+        "error": "ValueError",
+        "message": "Unknown scope type: \u4577\uf7a5\uaed88\uac37[{o. Available scopes: shared, user, agent, conversation, team, org, global, tenant, by_user, open, falsy_default. Use register_scope() to add new scope types."
+      },
+      "scopes": [
+        "shared",
+        "user",
+        "agent",
+        "conversation",
+        "team",
+        "org",
+        "global",
+        "tenant",
+        "by_user",
+        "open",
+        "falsy_default"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.scopes-registry.0022",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "register": [
+        {
+          "name": "team",
+          "required_field": "team_id",
+          "description": "Memories isolated per team",
+          "default_identifier": null
+        },
+        {
+          "name": "org",
+          "required_field": "org_id",
+          "description": "",
+          "default_identifier": null
+        },
+        {
+          "name": "global",
+          "required_field": null,
+          "description": "Global memories",
+          "default_identifier": {
+            "agent_id": "global"
+          }
+        },
+        {
+          "name": "tenant",
+          "required_field": null,
+          "description": "",
+          "default_identifier": {
+            "agent_id": "t",
+            "tenant_id": "acme"
+          }
+        },
+        {
+          "name": "by_user",
+          "required_field": "user_id",
+          "description": "custom scope on a built-in field",
+          "default_identifier": null
+        },
+        {
+          "name": "open",
+          "required_field": null,
+          "description": "",
+          "default_identifier": null
+        },
+        {
+          "name": "falsy_default",
+          "required_field": "team_id",
+          "description": "",
+          "default_identifier": {}
+        }
+      ],
+      "name": ""
+    },
+    "expected": {
+      "registered": false,
+      "definition": {
+        "error": "ValueError",
+        "message": "Unknown scope type: . Available scopes: shared, user, agent, conversation, team, org, global, tenant, by_user, open, falsy_default. Use register_scope() to add new scope types."
+      },
+      "scopes": [
+        "shared",
+        "user",
+        "agent",
+        "conversation",
+        "team",
+        "org",
+        "global",
+        "tenant",
+        "by_user",
+        "open",
+        "falsy_default"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.scopes-registry.0023",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "register": [
+        {
+          "name": "team",
+          "required_field": "team_id",
+          "description": "Memories isolated per team",
+          "default_identifier": null
+        },
+        {
+          "name": "org",
+          "required_field": "org_id",
+          "description": "",
+          "default_identifier": null
+        },
+        {
+          "name": "global",
+          "required_field": null,
+          "description": "Global memories",
+          "default_identifier": {
+            "agent_id": "global"
+          }
+        },
+        {
+          "name": "tenant",
+          "required_field": null,
+          "description": "",
+          "default_identifier": {
+            "agent_id": "t",
+            "tenant_id": "acme"
+          }
+        },
+        {
+          "name": "by_user",
+          "required_field": "user_id",
+          "description": "custom scope on a built-in field",
+          "default_identifier": null
+        },
+        {
+          "name": "open",
+          "required_field": null,
+          "description": "",
+          "default_identifier": null
+        },
+        {
+          "name": "falsy_default",
+          "required_field": "team_id",
+          "description": "",
+          "default_identifier": {}
+        }
+      ],
+      "name": "USER"
+    },
+    "expected": {
+      "registered": false,
+      "definition": {
+        "error": "ValueError",
+        "message": "Unknown scope type: USER. Available scopes: shared, user, agent, conversation, team, org, global, tenant, by_user, open, falsy_default. Use register_scope() to add new scope types."
+      },
+      "scopes": [
+        "shared",
+        "user",
+        "agent",
+        "conversation",
+        "team",
+        "org",
+        "global",
+        "tenant",
+        "by_user",
+        "open",
+        "falsy_default"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.scopes-registry.0024",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "register": [
+        {
+          "name": "team",
+          "required_field": "team_id",
+          "description": "Memories isolated per team",
+          "default_identifier": null
+        },
+        {
+          "name": "org",
+          "required_field": "org_id",
+          "description": "",
+          "default_identifier": null
+        },
+        {
+          "name": "global",
+          "required_field": null,
+          "description": "Global memories",
+          "default_identifier": {
+            "agent_id": "global"
+          }
+        },
+        {
+          "name": "tenant",
+          "required_field": null,
+          "description": "",
+          "default_identifier": {
+            "agent_id": "t",
+            "tenant_id": "acme"
+          }
+        },
+        {
+          "name": "by_user",
+          "required_field": "user_id",
+          "description": "custom scope on a built-in field",
+          "default_identifier": null
+        },
+        {
+          "name": "open",
+          "required_field": null,
+          "description": "",
+          "default_identifier": null
+        },
+        {
+          "name": "falsy_default",
+          "required_field": "team_id",
+          "description": "",
+          "default_identifier": {}
+        }
+      ],
+      "name": "__proto__"
+    },
+    "expected": {
+      "registered": false,
+      "definition": {
+        "error": "ValueError",
+        "message": "Unknown scope type: __proto__. Available scopes: shared, user, agent, conversation, team, org, global, tenant, by_user, open, falsy_default. Use register_scope() to add new scope types."
+      },
+      "scopes": [
+        "shared",
+        "user",
+        "agent",
+        "conversation",
+        "team",
+        "org",
+        "global",
+        "tenant",
+        "by_user",
+        "open",
+        "falsy_default"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.scopes-registry.0025",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "register": [
+        {
+          "name": "team",
+          "required_field": "team_id",
+          "description": "Memories isolated per team",
+          "default_identifier": null
+        },
+        {
+          "name": "org",
+          "required_field": "org_id",
+          "description": "",
+          "default_identifier": null
+        },
+        {
+          "name": "global",
+          "required_field": null,
+          "description": "Global memories",
+          "default_identifier": {
+            "agent_id": "global"
+          }
+        },
+        {
+          "name": "tenant",
+          "required_field": null,
+          "description": "",
+          "default_identifier": {
+            "agent_id": "t",
+            "tenant_id": "acme"
+          }
+        },
+        {
+          "name": "by_user",
+          "required_field": "user_id",
+          "description": "custom scope on a built-in field",
+          "default_identifier": null
+        },
+        {
+          "name": "open",
+          "required_field": null,
+          "description": "",
+          "default_identifier": null
+        },
+        {
+          "name": "falsy_default",
+          "required_field": "team_id",
+          "description": "",
+          "default_identifier": {}
+        }
+      ],
+      "name": "constructor"
+    },
+    "expected": {
+      "registered": false,
+      "definition": {
+        "error": "ValueError",
+        "message": "Unknown scope type: constructor. Available scopes: shared, user, agent, conversation, team, org, global, tenant, by_user, open, falsy_default. Use register_scope() to add new scope types."
+      },
+      "scopes": [
+        "shared",
+        "user",
+        "agent",
+        "conversation",
+        "team",
+        "org",
+        "global",
+        "tenant",
+        "by_user",
+        "open",
+        "falsy_default"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  }
+]

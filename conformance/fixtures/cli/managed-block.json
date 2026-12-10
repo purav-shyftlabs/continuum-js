@@ -1,0 +1,47 @@
+[
+  {
+    "id": "cli.managed-block.0000",
+    "area": "cli",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "profile": "minimal"
+    },
+    "expected": "# >>> continuum managed >>>\n# Managed by `continuum up minimal` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=qdrant\nLANGFUSE_ENABLED=false\nTEMPORAL_ENABLED=false\n# <<< continuum managed <<<",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "cli.managed-block.0001",
+    "area": "cli",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "profile": "standard"
+    },
+    "expected": "# >>> continuum managed >>>\n# Managed by `continuum up standard` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=qdrant\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=false\n# <<< continuum managed <<<",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "cli.managed-block.0002",
+    "area": "cli",
+    "kind": "encode",
+    "compare": "bytes",
+    "input": {
+      "profile": "full"
+    },
+    "expected": "# >>> continuum managed >>>\n# Managed by `continuum up full` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=milvus\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=true\n# <<< continuum managed <<<",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  }
+]

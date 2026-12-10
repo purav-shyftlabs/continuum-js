@@ -1,0 +1,19 @@
+# TS test files with no Python original (spec 08 §3.4), exempt from the "// Ported from" header check.
+# A new file either starts with "// Ported from ..." / "// TS-only" or is listed here with a reason.
+# file: repo-relative path, or a glob where "*" matches any text (including "/").
+- file: "conformance/runners/ts/*.test.ts"
+  reason: "Conformance runners: they run the shared fixtures, not a Python test file."
+- file: "scripts/*/test/*.test.ts"
+  reason: "Self-tests of the repo scripts (release, conformance, parity tooling)."
+- file: "packages/test-utils/test/unit/*.test.ts"
+  reason: "Self-tests of @continuum/test-utils; the Python conftest fixtures have no tests of their own."
+- file: "packages/core/test/unit/compat/*.test.ts"
+  reason: "pycompat helpers are new in TS (golden vectors and properties against CPython)."
+- file: "packages/core/test/unit/exceptions.test.ts"
+  reason: "New tests from spec 03 section 5.3 (toString/toDict redaction, reporter hook)."
+- file: "packages/core/test/unit/utils/sanitization.test.ts"
+  reason: "Property tests from spec 03 section 3.3."
+- file: "packages/core/test/unit/utils/secrets.test.ts"
+  reason: "New tests from spec 03 section 5.3."
+- file: "packages/core/test/unit/version.test.ts"
+  reason: "Rewrite of tests/unit/test_version.py (kind rewritten in parity-exceptions.yaml), not a 1:1 port."

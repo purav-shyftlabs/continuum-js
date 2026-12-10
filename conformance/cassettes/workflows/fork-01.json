@@ -1,0 +1,393 @@
+{
+  "schema": "continuum-cassette/1",
+  "recorded_with": {
+    "sdk": "python",
+    "version": "2.1.0",
+    "at": "2026-12-10T18:57:42.248932+00:00",
+    "synthetic": true,
+    "note": "synthetic, re-record in nightly"
+  },
+  "interactions": [
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "system",
+              "content": "naïve hello gamma gamma"
+            },
+            {
+              "role": "user",
+              "content": "q\"uote back\\slash hello weather in Oslo"
+            }
+          ],
+          "temperature": 0.7
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wfa01e6bba",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "q\"uote gamma café x 日本 🙂 back\\slash alpha",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 16,
+            "completion_tokens": 5,
+            "total_tokens": 21
+          }
+        },
+        "sse": null
+      }
+    },
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "system",
+              "content": "日本"
+            },
+            {
+              "role": "user",
+              "content": "q\"uote back\\slash hello weather in Oslo"
+            }
+          ],
+          "temperature": 0.7
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wf37b9f5a1",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "🙂 naïve 42 🙂 42",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 11,
+            "completion_tokens": 5,
+            "total_tokens": 16
+          }
+        },
+        "sse": null
+      }
+    },
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "system",
+              "content": "back\\slash beta alpha 日本"
+            },
+            {
+              "role": "user",
+              "content": "q\"uote back\\slash hello weather in Oslo"
+            }
+          ],
+          "temperature": 0.7
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wff1ae99da",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "café 42 beta",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 15,
+            "completion_tokens": 5,
+            "total_tokens": 20
+          }
+        },
+        "sse": null
+      }
+    },
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "system",
+              "content": "back\\slash"
+            },
+            {
+              "role": "user",
+              "content": "q\"uote back\\slash hello weather in Oslo"
+            }
+          ],
+          "temperature": 0.7
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wf1ce49a8e",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "café 日本 hello alpha q\"uote beta café café",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 16,
+            "completion_tokens": 5,
+            "total_tokens": 21
+          }
+        },
+        "sse": null
+      }
+    },
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "system",
+              "content": "back\\slash beta alpha 日本"
+            },
+            {
+              "role": "user",
+              "content": "hello 42"
+            }
+          ],
+          "temperature": 0.7
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wfc801f71b",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "back\\slash café",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 11,
+            "completion_tokens": 5,
+            "total_tokens": 16
+          }
+        },
+        "sse": null
+      }
+    }
+  ],
+  "call": {
+    "name": "fork-01",
+    "pattern": "fork",
+    "base": "parallel",
+    "input": "q\"uote back\\slash hello weather in Oslo",
+    "agents": [
+      {
+        "name": "w0-a",
+        "instructions": "naïve hello gamma gamma"
+      },
+      {
+        "name": "w1-a",
+        "instructions": "日本"
+      },
+      {
+        "name": "w2-b",
+        "instructions": "back\\slash beta alpha 日本"
+      },
+      {
+        "name": "w3-a",
+        "instructions": "back\\slash"
+      }
+    ],
+    "merge": "concatenate",
+    "pass_full_history": false,
+    "max_iterations": 1,
+    "max_reflections": 2,
+    "summarise": true,
+    "truncate_chars": 8,
+    "replanning": false,
+    "max_steps": 3,
+    "fork_pick": 0.5144970931309425,
+    "fork_edit": "hello 42",
+    "seed": "20261211:fork:1",
+    "expected": {
+      "response": {
+        "content": "## w0-a\nq\"uote gamma café x 日本 🙂 back\\slash alpha\n\n## w1-a\n🙂 naïve 42 🙂 42\n\n## w2-b\ncafé 42 beta\n\n## w3-a\ncafé 日本 hello alpha q\"uote beta café café",
+        "status": "success",
+        "error": null,
+        "turn_count": 0,
+        "agent_name": "wf-parallel",
+        "agents_used": [
+          "w0-a",
+          "w1-a",
+          "w2-b",
+          "w3-a"
+        ],
+        "usage": [
+          58,
+          20,
+          78
+        ],
+        "trace": "{\"completed_at\": \"<ts>\", \"created_at\": \"<ts>\", \"edit\": null, \"final_response\": \"## w0-a\\nq\\\"uote gamma café x 日本 🙂 back\\\\slash alpha\\n\\n## w1-a\\n🙂 naïve 42 🙂 42\\n\\n## w2-b\\ncafé 42 beta\\n\\n## w3-a\\ncafé 日本 hello alpha q\\\"uote beta café café\", \"forked_from_step\": null, \"handoff_chain\": [], \"metrics\": {\"agents\": [\"w0-a\", \"w1-a\", \"w2-b\", \"w3-a\", \"wf-parallel\"], \"error_count\": 0, \"step_count\": 10, \"total_latency_ms\": 0, \"total_tokens\": 78, \"turn_count\": 1}, \"parent_run_id\": null, \"root_agent\": \"wf-parallel\", \"run_id\": \"<id>\", \"schema_version\": 2, \"status\": \"success\", \"steps\": [{\"agent_name\": \"wf-parallel\", \"agent_stack\": [\"wf-parallel\"], \"completion_tokens\": 0, \"data_labels\": [], \"decision\": {\"label\": \"w0-a\", \"stage\": 0}, \"error\": null, \"input\": null, \"kind\": \"workflow_step\", \"latency_ms\": 0, \"messages_snapshot\": null, \"output\": null, \"parent_id\": null, \"prompt_tokens\": 0, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s1\", \"total_tokens\": 0, \"turn\": 0}, {\"agent_name\": \"w0-a\", \"agent_stack\": [\"wf-parallel\", \"w0-a\"], \"completion_tokens\": 5, \"data_labels\": [], \"decision\": \"final_answer\", \"error\": null, \"input\": null, \"kind\": \"llm_call\", \"latency_ms\": 0, \"messages_snapshot\": [{\"content\": \"naïve hello gamma gamma\", \"role\": \"system\"}, {\"content\": \"q\\\"uote back\\\\slash hello weather in Oslo\", \"role\": \"user\"}], \"output\": \"q\\\"uote gamma café x 日本 🙂 back\\\\slash alpha\", \"parent_id\": null, \"prompt_tokens\": 16, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s2\", \"total_tokens\": 21, \"turn\": 1}, {\"agent_name\": \"wf-parallel\", \"agent_stack\": [\"wf-parallel\"], \"completion_tokens\": 0, \"data_labels\": [], \"decision\": {\"label\": \"w1-a\", \"stage\": 1}, \"error\": null, \"input\": null, \"kind\": \"workflow_step\", \"latency_ms\": 0, \"messages_snapshot\": null, \"output\": null, \"parent_id\": null, \"prompt_tokens\": 0, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s3\", \"total_tokens\": 0, \"turn\": 0}, {\"agent_name\": \"w1-a\", \"agent_stack\": [\"wf-parallel\", \"w1-a\"], \"completion_tokens\": 5, \"data_labels\": [], \"decision\": \"final_answer\", \"error\": null, \"input\": null, \"kind\": \"llm_call\", \"latency_ms\": 0, \"messages_snapshot\": [{\"content\": \"日本\", \"role\": \"system\"}, {\"content\": \"q\\\"uote back\\\\slash hello weather in Oslo\", \"role\": \"user\"}], \"output\": \"🙂 naïve 42 🙂 42\", \"parent_id\": null, \"prompt_tokens\": 11, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s4\", \"total_tokens\": 16, \"turn\": 1}, {\"agent_name\": \"wf-parallel\", \"agent_stack\": [\"wf-parallel\"], \"completion_tokens\": 0, \"data_labels\": [], \"decision\": {\"label\": \"w2-b\", \"stage\": 2}, \"error\": null, \"input\": null, \"kind\": \"workflow_step\", \"latency_ms\": 0, \"messages_snapshot\": null, \"output\": null, \"parent_id\": null, \"prompt_tokens\": 0, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s5\", \"total_tokens\": 0, \"turn\": 0}, {\"agent_name\": \"w2-b\", \"agent_stack\": [\"wf-parallel\", \"w2-b\"], \"completion_tokens\": 5, \"data_labels\": [], \"decision\": \"final_answer\", \"error\": null, \"input\": null, \"kind\": \"llm_call\", \"latency_ms\": 0, \"messages_snapshot\": [{\"content\": \"back\\\\slash beta alpha 日本\", \"role\": \"system\"}, {\"content\": \"q\\\"uote back\\\\slash hello weather in Oslo\", \"role\": \"user\"}], \"output\": \"café 42 beta\", \"parent_id\": null, \"prompt_tokens\": 15, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s6\", \"total_tokens\": 20, \"turn\": 1}, {\"agent_name\": \"wf-parallel\", \"agent_stack\": [\"wf-parallel\"], \"completion_tokens\": 0, \"data_labels\": [], \"decision\": {\"label\": \"w3-a\", \"stage\": 3}, \"error\": null, \"input\": null, \"kind\": \"workflow_step\", \"latency_ms\": 0, \"messages_snapshot\": null, \"output\": null, \"parent_id\": null, \"prompt_tokens\": 0, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s7\", \"total_tokens\": 0, \"turn\": 0}, {\"agent_name\": \"w3-a\", \"agent_stack\": [\"wf-parallel\", \"w3-a\"], \"completion_tokens\": 5, \"data_labels\": [], \"decision\": \"final_answer\", \"error\": null, \"input\": null, \"kind\": \"llm_call\", \"latency_ms\": 0, \"messages_snapshot\": [{\"content\": \"back\\\\slash\", \"role\": \"system\"}, {\"content\": \"q\\\"uote back\\\\slash hello weather in Oslo\", \"role\": \"user\"}], \"output\": \"café 日本 hello alpha q\\\"uote beta café café\", \"parent_id\": null, \"prompt_tokens\": 16, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s8\", \"total_tokens\": 21, \"turn\": 1}, {\"agent_name\": \"wf-parallel\", \"agent_stack\": [\"wf-parallel\"], \"completion_tokens\": 0, \"data_labels\": [], \"decision\": {\"label\": \"merge\", \"stage\": 4}, \"error\": null, \"input\": null, \"kind\": \"workflow_step\", \"latency_ms\": 0, \"messages_snapshot\": null, \"output\": null, \"parent_id\": null, \"prompt_tokens\": 0, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s9\", \"total_tokens\": 0, \"turn\": 0}, {\"agent_name\": \"wf-parallel\", \"agent_stack\": [\"wf-parallel\"], \"completion_tokens\": 0, \"data_labels\": [], \"decision\": \"merge\", \"error\": null, \"input\": null, \"kind\": \"llm_call\", \"latency_ms\": 0, \"messages_snapshot\": null, \"output\": \"## w0-a\\nq\\\"uote gamma café x 日本 🙂 back\\\\slash alpha\\n\\n## w1-a\\n🙂 naïve 42 🙂 42\\n\\n## w2-b\\ncafé 42 beta\\n\\n## w3-a\\ncafé 日本 hello alpha q\\\"uote beta café café\", \"parent_id\": null, \"prompt_tokens\": 0, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s10\", \"total_tokens\": 0, \"turn\": 0}], \"user_query\": \"q\\\"uote back\\\\slash hello weather in Oslo\"}"
+      },
+      "fork": {
+        "from_step": "s6",
+        "content": "## w0-a\nq\"uote gamma café x 日本 🙂 back\\slash alpha\n\n## w1-a\n🙂 naïve 42 🙂 42\n\n## w2-b\nback\\slash café\n\n## w3-a\ncafé 日本 hello alpha q\"uote beta café café",
+        "status": "success",
+        "error": null,
+        "turn_count": 0,
+        "agent_name": "wf-parallel",
+        "agents_used": [
+          "w0-a",
+          "w1-a",
+          "w2-b",
+          "w3-a"
+        ],
+        "usage": [
+          11,
+          5,
+          16
+        ],
+        "trace": "{\"completed_at\": \"<ts>\", \"created_at\": \"<ts>\", \"edit\": {\"override\": {\"replace_last_user\": \"hello 42\"}, \"stage\": 2}, \"final_response\": \"## w0-a\\nq\\\"uote gamma café x 日本 🙂 back\\\\slash alpha\\n\\n## w1-a\\n🙂 naïve 42 🙂 42\\n\\n## w2-b\\nback\\\\slash café\\n\\n## w3-a\\ncafé 日本 hello alpha q\\\"uote beta café café\", \"forked_from_step\": \"s6\", \"handoff_chain\": [], \"metrics\": {\"agents\": [\"w2-b\", \"wf-parallel\"], \"error_count\": 0, \"step_count\": 2, \"total_latency_ms\": 0, \"total_tokens\": 16, \"turn_count\": 1}, \"parent_run_id\": \"<id>\", \"root_agent\": \"wf-parallel\", \"run_id\": \"<id>\", \"schema_version\": 2, \"status\": \"success\", \"steps\": [{\"agent_name\": \"wf-parallel\", \"agent_stack\": [\"wf-parallel\"], \"completion_tokens\": 0, \"data_labels\": [], \"decision\": {\"label\": \"w2-b\", \"stage\": 2}, \"error\": null, \"input\": null, \"kind\": \"workflow_step\", \"latency_ms\": 0, \"messages_snapshot\": null, \"output\": null, \"parent_id\": null, \"prompt_tokens\": 0, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s1\", \"total_tokens\": 0, \"turn\": 0}, {\"agent_name\": \"w2-b\", \"agent_stack\": [\"wf-parallel\", \"w2-b\"], \"completion_tokens\": 5, \"data_labels\": [], \"decision\": \"final_answer\", \"error\": null, \"input\": null, \"kind\": \"llm_call\", \"latency_ms\": 0, \"messages_snapshot\": [{\"content\": \"back\\\\slash beta alpha 日本\", \"role\": \"system\"}, {\"content\": \"hello 42\", \"role\": \"user\"}], \"output\": \"back\\\\slash café\", \"parent_id\": null, \"prompt_tokens\": 11, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s2\", \"total_tokens\": 16, \"turn\": 1}], \"user_query\": \"q\\\"uote back\\\\slash hello weather in Oslo\"}"
+      }
+    }
+  }
+}

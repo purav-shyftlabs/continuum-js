@@ -1,0 +1,2425 @@
+[
+  {
+    "id": "agent.token-usage-add.0000",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "a": {
+        "prompt_tokens": 123456789012345.6,
+        "completion_tokens": 0,
+        "total_tokens": 931218120353,
+        "model_usage": {
+          "\u5b82M\udb94\ude76\udbc4\udd1f\u3000)": {
+            "prompt_tokens": 984326346923,
+            "completion_tokens": 409894,
+            "total_tokens": 222734861727
+          }
+        }
+      },
+      "b": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "model_usage": {
+          "\u001b\ud84e\udf2d": {
+            "prompt_tokens": null,
+            "completion_tokens": true,
+            "total_tokens": -16.12521891315862
+          },
+          ">)\t\ua526]": {
+            "prompt_tokens": null,
+            "completion_tokens": 275032611520,
+            "total_tokens": 705930871519
+          }
+        }
+      }
+    },
+    "expected": {
+      "prompt_tokens": 123456789012345,
+      "completion_tokens": 0,
+      "total_tokens": 931218120353,
+      "model_usage": {
+        "\u001b\ud84e\udf2d": {
+          "prompt_tokens": 0,
+          "completion_tokens": 1,
+          "total_tokens": -16
+        },
+        ">)\t\ua526]": {
+          "prompt_tokens": 0,
+          "completion_tokens": 275032611520,
+          "total_tokens": 705930871519
+        },
+        "\u5b82M\udb94\ude76\udbc4\udd1f\u3000)": {
+          "prompt_tokens": 984326346923,
+          "completion_tokens": 409894,
+          "total_tokens": 222734861727
+        }
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict(a).add(from_dict(b)).to_dict(): int(x or 0); model_usage order is a set's"
+  },
+  {
+    "id": "agent.token-usage-add.0001",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "a": {
+        "prompt_tokens": 695419923376,
+        "completion_tokens": 565022,
+        "model_usage": {
+          "\n\u5effb\uf027\u0085$": {
+            "prompt_tokens": 0,
+            "completion_tokens": -0.5871067055014869,
+            "total_tokens": true
+          },
+          "": {
+            "completion_tokens": null
+          }
+        }
+      },
+      "b": {
+        "prompt_tokens": 0,
+        "completion_tokens": true,
+        "total_tokens": 83950819542,
+        "model_usage": {
+          "\u6290\udb90\udfec\u01b1\ud84c\udd30": {
+            "prompt_tokens": 407799,
+            "completion_tokens": 430596216175,
+            "total_tokens": true
+          },
+          "\uffff\u0130\u1c79\t\u8f6b\u001f": {
+            "prompt_tokens": 707620908805,
+            "completion_tokens": true,
+            "total_tokens": 956629
+          },
+          "\u921a": {
+            "prompt_tokens": 880655114255,
+            "total_tokens": 355562
+          }
+        }
+      }
+    },
+    "expected": {
+      "prompt_tokens": 695419923376,
+      "completion_tokens": 565023,
+      "total_tokens": 83950819542,
+      "model_usage": {
+        "": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "\n\u5effb\uf027\u0085$": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 1
+        },
+        "\u6290\udb90\udfec\u01b1\ud84c\udd30": {
+          "prompt_tokens": 407799,
+          "completion_tokens": 430596216175,
+          "total_tokens": 1
+        },
+        "\u921a": {
+          "prompt_tokens": 880655114255,
+          "completion_tokens": 0,
+          "total_tokens": 355562
+        },
+        "\uffff\u0130\u1c79\t\u8f6b\u001f": {
+          "prompt_tokens": 707620908805,
+          "completion_tokens": 1,
+          "total_tokens": 956629
+        }
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict(a).add(from_dict(b)).to_dict(): int(x or 0); model_usage order is a set's"
+  },
+  {
+    "id": "agent.token-usage-add.0002",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "a": {
+        "prompt_tokens": null,
+        "completion_tokens": 930217,
+        "total_tokens": 0,
+        "model_usage": {}
+      },
+      "b": {
+        "prompt_tokens": 0,
+        "completion_tokens": 80.34423728983984
+      }
+    },
+    "expected": {
+      "prompt_tokens": 0,
+      "completion_tokens": 930297,
+      "total_tokens": 0,
+      "model_usage": {}
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict(a).add(from_dict(b)).to_dict(): int(x or 0); model_usage order is a set's"
+  },
+  {
+    "id": "agent.token-usage-add.0003",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "a": {
+        "prompt_tokens": 744079,
+        "completion_tokens": null,
+        "total_tokens": 0,
+        "model_usage": {
+          "\u5f24\u001e": {
+            "prompt_tokens": null,
+            "completion_tokens": 5186256.733690231,
+            "total_tokens": null
+          },
+          "": {
+            "prompt_tokens": null,
+            "completion_tokens": null,
+            "total_tokens": 0
+          },
+          "\ub5e5\udb84\udeca\udbf2\udd1a\u001c\u4e2d\ue0e1": {
+            "prompt_tokens": null,
+            "completion_tokens": true,
+            "total_tokens": 142103562918
+          }
+        }
+      },
+      "b": {
+        "prompt_tokens": true,
+        "total_tokens": 580653,
+        "model_usage": {
+          "": {
+            "prompt_tokens": null,
+            "completion_tokens": 847206,
+            "total_tokens": null
+          },
+          "\u2003 ": {
+            "prompt_tokens": null,
+            "completion_tokens": true
+          }
+        }
+      }
+    },
+    "expected": {
+      "prompt_tokens": 744080,
+      "completion_tokens": 0,
+      "total_tokens": 580653,
+      "model_usage": {
+        "": {
+          "prompt_tokens": 0,
+          "completion_tokens": 847206,
+          "total_tokens": 0
+        },
+        "\u2003 ": {
+          "prompt_tokens": 0,
+          "completion_tokens": 1,
+          "total_tokens": 0
+        },
+        "\u5f24\u001e": {
+          "prompt_tokens": 0,
+          "completion_tokens": 5186256,
+          "total_tokens": 0
+        },
+        "\ub5e5\udb84\udeca\udbf2\udd1a\u001c\u4e2d\ue0e1": {
+          "prompt_tokens": 0,
+          "completion_tokens": 1,
+          "total_tokens": 142103562918
+        }
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict(a).add(from_dict(b)).to_dict(): int(x or 0); model_usage order is a set's"
+  },
+  {
+    "id": "agent.token-usage-add.0004",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "a": {
+        "total_tokens": null,
+        "model_usage": {
+          "Xa{\udb8c\ude16\udba3\udc1c": {
+            "prompt_tokens": 97573,
+            "completion_tokens": 395907835006,
+            "total_tokens": 463648
+          },
+          "\u200b\u03c2\udbc8\udf9e": {
+            "prompt_tokens": 0,
+            "completion_tokens": 92850.5966169427,
+            "total_tokens": 616879
+          },
+          "\ufb01\u0000\u001f\u3000\u0085": {
+            "total_tokens": null
+          }
+        }
+      },
+      "b": {
+        "prompt_tokens": 373.31994576870534,
+        "completion_tokens": 539925554298,
+        "total_tokens": 539634,
+        "model_usage": {
+          "": {
+            "prompt_tokens": null,
+            "completion_tokens": 456980,
+            "total_tokens": 0
+          },
+          "\u2029\u001e": {
+            "prompt_tokens": -8.552193865247846e-10,
+            "completion_tokens": null,
+            "total_tokens": 0
+          },
+          "Z": {
+            "prompt_tokens": 394.2941165780942,
+            "completion_tokens": 381909,
+            "total_tokens": -337.8902993783879
+          }
+        }
+      }
+    },
+    "expected": {
+      "prompt_tokens": 373,
+      "completion_tokens": 539925554298,
+      "total_tokens": 539634,
+      "model_usage": {
+        "": {
+          "prompt_tokens": 0,
+          "completion_tokens": 456980,
+          "total_tokens": 0
+        },
+        "Xa{\udb8c\ude16\udba3\udc1c": {
+          "prompt_tokens": 97573,
+          "completion_tokens": 395907835006,
+          "total_tokens": 463648
+        },
+        "Z": {
+          "prompt_tokens": 394,
+          "completion_tokens": 381909,
+          "total_tokens": -337
+        },
+        "\u200b\u03c2\udbc8\udf9e": {
+          "prompt_tokens": 0,
+          "completion_tokens": 92850,
+          "total_tokens": 616879
+        },
+        "\u2029\u001e": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "\ufb01\u0000\u001f\u3000\u0085": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        }
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict(a).add(from_dict(b)).to_dict(): int(x or 0); model_usage order is a set's"
+  },
+  {
+    "id": "agent.token-usage-add.0005",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "a": {
+        "completion_tokens": 587505467737,
+        "total_tokens": null,
+        "model_usage": {
+          "\udbe7\udf77\u0378b\"": {
+            "completion_tokens": 0,
+            "total_tokens": true
+          },
+          "": {
+            "prompt_tokens": null,
+            "completion_tokens": true,
+            "total_tokens": 137074
+          },
+          "\ua341": {
+            "completion_tokens": true
+          }
+        }
+      },
+      "b": {
+        "total_tokens": 791688,
+        "model_usage": {
+          "\u8a87": {
+            "prompt_tokens": 125184,
+            "completion_tokens": 846420759378,
+            "total_tokens": 0
+          },
+          "\udbdc\udc22k`": {
+            "prompt_tokens": true,
+            "completion_tokens": 1022951517248,
+            "total_tokens": true
+          }
+        }
+      }
+    },
+    "expected": {
+      "prompt_tokens": 0,
+      "completion_tokens": 587505467737,
+      "total_tokens": 791688,
+      "model_usage": {
+        "": {
+          "prompt_tokens": 0,
+          "completion_tokens": 1,
+          "total_tokens": 137074
+        },
+        "\u8a87": {
+          "prompt_tokens": 125184,
+          "completion_tokens": 846420759378,
+          "total_tokens": 0
+        },
+        "\ua341": {
+          "prompt_tokens": 0,
+          "completion_tokens": 1,
+          "total_tokens": 0
+        },
+        "\udbdc\udc22k`": {
+          "prompt_tokens": 1,
+          "completion_tokens": 1022951517248,
+          "total_tokens": 1
+        },
+        "\udbe7\udf77\u0378b\"": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 1
+        }
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict(a).add(from_dict(b)).to_dict(): int(x or 0); model_usage order is a set's"
+  },
+  {
+    "id": "agent.token-usage-add.0006",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "a": {
+        "prompt_tokens": null,
+        "completion_tokens": 462558,
+        "total_tokens": 587100,
+        "model_usage": {
+          "\ud53b\ucccf": {
+            "prompt_tokens": 1016801048184,
+            "completion_tokens": null,
+            "total_tokens": -1379.140625
+          },
+          "": {
+            "prompt_tokens": 180977863686,
+            "completion_tokens": 643735865819,
+            "total_tokens": 372506
+          }
+        }
+      },
+      "b": {
+        "prompt_tokens": true,
+        "completion_tokens": 789780,
+        "total_tokens": 0,
+        "model_usage": {
+          "dy": {
+            "prompt_tokens": true,
+            "completion_tokens": 582750,
+            "total_tokens": 133361
+          }
+        }
+      }
+    },
+    "expected": {
+      "prompt_tokens": 1,
+      "completion_tokens": 1252338,
+      "total_tokens": 587100,
+      "model_usage": {
+        "": {
+          "prompt_tokens": 180977863686,
+          "completion_tokens": 643735865819,
+          "total_tokens": 372506
+        },
+        "dy": {
+          "prompt_tokens": 1,
+          "completion_tokens": 582750,
+          "total_tokens": 133361
+        },
+        "\ud53b\ucccf": {
+          "prompt_tokens": 1016801048184,
+          "completion_tokens": 0,
+          "total_tokens": -1379
+        }
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict(a).add(from_dict(b)).to_dict(): int(x or 0); model_usage order is a set's"
+  },
+  {
+    "id": "agent.token-usage-add.0007",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "a": {
+        "completion_tokens": 352840,
+        "total_tokens": 5.704751451734649e-09
+      },
+      "b": {
+        "prompt_tokens": 2188376843220276.5,
+        "completion_tokens": true,
+        "total_tokens": 134782,
+        "model_usage": {
+          "y\udbeb\ude39<\u4e34)": {
+            "prompt_tokens": null,
+            "completion_tokens": 7268,
+            "total_tokens": 0
+          },
+          "\udbd9\udd67\ua491\u2029": {
+            "prompt_tokens": 882166480630,
+            "completion_tokens": 631291715241,
+            "total_tokens": -561.9332846480931
+          },
+          "xb": {
+            "prompt_tokens": null,
+            "completion_tokens": 0,
+            "total_tokens": null
+          }
+        }
+      }
+    },
+    "expected": {
+      "prompt_tokens": 2188376843220276,
+      "completion_tokens": 352841,
+      "total_tokens": 134782,
+      "model_usage": {
+        "xb": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "y\udbeb\ude39<\u4e34)": {
+          "prompt_tokens": 0,
+          "completion_tokens": 7268,
+          "total_tokens": 0
+        },
+        "\udbd9\udd67\ua491\u2029": {
+          "prompt_tokens": 882166480630,
+          "completion_tokens": 631291715241,
+          "total_tokens": -561
+        }
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict(a).add(from_dict(b)).to_dict(): int(x or 0); model_usage order is a set's"
+  },
+  {
+    "id": "agent.token-usage-add.0008",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "a": {
+        "prompt_tokens": true,
+        "completion_tokens": 301765,
+        "total_tokens": 4398618768231.577,
+        "model_usage": {}
+      },
+      "b": {
+        "prompt_tokens": 551231993326,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "model_usage": {
+          "": {
+            "prompt_tokens": null,
+            "completion_tokens": 221899,
+            "total_tokens": 816290
+          },
+          "\u1680\udb40\udc01\u001fw\"Q": {
+            "completion_tokens": 0,
+            "total_tokens": 287996227207
+          }
+        }
+      }
+    },
+    "expected": {
+      "prompt_tokens": 551231993327,
+      "completion_tokens": 301765,
+      "total_tokens": 4398618768231,
+      "model_usage": {
+        "": {
+          "prompt_tokens": 0,
+          "completion_tokens": 221899,
+          "total_tokens": 816290
+        },
+        "\u1680\udb40\udc01\u001fw\"Q": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 287996227207
+        }
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict(a).add(from_dict(b)).to_dict(): int(x or 0); model_usage order is a set's"
+  },
+  {
+    "id": "agent.token-usage-add.0009",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "a": {
+        "completion_tokens": 17316246617760.322,
+        "total_tokens": true,
+        "model_usage": {
+          "\u2007/\u001e": {
+            "prompt_tokens": 250031,
+            "completion_tokens": 650324976497,
+            "total_tokens": 223245303340
+          },
+          "y\ucb16QE'": {
+            "prompt_tokens": 0,
+            "completion_tokens": null
+          },
+          "\udbb8\udcf6": {
+            "prompt_tokens": null
+          }
+        }
+      },
+      "b": {
+        "prompt_tokens": 582437040175,
+        "completion_tokens": 652450,
+        "total_tokens": 44242,
+        "model_usage": {
+          "\u2029\u00c5": {
+            "prompt_tokens": 441443663813,
+            "completion_tokens": 213556765501,
+            "total_tokens": 996757
+          }
+        }
+      }
+    },
+    "expected": {
+      "prompt_tokens": 582437040175,
+      "completion_tokens": 17316247270210,
+      "total_tokens": 44243,
+      "model_usage": {
+        "y\ucb16QE'": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "\u2007/\u001e": {
+          "prompt_tokens": 250031,
+          "completion_tokens": 650324976497,
+          "total_tokens": 223245303340
+        },
+        "\u2029\u00c5": {
+          "prompt_tokens": 441443663813,
+          "completion_tokens": 213556765501,
+          "total_tokens": 996757
+        },
+        "\udbb8\udcf6": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        }
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict(a).add(from_dict(b)).to_dict(): int(x or 0); model_usage order is a set's"
+  },
+  {
+    "id": "agent.token-usage-add.0010",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "a": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": 0,
+        "model_usage": {
+          "\udbe3\udda5\ud801\udc00\u563e\u2003\u64ae": {
+            "prompt_tokens": null,
+            "completion_tokens": null,
+            "total_tokens": true
+          }
+        }
+      },
+      "b": {
+        "prompt_tokens": 0,
+        "completion_tokens": null,
+        "total_tokens": true
+      }
+    },
+    "expected": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 1,
+      "model_usage": {
+        "\udbe3\udda5\ud801\udc00\u563e\u2003\u64ae": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 1
+        }
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict(a).add(from_dict(b)).to_dict(): int(x or 0); model_usage order is a set's"
+  },
+  {
+    "id": "agent.token-usage-add.0011",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "a": {
+        "prompt_tokens": 0,
+        "completion_tokens": 755094296541,
+        "total_tokens": null,
+        "model_usage": {}
+      },
+      "b": {
+        "prompt_tokens": 514595,
+        "total_tokens": 186252,
+        "model_usage": {
+          "": {
+            "prompt_tokens": 118046914758,
+            "completion_tokens": 225205946346,
+            "total_tokens": 0
+          },
+          "?\u000b\ua9ba\u131c:c": {
+            "prompt_tokens": 0,
+            "completion_tokens": 755511,
+            "total_tokens": 255876444917
+          }
+        }
+      }
+    },
+    "expected": {
+      "prompt_tokens": 514595,
+      "completion_tokens": 755094296541,
+      "total_tokens": 186252,
+      "model_usage": {
+        "": {
+          "prompt_tokens": 118046914758,
+          "completion_tokens": 225205946346,
+          "total_tokens": 0
+        },
+        "?\u000b\ua9ba\u131c:c": {
+          "prompt_tokens": 0,
+          "completion_tokens": 755511,
+          "total_tokens": 255876444917
+        }
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict(a).add(from_dict(b)).to_dict(): int(x or 0); model_usage order is a set's"
+  },
+  {
+    "id": "agent.token-usage-add.0012",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "a": {
+        "prompt_tokens": null,
+        "completion_tokens": 0,
+        "total_tokens": 302428347226,
+        "model_usage": {}
+      },
+      "b": {
+        "prompt_tokens": null,
+        "completion_tokens": 5.488035665196321,
+        "total_tokens": 643325,
+        "model_usage": {}
+      }
+    },
+    "expected": {
+      "prompt_tokens": 0,
+      "completion_tokens": 5,
+      "total_tokens": 302428990551,
+      "model_usage": {}
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict(a).add(from_dict(b)).to_dict(): int(x or 0); model_usage order is a set's"
+  },
+  {
+    "id": "agent.token-usage-add.0013",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "a": {
+        "prompt_tokens": true,
+        "completion_tokens": null,
+        "total_tokens": 7.386019621962764e-10,
+        "model_usage": {
+          "": {
+            "prompt_tokens": null,
+            "completion_tokens": 751963,
+            "total_tokens": null
+          },
+          "*": {
+            "prompt_tokens": 351.10573459850207,
+            "completion_tokens": null,
+            "total_tokens": 0
+          },
+          " \ub9eb\udbdb\udcb76\u30a2\u13a0": {
+            "prompt_tokens": 956584,
+            "completion_tokens": 426080403427,
+            "total_tokens": true
+          }
+        }
+      },
+      "b": {
+        "prompt_tokens": true,
+        "completion_tokens": 39592,
+        "total_tokens": 0
+      }
+    },
+    "expected": {
+      "prompt_tokens": 2,
+      "completion_tokens": 39592,
+      "total_tokens": 0,
+      "model_usage": {
+        "": {
+          "prompt_tokens": 0,
+          "completion_tokens": 751963,
+          "total_tokens": 0
+        },
+        " \ub9eb\udbdb\udcb76\u30a2\u13a0": {
+          "prompt_tokens": 956584,
+          "completion_tokens": 426080403427,
+          "total_tokens": 1
+        },
+        "*": {
+          "prompt_tokens": 351,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        }
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict(a).add(from_dict(b)).to_dict(): int(x or 0); model_usage order is a set's"
+  },
+  {
+    "id": "agent.token-usage-add.0014",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "a": {
+        "prompt_tokens": null,
+        "completion_tokens": 702914543485,
+        "total_tokens": true,
+        "model_usage": {}
+      },
+      "b": {
+        "prompt_tokens": 0,
+        "completion_tokens": 297605,
+        "total_tokens": 618767,
+        "model_usage": {}
+      }
+    },
+    "expected": {
+      "prompt_tokens": 0,
+      "completion_tokens": 702914841090,
+      "total_tokens": 618768,
+      "model_usage": {}
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict(a).add(from_dict(b)).to_dict(): int(x or 0); model_usage order is a set's"
+  },
+  {
+    "id": "agent.token-usage-add.0015",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "a": {
+        "prompt_tokens": 927208,
+        "completion_tokens": 527408064400,
+        "total_tokens": true,
+        "model_usage": {
+          "\u03a3": {
+            "prompt_tokens": 0,
+            "completion_tokens": 3.378343096389611e-05,
+            "total_tokens": true
+          },
+          "\u01c5N\u03c2": {
+            "prompt_tokens": true,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          }
+        }
+      },
+      "b": {
+        "completion_tokens": 10662.28125,
+        "total_tokens": true,
+        "model_usage": {
+          "]": {
+            "prompt_tokens": null,
+            "completion_tokens": null,
+            "total_tokens": 178917
+          },
+          "\ue000Qk7\r": {
+            "completion_tokens": -185233.75
+          }
+        }
+      }
+    },
+    "expected": {
+      "prompt_tokens": 927208,
+      "completion_tokens": 527408075062,
+      "total_tokens": 2,
+      "model_usage": {
+        "]": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 178917
+        },
+        "\u01c5N\u03c2": {
+          "prompt_tokens": 1,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "\u03a3": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 1
+        },
+        "\ue000Qk7\r": {
+          "prompt_tokens": 0,
+          "completion_tokens": -185233,
+          "total_tokens": 0
+        }
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict(a).add(from_dict(b)).to_dict(): int(x or 0); model_usage order is a set's"
+  },
+  {
+    "id": "agent.token-usage-add.0016",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "a": {
+        "prompt_tokens": 412289763819,
+        "completion_tokens": 203250902397,
+        "total_tokens": 0,
+        "model_usage": {
+          "\u7bf2\u2007M": {
+            "completion_tokens": -257.2885353254237,
+            "total_tokens": 0
+          },
+          "": {
+            "prompt_tokens": 50511011368,
+            "completion_tokens": true,
+            "total_tokens": 513999478393
+          }
+        }
+      },
+      "b": {
+        "prompt_tokens": 43722.76109375868,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "model_usage": {
+          "": {
+            "prompt_tokens": 0,
+            "completion_tokens": null,
+            "total_tokens": 851100
+          },
+          "0\u03c2\u7c7dg": {
+            "prompt_tokens": 313356,
+            "completion_tokens": null,
+            "total_tokens": 682314
+          },
+          "\ud873\udfbc\u202f\u6394": {
+            "prompt_tokens": 946221617262,
+            "completion_tokens": null,
+            "total_tokens": 887425
+          }
+        }
+      }
+    },
+    "expected": {
+      "prompt_tokens": 412289807541,
+      "completion_tokens": 203250902397,
+      "total_tokens": 0,
+      "model_usage": {
+        "": {
+          "prompt_tokens": 50511011368,
+          "completion_tokens": 1,
+          "total_tokens": 514000329493
+        },
+        "0\u03c2\u7c7dg": {
+          "prompt_tokens": 313356,
+          "completion_tokens": 0,
+          "total_tokens": 682314
+        },
+        "\u7bf2\u2007M": {
+          "prompt_tokens": 0,
+          "completion_tokens": -257,
+          "total_tokens": 0
+        },
+        "\ud873\udfbc\u202f\u6394": {
+          "prompt_tokens": 946221617262,
+          "completion_tokens": 0,
+          "total_tokens": 887425
+        }
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict(a).add(from_dict(b)).to_dict(): int(x or 0); model_usage order is a set's"
+  },
+  {
+    "id": "agent.token-usage-add.0017",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "a": {
+        "prompt_tokens": true,
+        "completion_tokens": 613347,
+        "total_tokens": true,
+        "model_usage": {
+          "\udb91\uddf8\ufeffux\ud865\udf32": {
+            "prompt_tokens": 0,
+            "total_tokens": null
+          },
+          "L\u2b0a\u00ad\u0007": {
+            "prompt_tokens": null,
+            "completion_tokens": 975726472544,
+            "total_tokens": 360719
+          },
+          "#\ubc65": {
+            "prompt_tokens": 0,
+            "total_tokens": 67895
+          }
+        }
+      },
+      "b": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "model_usage": {
+          "\u205f\ued61n\u2028W,": {
+            "completion_tokens": true,
+            "total_tokens": 0
+          },
+          "2fo\n": {
+            "prompt_tokens": 0,
+            "completion_tokens": 381938273227,
+            "total_tokens": null
+          }
+        }
+      }
+    },
+    "expected": {
+      "prompt_tokens": 1,
+      "completion_tokens": 613347,
+      "total_tokens": 1,
+      "model_usage": {
+        "#\ubc65": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 67895
+        },
+        "2fo\n": {
+          "prompt_tokens": 0,
+          "completion_tokens": 381938273227,
+          "total_tokens": 0
+        },
+        "L\u2b0a\u00ad\u0007": {
+          "prompt_tokens": 0,
+          "completion_tokens": 975726472544,
+          "total_tokens": 360719
+        },
+        "\u205f\ued61n\u2028W,": {
+          "prompt_tokens": 0,
+          "completion_tokens": 1,
+          "total_tokens": 0
+        },
+        "\udb91\uddf8\ufeffux\ud865\udf32": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        }
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict(a).add(from_dict(b)).to_dict(): int(x or 0); model_usage order is a set's"
+  },
+  {
+    "id": "agent.token-usage-add.0018",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "a": {
+        "prompt_tokens": 979.9010398075709,
+        "completion_tokens": null,
+        "total_tokens": 970.5798823165685,
+        "model_usage": {
+          "\u200a\ue0ce^": {
+            "prompt_tokens": 0,
+            "total_tokens": 545167
+          }
+        }
+      },
+      "b": {
+        "prompt_tokens": 416569804730,
+        "completion_tokens": 927174420552,
+        "total_tokens": 629676636430
+      }
+    },
+    "expected": {
+      "prompt_tokens": 416569805709,
+      "completion_tokens": 927174420552,
+      "total_tokens": 629676637400,
+      "model_usage": {
+        "\u200a\ue0ce^": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 545167
+        }
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict(a).add(from_dict(b)).to_dict(): int(x or 0); model_usage order is a set's"
+  },
+  {
+    "id": "agent.token-usage-add.0019",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "a": {
+        "prompt_tokens": 962918,
+        "completion_tokens": true,
+        "total_tokens": true,
+        "model_usage": {
+          "\u2006\u2028\u3ed2\udbff\udfff\\": {
+            "prompt_tokens": true,
+            "completion_tokens": null,
+            "total_tokens": true
+          },
+          "C": {
+            "prompt_tokens": true,
+            "completion_tokens": 124589774778,
+            "total_tokens": true
+          }
+        }
+      },
+      "b": {
+        "prompt_tokens": null,
+        "completion_tokens": 559064093656,
+        "total_tokens": true,
+        "model_usage": {
+          "\udba1\udf70o\uba1a": {
+            "prompt_tokens": 720238782034,
+            "completion_tokens": 444237,
+            "total_tokens": true
+          }
+        }
+      }
+    },
+    "expected": {
+      "prompt_tokens": 962918,
+      "completion_tokens": 559064093657,
+      "total_tokens": 2,
+      "model_usage": {
+        "C": {
+          "prompt_tokens": 1,
+          "completion_tokens": 124589774778,
+          "total_tokens": 1
+        },
+        "\u2006\u2028\u3ed2\udbff\udfff\\": {
+          "prompt_tokens": 1,
+          "completion_tokens": 0,
+          "total_tokens": 1
+        },
+        "\udba1\udf70o\uba1a": {
+          "prompt_tokens": 720238782034,
+          "completion_tokens": 444237,
+          "total_tokens": 1
+        }
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict(a).add(from_dict(b)).to_dict(): int(x or 0); model_usage order is a set's"
+  },
+  {
+    "id": "agent.token-usage-add.0020",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "a": {
+        "prompt_tokens": 348161,
+        "total_tokens": 120836251179,
+        "model_usage": {}
+      },
+      "b": {
+        "prompt_tokens": 0.2261475644799008,
+        "completion_tokens": null,
+        "total_tokens": 643911916766,
+        "model_usage": {
+          "": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0.954852495211922,
+            "total_tokens": 0
+          }
+        }
+      }
+    },
+    "expected": {
+      "prompt_tokens": 348161,
+      "completion_tokens": 0,
+      "total_tokens": 764748167945,
+      "model_usage": {
+        "": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        }
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict(a).add(from_dict(b)).to_dict(): int(x or 0); model_usage order is a set's"
+  },
+  {
+    "id": "agent.token-usage-add.0021",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "a": {
+        "prompt_tokens": 698859233053,
+        "completion_tokens": null,
+        "total_tokens": 0.1,
+        "model_usage": {
+          "\ud87a\udd57~": {
+            "prompt_tokens": true,
+            "completion_tokens": 0,
+            "total_tokens": 513494431428
+          }
+        }
+      },
+      "b": {
+        "prompt_tokens": null,
+        "total_tokens": true,
+        "model_usage": {
+          "\u00c5\udb92\udf55": {
+            "completion_tokens": 391565,
+            "total_tokens": 765984538417
+          },
+          "Q\u11c5\ud84c\udfee\u0130\n\u76ab": {
+            "prompt_tokens": 0,
+            "total_tokens": 463550
+          },
+          "": {
+            "prompt_tokens": 80291,
+            "total_tokens": true
+          }
+        }
+      }
+    },
+    "expected": {
+      "prompt_tokens": 698859233053,
+      "completion_tokens": 0,
+      "total_tokens": 1,
+      "model_usage": {
+        "": {
+          "prompt_tokens": 80291,
+          "completion_tokens": 0,
+          "total_tokens": 1
+        },
+        "Q\u11c5\ud84c\udfee\u0130\n\u76ab": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 463550
+        },
+        "\u00c5\udb92\udf55": {
+          "prompt_tokens": 0,
+          "completion_tokens": 391565,
+          "total_tokens": 765984538417
+        },
+        "\ud87a\udd57~": {
+          "prompt_tokens": 1,
+          "completion_tokens": 0,
+          "total_tokens": 513494431428
+        }
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict(a).add(from_dict(b)).to_dict(): int(x or 0); model_usage order is a set's"
+  },
+  {
+    "id": "agent.token-usage-add.0022",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "a": {
+        "prompt_tokens": 131808,
+        "completion_tokens": 655115857131,
+        "total_tokens": 0,
+        "model_usage": {
+          "R\u007f": {
+            "prompt_tokens": 0,
+            "total_tokens": null
+          }
+        }
+      },
+      "b": {
+        "completion_tokens": 906836997857,
+        "total_tokens": 0.05595345780324229,
+        "model_usage": {
+          "\u1680:J\u59d1\uba31`": {
+            "prompt_tokens": 784249.1745692395,
+            "completion_tokens": 559865,
+            "total_tokens": 2228
+          }
+        }
+      }
+    },
+    "expected": {
+      "prompt_tokens": 131808,
+      "completion_tokens": 1561952854988,
+      "total_tokens": 0,
+      "model_usage": {
+        "R\u007f": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "\u1680:J\u59d1\uba31`": {
+          "prompt_tokens": 784249,
+          "completion_tokens": 559865,
+          "total_tokens": 2228
+        }
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict(a).add(from_dict(b)).to_dict(): int(x or 0); model_usage order is a set's"
+  },
+  {
+    "id": "agent.token-usage-add.0023",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "a": {
+        "prompt_tokens": -0.03615154543312173,
+        "completion_tokens": 490546,
+        "total_tokens": true,
+        "model_usage": {
+          "\udb40\udc01\udba3\ude88[\udbb7\udd9a": {
+            "completion_tokens": null,
+            "total_tokens": 936856770606
+          }
+        }
+      },
+      "b": {
+        "prompt_tokens": -38303.875,
+        "total_tokens": true,
+        "model_usage": {
+          "\u3000": {
+            "prompt_tokens": 0.12116414055760116,
+            "completion_tokens": -119390.5,
+            "total_tokens": 884285560486
+          },
+          "\ud843\udccd\udbe9\ude7cr\ue000\u2008\udbd2\udf89": {
+            "prompt_tokens": null,
+            "completion_tokens": -2214.734375,
+            "total_tokens": true
+          },
+          "\u03c2\ud886\udd7c'\r": {
+            "prompt_tokens": null
+          }
+        }
+      }
+    },
+    "expected": {
+      "prompt_tokens": -38303,
+      "completion_tokens": 490546,
+      "total_tokens": 2,
+      "model_usage": {
+        "\u03c2\ud886\udd7c'\r": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "\u3000": {
+          "prompt_tokens": 0,
+          "completion_tokens": -119390,
+          "total_tokens": 884285560486
+        },
+        "\ud843\udccd\udbe9\ude7cr\ue000\u2008\udbd2\udf89": {
+          "prompt_tokens": 0,
+          "completion_tokens": -2214,
+          "total_tokens": 1
+        },
+        "\udb40\udc01\udba3\ude88[\udbb7\udd9a": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 936856770606
+        }
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict(a).add(from_dict(b)).to_dict(): int(x or 0); model_usage order is a set's"
+  },
+  {
+    "id": "agent.token-usage-add.0024",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "a": {
+        "completion_tokens": null,
+        "total_tokens": true,
+        "model_usage": {
+          "F\u000b": {
+            "completion_tokens": 0,
+            "total_tokens": 596653
+          },
+          "x\uc371\u205f": {
+            "prompt_tokens": 0,
+            "completion_tokens": 192224891550,
+            "total_tokens": 0
+          }
+        }
+      },
+      "b": {
+        "prompt_tokens": 750841,
+        "completion_tokens": 178109,
+        "total_tokens": true,
+        "model_usage": {
+          "6\u007f\uad45\u31f3\u0000?": {
+            "prompt_tokens": 0,
+            "completion_tokens": 371.5739605364147,
+            "total_tokens": true
+          },
+          "\ud864\udf37\u202f": {
+            "prompt_tokens": true,
+            "completion_tokens": 584662,
+            "total_tokens": 0
+          },
+          "": {
+            "prompt_tokens": 9857.96875,
+            "completion_tokens": 301.76830900704795,
+            "total_tokens": true
+          }
+        }
+      }
+    },
+    "expected": {
+      "prompt_tokens": 750841,
+      "completion_tokens": 178109,
+      "total_tokens": 2,
+      "model_usage": {
+        "": {
+          "prompt_tokens": 9857,
+          "completion_tokens": 301,
+          "total_tokens": 1
+        },
+        "6\u007f\uad45\u31f3\u0000?": {
+          "prompt_tokens": 0,
+          "completion_tokens": 371,
+          "total_tokens": 1
+        },
+        "F\u000b": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 596653
+        },
+        "x\uc371\u205f": {
+          "prompt_tokens": 0,
+          "completion_tokens": 192224891550,
+          "total_tokens": 0
+        },
+        "\ud864\udf37\u202f": {
+          "prompt_tokens": 1,
+          "completion_tokens": 584662,
+          "total_tokens": 0
+        }
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict(a).add(from_dict(b)).to_dict(): int(x or 0); model_usage order is a set's"
+  },
+  {
+    "id": "agent.token-usage-add.0025",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "a": {
+        "completion_tokens": true,
+        "total_tokens": 0
+      },
+      "b": {
+        "prompt_tokens": 0,
+        "completion_tokens": true,
+        "total_tokens": null,
+        "model_usage": {}
+      }
+    },
+    "expected": {
+      "prompt_tokens": 0,
+      "completion_tokens": 2,
+      "total_tokens": 0,
+      "model_usage": {}
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict(a).add(from_dict(b)).to_dict(): int(x or 0); model_usage order is a set's"
+  },
+  {
+    "id": "agent.token-usage-add.0026",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "a": {
+        "prompt_tokens": true,
+        "completion_tokens": 0,
+        "total_tokens": true,
+        "model_usage": {
+          "\u001c\ua002Ea\u4e2d\u9763": {
+            "prompt_tokens": 569695,
+            "total_tokens": null
+          },
+          "\ud873\udc98\u05b6R\udb80\udf6b\f\ue41b": {
+            "completion_tokens": 0
+          }
+        }
+      },
+      "b": {
+        "prompt_tokens": 350917709038,
+        "completion_tokens": 287856439381,
+        "total_tokens": true,
+        "model_usage": {
+          "": {
+            "prompt_tokens": 942.8023221353753,
+            "total_tokens": 248339
+          }
+        }
+      }
+    },
+    "expected": {
+      "prompt_tokens": 350917709039,
+      "completion_tokens": 287856439381,
+      "total_tokens": 2,
+      "model_usage": {
+        "": {
+          "prompt_tokens": 942,
+          "completion_tokens": 0,
+          "total_tokens": 248339
+        },
+        "\u001c\ua002Ea\u4e2d\u9763": {
+          "prompt_tokens": 569695,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "\ud873\udc98\u05b6R\udb80\udf6b\f\ue41b": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        }
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict(a).add(from_dict(b)).to_dict(): int(x or 0); model_usage order is a set's"
+  },
+  {
+    "id": "agent.token-usage-add.0027",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "a": {
+        "prompt_tokens": true,
+        "total_tokens": true,
+        "model_usage": {}
+      },
+      "b": {
+        "prompt_tokens": true,
+        "completion_tokens": true,
+        "total_tokens": null,
+        "model_usage": {}
+      }
+    },
+    "expected": {
+      "prompt_tokens": 2,
+      "completion_tokens": 1,
+      "total_tokens": 1,
+      "model_usage": {}
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict(a).add(from_dict(b)).to_dict(): int(x or 0); model_usage order is a set's"
+  },
+  {
+    "id": "agent.token-usage-add.0028",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "a": {
+        "prompt_tokens": -1956.796875,
+        "completion_tokens": true,
+        "total_tokens": 609.6250391595759,
+        "model_usage": {
+          "\u2005\u0007\u200a\u0000}\udb40\udc01": {
+            "completion_tokens": 266033,
+            "total_tokens": true
+          },
+          "\u502b": {
+            "prompt_tokens": null,
+            "completion_tokens": 886195
+          }
+        }
+      },
+      "b": {
+        "prompt_tokens": 284686348248,
+        "total_tokens": 545143393413,
+        "model_usage": {
+          "5\u0149\u205f": {
+            "prompt_tokens": 773132270176,
+            "total_tokens": 23104.925490797566
+          },
+          "\u7905m\u00df,\uf059\u0964": {
+            "completion_tokens": true,
+            "total_tokens": 0
+          }
+        }
+      }
+    },
+    "expected": {
+      "prompt_tokens": 284686346292,
+      "completion_tokens": 1,
+      "total_tokens": 545143394022,
+      "model_usage": {
+        "5\u0149\u205f": {
+          "prompt_tokens": 773132270176,
+          "completion_tokens": 0,
+          "total_tokens": 23104
+        },
+        "\u2005\u0007\u200a\u0000}\udb40\udc01": {
+          "prompt_tokens": 0,
+          "completion_tokens": 266033,
+          "total_tokens": 1
+        },
+        "\u502b": {
+          "prompt_tokens": 0,
+          "completion_tokens": 886195,
+          "total_tokens": 0
+        },
+        "\u7905m\u00df,\uf059\u0964": {
+          "prompt_tokens": 0,
+          "completion_tokens": 1,
+          "total_tokens": 0
+        }
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict(a).add(from_dict(b)).to_dict(): int(x or 0); model_usage order is a set's"
+  },
+  {
+    "id": "agent.token-usage-add.0029",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "a": {
+        "prompt_tokens": 0,
+        "completion_tokens": 848660,
+        "total_tokens": 147839,
+        "model_usage": {
+          "2\u4ffaXt": {
+            "prompt_tokens": 449901064376,
+            "completion_tokens": true,
+            "total_tokens": 58360698357
+          },
+          "m\u3f1a#": {
+            "completion_tokens": 0.006834368821750536,
+            "total_tokens": -2763893.061049625
+          },
+          "}": {
+            "prompt_tokens": 0,
+            "total_tokens": 714233
+          }
+        }
+      },
+      "b": {
+        "prompt_tokens": true,
+        "completion_tokens": 558496,
+        "total_tokens": -959.2025346013675,
+        "model_usage": {}
+      }
+    },
+    "expected": {
+      "prompt_tokens": 1,
+      "completion_tokens": 1407156,
+      "total_tokens": 146880,
+      "model_usage": {
+        "2\u4ffaXt": {
+          "prompt_tokens": 449901064376,
+          "completion_tokens": 1,
+          "total_tokens": 58360698357
+        },
+        "m\u3f1a#": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": -2763893
+        },
+        "}": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 714233
+        }
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict(a).add(from_dict(b)).to_dict(): int(x or 0); model_usage order is a set's"
+  },
+  {
+    "id": "agent.token-usage-add.0030",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "a": {
+        "prompt_tokens": 864448,
+        "completion_tokens": null,
+        "total_tokens": true,
+        "model_usage": {}
+      },
+      "b": {
+        "prompt_tokens": 0,
+        "model_usage": {}
+      }
+    },
+    "expected": {
+      "prompt_tokens": 864448,
+      "completion_tokens": 0,
+      "total_tokens": 1,
+      "model_usage": {}
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict(a).add(from_dict(b)).to_dict(): int(x or 0); model_usage order is a set's"
+  },
+  {
+    "id": "agent.token-usage-add.0031",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "a": {
+        "prompt_tokens": 0,
+        "completion_tokens": -117.65576171875,
+        "total_tokens": 222014865848,
+        "model_usage": {
+          "\n\u2005pT\u4ecb\ud822\udece": {
+            "prompt_tokens": null,
+            "completion_tokens": true,
+            "total_tokens": true
+          },
+          "\ue712": {
+            "prompt_tokens": true,
+            "completion_tokens": 882555,
+            "total_tokens": 0
+          },
+          "\uafb5k\\": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": true
+          }
+        }
+      },
+      "b": {
+        "prompt_tokens": true,
+        "total_tokens": null,
+        "model_usage": {
+          "_": {
+            "prompt_tokens": 210621,
+            "completion_tokens": 42177745347,
+            "total_tokens": 177484
+          },
+          "\ud83d\ude00": {
+            "prompt_tokens": true,
+            "completion_tokens": 134.79294775405458,
+            "total_tokens": 413225
+          }
+        }
+      }
+    },
+    "expected": {
+      "prompt_tokens": 1,
+      "completion_tokens": -117,
+      "total_tokens": 222014865848,
+      "model_usage": {
+        "\n\u2005pT\u4ecb\ud822\udece": {
+          "prompt_tokens": 0,
+          "completion_tokens": 1,
+          "total_tokens": 1
+        },
+        "_": {
+          "prompt_tokens": 210621,
+          "completion_tokens": 42177745347,
+          "total_tokens": 177484
+        },
+        "\uafb5k\\": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 1
+        },
+        "\ue712": {
+          "prompt_tokens": 1,
+          "completion_tokens": 882555,
+          "total_tokens": 0
+        },
+        "\ud83d\ude00": {
+          "prompt_tokens": 1,
+          "completion_tokens": 134,
+          "total_tokens": 413225
+        }
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict(a).add(from_dict(b)).to_dict(): int(x or 0); model_usage order is a set's"
+  },
+  {
+    "id": "agent.token-usage-add.0032",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "a": {
+        "prompt_tokens": true,
+        "completion_tokens": true,
+        "total_tokens": true,
+        "model_usage": {
+          "E\u9130a9": {
+            "prompt_tokens": null,
+            "completion_tokens": 86.64955274512216,
+            "total_tokens": 645382
+          },
+          "\u2002TO": {
+            "prompt_tokens": -207.2646484375,
+            "completion_tokens": 449373
+          }
+        }
+      },
+      "b": {
+        "prompt_tokens": 982144039655,
+        "completion_tokens": null,
+        "total_tokens": true,
+        "model_usage": {
+          "\"5\uea78": {
+            "completion_tokens": 194639,
+            "total_tokens": null
+          }
+        }
+      }
+    },
+    "expected": {
+      "prompt_tokens": 982144039656,
+      "completion_tokens": 1,
+      "total_tokens": 2,
+      "model_usage": {
+        "\"5\uea78": {
+          "prompt_tokens": 0,
+          "completion_tokens": 194639,
+          "total_tokens": 0
+        },
+        "E\u9130a9": {
+          "prompt_tokens": 0,
+          "completion_tokens": 86,
+          "total_tokens": 645382
+        },
+        "\u2002TO": {
+          "prompt_tokens": -207,
+          "completion_tokens": 449373,
+          "total_tokens": 0
+        }
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict(a).add(from_dict(b)).to_dict(): int(x or 0); model_usage order is a set's"
+  },
+  {
+    "id": "agent.token-usage-add.0033",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "a": {
+        "prompt_tokens": null,
+        "completion_tokens": 0.06557073825146116,
+        "total_tokens": null,
+        "model_usage": {
+          "": {
+            "prompt_tokens": null,
+            "completion_tokens": 219165,
+            "total_tokens": 8394880724.551268
+          },
+          "Bk": {
+            "prompt_tokens": -816293789696635.8,
+            "completion_tokens": true,
+            "total_tokens": 0
+          }
+        }
+      },
+      "b": {
+        "prompt_tokens": 256352,
+        "completion_tokens": true,
+        "total_tokens": 117700,
+        "model_usage": {
+          "": {
+            "prompt_tokens": 0,
+            "completion_tokens": true,
+            "total_tokens": 0
+          }
+        }
+      }
+    },
+    "expected": {
+      "prompt_tokens": 256352,
+      "completion_tokens": 1,
+      "total_tokens": 117700,
+      "model_usage": {
+        "": {
+          "prompt_tokens": 0,
+          "completion_tokens": 219166,
+          "total_tokens": 8394880724
+        },
+        "Bk": {
+          "prompt_tokens": -816293789696635,
+          "completion_tokens": 1,
+          "total_tokens": 0
+        }
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict(a).add(from_dict(b)).to_dict(): int(x or 0); model_usage order is a set's"
+  },
+  {
+    "id": "agent.token-usage-add.0034",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "a": {
+        "prompt_tokens": true,
+        "completion_tokens": 1535.80859375,
+        "model_usage": {
+          "\u97e3\udb83\uddfc": {
+            "prompt_tokens": 192552,
+            "completion_tokens": null,
+            "total_tokens": 0.3804368265795167
+          },
+          "\u000b\ucad8\udb91\udfce": {
+            "prompt_tokens": 368712077722,
+            "completion_tokens": true
+          },
+          "": {
+            "prompt_tokens": 1584.97265625,
+            "completion_tokens": 0,
+            "total_tokens": 865961
+          }
+        }
+      },
+      "b": {
+        "prompt_tokens": true,
+        "completion_tokens": true,
+        "model_usage": {
+          "\u2dfe": {
+            "prompt_tokens": 2.7262498658728096,
+            "completion_tokens": 532198413388,
+            "total_tokens": -97185.5
+          }
+        }
+      }
+    },
+    "expected": {
+      "prompt_tokens": 2,
+      "completion_tokens": 1536,
+      "total_tokens": 0,
+      "model_usage": {
+        "": {
+          "prompt_tokens": 1584,
+          "completion_tokens": 0,
+          "total_tokens": 865961
+        },
+        "\u000b\ucad8\udb91\udfce": {
+          "prompt_tokens": 368712077722,
+          "completion_tokens": 1,
+          "total_tokens": 0
+        },
+        "\u2dfe": {
+          "prompt_tokens": 2,
+          "completion_tokens": 532198413388,
+          "total_tokens": -97185
+        },
+        "\u97e3\udb83\uddfc": {
+          "prompt_tokens": 192552,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        }
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict(a).add(from_dict(b)).to_dict(): int(x or 0); model_usage order is a set's"
+  },
+  {
+    "id": "agent.token-usage-add.0035",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "a": {
+        "prompt_tokens": null,
+        "completion_tokens": 449029,
+        "model_usage": {}
+      },
+      "b": {
+        "prompt_tokens": 1047842770218,
+        "completion_tokens": 937248333799,
+        "total_tokens": null,
+        "model_usage": {
+          "\u4f3e$)\u9744": {
+            "prompt_tokens": -415.3271484375,
+            "total_tokens": 0
+          },
+          "4/9\u1c99": {
+            "prompt_tokens": null,
+            "completion_tokens": 310061,
+            "total_tokens": null
+          }
+        }
+      }
+    },
+    "expected": {
+      "prompt_tokens": 1047842770218,
+      "completion_tokens": 937248782828,
+      "total_tokens": 0,
+      "model_usage": {
+        "4/9\u1c99": {
+          "prompt_tokens": 0,
+          "completion_tokens": 310061,
+          "total_tokens": 0
+        },
+        "\u4f3e$)\u9744": {
+          "prompt_tokens": -415,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        }
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict(a).add(from_dict(b)).to_dict(): int(x or 0); model_usage order is a set's"
+  },
+  {
+    "id": "agent.token-usage-add.0036",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "a": {
+        "prompt_tokens": 175881860208,
+        "completion_tokens": 0,
+        "total_tokens": true,
+        "model_usage": {
+          "r=7": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 783941
+          },
+          "": {
+            "prompt_tokens": 0,
+            "completion_tokens": -962.3080833975059,
+            "total_tokens": 0
+          },
+          "_": {
+            "prompt_tokens": 0,
+            "completion_tokens": null
+          }
+        }
+      },
+      "b": {
+        "prompt_tokens": null,
+        "completion_tokens": 636087215368,
+        "total_tokens": 0,
+        "model_usage": {}
+      }
+    },
+    "expected": {
+      "prompt_tokens": 175881860208,
+      "completion_tokens": 636087215368,
+      "total_tokens": 1,
+      "model_usage": {
+        "": {
+          "prompt_tokens": 0,
+          "completion_tokens": -962,
+          "total_tokens": 0
+        },
+        "_": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "r=7": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 783941
+        }
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict(a).add(from_dict(b)).to_dict(): int(x or 0); model_usage order is a set's"
+  },
+  {
+    "id": "agent.token-usage-add.0037",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "a": {
+        "prompt_tokens": 853268,
+        "completion_tokens": 0,
+        "total_tokens": -0.5747220625773315,
+        "model_usage": {
+          "\f\u2006\u14ba\ua71e?\u434f": {
+            "prompt_tokens": 2087790017,
+            "completion_tokens": true,
+            "total_tokens": 868259
+          }
+        }
+      },
+      "b": {
+        "prompt_tokens": 1002445249469,
+        "completion_tokens": true,
+        "total_tokens": 23.3047086232026,
+        "model_usage": {
+          "\u0f42\u200b\\\u2bfc\u1d55": {
+            "completion_tokens": 578488,
+            "total_tokens": 388755049779
+          },
+          "(7\u5cb6": {
+            "prompt_tokens": 0,
+            "completion_tokens": -687.4275899049007
+          },
+          "Q\u4dfb": {
+            "prompt_tokens": 9.059334971266477e-07,
+            "completion_tokens": null
+          }
+        }
+      }
+    },
+    "expected": {
+      "prompt_tokens": 1002446102737,
+      "completion_tokens": 1,
+      "total_tokens": 23,
+      "model_usage": {
+        "\f\u2006\u14ba\ua71e?\u434f": {
+          "prompt_tokens": 2087790017,
+          "completion_tokens": 1,
+          "total_tokens": 868259
+        },
+        "(7\u5cb6": {
+          "prompt_tokens": 0,
+          "completion_tokens": -687,
+          "total_tokens": 0
+        },
+        "Q\u4dfb": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "\u0f42\u200b\\\u2bfc\u1d55": {
+          "prompt_tokens": 0,
+          "completion_tokens": 578488,
+          "total_tokens": 388755049779
+        }
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict(a).add(from_dict(b)).to_dict(): int(x or 0); model_usage order is a set's"
+  },
+  {
+    "id": "agent.token-usage-add.0038",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "a": {
+        "prompt_tokens": 257007144221,
+        "completion_tokens": true,
+        "total_tokens": 0,
+        "model_usage": {}
+      },
+      "b": {
+        "prompt_tokens": 856051145771,
+        "completion_tokens": 899631730466,
+        "total_tokens": 1171.39453125
+      }
+    },
+    "expected": {
+      "prompt_tokens": 1113058289992,
+      "completion_tokens": 899631730467,
+      "total_tokens": 1171,
+      "model_usage": {}
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict(a).add(from_dict(b)).to_dict(): int(x or 0); model_usage order is a set's"
+  },
+  {
+    "id": "agent.token-usage-add.0039",
+    "area": "agent",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "a": {
+        "prompt_tokens": null,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "model_usage": {
+          "\u202fO\u2005\ued5f": {
+            "prompt_tokens": true,
+            "completion_tokens": true
+          },
+          "\udbd9\udd86\udbad\uddab~\u2028@\ue77d": {
+            "prompt_tokens": 435693,
+            "completion_tokens": 0,
+            "total_tokens": 45.89794921875
+          },
+          "\u77f7X": {
+            "prompt_tokens": 131390,
+            "completion_tokens": true
+          }
+        }
+      },
+      "b": {
+        "prompt_tokens": -332.4529868501065,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "model_usage": {
+          "\u001c": {
+            "prompt_tokens": true,
+            "completion_tokens": true,
+            "total_tokens": 0
+          },
+          "": {
+            "prompt_tokens": null,
+            "completion_tokens": null,
+            "total_tokens": 0
+          }
+        }
+      }
+    },
+    "expected": {
+      "prompt_tokens": -332,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "model_usage": {
+        "": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "\u001c": {
+          "prompt_tokens": 1,
+          "completion_tokens": 1,
+          "total_tokens": 0
+        },
+        "\u202fO\u2005\ued5f": {
+          "prompt_tokens": 1,
+          "completion_tokens": 1,
+          "total_tokens": 0
+        },
+        "\u77f7X": {
+          "prompt_tokens": 131390,
+          "completion_tokens": 1,
+          "total_tokens": 0
+        },
+        "\udbd9\udd86\udbad\uddab~\u2028@\ue77d": {
+          "prompt_tokens": 435693,
+          "completion_tokens": 0,
+          "total_tokens": 45
+        }
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "from_dict(a).add(from_dict(b)).to_dict(): int(x or 0); model_usage order is a set's"
+  }
+]

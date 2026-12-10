@@ -1,0 +1,119 @@
+{
+  "schema": "continuum-cassette/1",
+  "recorded_with": {
+    "sdk": "python",
+    "version": "2.1.0",
+    "at": "2026-12-10T18:57:42.228514+00:00",
+    "synthetic": true,
+    "note": "synthetic, re-record in nightly"
+  },
+  "interactions": [
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "system",
+              "content": "alpha q\"uote back\\slash"
+            },
+            {
+              "role": "user",
+              "content": "café server outage"
+            }
+          ],
+          "temperature": 0.7
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wf7c9cf1ff",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "42 q\"uote alpha café 日本",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 12,
+            "completion_tokens": 5,
+            "total_tokens": 17
+          }
+        },
+        "sse": null
+      }
+    }
+  ],
+  "call": {
+    "name": "router_rule-01",
+    "pattern": "router_rule",
+    "base": "router_rule",
+    "input": "café server outage",
+    "agents": [
+      {
+        "name": "w0-c",
+        "instructions": "hello 🙂 42 42"
+      },
+      {
+        "name": "w1-c",
+        "instructions": "alpha q\"uote back\\slash"
+      }
+    ],
+    "merge": "concatenate",
+    "pass_full_history": false,
+    "max_iterations": 3,
+    "max_reflections": 1,
+    "summarise": true,
+    "truncate_chars": 2000,
+    "replanning": false,
+    "max_steps": 2,
+    "fork_pick": 0.09592881470662018,
+    "fork_edit": "42 back\\slash alpha",
+    "seed": "20261211:router_rule:1",
+    "expected": {
+      "response": {
+        "content": "42 q\"uote alpha café 日本",
+        "status": "success",
+        "error": null,
+        "turn_count": 1,
+        "agent_name": "wf-router_rule",
+        "agents_used": [
+          "wf-router_rule",
+          "w1-c"
+        ],
+        "usage": [
+          12,
+          5,
+          17
+        ],
+        "trace": "{\"completed_at\": \"<ts>\", \"created_at\": \"<ts>\", \"edit\": null, \"final_response\": \"42 q\\\"uote alpha café 日本\", \"forked_from_step\": null, \"handoff_chain\": [], \"metrics\": {\"agents\": [\"w1-c\", \"wf-router_rule\"], \"error_count\": 0, \"step_count\": 2, \"total_latency_ms\": 0, \"total_tokens\": 17, \"turn_count\": 1}, \"parent_run_id\": null, \"root_agent\": \"wf-router_rule\", \"run_id\": \"<id>\", \"schema_version\": 2, \"status\": \"success\", \"steps\": [{\"agent_name\": \"wf-router_rule\", \"agent_stack\": [\"wf-router_rule\"], \"completion_tokens\": 0, \"data_labels\": [], \"decision\": {\"forced\": false, \"route\": \"w1-c\"}, \"error\": null, \"input\": \"café server outage\", \"kind\": \"routing\", \"latency_ms\": 0, \"messages_snapshot\": null, \"output\": null, \"parent_id\": null, \"prompt_tokens\": 0, \"rationale\": \"routed to w1-c\", \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s1\", \"total_tokens\": 0, \"turn\": 0}, {\"agent_name\": \"w1-c\", \"agent_stack\": [\"w1-c\"], \"completion_tokens\": 5, \"data_labels\": [], \"decision\": \"final_answer\", \"error\": null, \"input\": null, \"kind\": \"llm_call\", \"latency_ms\": 0, \"messages_snapshot\": [{\"content\": \"alpha q\\\"uote back\\\\slash\", \"role\": \"system\"}, {\"content\": \"café server outage\", \"role\": \"user\"}], \"output\": \"42 q\\\"uote alpha café 日本\", \"parent_id\": null, \"prompt_tokens\": 12, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s2\", \"total_tokens\": 17, \"turn\": 1}], \"user_query\": \"café server outage\"}"
+      }
+    }
+  }
+}

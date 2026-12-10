@@ -1,0 +1,5496 @@
+[
+  {
+    "id": "memory.config-to-mem0-config.0000",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "provider": "mem0",
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "qdrant.internal.example",
+        "qdrant_port": 55336,
+        "qdrant_api_key": null,
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "zilliz.example",
+        "milvus_port": 33928,
+        "milvus_uri": null,
+        "milvus_token": null,
+        "milvus_collection": "mems",
+        "memory_llm_model": "gemini-2.0-flash",
+        "memory_llm_temperature": 1.0,
+        "embedder_provider": "openai",
+        "embedder_model": "text-embedding-3-small",
+        "embedding_dims": 768,
+        "embedder_api_key": null,
+        "embedder_api_base": null,
+        "history_db_path": "~/h.db",
+        "memory_isolation": "shared",
+        "search_limit": 1,
+        "max_query_chars": 56844,
+        "reranker_enabled": false,
+        "custom_config": {
+          "version": "v1.0",
+          "custom_prompt": "\u6fee"
+        }
+      },
+      "env": {
+        "OPENAI_API_KEY": "openai_api_key-L84S4xQAu7mW",
+        "AZURE_API_KEY": null,
+        "AZURE_OPENAI_API_KEY": "azure_openai_api_key-7GW4Fn6Zs5TS",
+        "HUGGINGFACE_API_KEY": null,
+        "HF_TOKEN": null,
+        "HF_API_KEY": "hf_api_key-igJrFlx4uatJ",
+        "COHERE_API_KEY": null,
+        "GEMINI_API_KEY": null,
+        "GOOGLE_API_KEY": null,
+        "GOOGLE_APPLICATION_CREDENTIALS": null,
+        "AZURE_API_VERSION": null,
+        "OLLAMA_HOST": null,
+        "VERTEX_PROJECT": null,
+        "GOOGLE_PROJECT": null,
+        "VERTEX_LOCATION": null,
+        "ANTHROPIC_API_KEY": "anthropic_api_key-aijSSoDTMfo5",
+        "CONTINUUM_ALLOW_INSECURE": null,
+        "HOME": "/tmp/continuum-conformance-home"
+      },
+      "settings": {
+        "smart_gateway_url": "https://gateway.example/v1",
+        "smart_gateway_api_key": "gw-Xbji7ojEdT9R"
+      }
+    },
+    "expected": {
+      "error": "InsecureConfigurationError",
+      "message": "[INSECURE_CONFIG] Refusing to start: Milvus vector store is configured with a missing or weak credential. Set MILVUS_TOKEN to a strong, unique secret (e.g. `openssl rand -hex 32`). To override for local/testing only, set CONTINUUM_ALLOW_INSECURE=1. | Context: config_key=MILVUS_TOKEN"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.config-to-mem0-config.0001",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "provider": "mem0",
+        "enabled": false,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "qdrant.internal.example",
+        "qdrant_port": 35003,
+        "qdrant_api_key": null,
+        "qdrant_collection": "mems",
+        "milvus_host": "zilliz.example",
+        "milvus_port": 27164,
+        "milvus_uri": "http://localhost:19530",
+        "milvus_token": "fake-key-0123456789abcdefABCDEF",
+        "milvus_collection": "mems",
+        "memory_llm_model": "gemini-2.0-flash",
+        "memory_llm_temperature": 0.25,
+        "embedder_provider": "cohere",
+        "embedder_model": "nomic-embed-text",
+        "embedding_dims": 1536,
+        "embedder_api_key": null,
+        "embedder_api_base": null,
+        "history_db_path": "/tmp/continuum-conformance-home/abs/3/h.db",
+        "memory_isolation": "shared",
+        "search_limit": 20,
+        "max_query_chars": 62957,
+        "reranker_enabled": false,
+        "custom_config": {
+          "graph_store": {
+            "provider": "neo4j"
+          }
+        }
+      },
+      "env": {
+        "OPENAI_API_KEY": null,
+        "AZURE_API_KEY": null,
+        "AZURE_OPENAI_API_KEY": "azure_openai_api_key-XFYV886X6k3h",
+        "HUGGINGFACE_API_KEY": null,
+        "HF_TOKEN": null,
+        "HF_API_KEY": "hf_api_key-pjNbztJzIJ7T",
+        "COHERE_API_KEY": "cohere_api_key-hM7eymChPI0H",
+        "GEMINI_API_KEY": null,
+        "GOOGLE_API_KEY": null,
+        "GOOGLE_APPLICATION_CREDENTIALS": null,
+        "AZURE_API_VERSION": null,
+        "OLLAMA_HOST": null,
+        "VERTEX_PROJECT": "vertex_project-yBpgl2ITV2rr",
+        "GOOGLE_PROJECT": "google_project-6z1ULpJvpv9u",
+        "VERTEX_LOCATION": null,
+        "ANTHROPIC_API_KEY": null,
+        "CONTINUUM_ALLOW_INSECURE": null,
+        "HOME": "/tmp/continuum-conformance-home"
+      },
+      "settings": {
+        "smart_gateway_url": "https://gateway.example/v1",
+        "smart_gateway_api_key": "gw-waWhX4CRo2n3"
+      }
+    },
+    "expected": {
+      "version": "v1.1",
+      "llm": {
+        "provider": "openai",
+        "config": {
+          "model": "openai/gpt-4o-mini",
+          "temperature": 0.25,
+          "api_key": "gw-waWhX4CRo2n3",
+          "openai_base_url": "https://gateway.example/v1"
+        }
+      },
+      "embedder": {
+        "provider": "cohere",
+        "config": {
+          "model": "nomic-embed-text",
+          "embedding_dims": 1536,
+          "api_key": "cohere_api_key-hM7eymChPI0H"
+        }
+      },
+      "vector_store": {
+        "provider": "milvus",
+        "config": {
+          "collection_name": "mems",
+          "embedding_model_dims": 1536,
+          "url": "http://localhost:19530",
+          "token": "fake-key-0123456789abcdefABCDEF"
+        }
+      },
+      "history_db_path": "/tmp/continuum-conformance-home/abs/3/h.db",
+      "graph_store": {
+        "provider": "neo4j"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.config-to-mem0-config.0002",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "provider": "mem0",
+        "enabled": false,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "localhost",
+        "qdrant_port": 46639,
+        "qdrant_api_key": null,
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "localhost",
+        "milvus_port": 57748,
+        "milvus_uri": null,
+        "milvus_token": "fake-key-0123456789abcdefABCDEF",
+        "milvus_collection": "orchestrator_memories",
+        "memory_llm_model": "openai/gpt-4o",
+        "memory_llm_temperature": 1.0,
+        "embedder_provider": "hf",
+        "embedder_model": "embed-english-v3.0",
+        "embedding_dims": 384,
+        "embedder_api_key": null,
+        "embedder_api_base": "http://localhost:11434",
+        "history_db_path": "/tmp/continuum-conformance-home/abs/9/h.db",
+        "memory_isolation": "conversation",
+        "search_limit": 11,
+        "max_query_chars": 35275,
+        "reranker_enabled": true,
+        "custom_config": {}
+      },
+      "env": {
+        "OPENAI_API_KEY": null,
+        "AZURE_API_KEY": null,
+        "AZURE_OPENAI_API_KEY": "azure_openai_api_key-HK04uHMGtaO2",
+        "HUGGINGFACE_API_KEY": "huggingface_api_key-Ug5yYQgQXuaW",
+        "HF_TOKEN": null,
+        "HF_API_KEY": "hf_api_key-qXLD4jHK097l",
+        "COHERE_API_KEY": null,
+        "GEMINI_API_KEY": null,
+        "GOOGLE_API_KEY": "google_api_key-9f0ORfSYBkop",
+        "GOOGLE_APPLICATION_CREDENTIALS": "google_application_credentials-p4RwRaG9A6Bb",
+        "AZURE_API_VERSION": "azure_api_version-NjMNMPRv0TU2",
+        "OLLAMA_HOST": null,
+        "VERTEX_PROJECT": null,
+        "GOOGLE_PROJECT": "google_project-aHVn060i7kyQ",
+        "VERTEX_LOCATION": null,
+        "ANTHROPIC_API_KEY": null,
+        "CONTINUUM_ALLOW_INSECURE": null,
+        "HOME": "/tmp/continuum-conformance-home"
+      },
+      "settings": {
+        "smart_gateway_url": "https://gateway.example/v1",
+        "smart_gateway_api_key": null
+      }
+    },
+    "expected": {
+      "version": "v1.1",
+      "llm": {
+        "provider": "openai",
+        "config": {
+          "model": "openai/gpt-4o",
+          "temperature": 1.0,
+          "api_key": ""
+        }
+      },
+      "embedder": {
+        "provider": "huggingface",
+        "config": {
+          "model": "embed-english-v3.0",
+          "embedding_dims": 384,
+          "api_key": "huggingface_api_key-Ug5yYQgQXuaW"
+        }
+      },
+      "vector_store": {
+        "provider": "milvus",
+        "config": {
+          "collection_name": "orchestrator_memories",
+          "embedding_model_dims": 384,
+          "url": "http://localhost:57748",
+          "token": "fake-key-0123456789abcdefABCDEF"
+        }
+      },
+      "history_db_path": "/tmp/continuum-conformance-home/abs/9/h.db",
+      "reranker": {
+        "provider": "cohere",
+        "config": {}
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.config-to-mem0-config.0003",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "provider": "mem0",
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "localhost",
+        "qdrant_port": 43786,
+        "qdrant_api_key": "fake-key-0123456789abcdefABCDEF",
+        "qdrant_collection": "mems",
+        "milvus_host": "milvus",
+        "milvus_port": 44881,
+        "milvus_uri": "https://in03-x.zilliz.example",
+        "milvus_token": "fake-key-0123456789abcdefABCDEF",
+        "milvus_collection": "mems",
+        "memory_llm_model": "gpt-4o-mini",
+        "memory_llm_temperature": 0.0,
+        "embedder_provider": "ollama",
+        "embedder_model": "models/text-embedding-004",
+        "embedding_dims": 3072,
+        "embedder_api_key": "embed-TpexnXHkK0LU",
+        "embedder_api_base": null,
+        "history_db_path": "~/.orchestrator/memory_history.db",
+        "memory_isolation": "shared",
+        "search_limit": 15,
+        "max_query_chars": 35391,
+        "reranker_enabled": false,
+        "custom_config": {}
+      },
+      "env": {
+        "OPENAI_API_KEY": null,
+        "AZURE_API_KEY": null,
+        "AZURE_OPENAI_API_KEY": null,
+        "HUGGINGFACE_API_KEY": "huggingface_api_key-7TZKFxkm1CKS",
+        "HF_TOKEN": null,
+        "HF_API_KEY": null,
+        "COHERE_API_KEY": "cohere_api_key-iyNwIXXqwbg5",
+        "GEMINI_API_KEY": null,
+        "GOOGLE_API_KEY": null,
+        "GOOGLE_APPLICATION_CREDENTIALS": null,
+        "AZURE_API_VERSION": "azure_api_version-vaOQvU1Vo5gS",
+        "OLLAMA_HOST": null,
+        "VERTEX_PROJECT": "vertex_project-liC4Rl5qRRMv",
+        "GOOGLE_PROJECT": null,
+        "VERTEX_LOCATION": null,
+        "ANTHROPIC_API_KEY": null,
+        "CONTINUUM_ALLOW_INSECURE": null,
+        "HOME": "/tmp/continuum-conformance-home"
+      },
+      "settings": {
+        "smart_gateway_url": "https://gateway.example/v1",
+        "smart_gateway_api_key": "gw-7g26ko64H6bV"
+      }
+    },
+    "expected": {
+      "version": "v1.1",
+      "llm": {
+        "provider": "openai",
+        "config": {
+          "model": "openai/gpt-4o-mini",
+          "temperature": 0.0,
+          "api_key": "gw-7g26ko64H6bV",
+          "openai_base_url": "https://gateway.example/v1"
+        }
+      },
+      "embedder": {
+        "provider": "ollama",
+        "config": {
+          "model": "models/text-embedding-004",
+          "embedding_dims": 3072,
+          "ollama_base_url": "http://localhost:11434"
+        }
+      },
+      "vector_store": {
+        "provider": "milvus",
+        "config": {
+          "collection_name": "mems",
+          "embedding_model_dims": 3072,
+          "url": "https://in03-x.zilliz.example",
+          "token": "fake-key-0123456789abcdefABCDEF"
+        }
+      },
+      "history_db_path": "/tmp/continuum-conformance-home/.orchestrator/memory_history.db"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.config-to-mem0-config.0004",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "provider": "mem0",
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "qdrant",
+        "qdrant_port": 62128,
+        "qdrant_api_key": "fake-key-0123456789abcdefABCDEF",
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "localhost",
+        "milvus_port": 36876,
+        "milvus_uri": null,
+        "milvus_token": null,
+        "milvus_collection": "orchestrator_memories",
+        "memory_llm_model": "o4-mini",
+        "memory_llm_temperature": 0.7,
+        "embedder_provider": "openai",
+        "embedder_model": "embed-english-v3.0",
+        "embedding_dims": 768,
+        "embedder_api_key": "embed-q5qIm0jvqi1Q",
+        "embedder_api_base": null,
+        "history_db_path": "/tmp/continuum-conformance-home/abs/9/h.db",
+        "memory_isolation": "agent",
+        "search_limit": 19,
+        "max_query_chars": 8000,
+        "reranker_enabled": false,
+        "custom_config": {}
+      },
+      "env": {
+        "OPENAI_API_KEY": null,
+        "AZURE_API_KEY": null,
+        "AZURE_OPENAI_API_KEY": null,
+        "HUGGINGFACE_API_KEY": "huggingface_api_key-GdLzoytHA2b4",
+        "HF_TOKEN": "hf_token-NBWGnhaggWy6",
+        "HF_API_KEY": null,
+        "COHERE_API_KEY": "cohere_api_key-bzm2uv1MeeHS",
+        "GEMINI_API_KEY": null,
+        "GOOGLE_API_KEY": null,
+        "GOOGLE_APPLICATION_CREDENTIALS": null,
+        "AZURE_API_VERSION": null,
+        "OLLAMA_HOST": null,
+        "VERTEX_PROJECT": "vertex_project-mtui8Ux6qFQc",
+        "GOOGLE_PROJECT": null,
+        "VERTEX_LOCATION": null,
+        "ANTHROPIC_API_KEY": null,
+        "CONTINUUM_ALLOW_INSECURE": "1",
+        "HOME": "/tmp/continuum-conformance-home"
+      },
+      "settings": {
+        "smart_gateway_url": null,
+        "smart_gateway_api_key": null
+      }
+    },
+    "expected": {
+      "version": "v1.1",
+      "llm": {
+        "provider": "openai",
+        "config": {
+          "model": "o4-mini",
+          "temperature": 0.7,
+          "api_key": ""
+        }
+      },
+      "embedder": {
+        "provider": "openai",
+        "config": {
+          "model": "embed-english-v3.0",
+          "embedding_dims": 768,
+          "api_key": "embed-q5qIm0jvqi1Q"
+        }
+      },
+      "vector_store": {
+        "provider": "milvus",
+        "config": {
+          "collection_name": "orchestrator_memories",
+          "embedding_model_dims": 768,
+          "url": "http://localhost:36876",
+          "token": ""
+        }
+      },
+      "history_db_path": "/tmp/continuum-conformance-home/abs/9/h.db"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.config-to-mem0-config.0005",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "provider": "mem0",
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "127.0.0.1",
+        "qdrant_port": 48910,
+        "qdrant_api_key": null,
+        "qdrant_collection": "mems",
+        "milvus_host": "localhost",
+        "milvus_port": 20383,
+        "milvus_uri": "https://in03-x.zilliz.example",
+        "milvus_token": null,
+        "milvus_collection": "mems",
+        "memory_llm_model": "o4-mini",
+        "memory_llm_temperature": 0.7,
+        "embedder_provider": "hugging_face",
+        "embedder_model": "nomic-embed-text",
+        "embedding_dims": 1536,
+        "embedder_api_key": null,
+        "embedder_api_base": "http://localhost:11434",
+        "history_db_path": "~/.orchestrator/memory_history.db",
+        "memory_isolation": "user",
+        "search_limit": 7,
+        "max_query_chars": 92174,
+        "reranker_enabled": false,
+        "custom_config": {
+          "graph_store": {
+            "provider": "neo4j"
+          }
+        }
+      },
+      "env": {
+        "OPENAI_API_KEY": null,
+        "AZURE_API_KEY": null,
+        "AZURE_OPENAI_API_KEY": "azure_openai_api_key-Ka5tvAVufJZ3",
+        "HUGGINGFACE_API_KEY": null,
+        "HF_TOKEN": "hf_token-e1HODgJd4mI8",
+        "HF_API_KEY": null,
+        "COHERE_API_KEY": null,
+        "GEMINI_API_KEY": null,
+        "GOOGLE_API_KEY": "google_api_key-fDacnsOpPCo1",
+        "GOOGLE_APPLICATION_CREDENTIALS": "google_application_credentials-4DijmauC8WeM",
+        "AZURE_API_VERSION": "azure_api_version-zleOvdhAdRpw",
+        "OLLAMA_HOST": "ollama_host-zUhPmxjkz5FD",
+        "VERTEX_PROJECT": null,
+        "GOOGLE_PROJECT": "google_project-HrUIuPTikNfC",
+        "VERTEX_LOCATION": "vertex_location-qvibBd6IvGfs",
+        "ANTHROPIC_API_KEY": null,
+        "CONTINUUM_ALLOW_INSECURE": null,
+        "HOME": "/tmp/continuum-conformance-home"
+      },
+      "settings": {
+        "smart_gateway_url": null,
+        "smart_gateway_api_key": null
+      }
+    },
+    "expected": {
+      "error": "InsecureConfigurationError",
+      "message": "[INSECURE_CONFIG] Refusing to start: Milvus vector store is configured with a missing or weak credential. Set MILVUS_TOKEN to a strong, unique secret (e.g. `openssl rand -hex 32`). To override for local/testing only, set CONTINUUM_ALLOW_INSECURE=1. | Context: config_key=MILVUS_TOKEN"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.config-to-mem0-config.0006",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "provider": "mem0",
+        "enabled": false,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "localhost",
+        "qdrant_port": 40539,
+        "qdrant_api_key": "fake-key-0123456789abcdefABCDEF",
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "localhost",
+        "milvus_port": 63956,
+        "milvus_uri": null,
+        "milvus_token": "fake-key-0123456789abcdefABCDEF",
+        "milvus_collection": "orchestrator_memories",
+        "memory_llm_model": "gemini-2.0-flash",
+        "memory_llm_temperature": 0.7,
+        "embedder_provider": "voyage",
+        "embedder_model": "nomic-embed-text",
+        "embedding_dims": 1536,
+        "embedder_api_key": null,
+        "embedder_api_base": null,
+        "history_db_path": "~",
+        "memory_isolation": "conversation",
+        "search_limit": 19,
+        "max_query_chars": 26856,
+        "reranker_enabled": false,
+        "custom_config": {
+          "version": "v1.0",
+          "custom_prompt": "\rN\u5bd9\u0130"
+        }
+      },
+      "env": {
+        "OPENAI_API_KEY": "openai_api_key-MlYZ58QcJHAr",
+        "AZURE_API_KEY": null,
+        "AZURE_OPENAI_API_KEY": "azure_openai_api_key-RXyB3E4CZL0f",
+        "HUGGINGFACE_API_KEY": "huggingface_api_key-T6jR8vETSHZr",
+        "HF_TOKEN": "hf_token-nZuhqgmb6eOX",
+        "HF_API_KEY": "hf_api_key-9a7fFeQb0rGs",
+        "COHERE_API_KEY": null,
+        "GEMINI_API_KEY": "gemini_api_key-SKkMtlEAYq9W",
+        "GOOGLE_API_KEY": null,
+        "GOOGLE_APPLICATION_CREDENTIALS": null,
+        "AZURE_API_VERSION": null,
+        "OLLAMA_HOST": null,
+        "VERTEX_PROJECT": "vertex_project-MmBvRhatP460",
+        "GOOGLE_PROJECT": null,
+        "VERTEX_LOCATION": "vertex_location-nJVJ9UEAkgJ9",
+        "ANTHROPIC_API_KEY": "anthropic_api_key-Em7cfB2sznRL",
+        "CONTINUUM_ALLOW_INSECURE": null,
+        "HOME": "/tmp/continuum-conformance-home"
+      },
+      "settings": {
+        "smart_gateway_url": null,
+        "smart_gateway_api_key": null
+      }
+    },
+    "expected": {
+      "error": "MemoryConfigurationError",
+      "message": "[MEMORY_CONFIG_ERROR] Unsupported embedder provider: voyage. Supported: openai, azure_openai, huggingface, ollama, gemini, vertexai, cohere | Context: config_key=embedder_provider"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.config-to-mem0-config.0007",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "provider": "mem0",
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "qdrant",
+        "qdrant_port": 42777,
+        "qdrant_api_key": "fake-key-0123456789abcdefABCDEF",
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "milvus",
+        "milvus_port": 54862,
+        "milvus_uri": "http://localhost:19530",
+        "milvus_token": null,
+        "milvus_collection": "orchestrator_memories",
+        "memory_llm_model": "gpt-4.1",
+        "memory_llm_temperature": 0.0,
+        "embedder_provider": "hugging_face",
+        "embedder_model": "embed-english-v3.0",
+        "embedding_dims": 768,
+        "embedder_api_key": null,
+        "embedder_api_base": "https://gw.example/v1",
+        "history_db_path": "~/h.db",
+        "memory_isolation": "conversation",
+        "search_limit": 8,
+        "max_query_chars": null,
+        "reranker_enabled": false,
+        "custom_config": {}
+      },
+      "env": {
+        "OPENAI_API_KEY": "openai_api_key-f1yt1U0RcDpa",
+        "AZURE_API_KEY": null,
+        "AZURE_OPENAI_API_KEY": null,
+        "HUGGINGFACE_API_KEY": null,
+        "HF_TOKEN": "hf_token-A7UoygaohWCE",
+        "HF_API_KEY": null,
+        "COHERE_API_KEY": "cohere_api_key-BNfUh8s0H5yE",
+        "GEMINI_API_KEY": null,
+        "GOOGLE_API_KEY": null,
+        "GOOGLE_APPLICATION_CREDENTIALS": null,
+        "AZURE_API_VERSION": null,
+        "OLLAMA_HOST": null,
+        "VERTEX_PROJECT": null,
+        "GOOGLE_PROJECT": null,
+        "VERTEX_LOCATION": "vertex_location-vvpBsEoXcczm",
+        "ANTHROPIC_API_KEY": null,
+        "CONTINUUM_ALLOW_INSECURE": null,
+        "HOME": "/tmp/continuum-conformance-home"
+      },
+      "settings": {
+        "smart_gateway_url": null,
+        "smart_gateway_api_key": null
+      }
+    },
+    "expected": {
+      "version": "v1.1",
+      "llm": {
+        "provider": "openai",
+        "config": {
+          "model": "gpt-4.1",
+          "temperature": 0.0,
+          "api_key": "openai_api_key-f1yt1U0RcDpa"
+        }
+      },
+      "embedder": {
+        "provider": "huggingface",
+        "config": {
+          "model": "embed-english-v3.0",
+          "embedding_dims": 768,
+          "api_key": "hf_token-A7UoygaohWCE"
+        }
+      },
+      "vector_store": {
+        "provider": "milvus",
+        "config": {
+          "collection_name": "orchestrator_memories",
+          "embedding_model_dims": 768,
+          "url": "http://localhost:19530",
+          "token": ""
+        }
+      },
+      "history_db_path": "/tmp/continuum-conformance-home/h.db"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.config-to-mem0-config.0008",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "provider": "mem0",
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "qdrant",
+        "qdrant_port": 54424,
+        "qdrant_api_key": null,
+        "qdrant_collection": "mems",
+        "milvus_host": "milvus",
+        "milvus_port": 36710,
+        "milvus_uri": null,
+        "milvus_token": "fake-key-0123456789abcdefABCDEF",
+        "milvus_collection": "orchestrator_memories",
+        "memory_llm_model": "gpt-4o-mini",
+        "memory_llm_temperature": 0.1,
+        "embedder_provider": "ollama",
+        "embedder_model": "embed-english-v3.0",
+        "embedding_dims": 3072,
+        "embedder_api_key": null,
+        "embedder_api_base": "http://localhost:11434",
+        "history_db_path": "~",
+        "memory_isolation": "agent",
+        "search_limit": 1,
+        "max_query_chars": 8000,
+        "reranker_enabled": true,
+        "custom_config": {}
+      },
+      "env": {
+        "OPENAI_API_KEY": null,
+        "AZURE_API_KEY": "azure_api_key-Mfm0uzG9eHvW",
+        "AZURE_OPENAI_API_KEY": null,
+        "HUGGINGFACE_API_KEY": null,
+        "HF_TOKEN": null,
+        "HF_API_KEY": null,
+        "COHERE_API_KEY": null,
+        "GEMINI_API_KEY": null,
+        "GOOGLE_API_KEY": null,
+        "GOOGLE_APPLICATION_CREDENTIALS": "google_application_credentials-AZ97MFXXXwom",
+        "AZURE_API_VERSION": null,
+        "OLLAMA_HOST": null,
+        "VERTEX_PROJECT": null,
+        "GOOGLE_PROJECT": null,
+        "VERTEX_LOCATION": null,
+        "ANTHROPIC_API_KEY": "anthropic_api_key-pFDYhVfq0uqV",
+        "CONTINUUM_ALLOW_INSECURE": null,
+        "HOME": "/tmp/continuum-conformance-home"
+      },
+      "settings": {
+        "smart_gateway_url": null,
+        "smart_gateway_api_key": null
+      }
+    },
+    "expected": {
+      "version": "v1.1",
+      "llm": {
+        "provider": "openai",
+        "config": {
+          "model": "gpt-4o-mini",
+          "temperature": 0.1,
+          "api_key": ""
+        }
+      },
+      "embedder": {
+        "provider": "ollama",
+        "config": {
+          "model": "embed-english-v3.0",
+          "embedding_dims": 3072,
+          "ollama_base_url": "http://localhost:11434"
+        }
+      },
+      "vector_store": {
+        "provider": "milvus",
+        "config": {
+          "collection_name": "orchestrator_memories",
+          "embedding_model_dims": 3072,
+          "url": "http://milvus:36710",
+          "token": "fake-key-0123456789abcdefABCDEF"
+        }
+      },
+      "history_db_path": "/tmp/continuum-conformance-home",
+      "reranker": {
+        "provider": "cohere",
+        "config": {}
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.config-to-mem0-config.0009",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "provider": "mem0",
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "localhost",
+        "qdrant_port": 29237,
+        "qdrant_api_key": null,
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "milvus",
+        "milvus_port": 42128,
+        "milvus_uri": null,
+        "milvus_token": null,
+        "milvus_collection": "orchestrator_memories",
+        "memory_llm_model": "o3-mini",
+        "memory_llm_temperature": 0.7,
+        "embedder_provider": "OpenAI",
+        "embedder_model": "embed-english-v3.0",
+        "embedding_dims": 1536,
+        "embedder_api_key": "embed-UYi7dpW9U0Ne",
+        "embedder_api_base": "https://gw.example/v1",
+        "history_db_path": "~/.orchestrator/memory_history.db",
+        "memory_isolation": "agent",
+        "search_limit": 1,
+        "max_query_chars": 10719,
+        "reranker_enabled": true,
+        "custom_config": {
+          "version": "v1.0",
+          "custom_prompt": "?"
+        }
+      },
+      "env": {
+        "OPENAI_API_KEY": "openai_api_key-EmHJLM9dgOrT",
+        "AZURE_API_KEY": "azure_api_key-qxWDUh6wRF7E",
+        "AZURE_OPENAI_API_KEY": null,
+        "HUGGINGFACE_API_KEY": "huggingface_api_key-rq5Pp7PeqmFa",
+        "HF_TOKEN": "hf_token-kzVBEZkR0oDr",
+        "HF_API_KEY": "hf_api_key-CB1mfCOSGE1K",
+        "COHERE_API_KEY": "cohere_api_key-6CwLPvFRYbKD",
+        "GEMINI_API_KEY": null,
+        "GOOGLE_API_KEY": null,
+        "GOOGLE_APPLICATION_CREDENTIALS": "google_application_credentials-PA5GOdZNYs7x",
+        "AZURE_API_VERSION": null,
+        "OLLAMA_HOST": null,
+        "VERTEX_PROJECT": null,
+        "GOOGLE_PROJECT": null,
+        "VERTEX_LOCATION": null,
+        "ANTHROPIC_API_KEY": null,
+        "CONTINUUM_ALLOW_INSECURE": null,
+        "HOME": "/tmp/continuum-conformance-home"
+      },
+      "settings": {
+        "smart_gateway_url": null,
+        "smart_gateway_api_key": null
+      }
+    },
+    "expected": {
+      "version": "v1.0",
+      "llm": {
+        "provider": "openai",
+        "config": {
+          "model": "o3-mini",
+          "temperature": 0.7,
+          "api_key": "openai_api_key-EmHJLM9dgOrT"
+        }
+      },
+      "embedder": {
+        "provider": "openai",
+        "config": {
+          "model": "openai/embed-english-v3.0",
+          "embedding_dims": 1536,
+          "api_key": "embed-UYi7dpW9U0Ne",
+          "openai_base_url": "https://gw.example/v1"
+        }
+      },
+      "vector_store": {
+        "provider": "qdrant",
+        "config": {
+          "host": "localhost",
+          "port": 29237,
+          "collection_name": "orchestrator_memories",
+          "embedding_model_dims": 1536
+        }
+      },
+      "history_db_path": "/tmp/continuum-conformance-home/.orchestrator/memory_history.db",
+      "reranker": {
+        "provider": "cohere",
+        "config": {}
+      },
+      "custom_prompt": "?"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.config-to-mem0-config.0010",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "provider": "mem0",
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "127.0.0.1",
+        "qdrant_port": 12926,
+        "qdrant_api_key": "fake-key-0123456789abcdefABCDEF",
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "localhost",
+        "milvus_port": 10581,
+        "milvus_uri": null,
+        "milvus_token": "fake-key-0123456789abcdefABCDEF",
+        "milvus_collection": "mems",
+        "memory_llm_model": "claude-3-5-haiku",
+        "memory_llm_temperature": 0.25,
+        "embedder_provider": "vertex_ai",
+        "embedder_model": "models/text-embedding-004",
+        "embedding_dims": 3072,
+        "embedder_api_key": null,
+        "embedder_api_base": null,
+        "history_db_path": "~/h.db",
+        "memory_isolation": "agent",
+        "search_limit": 14,
+        "max_query_chars": 5042,
+        "reranker_enabled": true,
+        "custom_config": {
+          "version": "v1.0",
+          "custom_prompt": "$s"
+        }
+      },
+      "env": {
+        "OPENAI_API_KEY": "openai_api_key-b8aCNZ96NynI",
+        "AZURE_API_KEY": null,
+        "AZURE_OPENAI_API_KEY": null,
+        "HUGGINGFACE_API_KEY": null,
+        "HF_TOKEN": null,
+        "HF_API_KEY": "hf_api_key-vV3MPrmU87HN",
+        "COHERE_API_KEY": null,
+        "GEMINI_API_KEY": "gemini_api_key-FyXXORe6gslM",
+        "GOOGLE_API_KEY": null,
+        "GOOGLE_APPLICATION_CREDENTIALS": null,
+        "AZURE_API_VERSION": null,
+        "OLLAMA_HOST": "ollama_host-z1l7qbOdQsyM",
+        "VERTEX_PROJECT": "vertex_project-iYUKyVM7GXym",
+        "GOOGLE_PROJECT": "google_project-1X01fgW71yoF",
+        "VERTEX_LOCATION": "vertex_location-UZdDCO7A9gwD",
+        "ANTHROPIC_API_KEY": "anthropic_api_key-c2zFZByc5DeX",
+        "CONTINUUM_ALLOW_INSECURE": null,
+        "HOME": "/tmp/continuum-conformance-home"
+      },
+      "settings": {
+        "smart_gateway_url": null,
+        "smart_gateway_api_key": null
+      }
+    },
+    "expected": {
+      "version": "v1.0",
+      "llm": {
+        "provider": "anthropic",
+        "config": {
+          "model": "claude-3-5-haiku",
+          "temperature": 0.25,
+          "api_key": "anthropic_api_key-c2zFZByc5DeX"
+        }
+      },
+      "embedder": {
+        "provider": "vertexai",
+        "config": {
+          "model": "models/text-embedding-004",
+          "embedding_dims": 3072,
+          "project_id": "vertex_project-iYUKyVM7GXym",
+          "location": "vertex_location-UZdDCO7A9gwD"
+        }
+      },
+      "vector_store": {
+        "provider": "milvus",
+        "config": {
+          "collection_name": "mems",
+          "embedding_model_dims": 3072,
+          "url": "http://localhost:10581",
+          "token": "fake-key-0123456789abcdefABCDEF"
+        }
+      },
+      "history_db_path": "/tmp/continuum-conformance-home/h.db",
+      "reranker": {
+        "provider": "cohere",
+        "config": {}
+      },
+      "custom_prompt": "$s"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.config-to-mem0-config.0011",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "provider": "mem0",
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "qdrant.internal.example",
+        "qdrant_port": 59515,
+        "qdrant_api_key": null,
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "zilliz.example",
+        "milvus_port": 7111,
+        "milvus_uri": "http://localhost:19530",
+        "milvus_token": "fake-key-0123456789abcdefABCDEF",
+        "milvus_collection": "mems",
+        "memory_llm_model": "chatgpt-4o-latest",
+        "memory_llm_temperature": 0.7,
+        "embedder_provider": "OpenAI",
+        "embedder_model": "embed-english-v3.0",
+        "embedding_dims": 1536,
+        "embedder_api_key": "embed-PPdwXbILTFMF",
+        "embedder_api_base": null,
+        "history_db_path": "~/.orchestrator/memory_history.db",
+        "memory_isolation": "conversation",
+        "search_limit": 3,
+        "max_query_chars": 8000,
+        "reranker_enabled": false,
+        "custom_config": {}
+      },
+      "env": {
+        "OPENAI_API_KEY": null,
+        "AZURE_API_KEY": "azure_api_key-kwKukOH4pfuL",
+        "AZURE_OPENAI_API_KEY": null,
+        "HUGGINGFACE_API_KEY": "huggingface_api_key-ASHCbLPgjfkm",
+        "HF_TOKEN": "hf_token-53B5PXsWW1i3",
+        "HF_API_KEY": "hf_api_key-FEAgQPjor5vX",
+        "COHERE_API_KEY": "cohere_api_key-MYpUVBch6dtk",
+        "GEMINI_API_KEY": null,
+        "GOOGLE_API_KEY": "google_api_key-SNsXbttx6eGZ",
+        "GOOGLE_APPLICATION_CREDENTIALS": "google_application_credentials-wMV2MoiovIRm",
+        "AZURE_API_VERSION": null,
+        "OLLAMA_HOST": null,
+        "VERTEX_PROJECT": null,
+        "GOOGLE_PROJECT": null,
+        "VERTEX_LOCATION": null,
+        "ANTHROPIC_API_KEY": null,
+        "CONTINUUM_ALLOW_INSECURE": null,
+        "HOME": "/tmp/continuum-conformance-home"
+      },
+      "settings": {
+        "smart_gateway_url": null,
+        "smart_gateway_api_key": null
+      }
+    },
+    "expected": {
+      "version": "v1.1",
+      "llm": {
+        "provider": "openai",
+        "config": {
+          "model": "chatgpt-4o-latest",
+          "temperature": 0.7,
+          "api_key": ""
+        }
+      },
+      "embedder": {
+        "provider": "openai",
+        "config": {
+          "model": "embed-english-v3.0",
+          "embedding_dims": 1536,
+          "api_key": "embed-PPdwXbILTFMF"
+        }
+      },
+      "vector_store": {
+        "provider": "milvus",
+        "config": {
+          "collection_name": "mems",
+          "embedding_model_dims": 1536,
+          "url": "http://localhost:19530",
+          "token": "fake-key-0123456789abcdefABCDEF"
+        }
+      },
+      "history_db_path": "/tmp/continuum-conformance-home/.orchestrator/memory_history.db"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.config-to-mem0-config.0012",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "provider": "mem0",
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "qdrant.internal.example",
+        "qdrant_port": 3819,
+        "qdrant_api_key": null,
+        "qdrant_collection": "mems",
+        "milvus_host": "zilliz.example",
+        "milvus_port": 2945,
+        "milvus_uri": "https://in03-x.zilliz.example",
+        "milvus_token": "fake-key-0123456789abcdefABCDEF",
+        "milvus_collection": "orchestrator_memories",
+        "memory_llm_model": "openai/gpt-4o",
+        "memory_llm_temperature": 0.7,
+        "embedder_provider": "vertexai",
+        "embedder_model": "embed-english-v3.0",
+        "embedding_dims": 1536,
+        "embedder_api_key": null,
+        "embedder_api_base": "https://gw.example/v1",
+        "history_db_path": "~",
+        "memory_isolation": "agent",
+        "search_limit": 17,
+        "max_query_chars": null,
+        "reranker_enabled": false,
+        "custom_config": {}
+      },
+      "env": {
+        "OPENAI_API_KEY": "openai_api_key-yyK4asUKil2U",
+        "AZURE_API_KEY": "azure_api_key-F1S1Bex71euN",
+        "AZURE_OPENAI_API_KEY": null,
+        "HUGGINGFACE_API_KEY": null,
+        "HF_TOKEN": null,
+        "HF_API_KEY": null,
+        "COHERE_API_KEY": null,
+        "GEMINI_API_KEY": null,
+        "GOOGLE_API_KEY": null,
+        "GOOGLE_APPLICATION_CREDENTIALS": null,
+        "AZURE_API_VERSION": "azure_api_version-z47vdbrfIFbK",
+        "OLLAMA_HOST": "ollama_host-ZoVJA8VJkDxn",
+        "VERTEX_PROJECT": null,
+        "GOOGLE_PROJECT": null,
+        "VERTEX_LOCATION": null,
+        "ANTHROPIC_API_KEY": null,
+        "CONTINUUM_ALLOW_INSECURE": null,
+        "HOME": "/tmp/continuum-conformance-home"
+      },
+      "settings": {
+        "smart_gateway_url": null,
+        "smart_gateway_api_key": null
+      }
+    },
+    "expected": {
+      "error": "InsecureConfigurationError",
+      "message": "[INSECURE_CONFIG] Refusing to start: Qdrant vector store is configured with a missing or weak credential. Set QDRANT_API_KEY to a strong, unique secret (e.g. `openssl rand -hex 32`). To override for local/testing only, set CONTINUUM_ALLOW_INSECURE=1. | Context: config_key=QDRANT_API_KEY"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.config-to-mem0-config.0013",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "provider": "mem0",
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "127.0.0.1",
+        "qdrant_port": 27366,
+        "qdrant_api_key": "fake-key-0123456789abcdefABCDEF",
+        "qdrant_collection": "mems",
+        "milvus_host": "localhost",
+        "milvus_port": 27003,
+        "milvus_uri": "http://localhost:19530",
+        "milvus_token": null,
+        "milvus_collection": "mems",
+        "memory_llm_model": "mistral/large",
+        "memory_llm_temperature": 0.25,
+        "embedder_provider": "azure",
+        "embedder_model": "models/text-embedding-004",
+        "embedding_dims": 768,
+        "embedder_api_key": "embed-AwIi8z6iVjtM",
+        "embedder_api_base": "https://gw.example/v1",
+        "history_db_path": "~/.orchestrator/memory_history.db",
+        "memory_isolation": "shared",
+        "search_limit": 15,
+        "max_query_chars": 44938,
+        "reranker_enabled": false,
+        "custom_config": {}
+      },
+      "env": {
+        "OPENAI_API_KEY": "openai_api_key-hLZu2bB3yPUf",
+        "AZURE_API_KEY": null,
+        "AZURE_OPENAI_API_KEY": null,
+        "HUGGINGFACE_API_KEY": null,
+        "HF_TOKEN": "hf_token-2dfrgyexS8B2",
+        "HF_API_KEY": null,
+        "COHERE_API_KEY": "cohere_api_key-kRCKm8pAF9xU",
+        "GEMINI_API_KEY": null,
+        "GOOGLE_API_KEY": null,
+        "GOOGLE_APPLICATION_CREDENTIALS": null,
+        "AZURE_API_VERSION": null,
+        "OLLAMA_HOST": "ollama_host-aYrhwp4bUHaI",
+        "VERTEX_PROJECT": "vertex_project-9y73Q9TuCxnx",
+        "GOOGLE_PROJECT": null,
+        "VERTEX_LOCATION": "vertex_location-mJi8M9XXvy0u",
+        "ANTHROPIC_API_KEY": null,
+        "CONTINUUM_ALLOW_INSECURE": null,
+        "HOME": "/tmp/continuum-conformance-home"
+      },
+      "settings": {
+        "smart_gateway_url": null,
+        "smart_gateway_api_key": "gw-RAExfSfeJwGR"
+      }
+    },
+    "expected": {
+      "version": "v1.1",
+      "llm": {
+        "provider": "openai",
+        "config": {
+          "model": "mistral/large",
+          "temperature": 0.25,
+          "api_key": "openai_api_key-hLZu2bB3yPUf"
+        }
+      },
+      "embedder": {
+        "provider": "azure_openai",
+        "config": {
+          "model": "models/text-embedding-004",
+          "embedding_dims": 768,
+          "api_key": "embed-AwIi8z6iVjtM",
+          "azure_kwargs": {
+            "azure_endpoint": "https://gw.example/v1",
+            "api_version": "2024-02-15-preview"
+          }
+        }
+      },
+      "vector_store": {
+        "provider": "milvus",
+        "config": {
+          "collection_name": "mems",
+          "embedding_model_dims": 768,
+          "url": "http://localhost:19530",
+          "token": ""
+        }
+      },
+      "history_db_path": "/tmp/continuum-conformance-home/.orchestrator/memory_history.db"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.config-to-mem0-config.0014",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "provider": "mem0",
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "127.0.0.1",
+        "qdrant_port": 15479,
+        "qdrant_api_key": "fake-key-0123456789abcdefABCDEF",
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "localhost",
+        "milvus_port": 38767,
+        "milvus_uri": null,
+        "milvus_token": null,
+        "milvus_collection": "orchestrator_memories",
+        "memory_llm_model": "mistral/large",
+        "memory_llm_temperature": 1.0,
+        "embedder_provider": "vertex_ai",
+        "embedder_model": "openai/text-embedding-3-large",
+        "embedding_dims": 384,
+        "embedder_api_key": null,
+        "embedder_api_base": null,
+        "history_db_path": "/tmp/continuum-conformance-home/abs/3/h.db",
+        "memory_isolation": "conversation",
+        "search_limit": 12,
+        "max_query_chars": null,
+        "reranker_enabled": false,
+        "custom_config": {}
+      },
+      "env": {
+        "OPENAI_API_KEY": null,
+        "AZURE_API_KEY": "azure_api_key-cp8KwASdNLhX",
+        "AZURE_OPENAI_API_KEY": "azure_openai_api_key-MjTX15VUERYz",
+        "HUGGINGFACE_API_KEY": null,
+        "HF_TOKEN": null,
+        "HF_API_KEY": null,
+        "COHERE_API_KEY": "cohere_api_key-GVhCiH8Jp7WB",
+        "GEMINI_API_KEY": "gemini_api_key-LgTTaJqJS7ic",
+        "GOOGLE_API_KEY": null,
+        "GOOGLE_APPLICATION_CREDENTIALS": "google_application_credentials-UzWsRbqVWmTQ",
+        "AZURE_API_VERSION": null,
+        "OLLAMA_HOST": null,
+        "VERTEX_PROJECT": null,
+        "GOOGLE_PROJECT": null,
+        "VERTEX_LOCATION": "vertex_location-DKdxyVDE0IRg",
+        "ANTHROPIC_API_KEY": "anthropic_api_key-xK41dxZ4XY6v",
+        "CONTINUUM_ALLOW_INSECURE": null,
+        "HOME": "/tmp/continuum-conformance-home"
+      },
+      "settings": {
+        "smart_gateway_url": null,
+        "smart_gateway_api_key": "gw-K0PefhjS0UW7"
+      }
+    },
+    "expected": {
+      "version": "v1.1",
+      "llm": {
+        "provider": "openai",
+        "config": {
+          "model": "mistral/large",
+          "temperature": 1.0,
+          "api_key": ""
+        }
+      },
+      "embedder": {
+        "provider": "vertexai",
+        "config": {
+          "model": "openai/text-embedding-3-large",
+          "embedding_dims": 384,
+          "vertex_credentials_json": "google_application_credentials-UzWsRbqVWmTQ",
+          "location": "vertex_location-DKdxyVDE0IRg"
+        }
+      },
+      "vector_store": {
+        "provider": "milvus",
+        "config": {
+          "collection_name": "orchestrator_memories",
+          "embedding_model_dims": 384,
+          "url": "http://localhost:38767",
+          "token": ""
+        }
+      },
+      "history_db_path": "/tmp/continuum-conformance-home/abs/3/h.db"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.config-to-mem0-config.0015",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "provider": "mem0",
+        "enabled": false,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "qdrant",
+        "qdrant_port": 57301,
+        "qdrant_api_key": null,
+        "qdrant_collection": "mems",
+        "milvus_host": "milvus",
+        "milvus_port": 24551,
+        "milvus_uri": null,
+        "milvus_token": "fake-key-0123456789abcdefABCDEF",
+        "milvus_collection": "orchestrator_memories",
+        "memory_llm_model": "llama3",
+        "memory_llm_temperature": 1.0,
+        "embedder_provider": "vertexai",
+        "embedder_model": "openai/text-embedding-3-large",
+        "embedding_dims": 384,
+        "embedder_api_key": "embed-oSJ2qFMCBMU2",
+        "embedder_api_base": null,
+        "history_db_path": "/tmp/continuum-conformance-home/abs/1/h.db",
+        "memory_isolation": "conversation",
+        "search_limit": 12,
+        "max_query_chars": 8000,
+        "reranker_enabled": false,
+        "custom_config": {}
+      },
+      "env": {
+        "OPENAI_API_KEY": null,
+        "AZURE_API_KEY": "azure_api_key-kswhAWRPCjrC",
+        "AZURE_OPENAI_API_KEY": "azure_openai_api_key-WuEZdoW10iYZ",
+        "HUGGINGFACE_API_KEY": null,
+        "HF_TOKEN": null,
+        "HF_API_KEY": null,
+        "COHERE_API_KEY": null,
+        "GEMINI_API_KEY": "gemini_api_key-tB0olkSqY1nY",
+        "GOOGLE_API_KEY": null,
+        "GOOGLE_APPLICATION_CREDENTIALS": "google_application_credentials-B9MzbFW7iLUv",
+        "AZURE_API_VERSION": null,
+        "OLLAMA_HOST": null,
+        "VERTEX_PROJECT": null,
+        "GOOGLE_PROJECT": null,
+        "VERTEX_LOCATION": "vertex_location-800QSikzwl6P",
+        "ANTHROPIC_API_KEY": null,
+        "CONTINUUM_ALLOW_INSECURE": null,
+        "HOME": "/tmp/continuum-conformance-home"
+      },
+      "settings": {
+        "smart_gateway_url": null,
+        "smart_gateway_api_key": null
+      }
+    },
+    "expected": {
+      "version": "v1.1",
+      "llm": {
+        "provider": "openai",
+        "config": {
+          "model": "llama3",
+          "temperature": 1.0,
+          "api_key": ""
+        }
+      },
+      "embedder": {
+        "provider": "vertexai",
+        "config": {
+          "model": "openai/text-embedding-3-large",
+          "embedding_dims": 384,
+          "vertex_credentials_json": "google_application_credentials-B9MzbFW7iLUv",
+          "location": "vertex_location-800QSikzwl6P"
+        }
+      },
+      "vector_store": {
+        "provider": "qdrant",
+        "config": {
+          "host": "qdrant",
+          "port": 57301,
+          "collection_name": "mems",
+          "embedding_model_dims": 384
+        }
+      },
+      "history_db_path": "/tmp/continuum-conformance-home/abs/1/h.db"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.config-to-mem0-config.0016",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "provider": "mem0",
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "localhost",
+        "qdrant_port": 21432,
+        "qdrant_api_key": null,
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "localhost",
+        "milvus_port": 58285,
+        "milvus_uri": null,
+        "milvus_token": "fake-key-0123456789abcdefABCDEF",
+        "milvus_collection": "mems",
+        "memory_llm_model": "chatgpt-4o-latest",
+        "memory_llm_temperature": 0.7,
+        "embedder_provider": "cohere",
+        "embedder_model": "models/text-embedding-004",
+        "embedding_dims": 1536,
+        "embedder_api_key": null,
+        "embedder_api_base": "http://localhost:11434",
+        "history_db_path": "~",
+        "memory_isolation": "user",
+        "search_limit": 11,
+        "max_query_chars": null,
+        "reranker_enabled": false,
+        "custom_config": {
+          "graph_store": {
+            "provider": "neo4j"
+          }
+        }
+      },
+      "env": {
+        "OPENAI_API_KEY": null,
+        "AZURE_API_KEY": null,
+        "AZURE_OPENAI_API_KEY": null,
+        "HUGGINGFACE_API_KEY": null,
+        "HF_TOKEN": null,
+        "HF_API_KEY": null,
+        "COHERE_API_KEY": "cohere_api_key-cSK8kdfM2dJH",
+        "GEMINI_API_KEY": null,
+        "GOOGLE_API_KEY": null,
+        "GOOGLE_APPLICATION_CREDENTIALS": null,
+        "AZURE_API_VERSION": "azure_api_version-H20OCoZ4MVoj",
+        "OLLAMA_HOST": "ollama_host-dkjDoPqKv6Pj",
+        "VERTEX_PROJECT": null,
+        "GOOGLE_PROJECT": null,
+        "VERTEX_LOCATION": null,
+        "ANTHROPIC_API_KEY": "anthropic_api_key-L9SDCi4y01Vu",
+        "CONTINUUM_ALLOW_INSECURE": null,
+        "HOME": "/tmp/continuum-conformance-home"
+      },
+      "settings": {
+        "smart_gateway_url": null,
+        "smart_gateway_api_key": "gw-3SfgrvUELk81"
+      }
+    },
+    "expected": {
+      "version": "v1.1",
+      "llm": {
+        "provider": "openai",
+        "config": {
+          "model": "chatgpt-4o-latest",
+          "temperature": 0.7,
+          "api_key": ""
+        }
+      },
+      "embedder": {
+        "provider": "cohere",
+        "config": {
+          "model": "models/text-embedding-004",
+          "embedding_dims": 1536,
+          "api_key": "gw-3SfgrvUELk81"
+        }
+      },
+      "vector_store": {
+        "provider": "qdrant",
+        "config": {
+          "host": "localhost",
+          "port": 21432,
+          "collection_name": "orchestrator_memories",
+          "embedding_model_dims": 1536
+        }
+      },
+      "history_db_path": "/tmp/continuum-conformance-home",
+      "graph_store": {
+        "provider": "neo4j"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.config-to-mem0-config.0017",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "provider": "mem0",
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "127.0.0.1",
+        "qdrant_port": 27849,
+        "qdrant_api_key": null,
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "milvus",
+        "milvus_port": 17197,
+        "milvus_uri": null,
+        "milvus_token": null,
+        "milvus_collection": "orchestrator_memories",
+        "memory_llm_model": "gpt-4.1",
+        "memory_llm_temperature": 1.0,
+        "embedder_provider": "hf",
+        "embedder_model": "models/text-embedding-004",
+        "embedding_dims": 3072,
+        "embedder_api_key": "embed-dX8OaHlv4V0K",
+        "embedder_api_base": null,
+        "history_db_path": "~/.orchestrator/memory_history.db",
+        "memory_isolation": "agent",
+        "search_limit": 17,
+        "max_query_chars": null,
+        "reranker_enabled": false,
+        "custom_config": {
+          "version": "v1.0",
+          "custom_prompt": "\r=q\u200a"
+        }
+      },
+      "env": {
+        "OPENAI_API_KEY": null,
+        "AZURE_API_KEY": "azure_api_key-IJcdo1zssKI5",
+        "AZURE_OPENAI_API_KEY": null,
+        "HUGGINGFACE_API_KEY": null,
+        "HF_TOKEN": null,
+        "HF_API_KEY": null,
+        "COHERE_API_KEY": "cohere_api_key-6bbOOwJ53XiK",
+        "GEMINI_API_KEY": null,
+        "GOOGLE_API_KEY": null,
+        "GOOGLE_APPLICATION_CREDENTIALS": null,
+        "AZURE_API_VERSION": null,
+        "OLLAMA_HOST": "ollama_host-9oA9q0twm205",
+        "VERTEX_PROJECT": null,
+        "GOOGLE_PROJECT": "google_project-hrYMfoPfebkq",
+        "VERTEX_LOCATION": "vertex_location-8kt4X8PIs8mZ",
+        "ANTHROPIC_API_KEY": null,
+        "CONTINUUM_ALLOW_INSECURE": null,
+        "HOME": "/tmp/continuum-conformance-home"
+      },
+      "settings": {
+        "smart_gateway_url": null,
+        "smart_gateway_api_key": null
+      }
+    },
+    "expected": {
+      "version": "v1.0",
+      "llm": {
+        "provider": "openai",
+        "config": {
+          "model": "gpt-4.1",
+          "temperature": 1.0,
+          "api_key": ""
+        }
+      },
+      "embedder": {
+        "provider": "huggingface",
+        "config": {
+          "model": "models/text-embedding-004",
+          "embedding_dims": 3072,
+          "api_key": "embed-dX8OaHlv4V0K"
+        }
+      },
+      "vector_store": {
+        "provider": "milvus",
+        "config": {
+          "collection_name": "orchestrator_memories",
+          "embedding_model_dims": 3072,
+          "url": "http://milvus:17197",
+          "token": ""
+        }
+      },
+      "history_db_path": "/tmp/continuum-conformance-home/.orchestrator/memory_history.db",
+      "custom_prompt": "\r=q\u200a"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.config-to-mem0-config.0018",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "provider": "mem0",
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "qdrant",
+        "qdrant_port": 32498,
+        "qdrant_api_key": null,
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "milvus",
+        "milvus_port": 47752,
+        "milvus_uri": "http://localhost:19530",
+        "milvus_token": "fake-key-0123456789abcdefABCDEF",
+        "milvus_collection": "orchestrator_memories",
+        "memory_llm_model": "chatgpt-4o-latest",
+        "memory_llm_temperature": 0.25,
+        "embedder_provider": "hugging_face",
+        "embedder_model": "nomic-embed-text",
+        "embedding_dims": 768,
+        "embedder_api_key": null,
+        "embedder_api_base": "https://gw.example/v1",
+        "history_db_path": "~/.orchestrator/memory_history.db",
+        "memory_isolation": "conversation",
+        "search_limit": 20,
+        "max_query_chars": 66888,
+        "reranker_enabled": false,
+        "custom_config": {}
+      },
+      "env": {
+        "OPENAI_API_KEY": null,
+        "AZURE_API_KEY": null,
+        "AZURE_OPENAI_API_KEY": null,
+        "HUGGINGFACE_API_KEY": "huggingface_api_key-eyfvu3w4qfwh",
+        "HF_TOKEN": null,
+        "HF_API_KEY": "hf_api_key-XMD2qRx2o31d",
+        "COHERE_API_KEY": "cohere_api_key-lqjp9wwbgyI0",
+        "GEMINI_API_KEY": null,
+        "GOOGLE_API_KEY": "google_api_key-bQObZ4c4GCl7",
+        "GOOGLE_APPLICATION_CREDENTIALS": null,
+        "AZURE_API_VERSION": null,
+        "OLLAMA_HOST": null,
+        "VERTEX_PROJECT": null,
+        "GOOGLE_PROJECT": null,
+        "VERTEX_LOCATION": "vertex_location-eoMeBD8sM2lV",
+        "ANTHROPIC_API_KEY": "anthropic_api_key-d9nAKIU2zZBN",
+        "CONTINUUM_ALLOW_INSECURE": null,
+        "HOME": "/tmp/continuum-conformance-home"
+      },
+      "settings": {
+        "smart_gateway_url": "https://gateway.example/v1",
+        "smart_gateway_api_key": "gw-JAItQoZYsNKH"
+      }
+    },
+    "expected": {
+      "version": "v1.1",
+      "llm": {
+        "provider": "openai",
+        "config": {
+          "model": "openai/chatgpt-4o-latest",
+          "temperature": 0.25,
+          "api_key": "gw-JAItQoZYsNKH",
+          "openai_base_url": "https://gateway.example/v1"
+        }
+      },
+      "embedder": {
+        "provider": "huggingface",
+        "config": {
+          "model": "nomic-embed-text",
+          "embedding_dims": 768,
+          "api_key": "gw-JAItQoZYsNKH"
+        }
+      },
+      "vector_store": {
+        "provider": "milvus",
+        "config": {
+          "collection_name": "orchestrator_memories",
+          "embedding_model_dims": 768,
+          "url": "http://localhost:19530",
+          "token": "fake-key-0123456789abcdefABCDEF"
+        }
+      },
+      "history_db_path": "/tmp/continuum-conformance-home/.orchestrator/memory_history.db"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.config-to-mem0-config.0019",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "provider": "mem0",
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "qdrant",
+        "qdrant_port": 35435,
+        "qdrant_api_key": "fake-key-0123456789abcdefABCDEF",
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "milvus",
+        "milvus_port": 19600,
+        "milvus_uri": "https://in03-x.zilliz.example",
+        "milvus_token": "fake-key-0123456789abcdefABCDEF",
+        "milvus_collection": "orchestrator_memories",
+        "memory_llm_model": "openai/gpt-4o",
+        "memory_llm_temperature": 0.7,
+        "embedder_provider": "OpenAI",
+        "embedder_model": "openai/text-embedding-3-large",
+        "embedding_dims": 3072,
+        "embedder_api_key": "embed-CFsZfjI0RlOO",
+        "embedder_api_base": null,
+        "history_db_path": "~/h.db",
+        "memory_isolation": "user",
+        "search_limit": 4,
+        "max_query_chars": null,
+        "reranker_enabled": true,
+        "custom_config": {}
+      },
+      "env": {
+        "OPENAI_API_KEY": "openai_api_key-4XbZgUWNYxoG",
+        "AZURE_API_KEY": null,
+        "AZURE_OPENAI_API_KEY": null,
+        "HUGGINGFACE_API_KEY": "huggingface_api_key-sUtPXzb7U9Vv",
+        "HF_TOKEN": null,
+        "HF_API_KEY": null,
+        "COHERE_API_KEY": null,
+        "GEMINI_API_KEY": null,
+        "GOOGLE_API_KEY": "google_api_key-PPJToZJqwq03",
+        "GOOGLE_APPLICATION_CREDENTIALS": null,
+        "AZURE_API_VERSION": null,
+        "OLLAMA_HOST": null,
+        "VERTEX_PROJECT": null,
+        "GOOGLE_PROJECT": "google_project-eayON8HnYGoT",
+        "VERTEX_LOCATION": "vertex_location-JHElv6iETdly",
+        "ANTHROPIC_API_KEY": "anthropic_api_key-Kaf8sB3u78WF",
+        "CONTINUUM_ALLOW_INSECURE": null,
+        "HOME": "/tmp/continuum-conformance-home"
+      },
+      "settings": {
+        "smart_gateway_url": "https://gateway.example/v1",
+        "smart_gateway_api_key": "gw-VS3xGOd3P5WX"
+      }
+    },
+    "expected": {
+      "version": "v1.1",
+      "llm": {
+        "provider": "openai",
+        "config": {
+          "model": "openai/gpt-4o",
+          "temperature": 0.7,
+          "api_key": "gw-VS3xGOd3P5WX",
+          "openai_base_url": "https://gateway.example/v1"
+        }
+      },
+      "embedder": {
+        "provider": "openai",
+        "config": {
+          "model": "text-embedding-3-large",
+          "embedding_dims": 3072,
+          "api_key": "embed-CFsZfjI0RlOO"
+        }
+      },
+      "vector_store": {
+        "provider": "milvus",
+        "config": {
+          "collection_name": "orchestrator_memories",
+          "embedding_model_dims": 3072,
+          "url": "https://in03-x.zilliz.example",
+          "token": "fake-key-0123456789abcdefABCDEF"
+        }
+      },
+      "history_db_path": "/tmp/continuum-conformance-home/h.db",
+      "reranker": {
+        "provider": "cohere",
+        "config": {}
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.config-to-mem0-config.0020",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "provider": "mem0",
+        "enabled": false,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "localhost",
+        "qdrant_port": 56050,
+        "qdrant_api_key": null,
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "localhost",
+        "milvus_port": 35409,
+        "milvus_uri": null,
+        "milvus_token": "fake-key-0123456789abcdefABCDEF",
+        "milvus_collection": "orchestrator_memories",
+        "memory_llm_model": "openai/gpt-4o",
+        "memory_llm_temperature": 0.7,
+        "embedder_provider": "hugging_face",
+        "embedder_model": "models/text-embedding-004",
+        "embedding_dims": 1536,
+        "embedder_api_key": null,
+        "embedder_api_base": null,
+        "history_db_path": "~/.orchestrator/memory_history.db",
+        "memory_isolation": "shared",
+        "search_limit": 9,
+        "max_query_chars": 83337,
+        "reranker_enabled": false,
+        "custom_config": {
+          "graph_store": {
+            "provider": "neo4j"
+          }
+        }
+      },
+      "env": {
+        "OPENAI_API_KEY": "openai_api_key-MRy0qJpMBr40",
+        "AZURE_API_KEY": null,
+        "AZURE_OPENAI_API_KEY": null,
+        "HUGGINGFACE_API_KEY": "huggingface_api_key-Gcfk4UOcs3j8",
+        "HF_TOKEN": "hf_token-gix1dlqS1b2z",
+        "HF_API_KEY": null,
+        "COHERE_API_KEY": null,
+        "GEMINI_API_KEY": "gemini_api_key-xLfYMIPeCeYW",
+        "GOOGLE_API_KEY": "google_api_key-hSXpwquEWTIg",
+        "GOOGLE_APPLICATION_CREDENTIALS": null,
+        "AZURE_API_VERSION": null,
+        "OLLAMA_HOST": null,
+        "VERTEX_PROJECT": "vertex_project-Xps9uARlXF1n",
+        "GOOGLE_PROJECT": null,
+        "VERTEX_LOCATION": "vertex_location-FXlPADyAIyIU",
+        "ANTHROPIC_API_KEY": "anthropic_api_key-VYEqCSOmygwL",
+        "CONTINUUM_ALLOW_INSECURE": null,
+        "HOME": "/tmp/continuum-conformance-home"
+      },
+      "settings": {
+        "smart_gateway_url": "https://gateway.example/v1",
+        "smart_gateway_api_key": "gw-mdQ8yXmj7d6r"
+      }
+    },
+    "expected": {
+      "version": "v1.1",
+      "llm": {
+        "provider": "openai",
+        "config": {
+          "model": "openai/gpt-4o",
+          "temperature": 0.7,
+          "api_key": "gw-mdQ8yXmj7d6r",
+          "openai_base_url": "https://gateway.example/v1"
+        }
+      },
+      "embedder": {
+        "provider": "huggingface",
+        "config": {
+          "model": "models/text-embedding-004",
+          "embedding_dims": 1536,
+          "api_key": "huggingface_api_key-Gcfk4UOcs3j8"
+        }
+      },
+      "vector_store": {
+        "provider": "milvus",
+        "config": {
+          "collection_name": "orchestrator_memories",
+          "embedding_model_dims": 1536,
+          "url": "http://localhost:35409",
+          "token": "fake-key-0123456789abcdefABCDEF"
+        }
+      },
+      "history_db_path": "/tmp/continuum-conformance-home/.orchestrator/memory_history.db",
+      "graph_store": {
+        "provider": "neo4j"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.config-to-mem0-config.0021",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "provider": "mem0",
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "qdrant",
+        "qdrant_port": 137,
+        "qdrant_api_key": "fake-key-0123456789abcdefABCDEF",
+        "qdrant_collection": "mems",
+        "milvus_host": "localhost",
+        "milvus_port": 10256,
+        "milvus_uri": "https://in03-x.zilliz.example",
+        "milvus_token": null,
+        "milvus_collection": "orchestrator_memories",
+        "memory_llm_model": "gpt-4.1",
+        "memory_llm_temperature": 0.0,
+        "embedder_provider": "azure",
+        "embedder_model": "embed-english-v3.0",
+        "embedding_dims": 3072,
+        "embedder_api_key": null,
+        "embedder_api_base": null,
+        "history_db_path": "/tmp/continuum-conformance-home/abs/8/h.db",
+        "memory_isolation": "shared",
+        "search_limit": 12,
+        "max_query_chars": 8000,
+        "reranker_enabled": true,
+        "custom_config": {}
+      },
+      "env": {
+        "OPENAI_API_KEY": null,
+        "AZURE_API_KEY": null,
+        "AZURE_OPENAI_API_KEY": null,
+        "HUGGINGFACE_API_KEY": "huggingface_api_key-tUwk3DGlfPST",
+        "HF_TOKEN": null,
+        "HF_API_KEY": "hf_api_key-SyaEXgGguZOw",
+        "COHERE_API_KEY": "cohere_api_key-HlsszZJbLbi2",
+        "GEMINI_API_KEY": null,
+        "GOOGLE_API_KEY": "google_api_key-reS1cqSSCpfg",
+        "GOOGLE_APPLICATION_CREDENTIALS": null,
+        "AZURE_API_VERSION": null,
+        "OLLAMA_HOST": null,
+        "VERTEX_PROJECT": "vertex_project-FTM71Q8HVGgx",
+        "GOOGLE_PROJECT": null,
+        "VERTEX_LOCATION": null,
+        "ANTHROPIC_API_KEY": null,
+        "CONTINUUM_ALLOW_INSECURE": null,
+        "HOME": "/tmp/continuum-conformance-home"
+      },
+      "settings": {
+        "smart_gateway_url": null,
+        "smart_gateway_api_key": null
+      }
+    },
+    "expected": {
+      "version": "v1.1",
+      "llm": {
+        "provider": "openai",
+        "config": {
+          "model": "gpt-4.1",
+          "temperature": 0.0,
+          "api_key": ""
+        }
+      },
+      "embedder": {
+        "provider": "azure_openai",
+        "config": {
+          "model": "embed-english-v3.0",
+          "embedding_dims": 3072,
+          "azure_kwargs": {
+            "api_version": "2024-02-15-preview"
+          }
+        }
+      },
+      "vector_store": {
+        "provider": "qdrant",
+        "config": {
+          "host": "qdrant",
+          "port": 137,
+          "collection_name": "mems",
+          "embedding_model_dims": 3072,
+          "api_key": "fake-key-0123456789abcdefABCDEF"
+        }
+      },
+      "history_db_path": "/tmp/continuum-conformance-home/abs/8/h.db",
+      "reranker": {
+        "provider": "cohere",
+        "config": {}
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.config-to-mem0-config.0022",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "provider": "mem0",
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "localhost",
+        "qdrant_port": 16038,
+        "qdrant_api_key": null,
+        "qdrant_collection": "mems",
+        "milvus_host": "localhost",
+        "milvus_port": 4522,
+        "milvus_uri": null,
+        "milvus_token": null,
+        "milvus_collection": "mems",
+        "memory_llm_model": "openai/gpt-4o",
+        "memory_llm_temperature": 0.25,
+        "embedder_provider": "voyage",
+        "embedder_model": "embed-english-v3.0",
+        "embedding_dims": 384,
+        "embedder_api_key": null,
+        "embedder_api_base": null,
+        "history_db_path": "~/h.db",
+        "memory_isolation": "shared",
+        "search_limit": 3,
+        "max_query_chars": null,
+        "reranker_enabled": false,
+        "custom_config": {
+          "version": "v1.0",
+          "custom_prompt": "w"
+        }
+      },
+      "env": {
+        "OPENAI_API_KEY": "openai_api_key-v4B18tAaBMKM",
+        "AZURE_API_KEY": null,
+        "AZURE_OPENAI_API_KEY": null,
+        "HUGGINGFACE_API_KEY": null,
+        "HF_TOKEN": null,
+        "HF_API_KEY": "hf_api_key-i3oyWGpiz62t",
+        "COHERE_API_KEY": null,
+        "GEMINI_API_KEY": "gemini_api_key-u6aAO8oniFmI",
+        "GOOGLE_API_KEY": "google_api_key-Tli8VQkduQFE",
+        "GOOGLE_APPLICATION_CREDENTIALS": null,
+        "AZURE_API_VERSION": null,
+        "OLLAMA_HOST": "ollama_host-Llh6yMKAKCJW",
+        "VERTEX_PROJECT": null,
+        "GOOGLE_PROJECT": "google_project-E1MwUaiVgZca",
+        "VERTEX_LOCATION": "vertex_location-eGu74B5bBeOL",
+        "ANTHROPIC_API_KEY": "anthropic_api_key-57Byfr5PI7K9",
+        "CONTINUUM_ALLOW_INSECURE": null,
+        "HOME": "/tmp/continuum-conformance-home"
+      },
+      "settings": {
+        "smart_gateway_url": "https://gateway.example/v1",
+        "smart_gateway_api_key": "gw-tgimq6abm6UZ"
+      }
+    },
+    "expected": {
+      "error": "MemoryConfigurationError",
+      "message": "[MEMORY_CONFIG_ERROR] Unsupported embedder provider: voyage. Supported: openai, azure_openai, huggingface, ollama, gemini, vertexai, cohere | Context: config_key=embedder_provider"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.config-to-mem0-config.0023",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "provider": "mem0",
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "localhost",
+        "qdrant_port": 34090,
+        "qdrant_api_key": null,
+        "qdrant_collection": "mems",
+        "milvus_host": "milvus",
+        "milvus_port": 20119,
+        "milvus_uri": null,
+        "milvus_token": "fake-key-0123456789abcdefABCDEF",
+        "milvus_collection": "mems",
+        "memory_llm_model": "openai/gpt-4o",
+        "memory_llm_temperature": 0.1,
+        "embedder_provider": "openai",
+        "embedder_model": "nomic-embed-text",
+        "embedding_dims": 3072,
+        "embedder_api_key": null,
+        "embedder_api_base": "https://gw.example/v1",
+        "history_db_path": "/tmp/continuum-conformance-home/abs/6/h.db",
+        "memory_isolation": "conversation",
+        "search_limit": 20,
+        "max_query_chars": null,
+        "reranker_enabled": false,
+        "custom_config": {}
+      },
+      "env": {
+        "OPENAI_API_KEY": null,
+        "AZURE_API_KEY": null,
+        "AZURE_OPENAI_API_KEY": "azure_openai_api_key-dPjStc36fMlS",
+        "HUGGINGFACE_API_KEY": null,
+        "HF_TOKEN": null,
+        "HF_API_KEY": "hf_api_key-fKJqbjHym3Jj",
+        "COHERE_API_KEY": "cohere_api_key-Wjq9zZ22BI9h",
+        "GEMINI_API_KEY": null,
+        "GOOGLE_API_KEY": "google_api_key-BKz1Ge6AzE0q",
+        "GOOGLE_APPLICATION_CREDENTIALS": null,
+        "AZURE_API_VERSION": "azure_api_version-8h4gd7oPFvjH",
+        "OLLAMA_HOST": null,
+        "VERTEX_PROJECT": null,
+        "GOOGLE_PROJECT": null,
+        "VERTEX_LOCATION": null,
+        "ANTHROPIC_API_KEY": null,
+        "CONTINUUM_ALLOW_INSECURE": null,
+        "HOME": "/tmp/continuum-conformance-home"
+      },
+      "settings": {
+        "smart_gateway_url": "https://gateway.example/v1",
+        "smart_gateway_api_key": null
+      }
+    },
+    "expected": {
+      "version": "v1.1",
+      "llm": {
+        "provider": "openai",
+        "config": {
+          "model": "openai/gpt-4o",
+          "temperature": 0.1,
+          "api_key": ""
+        }
+      },
+      "embedder": {
+        "provider": "openai",
+        "config": {
+          "model": "openai/nomic-embed-text",
+          "embedding_dims": 3072,
+          "openai_base_url": "https://gw.example/v1"
+        }
+      },
+      "vector_store": {
+        "provider": "qdrant",
+        "config": {
+          "host": "localhost",
+          "port": 34090,
+          "collection_name": "mems",
+          "embedding_model_dims": 3072
+        }
+      },
+      "history_db_path": "/tmp/continuum-conformance-home/abs/6/h.db"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.config-to-mem0-config.0024",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "provider": "mem0",
+        "enabled": false,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "localhost",
+        "qdrant_port": 63609,
+        "qdrant_api_key": "fake-key-0123456789abcdefABCDEF",
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "milvus",
+        "milvus_port": 47231,
+        "milvus_uri": null,
+        "milvus_token": "fake-key-0123456789abcdefABCDEF",
+        "milvus_collection": "orchestrator_memories",
+        "memory_llm_model": "o3-mini",
+        "memory_llm_temperature": 0.0,
+        "embedder_provider": "hugging_face",
+        "embedder_model": "embed-english-v3.0",
+        "embedding_dims": 3072,
+        "embedder_api_key": null,
+        "embedder_api_base": null,
+        "history_db_path": "/tmp/continuum-conformance-home/abs/3/h.db",
+        "memory_isolation": "agent",
+        "search_limit": 18,
+        "max_query_chars": 8000,
+        "reranker_enabled": true,
+        "custom_config": {}
+      },
+      "env": {
+        "OPENAI_API_KEY": null,
+        "AZURE_API_KEY": null,
+        "AZURE_OPENAI_API_KEY": null,
+        "HUGGINGFACE_API_KEY": null,
+        "HF_TOKEN": "hf_token-6OdUTFjEJRuM",
+        "HF_API_KEY": "hf_api_key-E8T83lydJrMm",
+        "COHERE_API_KEY": "cohere_api_key-JkxEA9MJtiuE",
+        "GEMINI_API_KEY": null,
+        "GOOGLE_API_KEY": null,
+        "GOOGLE_APPLICATION_CREDENTIALS": null,
+        "AZURE_API_VERSION": "azure_api_version-z8VaDbPseSy4",
+        "OLLAMA_HOST": null,
+        "VERTEX_PROJECT": "vertex_project-9FXjx3wFls1V",
+        "GOOGLE_PROJECT": "google_project-kU0UuRrT4RFb",
+        "VERTEX_LOCATION": null,
+        "ANTHROPIC_API_KEY": null,
+        "CONTINUUM_ALLOW_INSECURE": null,
+        "HOME": "/tmp/continuum-conformance-home"
+      },
+      "settings": {
+        "smart_gateway_url": null,
+        "smart_gateway_api_key": null
+      }
+    },
+    "expected": {
+      "version": "v1.1",
+      "llm": {
+        "provider": "openai",
+        "config": {
+          "model": "o3-mini",
+          "temperature": 0.0,
+          "api_key": ""
+        }
+      },
+      "embedder": {
+        "provider": "huggingface",
+        "config": {
+          "model": "embed-english-v3.0",
+          "embedding_dims": 3072,
+          "api_key": "hf_token-6OdUTFjEJRuM"
+        }
+      },
+      "vector_store": {
+        "provider": "milvus",
+        "config": {
+          "collection_name": "orchestrator_memories",
+          "embedding_model_dims": 3072,
+          "url": "http://milvus:47231",
+          "token": "fake-key-0123456789abcdefABCDEF"
+        }
+      },
+      "history_db_path": "/tmp/continuum-conformance-home/abs/3/h.db",
+      "reranker": {
+        "provider": "cohere",
+        "config": {}
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.config-to-mem0-config.0025",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "provider": "mem0",
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "qdrant",
+        "qdrant_port": 62332,
+        "qdrant_api_key": "fake-key-0123456789abcdefABCDEF",
+        "qdrant_collection": "mems",
+        "milvus_host": "milvus",
+        "milvus_port": 32159,
+        "milvus_uri": "http://localhost:19530",
+        "milvus_token": null,
+        "milvus_collection": "mems",
+        "memory_llm_model": "chatgpt-4o-latest",
+        "memory_llm_temperature": 0.7,
+        "embedder_provider": "hf",
+        "embedder_model": "models/text-embedding-004",
+        "embedding_dims": 768,
+        "embedder_api_key": null,
+        "embedder_api_base": null,
+        "history_db_path": "~",
+        "memory_isolation": "conversation",
+        "search_limit": 8,
+        "max_query_chars": null,
+        "reranker_enabled": true,
+        "custom_config": {}
+      },
+      "env": {
+        "OPENAI_API_KEY": null,
+        "AZURE_API_KEY": "azure_api_key-c4FmH2x7Kgph",
+        "AZURE_OPENAI_API_KEY": null,
+        "HUGGINGFACE_API_KEY": null,
+        "HF_TOKEN": null,
+        "HF_API_KEY": "hf_api_key-trStDq3kR6kt",
+        "COHERE_API_KEY": null,
+        "GEMINI_API_KEY": null,
+        "GOOGLE_API_KEY": null,
+        "GOOGLE_APPLICATION_CREDENTIALS": "google_application_credentials-VDAAL8E1ZRnv",
+        "AZURE_API_VERSION": "azure_api_version-S1LYCgVV8op9",
+        "OLLAMA_HOST": "ollama_host-7oFErXXGd6QN",
+        "VERTEX_PROJECT": null,
+        "GOOGLE_PROJECT": null,
+        "VERTEX_LOCATION": null,
+        "ANTHROPIC_API_KEY": null,
+        "CONTINUUM_ALLOW_INSECURE": null,
+        "HOME": "/tmp/continuum-conformance-home"
+      },
+      "settings": {
+        "smart_gateway_url": null,
+        "smart_gateway_api_key": null
+      }
+    },
+    "expected": {
+      "version": "v1.1",
+      "llm": {
+        "provider": "openai",
+        "config": {
+          "model": "chatgpt-4o-latest",
+          "temperature": 0.7,
+          "api_key": ""
+        }
+      },
+      "embedder": {
+        "provider": "huggingface",
+        "config": {
+          "model": "models/text-embedding-004",
+          "embedding_dims": 768,
+          "api_key": "hf_api_key-trStDq3kR6kt"
+        }
+      },
+      "vector_store": {
+        "provider": "qdrant",
+        "config": {
+          "host": "qdrant",
+          "port": 62332,
+          "collection_name": "mems",
+          "embedding_model_dims": 768,
+          "api_key": "fake-key-0123456789abcdefABCDEF"
+        }
+      },
+      "history_db_path": "/tmp/continuum-conformance-home",
+      "reranker": {
+        "provider": "cohere",
+        "config": {}
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.config-to-mem0-config.0026",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "provider": "mem0",
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "127.0.0.1",
+        "qdrant_port": 14389,
+        "qdrant_api_key": null,
+        "qdrant_collection": "mems",
+        "milvus_host": "milvus",
+        "milvus_port": 35079,
+        "milvus_uri": "https://in03-x.zilliz.example",
+        "milvus_token": "fake-key-0123456789abcdefABCDEF",
+        "milvus_collection": "mems",
+        "memory_llm_model": "chatgpt-4o-latest",
+        "memory_llm_temperature": 0.25,
+        "embedder_provider": "hugging_face",
+        "embedder_model": "nomic-embed-text",
+        "embedding_dims": 1536,
+        "embedder_api_key": null,
+        "embedder_api_base": "https://gw.example/v1",
+        "history_db_path": "/tmp/continuum-conformance-home/abs/2/h.db",
+        "memory_isolation": "conversation",
+        "search_limit": 11,
+        "max_query_chars": 8000,
+        "reranker_enabled": true,
+        "custom_config": {
+          "graph_store": {
+            "provider": "neo4j"
+          }
+        }
+      },
+      "env": {
+        "OPENAI_API_KEY": null,
+        "AZURE_API_KEY": null,
+        "AZURE_OPENAI_API_KEY": null,
+        "HUGGINGFACE_API_KEY": "huggingface_api_key-EXsDGApwJSR4",
+        "HF_TOKEN": null,
+        "HF_API_KEY": null,
+        "COHERE_API_KEY": null,
+        "GEMINI_API_KEY": null,
+        "GOOGLE_API_KEY": null,
+        "GOOGLE_APPLICATION_CREDENTIALS": "google_application_credentials-OHUtXUOExRbS",
+        "AZURE_API_VERSION": null,
+        "OLLAMA_HOST": null,
+        "VERTEX_PROJECT": null,
+        "GOOGLE_PROJECT": null,
+        "VERTEX_LOCATION": null,
+        "ANTHROPIC_API_KEY": null,
+        "CONTINUUM_ALLOW_INSECURE": "1",
+        "HOME": "/tmp/continuum-conformance-home"
+      },
+      "settings": {
+        "smart_gateway_url": null,
+        "smart_gateway_api_key": null
+      }
+    },
+    "expected": {
+      "version": "v1.1",
+      "llm": {
+        "provider": "openai",
+        "config": {
+          "model": "chatgpt-4o-latest",
+          "temperature": 0.25,
+          "api_key": ""
+        }
+      },
+      "embedder": {
+        "provider": "huggingface",
+        "config": {
+          "model": "nomic-embed-text",
+          "embedding_dims": 1536,
+          "api_key": "huggingface_api_key-EXsDGApwJSR4"
+        }
+      },
+      "vector_store": {
+        "provider": "qdrant",
+        "config": {
+          "host": "127.0.0.1",
+          "port": 14389,
+          "collection_name": "mems",
+          "embedding_model_dims": 1536
+        }
+      },
+      "history_db_path": "/tmp/continuum-conformance-home/abs/2/h.db",
+      "reranker": {
+        "provider": "cohere",
+        "config": {}
+      },
+      "graph_store": {
+        "provider": "neo4j"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.config-to-mem0-config.0027",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "provider": "mem0",
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "localhost",
+        "qdrant_port": 18909,
+        "qdrant_api_key": "fake-key-0123456789abcdefABCDEF",
+        "qdrant_collection": "mems",
+        "milvus_host": "milvus",
+        "milvus_port": 29563,
+        "milvus_uri": null,
+        "milvus_token": "fake-key-0123456789abcdefABCDEF",
+        "milvus_collection": "orchestrator_memories",
+        "memory_llm_model": "gemini-2.0-flash",
+        "memory_llm_temperature": 0.7,
+        "embedder_provider": "azure",
+        "embedder_model": "openai/text-embedding-3-large",
+        "embedding_dims": 1536,
+        "embedder_api_key": "embed-OpzRMJ1FiCLB",
+        "embedder_api_base": "https://gw.example/v1",
+        "history_db_path": "~",
+        "memory_isolation": "shared",
+        "search_limit": 13,
+        "max_query_chars": 20911,
+        "reranker_enabled": true,
+        "custom_config": {}
+      },
+      "env": {
+        "OPENAI_API_KEY": "openai_api_key-b2BrTamfBckT",
+        "AZURE_API_KEY": null,
+        "AZURE_OPENAI_API_KEY": null,
+        "HUGGINGFACE_API_KEY": "huggingface_api_key-vvKn3FoqxTv2",
+        "HF_TOKEN": "hf_token-wahHuKOalwnf",
+        "HF_API_KEY": "hf_api_key-fhYkIUdergXK",
+        "COHERE_API_KEY": null,
+        "GEMINI_API_KEY": null,
+        "GOOGLE_API_KEY": null,
+        "GOOGLE_APPLICATION_CREDENTIALS": "google_application_credentials-PylC4EaSxyhO",
+        "AZURE_API_VERSION": null,
+        "OLLAMA_HOST": "ollama_host-0sbFk4kk3Af7",
+        "VERTEX_PROJECT": null,
+        "GOOGLE_PROJECT": "google_project-0Pfcs8kjnp33",
+        "VERTEX_LOCATION": null,
+        "ANTHROPIC_API_KEY": null,
+        "CONTINUUM_ALLOW_INSECURE": null,
+        "HOME": "/tmp/continuum-conformance-home"
+      },
+      "settings": {
+        "smart_gateway_url": "https://gateway.example/v1",
+        "smart_gateway_api_key": null
+      }
+    },
+    "expected": {
+      "version": "v1.1",
+      "llm": {
+        "provider": "gemini",
+        "config": {
+          "model": "gemini-2.0-flash",
+          "temperature": 0.7,
+          "api_key": ""
+        }
+      },
+      "embedder": {
+        "provider": "azure_openai",
+        "config": {
+          "model": "openai/text-embedding-3-large",
+          "embedding_dims": 1536,
+          "api_key": "embed-OpzRMJ1FiCLB",
+          "azure_kwargs": {
+            "azure_endpoint": "https://gw.example/v1",
+            "api_version": "2024-02-15-preview"
+          }
+        }
+      },
+      "vector_store": {
+        "provider": "qdrant",
+        "config": {
+          "host": "localhost",
+          "port": 18909,
+          "collection_name": "mems",
+          "embedding_model_dims": 1536,
+          "api_key": "fake-key-0123456789abcdefABCDEF"
+        }
+      },
+      "history_db_path": "/tmp/continuum-conformance-home",
+      "reranker": {
+        "provider": "cohere",
+        "config": {}
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.config-to-mem0-config.0028",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "provider": "mem0",
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "qdrant.internal.example",
+        "qdrant_port": 41079,
+        "qdrant_api_key": null,
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "zilliz.example",
+        "milvus_port": 42256,
+        "milvus_uri": "https://in03-x.zilliz.example",
+        "milvus_token": "fake-key-0123456789abcdefABCDEF",
+        "milvus_collection": "orchestrator_memories",
+        "memory_llm_model": "claude-3-5-haiku",
+        "memory_llm_temperature": 0.1,
+        "embedder_provider": "azure",
+        "embedder_model": "text-embedding-3-small",
+        "embedding_dims": 1536,
+        "embedder_api_key": null,
+        "embedder_api_base": "https://gw.example/v1",
+        "history_db_path": "~",
+        "memory_isolation": "conversation",
+        "search_limit": 14,
+        "max_query_chars": 8000,
+        "reranker_enabled": false,
+        "custom_config": {}
+      },
+      "env": {
+        "OPENAI_API_KEY": "openai_api_key-cpbr4o5coiBx",
+        "AZURE_API_KEY": "azure_api_key-oj3C1Soq9VCg",
+        "AZURE_OPENAI_API_KEY": null,
+        "HUGGINGFACE_API_KEY": null,
+        "HF_TOKEN": "hf_token-kYTJGShJfGKg",
+        "HF_API_KEY": null,
+        "COHERE_API_KEY": null,
+        "GEMINI_API_KEY": "gemini_api_key-ejtphYy6VbN3",
+        "GOOGLE_API_KEY": null,
+        "GOOGLE_APPLICATION_CREDENTIALS": null,
+        "AZURE_API_VERSION": "azure_api_version-fQlIzKNhmLMV",
+        "OLLAMA_HOST": "ollama_host-N27ILvAsyXhf",
+        "VERTEX_PROJECT": "vertex_project-cknr81rrVz2i",
+        "GOOGLE_PROJECT": "google_project-mmygCr6Ia2oh",
+        "VERTEX_LOCATION": null,
+        "ANTHROPIC_API_KEY": null,
+        "CONTINUUM_ALLOW_INSECURE": null,
+        "HOME": "/tmp/continuum-conformance-home"
+      },
+      "settings": {
+        "smart_gateway_url": null,
+        "smart_gateway_api_key": null
+      }
+    },
+    "expected": {
+      "version": "v1.1",
+      "llm": {
+        "provider": "anthropic",
+        "config": {
+          "model": "claude-3-5-haiku",
+          "temperature": 0.1,
+          "api_key": ""
+        }
+      },
+      "embedder": {
+        "provider": "azure_openai",
+        "config": {
+          "model": "text-embedding-3-small",
+          "embedding_dims": 1536,
+          "api_key": "azure_api_key-oj3C1Soq9VCg",
+          "azure_kwargs": {
+            "azure_endpoint": "https://gw.example/v1",
+            "api_version": "azure_api_version-fQlIzKNhmLMV"
+          }
+        }
+      },
+      "vector_store": {
+        "provider": "milvus",
+        "config": {
+          "collection_name": "orchestrator_memories",
+          "embedding_model_dims": 1536,
+          "url": "https://in03-x.zilliz.example",
+          "token": "fake-key-0123456789abcdefABCDEF"
+        }
+      },
+      "history_db_path": "/tmp/continuum-conformance-home"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.config-to-mem0-config.0029",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "provider": "mem0",
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "qdrant",
+        "qdrant_port": 33776,
+        "qdrant_api_key": "fake-key-0123456789abcdefABCDEF",
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "milvus",
+        "milvus_port": 46979,
+        "milvus_uri": "http://localhost:19530",
+        "milvus_token": "fake-key-0123456789abcdefABCDEF",
+        "milvus_collection": "orchestrator_memories",
+        "memory_llm_model": "gemini-2.0-flash",
+        "memory_llm_temperature": 0.1,
+        "embedder_provider": "vertex_ai",
+        "embedder_model": "embed-english-v3.0",
+        "embedding_dims": 384,
+        "embedder_api_key": "embed-efvfSaBthMZj",
+        "embedder_api_base": "http://localhost:11434",
+        "history_db_path": "~/h.db",
+        "memory_isolation": "user",
+        "search_limit": 20,
+        "max_query_chars": null,
+        "reranker_enabled": false,
+        "custom_config": {
+          "version": "v1.0",
+          "custom_prompt": "P\u0085 \u1479\u1d2d\u5e4bW\u5837\udbaa\uddec"
+        }
+      },
+      "env": {
+        "OPENAI_API_KEY": null,
+        "AZURE_API_KEY": "azure_api_key-JaHj9gzzn2F3",
+        "AZURE_OPENAI_API_KEY": "azure_openai_api_key-lPT6OHbLUhzB",
+        "HUGGINGFACE_API_KEY": "huggingface_api_key-HCrA0v2GWy2P",
+        "HF_TOKEN": "hf_token-OLVNR01RZBfn",
+        "HF_API_KEY": null,
+        "COHERE_API_KEY": null,
+        "GEMINI_API_KEY": "gemini_api_key-hjQrVYZlChvB",
+        "GOOGLE_API_KEY": null,
+        "GOOGLE_APPLICATION_CREDENTIALS": "google_application_credentials-dFJhwqfEIZxH",
+        "AZURE_API_VERSION": "azure_api_version-3GldGJEGKKpO",
+        "OLLAMA_HOST": null,
+        "VERTEX_PROJECT": null,
+        "GOOGLE_PROJECT": "google_project-hGFrha3HumvU",
+        "VERTEX_LOCATION": null,
+        "ANTHROPIC_API_KEY": null,
+        "CONTINUUM_ALLOW_INSECURE": "1",
+        "HOME": "/tmp/continuum-conformance-home"
+      },
+      "settings": {
+        "smart_gateway_url": null,
+        "smart_gateway_api_key": null
+      }
+    },
+    "expected": {
+      "version": "v1.0",
+      "llm": {
+        "provider": "gemini",
+        "config": {
+          "model": "gemini-2.0-flash",
+          "temperature": 0.1,
+          "api_key": "gemini_api_key-hjQrVYZlChvB"
+        }
+      },
+      "embedder": {
+        "provider": "vertexai",
+        "config": {
+          "model": "embed-english-v3.0",
+          "embedding_dims": 384,
+          "vertex_credentials_json": "google_application_credentials-dFJhwqfEIZxH",
+          "project_id": "google_project-hGFrha3HumvU",
+          "location": "us-central1"
+        }
+      },
+      "vector_store": {
+        "provider": "milvus",
+        "config": {
+          "collection_name": "orchestrator_memories",
+          "embedding_model_dims": 384,
+          "url": "http://localhost:19530",
+          "token": "fake-key-0123456789abcdefABCDEF"
+        }
+      },
+      "history_db_path": "/tmp/continuum-conformance-home/h.db",
+      "custom_prompt": "P\u0085 \u1479\u1d2d\u5e4bW\u5837\udbaa\uddec"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.config-to-mem0-config.0030",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "provider": "mem0",
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "127.0.0.1",
+        "qdrant_port": 15456,
+        "qdrant_api_key": "fake-key-0123456789abcdefABCDEF",
+        "qdrant_collection": "mems",
+        "milvus_host": "localhost",
+        "milvus_port": 33371,
+        "milvus_uri": "http://localhost:19530",
+        "milvus_token": null,
+        "milvus_collection": "mems",
+        "memory_llm_model": "chatgpt-4o-latest",
+        "memory_llm_temperature": 1.0,
+        "embedder_provider": "hugging_face",
+        "embedder_model": "text-embedding-3-small",
+        "embedding_dims": 768,
+        "embedder_api_key": null,
+        "embedder_api_base": null,
+        "history_db_path": "/tmp/continuum-conformance-home/abs/1/h.db",
+        "memory_isolation": "agent",
+        "search_limit": 4,
+        "max_query_chars": null,
+        "reranker_enabled": false,
+        "custom_config": {
+          "version": "v1.0",
+          "custom_prompt": "e\u77d3J\u2005"
+        }
+      },
+      "env": {
+        "OPENAI_API_KEY": null,
+        "AZURE_API_KEY": null,
+        "AZURE_OPENAI_API_KEY": "azure_openai_api_key-sai1OAWX8o3B",
+        "HUGGINGFACE_API_KEY": "huggingface_api_key-9BZ6cW027luB",
+        "HF_TOKEN": "hf_token-yoe0mYeiFk3F",
+        "HF_API_KEY": null,
+        "COHERE_API_KEY": null,
+        "GEMINI_API_KEY": null,
+        "GOOGLE_API_KEY": null,
+        "GOOGLE_APPLICATION_CREDENTIALS": "google_application_credentials-kZn8nVcjmqxd",
+        "AZURE_API_VERSION": null,
+        "OLLAMA_HOST": null,
+        "VERTEX_PROJECT": null,
+        "GOOGLE_PROJECT": null,
+        "VERTEX_LOCATION": null,
+        "ANTHROPIC_API_KEY": null,
+        "CONTINUUM_ALLOW_INSECURE": null,
+        "HOME": "/tmp/continuum-conformance-home"
+      },
+      "settings": {
+        "smart_gateway_url": null,
+        "smart_gateway_api_key": null
+      }
+    },
+    "expected": {
+      "version": "v1.0",
+      "llm": {
+        "provider": "openai",
+        "config": {
+          "model": "chatgpt-4o-latest",
+          "temperature": 1.0,
+          "api_key": ""
+        }
+      },
+      "embedder": {
+        "provider": "huggingface",
+        "config": {
+          "model": "text-embedding-3-small",
+          "embedding_dims": 768,
+          "api_key": "huggingface_api_key-9BZ6cW027luB"
+        }
+      },
+      "vector_store": {
+        "provider": "qdrant",
+        "config": {
+          "host": "127.0.0.1",
+          "port": 15456,
+          "collection_name": "mems",
+          "embedding_model_dims": 768,
+          "api_key": "fake-key-0123456789abcdefABCDEF"
+        }
+      },
+      "history_db_path": "/tmp/continuum-conformance-home/abs/1/h.db",
+      "custom_prompt": "e\u77d3J\u2005"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.config-to-mem0-config.0031",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "provider": "mem0",
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "localhost",
+        "qdrant_port": 3957,
+        "qdrant_api_key": null,
+        "qdrant_collection": "mems",
+        "milvus_host": "milvus",
+        "milvus_port": 10665,
+        "milvus_uri": "http://localhost:19530",
+        "milvus_token": "fake-key-0123456789abcdefABCDEF",
+        "milvus_collection": "mems",
+        "memory_llm_model": "o4-mini",
+        "memory_llm_temperature": 0.1,
+        "embedder_provider": "vertexai",
+        "embedder_model": "openai/text-embedding-3-large",
+        "embedding_dims": 3072,
+        "embedder_api_key": null,
+        "embedder_api_base": null,
+        "history_db_path": "~",
+        "memory_isolation": "shared",
+        "search_limit": 1,
+        "max_query_chars": 37815,
+        "reranker_enabled": false,
+        "custom_config": {}
+      },
+      "env": {
+        "OPENAI_API_KEY": null,
+        "AZURE_API_KEY": null,
+        "AZURE_OPENAI_API_KEY": null,
+        "HUGGINGFACE_API_KEY": null,
+        "HF_TOKEN": null,
+        "HF_API_KEY": null,
+        "COHERE_API_KEY": null,
+        "GEMINI_API_KEY": "gemini_api_key-oYSUe8Luc0x1",
+        "GOOGLE_API_KEY": null,
+        "GOOGLE_APPLICATION_CREDENTIALS": "google_application_credentials-yS2eyBWxT7v9",
+        "AZURE_API_VERSION": "azure_api_version-R3IxusCNCASa",
+        "OLLAMA_HOST": null,
+        "VERTEX_PROJECT": "vertex_project-spOU1nwnN8af",
+        "GOOGLE_PROJECT": null,
+        "VERTEX_LOCATION": null,
+        "ANTHROPIC_API_KEY": "anthropic_api_key-QBZPDP5XYwvO",
+        "CONTINUUM_ALLOW_INSECURE": null,
+        "HOME": "/tmp/continuum-conformance-home"
+      },
+      "settings": {
+        "smart_gateway_url": "https://gateway.example/v1",
+        "smart_gateway_api_key": null
+      }
+    },
+    "expected": {
+      "version": "v1.1",
+      "llm": {
+        "provider": "openai",
+        "config": {
+          "model": "o4-mini",
+          "temperature": 0.1,
+          "api_key": ""
+        }
+      },
+      "embedder": {
+        "provider": "vertexai",
+        "config": {
+          "model": "openai/text-embedding-3-large",
+          "embedding_dims": 3072,
+          "vertex_credentials_json": "google_application_credentials-yS2eyBWxT7v9",
+          "project_id": "vertex_project-spOU1nwnN8af",
+          "location": "us-central1"
+        }
+      },
+      "vector_store": {
+        "provider": "milvus",
+        "config": {
+          "collection_name": "mems",
+          "embedding_model_dims": 3072,
+          "url": "http://localhost:19530",
+          "token": "fake-key-0123456789abcdefABCDEF"
+        }
+      },
+      "history_db_path": "/tmp/continuum-conformance-home"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.config-to-mem0-config.0032",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "provider": "mem0",
+        "enabled": false,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "qdrant.internal.example",
+        "qdrant_port": 19862,
+        "qdrant_api_key": null,
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "zilliz.example",
+        "milvus_port": 53229,
+        "milvus_uri": "http://localhost:19530",
+        "milvus_token": "fake-key-0123456789abcdefABCDEF",
+        "milvus_collection": "orchestrator_memories",
+        "memory_llm_model": "mistral/large",
+        "memory_llm_temperature": 1.0,
+        "embedder_provider": "ollama",
+        "embedder_model": "embed-english-v3.0",
+        "embedding_dims": 1536,
+        "embedder_api_key": "embed-XwKkZTdr8T1T",
+        "embedder_api_base": null,
+        "history_db_path": "~",
+        "memory_isolation": "shared",
+        "search_limit": 3,
+        "max_query_chars": 58788,
+        "reranker_enabled": true,
+        "custom_config": {}
+      },
+      "env": {
+        "OPENAI_API_KEY": null,
+        "AZURE_API_KEY": null,
+        "AZURE_OPENAI_API_KEY": null,
+        "HUGGINGFACE_API_KEY": "huggingface_api_key-lrxg204njbN6",
+        "HF_TOKEN": null,
+        "HF_API_KEY": null,
+        "COHERE_API_KEY": null,
+        "GEMINI_API_KEY": null,
+        "GOOGLE_API_KEY": null,
+        "GOOGLE_APPLICATION_CREDENTIALS": null,
+        "AZURE_API_VERSION": "azure_api_version-2riK47Lkp2gX",
+        "OLLAMA_HOST": null,
+        "VERTEX_PROJECT": null,
+        "GOOGLE_PROJECT": null,
+        "VERTEX_LOCATION": null,
+        "ANTHROPIC_API_KEY": null,
+        "CONTINUUM_ALLOW_INSECURE": null,
+        "HOME": "/tmp/continuum-conformance-home"
+      },
+      "settings": {
+        "smart_gateway_url": null,
+        "smart_gateway_api_key": null
+      }
+    },
+    "expected": {
+      "version": "v1.1",
+      "llm": {
+        "provider": "openai",
+        "config": {
+          "model": "mistral/large",
+          "temperature": 1.0,
+          "api_key": ""
+        }
+      },
+      "embedder": {
+        "provider": "ollama",
+        "config": {
+          "model": "embed-english-v3.0",
+          "embedding_dims": 1536,
+          "ollama_base_url": "http://localhost:11434"
+        }
+      },
+      "vector_store": {
+        "provider": "qdrant",
+        "config": {
+          "host": "qdrant.internal.example",
+          "port": 19862,
+          "collection_name": "orchestrator_memories",
+          "embedding_model_dims": 1536
+        }
+      },
+      "history_db_path": "/tmp/continuum-conformance-home",
+      "reranker": {
+        "provider": "cohere",
+        "config": {}
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.config-to-mem0-config.0033",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "provider": "mem0",
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "qdrant.internal.example",
+        "qdrant_port": 17885,
+        "qdrant_api_key": null,
+        "qdrant_collection": "mems",
+        "milvus_host": "zilliz.example",
+        "milvus_port": 36444,
+        "milvus_uri": "http://localhost:19530",
+        "milvus_token": "fake-key-0123456789abcdefABCDEF",
+        "milvus_collection": "mems",
+        "memory_llm_model": "claude-3-5-haiku",
+        "memory_llm_temperature": 0.0,
+        "embedder_provider": "voyage",
+        "embedder_model": "text-embedding-3-small",
+        "embedding_dims": 384,
+        "embedder_api_key": null,
+        "embedder_api_base": "http://localhost:11434",
+        "history_db_path": "/tmp/continuum-conformance-home/abs/4/h.db",
+        "memory_isolation": "user",
+        "search_limit": 13,
+        "max_query_chars": 8000,
+        "reranker_enabled": false,
+        "custom_config": {
+          "version": "v1.0",
+          "custom_prompt": "\uf77cI\ud81f\ude59D\ubdcb"
+        }
+      },
+      "env": {
+        "OPENAI_API_KEY": "openai_api_key-ETnDyrYjis0Z",
+        "AZURE_API_KEY": null,
+        "AZURE_OPENAI_API_KEY": null,
+        "HUGGINGFACE_API_KEY": null,
+        "HF_TOKEN": null,
+        "HF_API_KEY": null,
+        "COHERE_API_KEY": null,
+        "GEMINI_API_KEY": "gemini_api_key-TQ68nIgKj6vK",
+        "GOOGLE_API_KEY": null,
+        "GOOGLE_APPLICATION_CREDENTIALS": "google_application_credentials-fwuOqE7owUsR",
+        "AZURE_API_VERSION": "azure_api_version-IGj5gVNfCvxV",
+        "OLLAMA_HOST": null,
+        "VERTEX_PROJECT": null,
+        "GOOGLE_PROJECT": null,
+        "VERTEX_LOCATION": null,
+        "ANTHROPIC_API_KEY": null,
+        "CONTINUUM_ALLOW_INSECURE": null,
+        "HOME": "/tmp/continuum-conformance-home"
+      },
+      "settings": {
+        "smart_gateway_url": null,
+        "smart_gateway_api_key": null
+      }
+    },
+    "expected": {
+      "error": "MemoryConfigurationError",
+      "message": "[MEMORY_CONFIG_ERROR] Unsupported embedder provider: voyage. Supported: openai, azure_openai, huggingface, ollama, gemini, vertexai, cohere | Context: config_key=embedder_provider"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.config-to-mem0-config.0034",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "provider": "mem0",
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "qdrant.internal.example",
+        "qdrant_port": 140,
+        "qdrant_api_key": "fake-key-0123456789abcdefABCDEF",
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "zilliz.example",
+        "milvus_port": 5781,
+        "milvus_uri": null,
+        "milvus_token": null,
+        "milvus_collection": "mems",
+        "memory_llm_model": "o4-mini",
+        "memory_llm_temperature": 0.0,
+        "embedder_provider": "voyage",
+        "embedder_model": "embed-english-v3.0",
+        "embedding_dims": 3072,
+        "embedder_api_key": null,
+        "embedder_api_base": null,
+        "history_db_path": "~/.orchestrator/memory_history.db",
+        "memory_isolation": "shared",
+        "search_limit": 12,
+        "max_query_chars": 10982,
+        "reranker_enabled": false,
+        "custom_config": {
+          "version": "v1.0",
+          "custom_prompt": "\ud7c5\u40df"
+        }
+      },
+      "env": {
+        "OPENAI_API_KEY": "openai_api_key-NHBHzLBG4ezh",
+        "AZURE_API_KEY": "azure_api_key-YEqR8AEgvwGA",
+        "AZURE_OPENAI_API_KEY": "azure_openai_api_key-Qx1y9Tn4rlev",
+        "HUGGINGFACE_API_KEY": "huggingface_api_key-SUnj3ZWUJuSs",
+        "HF_TOKEN": null,
+        "HF_API_KEY": "hf_api_key-RrN4bI85hB0p",
+        "COHERE_API_KEY": null,
+        "GEMINI_API_KEY": null,
+        "GOOGLE_API_KEY": "google_api_key-9mbBF5qiK61U",
+        "GOOGLE_APPLICATION_CREDENTIALS": "google_application_credentials-IGRnaTbGzPrr",
+        "AZURE_API_VERSION": "azure_api_version-ExFAJNFcoBa0",
+        "OLLAMA_HOST": "ollama_host-nj9ryr21XO2W",
+        "VERTEX_PROJECT": null,
+        "GOOGLE_PROJECT": "google_project-gHKpoXYoymum",
+        "VERTEX_LOCATION": null,
+        "ANTHROPIC_API_KEY": "anthropic_api_key-mRik910yR3kp",
+        "CONTINUUM_ALLOW_INSECURE": null,
+        "HOME": "/tmp/continuum-conformance-home"
+      },
+      "settings": {
+        "smart_gateway_url": "https://gateway.example/v1",
+        "smart_gateway_api_key": "gw-sSuEGuuniqZ3"
+      }
+    },
+    "expected": {
+      "error": "MemoryConfigurationError",
+      "message": "[MEMORY_CONFIG_ERROR] Unsupported embedder provider: voyage. Supported: openai, azure_openai, huggingface, ollama, gemini, vertexai, cohere | Context: config_key=embedder_provider"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.config-to-mem0-config.0035",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "provider": "mem0",
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "qdrant",
+        "qdrant_port": 11987,
+        "qdrant_api_key": null,
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "milvus",
+        "milvus_port": 53642,
+        "milvus_uri": null,
+        "milvus_token": "fake-key-0123456789abcdefABCDEF",
+        "milvus_collection": "orchestrator_memories",
+        "memory_llm_model": "chatgpt-4o-latest",
+        "memory_llm_temperature": 0.25,
+        "embedder_provider": "openai",
+        "embedder_model": "nomic-embed-text",
+        "embedding_dims": 384,
+        "embedder_api_key": null,
+        "embedder_api_base": null,
+        "history_db_path": "~/.orchestrator/memory_history.db",
+        "memory_isolation": "user",
+        "search_limit": 11,
+        "max_query_chars": 11840,
+        "reranker_enabled": true,
+        "custom_config": {
+          "graph_store": {
+            "provider": "neo4j"
+          }
+        }
+      },
+      "env": {
+        "OPENAI_API_KEY": "openai_api_key-1DuyZ7nFnVxm",
+        "AZURE_API_KEY": null,
+        "AZURE_OPENAI_API_KEY": "azure_openai_api_key-dnDtp4adzWiK",
+        "HUGGINGFACE_API_KEY": "huggingface_api_key-6r3oEfd4Cgtt",
+        "HF_TOKEN": null,
+        "HF_API_KEY": null,
+        "COHERE_API_KEY": "cohere_api_key-t76PLedg17HW",
+        "GEMINI_API_KEY": null,
+        "GOOGLE_API_KEY": null,
+        "GOOGLE_APPLICATION_CREDENTIALS": null,
+        "AZURE_API_VERSION": null,
+        "OLLAMA_HOST": "ollama_host-TSgkbm1MrIMO",
+        "VERTEX_PROJECT": null,
+        "GOOGLE_PROJECT": null,
+        "VERTEX_LOCATION": null,
+        "ANTHROPIC_API_KEY": null,
+        "CONTINUUM_ALLOW_INSECURE": "1",
+        "HOME": "/tmp/continuum-conformance-home"
+      },
+      "settings": {
+        "smart_gateway_url": "https://gateway.example/v1",
+        "smart_gateway_api_key": "gw-Vwk7smCo1vxQ"
+      }
+    },
+    "expected": {
+      "version": "v1.1",
+      "llm": {
+        "provider": "openai",
+        "config": {
+          "model": "openai/chatgpt-4o-latest",
+          "temperature": 0.25,
+          "api_key": "gw-Vwk7smCo1vxQ",
+          "openai_base_url": "https://gateway.example/v1"
+        }
+      },
+      "embedder": {
+        "provider": "openai",
+        "config": {
+          "model": "nomic-embed-text",
+          "embedding_dims": 384,
+          "api_key": "openai_api_key-1DuyZ7nFnVxm"
+        }
+      },
+      "vector_store": {
+        "provider": "qdrant",
+        "config": {
+          "host": "qdrant",
+          "port": 11987,
+          "collection_name": "orchestrator_memories",
+          "embedding_model_dims": 384
+        }
+      },
+      "history_db_path": "/tmp/continuum-conformance-home/.orchestrator/memory_history.db",
+      "reranker": {
+        "provider": "cohere",
+        "config": {}
+      },
+      "graph_store": {
+        "provider": "neo4j"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.config-to-mem0-config.0036",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "provider": "mem0",
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "qdrant",
+        "qdrant_port": 57635,
+        "qdrant_api_key": "fake-key-0123456789abcdefABCDEF",
+        "qdrant_collection": "mems",
+        "milvus_host": "localhost",
+        "milvus_port": 43813,
+        "milvus_uri": null,
+        "milvus_token": "fake-key-0123456789abcdefABCDEF",
+        "milvus_collection": "mems",
+        "memory_llm_model": "gpt-4o-mini",
+        "memory_llm_temperature": 1.0,
+        "embedder_provider": "azure_openai",
+        "embedder_model": "openai/text-embedding-3-large",
+        "embedding_dims": 3072,
+        "embedder_api_key": null,
+        "embedder_api_base": "https://gw.example/v1",
+        "history_db_path": "~/h.db",
+        "memory_isolation": "agent",
+        "search_limit": 4,
+        "max_query_chars": null,
+        "reranker_enabled": false,
+        "custom_config": {}
+      },
+      "env": {
+        "OPENAI_API_KEY": "openai_api_key-KQSUHQ6ZmAkj",
+        "AZURE_API_KEY": null,
+        "AZURE_OPENAI_API_KEY": null,
+        "HUGGINGFACE_API_KEY": "huggingface_api_key-adxWHDugVHC1",
+        "HF_TOKEN": "hf_token-LEl7iAhc1HnL",
+        "HF_API_KEY": "hf_api_key-xlUQfovT8Gm6",
+        "COHERE_API_KEY": "cohere_api_key-Xc1Hd2OJgx4f",
+        "GEMINI_API_KEY": null,
+        "GOOGLE_API_KEY": null,
+        "GOOGLE_APPLICATION_CREDENTIALS": null,
+        "AZURE_API_VERSION": "azure_api_version-SKBxNr03jOTr",
+        "OLLAMA_HOST": "ollama_host-PTGOqQSgbWfR",
+        "VERTEX_PROJECT": "vertex_project-n7dmfVqjWPOe",
+        "GOOGLE_PROJECT": null,
+        "VERTEX_LOCATION": "vertex_location-Av7bR7BxlaI1",
+        "ANTHROPIC_API_KEY": "anthropic_api_key-KADZLGftyqtx",
+        "CONTINUUM_ALLOW_INSECURE": null,
+        "HOME": "/tmp/continuum-conformance-home"
+      },
+      "settings": {
+        "smart_gateway_url": "https://gateway.example/v1",
+        "smart_gateway_api_key": "gw-sHQK14GJJj4C"
+      }
+    },
+    "expected": {
+      "version": "v1.1",
+      "llm": {
+        "provider": "openai",
+        "config": {
+          "model": "openai/gpt-4o-mini",
+          "temperature": 1.0,
+          "api_key": "gw-sHQK14GJJj4C",
+          "openai_base_url": "https://gateway.example/v1"
+        }
+      },
+      "embedder": {
+        "provider": "azure_openai",
+        "config": {
+          "model": "openai/text-embedding-3-large",
+          "embedding_dims": 3072,
+          "api_key": "gw-sHQK14GJJj4C",
+          "azure_kwargs": {
+            "azure_endpoint": "https://gw.example/v1",
+            "api_version": "azure_api_version-SKBxNr03jOTr"
+          }
+        }
+      },
+      "vector_store": {
+        "provider": "milvus",
+        "config": {
+          "collection_name": "mems",
+          "embedding_model_dims": 3072,
+          "url": "http://localhost:43813",
+          "token": "fake-key-0123456789abcdefABCDEF"
+        }
+      },
+      "history_db_path": "/tmp/continuum-conformance-home/h.db"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.config-to-mem0-config.0037",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "provider": "mem0",
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "qdrant",
+        "qdrant_port": 18244,
+        "qdrant_api_key": null,
+        "qdrant_collection": "mems",
+        "milvus_host": "milvus",
+        "milvus_port": 17646,
+        "milvus_uri": null,
+        "milvus_token": "fake-key-0123456789abcdefABCDEF",
+        "milvus_collection": "orchestrator_memories",
+        "memory_llm_model": "gpt-4.1",
+        "memory_llm_temperature": 1.0,
+        "embedder_provider": "hugging_face",
+        "embedder_model": "embed-english-v3.0",
+        "embedding_dims": 768,
+        "embedder_api_key": "embed-I1Q4Gt1n793V",
+        "embedder_api_base": "https://gw.example/v1",
+        "history_db_path": "~/h.db",
+        "memory_isolation": "shared",
+        "search_limit": 11,
+        "max_query_chars": 72748,
+        "reranker_enabled": true,
+        "custom_config": {}
+      },
+      "env": {
+        "OPENAI_API_KEY": "openai_api_key-m0dkbUAHTalA",
+        "AZURE_API_KEY": null,
+        "AZURE_OPENAI_API_KEY": null,
+        "HUGGINGFACE_API_KEY": "huggingface_api_key-2HuzcOjTbpsT",
+        "HF_TOKEN": null,
+        "HF_API_KEY": null,
+        "COHERE_API_KEY": null,
+        "GEMINI_API_KEY": "gemini_api_key-Wk5OCUK649Oh",
+        "GOOGLE_API_KEY": "google_api_key-9Bge9CfOTdLi",
+        "GOOGLE_APPLICATION_CREDENTIALS": null,
+        "AZURE_API_VERSION": null,
+        "OLLAMA_HOST": null,
+        "VERTEX_PROJECT": "vertex_project-ap3PXOCAn7b8",
+        "GOOGLE_PROJECT": null,
+        "VERTEX_LOCATION": null,
+        "ANTHROPIC_API_KEY": null,
+        "CONTINUUM_ALLOW_INSECURE": null,
+        "HOME": "/tmp/continuum-conformance-home"
+      },
+      "settings": {
+        "smart_gateway_url": "https://gateway.example/v1",
+        "smart_gateway_api_key": null
+      }
+    },
+    "expected": {
+      "version": "v1.1",
+      "llm": {
+        "provider": "openai",
+        "config": {
+          "model": "gpt-4.1",
+          "temperature": 1.0,
+          "api_key": "openai_api_key-m0dkbUAHTalA"
+        }
+      },
+      "embedder": {
+        "provider": "huggingface",
+        "config": {
+          "model": "embed-english-v3.0",
+          "embedding_dims": 768,
+          "api_key": "embed-I1Q4Gt1n793V"
+        }
+      },
+      "vector_store": {
+        "provider": "milvus",
+        "config": {
+          "collection_name": "orchestrator_memories",
+          "embedding_model_dims": 768,
+          "url": "http://milvus:17646",
+          "token": "fake-key-0123456789abcdefABCDEF"
+        }
+      },
+      "history_db_path": "/tmp/continuum-conformance-home/h.db",
+      "reranker": {
+        "provider": "cohere",
+        "config": {}
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.config-to-mem0-config.0038",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "provider": "mem0",
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "127.0.0.1",
+        "qdrant_port": 7614,
+        "qdrant_api_key": null,
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "milvus",
+        "milvus_port": 8848,
+        "milvus_uri": null,
+        "milvus_token": null,
+        "milvus_collection": "orchestrator_memories",
+        "memory_llm_model": "o4-mini",
+        "memory_llm_temperature": 0.7,
+        "embedder_provider": "voyage",
+        "embedder_model": "embed-english-v3.0",
+        "embedding_dims": 384,
+        "embedder_api_key": "embed-gj5hPWBMPPy7",
+        "embedder_api_base": "https://gw.example/v1",
+        "history_db_path": "~/.orchestrator/memory_history.db",
+        "memory_isolation": "conversation",
+        "search_limit": 3,
+        "max_query_chars": null,
+        "reranker_enabled": false,
+        "custom_config": {}
+      },
+      "env": {
+        "OPENAI_API_KEY": null,
+        "AZURE_API_KEY": "azure_api_key-ywoTr0BtRDkg",
+        "AZURE_OPENAI_API_KEY": null,
+        "HUGGINGFACE_API_KEY": null,
+        "HF_TOKEN": null,
+        "HF_API_KEY": "hf_api_key-7iCiLROz6JbP",
+        "COHERE_API_KEY": null,
+        "GEMINI_API_KEY": "gemini_api_key-2Lgdhc3jF0fQ",
+        "GOOGLE_API_KEY": null,
+        "GOOGLE_APPLICATION_CREDENTIALS": null,
+        "AZURE_API_VERSION": null,
+        "OLLAMA_HOST": null,
+        "VERTEX_PROJECT": "vertex_project-fWBiyT6faRUC",
+        "GOOGLE_PROJECT": "google_project-DfaEDGtJr8rC",
+        "VERTEX_LOCATION": null,
+        "ANTHROPIC_API_KEY": "anthropic_api_key-tZA2ND3W8Qdq",
+        "CONTINUUM_ALLOW_INSECURE": null,
+        "HOME": "/tmp/continuum-conformance-home"
+      },
+      "settings": {
+        "smart_gateway_url": null,
+        "smart_gateway_api_key": null
+      }
+    },
+    "expected": {
+      "error": "MemoryConfigurationError",
+      "message": "[MEMORY_CONFIG_ERROR] Unsupported embedder provider: voyage. Supported: openai, azure_openai, huggingface, ollama, gemini, vertexai, cohere | Context: config_key=embedder_provider"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.config-to-mem0-config.0039",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "provider": "mem0",
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "localhost",
+        "qdrant_port": 45968,
+        "qdrant_api_key": "fake-key-0123456789abcdefABCDEF",
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "localhost",
+        "milvus_port": 52003,
+        "milvus_uri": null,
+        "milvus_token": null,
+        "milvus_collection": "orchestrator_memories",
+        "memory_llm_model": "gemini/gemini-2.5-flash",
+        "memory_llm_temperature": 0.7,
+        "embedder_provider": "voyage",
+        "embedder_model": "embed-english-v3.0",
+        "embedding_dims": 3072,
+        "embedder_api_key": null,
+        "embedder_api_base": "https://gw.example/v1",
+        "history_db_path": "~/.orchestrator/memory_history.db",
+        "memory_isolation": "shared",
+        "search_limit": 16,
+        "max_query_chars": null,
+        "reranker_enabled": false,
+        "custom_config": {}
+      },
+      "env": {
+        "OPENAI_API_KEY": null,
+        "AZURE_API_KEY": "azure_api_key-uVJ4AlIauEwg",
+        "AZURE_OPENAI_API_KEY": null,
+        "HUGGINGFACE_API_KEY": null,
+        "HF_TOKEN": null,
+        "HF_API_KEY": null,
+        "COHERE_API_KEY": null,
+        "GEMINI_API_KEY": "gemini_api_key-xppMF7DG4JY0",
+        "GOOGLE_API_KEY": null,
+        "GOOGLE_APPLICATION_CREDENTIALS": "google_application_credentials-VXyfDy2d2yYP",
+        "AZURE_API_VERSION": null,
+        "OLLAMA_HOST": null,
+        "VERTEX_PROJECT": "vertex_project-sw6WwdxeOlui",
+        "GOOGLE_PROJECT": null,
+        "VERTEX_LOCATION": null,
+        "ANTHROPIC_API_KEY": null,
+        "CONTINUUM_ALLOW_INSECURE": null,
+        "HOME": "/tmp/continuum-conformance-home"
+      },
+      "settings": {
+        "smart_gateway_url": null,
+        "smart_gateway_api_key": null
+      }
+    },
+    "expected": {
+      "error": "MemoryConfigurationError",
+      "message": "[MEMORY_CONFIG_ERROR] Unsupported embedder provider: voyage. Supported: openai, azure_openai, huggingface, ollama, gemini, vertexai, cohere | Context: config_key=embedder_provider"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.config-to-mem0-config.0040",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "provider": "mem0",
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "qdrant",
+        "qdrant_port": 36666,
+        "qdrant_api_key": null,
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "localhost",
+        "milvus_port": 16463,
+        "milvus_uri": null,
+        "milvus_token": null,
+        "milvus_collection": "mems",
+        "memory_llm_model": "claude-3-5-haiku",
+        "memory_llm_temperature": 0.7,
+        "embedder_provider": "hugging_face",
+        "embedder_model": "nomic-embed-text",
+        "embedding_dims": 768,
+        "embedder_api_key": null,
+        "embedder_api_base": null,
+        "history_db_path": "/tmp/continuum-conformance-home/abs/0/h.db",
+        "memory_isolation": "agent",
+        "search_limit": 15,
+        "max_query_chars": null,
+        "reranker_enabled": true,
+        "custom_config": {}
+      },
+      "env": {
+        "OPENAI_API_KEY": "openai_api_key-nY9t0kXyW98W",
+        "AZURE_API_KEY": null,
+        "AZURE_OPENAI_API_KEY": "azure_openai_api_key-TEMv35787iUT",
+        "HUGGINGFACE_API_KEY": null,
+        "HF_TOKEN": null,
+        "HF_API_KEY": null,
+        "COHERE_API_KEY": null,
+        "GEMINI_API_KEY": "gemini_api_key-PkkA2Fyguwvb",
+        "GOOGLE_API_KEY": null,
+        "GOOGLE_APPLICATION_CREDENTIALS": null,
+        "AZURE_API_VERSION": "azure_api_version-G09stNHvDdDJ",
+        "OLLAMA_HOST": null,
+        "VERTEX_PROJECT": null,
+        "GOOGLE_PROJECT": null,
+        "VERTEX_LOCATION": null,
+        "ANTHROPIC_API_KEY": "anthropic_api_key-Vd0zSKTbjuwo",
+        "CONTINUUM_ALLOW_INSECURE": null,
+        "HOME": "/tmp/continuum-conformance-home"
+      },
+      "settings": {
+        "smart_gateway_url": null,
+        "smart_gateway_api_key": null
+      }
+    },
+    "expected": {
+      "version": "v1.1",
+      "llm": {
+        "provider": "anthropic",
+        "config": {
+          "model": "claude-3-5-haiku",
+          "temperature": 0.7,
+          "api_key": "anthropic_api_key-Vd0zSKTbjuwo"
+        }
+      },
+      "embedder": {
+        "provider": "huggingface",
+        "config": {
+          "model": "nomic-embed-text",
+          "embedding_dims": 768
+        }
+      },
+      "vector_store": {
+        "provider": "milvus",
+        "config": {
+          "collection_name": "mems",
+          "embedding_model_dims": 768,
+          "url": "http://localhost:16463",
+          "token": ""
+        }
+      },
+      "history_db_path": "/tmp/continuum-conformance-home/abs/0/h.db",
+      "reranker": {
+        "provider": "cohere",
+        "config": {}
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.config-to-mem0-config.0041",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "provider": "mem0",
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "localhost",
+        "qdrant_port": 10538,
+        "qdrant_api_key": null,
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "milvus",
+        "milvus_port": 15581,
+        "milvus_uri": null,
+        "milvus_token": "fake-key-0123456789abcdefABCDEF",
+        "milvus_collection": "orchestrator_memories",
+        "memory_llm_model": "mistral/large",
+        "memory_llm_temperature": 0.0,
+        "embedder_provider": "hugging_face",
+        "embedder_model": "embed-english-v3.0",
+        "embedding_dims": 768,
+        "embedder_api_key": "embed-JbdCfCYZSh3p",
+        "embedder_api_base": null,
+        "history_db_path": "~/h.db",
+        "memory_isolation": "user",
+        "search_limit": 12,
+        "max_query_chars": 8000,
+        "reranker_enabled": true,
+        "custom_config": {}
+      },
+      "env": {
+        "OPENAI_API_KEY": null,
+        "AZURE_API_KEY": "azure_api_key-8JIw1YXSyTEc",
+        "AZURE_OPENAI_API_KEY": null,
+        "HUGGINGFACE_API_KEY": null,
+        "HF_TOKEN": "hf_token-W9Y7GqEAEQZg",
+        "HF_API_KEY": null,
+        "COHERE_API_KEY": null,
+        "GEMINI_API_KEY": null,
+        "GOOGLE_API_KEY": null,
+        "GOOGLE_APPLICATION_CREDENTIALS": "google_application_credentials-jpEvpYi0g7oj",
+        "AZURE_API_VERSION": null,
+        "OLLAMA_HOST": null,
+        "VERTEX_PROJECT": null,
+        "GOOGLE_PROJECT": null,
+        "VERTEX_LOCATION": null,
+        "ANTHROPIC_API_KEY": null,
+        "CONTINUUM_ALLOW_INSECURE": null,
+        "HOME": "/tmp/continuum-conformance-home"
+      },
+      "settings": {
+        "smart_gateway_url": "https://gateway.example/v1",
+        "smart_gateway_api_key": "gw-BLR4iFpgVAn4"
+      }
+    },
+    "expected": {
+      "version": "v1.1",
+      "llm": {
+        "provider": "openai",
+        "config": {
+          "model": "openai/gpt-4o-mini",
+          "temperature": 0.0,
+          "api_key": "gw-BLR4iFpgVAn4",
+          "openai_base_url": "https://gateway.example/v1"
+        }
+      },
+      "embedder": {
+        "provider": "huggingface",
+        "config": {
+          "model": "embed-english-v3.0",
+          "embedding_dims": 768,
+          "api_key": "embed-JbdCfCYZSh3p"
+        }
+      },
+      "vector_store": {
+        "provider": "qdrant",
+        "config": {
+          "host": "localhost",
+          "port": 10538,
+          "collection_name": "orchestrator_memories",
+          "embedding_model_dims": 768
+        }
+      },
+      "history_db_path": "/tmp/continuum-conformance-home/h.db",
+      "reranker": {
+        "provider": "cohere",
+        "config": {}
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.config-to-mem0-config.0042",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "provider": "mem0",
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "qdrant.internal.example",
+        "qdrant_port": 30605,
+        "qdrant_api_key": "fake-key-0123456789abcdefABCDEF",
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "zilliz.example",
+        "milvus_port": 34936,
+        "milvus_uri": null,
+        "milvus_token": "fake-key-0123456789abcdefABCDEF",
+        "milvus_collection": "mems",
+        "memory_llm_model": "o3-mini",
+        "memory_llm_temperature": 0.1,
+        "embedder_provider": "voyage",
+        "embedder_model": "text-embedding-3-small",
+        "embedding_dims": 3072,
+        "embedder_api_key": null,
+        "embedder_api_base": null,
+        "history_db_path": "/tmp/continuum-conformance-home/abs/1/h.db",
+        "memory_isolation": "conversation",
+        "search_limit": 5,
+        "max_query_chars": 8000,
+        "reranker_enabled": false,
+        "custom_config": {
+          "graph_store": {
+            "provider": "neo4j"
+          }
+        }
+      },
+      "env": {
+        "OPENAI_API_KEY": null,
+        "AZURE_API_KEY": "azure_api_key-UGYyf0rceUwO",
+        "AZURE_OPENAI_API_KEY": "azure_openai_api_key-caOQYGuqfC23",
+        "HUGGINGFACE_API_KEY": "huggingface_api_key-SI1k32TH6Vjl",
+        "HF_TOKEN": null,
+        "HF_API_KEY": null,
+        "COHERE_API_KEY": "cohere_api_key-UPDSvj6wlNge",
+        "GEMINI_API_KEY": null,
+        "GOOGLE_API_KEY": null,
+        "GOOGLE_APPLICATION_CREDENTIALS": null,
+        "AZURE_API_VERSION": null,
+        "OLLAMA_HOST": null,
+        "VERTEX_PROJECT": null,
+        "GOOGLE_PROJECT": null,
+        "VERTEX_LOCATION": "vertex_location-TidVCKcC8thj",
+        "ANTHROPIC_API_KEY": "anthropic_api_key-pFZy9xJO2v9t",
+        "CONTINUUM_ALLOW_INSECURE": null,
+        "HOME": "/tmp/continuum-conformance-home"
+      },
+      "settings": {
+        "smart_gateway_url": null,
+        "smart_gateway_api_key": null
+      }
+    },
+    "expected": {
+      "error": "MemoryConfigurationError",
+      "message": "[MEMORY_CONFIG_ERROR] Unsupported embedder provider: voyage. Supported: openai, azure_openai, huggingface, ollama, gemini, vertexai, cohere | Context: config_key=embedder_provider"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.config-to-mem0-config.0043",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "provider": "mem0",
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "qdrant.internal.example",
+        "qdrant_port": 23578,
+        "qdrant_api_key": "fake-key-0123456789abcdefABCDEF",
+        "qdrant_collection": "mems",
+        "milvus_host": "zilliz.example",
+        "milvus_port": 34407,
+        "milvus_uri": "https://in03-x.zilliz.example",
+        "milvus_token": null,
+        "milvus_collection": "mems",
+        "memory_llm_model": "gpt-4.1",
+        "memory_llm_temperature": 0.7,
+        "embedder_provider": "ollama",
+        "embedder_model": "openai/text-embedding-3-large",
+        "embedding_dims": 3072,
+        "embedder_api_key": null,
+        "embedder_api_base": "https://gw.example/v1",
+        "history_db_path": "~/h.db",
+        "memory_isolation": "conversation",
+        "search_limit": 3,
+        "max_query_chars": 68388,
+        "reranker_enabled": true,
+        "custom_config": {}
+      },
+      "env": {
+        "OPENAI_API_KEY": null,
+        "AZURE_API_KEY": null,
+        "AZURE_OPENAI_API_KEY": null,
+        "HUGGINGFACE_API_KEY": null,
+        "HF_TOKEN": "hf_token-J4WxCMjkH4DO",
+        "HF_API_KEY": null,
+        "COHERE_API_KEY": "cohere_api_key-VZdRgdz73xDW",
+        "GEMINI_API_KEY": null,
+        "GOOGLE_API_KEY": null,
+        "GOOGLE_APPLICATION_CREDENTIALS": "google_application_credentials-QJxQdfe5SGTJ",
+        "AZURE_API_VERSION": null,
+        "OLLAMA_HOST": null,
+        "VERTEX_PROJECT": "vertex_project-nfIdsvhG2dZw",
+        "GOOGLE_PROJECT": "google_project-0Hd00VzXpjPN",
+        "VERTEX_LOCATION": null,
+        "ANTHROPIC_API_KEY": "anthropic_api_key-aWbl0i6y6CRu",
+        "CONTINUUM_ALLOW_INSECURE": null,
+        "HOME": "/tmp/continuum-conformance-home"
+      },
+      "settings": {
+        "smart_gateway_url": null,
+        "smart_gateway_api_key": null
+      }
+    },
+    "expected": {
+      "error": "InsecureConfigurationError",
+      "message": "[INSECURE_CONFIG] Refusing to start: Milvus vector store is configured with a missing or weak credential. Set MILVUS_TOKEN to a strong, unique secret (e.g. `openssl rand -hex 32`). To override for local/testing only, set CONTINUUM_ALLOW_INSECURE=1. | Context: config_key=MILVUS_TOKEN"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.config-to-mem0-config.0044",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "provider": "mem0",
+        "enabled": false,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "qdrant.internal.example",
+        "qdrant_port": 6014,
+        "qdrant_api_key": "fake-key-0123456789abcdefABCDEF",
+        "qdrant_collection": "mems",
+        "milvus_host": "zilliz.example",
+        "milvus_port": 37917,
+        "milvus_uri": null,
+        "milvus_token": null,
+        "milvus_collection": "mems",
+        "memory_llm_model": "mistral/large",
+        "memory_llm_temperature": 0.7,
+        "embedder_provider": "voyage",
+        "embedder_model": "embed-english-v3.0",
+        "embedding_dims": 3072,
+        "embedder_api_key": null,
+        "embedder_api_base": null,
+        "history_db_path": "~",
+        "memory_isolation": "user",
+        "search_limit": 9,
+        "max_query_chars": null,
+        "reranker_enabled": false,
+        "custom_config": {}
+      },
+      "env": {
+        "OPENAI_API_KEY": null,
+        "AZURE_API_KEY": null,
+        "AZURE_OPENAI_API_KEY": "azure_openai_api_key-sPB8kgJJyf6i",
+        "HUGGINGFACE_API_KEY": null,
+        "HF_TOKEN": null,
+        "HF_API_KEY": "hf_api_key-tqzZWt5mdLfb",
+        "COHERE_API_KEY": "cohere_api_key-ELSVOzFRVG15",
+        "GEMINI_API_KEY": null,
+        "GOOGLE_API_KEY": null,
+        "GOOGLE_APPLICATION_CREDENTIALS": "google_application_credentials-5bRFru208gxK",
+        "AZURE_API_VERSION": "azure_api_version-glSQQWC0NYhe",
+        "OLLAMA_HOST": null,
+        "VERTEX_PROJECT": null,
+        "GOOGLE_PROJECT": null,
+        "VERTEX_LOCATION": null,
+        "ANTHROPIC_API_KEY": null,
+        "CONTINUUM_ALLOW_INSECURE": null,
+        "HOME": "/tmp/continuum-conformance-home"
+      },
+      "settings": {
+        "smart_gateway_url": null,
+        "smart_gateway_api_key": null
+      }
+    },
+    "expected": {
+      "error": "MemoryConfigurationError",
+      "message": "[MEMORY_CONFIG_ERROR] Unsupported embedder provider: voyage. Supported: openai, azure_openai, huggingface, ollama, gemini, vertexai, cohere | Context: config_key=embedder_provider"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.config-to-mem0-config.0045",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "provider": "mem0",
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "qdrant",
+        "qdrant_port": 30318,
+        "qdrant_api_key": "fake-key-0123456789abcdefABCDEF",
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "localhost",
+        "milvus_port": 44567,
+        "milvus_uri": null,
+        "milvus_token": null,
+        "milvus_collection": "mems",
+        "memory_llm_model": "gpt-4o-mini",
+        "memory_llm_temperature": 0.1,
+        "embedder_provider": "huggingface",
+        "embedder_model": "models/text-embedding-004",
+        "embedding_dims": 384,
+        "embedder_api_key": null,
+        "embedder_api_base": null,
+        "history_db_path": "/tmp/continuum-conformance-home/abs/4/h.db",
+        "memory_isolation": "shared",
+        "search_limit": 12,
+        "max_query_chars": null,
+        "reranker_enabled": true,
+        "custom_config": {
+          "version": "v1.0",
+          "custom_prompt": "\udbff\udfff \rmh\u7da9\u01c5"
+        }
+      },
+      "env": {
+        "OPENAI_API_KEY": "openai_api_key-Wki1Zvt5grYj",
+        "AZURE_API_KEY": "azure_api_key-KV10zSdMeSrD",
+        "AZURE_OPENAI_API_KEY": "azure_openai_api_key-Wv3rFhYIG3Yy",
+        "HUGGINGFACE_API_KEY": null,
+        "HF_TOKEN": null,
+        "HF_API_KEY": "hf_api_key-SxuyBKpFg1xJ",
+        "COHERE_API_KEY": null,
+        "GEMINI_API_KEY": "gemini_api_key-bS4ehTidW9y8",
+        "GOOGLE_API_KEY": null,
+        "GOOGLE_APPLICATION_CREDENTIALS": null,
+        "AZURE_API_VERSION": null,
+        "OLLAMA_HOST": null,
+        "VERTEX_PROJECT": "vertex_project-Xkd4cn5kp4pV",
+        "GOOGLE_PROJECT": null,
+        "VERTEX_LOCATION": "vertex_location-pfNXRZqq4XYY",
+        "ANTHROPIC_API_KEY": null,
+        "CONTINUUM_ALLOW_INSECURE": null,
+        "HOME": "/tmp/continuum-conformance-home"
+      },
+      "settings": {
+        "smart_gateway_url": null,
+        "smart_gateway_api_key": null
+      }
+    },
+    "expected": {
+      "version": "v1.0",
+      "llm": {
+        "provider": "openai",
+        "config": {
+          "model": "gpt-4o-mini",
+          "temperature": 0.1,
+          "api_key": "openai_api_key-Wki1Zvt5grYj"
+        }
+      },
+      "embedder": {
+        "provider": "huggingface",
+        "config": {
+          "model": "models/text-embedding-004",
+          "embedding_dims": 384,
+          "api_key": "hf_api_key-SxuyBKpFg1xJ"
+        }
+      },
+      "vector_store": {
+        "provider": "qdrant",
+        "config": {
+          "host": "qdrant",
+          "port": 30318,
+          "collection_name": "orchestrator_memories",
+          "embedding_model_dims": 384,
+          "api_key": "fake-key-0123456789abcdefABCDEF"
+        }
+      },
+      "history_db_path": "/tmp/continuum-conformance-home/abs/4/h.db",
+      "reranker": {
+        "provider": "cohere",
+        "config": {}
+      },
+      "custom_prompt": "\udbff\udfff \rmh\u7da9\u01c5"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.config-to-mem0-config.0046",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "provider": "mem0",
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "localhost",
+        "qdrant_port": 58483,
+        "qdrant_api_key": null,
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "localhost",
+        "milvus_port": 45229,
+        "milvus_uri": "https://in03-x.zilliz.example",
+        "milvus_token": "fake-key-0123456789abcdefABCDEF",
+        "milvus_collection": "mems",
+        "memory_llm_model": "mistral/large",
+        "memory_llm_temperature": 0.25,
+        "embedder_provider": "vertex_ai",
+        "embedder_model": "text-embedding-3-small",
+        "embedding_dims": 384,
+        "embedder_api_key": "embed-Zcvj1XXCXQCr",
+        "embedder_api_base": "https://gw.example/v1",
+        "history_db_path": "~/.orchestrator/memory_history.db",
+        "memory_isolation": "user",
+        "search_limit": 3,
+        "max_query_chars": null,
+        "reranker_enabled": true,
+        "custom_config": {}
+      },
+      "env": {
+        "OPENAI_API_KEY": "openai_api_key-NfqDRqFAXbLh",
+        "AZURE_API_KEY": null,
+        "AZURE_OPENAI_API_KEY": null,
+        "HUGGINGFACE_API_KEY": "huggingface_api_key-jWhy4uc1FVoj",
+        "HF_TOKEN": "hf_token-V2aoNxKvgLIC",
+        "HF_API_KEY": null,
+        "COHERE_API_KEY": "cohere_api_key-j0WixUDeeq4w",
+        "GEMINI_API_KEY": null,
+        "GOOGLE_API_KEY": null,
+        "GOOGLE_APPLICATION_CREDENTIALS": null,
+        "AZURE_API_VERSION": null,
+        "OLLAMA_HOST": "ollama_host-AHvbPkcrhQTV",
+        "VERTEX_PROJECT": null,
+        "GOOGLE_PROJECT": null,
+        "VERTEX_LOCATION": "vertex_location-6HrKlzDM6GgA",
+        "ANTHROPIC_API_KEY": "anthropic_api_key-hmf5sMrOLEaz",
+        "CONTINUUM_ALLOW_INSECURE": "1",
+        "HOME": "/tmp/continuum-conformance-home"
+      },
+      "settings": {
+        "smart_gateway_url": "https://gateway.example/v1",
+        "smart_gateway_api_key": "gw-SXjj0lt8MpA8"
+      }
+    },
+    "expected": {
+      "version": "v1.1",
+      "llm": {
+        "provider": "openai",
+        "config": {
+          "model": "openai/gpt-4o-mini",
+          "temperature": 0.25,
+          "api_key": "gw-SXjj0lt8MpA8",
+          "openai_base_url": "https://gateway.example/v1"
+        }
+      },
+      "embedder": {
+        "provider": "vertexai",
+        "config": {
+          "model": "text-embedding-3-small",
+          "embedding_dims": 384,
+          "location": "vertex_location-6HrKlzDM6GgA"
+        }
+      },
+      "vector_store": {
+        "provider": "milvus",
+        "config": {
+          "collection_name": "mems",
+          "embedding_model_dims": 384,
+          "url": "https://in03-x.zilliz.example",
+          "token": "fake-key-0123456789abcdefABCDEF"
+        }
+      },
+      "history_db_path": "/tmp/continuum-conformance-home/.orchestrator/memory_history.db",
+      "reranker": {
+        "provider": "cohere",
+        "config": {}
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.config-to-mem0-config.0047",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "provider": "mem0",
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "127.0.0.1",
+        "qdrant_port": 4303,
+        "qdrant_api_key": null,
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "localhost",
+        "milvus_port": 14690,
+        "milvus_uri": null,
+        "milvus_token": "fake-key-0123456789abcdefABCDEF",
+        "milvus_collection": "mems",
+        "memory_llm_model": "llama3",
+        "memory_llm_temperature": 0.7,
+        "embedder_provider": "vertex_ai",
+        "embedder_model": "models/text-embedding-004",
+        "embedding_dims": 768,
+        "embedder_api_key": null,
+        "embedder_api_base": "http://localhost:11434",
+        "history_db_path": "~/.orchestrator/memory_history.db",
+        "memory_isolation": "conversation",
+        "search_limit": 3,
+        "max_query_chars": 53321,
+        "reranker_enabled": false,
+        "custom_config": {}
+      },
+      "env": {
+        "OPENAI_API_KEY": null,
+        "AZURE_API_KEY": "azure_api_key-ZW3NVcxJuFcU",
+        "AZURE_OPENAI_API_KEY": "azure_openai_api_key-aCu02GStw0ht",
+        "HUGGINGFACE_API_KEY": null,
+        "HF_TOKEN": "hf_token-qPD0jaiutBZa",
+        "HF_API_KEY": "hf_api_key-xMX0HYP7rOIO",
+        "COHERE_API_KEY": null,
+        "GEMINI_API_KEY": null,
+        "GOOGLE_API_KEY": null,
+        "GOOGLE_APPLICATION_CREDENTIALS": "google_application_credentials-j0yETtfQR8N0",
+        "AZURE_API_VERSION": null,
+        "OLLAMA_HOST": null,
+        "VERTEX_PROJECT": "vertex_project-EQox3k9IizS7",
+        "GOOGLE_PROJECT": null,
+        "VERTEX_LOCATION": null,
+        "ANTHROPIC_API_KEY": null,
+        "CONTINUUM_ALLOW_INSECURE": null,
+        "HOME": "/tmp/continuum-conformance-home"
+      },
+      "settings": {
+        "smart_gateway_url": null,
+        "smart_gateway_api_key": null
+      }
+    },
+    "expected": {
+      "version": "v1.1",
+      "llm": {
+        "provider": "openai",
+        "config": {
+          "model": "llama3",
+          "temperature": 0.7,
+          "api_key": ""
+        }
+      },
+      "embedder": {
+        "provider": "vertexai",
+        "config": {
+          "model": "models/text-embedding-004",
+          "embedding_dims": 768,
+          "vertex_credentials_json": "google_application_credentials-j0yETtfQR8N0",
+          "project_id": "vertex_project-EQox3k9IizS7",
+          "location": "us-central1"
+        }
+      },
+      "vector_store": {
+        "provider": "milvus",
+        "config": {
+          "collection_name": "mems",
+          "embedding_model_dims": 768,
+          "url": "http://localhost:14690",
+          "token": "fake-key-0123456789abcdefABCDEF"
+        }
+      },
+      "history_db_path": "/tmp/continuum-conformance-home/.orchestrator/memory_history.db"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.config-to-mem0-config.0048",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "provider": "mem0",
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "127.0.0.1",
+        "qdrant_port": 9380,
+        "qdrant_api_key": "fake-key-0123456789abcdefABCDEF",
+        "qdrant_collection": "mems",
+        "milvus_host": "localhost",
+        "milvus_port": 56210,
+        "milvus_uri": null,
+        "milvus_token": "fake-key-0123456789abcdefABCDEF",
+        "milvus_collection": "mems",
+        "memory_llm_model": "mistral/large",
+        "memory_llm_temperature": 1.0,
+        "embedder_provider": "huggingface",
+        "embedder_model": "text-embedding-3-small",
+        "embedding_dims": 768,
+        "embedder_api_key": null,
+        "embedder_api_base": "http://localhost:11434",
+        "history_db_path": "/tmp/continuum-conformance-home/abs/8/h.db",
+        "memory_isolation": "user",
+        "search_limit": 20,
+        "max_query_chars": null,
+        "reranker_enabled": false,
+        "custom_config": {
+          "version": "v1.0",
+          "custom_prompt": "\u3cbd\u2003$-\ufb01\u205f\u00dfP\r4"
+        }
+      },
+      "env": {
+        "OPENAI_API_KEY": null,
+        "AZURE_API_KEY": null,
+        "AZURE_OPENAI_API_KEY": null,
+        "HUGGINGFACE_API_KEY": null,
+        "HF_TOKEN": null,
+        "HF_API_KEY": "hf_api_key-llG5vpWxtOKV",
+        "COHERE_API_KEY": "cohere_api_key-OTV0iT9Cpoa5",
+        "GEMINI_API_KEY": null,
+        "GOOGLE_API_KEY": null,
+        "GOOGLE_APPLICATION_CREDENTIALS": null,
+        "AZURE_API_VERSION": null,
+        "OLLAMA_HOST": "ollama_host-5O2Gilefz9Hz",
+        "VERTEX_PROJECT": "vertex_project-oz9QvH0TEQNh",
+        "GOOGLE_PROJECT": "google_project-sUIwMl2lOjEv",
+        "VERTEX_LOCATION": null,
+        "ANTHROPIC_API_KEY": null,
+        "CONTINUUM_ALLOW_INSECURE": null,
+        "HOME": "/tmp/continuum-conformance-home"
+      },
+      "settings": {
+        "smart_gateway_url": null,
+        "smart_gateway_api_key": null
+      }
+    },
+    "expected": {
+      "version": "v1.0",
+      "llm": {
+        "provider": "openai",
+        "config": {
+          "model": "mistral/large",
+          "temperature": 1.0,
+          "api_key": ""
+        }
+      },
+      "embedder": {
+        "provider": "huggingface",
+        "config": {
+          "model": "text-embedding-3-small",
+          "embedding_dims": 768,
+          "api_key": "hf_api_key-llG5vpWxtOKV"
+        }
+      },
+      "vector_store": {
+        "provider": "qdrant",
+        "config": {
+          "host": "127.0.0.1",
+          "port": 9380,
+          "collection_name": "mems",
+          "embedding_model_dims": 768,
+          "api_key": "fake-key-0123456789abcdefABCDEF"
+        }
+      },
+      "history_db_path": "/tmp/continuum-conformance-home/abs/8/h.db",
+      "custom_prompt": "\u3cbd\u2003$-\ufb01\u205f\u00dfP\r4"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.config-to-mem0-config.0049",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "provider": "mem0",
+        "enabled": false,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "localhost",
+        "qdrant_port": 47371,
+        "qdrant_api_key": "fake-key-0123456789abcdefABCDEF",
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "localhost",
+        "milvus_port": 7335,
+        "milvus_uri": "https://in03-x.zilliz.example",
+        "milvus_token": null,
+        "milvus_collection": "orchestrator_memories",
+        "memory_llm_model": "gpt-4o-mini",
+        "memory_llm_temperature": 0.25,
+        "embedder_provider": "OpenAI",
+        "embedder_model": "text-embedding-3-small",
+        "embedding_dims": 768,
+        "embedder_api_key": null,
+        "embedder_api_base": null,
+        "history_db_path": "~/.orchestrator/memory_history.db",
+        "memory_isolation": "conversation",
+        "search_limit": 7,
+        "max_query_chars": null,
+        "reranker_enabled": false,
+        "custom_config": {}
+      },
+      "env": {
+        "OPENAI_API_KEY": null,
+        "AZURE_API_KEY": null,
+        "AZURE_OPENAI_API_KEY": null,
+        "HUGGINGFACE_API_KEY": "huggingface_api_key-Ph7d5KlxYvuY",
+        "HF_TOKEN": null,
+        "HF_API_KEY": null,
+        "COHERE_API_KEY": null,
+        "GEMINI_API_KEY": null,
+        "GOOGLE_API_KEY": null,
+        "GOOGLE_APPLICATION_CREDENTIALS": null,
+        "AZURE_API_VERSION": null,
+        "OLLAMA_HOST": null,
+        "VERTEX_PROJECT": null,
+        "GOOGLE_PROJECT": null,
+        "VERTEX_LOCATION": null,
+        "ANTHROPIC_API_KEY": null,
+        "CONTINUUM_ALLOW_INSECURE": null,
+        "HOME": "/tmp/continuum-conformance-home"
+      },
+      "settings": {
+        "smart_gateway_url": null,
+        "smart_gateway_api_key": null
+      }
+    },
+    "expected": {
+      "version": "v1.1",
+      "llm": {
+        "provider": "openai",
+        "config": {
+          "model": "gpt-4o-mini",
+          "temperature": 0.25,
+          "api_key": ""
+        }
+      },
+      "embedder": {
+        "provider": "openai",
+        "config": {
+          "model": "text-embedding-3-small",
+          "embedding_dims": 768
+        }
+      },
+      "vector_store": {
+        "provider": "qdrant",
+        "config": {
+          "host": "localhost",
+          "port": 47371,
+          "collection_name": "orchestrator_memories",
+          "embedding_model_dims": 768,
+          "api_key": "fake-key-0123456789abcdefABCDEF"
+        }
+      },
+      "history_db_path": "/tmp/continuum-conformance-home/.orchestrator/memory_history.db"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.config-to-mem0-config.0050",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "provider": "mem0",
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "localhost",
+        "qdrant_port": 44596,
+        "qdrant_api_key": "fake-key-0123456789abcdefABCDEF",
+        "qdrant_collection": "mems",
+        "milvus_host": "localhost",
+        "milvus_port": 12522,
+        "milvus_uri": null,
+        "milvus_token": null,
+        "milvus_collection": "orchestrator_memories",
+        "memory_llm_model": "gpt-4o-mini",
+        "memory_llm_temperature": 0.0,
+        "embedder_provider": "vertexai",
+        "embedder_model": "models/text-embedding-004",
+        "embedding_dims": 3072,
+        "embedder_api_key": null,
+        "embedder_api_base": "https://gw.example/v1",
+        "history_db_path": "~",
+        "memory_isolation": "agent",
+        "search_limit": 20,
+        "max_query_chars": 8000,
+        "reranker_enabled": true,
+        "custom_config": {
+          "graph_store": {
+            "provider": "neo4j"
+          }
+        }
+      },
+      "env": {
+        "OPENAI_API_KEY": null,
+        "AZURE_API_KEY": "azure_api_key-DDPs0WxNLzDN",
+        "AZURE_OPENAI_API_KEY": null,
+        "HUGGINGFACE_API_KEY": "huggingface_api_key-szPRtdTP1RRg",
+        "HF_TOKEN": null,
+        "HF_API_KEY": null,
+        "COHERE_API_KEY": null,
+        "GEMINI_API_KEY": "gemini_api_key-IkAj0nUmMaCT",
+        "GOOGLE_API_KEY": null,
+        "GOOGLE_APPLICATION_CREDENTIALS": null,
+        "AZURE_API_VERSION": null,
+        "OLLAMA_HOST": null,
+        "VERTEX_PROJECT": "vertex_project-rlvRUBqj8uN9",
+        "GOOGLE_PROJECT": "google_project-F9tLnZsYejmQ",
+        "VERTEX_LOCATION": null,
+        "ANTHROPIC_API_KEY": null,
+        "CONTINUUM_ALLOW_INSECURE": "1",
+        "HOME": "/tmp/continuum-conformance-home"
+      },
+      "settings": {
+        "smart_gateway_url": null,
+        "smart_gateway_api_key": null
+      }
+    },
+    "expected": {
+      "version": "v1.1",
+      "llm": {
+        "provider": "openai",
+        "config": {
+          "model": "gpt-4o-mini",
+          "temperature": 0.0,
+          "api_key": ""
+        }
+      },
+      "embedder": {
+        "provider": "vertexai",
+        "config": {
+          "model": "models/text-embedding-004",
+          "embedding_dims": 3072,
+          "project_id": "vertex_project-rlvRUBqj8uN9",
+          "location": "us-central1"
+        }
+      },
+      "vector_store": {
+        "provider": "qdrant",
+        "config": {
+          "host": "localhost",
+          "port": 44596,
+          "collection_name": "mems",
+          "embedding_model_dims": 3072,
+          "api_key": "fake-key-0123456789abcdefABCDEF"
+        }
+      },
+      "history_db_path": "/tmp/continuum-conformance-home",
+      "reranker": {
+        "provider": "cohere",
+        "config": {}
+      },
+      "graph_store": {
+        "provider": "neo4j"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.config-to-mem0-config.0051",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "provider": "mem0",
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "qdrant.internal.example",
+        "qdrant_port": 36794,
+        "qdrant_api_key": "fake-key-0123456789abcdefABCDEF",
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "zilliz.example",
+        "milvus_port": 61858,
+        "milvus_uri": "https://in03-x.zilliz.example",
+        "milvus_token": "fake-key-0123456789abcdefABCDEF",
+        "milvus_collection": "mems",
+        "memory_llm_model": "claude-3-5-haiku",
+        "memory_llm_temperature": 0.1,
+        "embedder_provider": "gemini",
+        "embedder_model": "models/text-embedding-004",
+        "embedding_dims": 768,
+        "embedder_api_key": null,
+        "embedder_api_base": null,
+        "history_db_path": "~/.orchestrator/memory_history.db",
+        "memory_isolation": "user",
+        "search_limit": 2,
+        "max_query_chars": 8000,
+        "reranker_enabled": true,
+        "custom_config": {}
+      },
+      "env": {
+        "OPENAI_API_KEY": null,
+        "AZURE_API_KEY": null,
+        "AZURE_OPENAI_API_KEY": null,
+        "HUGGINGFACE_API_KEY": null,
+        "HF_TOKEN": null,
+        "HF_API_KEY": null,
+        "COHERE_API_KEY": null,
+        "GEMINI_API_KEY": null,
+        "GOOGLE_API_KEY": "google_api_key-xgvLx0dQeaVT",
+        "GOOGLE_APPLICATION_CREDENTIALS": "google_application_credentials-6xG4vQClNR2D",
+        "AZURE_API_VERSION": "azure_api_version-Lp97aZ2a4DpJ",
+        "OLLAMA_HOST": null,
+        "VERTEX_PROJECT": null,
+        "GOOGLE_PROJECT": "google_project-yrHWWSNgScT8",
+        "VERTEX_LOCATION": null,
+        "ANTHROPIC_API_KEY": null,
+        "CONTINUUM_ALLOW_INSECURE": null,
+        "HOME": "/tmp/continuum-conformance-home"
+      },
+      "settings": {
+        "smart_gateway_url": null,
+        "smart_gateway_api_key": null
+      }
+    },
+    "expected": {
+      "version": "v1.1",
+      "llm": {
+        "provider": "anthropic",
+        "config": {
+          "model": "claude-3-5-haiku",
+          "temperature": 0.1,
+          "api_key": ""
+        }
+      },
+      "embedder": {
+        "provider": "gemini",
+        "config": {
+          "model": "models/text-embedding-004",
+          "embedding_dims": 768,
+          "api_key": "google_api_key-xgvLx0dQeaVT"
+        }
+      },
+      "vector_store": {
+        "provider": "milvus",
+        "config": {
+          "collection_name": "mems",
+          "embedding_model_dims": 768,
+          "url": "https://in03-x.zilliz.example",
+          "token": "fake-key-0123456789abcdefABCDEF"
+        }
+      },
+      "history_db_path": "/tmp/continuum-conformance-home/.orchestrator/memory_history.db",
+      "reranker": {
+        "provider": "cohere",
+        "config": {}
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.config-to-mem0-config.0052",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "provider": "mem0",
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "qdrant.internal.example",
+        "qdrant_port": 19346,
+        "qdrant_api_key": null,
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "zilliz.example",
+        "milvus_port": 44243,
+        "milvus_uri": "http://localhost:19530",
+        "milvus_token": "fake-key-0123456789abcdefABCDEF",
+        "milvus_collection": "orchestrator_memories",
+        "memory_llm_model": "gpt-4.1",
+        "memory_llm_temperature": 0.7,
+        "embedder_provider": "azure_openai",
+        "embedder_model": "nomic-embed-text",
+        "embedding_dims": 3072,
+        "embedder_api_key": null,
+        "embedder_api_base": null,
+        "history_db_path": "~/.orchestrator/memory_history.db",
+        "memory_isolation": "agent",
+        "search_limit": 4,
+        "max_query_chars": null,
+        "reranker_enabled": true,
+        "custom_config": {
+          "graph_store": {
+            "provider": "neo4j"
+          }
+        }
+      },
+      "env": {
+        "OPENAI_API_KEY": null,
+        "AZURE_API_KEY": "azure_api_key-sPM6hzR5yYep",
+        "AZURE_OPENAI_API_KEY": null,
+        "HUGGINGFACE_API_KEY": null,
+        "HF_TOKEN": null,
+        "HF_API_KEY": null,
+        "COHERE_API_KEY": "cohere_api_key-A9DaFAS45FwR",
+        "GEMINI_API_KEY": "gemini_api_key-3TEG865tTkWS",
+        "GOOGLE_API_KEY": null,
+        "GOOGLE_APPLICATION_CREDENTIALS": null,
+        "AZURE_API_VERSION": null,
+        "OLLAMA_HOST": "ollama_host-Cfq5JLijh0FZ",
+        "VERTEX_PROJECT": null,
+        "GOOGLE_PROJECT": "google_project-Oci9wQ0wnZUk",
+        "VERTEX_LOCATION": null,
+        "ANTHROPIC_API_KEY": null,
+        "CONTINUUM_ALLOW_INSECURE": null,
+        "HOME": "/tmp/continuum-conformance-home"
+      },
+      "settings": {
+        "smart_gateway_url": null,
+        "smart_gateway_api_key": "gw-zkdZgoHWX0Dd"
+      }
+    },
+    "expected": {
+      "version": "v1.1",
+      "llm": {
+        "provider": "openai",
+        "config": {
+          "model": "gpt-4.1",
+          "temperature": 0.7,
+          "api_key": ""
+        }
+      },
+      "embedder": {
+        "provider": "azure_openai",
+        "config": {
+          "model": "nomic-embed-text",
+          "embedding_dims": 3072,
+          "api_key": "azure_api_key-sPM6hzR5yYep",
+          "azure_kwargs": {
+            "api_version": "2024-02-15-preview"
+          }
+        }
+      },
+      "vector_store": {
+        "provider": "milvus",
+        "config": {
+          "collection_name": "orchestrator_memories",
+          "embedding_model_dims": 3072,
+          "url": "http://localhost:19530",
+          "token": "fake-key-0123456789abcdefABCDEF"
+        }
+      },
+      "history_db_path": "/tmp/continuum-conformance-home/.orchestrator/memory_history.db",
+      "reranker": {
+        "provider": "cohere",
+        "config": {}
+      },
+      "graph_store": {
+        "provider": "neo4j"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.config-to-mem0-config.0053",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "provider": "mem0",
+        "enabled": false,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "localhost",
+        "qdrant_port": 23994,
+        "qdrant_api_key": "fake-key-0123456789abcdefABCDEF",
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "localhost",
+        "milvus_port": 7276,
+        "milvus_uri": null,
+        "milvus_token": "fake-key-0123456789abcdefABCDEF",
+        "milvus_collection": "mems",
+        "memory_llm_model": "mistral/large",
+        "memory_llm_temperature": 0.0,
+        "embedder_provider": "voyage",
+        "embedder_model": "nomic-embed-text",
+        "embedding_dims": 1536,
+        "embedder_api_key": null,
+        "embedder_api_base": "http://localhost:11434",
+        "history_db_path": "~/h.db",
+        "memory_isolation": "user",
+        "search_limit": 17,
+        "max_query_chars": 8000,
+        "reranker_enabled": false,
+        "custom_config": {}
+      },
+      "env": {
+        "OPENAI_API_KEY": "openai_api_key-3qQkoG4qS0d4",
+        "AZURE_API_KEY": null,
+        "AZURE_OPENAI_API_KEY": null,
+        "HUGGINGFACE_API_KEY": null,
+        "HF_TOKEN": null,
+        "HF_API_KEY": "hf_api_key-dvj2NapJcFnx",
+        "COHERE_API_KEY": null,
+        "GEMINI_API_KEY": null,
+        "GOOGLE_API_KEY": null,
+        "GOOGLE_APPLICATION_CREDENTIALS": "google_application_credentials-fploupNyyHlt",
+        "AZURE_API_VERSION": "azure_api_version-FF9ziAbeDHnv",
+        "OLLAMA_HOST": null,
+        "VERTEX_PROJECT": null,
+        "GOOGLE_PROJECT": null,
+        "VERTEX_LOCATION": null,
+        "ANTHROPIC_API_KEY": "anthropic_api_key-n6eO5HvMPLRq",
+        "CONTINUUM_ALLOW_INSECURE": null,
+        "HOME": "/tmp/continuum-conformance-home"
+      },
+      "settings": {
+        "smart_gateway_url": null,
+        "smart_gateway_api_key": null
+      }
+    },
+    "expected": {
+      "error": "MemoryConfigurationError",
+      "message": "[MEMORY_CONFIG_ERROR] Unsupported embedder provider: voyage. Supported: openai, azure_openai, huggingface, ollama, gemini, vertexai, cohere | Context: config_key=embedder_provider"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.config-to-mem0-config.0054",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "provider": "mem0",
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "qdrant",
+        "qdrant_port": 35747,
+        "qdrant_api_key": "fake-key-0123456789abcdefABCDEF",
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "milvus",
+        "milvus_port": 41386,
+        "milvus_uri": "https://in03-x.zilliz.example",
+        "milvus_token": "fake-key-0123456789abcdefABCDEF",
+        "milvus_collection": "mems",
+        "memory_llm_model": "o3-mini",
+        "memory_llm_temperature": 0.0,
+        "embedder_provider": "cohere",
+        "embedder_model": "text-embedding-3-small",
+        "embedding_dims": 1536,
+        "embedder_api_key": null,
+        "embedder_api_base": null,
+        "history_db_path": "~/.orchestrator/memory_history.db",
+        "memory_isolation": "conversation",
+        "search_limit": 8,
+        "max_query_chars": null,
+        "reranker_enabled": true,
+        "custom_config": {
+          "graph_store": {
+            "provider": "neo4j"
+          }
+        }
+      },
+      "env": {
+        "OPENAI_API_KEY": null,
+        "AZURE_API_KEY": null,
+        "AZURE_OPENAI_API_KEY": "azure_openai_api_key-BzbJK9Tva752",
+        "HUGGINGFACE_API_KEY": null,
+        "HF_TOKEN": null,
+        "HF_API_KEY": null,
+        "COHERE_API_KEY": null,
+        "GEMINI_API_KEY": null,
+        "GOOGLE_API_KEY": "google_api_key-w8d3dxXF7CPy",
+        "GOOGLE_APPLICATION_CREDENTIALS": null,
+        "AZURE_API_VERSION": null,
+        "OLLAMA_HOST": null,
+        "VERTEX_PROJECT": "vertex_project-PgKP3T87JCwB",
+        "GOOGLE_PROJECT": null,
+        "VERTEX_LOCATION": null,
+        "ANTHROPIC_API_KEY": "anthropic_api_key-mVqmOZbycSFN",
+        "CONTINUUM_ALLOW_INSECURE": "1",
+        "HOME": "/tmp/continuum-conformance-home"
+      },
+      "settings": {
+        "smart_gateway_url": null,
+        "smart_gateway_api_key": null
+      }
+    },
+    "expected": {
+      "version": "v1.1",
+      "llm": {
+        "provider": "openai",
+        "config": {
+          "model": "o3-mini",
+          "temperature": 0.0,
+          "api_key": ""
+        }
+      },
+      "embedder": {
+        "provider": "cohere",
+        "config": {
+          "model": "text-embedding-3-small",
+          "embedding_dims": 1536
+        }
+      },
+      "vector_store": {
+        "provider": "milvus",
+        "config": {
+          "collection_name": "mems",
+          "embedding_model_dims": 1536,
+          "url": "https://in03-x.zilliz.example",
+          "token": "fake-key-0123456789abcdefABCDEF"
+        }
+      },
+      "history_db_path": "/tmp/continuum-conformance-home/.orchestrator/memory_history.db",
+      "reranker": {
+        "provider": "cohere",
+        "config": {}
+      },
+      "graph_store": {
+        "provider": "neo4j"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.config-to-mem0-config.0055",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "provider": "mem0",
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "localhost",
+        "qdrant_port": 49712,
+        "qdrant_api_key": "fake-key-0123456789abcdefABCDEF",
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "localhost",
+        "milvus_port": 19161,
+        "milvus_uri": "http://localhost:19530",
+        "milvus_token": null,
+        "milvus_collection": "orchestrator_memories",
+        "memory_llm_model": "llama3",
+        "memory_llm_temperature": 0.7,
+        "embedder_provider": "OpenAI",
+        "embedder_model": "models/text-embedding-004",
+        "embedding_dims": 768,
+        "embedder_api_key": "embed-ARnkQU5GlIcJ",
+        "embedder_api_base": null,
+        "history_db_path": "~/h.db",
+        "memory_isolation": "conversation",
+        "search_limit": 15,
+        "max_query_chars": 59745,
+        "reranker_enabled": true,
+        "custom_config": {}
+      },
+      "env": {
+        "OPENAI_API_KEY": null,
+        "AZURE_API_KEY": null,
+        "AZURE_OPENAI_API_KEY": "azure_openai_api_key-vnZO5bnsGNFI",
+        "HUGGINGFACE_API_KEY": null,
+        "HF_TOKEN": "hf_token-n37j4aNBeD81",
+        "HF_API_KEY": "hf_api_key-nDLpn1xctFlL",
+        "COHERE_API_KEY": null,
+        "GEMINI_API_KEY": null,
+        "GOOGLE_API_KEY": "google_api_key-j67HADE0W4bm",
+        "GOOGLE_APPLICATION_CREDENTIALS": null,
+        "AZURE_API_VERSION": "azure_api_version-Z1ekdfxi56ka",
+        "OLLAMA_HOST": null,
+        "VERTEX_PROJECT": null,
+        "GOOGLE_PROJECT": null,
+        "VERTEX_LOCATION": "vertex_location-RyiM5EoaTBxg",
+        "ANTHROPIC_API_KEY": null,
+        "CONTINUUM_ALLOW_INSECURE": null,
+        "HOME": "/tmp/continuum-conformance-home"
+      },
+      "settings": {
+        "smart_gateway_url": null,
+        "smart_gateway_api_key": null
+      }
+    },
+    "expected": {
+      "version": "v1.1",
+      "llm": {
+        "provider": "openai",
+        "config": {
+          "model": "llama3",
+          "temperature": 0.7,
+          "api_key": ""
+        }
+      },
+      "embedder": {
+        "provider": "openai",
+        "config": {
+          "model": "models/text-embedding-004",
+          "embedding_dims": 768,
+          "api_key": "embed-ARnkQU5GlIcJ"
+        }
+      },
+      "vector_store": {
+        "provider": "milvus",
+        "config": {
+          "collection_name": "orchestrator_memories",
+          "embedding_model_dims": 768,
+          "url": "http://localhost:19530",
+          "token": ""
+        }
+      },
+      "history_db_path": "/tmp/continuum-conformance-home/h.db",
+      "reranker": {
+        "provider": "cohere",
+        "config": {}
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.config-to-mem0-config.0056",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "provider": "mem0",
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "127.0.0.1",
+        "qdrant_port": 42649,
+        "qdrant_api_key": null,
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "localhost",
+        "milvus_port": 17355,
+        "milvus_uri": null,
+        "milvus_token": null,
+        "milvus_collection": "mems",
+        "memory_llm_model": "chatgpt-4o-latest",
+        "memory_llm_temperature": 0.7,
+        "embedder_provider": "voyage",
+        "embedder_model": "openai/text-embedding-3-large",
+        "embedding_dims": 1536,
+        "embedder_api_key": "embed-0w1klgosdr4T",
+        "embedder_api_base": null,
+        "history_db_path": "/tmp/continuum-conformance-home/abs/2/h.db",
+        "memory_isolation": "user",
+        "search_limit": 7,
+        "max_query_chars": 8000,
+        "reranker_enabled": false,
+        "custom_config": {}
+      },
+      "env": {
+        "OPENAI_API_KEY": "openai_api_key-5XgUzrAcT7fG",
+        "AZURE_API_KEY": null,
+        "AZURE_OPENAI_API_KEY": null,
+        "HUGGINGFACE_API_KEY": "huggingface_api_key-PocWR1nD5bzY",
+        "HF_TOKEN": "hf_token-lyeYFrGy6PZ3",
+        "HF_API_KEY": "hf_api_key-9xqNl70yycY0",
+        "COHERE_API_KEY": null,
+        "GEMINI_API_KEY": null,
+        "GOOGLE_API_KEY": null,
+        "GOOGLE_APPLICATION_CREDENTIALS": "google_application_credentials-IFF58cEynGQw",
+        "AZURE_API_VERSION": null,
+        "OLLAMA_HOST": "ollama_host-SlfNZKjGWZzV",
+        "VERTEX_PROJECT": null,
+        "GOOGLE_PROJECT": "google_project-pPdVvIdGuciN",
+        "VERTEX_LOCATION": null,
+        "ANTHROPIC_API_KEY": "anthropic_api_key-lW6Dt5HQNwOi",
+        "CONTINUUM_ALLOW_INSECURE": "1",
+        "HOME": "/tmp/continuum-conformance-home"
+      },
+      "settings": {
+        "smart_gateway_url": "https://gateway.example/v1",
+        "smart_gateway_api_key": "gw-v4hnYWTV2xNg"
+      }
+    },
+    "expected": {
+      "error": "MemoryConfigurationError",
+      "message": "[MEMORY_CONFIG_ERROR] Unsupported embedder provider: voyage. Supported: openai, azure_openai, huggingface, ollama, gemini, vertexai, cohere | Context: config_key=embedder_provider"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.config-to-mem0-config.0057",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "provider": "mem0",
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "127.0.0.1",
+        "qdrant_port": 37619,
+        "qdrant_api_key": null,
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "milvus",
+        "milvus_port": 39515,
+        "milvus_uri": "http://localhost:19530",
+        "milvus_token": "fake-key-0123456789abcdefABCDEF",
+        "milvus_collection": "orchestrator_memories",
+        "memory_llm_model": "gemini-2.0-flash",
+        "memory_llm_temperature": 0.25,
+        "embedder_provider": "vertex_ai",
+        "embedder_model": "text-embedding-3-small",
+        "embedding_dims": 768,
+        "embedder_api_key": null,
+        "embedder_api_base": "https://gw.example/v1",
+        "history_db_path": "~/h.db",
+        "memory_isolation": "agent",
+        "search_limit": 3,
+        "max_query_chars": 8000,
+        "reranker_enabled": false,
+        "custom_config": {
+          "graph_store": {
+            "provider": "neo4j"
+          }
+        }
+      },
+      "env": {
+        "OPENAI_API_KEY": null,
+        "AZURE_API_KEY": null,
+        "AZURE_OPENAI_API_KEY": null,
+        "HUGGINGFACE_API_KEY": "huggingface_api_key-6901hOWIumCa",
+        "HF_TOKEN": null,
+        "HF_API_KEY": null,
+        "COHERE_API_KEY": null,
+        "GEMINI_API_KEY": null,
+        "GOOGLE_API_KEY": "google_api_key-V6lwxrOU2aby",
+        "GOOGLE_APPLICATION_CREDENTIALS": null,
+        "AZURE_API_VERSION": "azure_api_version-sFNGhp43zp1X",
+        "OLLAMA_HOST": null,
+        "VERTEX_PROJECT": null,
+        "GOOGLE_PROJECT": null,
+        "VERTEX_LOCATION": "vertex_location-TWOBS25DW9Df",
+        "ANTHROPIC_API_KEY": null,
+        "CONTINUUM_ALLOW_INSECURE": null,
+        "HOME": "/tmp/continuum-conformance-home"
+      },
+      "settings": {
+        "smart_gateway_url": null,
+        "smart_gateway_api_key": null
+      }
+    },
+    "expected": {
+      "version": "v1.1",
+      "llm": {
+        "provider": "gemini",
+        "config": {
+          "model": "gemini-2.0-flash",
+          "temperature": 0.25,
+          "api_key": ""
+        }
+      },
+      "embedder": {
+        "provider": "vertexai",
+        "config": {
+          "model": "text-embedding-3-small",
+          "embedding_dims": 768,
+          "location": "vertex_location-TWOBS25DW9Df"
+        }
+      },
+      "vector_store": {
+        "provider": "qdrant",
+        "config": {
+          "host": "127.0.0.1",
+          "port": 37619,
+          "collection_name": "orchestrator_memories",
+          "embedding_model_dims": 768
+        }
+      },
+      "history_db_path": "/tmp/continuum-conformance-home/h.db",
+      "graph_store": {
+        "provider": "neo4j"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.config-to-mem0-config.0058",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "provider": "mem0",
+        "enabled": true,
+        "vector_store_provider": "milvus",
+        "qdrant_host": "qdrant",
+        "qdrant_port": 36999,
+        "qdrant_api_key": null,
+        "qdrant_collection": "mems",
+        "milvus_host": "milvus",
+        "milvus_port": 38402,
+        "milvus_uri": "http://localhost:19530",
+        "milvus_token": null,
+        "milvus_collection": "orchestrator_memories",
+        "memory_llm_model": "llama3",
+        "memory_llm_temperature": 0.0,
+        "embedder_provider": "hf",
+        "embedder_model": "models/text-embedding-004",
+        "embedding_dims": 768,
+        "embedder_api_key": null,
+        "embedder_api_base": "http://localhost:11434",
+        "history_db_path": "~/.orchestrator/memory_history.db",
+        "memory_isolation": "conversation",
+        "search_limit": 8,
+        "max_query_chars": 8000,
+        "reranker_enabled": false,
+        "custom_config": {
+          "graph_store": {
+            "provider": "neo4j"
+          }
+        }
+      },
+      "env": {
+        "OPENAI_API_KEY": "openai_api_key-dqOR5R6NZtdC",
+        "AZURE_API_KEY": null,
+        "AZURE_OPENAI_API_KEY": null,
+        "HUGGINGFACE_API_KEY": "huggingface_api_key-qa1pTbWY7Aws",
+        "HF_TOKEN": null,
+        "HF_API_KEY": null,
+        "COHERE_API_KEY": null,
+        "GEMINI_API_KEY": "gemini_api_key-JxOOwz6i6jwe",
+        "GOOGLE_API_KEY": null,
+        "GOOGLE_APPLICATION_CREDENTIALS": null,
+        "AZURE_API_VERSION": "azure_api_version-e72aZ7sYvtMq",
+        "OLLAMA_HOST": "ollama_host-4V2rGJ37RRBs",
+        "VERTEX_PROJECT": "vertex_project-rGje5ceFZXck",
+        "GOOGLE_PROJECT": "google_project-Dldi7bUPgLqy",
+        "VERTEX_LOCATION": "vertex_location-6ZdniXumAKy5",
+        "ANTHROPIC_API_KEY": "anthropic_api_key-F2R3uXbtEgkM",
+        "CONTINUUM_ALLOW_INSECURE": null,
+        "HOME": "/tmp/continuum-conformance-home"
+      },
+      "settings": {
+        "smart_gateway_url": "https://gateway.example/v1",
+        "smart_gateway_api_key": "gw-zw8LF3v1VQfx"
+      }
+    },
+    "expected": {
+      "version": "v1.1",
+      "llm": {
+        "provider": "openai",
+        "config": {
+          "model": "openai/gpt-4o-mini",
+          "temperature": 0.0,
+          "api_key": "gw-zw8LF3v1VQfx",
+          "openai_base_url": "https://gateway.example/v1"
+        }
+      },
+      "embedder": {
+        "provider": "huggingface",
+        "config": {
+          "model": "models/text-embedding-004",
+          "embedding_dims": 768,
+          "api_key": "gw-zw8LF3v1VQfx"
+        }
+      },
+      "vector_store": {
+        "provider": "milvus",
+        "config": {
+          "collection_name": "orchestrator_memories",
+          "embedding_model_dims": 768,
+          "url": "http://localhost:19530",
+          "token": ""
+        }
+      },
+      "history_db_path": "/tmp/continuum-conformance-home/.orchestrator/memory_history.db",
+      "graph_store": {
+        "provider": "neo4j"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.config-to-mem0-config.0059",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "config": {
+        "provider": "mem0",
+        "enabled": true,
+        "vector_store_provider": "qdrant",
+        "qdrant_host": "127.0.0.1",
+        "qdrant_port": 46774,
+        "qdrant_api_key": "fake-key-0123456789abcdefABCDEF",
+        "qdrant_collection": "orchestrator_memories",
+        "milvus_host": "localhost",
+        "milvus_port": 39511,
+        "milvus_uri": null,
+        "milvus_token": "fake-key-0123456789abcdefABCDEF",
+        "milvus_collection": "mems",
+        "memory_llm_model": "gpt-4.1",
+        "memory_llm_temperature": 1.0,
+        "embedder_provider": "openai",
+        "embedder_model": "embed-english-v3.0",
+        "embedding_dims": 384,
+        "embedder_api_key": null,
+        "embedder_api_base": null,
+        "history_db_path": "~",
+        "memory_isolation": "conversation",
+        "search_limit": 13,
+        "max_query_chars": 13083,
+        "reranker_enabled": true,
+        "custom_config": {
+          "version": "v1.0",
+          "custom_prompt": "\udbbc\udc29\ud83c\udc92\u000b'"
+        }
+      },
+      "env": {
+        "OPENAI_API_KEY": null,
+        "AZURE_API_KEY": "azure_api_key-CdekZCuKMoAp",
+        "AZURE_OPENAI_API_KEY": "azure_openai_api_key-yutLx7YMttQ0",
+        "HUGGINGFACE_API_KEY": null,
+        "HF_TOKEN": null,
+        "HF_API_KEY": null,
+        "COHERE_API_KEY": null,
+        "GEMINI_API_KEY": null,
+        "GOOGLE_API_KEY": "google_api_key-nEMZMjAoRrzX",
+        "GOOGLE_APPLICATION_CREDENTIALS": null,
+        "AZURE_API_VERSION": null,
+        "OLLAMA_HOST": null,
+        "VERTEX_PROJECT": null,
+        "GOOGLE_PROJECT": null,
+        "VERTEX_LOCATION": "vertex_location-F8383rWM4qA8",
+        "ANTHROPIC_API_KEY": null,
+        "CONTINUUM_ALLOW_INSECURE": "1",
+        "HOME": "/tmp/continuum-conformance-home"
+      },
+      "settings": {
+        "smart_gateway_url": "https://gateway.example/v1",
+        "smart_gateway_api_key": null
+      }
+    },
+    "expected": {
+      "version": "v1.0",
+      "llm": {
+        "provider": "openai",
+        "config": {
+          "model": "gpt-4.1",
+          "temperature": 1.0,
+          "api_key": ""
+        }
+      },
+      "embedder": {
+        "provider": "openai",
+        "config": {
+          "model": "embed-english-v3.0",
+          "embedding_dims": 384
+        }
+      },
+      "vector_store": {
+        "provider": "qdrant",
+        "config": {
+          "host": "127.0.0.1",
+          "port": 46774,
+          "collection_name": "orchestrator_memories",
+          "embedding_model_dims": 384,
+          "api_key": "fake-key-0123456789abcdefABCDEF"
+        }
+      },
+      "history_db_path": "/tmp/continuum-conformance-home",
+      "reranker": {
+        "provider": "cohere",
+        "config": {}
+      },
+      "custom_prompt": "\udbbc\udc29\ud83c\udc92\u000b'"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  }
+]

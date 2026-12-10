@@ -1,0 +1,181 @@
+{
+  "schema": "continuum-cassette/1",
+  "recorded_with": {
+    "sdk": "python",
+    "version": "2.1.0",
+    "at": "2026-12-10T18:57:42.219253+00:00",
+    "synthetic": true,
+    "note": "synthetic, re-record in nightly"
+  },
+  "interactions": [
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Analyze this user request and determine which agent should handle it.\n\nAvailable agents:\n- w0-c: w0-c handles billing refund\n- w1-c: w1-c handles server outage\n- w2-a: w2-a handles weather in Oslo\n\nUser request: hello 🙂 naïve naïve 42 café menu\n\nRespond with ONLY the agent name from the list above, or \"none\" if no agent fits.\nAgent name:"
+            }
+          ],
+          "max_tokens": 4096,
+          "temperature": 0.1
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wfe9597dff",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "w2-a",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 14,
+            "completion_tokens": 5,
+            "total_tokens": 19
+          }
+        },
+        "sse": null
+      }
+    },
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "system",
+              "content": "gamma 🙂 café"
+            },
+            {
+              "role": "user",
+              "content": "hello 🙂 naïve naïve 42 café menu"
+            }
+          ],
+          "temperature": 0.7
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wfe78f4c0e",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "beta q\"uote q\"uote beta 42 back\\slash x naïve q\"uote",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 13,
+            "completion_tokens": 5,
+            "total_tokens": 18
+          }
+        },
+        "sse": null
+      }
+    }
+  ],
+  "call": {
+    "name": "router_llm-02",
+    "pattern": "router_llm",
+    "base": "router_llm",
+    "input": "hello 🙂 naïve naïve 42 café menu",
+    "agents": [
+      {
+        "name": "w0-c",
+        "instructions": "café"
+      },
+      {
+        "name": "w1-c",
+        "instructions": "beta gamma 🙂 beta naïve"
+      },
+      {
+        "name": "w2-a",
+        "instructions": "gamma 🙂 café"
+      }
+    ],
+    "merge": "concatenate",
+    "pass_full_history": false,
+    "max_iterations": 3,
+    "max_reflections": 2,
+    "summarise": true,
+    "truncate_chars": 2000,
+    "replanning": false,
+    "max_steps": 4,
+    "fork_pick": 0.39957826312045,
+    "fork_edit": "naïve back\\slash x",
+    "seed": "20261211:router_llm:2",
+    "expected": {
+      "response": {
+        "content": "beta q\"uote q\"uote beta 42 back\\slash x naïve q\"uote",
+        "status": "success",
+        "error": null,
+        "turn_count": 1,
+        "agent_name": "wf-router_llm",
+        "agents_used": [
+          "wf-router_llm",
+          "w2-a"
+        ],
+        "usage": [
+          13,
+          5,
+          18
+        ],
+        "trace": "{\"completed_at\": \"<ts>\", \"created_at\": \"<ts>\", \"edit\": null, \"final_response\": \"beta q\\\"uote q\\\"uote beta 42 back\\\\slash x naïve q\\\"uote\", \"forked_from_step\": null, \"handoff_chain\": [], \"metrics\": {\"agents\": [\"w2-a\", \"wf-router_llm\"], \"error_count\": 0, \"step_count\": 2, \"total_latency_ms\": 0, \"total_tokens\": 18, \"turn_count\": 1}, \"parent_run_id\": null, \"root_agent\": \"wf-router_llm\", \"run_id\": \"<id>\", \"schema_version\": 2, \"status\": \"success\", \"steps\": [{\"agent_name\": \"wf-router_llm\", \"agent_stack\": [\"wf-router_llm\"], \"completion_tokens\": 0, \"data_labels\": [], \"decision\": {\"forced\": false, \"route\": \"w2-a\"}, \"error\": null, \"input\": \"hello 🙂 naïve naïve 42 café menu\", \"kind\": \"routing\", \"latency_ms\": 0, \"messages_snapshot\": null, \"output\": null, \"parent_id\": null, \"prompt_tokens\": 0, \"rationale\": \"routed to w2-a\", \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s1\", \"total_tokens\": 0, \"turn\": 0}, {\"agent_name\": \"w2-a\", \"agent_stack\": [\"w2-a\"], \"completion_tokens\": 5, \"data_labels\": [], \"decision\": \"final_answer\", \"error\": null, \"input\": null, \"kind\": \"llm_call\", \"latency_ms\": 0, \"messages_snapshot\": [{\"content\": \"gamma 🙂 café\", \"role\": \"system\"}, {\"content\": \"hello 🙂 naïve naïve 42 café menu\", \"role\": \"user\"}], \"output\": \"beta q\\\"uote q\\\"uote beta 42 back\\\\slash x naïve q\\\"uote\", \"parent_id\": null, \"prompt_tokens\": 13, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s2\", \"total_tokens\": 18, \"turn\": 1}], \"user_query\": \"hello 🙂 naïve naïve 42 café menu\"}"
+      }
+    }
+  }
+}

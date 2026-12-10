@@ -1,0 +1,31 @@
+# CODEOWNERS: automatic review requests.
+# Each line is a glob pattern followed by GitHub handles or teams. Last matching pattern wins.
+# See: https://docs.github.com/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+# Default owner: every PR
+*                               @bhavik-shyftlabs
+
+# Source and tests
+/packages/                      @bhavik-shyftlabs
+/tests/                         @bhavik-shyftlabs
+/conformance/                   @bhavik-shyftlabs
+
+# Docs
+/docs/                          @bhavik-shyftlabs
+*.md                            @bhavik-shyftlabs
+
+# Build and dependency manifests
+/package.json                   @bhavik-shyftlabs
+/pnpm-lock.yaml                 @bhavik-shyftlabs
+/pnpm-workspace.yaml            @bhavik-shyftlabs
+/.changeset/config.json         @bhavik-shyftlabs
+/tools/                         @bhavik-shyftlabs
+/docker/                        @bhavik-shyftlabs
+
+# CI / governance
+/.github/                       @bhavik-shyftlabs
+/SECURITY.md                    @bhavik-shyftlabs
+/MAINTAINERS.md                 @bhavik-shyftlabs
+
+# Agent instructions: they steer automated contributors, so changes need explicit maintainer review.
+/AGENTS.md                      @bhavik-shyftlabs @tom-shyftlabs

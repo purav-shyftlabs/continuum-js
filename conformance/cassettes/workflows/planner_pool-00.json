@@ -1,0 +1,296 @@
+{
+  "schema": "continuum-cassette/1",
+  "recorded_with": {
+    "sdk": "python",
+    "version": "2.1.0",
+    "at": "2026-12-10T18:57:42.183167+00:00",
+    "synthetic": true,
+    "note": "synthetic, re-record in nightly"
+  },
+  "interactions": [
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "user",
+              "content": "You are a planning agent. Break down the following goal into ordered steps.\n\nGoal: x 日本 travel\n\nAvailable agents:\n- w0-c: 🙂 hello gamma\n- w1-c: q\"uote\n\nOutput a JSON object with this exact format:\n{\n  \"steps\": [\n    {\"step_id\": \"1\", \"agent_name\": \"<name from list>\", \"instruction\": \"<what this step does>\"},\n    ...\n  ]\n}\n\nRules:\n- Only use agents from the list above\n- Maximum 4 steps\n- Each step's output becomes the next step's input\n- If the goal produces a document or content piece across multiple steps, the LAST step must combine all previous outputs into the final complete result\n- Output only valid JSON, nothing else"
+            }
+          ],
+          "max_tokens": 2000,
+          "temperature": 0.2
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wf2fa1e5b5",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "```json\n{\"steps\": [{\"step_id\": \"1\", \"instruction\": \"alpha \\ud83d\\ude42\", \"agent_name\": \"w0-c\"}, {\"step_id\": \"2\", \"instruction\": \"q\\\"uote gamma gamma\", \"agent_name\": \"w1-c\"}]}\n```",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 13,
+            "completion_tokens": 5,
+            "total_tokens": 18
+          }
+        },
+        "sse": null
+      }
+    },
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "system",
+              "content": "🙂 hello gamma"
+            },
+            {
+              "role": "user",
+              "content": "alpha 🙂\n\nInput:\nx 日本 travel"
+            }
+          ],
+          "temperature": 0.7
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wf6241d80b",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "x alpha 日本 gamma hello back\\slash alpha hello 日本",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 16,
+            "completion_tokens": 5,
+            "total_tokens": 21
+          }
+        },
+        "sse": null
+      }
+    },
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Goal: x 日本 travel\n\nLast step output: x alpha 日本 gamma hello back\\slash alpha hello 日本\n\nRemaining planned steps:\n  2: w1-c — q\"uote gamma gamma\n\nAvailable agents: w0-c, w1-c\n\nDoes the remaining plan still make sense given the last output?\nReply ONLY with \"CONTINUE\" if valid, or a JSON object if replanning needed:\n  {\"steps\": [{\"step_id\": \"...\", \"agent_name\": \"...\", \"instruction\": \"...\"}]}"
+            }
+          ],
+          "max_tokens": 1500,
+          "temperature": 0.2
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wf628db0c7",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "CONTINUE",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 11,
+            "completion_tokens": 5,
+            "total_tokens": 16
+          }
+        },
+        "sse": null
+      }
+    },
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "system",
+              "content": "q\"uote"
+            },
+            {
+              "role": "user",
+              "content": "q\"uote gamma gamma\n\nInput:\nx alpha 日本 gamma hello back\\slash alpha hello 日本"
+            }
+          ],
+          "temperature": 0.7
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wfa0764c32",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "naïve gamma beta hello back\\slash 42 back\\slash hello",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 14,
+            "completion_tokens": 5,
+            "total_tokens": 19
+          }
+        },
+        "sse": null
+      }
+    }
+  ],
+  "call": {
+    "name": "planner_pool-00",
+    "pattern": "planner_pool",
+    "base": "planner_pool",
+    "input": "x 日本 travel",
+    "agents": [
+      {
+        "name": "w0-c",
+        "instructions": "🙂 hello gamma"
+      },
+      {
+        "name": "w1-c",
+        "instructions": "q\"uote"
+      }
+    ],
+    "merge": "structured",
+    "pass_full_history": false,
+    "max_iterations": 3,
+    "max_reflections": 1,
+    "summarise": false,
+    "truncate_chars": 40,
+    "replanning": true,
+    "max_steps": 4,
+    "fork_pick": 0.2222974968743744,
+    "fork_edit": "q\"uote x",
+    "seed": "20261211:planner_pool:0",
+    "expected": {
+      "response": {
+        "content": "naïve gamma beta hello back\\slash 42 back\\slash hello",
+        "status": "success",
+        "error": null,
+        "turn_count": 2,
+        "agent_name": "wf-planner_pool",
+        "agents_used": [
+          "w0-c",
+          "w1-c"
+        ],
+        "usage": [
+          54,
+          20,
+          74
+        ],
+        "trace": "{\"completed_at\": \"<ts>\", \"created_at\": \"<ts>\", \"edit\": null, \"final_response\": \"naïve gamma beta hello back\\\\slash 42 back\\\\slash hello\", \"forked_from_step\": null, \"handoff_chain\": [], \"metrics\": {\"agents\": [\"w0-c\", \"w1-c\", \"wf-planner_pool\"], \"error_count\": 0, \"step_count\": 5, \"total_latency_ms\": 0, \"total_tokens\": 40, \"turn_count\": 1}, \"parent_run_id\": null, \"root_agent\": \"wf-planner_pool\", \"run_id\": \"<id>\", \"schema_version\": 2, \"status\": \"success\", \"steps\": [{\"agent_name\": \"wf-planner_pool\", \"agent_stack\": [\"wf-planner_pool\"], \"completion_tokens\": 0, \"data_labels\": [], \"decision\": {\"label\": \"plan\", \"plan\": [{\"agent_name\": \"w0-c\", \"instruction\": \"alpha 🙂\", \"step_id\": \"1\"}, {\"agent_name\": \"w1-c\", \"instruction\": \"q\\\"uote gamma gamma\", \"step_id\": \"2\"}], \"stage\": 0}, \"error\": null, \"input\": null, \"kind\": \"workflow_step\", \"latency_ms\": 0, \"messages_snapshot\": null, \"output\": null, \"parent_id\": null, \"prompt_tokens\": 0, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s1\", \"total_tokens\": 0, \"turn\": 0}, {\"agent_name\": \"wf-planner_pool\", \"agent_stack\": [\"wf-planner_pool\"], \"completion_tokens\": 0, \"data_labels\": [], \"decision\": {\"label\": \"w0-c\", \"stage\": 1}, \"error\": null, \"input\": null, \"kind\": \"workflow_step\", \"latency_ms\": 0, \"messages_snapshot\": null, \"output\": null, \"parent_id\": null, \"prompt_tokens\": 0, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s2\", \"total_tokens\": 0, \"turn\": 0}, {\"agent_name\": \"w0-c\", \"agent_stack\": [\"w0-c\"], \"completion_tokens\": 5, \"data_labels\": [], \"decision\": \"final_answer\", \"error\": null, \"input\": null, \"kind\": \"llm_call\", \"latency_ms\": 0, \"messages_snapshot\": [{\"content\": \"🙂 hello gamma\", \"role\": \"system\"}, {\"content\": \"alpha 🙂\\n\\nInput:\\nx 日本 travel\", \"role\": \"user\"}], \"output\": \"x alpha 日本 gamma hello back\\\\slash alpha hello 日本\", \"parent_id\": null, \"prompt_tokens\": 16, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s3\", \"total_tokens\": 21, \"turn\": 1}, {\"agent_name\": \"wf-planner_pool\", \"agent_stack\": [\"wf-planner_pool\"], \"completion_tokens\": 0, \"data_labels\": [], \"decision\": {\"label\": \"w1-c\", \"stage\": 2}, \"error\": null, \"input\": null, \"kind\": \"workflow_step\", \"latency_ms\": 0, \"messages_snapshot\": null, \"output\": null, \"parent_id\": null, \"prompt_tokens\": 0, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s4\", \"total_tokens\": 0, \"turn\": 0}, {\"agent_name\": \"w1-c\", \"agent_stack\": [\"w1-c\"], \"completion_tokens\": 5, \"data_labels\": [], \"decision\": \"final_answer\", \"error\": null, \"input\": null, \"kind\": \"llm_call\", \"latency_ms\": 0, \"messages_snapshot\": [{\"content\": \"q\\\"uote\", \"role\": \"system\"}, {\"content\": \"q\\\"uote gamma gamma\\n\\nInput:\\nx alpha 日本 gamma hello back\\\\slash alpha hello 日本\", \"role\": \"user\"}], \"output\": \"naïve gamma beta hello back\\\\slash 42 back\\\\slash hello\", \"parent_id\": null, \"prompt_tokens\": 14, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s5\", \"total_tokens\": 19, \"turn\": 1}], \"user_query\": \"x 日本 travel\"}"
+      }
+    }
+  }
+}

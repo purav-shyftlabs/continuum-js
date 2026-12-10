@@ -1,0 +1,250 @@
+{
+  "schema": "continuum-cassette/1",
+  "recorded_with": {
+    "sdk": "python",
+    "version": "2.1.0",
+    "at": "2026-12-10T18:57:41.917903+00:00",
+    "synthetic": true,
+    "note": "synthetic, re-record in nightly"
+  },
+  "interactions": [
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "system",
+              "content": "gamma"
+            },
+            {
+              "role": "user",
+              "content": "42 42 42 🙂 alpha project"
+            }
+          ],
+          "temperature": 0.7
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wf7872271c",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "naïve back\\slash 42 q\"uote",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 15,
+            "completion_tokens": 5,
+            "total_tokens": 20
+          }
+        },
+        "sse": null
+      }
+    },
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "system",
+              "content": "gamma"
+            },
+            {
+              "role": "user",
+              "content": "naïve back\\slash 42 q\"uote"
+            }
+          ],
+          "temperature": 0.7
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wfdd32ba33",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "beta q\"uote naïve 42 gamma beta naïve back\\slash q\"uote",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 16,
+            "completion_tokens": 5,
+            "total_tokens": 21
+          }
+        },
+        "sse": null
+      }
+    },
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "system",
+              "content": "q\"uote x 🙂 back\\slash"
+            },
+            {
+              "role": "system",
+              "content": "Prior pipeline steps in this request:\nw0-a: naïve back\\slash 42 q\"uote"
+            },
+            {
+              "role": "user",
+              "content": "beta q\"uote naïve 42 gamma beta naïve back\\slash q\"uote"
+            }
+          ],
+          "temperature": 0.7
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wf1ab01121",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "gamma beta",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 13,
+            "completion_tokens": 5,
+            "total_tokens": 18
+          }
+        },
+        "sse": null
+      }
+    }
+  ],
+  "call": {
+    "name": "sequential-01",
+    "pattern": "sequential",
+    "base": "sequential",
+    "input": "42 42 42 🙂 alpha project",
+    "agents": [
+      {
+        "name": "w0-a",
+        "instructions": "gamma"
+      },
+      {
+        "name": "w1-c",
+        "instructions": "gamma"
+      },
+      {
+        "name": "w2-a",
+        "instructions": "q\"uote x 🙂 back\\slash"
+      }
+    ],
+    "merge": "llm_summarize",
+    "pass_full_history": false,
+    "max_iterations": 3,
+    "max_reflections": 2,
+    "summarise": false,
+    "truncate_chars": 8,
+    "replanning": false,
+    "max_steps": 4,
+    "fork_pick": 0.9708241473908025,
+    "fork_edit": "x q\"uote alpha",
+    "seed": "20261211:sequential:1",
+    "expected": {
+      "response": {
+        "content": "gamma beta",
+        "status": "success",
+        "error": null,
+        "turn_count": 3,
+        "agent_name": "wf-sequential",
+        "agents_used": [
+          "w0-a",
+          "w1-c",
+          "w2-a"
+        ],
+        "usage": [
+          44,
+          15,
+          59
+        ],
+        "trace": "{\"completed_at\": \"<ts>\", \"created_at\": \"<ts>\", \"edit\": null, \"final_response\": \"gamma beta\", \"forked_from_step\": null, \"handoff_chain\": [], \"metrics\": {\"agents\": [\"w0-a\", \"w1-c\", \"w2-a\", \"wf-sequential\"], \"error_count\": 0, \"step_count\": 6, \"total_latency_ms\": 0, \"total_tokens\": 59, \"turn_count\": 1}, \"parent_run_id\": null, \"root_agent\": \"wf-sequential\", \"run_id\": \"<id>\", \"schema_version\": 2, \"status\": \"success\", \"steps\": [{\"agent_name\": \"wf-sequential\", \"agent_stack\": [\"wf-sequential\"], \"completion_tokens\": 0, \"data_labels\": [], \"decision\": {\"label\": \"w0-a\", \"stage\": 0}, \"error\": null, \"input\": null, \"kind\": \"workflow_step\", \"latency_ms\": 0, \"messages_snapshot\": null, \"output\": null, \"parent_id\": null, \"prompt_tokens\": 0, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s1\", \"total_tokens\": 0, \"turn\": 0}, {\"agent_name\": \"w0-a\", \"agent_stack\": [\"w0-a\"], \"completion_tokens\": 5, \"data_labels\": [], \"decision\": \"final_answer\", \"error\": null, \"input\": null, \"kind\": \"llm_call\", \"latency_ms\": 0, \"messages_snapshot\": [{\"content\": \"gamma\", \"role\": \"system\"}, {\"content\": \"42 42 42 🙂 alpha project\", \"role\": \"user\"}], \"output\": \"naïve back\\\\slash 42 q\\\"uote\", \"parent_id\": null, \"prompt_tokens\": 15, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s2\", \"total_tokens\": 20, \"turn\": 1}, {\"agent_name\": \"wf-sequential\", \"agent_stack\": [\"wf-sequential\"], \"completion_tokens\": 0, \"data_labels\": [], \"decision\": {\"label\": \"w1-c\", \"stage\": 1}, \"error\": null, \"input\": null, \"kind\": \"workflow_step\", \"latency_ms\": 0, \"messages_snapshot\": null, \"output\": null, \"parent_id\": null, \"prompt_tokens\": 0, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s3\", \"total_tokens\": 0, \"turn\": 0}, {\"agent_name\": \"w1-c\", \"agent_stack\": [\"w1-c\"], \"completion_tokens\": 5, \"data_labels\": [], \"decision\": \"final_answer\", \"error\": null, \"input\": null, \"kind\": \"llm_call\", \"latency_ms\": 0, \"messages_snapshot\": [{\"content\": \"gamma\", \"role\": \"system\"}, {\"content\": \"naïve back\\\\slash 42 q\\\"uote\", \"role\": \"user\"}], \"output\": \"beta q\\\"uote naïve 42 gamma beta naïve back\\\\slash q\\\"uote\", \"parent_id\": null, \"prompt_tokens\": 16, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s4\", \"total_tokens\": 21, \"turn\": 1}, {\"agent_name\": \"wf-sequential\", \"agent_stack\": [\"wf-sequential\"], \"completion_tokens\": 0, \"data_labels\": [], \"decision\": {\"label\": \"w2-a\", \"stage\": 2}, \"error\": null, \"input\": null, \"kind\": \"workflow_step\", \"latency_ms\": 0, \"messages_snapshot\": null, \"output\": null, \"parent_id\": null, \"prompt_tokens\": 0, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s5\", \"total_tokens\": 0, \"turn\": 0}, {\"agent_name\": \"w2-a\", \"agent_stack\": [\"w2-a\"], \"completion_tokens\": 5, \"data_labels\": [], \"decision\": \"final_answer\", \"error\": null, \"input\": null, \"kind\": \"llm_call\", \"latency_ms\": 0, \"messages_snapshot\": [{\"content\": \"q\\\"uote x 🙂 back\\\\slash\", \"role\": \"system\"}, {\"content\": \"Prior pipeline steps in this request:\\nw0-a: naïve back\\\\slash 42 q\\\"uote\", \"role\": \"system\"}, {\"content\": \"beta q\\\"uote naïve 42 gamma beta naïve back\\\\slash q\\\"uote\", \"role\": \"user\"}], \"output\": \"gamma beta\", \"parent_id\": null, \"prompt_tokens\": 13, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s6\", \"total_tokens\": 18, \"turn\": 1}], \"user_query\": \"42 42 42 🙂 alpha project\"}"
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "root": false,
+  "extends": "//",
+  "linter": {
+    "rules": {
+      "style": {
+        "noRestrictedImports": {
+          "level": "error",
+          "options": {
+            "patterns": [
+              {
+                "group": ["@temporalio/*", "@temporalio"],
+                "message": "@continuum/temporal/types must work without the Temporal runtime: no @temporalio imports here."
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

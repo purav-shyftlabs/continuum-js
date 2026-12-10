@@ -1,0 +1,2361 @@
+[
+  {
+    "id": "evaluation.parse-json-response.0000",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{\"\u1680\u9ab5F\": [\"\u1dab\u2029\"]}"
+    },
+    "expected": {
+      "\u1680\u9ab5F": [
+        "\u1dab\u2029"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0001",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "\n```{\"Xh\\u8082\": true, \"k\": \"\\u2002B\\u3c83\\u9b19\", \"\\uc33a\": \"2\\uc028\\ud854\\ude39\\u8128P\\u17a53\\u1f934\"}}"
+    },
+    "expected": {
+      "error": "_ParseError",
+      "message": "Could not extract valid JSON from LLM response (length=104). Preview: ```{\"Xh\\u8082\": true, \"k\": \"\\u2002B\\u3c83\\u9b19\", \"\\uc33a\": \"2\\uc028\\ud854\\ude39\\u8128P\\u17a53\\u1f934\"}}"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0002",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "}{\"\\u0c8c\\udbbb\\udc3d\\u971e\": -0.858, \"\\u03c2\\u2005\\u03a3\\udbf8\\udd7bm\": -0.407, \"\\udb95\\ude0b!\\udbbf\\udd54\\uab70\\ud883\\udc64\": {\">\\ue707\": {\"\\u001c\\udbed\\udc0a\\uadc4\": [], \"k\": null, \"`\\u2002\": []}, \"B\\u2af5\": {\"\\u000b\\ufb01\\udbfd\\udd53\": [\"}/\\u1a0a\\u001c\"]}, \"\\u2fb2\\ud854\\udeba\\f\": \"U\\u849c\\udbfd\\uddfe\\uabbff7\\udbed\\ude1d\\udb84\\udfae\\u200a\", \"\\uab70\\uad03\\u4ace/vS\": {\"\\u904by[\\u14cb\\udbda\\ude3f\\ud5ea\": \"an\\udbc1\\udfc8Q\\ub423\\u328b\\ud801\\udc00\\ud840\\udc2a\", \"\\udbae\\udc2b\": -1.068, \"!\\u0007\\u5f64\": [\"\", \"\\u202f\"], \"\\ud871\\ude9a\": true}}, \"\\ud81c\\udf51\\u3000\\uc4b9M\\u2028\\ub887\": 1.184}Here is my evaluation:\n"
+    },
+    "expected": {
+      "\u0c8c\udbbb\udc3d\u971e": -0.858,
+      "\u03c2\u2005\u03a3\udbf8\udd7bm": -0.407,
+      "\udb95\ude0b!\udbbf\udd54\uab70\ud883\udc64": {
+        ">\ue707": {
+          "\u001c\udbed\udc0a\uadc4": [],
+          "k": null,
+          "`\u2002": []
+        },
+        "B\u2af5": {
+          "\u000b\ufb01\udbfd\udd53": [
+            "}/\u1a0a\u001c"
+          ]
+        },
+        "\u2fb2\ud854\udeba\f": "U\u849c\udbfd\uddfe\uabbff7\udbed\ude1d\udb84\udfae\u200a",
+        "\uab70\uad03\u4ace/vS": {
+          "\u904by[\u14cb\udbda\ude3f\ud5ea": "an\udbc1\udfc8Q\ub423\u328b\ud801\udc00\ud840\udc2a",
+          "\udbae\udc2b": -1.068,
+          "!\u0007\u5f64": [
+            "",
+            "\u202f"
+          ],
+          "\ud871\ude9a": true
+        }
+      },
+      "\ud81c\udf51\u3000\uc4b9M\u2028\ub887": 1.184
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0003",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "[{\"\\u9849\\u00e9:\\u3000\\t\": -1.849, \"\\u8a0b\\t\\u202fm\": \"\\ud84f\\ude98\\u4e2d\\u2cab\", \"\\ua43a\": 0.243}]"
+    },
+    "expected": {
+      "\u9849\u00e9:\u3000\t": -1.849,
+      "\u8a0b\t\u202fm": "\ud84f\ude98\u4e2d\u2cab",
+      "\ua43a": 0.243
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0004",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{\"\\udbb7\\ude76\": \"\\udb85\\ude65\\u0133E\\udbe6\\udef1\\u00c5\\u2001[\\uf051\", \"k\": [\"|\", \"\\udb98\\ude2bQ\\u2028\\u14f6\", \"|\"], \"\\udb84\\udcae\\u7577\\udb40\\udc01\\udbfe\\udc1f\": {\"/\\u2007\\u3a9b\\r\": 0.583}}"
+    },
+    "expected": {
+      "\udbb7\ude76": "\udb85\ude65\u0133E\udbe6\udef1\u00c5\u2001[\uf051",
+      "k": [
+        "|",
+        "\udb98\ude2bQ\u2028\u14f6",
+        "|"
+      ],
+      "\udb84\udcae\u7577\udb40\udc01\udbfe\udc1f": {
+        "/\u2007\u3a9b\r": 0.583
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0005",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "\n{\"ZB\\u00e9\": [\"^\"], \"l]\\uffff\": null, \"7\": 1.321}\n```"
+    },
+    "expected": {
+      "ZB\u00e9": [
+        "^"
+      ],
+      "l]\uffff": null,
+      "7": 1.321
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0006",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "\n```{\"\\uc8b6\\u0007\\u9b44w\": {}, \"\\u2754\\u8d79\\u0000\": \"D\\udbdd\\udcdc@i \\t\\u0000X\\udbff\\udf59\", \"z\\u69dd fB\": {\"\\u75c9\": {}, \"8\\u17a7\\udb85\\udd06\\u0a15\\u13a0\\u2004\": {}}, \"\\udbbd\\udff8\": {\"\\u8390\\u2004\\uc904\": {\"\\ua98c,\": [\"\\u205f2n\"], \"\\uf47bQ\\u6133\\u2007n\": [\"\\ud86b\\udf60\", \"\\u3000U\\udbab\\udde4\", \"\"], \"k\": null}, \"\\u2028\\udbdb\\udfa47\\ud835\\udd18\\u6032\\u0130\": \"\", \"k\": -1.761}}}"
+    },
+    "expected": {
+      "error": "_ParseError",
+      "message": "Could not extract valid JSON from LLM response (length=380). Preview: ```{\"\\uc8b6\\u0007\\u9b44w\": {}, \"\\u2754\\u8d79\\u0000\": \"D\\udbdd\\udcdc@i \\t\\u0000X\\udbff\\udf59\", \"z\\u69dd fB\": {\"\\u75c9\": {}, \"8\\u17a7\\udb85\\udd06\\u0a15\\u13a0\\u2004\": {}}, \"\\udbbd\\udff8\": {\"\\u8390\\u2004\\"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0007",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "}{{\"\\u38e5\": false, \"\\u8f94\\u58e7\\uffff6\": null, \"'\\u0085\\u3628\\ud853\\ude33\": {\"\\ud81d\\ude43`\\ubaa7\\u2005\": 0.894, \"n\\u001dt\\u792d\": 0.411}} "
+    },
+    "expected": {
+      "error": "_ParseError",
+      "message": "Could not extract valid JSON from LLM response (length=140). Preview: }{{\"\\u38e5\": false, \"\\u8f94\\u58e7\\uffff6\": null, \"'\\u0085\\u3628\\ud853\\ude33\": {\"\\ud81d\\ude43`\\ubaa7\\u2005\": 0.894, \"n\\u001dt\\u792d\": 0.411}}"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0008",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "Here is my evaluation:\n{}```json\n"
+    },
+    "expected": {},
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0009",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "}{{\"\\udbda\\udd52\\u007f-\\u1680\": {\"\\u3576\\u62689\": [\"\\r\", \"\", \"\\u86b2\"], \"k\": [\"\", \"\\ua98a\"]}, \"\\t\\u202f\\u1353T\\u687a\\ub041\": \"\\u9ebb\\u205f\", \"\\r%\\u2003\\u949b\": \"\\ud843\\udc19l\\u0d5e\\u1680\\u5ad2\\u00a0\\ud579n\\u9345\"}}"
+    },
+    "expected": {
+      "error": "_ParseError",
+      "message": "Could not extract valid JSON from LLM response (length=214). Preview: }{{\"\\udbda\\udd52\\u007f-\\u1680\": {\"\\u3576\\u62689\": [\"\\r\", \"\", \"\\u86b2\"], \"k\": [\"\", \"\\ua98a\"]}, \"\\t\\u202f\\u1353T\\u687a\\ub041\": \"\\u9ebb\\u205f\", \"\\r%\\u2003\\u949b\": \"\\ud843\\udc19l\\u0d5e\\u1680\\u5ad2\\u00a0\\u"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0010",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{\"score\": \"nan\", \"passed\": 0}"
+    },
+    "expected": {
+      "score": "nan",
+      "passed": 0
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0011",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{\"\\u1252\\u2028\": -1.031, \"\\u202f\\u6262G\\u783bi\": -0.778, \"\\u16d5\": [\"\"]}"
+    },
+    "expected": {
+      "\u1252\u2028": -1.031,
+      "\u202f\u6262G\u783bi": -0.778,
+      "\u16d5": [
+        ""
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0012",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{\"\\tf\\u5e0eL\\t\": \"\\ud643\\udbfa\\ude8a\\udbe3\\udc90\\u2004P\\u0149\\u2002\"}"
+    },
+    "expected": {
+      "\tf\u5e0eL\t": "\ud643\udbfa\ude8a\udbe3\udc90\u2004P\u0149\u2002"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0013",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{\"score\": false, \"passed\": true, \"reasoning\": [\"a\", \"b\"]}"
+    },
+    "expected": {
+      "score": false,
+      "passed": true,
+      "reasoning": [
+        "a",
+        "b"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0014",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{}"
+    },
+    "expected": {},
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0015",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{\"passed\": null, \"reasoning\": \"\\u000b\udb90\udcb6\u4e2d\\u001dU\ud290\u00e9p\\u0000\u200a\ufb01i\\n\ud85a\ude2f\u21d7\ud873\udc62\udba8\udc3a/'[\"}"
+    },
+    "expected": {
+      "passed": null,
+      "reasoning": "\u000b\udb90\udcb6\u4e2d\u001dU\ud290\u00e9p\u0000\u200a\ufb01i\n\ud85a\ude2f\u21d7\ud873\udc62\udba8\udc3a/'["
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0016",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{\"T\ufc4fZ\uffff\u56cb\": -1.64, \"\ud801\udc00\\f\udbb0\uddba\": \"Hj\", \"k\": \"8$\u5b64#\", \"{\ud861\udcfb\": \"}P\ufb01\udbc8\udf32\ubca4\u00859\u2029\u16cb\\u001e\"}"
+    },
+    "expected": {
+      "T\ufc4fZ\uffff\u56cb": -1.64,
+      "\ud801\udc00\f\udbb0\uddba": "Hj",
+      "k": "8$\u5b64#",
+      "{\ud861\udcfb": "}P\ufb01\udbc8\udf32\ubca4\u00859\u2029\u16cb\u001e"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0017",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "}{\"\\u00ad~\\u0130\": \"\\u0130\\u4f841Y\\u001b\\udbac\\udc07j\\u07c3/g\", \"\\ud884\\udfdf`]\\u205f\\uefd8\": [\"\"]}\n"
+    },
+    "expected": {
+      "\u00ad~\u0130": "\u0130\u4f841Y\u001b\udbac\udc07j\u07c3/g",
+      "\ud884\udfdf`]\u205f\uefd8": [
+        ""
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0018",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{\"l\udbd9\udd0a\u0085\u007f\": \"\udb8a\udf61\\u000b\ud84b\udea0\u2000\u00c5m\", \"c\ub893\udb82\uded5j\": \"\ucf0c\ud871\udee8\u00a0\", \"\ub118j\u2006\\u001c\": true, \"k\": []}"
+    },
+    "expected": {
+      "l\udbd9\udd0a\u0085\u007f": "\udb8a\udf61\u000b\ud84b\udea0\u2000\u00c5m",
+      "c\ub893\udb82\uded5j": "\ucf0c\ud871\udee8\u00a0",
+      "\ub118j\u2006\u001c": true,
+      "k": []
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0019",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "[{\"k\": \"\\u03c2\"}]"
+    },
+    "expected": {
+      "k": "\u03c2"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0020",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{}"
+    },
+    "expected": {},
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0021",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{\"C\": \"\\udba6\\ude0b3\\uc4db\\ud843\\ude2f,\\u2002\\ua6ba\", \"k\": \"\\ua0b9\\u5a4c\\u4659\\u89cf\\r\\ua456\\ue000p\"}"
+    },
+    "expected": {
+      "C": "\udba6\ude0b3\uc4db\ud843\ude2f,\u2002\ua6ba",
+      "k": "\ua0b9\u5a4c\u4659\u89cf\r\ua456\ue000p"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0022",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "[{\"n\\u2029\": {\"'-N\": 0.151, \"\\udb9a\\uddc0\\u007f\\udb97\\udcde\\uffff \": 0.932, \"({\\ud807\\udd7c\\u2b99\": {\"\\ube73\\u80d9\\u2006~W\": 0.984, \"k\": [\"\\udbc3\\udefe\\udb85\\ude6ajU\"], \"\\udbb1\\udd5d\\ub709\\uab70\": false}, \"z\\ud84f\\udf83\": {}}, \"\\u1680Dt\\ud84a\\udebd\\n\": [\"\\u31d7\\u0faf#\", \"\\u7b23?\\u8370\\u03c2\"], \"O\\u91e8V\\ub483\": {\"k\": {}, \"\\u001c\\u1e9e\\ud859\\udc87\\udbc4\\udf28\\u2774S\": \"\\ub76c\\uaa1f|\\uef72\\ud848\\udfa8\\u2007OF\\udb40\\udc01\\u1680\", \"  \": \"0\\u000b\\udb95\\udffc\\uffffa\\u94ef\\u001c\\u9801\"}}]"
+    },
+    "expected": {
+      "n\u2029": {
+        "'-N": 0.151,
+        "\udb9a\uddc0\u007f\udb97\udcde\uffff ": 0.932,
+        "({\ud807\udd7c\u2b99": {
+          "\ube73\u80d9\u2006~W": 0.984,
+          "k": [
+            "\udbc3\udefe\udb85\ude6ajU"
+          ],
+          "\udbb1\udd5d\ub709\uab70": false
+        },
+        "z\ud84f\udf83": {}
+      },
+      "\u1680Dt\ud84a\udebd\n": [
+        "\u31d7\u0faf#",
+        "\u7b23?\u8370\u03c2"
+      ],
+      "O\u91e8V\ub483": {
+        "k": {},
+        "\u001c\u1e9e\ud859\udc87\udbc4\udf28\u2774S": "\ub76c\uaa1f|\uef72\ud848\udfa8\u2007OF\udb40\udc01\u1680",
+        "  ": "0\u000b\udb95\udffc\uffffa\u94ef\u001c\u9801"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0023",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{\"\ue000(\": 0.589, \"\u5a31\u45b6f\": []}"
+    },
+    "expected": {
+      "\ue000(": 0.589,
+      "\u5a31\u45b6f": []
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0024",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{\"score\": 0.3, \"reasoning\": 3}"
+    },
+    "expected": {
+      "score": 0.3,
+      "reasoning": 3
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0025",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "   \ud71a\ud846\ude5a\u2000"
+    },
+    "expected": {
+      "error": "_ParseError",
+      "message": "Could not extract valid JSON from LLM response (length=2). Preview: \ud71a\ud846\ude5a"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0026",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "}{\"score\": 1.125, \"passed\": []}"
+    },
+    "expected": {
+      "score": 1.125,
+      "passed": []
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0027",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{\"\\uc3a1z\\ud835\\udd18\\u2003\": null, \"\\u001f\\u205f\\udbe1\\udd83\\u0130'\\udb40\\udc01\": {}, \"\\u05ad\\f\\\"\\u0007\": false, \"e\\u787c\\f\\u202f \\udb40\\udc01\": {\"k\": 1.989}}"
+    },
+    "expected": {
+      "\uc3a1z\ud835\udd18\u2003": null,
+      "\u001f\u205f\udbe1\udd83\u0130'\udb40\udc01": {},
+      "\u05ad\f\"\u0007": false,
+      "e\u787c\f\u202f \udb40\udc01": {
+        "k": 1.989
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0028",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{\"}\u00c5_&\u81229\": [], \"\ud800\udfa6\u03a3('\ud421\": -0.438, \":\u7bf0\u2ce0\\u0007\": [\"\u8147\"]}"
+    },
+    "expected": {
+      "}\u00c5_&\u81229": [],
+      "\ud800\udfa6\u03a3('\ud421": -0.438,
+      ":\u7bf0\u2ce0\u0007": [
+        "\u8147"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0029",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "}{{}\n"
+    },
+    "expected": {
+      "error": "_ParseError",
+      "message": "Could not extract valid JSON from LLM response (length=4). Preview: }{{}"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0030",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{\"score\": 0.19, \"reasoning\": \"\\\\\u6f28f\udb80\udd7d\u13fa\ub92f\ua1c0AS\u0f10j\\fzw?q\udb8e\uddb3\u00e9\u2000j\u4a19\\u001b\ud83d\ude00z\ub759\u1680\\\"mt\"}"
+    },
+    "expected": {
+      "score": 0.19,
+      "reasoning": "\\\u6f28f\udb80\udd7d\u13fa\ub92f\ua1c0AS\u0f10j\fzw?q\udb8e\uddb3\u00e9\u2000j\u4a19\u001b\ud83d\ude00z\ub759\u1680\"mt"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0031",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "note: {\"\\u44c4\": 0.161}}"
+    },
+    "expected": {
+      "error": "_ParseError",
+      "message": "Could not extract valid JSON from LLM response (length=24). Preview: note: {\"\\u44c4\": 0.161}}"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0032",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{\"\\u00a0\": [\"\", \"\"], \"y\\uab12\\u2004\\u6391\\u00c5\\udb40\\udc01\": [], \"\\u5f5c\\u87b61\": [\"C\", \"\\u0bfa\", \"L\\u9289\"], \"k\": false}"
+    },
+    "expected": {
+      "\u00a0": [
+        "",
+        ""
+      ],
+      "y\uab12\u2004\u6391\u00c5\udb40\udc01": [],
+      "\u5f5c\u87b61": [
+        "C",
+        "\u0bfa",
+        "L\u9289"
+      ],
+      "k": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0033",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{\"\\fg\\u001f\": false, \"U\u9d059x\": \"=\ub86b\"}"
+    },
+    "expected": {
+      "\fg\u001f": false,
+      "U\u9d059x": "=\ub86b"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0034",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "[{\"\\t\\uff0b\": {\"\\u9b3f\\ube59\": false}, \"\\uc60f\\u5464\\uc8bd\\u9185\": {\"\\u78d6\\ud807\\udd1aZ\\ud87b\\ude02\\u200a\": [], \"mk\\udbc6\\ude09\": -2.0, \"\\u09f0\\u0378\\udb87\\uddcc\\ua44b'\\udb90\\udf3c\": 1.278}}]"
+    },
+    "expected": {
+      "\t\uff0b": {
+        "\u9b3f\ube59": false
+      },
+      "\uc60f\u5464\uc8bd\u9185": {
+        "\u78d6\ud807\udd1aZ\ud87b\ude02\u200a": [],
+        "mk\udbc6\ude09": -2.0,
+        "\u09f0\u0378\udb87\uddcc\ua44b'\udb90\udf3c": 1.278
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0035",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{\"D6\\ud85d\\udf65h-0\": -0.03}"
+    },
+    "expected": {
+      "D6\ud85d\udf65h-0": -0.03
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0036",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{\"score\": -0.419, \"passed\": \"\", \"reasoning\": \"\\u00ad^\\u39a7\\udb81\\udf1c\\ud867\\udfff\"}"
+    },
+    "expected": {
+      "score": -0.419,
+      "passed": "",
+      "reasoning": "\u00ad^\u39a7\udb81\udf1c\ud867\udfff"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0037",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{\"score\": 0.97}"
+    },
+    "expected": {
+      "score": 0.97
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0038",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{\"\\uf53f\\u3000\\u4c4d\": {\"k\": \"1\\rOn\\udbff\\udfff\\u2005\\udb40\\udc01\\u00df\\uc2f1\\u01c5\", \"Z\": \"\\t\\u20069N\\ud81f\\udef3\", \"\\u338c\\ud876\\udc14\\udbc3\\udf50K\\u154d8\": \"\\u001f\\udbbd\\udd8e\\u2029\\u2005\\u001e\\udb8d\\udcf7\\u1c9d\\u200a\", \"f\\u11c5\\udb8d\\udfdd\\\\\": {\"\\u3ded\\ud87b\\udd6b\": [\"\\u3d9e\\r\\ud864\\udca1\\udbbf\\udd26\", \"U\"], \"\\u2006.\\u71c3\\u13a0\": 1.323, \"\\u30bc\\u4883 \\uc056\": false, \"\\udbf6\\udc0cR\\u200b'\\ub922\\ud801\\udc00\": \"\\u200aH\"}}, \"\\u001dV\\uc96a\": -1.233, \"k\": \"\\ufeff\\ub01c\\n\\ua64c-_\\ud801\\udc00\\u001c\\u0000\\\"\", \"G'1d\": \"\\u001f$\\ucdf0.\\u1b7a9\\udbec\\udd83\"}"
+    },
+    "expected": {
+      "\uf53f\u3000\u4c4d": {
+        "k": "1\rOn\udbff\udfff\u2005\udb40\udc01\u00df\uc2f1\u01c5",
+        "Z": "\t\u20069N\ud81f\udef3",
+        "\u338c\ud876\udc14\udbc3\udf50K\u154d8": "\u001f\udbbd\udd8e\u2029\u2005\u001e\udb8d\udcf7\u1c9d\u200a",
+        "f\u11c5\udb8d\udfdd\\": {
+          "\u3ded\ud87b\udd6b": [
+            "\u3d9e\r\ud864\udca1\udbbf\udd26",
+            "U"
+          ],
+          "\u2006.\u71c3\u13a0": 1.323,
+          "\u30bc\u4883 \uc056": false,
+          "\udbf6\udc0cR\u200b'\ub922\ud801\udc00": "\u200aH"
+        }
+      },
+      "\u001dV\uc96a": -1.233,
+      "k": "\ufeff\ub01c\n\ua64c-_\ud801\udc00\u001c\u0000\"",
+      "G'1d": "\u001f$\ucdf0.\u1b7a9\udbec\udd83"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0039",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "```json\n{\"k\": -1.848}"
+    },
+    "expected": {
+      "k": -1.848
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0040",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{\"\uedc9\": \"o\ueedf<\\nb\u03a3(\u00c5\", \"\ud863\udea5D\ud854\udddc|\ua529\": false}"
+    },
+    "expected": {
+      "\uedc9": "o\ueedf<\nb\u03a3(\u00c5",
+      "\ud863\udea5D\ud854\udddc|\ua529": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0041",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "[{\"\\u5015\": {\"\\uab70\": \"\\ubb27\", \"V\\uac86\\u1680\": false, \"v\": \"\\uca4bz\"}, \"<\\u7a4f\\uad76\\ud82c\\udce9i\": \"\\u000bm\", \"\\\"o\\\\Z\\uf430\": -1.791, \"k\": [\"\\uf967\"]}]"
+    },
+    "expected": {
+      "\u5015": {
+        "\uab70": "\ubb27",
+        "V\uac86\u1680": false,
+        "v": "\uca4bz"
+      },
+      "<\u7a4f\uad76\ud82c\udce9i": "\u000bm",
+      "\"o\\Z\uf430": -1.791,
+      "k": [
+        "\uf967"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0042",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": " {\"score\": \"-inf\", \"passed\": true, \"reasoning\": \"pF*\\udba8\\udfc0]\\uc51d\\u2006\\udbff\\udfff0\\u046cV\\u007f\\u2028\\u000b@ w\\u0007\\u00c5D\\udbf0\\uddf0\\ud83e\\ude71\\ubb627\\f\\u0007]\\u9938\"}"
+    },
+    "expected": {
+      "score": "-inf",
+      "passed": true,
+      "reasoning": "pF*\udba8\udfc0]\uc51d\u2006\udbff\udfff0\u046cV\u007f\u2028\u000b@ w\u0007\u00c5D\udbf0\uddf0\ud83e\ude71\ubb627\f\u0007]\u9938"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0043",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{\"\\udbd0\\udd26g\\u5234\": \":\\u0b48\", \"\\u00e95`\\udbff\\udfff7\": -0.127, \"a\\\"\\u00e9\\ud879\\udd2b\\u3fbdg\": [\"v2\\ud851\\udcd9\\u9c3f\", \"\"], \"VB|\": 0.69}"
+    },
+    "expected": {
+      "\udbd0\udd26g\u5234": ":\u0b48",
+      "\u00e95`\udbff\udfff7": -0.127,
+      "a\"\u00e9\ud879\udd2b\u3fbdg": [
+        "v2\ud851\udcd9\u9c3f",
+        ""
+      ],
+      "VB|": 0.69
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0044",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "   -\ud811\udc1a"
+    },
+    "expected": {
+      "error": "_ParseError",
+      "message": "Could not extract valid JSON from LLM response (length=2). Preview: -\ud811\udc1a"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0045",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "[{\"k\": -0.028}]"
+    },
+    "expected": {
+      "k": -0.028
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0046",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{\"score\": 1.06, \"passed\": {}, \"reasoning\": \"(sE\u2002\u200b\u1308\udbad\udec2\ud801\udc00\\u001fn\"}"
+    },
+    "expected": {
+      "score": 1.06,
+      "passed": {},
+      "reasoning": "(sE\u2002\u200b\u1308\udbad\udec2\ud801\udc00\u001fn"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0047",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{}"
+    },
+    "expected": {},
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0048",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{\"\\ud853\\udff9\\\"\\udbac\\udc6bU\\udbb1\\udcfe\": [\"\\nC\\udba3\\uded3\", \"s\\u205f%\", \"\"], \"k\": \"\\u5eb6\\u4b89p\\ud83d\\ude00\\u4f0d\\u0372s\\uffff\"}"
+    },
+    "expected": {
+      "\ud853\udff9\"\udbac\udc6bU\udbb1\udcfe": [
+        "\nC\udba3\uded3",
+        "s\u205f%",
+        ""
+      ],
+      "k": "\u5eb6\u4b89p\ud83d\ude00\u4f0d\u0372s\uffff"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0049",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{\"\udbf5\udf66o7\u2029\u6ec7\": \"\", \"^\\rG\ubd13h\": [\"\u2007m\"], \"\u9490\": \"\u58a2\", \"\\u001e\u0599\u200a\\ty\ud856\udc9f\": []}"
+    },
+    "expected": {
+      "\udbf5\udf66o7\u2029\u6ec7": "",
+      "^\rG\ubd13h": [
+        "\u2007m"
+      ],
+      "\u9490": "\u58a2",
+      "\u001e\u0599\u200a\ty\ud856\udc9f": []
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0050",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "```json\n{\"F\\ud863\\uddf6]\\ud4ba\": 1.42}```json\n"
+    },
+    "expected": {
+      "F\ud863\uddf6]\ud4ba": 1.42
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0051",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{\"score\": 0, \"passed\": null, \"reasoning\": 3}"
+    },
+    "expected": {
+      "score": 0,
+      "passed": null,
+      "reasoning": 3
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0052",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{\"k\": \"oD2T\\u001f\\udb40\\udc01\\udbc8\\udf6c\", \"\\ud801\\udc00\\u1680\\u00a0\\u52b3\\u099a\\u694a\": -0.916, \" \\u7e68\\f\\u1680Z}\": null}"
+    },
+    "expected": {
+      "k": "oD2T\u001f\udb40\udc01\udbc8\udf6c",
+      "\ud801\udc00\u1680\u00a0\u52b3\u099a\u694a": -0.916,
+      " \u7e68\f\u1680Z}": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0053",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "}{\"score\": 0.6, \"reasoning\": \"\\\\#\\u001f]\\uffff\\u1008\\u03a3\\ufceb\\u1680\\u000b\\u728b`\\ud602\\u2008;\\\\  o\\ud869\\udc4e\\ucb24d\"}}{"
+    },
+    "expected": {
+      "error": "_ParseError",
+      "message": "Could not extract valid JSON from LLM response (length=124). Preview: }{\"score\": 0.6, \"reasoning\": \"\\\\#\\u001f]\\uffff\\u1008\\u03a3\\ufceb\\u1680\\u000b\\u728b`\\ud602\\u2008;\\\\  o\\ud869\\udc4e\\ucb24d\"}}{"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0054",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{\"passed\": true, \"reasoning\": \"\u2001b\"}"
+    },
+    "expected": {
+      "passed": true,
+      "reasoning": "\u2001b"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0055",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{\"score\": 0.5, \"reasoning\": {\"x\": \"y\"}}"
+    },
+    "expected": {
+      "score": 0.5,
+      "reasoning": {
+        "x": "y"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0056",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "note: {\"4\\u1641\\u0085\\r\\u096b\": \"\\u23d5\\ud85f\\udd3d\\u0000\\udbdb\\udd20\\ua366\\ud880\\udf3f\", \"\\ne\\u4183\\u205f\": null, \"\\uf655\\u5c50e\\ud85a\\udcde\": 0.318, \"\\u860e\": {}}\n```"
+    },
+    "expected": {
+      "4\u1641\u0085\r\u096b": "\u23d5\ud85f\udd3d\u0000\udbdb\udd20\ua366\ud880\udf3f",
+      "\ne\u4183\u205f": null,
+      "\uf655\u5c50e\ud85a\udcde": 0.318,
+      "\u860e": {}
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0057",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "[{\"\\udbf1\\udd34\\u000b\\u01ee\\udbd7\\uddae$\\udb86\\udc2a\": [\"'/\"], \"\\u32f8\\ubbccJ\": 1.081}]"
+    },
+    "expected": {
+      "\udbf1\udd34\u000b\u01ee\udbd7\uddae$\udb86\udc2a": [
+        "'/"
+      ],
+      "\u32f8\ubbccJ": 1.081
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0058",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "```json\n{\"\\udbae\\udc5c\\uabc6\\udbbe\\ude2a\\u0149\": \"\\udbfb\\udd4a\\u3000\\u202f\\u001b\\u21e3\\u20293\\u001d\", \"dK}\\t\\u001fo\": 0.424, \"'\": 1.429, \"!\": \"\\u671d\\ub80b\\u001fZ!\\fF[\\u0149\\ufb9c\"}}"
+    },
+    "expected": {
+      "error": "_ParseError",
+      "message": "Could not extract valid JSON from LLM response (length=182). Preview: ```json\n{\"\\udbae\\udc5c\\uabc6\\udbbe\\ude2a\\u0149\": \"\\udbfb\\udd4a\\u3000\\u202f\\u001b\\u21e3\\u20293\\u001d\", \"dK}\\t\\u001fo\": 0.424, \"'\": 1.429, \"!\": \"\\u671d\\ub80b\\u001fZ!\\fF[\\u0149\\ufb9c\"}}"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0059",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{\"score\": 1.1, \"passed\": [], \"reasoning\": null}"
+    },
+    "expected": {
+      "score": 1.1,
+      "passed": [],
+      "reasoning": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0060",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "Here is my evaluation:\n{}\n```"
+    },
+    "expected": {},
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0061",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "[{\"\\uffff\\\\&\\\"w\": [], \"\\u417c\": -0.629, \"'R\\ufdf4\\udbe2\\udd1aF<\": null}]"
+    },
+    "expected": {
+      "\uffff\\&\"w": [],
+      "\u417c": -0.629,
+      "'R\ufdf4\udbe2\udd1aF<": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0062",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "[{}]"
+    },
+    "expected": {},
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0063",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{}"
+    },
+    "expected": {},
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0064",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{\"\\u7b14\\u001f\": \"\\ue000\\ufeff\\u2028 \", \"|\": {\"k\": null}}"
+    },
+    "expected": {
+      "\u7b14\u001f": "\ue000\ufeff\u2028 ",
+      "|": {
+        "k": null
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0065",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{\"score\": -0.5, \"reasoning\": \"\\ue000P\\u2000\\ud85d\\udf97\\u95b9\\ud86d\\ude8f\\u000bb\\ud820\\udf0a}\"}"
+    },
+    "expected": {
+      "score": -0.5,
+      "reasoning": "\ue000P\u2000\ud85d\udf97\u95b9\ud86d\ude8f\u000bb\ud820\udf0a}"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0066",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{}"
+    },
+    "expected": {},
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0067",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "L6D"
+    },
+    "expected": {
+      "error": "_ParseError",
+      "message": "Could not extract valid JSON from LLM response (length=3). Preview: L6D"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0068",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{\"\u11f7\u3d82\ud84a\udf5cn\u1680\": {\"m\u13a0\u6940\": {\"r6O$\": \"\"}, \"\u2001\uf2a6\ufb16\": \"/\\\"\\\"\ufeff\udb92\udf72\u71ae$\udbb3\udc4d\ud869\udfd9\", \"\u3e1d\\u001e\\\\W\ufd0f\ufd2c\": \"\u5801\u671eT\u26d2\ud801\udc00\u0149,\"}, \"\u8634;\": \";\u4f7e\u00e9\"}"
+    },
+    "expected": {
+      "\u11f7\u3d82\ud84a\udf5cn\u1680": {
+        "m\u13a0\u6940": {
+          "r6O$": ""
+        },
+        "\u2001\uf2a6\ufb16": "/\"\"\ufeff\udb92\udf72\u71ae$\udbb3\udc4d\ud869\udfd9",
+        "\u3e1d\u001e\\W\ufd0f\ufd2c": "\u5801\u671eT\u26d2\ud801\udc00\u0149,"
+      },
+      "\u8634;": ";\u4f7e\u00e9"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0069",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{\"[L\\ud801\\udcf6\\ua64d\": [\"\\u03a3\\u001f\\ud835\\udd18C\", \"1P\", \"O\\ufb01\\u34fa\"], \"\\uefca0\": {}}}"
+    },
+    "expected": {
+      "error": "_ParseError",
+      "message": "Could not extract valid JSON from LLM response (length=94). Preview: {\"[L\\ud801\\udcf6\\ua64d\": [\"\\u03a3\\u001f\\ud835\\udd18C\", \"1P\", \"O\\ufb01\\u34fa\"], \"\\uefca0\": {}}}"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0070",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "note: {\"N\\u00ad#\\ud81a\\udf3a\\u20e8\": [], \"\\u205f\\u205f\\u202f\\udb9e\\udf82\\n\\f\": null, \"\\u891d\\uffff\": \"\"}}"
+    },
+    "expected": {
+      "error": "_ParseError",
+      "message": "Could not extract valid JSON from LLM response (length=105). Preview: note: {\"N\\u00ad#\\ud81a\\udf3a\\u20e8\": [], \"\\u205f\\u205f\\u202f\\udb9e\\udf82\\n\\f\": null, \"\\u891d\\uffff\": \"\"}}"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0071",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{\"\\u01a9\": {}, \"\\ud804\\udd30\\ud853\\uddbc\\uffff7\": true}note: "
+    },
+    "expected": {
+      "\u01a9": {},
+      "\ud804\udd30\ud853\uddbc\uffff7": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0072",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "Here is my evaluation:\n{\"k\": {}}}"
+    },
+    "expected": {
+      "error": "_ParseError",
+      "message": "Could not extract valid JSON from LLM response (length=33). Preview: Here is my evaluation:\n{\"k\": {}}}"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0073",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{\"\\u00df\\uf5a1\\ud835\\udd18,\\udbaa\\ude35\": false}"
+    },
+    "expected": {
+      "\u00df\uf5a1\ud835\udd18,\udbaa\ude35": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0074",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "```json\n{\"reasoning\": \"?\\u00c5\\ua2f5hR0V1It[\\u2009&\\u2f56\\r\\u0085\\\"\\u0378m4R\\u08f4\\u1e9e\\u2007e\\u2006\\u200aO\\n;\"}```json\n"
+    },
+    "expected": {
+      "reasoning": "?\u00c5\ua2f5hR0V1It[\u2009&\u2f56\r\u0085\"\u0378m4R\u08f4\u1e9e\u2007e\u2006\u200aO\n;"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0075",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{\"score\": \"1_0\", \"reasoning\": \"\u8488\u00a0\udb82\udcb6\u0149\u00c5D9<\\u001d#r\ue095q\udb9c\udfac\ube3a_\u1680'\u1e9e\ue000\udbd4\udd6eV\udb99\ude98\"}"
+    },
+    "expected": {
+      "score": "1_0",
+      "reasoning": "\u8488\u00a0\udb82\udcb6\u0149\u00c5D9<\u001d#r\ue095q\udb9c\udfac\ube3a_\u1680'\u1e9e\ue000\udbd4\udd6eV\udb99\ude98"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0076",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "```json\n{}}"
+    },
+    "expected": {
+      "error": "_ParseError",
+      "message": "Could not extract valid JSON from LLM response (length=11). Preview: ```json\n{}}"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0077",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{bad json}\udbb7\udfcf\u2028w@\ud867\udd95"
+    },
+    "expected": {
+      "error": "_ParseError",
+      "message": "Could not extract valid JSON from LLM response (length=15). Preview: {bad json}\udbb7\udfcf\u2028w@\ud867\udd95"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0078",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{}{"
+    },
+    "expected": {},
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0079",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{\"passed\": false, \"reasoning\": \"\u01c5\\u001f\"}"
+    },
+    "expected": {
+      "passed": false,
+      "reasoning": "\u01c5\u001f"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0080",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "Here is my evaluation:\n{\"score\": 0.305, \"passed\": [], \"reasoning\": \"\\u4248$P)\\u4c69\\u000b\\u16b5\\uc605\\u4cfb\\u4ff53\\ud856\\udc89\\u001e\\ufb01\\u2029\\u18d7\\ud81e\\udce1*\\udbae\\udd1d7uY?\\uab70&\"}\n"
+    },
+    "expected": {
+      "score": 0.305,
+      "passed": [],
+      "reasoning": "\u4248$P)\u4c69\u000b\u16b5\uc605\u4cfb\u4ff53\ud856\udc89\u001e\ufb01\u2029\u18d7\ud81e\udce1*\udbae\udd1d7uY?\uab70&"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0081",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{\"\\u001b\\\"FhY\\u001c\": 1.41, \"Ka\\ud87a\\ude64\": \"\\u2000\"}"
+    },
+    "expected": {
+      "\u001b\"FhY\u001c": 1.41,
+      "Ka\ud87a\ude64": "\u2000"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0082",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{\"!\\u00ad\\u68bd\\u2414\": null, \"1\": -1.769}"
+    },
+    "expected": {
+      "!\u00ad\u68bd\u2414": null,
+      "1": -1.769
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0083",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "}{\"score\": false, \"reasoning\": \"\\ud81d\\udf20\\u2001n\\u0000\\udba3\\udc9a\\ue11d\\udba5\\udd82\\u2595\\uf0e9\\u4378\\ud855\\udd8b\\u0085\\u02e9K\\u3dc6\\ud86c\\ude26\\ufd1a\\u1920\"}note: "
+    },
+    "expected": {
+      "score": false,
+      "reasoning": "\ud81d\udf20\u2001n\u0000\udba3\udc9a\ue11d\udba5\udd82\u2595\uf0e9\u4378\ud855\udd8b\u0085\u02e9K\u3dc6\ud86c\ude26\ufd1a\u1920"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0084",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "Here is my evaluation:\n{}}{"
+    },
+    "expected": {
+      "error": "_ParseError",
+      "message": "Could not extract valid JSON from LLM response (length=27). Preview: Here is my evaluation:\n{}}{"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0085",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{\"o\\u2028\": \"\\u2001\\u200a>\\uf9b3\\udbfe\\udd8a\\ud83d\\udd73\\ud801\\udc00H\", \"\\u3975\": [\"\\u8482\\t\\ue959`\"], \"\\u0378\\fkp\\ud806\\ude8ed\": [\"\\ud154)\\udbf2\\udfd5&\"]}"
+    },
+    "expected": {
+      "o\u2028": "\u2001\u200a>\uf9b3\udbfe\udd8a\ud83d\udd73\ud801\udc00H",
+      "\u3975": [
+        "\u8482\t\ue959`"
+      ],
+      "\u0378\fkp\ud806\ude8ed": [
+        "\ud154)\udbf2\udfd5&"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0086",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{\"r\u7bbeT\": \"(\u203d\ud846\udf2b\u0085\", \"k\": {}}"
+    },
+    "expected": {
+      "r\u7bbeT": "(\u203d\ud846\udf2b\u0085",
+      "k": {}
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0087",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "Here is my evaluation:\n{\"\\u7bcbY\\u3567\\uc21a{q\": [], \"\\ud802\\udc96\\u6d82\": \"'\"}\n"
+    },
+    "expected": {
+      "\u7bcbY\u3567\uc21a{q": [],
+      "\ud802\udc96\u6d82": "'"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0088",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "\n{\"k\": [], \"\\u007f\\u8db4\\\\*\": \"X\\u2028W5\\ud85f\\udc97\\u007fR\\u0085\\u03c2\"}note: "
+    },
+    "expected": {
+      "k": [],
+      "\u007f\u8db4\\*": "X\u2028W5\ud85f\udc97\u007fR\u0085\u03c2"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0089",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{\"score\": -0.014}"
+    },
+    "expected": {
+      "score": -0.014
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0090",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{\"Z\u0f5b\ub77e\ud801\udc00\uab70\": [\"aN\", \"\\t\udbea\udda7\\f\"], \"\u0c6b\u200aR\": [\"\", \"{<\", \"\u4970\"], \"\ubfa5\u1680\ufdfb\u0149\": [\"\\n\u0378\u698f\ud693\", \"\ucf2d\u2000\"]}"
+    },
+    "expected": {
+      "Z\u0f5b\ub77e\ud801\udc00\uab70": [
+        "aN",
+        "\t\udbea\udda7\f"
+      ],
+      "\u0c6b\u200aR": [
+        "",
+        "{<",
+        "\u4970"
+      ],
+      "\ubfa5\u1680\ufdfb\u0149": [
+        "\n\u0378\u698f\ud693",
+        "\ucf2d\u2000"
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0091",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{{\"score\": -1, \"passed\": true}\n```"
+    },
+    "expected": {
+      "error": "_ParseError",
+      "message": "Could not extract valid JSON from LLM response (length=34). Preview: {{\"score\": -1, \"passed\": true}\n```"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0092",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "[1, 2]\ud800\udea2"
+    },
+    "expected": {
+      "error": "_ParseError",
+      "message": "Could not extract valid JSON from LLM response (length=7). Preview: [1, 2]\ud800\udea2"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0093",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "}{} "
+    },
+    "expected": {},
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0094",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "Here is my evaluation:\n{}"
+    },
+    "expected": {},
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0095",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "\udbef\udd57h2\u200b9Irq$4\udbba\udf908\ud46a\"\u800d\ua1a5;~bZ\udbc9\udc9e\udbe0\udd8a\f*>\u2000\u202f\u7f6b\u03a3;r\ud86d\uddab\u200a\udbc1\udce4\u0149D\u6136BC\u8067\ucd76\udbe2\udf30\uf0c4\u00ad\u001c\u001d \f\ud874\udc3c`\u8f7a\u0007q\udb86\udc85\\\u6613\u001dq\udbb1\ude01\n\r\u9461\u00a0\u9cce\uf772\u64b9\u2005'\u001c\u0bb7{\u3000>\u67cc\ue000\u00a0y\u2009n`\u202f\u5037\ud878\udc0b>v\ub4e8\u000b\u2e33\u11ae\u202f\udbaf\udc1f65b\ud70b\ube54\u03a3"
+    },
+    "expected": {
+      "error": "_ParseError",
+      "message": "Could not extract valid JSON from LLM response (length=97). Preview: \udbef\udd57h2\u200b9Irq$4\udbba\udf908\ud46a\"\u800d\ua1a5;~bZ\udbc9\udc9e\udbe0\udd8a\f*>\u2000\u202f\u7f6b\u03a3;r\ud86d\uddab\u200a\udbc1\udce4\u0149D\u6136BC\u8067\ucd76\udbe2\udf30\uf0c4\u00ad\u001c\u001d \f\ud874\udc3c`\u8f7a\u0007q\udb86\udc85\\\u6613\u001dq\udbb1\ude01\n\r\u9461\u00a0\u9cce\uf772\u64b9\u2005'\u001c\u0bb7{\u3000>\u67cc\ue000\u00a0y\u2009n`\u202f\u5037\ud878\udc0b>v\ub4e8\u000b\u2e33\u11ae\u202f\udbaf\udc1f65b\ud70b\ube54\u03a3"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0096",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": " {\"passed\": [], \"reasoning\": {\"x\": \"y\"}}\n```"
+    },
+    "expected": {
+      "passed": [],
+      "reasoning": {
+        "x": "y"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0097",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{{} "
+    },
+    "expected": {
+      "error": "_ParseError",
+      "message": "Could not extract valid JSON from LLM response (length=3). Preview: {{}"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0098",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{\"k\": \"\\ud875\\uddca\\u2028p\\u3000X\\\\\", \"{\\u54ec\\u9a1aA\\u2000\": {\"k\": [\"\\f\\ud86e\\udc99\", \"k\\u0f04\"], \"\\u7959K\": [], \"|\\ud835\\udd18\\u0007\\ud877\\udeb0\\u83d3\\ud85f\\ude4f\": {}, \"Wp\": {\"\\ud211\\u1680\\ue880:\\u2008\\ud83d\\ude00\": [\"\\ufeff6\", \")*\\u2005\\ud80c\\udfb2\", \"\\u1680\\udbe9\\udc54K\"], \"m>\": \"ti\\\\\\udbba\\udc74\\udbeb\\udff7\\ud84a\\ude8d\\u3000\", \"\\udbcd\\udc6c\": \"\\udbff\\udfff\\u021c[\\ue000\\ua80b\\u205f\"}}, \"\\udbcc\\uddef\\ud85d\\udea9(\\ud81a\\udf61\": \"2\\u001c\\uc8d4I$\"}"
+    },
+    "expected": {
+      "k": "\ud875\uddca\u2028p\u3000X\\",
+      "{\u54ec\u9a1aA\u2000": {
+        "k": [
+          "\f\ud86e\udc99",
+          "k\u0f04"
+        ],
+        "\u7959K": [],
+        "|\ud835\udd18\u0007\ud877\udeb0\u83d3\ud85f\ude4f": {},
+        "Wp": {
+          "\ud211\u1680\ue880:\u2008\ud83d\ude00": [
+            "\ufeff6",
+            ")*\u2005\ud80c\udfb2",
+            "\u1680\udbe9\udc54K"
+          ],
+          "m>": "ti\\\udbba\udc74\udbeb\udff7\ud84a\ude8d\u3000",
+          "\udbcd\udc6c": "\udbff\udfff\u021c[\ue000\ua80b\u205f"
+        }
+      },
+      "\udbcc\uddef\ud85d\udea9(\ud81a\udf61": "2\u001c\uc8d4I$"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0099",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{\"passed\": null, \"reasoning\": \"\\t\\udbab\\udfe1\\ud870\\udd42\\u2005\\n\\ud3a87\\udbf4\\udeac@\\u000b\\t\\u202f\\ufb01<50\\u4204\\u79f6o\\u2004\"}"
+    },
+    "expected": {
+      "passed": null,
+      "reasoning": "\t\udbab\udfe1\ud870\udd42\u2005\n\ud3a87\udbf4\udeac@\u000b\t\u202f\ufb01<50\u4204\u79f6o\u2004"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0100",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{\"\\u89c6\\u473e\\u00c55\\uc35f\\ua343\": {}, \"k\": {\"\\u2001\": -1.422}}"
+    },
+    "expected": {
+      "\u89c6\u473e\u00c55\uc35f\ua343": {},
+      "k": {
+        "\u2001": -1.422
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0101",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "AI\ue675/\u001f\u4645\u544d\\\u2000\u4e2d,2(\u00c5\u202f\udbff\udcc0\u202f\u87dcM;\u00e9\u0000\u205f1\f/Y\u001c\u03c221\u92de\u001f\u29d6\u00df\u00a0m\u200b\ud86b\uddb4\uc4ba\u13a0E\u74a1\f\u2653\udbd9\udc5czt\u1680\ud888\udf63\uf22f\udbd2\udf63x/\r\ue000\u0378\u4e2d\ube13 a\u001f\u001d\udbcc\ude70\udbca\udc24\ucad5\u3c4aJ\u6686\u3db1x2:w\udbdd\uddcb\uab5e\udbfc\udf4b\u6e2f\u205f\u2008v\u2009\r\u00a0i\ufd9f"
+    },
+    "expected": {
+      "error": "_ParseError",
+      "message": "Could not extract valid JSON from LLM response (length=86). Preview: AI\ue675/\u001f\u4645\u544d\\\u2000\u4e2d,2(\u00c5\u202f\udbff\udcc0\u202f\u87dcM;\u00e9\u0000\u205f1\f/Y\u001c\u03c221\u92de\u001f\u29d6\u00df\u00a0m\u200b\ud86b\uddb4\uc4ba\u13a0E\u74a1\f\u2653\udbd9\udc5czt\u1680\ud888\udf63\uf22f\udbd2\udf63x/\r\ue000\u0378\u4e2d\ube13 a\u001f\u001d\udbcc\ude70\udbca\udc24\ucad5\u3c4aJ\u6686\u3db1x2:w\udbdd\uddcb\uab5e\udbfc\udf4b\u6e2f\u205f\u2008v\u2009\r\u00a0i\ufd9f"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0102",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "\n```{\"Kb\\u9766\": \"4\\udbee\\udd30\\ud858\\udd9d\"}```json\n"
+    },
+    "expected": {
+      "Kb\u9766": "4\udbee\udd30\ud858\udd9d"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0103",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{\"\\u000b\\u00c5\\u27ac0\\ue000Y\": \"ee%Y\\u1398\\u0085N\", \"\\u668d\\ufa70\": \"\\u0000N9&<\\u00ad\", \"\\u1680\\udbf6\\uddb7\\uf02b\\u2029\": {\"'\": false, \"\\u03a3\\uff96#\": [], \"\\udb8d\\udf84@\\u2000\\u0085W\\u0e47\": \"\\udb97\\uddb3C\\u2005\\u43f2\\udb9d\\ude57\\u2006\\ud83d\\ude00\\u0000\\u00ad{\", \"z\": [\"\\u8289\\u00ad\", \"V*\\u906d\\u513d\"]}}"
+    },
+    "expected": {
+      "\u000b\u00c5\u27ac0\ue000Y": "ee%Y\u1398\u0085N",
+      "\u668d\ufa70": "\u0000N9&<\u00ad",
+      "\u1680\udbf6\uddb7\uf02b\u2029": {
+        "'": false,
+        "\u03a3\uff96#": [],
+        "\udb8d\udf84@\u2000\u0085W\u0e47": "\udb97\uddb3C\u2005\u43f2\udb9d\ude57\u2006\ud83d\ude00\u0000\u00ad{",
+        "z": [
+          "\u8289\u00ad",
+          "V*\u906d\u513d"
+        ]
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0104",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "\n{\"\\uc318\": \"\\ud801\\udc00\\\\\\u202f\\uffff\\ud835\\udd18\\u2786F\\u1265\\u1680\", \"\\ud801\\udc00\": -1.823, \"\\u6e33w\\u3081=b\\u001e\": true}"
+    },
+    "expected": {
+      "\uc318": "\ud801\udc00\\\u202f\uffff\ud835\udd18\u2786F\u1265\u1680",
+      "\ud801\udc00": -1.823,
+      "\u6e33w\u3081=b\u001e": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0105",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{\"\\ud834\\udccf7\\u0dca\\udb83\\udfd3\\udbb2\\udc42\": 1.78, \"3\\udbf0\\udedb\\ud27f\\u3000\": -1.541, \"}\\u3e96\\u2bf9\": \"|\\u200a\\u2004\\r\\u8cc6\"}"
+    },
+    "expected": {
+      "\ud834\udccf7\u0dca\udb83\udfd3\udbb2\udc42": 1.78,
+      "3\udbf0\udedb\ud27f\u3000": -1.541,
+      "}\u3e96\u2bf9": "|\u200a\u2004\r\u8cc6"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0106",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "}{{}```json\n"
+    },
+    "expected": {
+      "error": "_ParseError",
+      "message": "Could not extract valid JSON from LLM response (length=11). Preview: }{{}```json"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0107",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{\"score\": -2, \"passed\": 0, \"reasoning\": \"Q*\\ud86d\\uddb7\\u28eb\\u13a0m\\ud874\\udc04P\\u1680\\u770f@\\u0378\\ufdc1\"}"
+    },
+    "expected": {
+      "score": -2,
+      "passed": 0,
+      "reasoning": "Q*\ud86d\uddb7\u28eb\u13a0m\ud874\udc04P\u1680\u770f@\u0378\ufdc1"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0108",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "note: {\"\\r\": {}, \"wC\": \"I\\u205f\\ud873\\uddb1\\u79f2D\\udbff\\udfffW\\ucedc\", \"\\ue111\\udbf9\\udceb-\\ud803\\ude92\": [\"\\u202f\\u01ec\", \"\", \"\\u2007\"], \"3rEW\": \"\"}\n"
+    },
+    "expected": {
+      "\r": {},
+      "wC": "I\u205f\ud873\uddb1\u79f2D\udbff\udfffW\ucedc",
+      "\ue111\udbf9\udceb-\ud803\ude92": [
+        "\u202f\u01ec",
+        "",
+        "\u2007"
+      ],
+      "3rEW": ""
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0109",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{\"\ufc07)\u205f\u50ca\": true, \"k\": \"\u200b\u00c5\u03c2\\u001f\u1537/\u2b1c\\f\\\\\", \"\ue93e\\u0007\": 0.422}"
+    },
+    "expected": {
+      "\ufc07)\u205f\u50ca": true,
+      "k": "\u200b\u00c5\u03c2\u001f\u1537/\u2b1c\f\\",
+      "\ue93e\u0007": 0.422
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0110",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{{\"mF\\ue858\": {\"\\ud4fe\\ueb75\": -0.062}}\n```"
+    },
+    "expected": {
+      "error": "_ParseError",
+      "message": "Could not extract valid JSON from LLM response (length=43). Preview: {{\"mF\\ue858\": {\"\\ud4fe\\ueb75\": -0.062}}\n```"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0111",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{\"score\": \"0.5\", \"reasoning\": \".\u200a\u4ae9\u1680b\uff7c m~K\"}"
+    },
+    "expected": {
+      "score": "0.5",
+      "reasoning": ".\u200a\u4ae9\u1680b\uff7c m~K"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0112",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{\"score\": -0.3939, \"reasoning\": true}"
+    },
+    "expected": {
+      "score": -0.3939,
+      "reasoning": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0113",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{\"score\": -0.0845, \"passed\": 1, \"reasoning\": \"/\u761a\u4263\ubc1f\"}"
+    },
+    "expected": {
+      "score": -0.0845,
+      "passed": 1,
+      "reasoning": "/\u761a\u4263\ubc1f"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0114",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{\"\u2004j\udbf6\udc1e\u2b5e\u9047/\": {\"\u2005\u200a\uc55a\": [\"\"], \"\udbbf\udd64\u2029\\u001c\u6b18\": true}, \"\udb81\ude1b@>\u68c5\": -0.47, \"B\u0200\\r\ud801\udc00\": 0.529, \"\uaf75,;\u1680\": {\"k\": {}}}"
+    },
+    "expected": {
+      "\u2004j\udbf6\udc1e\u2b5e\u9047/": {
+        "\u2005\u200a\uc55a": [
+          ""
+        ],
+        "\udbbf\udd64\u2029\u001c\u6b18": true
+      },
+      "\udb81\ude1b@>\u68c5": -0.47,
+      "B\u0200\r\ud801\udc00": 0.529,
+      "\uaf75,;\u1680": {
+        "k": {}
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0115",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{}"
+    },
+    "expected": {},
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0116",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{\"\\u7090\\ud823\\udc2c\\u483a\": {\"\\u58e3\": {\"\\udbf3\\udec8\\teX\\u00dfC\": [\"\\u001c\\uc18f}\\u2000\", \"\\u6009V\\u106b\"], \"\\u411a\": \"\\u3000\\u001f\\udbb6\\udcb2\", \"k\": \"M\\u00e9\\u001c:r\\ud86d\\udef2\\ud86d\\udcf6\\u0000\", \" Q\\u2007n\": \"\\u2009\\udbf9\\udf62\\u3189\\ud867\\udd99\\u0dc5$\\u6045\\u2000(\"}, \"\\u000b\\uffff\": {\"\\u42b6\": []}, \"g_=\": {\"~\\u7648\\u5479\\u0007(\": -0.163, \"k\": false}}, \"o]\\u001d\\u0130\\u0378\": \"\\u8b12\\u2028\\uf5cc\", \"\\ue32d\": {\"(\": {\"1\\u0085\\r\": [\"\"], \"\\u0085\": \"O\\udbf9\\udf33=\\ud858\\ude80\\u700bV\\u0085\", \"k\": \"\\udbfb\\udd0b \\u572fN\\u01c5\\u03ae\\u0378\", \"\\u0e45\\u5d9cf\\u1e93_\": [\"F\\t\"]}, \"F\": -0.494}}note: "
+    },
+    "expected": {
+      "\u7090\ud823\udc2c\u483a": {
+        "\u58e3": {
+          "\udbf3\udec8\teX\u00dfC": [
+            "\u001c\uc18f}\u2000",
+            "\u6009V\u106b"
+          ],
+          "\u411a": "\u3000\u001f\udbb6\udcb2",
+          "k": "M\u00e9\u001c:r\ud86d\udef2\ud86d\udcf6\u0000",
+          " Q\u2007n": "\u2009\udbf9\udf62\u3189\ud867\udd99\u0dc5$\u6045\u2000("
+        },
+        "\u000b\uffff": {
+          "\u42b6": []
+        },
+        "g_=": {
+          "~\u7648\u5479\u0007(": -0.163,
+          "k": false
+        }
+      },
+      "o]\u001d\u0130\u0378": "\u8b12\u2028\uf5cc",
+      "\ue32d": {
+        "(": {
+          "1\u0085\r": [
+            ""
+          ],
+          "\u0085": "O\udbf9\udf33=\ud858\ude80\u700bV\u0085",
+          "k": "\udbfb\udd0b \u572fN\u01c5\u03ae\u0378",
+          "\u0e45\u5d9cf\u1e93_": [
+            "F\t"
+          ]
+        },
+        "F": -0.494
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0117",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{\"\\u4f85+\\udbd4\\udcad?\": [\"s\", \"\\uf0d2\\udba6\\udd83\\ud861\\udc94[\", \"\\u6543}\\u001b\\u1f72\"], \"3\\udbc3\\udd24\\udbff\\udef9\\u202f\\ubf5d\\u4e2d\": -1.759, \"7\\uf666\\u0b36\\\"\": true}\n"
+    },
+    "expected": {
+      "\u4f85+\udbd4\udcad?": [
+        "s",
+        "\uf0d2\udba6\udd83\ud861\udc94[",
+        "\u6543}\u001b\u1f72"
+      ],
+      "3\udbc3\udd24\udbff\udef9\u202f\ubf5d\u4e2d": -1.759,
+      "7\uf666\u0b36\"": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0118",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{}"
+    },
+    "expected": {},
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "evaluation.parse-json-response.0119",
+    "area": "evaluation",
+    "kind": "derive",
+    "compare": "json",
+    "input": {
+      "text": "{\"score\": -0.24, \"passed\": \"false\", \"reasoning\": \"\\udbff\\udffb\\udb90\\udeaa#@\\udbdf\\udf48A\\uef47\\u0007g\\u9940\\\\\\ud843\\udf06G]\\uaa41\\u2007\\ud276\\u3f90\\u03c2K\\u001bEo\\u001e\"}"
+    },
+    "expected": {
+      "score": -0.24,
+      "passed": "false",
+      "reasoning": "\udbff\udffb\udb90\udeaa#@\udbdf\udf48A\uef47\u0007g\u9940\\\ud843\udf06G]\uaa41\u2007\ud276\u3f90\u03c2K\u001bEo\u001e"
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  }
+]

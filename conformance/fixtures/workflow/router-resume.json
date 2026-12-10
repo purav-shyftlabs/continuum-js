@@ -1,0 +1,4689 @@
+[
+  {
+    "id": "workflow.router-resume.0000",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "routes": [
+        {
+          "name": "tech",
+          "description": "",
+          "condition": {
+            "contains": "refund"
+          },
+          "priority": 0,
+          "dispatch": 1
+        },
+        {
+          "name": "support",
+          "description": "",
+          "condition": "invoice",
+          "priority": 2,
+          "dispatch": 5
+        },
+        {
+          "name": "none-agent",
+          "description": "",
+          "condition": "crash",
+          "priority": 1,
+          "dispatch": 10
+        }
+      ],
+      "strategy": "hybrid",
+      "fallback": null,
+      "instructions": "",
+      "custom": null,
+      "routing_model": "rm",
+      "routing_temperature": 0.0,
+      "routing_max_tokens": 50,
+      "llm_reply": "tech",
+      "registered": [
+        "tech",
+        "support",
+        "none-agent",
+        "general"
+      ],
+      "replies": [
+        "\udba3\udde0\"[I"
+      ],
+      "trace": true,
+      "context": true,
+      "input": "pay hello none invoice",
+      "override": {
+        "route": "billing",
+        "replace_last_user": ""
+      }
+    },
+    "expected": {
+      "error": {
+        "error": "AgentNotFoundError",
+        "message": "[ORCHESTRATOR_ERROR] RouterAgent 'triage' selected 'billing' but it isn't registered with the runner. Register it via runner.register_agent(...) or the agent_registry kwarg. Available routes: ['tech', 'support', 'none-agent'] | Context: agent_name=billing"
+      },
+      "calls": [],
+      "trace": {
+        "run_id": "fork-r",
+        "root_agent": "triage",
+        "user_query": "pay hello none invoice",
+        "parent_run_id": "parent",
+        "forked_from_step": "s1",
+        "edit": {
+          "override": {
+            "route": "billing",
+            "replace_last_user": ""
+          },
+          "stage": 0
+        },
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "routing",
+            "agent_name": "triage",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "triage"
+            ],
+            "input": "pay hello none invoice",
+            "decision": {
+              "route": "billing",
+              "forced": true
+            },
+            "rationale": "routed to billing",
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "priority": 5
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.router-resume.0001",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "routes": [],
+      "strategy": "unknown",
+      "fallback": "general",
+      "instructions": "",
+      "custom": {
+        "returns": "x"
+      },
+      "routing_model": null,
+      "routing_temperature": null,
+      "routing_max_tokens": 50,
+      "llm_reply": "x",
+      "registered": [
+        "general"
+      ],
+      "replies": [
+        "\ud603\u3000\\8\u2000X\"\ua4fd"
+      ],
+      "trace": true,
+      "context": true,
+      "input": "tech hello hello",
+      "override": {
+        "route": "billing",
+        "replace_last_user": ""
+      }
+    },
+    "expected": {
+      "error": {
+        "error": "AgentNotFoundError",
+        "message": "[ORCHESTRATOR_ERROR] RouterAgent 'triage' selected 'billing' but it isn't registered with the runner. Register it via runner.register_agent(...) or the agent_registry kwarg. Available routes: [] | Context: agent_name=billing"
+      },
+      "calls": [],
+      "trace": {
+        "run_id": "fork-r",
+        "root_agent": "triage",
+        "user_query": "tech hello hello",
+        "parent_run_id": "parent",
+        "forked_from_step": "s1",
+        "edit": {
+          "override": {
+            "route": "billing",
+            "replace_last_user": ""
+          },
+          "stage": 0
+        },
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "routing",
+            "agent_name": "triage",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "triage"
+            ],
+            "input": "tech hello hello",
+            "decision": {
+              "route": "billing",
+              "forced": true
+            },
+            "rationale": "routed to billing",
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "priority": 5
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.router-resume.0002",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "routes": [
+        {
+          "name": "support",
+          "description": "",
+          "condition": null,
+          "priority": 0,
+          "dispatch": 8
+        },
+        {
+          "name": "a",
+          "description": "invoice pay invoice refund",
+          "condition": null,
+          "priority": 1,
+          "dispatch": 7
+        }
+      ],
+      "strategy": "hybrid",
+      "fallback": "general",
+      "instructions": "",
+      "custom": {
+        "returns": "a"
+      },
+      "routing_model": "rm",
+      "routing_temperature": null,
+      "routing_max_tokens": null,
+      "llm_reply": "support or none",
+      "registered": [
+        "support",
+        "a",
+        "general"
+      ],
+      "replies": [
+        "\t\\Y\udb96\udcbe\ud835\udd18%"
+      ],
+      "trace": false,
+      "context": true,
+      "input": "refund",
+      "override": {
+        "route": "billing",
+        "replace_last_user": ""
+      }
+    },
+    "expected": {
+      "error": {
+        "error": "AgentNotFoundError",
+        "message": "[ORCHESTRATOR_ERROR] RouterAgent 'triage' selected 'billing' but it isn't registered with the runner. Register it via runner.register_agent(...) or the agent_registry kwarg. Available routes: ['support', 'a'] | Context: agent_name=billing"
+      },
+      "calls": [],
+      "trace": {
+        "run_id": "fork-r",
+        "root_agent": "triage",
+        "user_query": "refund",
+        "parent_run_id": "parent",
+        "forked_from_step": "s1",
+        "edit": {
+          "override": {
+            "route": "billing",
+            "replace_last_user": ""
+          },
+          "stage": 0
+        },
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "routing",
+            "agent_name": "triage",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "triage"
+            ],
+            "input": "refund",
+            "decision": {
+              "route": "billing",
+              "forced": true
+            },
+            "rationale": "routed to billing",
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "priority": 5
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.router-resume.0003",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "routes": [],
+      "strategy": "hybrid",
+      "fallback": "general",
+      "instructions": "Route it.",
+      "custom": null,
+      "routing_model": "rm",
+      "routing_temperature": 0.0,
+      "routing_max_tokens": null,
+      "llm_reply": "x",
+      "registered": [
+        "general"
+      ],
+      "replies": [
+        null
+      ],
+      "trace": true,
+      "context": false,
+      "input": "outage outage invoice pay tech",
+      "override": {}
+    },
+    "expected": {
+      "value": {
+        "content": null,
+        "agent_name": "triage",
+        "status": "success",
+        "run_id": "fork-r",
+        "turn_count": 1,
+        "agents_used": [
+          "triage",
+          "general"
+        ],
+        "usage": [
+          3,
+          2,
+          5
+        ]
+      },
+      "calls": [
+        {
+          "agent": "general",
+          "input": "outage outage invoice pay tech",
+          "pipeline_context": null,
+          "suppress": false
+        }
+      ],
+      "trace": {
+        "run_id": "fork-r",
+        "root_agent": "triage",
+        "user_query": "outage outage invoice pay tech",
+        "parent_run_id": "parent",
+        "forked_from_step": "s1",
+        "edit": {
+          "override": {},
+          "stage": 0
+        },
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "routing",
+            "agent_name": "triage",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "triage"
+            ],
+            "input": "outage outage invoice pay tech",
+            "decision": {
+              "route": "general",
+              "forced": false
+            },
+            "rationale": "routed to general",
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "general",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "general"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "outage outage invoice pay tech"
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "priority": 5
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.router-resume.0004",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "routes": [
+        {
+          "name": "billing",
+          "description": "",
+          "condition": null,
+          "priority": 1,
+          "dispatch": 4
+        },
+        {
+          "name": "a",
+          "description": "Billing x bug refund",
+          "condition": null,
+          "priority": 3,
+          "dispatch": 7
+        }
+      ],
+      "strategy": "hybrid",
+      "fallback": "general",
+      "instructions": "",
+      "custom": {
+        "returns": "a"
+      },
+      "routing_model": null,
+      "routing_temperature": null,
+      "routing_max_tokens": null,
+      "llm_reply": "crash hello hello",
+      "registered": [
+        "billing",
+        "general"
+      ],
+      "replies": [
+        null
+      ],
+      "trace": false,
+      "context": true,
+      "input": "ok outage billing-agent billing-agent invoice outage",
+      "override": null
+    },
+    "expected": {
+      "error": {
+        "error": "AgentNotFoundError",
+        "message": "[ORCHESTRATOR_ERROR] RouterAgent 'triage' selected 'a' but it isn't registered with the runner. Register it via runner.register_agent(...) or the agent_registry kwarg. Available routes: ['billing', 'a'] | Context: agent_name=a"
+      },
+      "calls": [],
+      "trace": {
+        "run_id": "fork-r",
+        "root_agent": "triage",
+        "user_query": "ok outage billing-agent billing-agent invoice outage",
+        "parent_run_id": "parent",
+        "forked_from_step": "s1",
+        "edit": {
+          "override": {},
+          "stage": 0
+        },
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "routing",
+            "agent_name": "triage",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "triage"
+            ],
+            "input": "ok outage billing-agent billing-agent invoice outage",
+            "decision": {
+              "route": "a",
+              "forced": false
+            },
+            "rationale": "routed to a",
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "priority": 7
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.router-resume.0005",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "routes": [],
+      "strategy": "hybrid",
+      "fallback": "general",
+      "instructions": "",
+      "custom": null,
+      "routing_model": "rm",
+      "routing_temperature": 0.0,
+      "routing_max_tokens": 50,
+      "llm_reply": "none",
+      "registered": [],
+      "replies": [
+        "\uab70\u00df\u2005\u38daJ\ud807\udc83"
+      ],
+      "trace": false,
+      "context": true,
+      "input": "tech outage bug ok bug",
+      "override": {}
+    },
+    "expected": {
+      "error": {
+        "error": "AgentNotFoundError",
+        "message": "[ORCHESTRATOR_ERROR] RouterAgent 'triage' selected 'general' but it isn't registered with the runner. Register it via runner.register_agent(...) or the agent_registry kwarg. Available routes: [] | Context: agent_name=general"
+      },
+      "calls": [],
+      "trace": {
+        "run_id": "fork-r",
+        "root_agent": "triage",
+        "user_query": "tech outage bug ok bug",
+        "parent_run_id": "parent",
+        "forked_from_step": "s1",
+        "edit": {
+          "override": {},
+          "stage": 0
+        },
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "routing",
+            "agent_name": "triage",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "triage"
+            ],
+            "input": "tech outage bug ok bug",
+            "decision": {
+              "route": "general",
+              "forced": false
+            },
+            "rationale": "routed to general",
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "priority": 5
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.router-resume.0006",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "routes": [
+        {
+          "name": "billing",
+          "description": "Tech.",
+          "condition": null,
+          "priority": 3,
+          "dispatch": 5
+        },
+        {
+          "name": "support",
+          "description": "",
+          "condition": "hello",
+          "priority": 0,
+          "dispatch": 4
+        },
+        {
+          "name": "none-agent",
+          "description": "billing-agent tech",
+          "condition": {
+            "contains": "pay"
+          },
+          "priority": 2,
+          "dispatch": 10
+        },
+        {
+          "name": "billing-agent",
+          "description": "crash invoice tech",
+          "condition": null,
+          "priority": 0,
+          "dispatch": 3
+        }
+      ],
+      "strategy": "hybrid",
+      "fallback": "general",
+      "instructions": "Route it.",
+      "custom": null,
+      "routing_model": "rm",
+      "routing_temperature": null,
+      "routing_max_tokens": null,
+      "llm_reply": "none-agent",
+      "registered": [
+        "billing",
+        "support",
+        "none-agent",
+        "billing-agent"
+      ],
+      "replies": [
+        "\u55e1\ufb24\u2029i"
+      ],
+      "trace": false,
+      "context": true,
+      "input": "\u00dcBER hello \u00dcBER hello",
+      "override": {
+        "route": "zzz"
+      }
+    },
+    "expected": {
+      "error": {
+        "error": "AgentNotFoundError",
+        "message": "[ORCHESTRATOR_ERROR] RouterAgent 'triage' selected 'zzz' but it isn't registered with the runner. Register it via runner.register_agent(...) or the agent_registry kwarg. Available routes: ['billing', 'support', 'none-agent', 'billing-agent'] | Context: agent_name=zzz"
+      },
+      "calls": [],
+      "trace": {
+        "run_id": "fork-r",
+        "root_agent": "triage",
+        "user_query": "\u00dcBER hello \u00dcBER hello",
+        "parent_run_id": "parent",
+        "forked_from_step": "s1",
+        "edit": {
+          "override": {
+            "route": "zzz"
+          },
+          "stage": 0
+        },
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "routing",
+            "agent_name": "triage",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "triage"
+            ],
+            "input": "\u00dcBER hello \u00dcBER hello",
+            "decision": {
+              "route": "zzz",
+              "forced": true
+            },
+            "rationale": "routed to zzz",
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "priority": 5
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.router-resume.0007",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "routes": [
+        {
+          "name": "support",
+          "description": "",
+          "condition": {
+            "contains": "fix"
+          },
+          "priority": 3,
+          "dispatch": 5
+        },
+        {
+          "name": "billing-agent",
+          "description": "x",
+          "condition": {
+            "contains": "\u00dcBER"
+          },
+          "priority": 0,
+          "dispatch": 3
+        }
+      ],
+      "strategy": "hybrid",
+      "fallback": "general",
+      "instructions": "",
+      "custom": null,
+      "routing_model": null,
+      "routing_temperature": 0.0,
+      "routing_max_tokens": 50,
+      "llm_reply": "billing-agent",
+      "registered": [
+        "support",
+        "billing-agent"
+      ],
+      "replies": [
+        null
+      ],
+      "trace": true,
+      "context": true,
+      "input": "x",
+      "override": {
+        "route": "billing",
+        "replace_last_user": ""
+      }
+    },
+    "expected": {
+      "error": {
+        "error": "AgentNotFoundError",
+        "message": "[ORCHESTRATOR_ERROR] RouterAgent 'triage' selected 'billing' but it isn't registered with the runner. Register it via runner.register_agent(...) or the agent_registry kwarg. Available routes: ['support', 'billing-agent'] | Context: agent_name=billing"
+      },
+      "calls": [],
+      "trace": {
+        "run_id": "fork-r",
+        "root_agent": "triage",
+        "user_query": "x",
+        "parent_run_id": "parent",
+        "forked_from_step": "s1",
+        "edit": {
+          "override": {
+            "route": "billing",
+            "replace_last_user": ""
+          },
+          "stage": 0
+        },
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "routing",
+            "agent_name": "triage",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "triage"
+            ],
+            "input": "x",
+            "decision": {
+              "route": "billing",
+              "forced": true
+            },
+            "rationale": "routed to billing",
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "priority": 5
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.router-resume.0008",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "routes": [
+        {
+          "name": "tech",
+          "description": "Money, invoices, refunds, payments",
+          "condition": null,
+          "priority": 2,
+          "dispatch": 7
+        }
+      ],
+      "strategy": "llm",
+      "fallback": null,
+      "instructions": "",
+      "custom": {
+        "returns": null
+      },
+      "routing_model": null,
+      "routing_temperature": 0.3,
+      "routing_max_tokens": 50,
+      "llm_reply": "pay Billing",
+      "registered": [
+        "tech"
+      ],
+      "replies": [
+        null
+      ],
+      "trace": true,
+      "context": true,
+      "input": "",
+      "override": {
+        "replace_last_user": "crash"
+      }
+    },
+    "expected": {
+      "error": {
+        "error": "NoRouteFoundError",
+        "message": "[ORCHESTRATOR_ERROR] No route found for the given input | Context: available_routes=['tech']"
+      },
+      "calls": [],
+      "trace": {
+        "run_id": "fork-r",
+        "root_agent": "triage",
+        "user_query": "",
+        "parent_run_id": "parent",
+        "forked_from_step": "s1",
+        "edit": {
+          "override": {
+            "replace_last_user": "crash"
+          },
+          "stage": 0
+        },
+        "handoff_chain": [],
+        "steps": []
+      },
+      "priority": 5
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.router-resume.0009",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "routes": [
+        {
+          "name": "tech",
+          "description": "crash",
+          "condition": "billing",
+          "priority": 2,
+          "dispatch": 3
+        },
+        {
+          "name": "none-agent",
+          "description": "Money, invoices, refunds, payments",
+          "condition": null,
+          "priority": 3,
+          "dispatch": 9
+        }
+      ],
+      "strategy": "rule_based",
+      "fallback": null,
+      "instructions": "",
+      "custom": {
+        "returns": "none-agent"
+      },
+      "routing_model": null,
+      "routing_temperature": 0.3,
+      "routing_max_tokens": 50,
+      "llm_reply": "tech",
+      "registered": [
+        "none-agent",
+        "general"
+      ],
+      "replies": [
+        null
+      ],
+      "trace": false,
+      "context": true,
+      "input": "x",
+      "override": {
+        "replace_last_user": "ok x hello"
+      }
+    },
+    "expected": {
+      "value": {
+        "content": null,
+        "agent_name": "triage",
+        "status": "success",
+        "run_id": "fork-r",
+        "turn_count": 1,
+        "agents_used": [
+          "triage",
+          "none-agent"
+        ],
+        "usage": [
+          3,
+          2,
+          5
+        ]
+      },
+      "calls": [
+        {
+          "agent": "none-agent",
+          "input": "ok x hello",
+          "pipeline_context": null,
+          "suppress": false
+        }
+      ],
+      "trace": {
+        "run_id": "fork-r",
+        "root_agent": "triage",
+        "user_query": "x",
+        "parent_run_id": "parent",
+        "forked_from_step": "s1",
+        "edit": {
+          "override": {
+            "replace_last_user": "ok x hello"
+          },
+          "stage": 0
+        },
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "routing",
+            "agent_name": "triage",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "triage"
+            ],
+            "input": "ok x hello",
+            "decision": {
+              "route": "none-agent",
+              "forced": false
+            },
+            "rationale": "routed to none-agent",
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "none-agent",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "none-agent"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "ok x hello"
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "priority": 9
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.router-resume.0010",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "routes": [
+        {
+          "name": "none-agent",
+          "description": "\u00dcBER",
+          "condition": null,
+          "priority": 1,
+          "dispatch": 4
+        },
+        {
+          "name": "a",
+          "description": "",
+          "condition": null,
+          "priority": 2,
+          "dispatch": 9
+        },
+        {
+          "name": "billing-agent",
+          "description": "\u00dcBER",
+          "condition": null,
+          "priority": 1,
+          "dispatch": 7
+        },
+        {
+          "name": "billing",
+          "description": "none billing-agent invoice refund",
+          "condition": {
+            "contains": "fix"
+          },
+          "priority": 2,
+          "dispatch": 4
+        }
+      ],
+      "strategy": "hybrid",
+      "fallback": "general",
+      "instructions": "Route it.",
+      "custom": {
+        "returns": null
+      },
+      "routing_model": null,
+      "routing_temperature": null,
+      "routing_max_tokens": 50,
+      "llm_reply": {
+        "raise": "llm down"
+      },
+      "registered": [
+        "a",
+        "billing-agent",
+        "billing",
+        "general"
+      ],
+      "replies": [
+        "\u8314\ufeffq!\ud72a\u461a\u0378"
+      ],
+      "trace": true,
+      "context": true,
+      "input": "\u00dcBER pay refund",
+      "override": {
+        "route": "billing",
+        "replace_last_user": ""
+      }
+    },
+    "expected": {
+      "value": {
+        "content": "\u8314\ufeffq!\ud72a\u461a\u0378",
+        "agent_name": "triage",
+        "status": "success",
+        "run_id": "fork-r",
+        "turn_count": 1,
+        "agents_used": [
+          "triage",
+          "billing"
+        ],
+        "usage": [
+          3,
+          2,
+          5
+        ]
+      },
+      "calls": [
+        {
+          "agent": "billing",
+          "input": "\u00dcBER pay refund",
+          "pipeline_context": null,
+          "suppress": false
+        }
+      ],
+      "trace": {
+        "run_id": "fork-r",
+        "root_agent": "triage",
+        "user_query": "\u00dcBER pay refund",
+        "parent_run_id": "parent",
+        "forked_from_step": "s1",
+        "edit": {
+          "override": {
+            "route": "billing",
+            "replace_last_user": ""
+          },
+          "stage": 0
+        },
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "routing",
+            "agent_name": "triage",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "triage"
+            ],
+            "input": "\u00dcBER pay refund",
+            "decision": {
+              "route": "billing",
+              "forced": true
+            },
+            "rationale": "routed to billing",
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "billing",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "billing"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "\u8314\ufeffq!\ud72a\u461a\u0378",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\u00dcBER pay refund"
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "priority": 5
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.router-resume.0011",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "routes": [
+        {
+          "name": "a",
+          "description": "Tech.",
+          "condition": "x",
+          "priority": 3,
+          "dispatch": 10
+        },
+        {
+          "name": "none-agent",
+          "description": "Money, invoices, refunds, payments",
+          "condition": "crash",
+          "priority": 3,
+          "dispatch": 5
+        },
+        {
+          "name": "billing-agent",
+          "description": "Tech.",
+          "condition": "bug",
+          "priority": 1,
+          "dispatch": 3
+        },
+        {
+          "name": "billing",
+          "description": "Money, invoices, refunds, payments",
+          "condition": null,
+          "priority": 2,
+          "dispatch": 5
+        }
+      ],
+      "strategy": "hybrid",
+      "fallback": null,
+      "instructions": "",
+      "custom": {
+        "returns": null
+      },
+      "routing_model": null,
+      "routing_temperature": 0.0,
+      "routing_max_tokens": null,
+      "llm_reply": "a or none",
+      "registered": [
+        "a",
+        "general"
+      ],
+      "replies": [
+        null
+      ],
+      "trace": true,
+      "context": true,
+      "input": "none billing-agent",
+      "override": {}
+    },
+    "expected": {
+      "error": {
+        "error": "NoRouteFoundError",
+        "message": "[ORCHESTRATOR_ERROR] No route found for the given input | Context: available_routes=['a', 'none-agent', 'billing-agent', 'billing']"
+      },
+      "calls": [],
+      "trace": {
+        "run_id": "fork-r",
+        "root_agent": "triage",
+        "user_query": "none billing-agent",
+        "parent_run_id": "parent",
+        "forked_from_step": "s1",
+        "edit": {
+          "override": {},
+          "stage": 0
+        },
+        "handoff_chain": [],
+        "steps": []
+      },
+      "priority": 5
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.router-resume.0012",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "routes": [],
+      "strategy": "hybrid",
+      "fallback": null,
+      "instructions": "Route it.",
+      "custom": null,
+      "routing_model": null,
+      "routing_temperature": 0.3,
+      "routing_max_tokens": 50,
+      "llm_reply": "none",
+      "registered": [
+        "general"
+      ],
+      "replies": [
+        null
+      ],
+      "trace": true,
+      "context": true,
+      "input": "bug pay",
+      "override": {
+        "route": ""
+      }
+    },
+    "expected": {
+      "error": {
+        "error": "NoRouteFoundError",
+        "message": "[ORCHESTRATOR_ERROR] No route found for the given input"
+      },
+      "calls": [],
+      "trace": {
+        "run_id": "fork-r",
+        "root_agent": "triage",
+        "user_query": "bug pay",
+        "parent_run_id": "parent",
+        "forked_from_step": "s1",
+        "edit": {
+          "override": {
+            "route": ""
+          },
+          "stage": 0
+        },
+        "handoff_chain": [],
+        "steps": []
+      },
+      "priority": 5
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.router-resume.0013",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "routes": [
+        {
+          "name": "billing-agent",
+          "description": "Money, invoices, refunds, payments",
+          "condition": null,
+          "priority": 3,
+          "dispatch": 2
+        },
+        {
+          "name": "none-agent",
+          "description": "Money, invoices, refunds, payments",
+          "condition": "bug",
+          "priority": 1,
+          "dispatch": 3
+        },
+        {
+          "name": "support",
+          "description": "fix",
+          "condition": null,
+          "priority": 1,
+          "dispatch": 7
+        }
+      ],
+      "strategy": "llm",
+      "fallback": "general",
+      "instructions": "Route it.",
+      "custom": {
+        "returns": null
+      },
+      "routing_model": null,
+      "routing_temperature": null,
+      "routing_max_tokens": 50,
+      "llm_reply": "billing-agent or none",
+      "registered": [
+        "billing-agent",
+        "none-agent",
+        "support",
+        "general"
+      ],
+      "replies": [
+        null
+      ],
+      "trace": true,
+      "context": true,
+      "input": "tech Billing outage outage",
+      "override": {
+        "route": "tech"
+      }
+    },
+    "expected": {
+      "error": {
+        "error": "AgentNotFoundError",
+        "message": "[ORCHESTRATOR_ERROR] RouterAgent 'triage' selected 'tech' but it isn't registered with the runner. Register it via runner.register_agent(...) or the agent_registry kwarg. Available routes: ['billing-agent', 'none-agent', 'support'] | Context: agent_name=tech"
+      },
+      "calls": [],
+      "trace": {
+        "run_id": "fork-r",
+        "root_agent": "triage",
+        "user_query": "tech Billing outage outage",
+        "parent_run_id": "parent",
+        "forked_from_step": "s1",
+        "edit": {
+          "override": {
+            "route": "tech"
+          },
+          "stage": 0
+        },
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "routing",
+            "agent_name": "triage",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "triage"
+            ],
+            "input": "tech Billing outage outage",
+            "decision": {
+              "route": "tech",
+              "forced": true
+            },
+            "rationale": "routed to tech",
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "priority": 5
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.router-resume.0014",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "routes": [],
+      "strategy": "hybrid",
+      "fallback": "general",
+      "instructions": "Route it.",
+      "custom": {
+        "returns": null
+      },
+      "routing_model": "rm",
+      "routing_temperature": 0.3,
+      "routing_max_tokens": 50,
+      "llm_reply": "  Billing-Agent.  ",
+      "registered": [
+        "general"
+      ],
+      "replies": [
+        "\u1ab5\u461d\udbce\udf67>\u232a\u1e9e\r\u0378"
+      ],
+      "trace": true,
+      "context": true,
+      "input": "refund",
+      "override": {
+        "route": "billing",
+        "replace_last_user": ""
+      }
+    },
+    "expected": {
+      "error": {
+        "error": "AgentNotFoundError",
+        "message": "[ORCHESTRATOR_ERROR] RouterAgent 'triage' selected 'billing' but it isn't registered with the runner. Register it via runner.register_agent(...) or the agent_registry kwarg. Available routes: [] | Context: agent_name=billing"
+      },
+      "calls": [],
+      "trace": {
+        "run_id": "fork-r",
+        "root_agent": "triage",
+        "user_query": "refund",
+        "parent_run_id": "parent",
+        "forked_from_step": "s1",
+        "edit": {
+          "override": {
+            "route": "billing",
+            "replace_last_user": ""
+          },
+          "stage": 0
+        },
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "routing",
+            "agent_name": "triage",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "triage"
+            ],
+            "input": "refund",
+            "decision": {
+              "route": "billing",
+              "forced": true
+            },
+            "rationale": "routed to billing",
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "priority": 5
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.router-resume.0015",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "routes": [
+        {
+          "name": "support",
+          "description": "Billing pay fix",
+          "condition": null,
+          "priority": 1,
+          "dispatch": 2
+        },
+        {
+          "name": "tech",
+          "description": "Tech.",
+          "condition": {
+            "contains": "bug"
+          },
+          "priority": 1,
+          "dispatch": 2
+        },
+        {
+          "name": "billing-agent",
+          "description": "",
+          "condition": null,
+          "priority": 0,
+          "dispatch": 5
+        },
+        {
+          "name": "none-agent",
+          "description": "",
+          "condition": null,
+          "priority": 0,
+          "dispatch": 6
+        }
+      ],
+      "strategy": "hybrid",
+      "fallback": "general",
+      "instructions": "Route it.",
+      "custom": null,
+      "routing_model": "rm",
+      "routing_temperature": null,
+      "routing_max_tokens": 50,
+      "llm_reply": "none",
+      "registered": [
+        "support",
+        "tech",
+        "billing-agent",
+        "none-agent"
+      ],
+      "replies": [
+        "\uc4cd`\udb81\udd17\ud863\ude9e^\ud847\udc8f"
+      ],
+      "trace": false,
+      "context": true,
+      "input": "billing-agent none fix",
+      "override": {
+        "replace_last_user": "billing-agent hello"
+      }
+    },
+    "expected": {
+      "value": {
+        "content": "\uc4cd`\udb81\udd17\ud863\ude9e^\ud847\udc8f",
+        "agent_name": "triage",
+        "status": "success",
+        "run_id": "fork-r",
+        "turn_count": 1,
+        "agents_used": [
+          "triage",
+          "support"
+        ],
+        "usage": [
+          3,
+          2,
+          5
+        ]
+      },
+      "calls": [
+        {
+          "agent": "support",
+          "input": "billing-agent hello",
+          "pipeline_context": null,
+          "suppress": false
+        }
+      ],
+      "trace": {
+        "run_id": "fork-r",
+        "root_agent": "triage",
+        "user_query": "billing-agent none fix",
+        "parent_run_id": "parent",
+        "forked_from_step": "s1",
+        "edit": {
+          "override": {
+            "replace_last_user": "billing-agent hello"
+          },
+          "stage": 0
+        },
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "routing",
+            "agent_name": "triage",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "triage"
+            ],
+            "input": "billing-agent hello",
+            "decision": {
+              "route": "support",
+              "forced": false
+            },
+            "rationale": "routed to support",
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "support",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "support"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "\uc4cd`\udb81\udd17\ud863\ude9e^\ud847\udc8f",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "billing-agent hello"
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "priority": 2
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.router-resume.0016",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "routes": [
+        {
+          "name": "none-agent",
+          "description": "",
+          "condition": null,
+          "priority": 3,
+          "dispatch": 2
+        },
+        {
+          "name": "billing",
+          "description": "Tech.",
+          "condition": null,
+          "priority": 0,
+          "dispatch": 3
+        }
+      ],
+      "strategy": "rule_based",
+      "fallback": "general",
+      "instructions": "Route it.",
+      "custom": {
+        "returns": null
+      },
+      "routing_model": null,
+      "routing_temperature": 0.0,
+      "routing_max_tokens": null,
+      "llm_reply": "none-agent or none",
+      "registered": [
+        "none-agent",
+        "billing",
+        "general"
+      ],
+      "replies": [
+        "\ud84b\ude85(("
+      ],
+      "trace": true,
+      "context": true,
+      "input": "billing-agent refund Billing ok",
+      "override": {
+        "replace_last_user": "pay fix tech fix"
+      }
+    },
+    "expected": {
+      "value": {
+        "content": "\ud84b\ude85((",
+        "agent_name": "triage",
+        "status": "success",
+        "run_id": "fork-r",
+        "turn_count": 1,
+        "agents_used": [
+          "triage",
+          "billing"
+        ],
+        "usage": [
+          3,
+          2,
+          5
+        ]
+      },
+      "calls": [
+        {
+          "agent": "billing",
+          "input": "pay fix tech fix",
+          "pipeline_context": null,
+          "suppress": false
+        }
+      ],
+      "trace": {
+        "run_id": "fork-r",
+        "root_agent": "triage",
+        "user_query": "billing-agent refund Billing ok",
+        "parent_run_id": "parent",
+        "forked_from_step": "s1",
+        "edit": {
+          "override": {
+            "replace_last_user": "pay fix tech fix"
+          },
+          "stage": 0
+        },
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "routing",
+            "agent_name": "triage",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "triage"
+            ],
+            "input": "pay fix tech fix",
+            "decision": {
+              "route": "billing",
+              "forced": false
+            },
+            "rationale": "routed to billing",
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "billing",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "billing"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "\ud84b\ude85((",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "pay fix tech fix"
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "priority": 3
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.router-resume.0017",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "routes": [
+        {
+          "name": "billing",
+          "description": "",
+          "condition": null,
+          "priority": 3,
+          "dispatch": 5
+        },
+        {
+          "name": "support",
+          "description": "Tech.",
+          "condition": null,
+          "priority": 1,
+          "dispatch": 9
+        },
+        {
+          "name": "a",
+          "description": "Tech.",
+          "condition": null,
+          "priority": 2,
+          "dispatch": 6
+        },
+        {
+          "name": "none-agent",
+          "description": "Money, invoices, refunds, payments",
+          "condition": "ok",
+          "priority": 0,
+          "dispatch": 2
+        }
+      ],
+      "strategy": "hybrid",
+      "fallback": null,
+      "instructions": "Route it.",
+      "custom": null,
+      "routing_model": "rm",
+      "routing_temperature": 0.0,
+      "routing_max_tokens": null,
+      "llm_reply": "none",
+      "registered": [
+        "billing",
+        "support",
+        "a",
+        "none-agent",
+        "general"
+      ],
+      "replies": [
+        null
+      ],
+      "trace": true,
+      "context": true,
+      "input": "bug outage pay billing-agent bug pay",
+      "override": {
+        "route": "billing",
+        "replace_last_user": ""
+      }
+    },
+    "expected": {
+      "value": {
+        "content": null,
+        "agent_name": "triage",
+        "status": "success",
+        "run_id": "fork-r",
+        "turn_count": 1,
+        "agents_used": [
+          "triage",
+          "billing"
+        ],
+        "usage": [
+          3,
+          2,
+          5
+        ]
+      },
+      "calls": [
+        {
+          "agent": "billing",
+          "input": "bug outage pay billing-agent bug pay",
+          "pipeline_context": null,
+          "suppress": false
+        }
+      ],
+      "trace": {
+        "run_id": "fork-r",
+        "root_agent": "triage",
+        "user_query": "bug outage pay billing-agent bug pay",
+        "parent_run_id": "parent",
+        "forked_from_step": "s1",
+        "edit": {
+          "override": {
+            "route": "billing",
+            "replace_last_user": ""
+          },
+          "stage": 0
+        },
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "routing",
+            "agent_name": "triage",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "triage"
+            ],
+            "input": "bug outage pay billing-agent bug pay",
+            "decision": {
+              "route": "billing",
+              "forced": true
+            },
+            "rationale": "routed to billing",
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "billing",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "billing"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "bug outage pay billing-agent bug pay"
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "priority": 5
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.router-resume.0018",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "routes": [],
+      "strategy": "hybrid",
+      "fallback": null,
+      "instructions": "Route it.",
+      "custom": null,
+      "routing_model": "rm",
+      "routing_temperature": 0.3,
+      "routing_max_tokens": 50,
+      "llm_reply": "x",
+      "registered": [
+        "general"
+      ],
+      "replies": [
+        null
+      ],
+      "trace": false,
+      "context": true,
+      "input": "none refund crash",
+      "override": {
+        "route": "billing",
+        "replace_last_user": ""
+      }
+    },
+    "expected": {
+      "error": {
+        "error": "AgentNotFoundError",
+        "message": "[ORCHESTRATOR_ERROR] RouterAgent 'triage' selected 'billing' but it isn't registered with the runner. Register it via runner.register_agent(...) or the agent_registry kwarg. Available routes: [] | Context: agent_name=billing"
+      },
+      "calls": [],
+      "trace": {
+        "run_id": "fork-r",
+        "root_agent": "triage",
+        "user_query": "none refund crash",
+        "parent_run_id": "parent",
+        "forked_from_step": "s1",
+        "edit": {
+          "override": {
+            "route": "billing",
+            "replace_last_user": ""
+          },
+          "stage": 0
+        },
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "routing",
+            "agent_name": "triage",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "triage"
+            ],
+            "input": "none refund crash",
+            "decision": {
+              "route": "billing",
+              "forced": true
+            },
+            "rationale": "routed to billing",
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "priority": 5
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.router-resume.0019",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "routes": [
+        {
+          "name": "billing-agent",
+          "description": "none",
+          "condition": "refund",
+          "priority": 3,
+          "dispatch": 7
+        },
+        {
+          "name": "a",
+          "description": "",
+          "condition": null,
+          "priority": 0,
+          "dispatch": 7
+        },
+        {
+          "name": "billing",
+          "description": "Money, invoices, refunds, payments",
+          "condition": null,
+          "priority": 1,
+          "dispatch": 3
+        }
+      ],
+      "strategy": "llm",
+      "fallback": "general",
+      "instructions": "Route it.",
+      "custom": null,
+      "routing_model": null,
+      "routing_temperature": null,
+      "routing_max_tokens": 50,
+      "llm_reply": "billing-agent or none",
+      "registered": [
+        "billing-agent",
+        "a",
+        "general"
+      ],
+      "replies": [
+        null
+      ],
+      "trace": true,
+      "context": false,
+      "input": "\u00dcBER Billing invoice crash x",
+      "override": {
+        "replace_last_user": "pay Billing billing-agent invoice"
+      }
+    },
+    "expected": {
+      "value": {
+        "content": null,
+        "agent_name": "triage",
+        "status": "success",
+        "run_id": "fork-r",
+        "turn_count": 1,
+        "agents_used": [
+          "triage",
+          "general"
+        ],
+        "usage": [
+          3,
+          2,
+          5
+        ]
+      },
+      "calls": [
+        {
+          "agent": "general",
+          "input": "pay Billing billing-agent invoice",
+          "pipeline_context": null,
+          "suppress": false
+        }
+      ],
+      "trace": {
+        "run_id": "fork-r",
+        "root_agent": "triage",
+        "user_query": "\u00dcBER Billing invoice crash x",
+        "parent_run_id": "parent",
+        "forked_from_step": "s1",
+        "edit": {
+          "override": {
+            "replace_last_user": "pay Billing billing-agent invoice"
+          },
+          "stage": 0
+        },
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "routing",
+            "agent_name": "triage",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "triage"
+            ],
+            "input": "pay Billing billing-agent invoice",
+            "decision": {
+              "route": "general",
+              "forced": false
+            },
+            "rationale": "routed to general",
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "general",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "general"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "pay Billing billing-agent invoice"
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "priority": 5
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.router-resume.0020",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "routes": [],
+      "strategy": "hybrid",
+      "fallback": "general",
+      "instructions": "",
+      "custom": null,
+      "routing_model": "rm",
+      "routing_temperature": 0.0,
+      "routing_max_tokens": null,
+      "llm_reply": "",
+      "registered": [
+        "general"
+      ],
+      "replies": [
+        "\u5988a"
+      ],
+      "trace": false,
+      "context": true,
+      "input": "outage tech fix",
+      "override": {
+        "route": "tech"
+      }
+    },
+    "expected": {
+      "error": {
+        "error": "AgentNotFoundError",
+        "message": "[ORCHESTRATOR_ERROR] RouterAgent 'triage' selected 'tech' but it isn't registered with the runner. Register it via runner.register_agent(...) or the agent_registry kwarg. Available routes: [] | Context: agent_name=tech"
+      },
+      "calls": [],
+      "trace": {
+        "run_id": "fork-r",
+        "root_agent": "triage",
+        "user_query": "outage tech fix",
+        "parent_run_id": "parent",
+        "forked_from_step": "s1",
+        "edit": {
+          "override": {
+            "route": "tech"
+          },
+          "stage": 0
+        },
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "routing",
+            "agent_name": "triage",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "triage"
+            ],
+            "input": "outage tech fix",
+            "decision": {
+              "route": "tech",
+              "forced": true
+            },
+            "rationale": "routed to tech",
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "priority": 5
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.router-resume.0021",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "routes": [
+        {
+          "name": "none-agent",
+          "description": "Tech.",
+          "condition": null,
+          "priority": 0,
+          "dispatch": 6
+        },
+        {
+          "name": "billing-agent",
+          "description": "Tech.",
+          "condition": "billing",
+          "priority": 0,
+          "dispatch": 5
+        },
+        {
+          "name": "billing",
+          "description": "",
+          "condition": null,
+          "priority": 0,
+          "dispatch": 3
+        }
+      ],
+      "strategy": "hybrid",
+      "fallback": null,
+      "instructions": "Route it.",
+      "custom": null,
+      "routing_model": null,
+      "routing_temperature": 0.3,
+      "routing_max_tokens": 50,
+      "llm_reply": {
+        "raise": "llm down"
+      },
+      "registered": [
+        "billing-agent",
+        "billing",
+        "general"
+      ],
+      "replies": [
+        null
+      ],
+      "trace": true,
+      "context": true,
+      "input": "outage \u00dcBER crash",
+      "override": {
+        "route": "tech"
+      }
+    },
+    "expected": {
+      "error": {
+        "error": "AgentNotFoundError",
+        "message": "[ORCHESTRATOR_ERROR] RouterAgent 'triage' selected 'tech' but it isn't registered with the runner. Register it via runner.register_agent(...) or the agent_registry kwarg. Available routes: ['none-agent', 'billing-agent', 'billing'] | Context: agent_name=tech"
+      },
+      "calls": [],
+      "trace": {
+        "run_id": "fork-r",
+        "root_agent": "triage",
+        "user_query": "outage \u00dcBER crash",
+        "parent_run_id": "parent",
+        "forked_from_step": "s1",
+        "edit": {
+          "override": {
+            "route": "tech"
+          },
+          "stage": 0
+        },
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "routing",
+            "agent_name": "triage",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "triage"
+            ],
+            "input": "outage \u00dcBER crash",
+            "decision": {
+              "route": "tech",
+              "forced": true
+            },
+            "rationale": "routed to tech",
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "priority": 5
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.router-resume.0022",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "routes": [
+        {
+          "name": "support",
+          "description": "",
+          "condition": {
+            "contains": "Billing"
+          },
+          "priority": 2,
+          "dispatch": 5
+        },
+        {
+          "name": "a",
+          "description": "Money, invoices, refunds, payments",
+          "condition": "billing-agent",
+          "priority": 1,
+          "dispatch": 9
+        },
+        {
+          "name": "none-agent",
+          "description": "billing-agent",
+          "condition": "hello",
+          "priority": 0,
+          "dispatch": 7
+        },
+        {
+          "name": "billing",
+          "description": "",
+          "condition": {
+            "contains": "ok"
+          },
+          "priority": 0,
+          "dispatch": 8
+        }
+      ],
+      "strategy": "llm",
+      "fallback": null,
+      "instructions": "",
+      "custom": {
+        "returns": null
+      },
+      "routing_model": "rm",
+      "routing_temperature": 0.0,
+      "routing_max_tokens": null,
+      "llm_reply": "none-agent",
+      "registered": [
+        "support",
+        "a",
+        "none-agent",
+        "billing",
+        "general"
+      ],
+      "replies": [
+        null
+      ],
+      "trace": false,
+      "context": true,
+      "input": "crash refund crash none",
+      "override": {
+        "replace_last_user": "ok x refund \u00dcBER"
+      }
+    },
+    "expected": {
+      "value": {
+        "content": null,
+        "agent_name": "triage",
+        "status": "success",
+        "run_id": "fork-r",
+        "turn_count": 1,
+        "agents_used": [
+          "triage",
+          "none-agent"
+        ],
+        "usage": [
+          3,
+          2,
+          5
+        ]
+      },
+      "calls": [
+        {
+          "agent": "none-agent",
+          "input": "ok x refund \u00dcBER",
+          "pipeline_context": null,
+          "suppress": false
+        }
+      ],
+      "trace": {
+        "run_id": "fork-r",
+        "root_agent": "triage",
+        "user_query": "crash refund crash none",
+        "parent_run_id": "parent",
+        "forked_from_step": "s1",
+        "edit": {
+          "override": {
+            "replace_last_user": "ok x refund \u00dcBER"
+          },
+          "stage": 0
+        },
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "routing",
+            "agent_name": "triage",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "triage"
+            ],
+            "input": "ok x refund \u00dcBER",
+            "decision": {
+              "route": "none-agent",
+              "forced": false
+            },
+            "rationale": "routed to none-agent",
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "none-agent",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "none-agent"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "ok x refund \u00dcBER"
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "priority": 7
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.router-resume.0023",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "routes": [],
+      "strategy": "unknown",
+      "fallback": "general",
+      "instructions": "",
+      "custom": null,
+      "routing_model": "rm",
+      "routing_temperature": 0.3,
+      "routing_max_tokens": 50,
+      "llm_reply": "none",
+      "registered": [
+        "general"
+      ],
+      "replies": [
+        ""
+      ],
+      "trace": false,
+      "context": true,
+      "input": "outage \u00dcBER ok hello",
+      "override": {
+        "replace_last_user": "refund outage outage bug"
+      }
+    },
+    "expected": {
+      "value": {
+        "content": "",
+        "agent_name": "triage",
+        "status": "success",
+        "run_id": "fork-r",
+        "turn_count": 1,
+        "agents_used": [
+          "triage",
+          "general"
+        ],
+        "usage": [
+          3,
+          2,
+          5
+        ]
+      },
+      "calls": [
+        {
+          "agent": "general",
+          "input": "refund outage outage bug",
+          "pipeline_context": null,
+          "suppress": false
+        }
+      ],
+      "trace": {
+        "run_id": "fork-r",
+        "root_agent": "triage",
+        "user_query": "outage \u00dcBER ok hello",
+        "parent_run_id": "parent",
+        "forked_from_step": "s1",
+        "edit": {
+          "override": {
+            "replace_last_user": "refund outage outage bug"
+          },
+          "stage": 0
+        },
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "routing",
+            "agent_name": "triage",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "triage"
+            ],
+            "input": "refund outage outage bug",
+            "decision": {
+              "route": "general",
+              "forced": false
+            },
+            "rationale": "routed to general",
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "general",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "general"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "refund outage outage bug"
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "priority": 5
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.router-resume.0024",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "routes": [
+        {
+          "name": "billing-agent",
+          "description": "Money, invoices, refunds, payments",
+          "condition": {
+            "contains": "outage"
+          },
+          "priority": 3,
+          "dispatch": 1
+        },
+        {
+          "name": "a",
+          "description": "Money, invoices, refunds, payments",
+          "condition": {
+            "contains": "refund"
+          },
+          "priority": 1,
+          "dispatch": 7
+        }
+      ],
+      "strategy": "hybrid",
+      "fallback": null,
+      "instructions": "",
+      "custom": {
+        "returns": "a"
+      },
+      "routing_model": "rm",
+      "routing_temperature": null,
+      "routing_max_tokens": 50,
+      "llm_reply": "",
+      "registered": [
+        "billing-agent"
+      ],
+      "replies": [
+        "v\u7921\u77d3.\u20094"
+      ],
+      "trace": false,
+      "context": true,
+      "input": "\u00dcBER x fix",
+      "override": {
+        "replace_last_user": "\u00dcBER"
+      }
+    },
+    "expected": {
+      "error": {
+        "error": "AgentNotFoundError",
+        "message": "[ORCHESTRATOR_ERROR] RouterAgent 'triage' selected 'a' but it isn't registered with the runner. Register it via runner.register_agent(...) or the agent_registry kwarg. Available routes: ['billing-agent', 'a'] | Context: agent_name=a"
+      },
+      "calls": [],
+      "trace": {
+        "run_id": "fork-r",
+        "root_agent": "triage",
+        "user_query": "\u00dcBER x fix",
+        "parent_run_id": "parent",
+        "forked_from_step": "s1",
+        "edit": {
+          "override": {
+            "replace_last_user": "\u00dcBER"
+          },
+          "stage": 0
+        },
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "routing",
+            "agent_name": "triage",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "triage"
+            ],
+            "input": "\u00dcBER",
+            "decision": {
+              "route": "a",
+              "forced": false
+            },
+            "rationale": "routed to a",
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "priority": 7
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.router-resume.0025",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "routes": [
+        {
+          "name": "billing",
+          "description": "",
+          "condition": null,
+          "priority": 2,
+          "dispatch": 6
+        },
+        {
+          "name": "billing-agent",
+          "description": "Tech.",
+          "condition": "invoice",
+          "priority": 1,
+          "dispatch": 3
+        },
+        {
+          "name": "support",
+          "description": "Tech.",
+          "condition": null,
+          "priority": 2,
+          "dispatch": 5
+        },
+        {
+          "name": "none-agent",
+          "description": "pay outage",
+          "condition": null,
+          "priority": 0,
+          "dispatch": 10
+        }
+      ],
+      "strategy": "unknown",
+      "fallback": "general",
+      "instructions": "Route it.",
+      "custom": {
+        "returns": "billing"
+      },
+      "routing_model": null,
+      "routing_temperature": 0.3,
+      "routing_max_tokens": 50,
+      "llm_reply": "  Billing-Agent.  ",
+      "registered": [
+        "billing-agent",
+        "support",
+        "general"
+      ],
+      "replies": [
+        null
+      ],
+      "trace": false,
+      "context": true,
+      "input": "invoice pay outage bug",
+      "override": {
+        "route": "general"
+      }
+    },
+    "expected": {
+      "value": {
+        "content": null,
+        "agent_name": "triage",
+        "status": "success",
+        "run_id": "fork-r",
+        "turn_count": 1,
+        "agents_used": [
+          "triage",
+          "general"
+        ],
+        "usage": [
+          3,
+          2,
+          5
+        ]
+      },
+      "calls": [
+        {
+          "agent": "general",
+          "input": "invoice pay outage bug",
+          "pipeline_context": null,
+          "suppress": false
+        }
+      ],
+      "trace": {
+        "run_id": "fork-r",
+        "root_agent": "triage",
+        "user_query": "invoice pay outage bug",
+        "parent_run_id": "parent",
+        "forked_from_step": "s1",
+        "edit": {
+          "override": {
+            "route": "general"
+          },
+          "stage": 0
+        },
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "routing",
+            "agent_name": "triage",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "triage"
+            ],
+            "input": "invoice pay outage bug",
+            "decision": {
+              "route": "general",
+              "forced": true
+            },
+            "rationale": "routed to general",
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "general",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "general"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "invoice pay outage bug"
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "priority": 5
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.router-resume.0026",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "routes": [
+        {
+          "name": "none-agent",
+          "description": "",
+          "condition": null,
+          "priority": 2,
+          "dispatch": 4
+        },
+        {
+          "name": "support",
+          "description": "Tech.",
+          "condition": "refund",
+          "priority": 3,
+          "dispatch": 5
+        },
+        {
+          "name": "a",
+          "description": "",
+          "condition": null,
+          "priority": 0,
+          "dispatch": 3
+        }
+      ],
+      "strategy": "llm",
+      "fallback": "general",
+      "instructions": "Route it.",
+      "custom": {
+        "returns": "a"
+      },
+      "routing_model": "rm",
+      "routing_temperature": 0.0,
+      "routing_max_tokens": 50,
+      "llm_reply": "none",
+      "registered": [
+        "support",
+        "a",
+        "general"
+      ],
+      "replies": [
+        null
+      ],
+      "trace": true,
+      "context": true,
+      "input": "\u00dcBER x invoice",
+      "override": {
+        "route": "tech"
+      }
+    },
+    "expected": {
+      "error": {
+        "error": "AgentNotFoundError",
+        "message": "[ORCHESTRATOR_ERROR] RouterAgent 'triage' selected 'tech' but it isn't registered with the runner. Register it via runner.register_agent(...) or the agent_registry kwarg. Available routes: ['none-agent', 'support', 'a'] | Context: agent_name=tech"
+      },
+      "calls": [],
+      "trace": {
+        "run_id": "fork-r",
+        "root_agent": "triage",
+        "user_query": "\u00dcBER x invoice",
+        "parent_run_id": "parent",
+        "forked_from_step": "s1",
+        "edit": {
+          "override": {
+            "route": "tech"
+          },
+          "stage": 0
+        },
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "routing",
+            "agent_name": "triage",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "triage"
+            ],
+            "input": "\u00dcBER x invoice",
+            "decision": {
+              "route": "tech",
+              "forced": true
+            },
+            "rationale": "routed to tech",
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "priority": 5
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.router-resume.0027",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "routes": [
+        {
+          "name": "tech",
+          "description": "Tech.",
+          "condition": null,
+          "priority": 2,
+          "dispatch": 6
+        },
+        {
+          "name": "support",
+          "description": "Money, invoices, refunds, payments",
+          "condition": null,
+          "priority": 1,
+          "dispatch": 4
+        },
+        {
+          "name": "billing",
+          "description": "",
+          "condition": "billing-agent",
+          "priority": 1,
+          "dispatch": 10
+        }
+      ],
+      "strategy": "hybrid",
+      "fallback": "general",
+      "instructions": "Route it.",
+      "custom": null,
+      "routing_model": "rm",
+      "routing_temperature": null,
+      "routing_max_tokens": 50,
+      "llm_reply": {
+        "raise": "llm down"
+      },
+      "registered": [
+        "tech",
+        "billing",
+        "general"
+      ],
+      "replies": [
+        null
+      ],
+      "trace": true,
+      "context": true,
+      "input": "pay fix ok tech pay",
+      "override": {}
+    },
+    "expected": {
+      "value": {
+        "content": null,
+        "agent_name": "triage",
+        "status": "success",
+        "run_id": "fork-r",
+        "turn_count": 1,
+        "agents_used": [
+          "triage",
+          "tech"
+        ],
+        "usage": [
+          3,
+          2,
+          5
+        ]
+      },
+      "calls": [
+        {
+          "agent": "tech",
+          "input": "pay fix ok tech pay",
+          "pipeline_context": null,
+          "suppress": false
+        }
+      ],
+      "trace": {
+        "run_id": "fork-r",
+        "root_agent": "triage",
+        "user_query": "pay fix ok tech pay",
+        "parent_run_id": "parent",
+        "forked_from_step": "s1",
+        "edit": {
+          "override": {},
+          "stage": 0
+        },
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "routing",
+            "agent_name": "triage",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "triage"
+            ],
+            "input": "pay fix ok tech pay",
+            "decision": {
+              "route": "tech",
+              "forced": false
+            },
+            "rationale": "routed to tech",
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "tech",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "tech"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "pay fix ok tech pay"
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "priority": 6
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.router-resume.0028",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "routes": [
+        {
+          "name": "billing",
+          "description": "Tech.",
+          "condition": null,
+          "priority": 3,
+          "dispatch": 9
+        },
+        {
+          "name": "billing-agent",
+          "description": "Tech.",
+          "condition": {
+            "contains": "hello"
+          },
+          "priority": 1,
+          "dispatch": 7
+        },
+        {
+          "name": "a",
+          "description": "",
+          "condition": {
+            "contains": "bug"
+          },
+          "priority": 3,
+          "dispatch": 1
+        },
+        {
+          "name": "none-agent",
+          "description": "",
+          "condition": {
+            "contains": "Billing"
+          },
+          "priority": 3,
+          "dispatch": 7
+        }
+      ],
+      "strategy": "hybrid",
+      "fallback": "general",
+      "instructions": "",
+      "custom": {
+        "returns": "billing"
+      },
+      "routing_model": "rm",
+      "routing_temperature": null,
+      "routing_max_tokens": null,
+      "llm_reply": "fix",
+      "registered": [
+        "billing",
+        "billing-agent",
+        "a",
+        "none-agent",
+        "general"
+      ],
+      "replies": [
+        ""
+      ],
+      "trace": false,
+      "context": true,
+      "input": "Billing refund",
+      "override": {
+        "route": ""
+      }
+    },
+    "expected": {
+      "value": {
+        "content": "",
+        "agent_name": "triage",
+        "status": "success",
+        "run_id": "fork-r",
+        "turn_count": 1,
+        "agents_used": [
+          "triage",
+          "billing"
+        ],
+        "usage": [
+          3,
+          2,
+          5
+        ]
+      },
+      "calls": [
+        {
+          "agent": "billing",
+          "input": "Billing refund",
+          "pipeline_context": null,
+          "suppress": false
+        }
+      ],
+      "trace": {
+        "run_id": "fork-r",
+        "root_agent": "triage",
+        "user_query": "Billing refund",
+        "parent_run_id": "parent",
+        "forked_from_step": "s1",
+        "edit": {
+          "override": {
+            "route": ""
+          },
+          "stage": 0
+        },
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "routing",
+            "agent_name": "triage",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "triage"
+            ],
+            "input": "Billing refund",
+            "decision": {
+              "route": "billing",
+              "forced": true
+            },
+            "rationale": "routed to billing",
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "billing",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "billing"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "Billing refund"
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "priority": 9
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.router-resume.0029",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "routes": [
+        {
+          "name": "billing",
+          "description": "Tech.",
+          "condition": null,
+          "priority": 3,
+          "dispatch": 6
+        },
+        {
+          "name": "support",
+          "description": "crash hello",
+          "condition": {
+            "contains": "Billing"
+          },
+          "priority": 3,
+          "dispatch": 6
+        },
+        {
+          "name": "billing-agent",
+          "description": "Billing hello none",
+          "condition": "outage",
+          "priority": 3,
+          "dispatch": 2
+        },
+        {
+          "name": "none-agent",
+          "description": "pay tech x",
+          "condition": null,
+          "priority": 2,
+          "dispatch": 6
+        }
+      ],
+      "strategy": "hybrid",
+      "fallback": "general",
+      "instructions": "Route it.",
+      "custom": null,
+      "routing_model": "rm",
+      "routing_temperature": 0.3,
+      "routing_max_tokens": null,
+      "llm_reply": "  Billing-Agent.  ",
+      "registered": [
+        "billing",
+        "support",
+        "billing-agent",
+        "none-agent",
+        "general"
+      ],
+      "replies": [
+        "?\u2009\u3000"
+      ],
+      "trace": false,
+      "context": true,
+      "input": "outage billing-agent pay Billing",
+      "override": {
+        "route": "tech"
+      }
+    },
+    "expected": {
+      "error": {
+        "error": "AgentNotFoundError",
+        "message": "[ORCHESTRATOR_ERROR] RouterAgent 'triage' selected 'tech' but it isn't registered with the runner. Register it via runner.register_agent(...) or the agent_registry kwarg. Available routes: ['billing', 'support', 'billing-agent', 'none-agent'] | Context: agent_name=tech"
+      },
+      "calls": [],
+      "trace": {
+        "run_id": "fork-r",
+        "root_agent": "triage",
+        "user_query": "outage billing-agent pay Billing",
+        "parent_run_id": "parent",
+        "forked_from_step": "s1",
+        "edit": {
+          "override": {
+            "route": "tech"
+          },
+          "stage": 0
+        },
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "routing",
+            "agent_name": "triage",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "triage"
+            ],
+            "input": "outage billing-agent pay Billing",
+            "decision": {
+              "route": "tech",
+              "forced": true
+            },
+            "rationale": "routed to tech",
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "priority": 5
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.router-resume.0030",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "routes": [
+        {
+          "name": "tech",
+          "description": "Tech.",
+          "condition": null,
+          "priority": 0,
+          "dispatch": 7
+        },
+        {
+          "name": "support",
+          "description": "x",
+          "condition": {
+            "contains": "ok"
+          },
+          "priority": 3,
+          "dispatch": 5
+        },
+        {
+          "name": "billing-agent",
+          "description": "invoice",
+          "condition": null,
+          "priority": 1,
+          "dispatch": 2
+        }
+      ],
+      "strategy": "llm",
+      "fallback": null,
+      "instructions": "Route it.",
+      "custom": null,
+      "routing_model": "rm",
+      "routing_temperature": null,
+      "routing_max_tokens": null,
+      "llm_reply": "support",
+      "registered": [
+        "tech",
+        "support",
+        "billing-agent",
+        "general"
+      ],
+      "replies": [
+        "\ud835\udd18\u20002\ud867\udf2a\u70cb\udbff\ude6f"
+      ],
+      "trace": true,
+      "context": true,
+      "input": "Billing",
+      "override": {
+        "route": "billing",
+        "replace_last_user": ""
+      }
+    },
+    "expected": {
+      "error": {
+        "error": "AgentNotFoundError",
+        "message": "[ORCHESTRATOR_ERROR] RouterAgent 'triage' selected 'billing' but it isn't registered with the runner. Register it via runner.register_agent(...) or the agent_registry kwarg. Available routes: ['tech', 'support', 'billing-agent'] | Context: agent_name=billing"
+      },
+      "calls": [],
+      "trace": {
+        "run_id": "fork-r",
+        "root_agent": "triage",
+        "user_query": "Billing",
+        "parent_run_id": "parent",
+        "forked_from_step": "s1",
+        "edit": {
+          "override": {
+            "route": "billing",
+            "replace_last_user": ""
+          },
+          "stage": 0
+        },
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "routing",
+            "agent_name": "triage",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "triage"
+            ],
+            "input": "Billing",
+            "decision": {
+              "route": "billing",
+              "forced": true
+            },
+            "rationale": "routed to billing",
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "priority": 5
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.router-resume.0031",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "routes": [
+        {
+          "name": "none-agent",
+          "description": "none",
+          "condition": {
+            "contains": "refund"
+          },
+          "priority": 2,
+          "dispatch": 8
+        },
+        {
+          "name": "billing-agent",
+          "description": "Money, invoices, refunds, payments",
+          "condition": null,
+          "priority": 2,
+          "dispatch": 5
+        },
+        {
+          "name": "tech",
+          "description": "bug crash",
+          "condition": null,
+          "priority": 0,
+          "dispatch": 10
+        },
+        {
+          "name": "a",
+          "description": "invoice x",
+          "condition": "bug",
+          "priority": 3,
+          "dispatch": 7
+        }
+      ],
+      "strategy": "hybrid",
+      "fallback": null,
+      "instructions": "Route it.",
+      "custom": {
+        "returns": "billing-agent"
+      },
+      "routing_model": "rm",
+      "routing_temperature": null,
+      "routing_max_tokens": null,
+      "llm_reply": {
+        "raise": "llm down"
+      },
+      "registered": [
+        "none-agent",
+        "billing-agent",
+        "tech",
+        "a",
+        "general"
+      ],
+      "replies": [
+        "\ufbb9G\u001d\ud801\udc00\ud83c\udd5f\u202fb\\"
+      ],
+      "trace": true,
+      "context": true,
+      "input": "pay \u00dcBER x",
+      "override": {
+        "route": "tech"
+      }
+    },
+    "expected": {
+      "value": {
+        "content": "\ufbb9G\u001d\ud801\udc00\ud83c\udd5f\u202fb\\",
+        "agent_name": "triage",
+        "status": "success",
+        "run_id": "fork-r",
+        "turn_count": 1,
+        "agents_used": [
+          "triage",
+          "tech"
+        ],
+        "usage": [
+          3,
+          2,
+          5
+        ]
+      },
+      "calls": [
+        {
+          "agent": "tech",
+          "input": "pay \u00dcBER x",
+          "pipeline_context": null,
+          "suppress": false
+        }
+      ],
+      "trace": {
+        "run_id": "fork-r",
+        "root_agent": "triage",
+        "user_query": "pay \u00dcBER x",
+        "parent_run_id": "parent",
+        "forked_from_step": "s1",
+        "edit": {
+          "override": {
+            "route": "tech"
+          },
+          "stage": 0
+        },
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "routing",
+            "agent_name": "triage",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "triage"
+            ],
+            "input": "pay \u00dcBER x",
+            "decision": {
+              "route": "tech",
+              "forced": true
+            },
+            "rationale": "routed to tech",
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "tech",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "tech"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "\ufbb9G\u001d\ud801\udc00\ud83c\udd5f\u202fb\\",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "pay \u00dcBER x"
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "priority": 5
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.router-resume.0032",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "routes": [
+        {
+          "name": "billing",
+          "description": "Tech.",
+          "condition": null,
+          "priority": 3,
+          "dispatch": 4
+        },
+        {
+          "name": "a",
+          "description": "Money, invoices, refunds, payments",
+          "condition": {
+            "contains": "Billing"
+          },
+          "priority": 2,
+          "dispatch": 7
+        },
+        {
+          "name": "tech",
+          "description": "Money, invoices, refunds, payments",
+          "condition": {
+            "contains": "bug"
+          },
+          "priority": 3,
+          "dispatch": 3
+        }
+      ],
+      "strategy": "llm",
+      "fallback": null,
+      "instructions": "Route it.",
+      "custom": {
+        "returns": "tech"
+      },
+      "routing_model": null,
+      "routing_temperature": null,
+      "routing_max_tokens": 50,
+      "llm_reply": "billing agent",
+      "registered": [
+        "billing",
+        "tech",
+        "general"
+      ],
+      "replies": [
+        null
+      ],
+      "trace": false,
+      "context": true,
+      "input": "",
+      "override": {}
+    },
+    "expected": {
+      "value": {
+        "content": null,
+        "agent_name": "triage",
+        "status": "success",
+        "run_id": "fork-r",
+        "turn_count": 1,
+        "agents_used": [
+          "triage",
+          "tech"
+        ],
+        "usage": [
+          3,
+          2,
+          5
+        ]
+      },
+      "calls": [
+        {
+          "agent": "tech",
+          "input": "",
+          "pipeline_context": null,
+          "suppress": false
+        }
+      ],
+      "trace": {
+        "run_id": "fork-r",
+        "root_agent": "triage",
+        "user_query": "",
+        "parent_run_id": "parent",
+        "forked_from_step": "s1",
+        "edit": {
+          "override": {},
+          "stage": 0
+        },
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "routing",
+            "agent_name": "triage",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "triage"
+            ],
+            "input": "",
+            "decision": {
+              "route": "tech",
+              "forced": false
+            },
+            "rationale": "routed to tech",
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "tech",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "tech"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": ""
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "priority": 3
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.router-resume.0033",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "routes": [
+        {
+          "name": "billing",
+          "description": "",
+          "condition": null,
+          "priority": 0,
+          "dispatch": 5
+        }
+      ],
+      "strategy": "hybrid",
+      "fallback": "general",
+      "instructions": "",
+      "custom": {
+        "returns": null
+      },
+      "routing_model": "rm",
+      "routing_temperature": null,
+      "routing_max_tokens": 50,
+      "llm_reply": "",
+      "registered": [
+        "billing",
+        "general"
+      ],
+      "replies": [
+        "J\u4d95\u8b94"
+      ],
+      "trace": true,
+      "context": false,
+      "input": "pay outage x refund pay ok",
+      "override": {
+        "route": "zzz"
+      }
+    },
+    "expected": {
+      "error": {
+        "error": "AgentNotFoundError",
+        "message": "[ORCHESTRATOR_ERROR] RouterAgent 'triage' selected 'zzz' but it isn't registered with the runner. Register it via runner.register_agent(...) or the agent_registry kwarg. Available routes: ['billing'] | Context: agent_name=zzz"
+      },
+      "calls": [],
+      "trace": {
+        "run_id": "fork-r",
+        "root_agent": "triage",
+        "user_query": "pay outage x refund pay ok",
+        "parent_run_id": "parent",
+        "forked_from_step": "s1",
+        "edit": {
+          "override": {
+            "route": "zzz"
+          },
+          "stage": 0
+        },
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "routing",
+            "agent_name": "triage",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "triage"
+            ],
+            "input": "pay outage x refund pay ok",
+            "decision": {
+              "route": "zzz",
+              "forced": true
+            },
+            "rationale": "routed to zzz",
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "priority": 5
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.router-resume.0034",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "routes": [],
+      "strategy": "hybrid",
+      "fallback": "general",
+      "instructions": "Route it.",
+      "custom": {
+        "returns": "x"
+      },
+      "routing_model": "rm",
+      "routing_temperature": 0.3,
+      "routing_max_tokens": 50,
+      "llm_reply": "billing agent",
+      "registered": [],
+      "replies": [
+        "\uefc2 \n\ud1e3"
+      ],
+      "trace": true,
+      "context": true,
+      "input": "tech bug bug Billing invoice",
+      "override": {
+        "replace_last_user": ""
+      }
+    },
+    "expected": {
+      "error": {
+        "error": "AgentNotFoundError",
+        "message": "[ORCHESTRATOR_ERROR] RouterAgent 'triage' selected 'x' but it isn't registered with the runner. Register it via runner.register_agent(...) or the agent_registry kwarg. Available routes: [] | Context: agent_name=x"
+      },
+      "calls": [],
+      "trace": {
+        "run_id": "fork-r",
+        "root_agent": "triage",
+        "user_query": "tech bug bug Billing invoice",
+        "parent_run_id": "parent",
+        "forked_from_step": "s1",
+        "edit": {
+          "override": {
+            "replace_last_user": ""
+          },
+          "stage": 0
+        },
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "routing",
+            "agent_name": "triage",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "triage"
+            ],
+            "input": "tech bug bug Billing invoice",
+            "decision": {
+              "route": "x",
+              "forced": false
+            },
+            "rationale": "routed to x",
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "priority": 5
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.router-resume.0035",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "routes": [
+        {
+          "name": "billing-agent",
+          "description": "none",
+          "condition": null,
+          "priority": 2,
+          "dispatch": 5
+        }
+      ],
+      "strategy": "llm",
+      "fallback": null,
+      "instructions": "Route it.",
+      "custom": {
+        "returns": "billing-agent"
+      },
+      "routing_model": null,
+      "routing_temperature": 0.3,
+      "routing_max_tokens": null,
+      "llm_reply": "billing agent",
+      "registered": [
+        "billing-agent",
+        "general"
+      ],
+      "replies": [
+        null
+      ],
+      "trace": true,
+      "context": true,
+      "input": "invoice \u00dcBER refund invoice",
+      "override": {
+        "route": "tech"
+      }
+    },
+    "expected": {
+      "error": {
+        "error": "AgentNotFoundError",
+        "message": "[ORCHESTRATOR_ERROR] RouterAgent 'triage' selected 'tech' but it isn't registered with the runner. Register it via runner.register_agent(...) or the agent_registry kwarg. Available routes: ['billing-agent'] | Context: agent_name=tech"
+      },
+      "calls": [],
+      "trace": {
+        "run_id": "fork-r",
+        "root_agent": "triage",
+        "user_query": "invoice \u00dcBER refund invoice",
+        "parent_run_id": "parent",
+        "forked_from_step": "s1",
+        "edit": {
+          "override": {
+            "route": "tech"
+          },
+          "stage": 0
+        },
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "routing",
+            "agent_name": "triage",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "triage"
+            ],
+            "input": "invoice \u00dcBER refund invoice",
+            "decision": {
+              "route": "tech",
+              "forced": true
+            },
+            "rationale": "routed to tech",
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "priority": 5
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.router-resume.0036",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "routes": [
+        {
+          "name": "billing",
+          "description": "Billing",
+          "condition": "ok",
+          "priority": 0,
+          "dispatch": 2
+        },
+        {
+          "name": "a",
+          "description": "",
+          "condition": null,
+          "priority": 2,
+          "dispatch": 5
+        },
+        {
+          "name": "tech",
+          "description": "",
+          "condition": "crash",
+          "priority": 2,
+          "dispatch": 7
+        }
+      ],
+      "strategy": "llm",
+      "fallback": null,
+      "instructions": "",
+      "custom": {
+        "returns": null
+      },
+      "routing_model": "rm",
+      "routing_temperature": 0.3,
+      "routing_max_tokens": null,
+      "llm_reply": "billing or none",
+      "registered": [
+        "a",
+        "tech",
+        "general"
+      ],
+      "replies": [
+        "\u000b/\u732a'z\u20d3"
+      ],
+      "trace": true,
+      "context": true,
+      "input": "billing-agent",
+      "override": {}
+    },
+    "expected": {
+      "error": {
+        "error": "NoRouteFoundError",
+        "message": "[ORCHESTRATOR_ERROR] No route found for the given input | Context: available_routes=['billing', 'a', 'tech']"
+      },
+      "calls": [],
+      "trace": {
+        "run_id": "fork-r",
+        "root_agent": "triage",
+        "user_query": "billing-agent",
+        "parent_run_id": "parent",
+        "forked_from_step": "s1",
+        "edit": {
+          "override": {},
+          "stage": 0
+        },
+        "handoff_chain": [],
+        "steps": []
+      },
+      "priority": 5
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.router-resume.0037",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "routes": [
+        {
+          "name": "none-agent",
+          "description": "Money, invoices, refunds, payments",
+          "condition": null,
+          "priority": 3,
+          "dispatch": 7
+        },
+        {
+          "name": "billing",
+          "description": "Money, invoices, refunds, payments",
+          "condition": null,
+          "priority": 0,
+          "dispatch": 5
+        },
+        {
+          "name": "billing-agent",
+          "description": "fix crash bug",
+          "condition": {
+            "contains": "Billing"
+          },
+          "priority": 3,
+          "dispatch": 8
+        },
+        {
+          "name": "support",
+          "description": "",
+          "condition": null,
+          "priority": 1,
+          "dispatch": 5
+        }
+      ],
+      "strategy": "rule_based",
+      "fallback": "general",
+      "instructions": "Route it.",
+      "custom": {
+        "returns": null
+      },
+      "routing_model": null,
+      "routing_temperature": null,
+      "routing_max_tokens": null,
+      "llm_reply": "none-agent or none",
+      "registered": [
+        "none-agent",
+        "billing",
+        "billing-agent",
+        "support",
+        "general"
+      ],
+      "replies": [
+        "b4+\uf259\uccc2"
+      ],
+      "trace": false,
+      "context": true,
+      "input": "ok pay billing-agent bug",
+      "override": {}
+    },
+    "expected": {
+      "value": {
+        "content": "b4+\uf259\uccc2",
+        "agent_name": "triage",
+        "status": "success",
+        "run_id": "fork-r",
+        "turn_count": 1,
+        "agents_used": [
+          "triage",
+          "general"
+        ],
+        "usage": [
+          3,
+          2,
+          5
+        ]
+      },
+      "calls": [
+        {
+          "agent": "general",
+          "input": "ok pay billing-agent bug",
+          "pipeline_context": null,
+          "suppress": false
+        }
+      ],
+      "trace": {
+        "run_id": "fork-r",
+        "root_agent": "triage",
+        "user_query": "ok pay billing-agent bug",
+        "parent_run_id": "parent",
+        "forked_from_step": "s1",
+        "edit": {
+          "override": {},
+          "stage": 0
+        },
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "routing",
+            "agent_name": "triage",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "triage"
+            ],
+            "input": "ok pay billing-agent bug",
+            "decision": {
+              "route": "general",
+              "forced": false
+            },
+            "rationale": "routed to general",
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "general",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "general"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "b4+\uf259\uccc2",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "ok pay billing-agent bug"
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "priority": 5
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.router-resume.0038",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "routes": [
+        {
+          "name": "billing-agent",
+          "description": "Money, invoices, refunds, payments",
+          "condition": null,
+          "priority": 1,
+          "dispatch": 9
+        },
+        {
+          "name": "tech",
+          "description": "Money, invoices, refunds, payments",
+          "condition": null,
+          "priority": 2,
+          "dispatch": 4
+        },
+        {
+          "name": "a",
+          "description": "",
+          "condition": null,
+          "priority": 2,
+          "dispatch": 7
+        },
+        {
+          "name": "none-agent",
+          "description": "Money, invoices, refunds, payments",
+          "condition": null,
+          "priority": 1,
+          "dispatch": 3
+        }
+      ],
+      "strategy": "hybrid",
+      "fallback": null,
+      "instructions": "",
+      "custom": null,
+      "routing_model": "rm",
+      "routing_temperature": 0.3,
+      "routing_max_tokens": null,
+      "llm_reply": "x",
+      "registered": [
+        "a",
+        "none-agent",
+        "general"
+      ],
+      "replies": [
+        "\u1e9e\u9021\u043fc\u2009 \uc803"
+      ],
+      "trace": false,
+      "context": true,
+      "input": "hello ok crash none tech",
+      "override": {}
+    },
+    "expected": {
+      "error": {
+        "error": "NoRouteFoundError",
+        "message": "[ORCHESTRATOR_ERROR] No route found for the given input | Context: available_routes=['billing-agent', 'tech', 'a', 'none-agent']"
+      },
+      "calls": [],
+      "trace": {
+        "run_id": "fork-r",
+        "root_agent": "triage",
+        "user_query": "hello ok crash none tech",
+        "parent_run_id": "parent",
+        "forked_from_step": "s1",
+        "edit": {
+          "override": {},
+          "stage": 0
+        },
+        "handoff_chain": [],
+        "steps": []
+      },
+      "priority": 5
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow.router-resume.0039",
+    "area": "workflow",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "routes": [
+        {
+          "name": "support",
+          "description": "",
+          "condition": "tech",
+          "priority": 2,
+          "dispatch": 4
+        }
+      ],
+      "strategy": "unknown",
+      "fallback": "general",
+      "instructions": "Route it.",
+      "custom": null,
+      "routing_model": null,
+      "routing_temperature": 0.0,
+      "routing_max_tokens": 50,
+      "llm_reply": "none",
+      "registered": [
+        "support",
+        "general"
+      ],
+      "replies": [
+        null
+      ],
+      "trace": true,
+      "context": true,
+      "input": "Billing refund bug invoice tech outage",
+      "override": {
+        "route": "billing",
+        "replace_last_user": ""
+      }
+    },
+    "expected": {
+      "error": {
+        "error": "AgentNotFoundError",
+        "message": "[ORCHESTRATOR_ERROR] RouterAgent 'triage' selected 'billing' but it isn't registered with the runner. Register it via runner.register_agent(...) or the agent_registry kwarg. Available routes: ['support'] | Context: agent_name=billing"
+      },
+      "calls": [],
+      "trace": {
+        "run_id": "fork-r",
+        "root_agent": "triage",
+        "user_query": "Billing refund bug invoice tech outage",
+        "parent_run_id": "parent",
+        "forked_from_step": "s1",
+        "edit": {
+          "override": {
+            "route": "billing",
+            "replace_last_user": ""
+          },
+          "stage": 0
+        },
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "routing",
+            "agent_name": "triage",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "triage"
+            ],
+            "input": "Billing refund bug invoice tech outage",
+            "decision": {
+              "route": "billing",
+              "forced": true
+            },
+            "rationale": "routed to billing",
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "priority": 5
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "entryPointStrategy": "packages",
+  "entryPoints": ["packages/*"],
+  "exclude": ["packages/test-utils"],
+  "out": "docs-site/api",
+  "excludePrivate": true,
+  "excludeInternal": true,
+  "includeVersion": true,
+  "readme": "docs/README.md",
+  "validation": {
+    "notExported": true,
+    "invalidLink": true
+  },
+  "treatValidationWarningsAsErrors": true,
+  "packageOptions": {
+    "entryPoints": ["src/index.ts"]
+  }
+}

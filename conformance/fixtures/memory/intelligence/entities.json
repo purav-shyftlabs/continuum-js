@@ -1,0 +1,3554 @@
+[
+  {
+    "id": "memory.intelligence-entities.0000",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": [{\"name\": true, \"type\": -206}, {\"name\": \"\", \"type\": \"person\"}, {\"name\": \"  \", \"type\": -490.5898223076823, \"attributes\": \"x\"}, {\"name\": \"  \", \"type\": \"person\", \"attributes\": {\"role\": 346, \"importance\": \"\\u001f\"}}]}",
+      "filter": "e"
+    },
+    "expected": {
+      "writes": [],
+      "raised": {
+        "error": "AttributeError",
+        "message": "'bool' object has no attribute 'strip'"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0001",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "\n{\"entities\":[{},{\"name\":\"\\ua3e8p\",\"attributes\":{\"memory_type\":{\"$m\":true,\"\":0.1},\"role\":{\"i\\ud860\\ude44\":103},\"\\ud85a\\ude08??\\u2009\\u1680\\udb40\\udc01\":{\"\":\"\\\"\\\\\",\"K\":1e-05,\"E\\u000b\\u2000K\\\\\\uc3f7\":-894}}},{\"type\":\"product\",\"attributes\":{\"importance\":546.8219616449022,\"\":\"\\ueb9e\\u2029\\uf793=\\u29df\",\"memory_type\":\"\\uc212;g\\u2c15\\u2008\\ud835\\udd18\"}},{\"name\":\"\\u5a2c7\\u88c8\\udbca\\uddacoP\",\"type\":401.0782605526899,\"attrib",
+      "filter": null
+    },
+    "expected": {
+      "writes": [
+        {
+          "messages": "Entity: \ua3e8p (unknown) \u2014 memory_type: {'$m': True, '': 0.1}, role: {'i\ud860\ude44': 103}, \ud85a\ude08??\u2009\u1680\udb40\udc01: {'': '\"\\\\', 'K': 1e-05, 'E\\x0b\\u2000K\\\\\uc3f7': -894}",
+          "user_id": "u1",
+          "metadata": {
+            "memory_type": {
+              "$m": true,
+              "": 0.1
+            },
+            "entity_name": "\ua3e8p",
+            "entity_type": "unknown",
+            "importance": 0.8,
+            "role": {
+              "i\ud860\ude44": 103
+            },
+            "\ud85a\ude08??\u2009\u1680\udb40\udc01": {
+              "": "\"\\",
+              "K": 1e-05,
+              "E\u000b\u2000K\\\uc3f7": -894
+            }
+          },
+          "infer": true,
+          "filtered": false
+        }
+      ],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0002",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "nonsense",
+      "filter": null
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0003",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": [{\"name\": \"oJ\\u00ad>\\u558c\\u9130\\u2029\\uc035]\"}, {\"name\": \"\", \"attributes\": {\"memory_type\": {\"\\u2007 Rv\\u6338\": 97.21093314028538, \"\": -716}}}, {\"type\": \"\\u4cd5_\"}, {\"name\": \"  \", \"type\": \"person\", \"attributes\": true}]}",
+      "filter": "e"
+    },
+    "expected": {
+      "writes": [
+        {
+          "messages": "Entity: oJ\u00ad>\u558c\u9130\u2029\uc035] (unknown)",
+          "user_id": "u1",
+          "metadata": {
+            "memory_type": "entity",
+            "entity_name": "oJ\u00ad>\u558c\u9130\u2029\uc035]",
+            "entity_type": "unknown",
+            "importance": 0.8
+          },
+          "infer": true,
+          "filtered": true
+        }
+      ],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0004",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "\n{\"entities\": [{\"name\": \"Acme Corp\", \"type\": \"\u2000j\udbce\udc5b\udb99\ude53\u2028BB\"}, {\"name\":",
+      "filter": "a"
+    },
+    "expected": {
+      "writes": [
+        {
+          "messages": "Entity: Acme Corp (\u2000j\udbce\udc5b\udb99\ude53\u2028BB)",
+          "user_id": "u1",
+          "metadata": {
+            "memory_type": "entity",
+            "entity_name": "Acme Corp",
+            "entity_type": "\u2000j\udbce\udc5b\udb99\ude53\u2028BB",
+            "importance": 0.8
+          },
+          "infer": true,
+          "filtered": true
+        }
+      ],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0005",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": null,
+      "filter": "a"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0006",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "nonsense",
+      "filter": null
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0007",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": null,
+      "filter": "a"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0008",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": []}",
+      "filter": null
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0009",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "nonsense",
+      "filter": null
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0010",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": [{\"attributes\": []}, \"f0\\u673a\\u718b:U0gC\", {\"name\": \"Acme Corp\", \"attributes\": {\"\": \"\\u785a3w\\u24c2U\\u007f\\udb94\\udcf6,\", \"memory_type\": [-7343.5703125, \"\", \"\", \"\\u900a\\udbc2\\ude70\\u2000\\\"J\\udbfe\\udd89\\u6f24\\u0085\"]}, \"\": false}]}",
+      "filter": "a"
+    },
+    "expected": {
+      "writes": [],
+      "raised": {
+        "error": "AttributeError",
+        "message": "'str' object has no attribute 'get'"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0011",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": [{\"name\": \"\\udb8d\\udf36\\u",
+      "filter": "e"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0012",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": []}",
+      "filter": "raise"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0013",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": [{\"name\": \"\", \"type\": \"person\", \"attributes\": {}}]}",
+      "filter": "raise"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0014",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": " ```JSON\n{\n  \"e",
+      "filter": "Entity"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0015",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": " {\"entities\": [{\"name\": \"  \", \"attributes\": {\"importance\": [\"=3\\u001c\\u8f0e=",
+      "filter": "raise"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0016",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "\n{\n  \"en",
+      "filter": null
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0017",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": {\"k\": 1}}",
+      "filter": "raise"
+    },
+    "expected": {
+      "writes": [],
+      "raised": {
+        "error": "AttributeError",
+        "message": "'str' object has no attribute 'get'"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0018",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": []}",
+      "filter": "a"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0019",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": [{\"name\": \"\", \"type\": \"\\u2028\\ud81e\\uddcd\\u205f'\\udbac\\udf66\\u202f\", \"\\u200a\": \"\\u205f\\u0a4cW\\u001c\\u2004\\ud86d\\udda5\\u200aT\"}, {\"name\": \"\", \"type\": \"product\"}]}",
+      "filter": "raise"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0020",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": " s\uaa36\t\u200b\u205ftu\ud83c\udcd4\u2029\udbc0\udfea\udbab\udfca{\n  \"entities\":[\n    {\n      \"name\":\"  \",\n      \"type\":\"\",\n      \"attributes\":{\n        \"memory_type\":{\n          \"<\u2001\u1986E?\":\"\",\n          \"\ue000G\\u001d\":null,\n          \"\u007f\":\"\udb40\udc01\udbcd\udc0d\u567e\u0904.\u00ad\u7c0bB\\t_a\ud83d\ude00\",\n          \"\ud81f\udd88\":-672\n        }\n      }\n    },\n    {\n      \"name\":\"\",\n      \"type\":\"product\",\n      \"attributes\":true\n    },\n    {\n      \"name\":\" Maria\\t\",\n      \"attributes\":{\n        \"role\":873.0794527857688,\n        \"memory_type\":[\n          972\n        ],\n        \"\":",
+      "filter": null
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0021",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": null,
+      "filter": null
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0022",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": []}",
+      "filter": "a"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0023",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": 3}",
+      "filter": null
+    },
+    "expected": {
+      "writes": [],
+      "raised": {
+        "error": "TypeError",
+        "message": "'int' object is not iterable"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0024",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": [{\"name\": \"  \", \"attributes\": {\"memory_type\": [], \"role\": [-756, true, null, 935.8432540735253]}}, {\"name\": \"\", \"type\": \"organization\", \"attributes\": {\"importance\": {\"Lv\\u2000\\u205f/\": \"i\\u39cf\\n\\ud844\\udd7d\\ud83d\\ude00i\\u1e9e\", \"\": -6432760122.507804}, \"\\ud86c\\ude63\\uc889\\ufc70\\udb9d\\udc18S{\": [123456789012345.6, 668, 382, 65305.625], \"memory_type\": [-6.64453125, \"\\udbab\\uddd3\\u3b99\\u1bb4\", 107, -331]}, \"\\u68cd\\udbdc\\udca4\\u9a3c'\\u3000\": \"\\ud115\\udbe7\\udfc8AK\"}]}",
+      "filter": "a"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0025",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": [{\"name\": \"John\", \"type\": \"location\", \"attributes\": {}}]}",
+      "filter": "e"
+    },
+    "expected": {
+      "writes": [
+        {
+          "messages": "Entity: John (location)",
+          "user_id": "u1",
+          "metadata": {
+            "memory_type": "entity",
+            "entity_name": "John",
+            "entity_type": "location",
+            "importance": 0.8
+          },
+          "infer": true,
+          "filtered": true
+        }
+      ],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0026",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "",
+      "filter": "e"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0027",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "[[], [451, true, \"\\rpa5\\udbbb\\udf12\\u1699\\udbfb\\udecb\"]]",
+      "filter": "e"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0028",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": [{\"name\": \"Acme Corp\", \"type\": false, \"attributes\": 0}, {\"name\": \"Acme Corp\", \"attributes\": {\"memory_type\": [746.0503574403588, \"\\u0000F\\udba0\\ude6a*\\u01c5\\u007f\"], \"role\": \"#)\\u6a77X+\\ud857\\udedb\\u202f\\u2000\\u2028\"}}, {\"name\": \"Acme Corp\"}, {\"type\": \"organization\", \"attributes\": true}]}",
+      "filter": "e"
+    },
+    "expected": {
+      "writes": [],
+      "raised": {
+        "error": "TypeError",
+        "message": "'int' object is not iterable"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0029",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": " {\n  \"entities\":[\n    {\n      \"attributes\":{\n        \"importance\":\"\u00e9\u6266\\u000b-:cO#z\"\n      },\n      \"\u2029E\":true\n    }\n  ]\n}",
+      "filter": null
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0030",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": [{\"name\": \"  \", \"type\": \"location\", \"attributes\": {\"importance\": {\"\\ued34\\ud848\\udffe%\\\\\\u001e\": \"T\\\\f\\u2029#\\udbc2\\udc51t _\\u0234\\u2007\\\"\", \"\": \"\"}, \"s\\ufeff*\\ubafa\": \"\\u2000#,\\f\\\\\"}}, {\"name\": \"Acme Corp\", \"type\": \"location\", \"attributes\": {}}, {\"name\": \"John\", \"type\": \"location\", \"attributes\": {\"importance\": -422, \"memory_type\": [-216], \"role\": {\"\\t\\ud835\\udd18\\u0130\": -749}}}]}",
+      "filter": "raise"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0031",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": [{\"name\": \"  \", \"type\": \"product\", \"attributes\": {\"role\": [2533.891534107969, 617, \"D\"]}}, {\"name\": \"John\", \"type\": \"location\", \"attributes\": {}, \"\\udb8a\\ude2eq'\": \"\\u2001\\u00a0m\\u8587\\r\\u60dc\\ud85e\\udc61\\u4e2d\"}, {\"name\": \"\\\"\\ud870\\udc05\\u12d1^\", \"type\": \"\\u3000AIe\", \"attributes\": {\"\\\\.\": {}, \"importance\": [9.84279905803238e-05, \"G\\uffff\\u5f5c\\u007fj\\ud844\\udca7\\u20016\\u2029\\u2009\"]}}]}",
+      "filter": null
+    },
+    "expected": {
+      "writes": [
+        {
+          "messages": "Entity: John (location)",
+          "user_id": "u1",
+          "metadata": {
+            "memory_type": "entity",
+            "entity_name": "John",
+            "entity_type": "location",
+            "importance": 0.8
+          },
+          "infer": true,
+          "filtered": false
+        },
+        {
+          "messages": "Entity: \"\ud870\udc05\u12d1^ (\u3000AIe) \u2014 \\.: {}, importance: [9.84279905803238e-05, 'G\\uffff\u5f5c\\x7fj\ud844\udca7\\u20016\\u2029\\u2009']",
+          "user_id": "u1",
+          "metadata": {
+            "memory_type": "entity",
+            "entity_name": "\"\ud870\udc05\u12d1^",
+            "entity_type": "\u3000AIe",
+            "importance": [
+              9.84279905803238e-05,
+              "G\uffff\u5f5c\u007fj\ud844\udca7\u20016\u2029\u2009"
+            ],
+            "\\.": {}
+          },
+          "infer": true,
+          "filtered": false
+        }
+      ],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0032",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": 3}",
+      "filter": "e"
+    },
+    "expected": {
+      "writes": [],
+      "raised": {
+        "error": "TypeError",
+        "message": "'int' object is not iterable"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0033",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\n  \"entities\":[\n    {\n      \"name\":\"\",\n      \"attributes\":{\n        \"memory_type\":{}\n      }\n    },\n    {\n      \"name\":\"5\udbe9\udf29\udbfb\udcbep\u200a~:\udbfc\udeaaA\ufb01\",\n      \"type\":-142,\n      \"attributes\":{\n        \"importance\":false,\n        \"role\":null\n      }\n    },\n    {\n      \"name\":\"\",\n      \"type\":-356,\n      \"attributes\":{}\n    },\n    79.79052734375\n  ]\n}",
+      "filter": "Entity"
+    },
+    "expected": {
+      "writes": [],
+      "raised": {
+        "error": "AttributeError",
+        "message": "'float' object has no attribute 'get'"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0034",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": [{\"name\": \"\", \"attributes\": {}}, {\"name\": \"\\u202f}\\u03c2\\u001c7X\\n(\\uab70\", \"type\": \"location\", \"attributes\": {}, \"BL\\ud83c\\ude22\\u8a62\\r\": \"N\\uf659\"}, {\"name\": \"\", \"type\": \"organization\", \"attributes\": {}}, {\"name\": 272, \"type\": \"organization\", \"attributes\": {}}]}",
+      "filter": "e"
+    },
+    "expected": {
+      "writes": [
+        {
+          "messages": "Entity: }\u03c2\u001c7X\n(\uab70 (location)",
+          "user_id": "u1",
+          "metadata": {
+            "memory_type": "entity",
+            "entity_name": "}\u03c2\u001c7X\n(\uab70",
+            "entity_type": "location",
+            "importance": 0.8
+          },
+          "infer": true,
+          "filtered": true
+        }
+      ],
+      "raised": {
+        "error": "AttributeError",
+        "message": "'int' object has no attribute 'strip'"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0035",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": {\"k\": 1}}",
+      "filter": "Entity"
+    },
+    "expected": {
+      "writes": [],
+      "raised": {
+        "error": "AttributeError",
+        "message": "'str' object has no attribute 'get'"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0036",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": [{\"name\": \" Maria\\t\", \"type\": \"organization\", \"attributes\": {\"y\\u548b\\u2004&\\ud869\\udf74\\ud87a\\udc2f\": \"\", \"role\": 113}}, {\"name\": \"Acme Corp\", \"attributes\": []}]}",
+      "filter": "a"
+    },
+    "expected": {
+      "writes": [
+        {
+          "messages": "Entity: Acme Corp (unknown)",
+          "user_id": "u1",
+          "metadata": {
+            "memory_type": "entity",
+            "entity_name": "Acme Corp",
+            "entity_type": "unknown",
+            "importance": 0.8
+          },
+          "infer": true,
+          "filtered": true
+        }
+      ],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0037",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "",
+      "filter": "Entity"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0038",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "nonsense",
+      "filter": "e"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0039",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "nonsense",
+      "filter": null
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0040",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "nonsense",
+      "filter": null
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0041",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": [{\"name\": \"\", \"type\": \"location\"}, {\"name\": \"\\u5a32\\u5635\\u4e2d`\\\\|\\udb99\\udd91\\u4de8\\udba5\\udc3b\", \"type\": \"organization\", \"attributes\": {\"\\udbfb\\udc18:\\u2007m\": []}}, 895.7860636301709, {\"name\": \"John\", \"type\": \"product\", \"attributes\": {\"role\": \"w\\uc57e\\udbc1\\udfe9\"}}]}",
+      "filter": "raise"
+    },
+    "expected": {
+      "writes": [],
+      "raised": {
+        "error": "AttributeError",
+        "message": "'float' object has no attribute 'get'"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0042",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": null,
+      "filter": "a"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0043",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": [{\"name\": \"\\udba6\\ude42\\udbff\\ude57U\\udbbb\\udd2f\\u2000m\", \"attributes\": {\"memory_type\": \"\\udbd6\\udc8c\\u001d\", \"role\": \"\\uaae29\\u200b\\u2e97'\\ud871\\udfedK&~\", \"importance\": \"`\\u205fP\\u4704\\u205f\\udbe9\\udc1c\\uf153\\u001cP\\u2000\"}}, {\"type\": \"location\", \"attributes\": {\"memory_type\": -394, \"role\": 18}}]}",
+      "filter": "a"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0044",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": [{\"type\": \"location\"}]}",
+      "filter": "raise"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0045",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": " &\u2005\ud851\udfef\u7f0c&{\"entities\":[{\"name\":\"c!E\udba1\udf49\uc8a3\u2005\\u001c\u9cd0\",\"type\":\"organization\",\"attributes\":{},\"\udbf1\ude60\u9d11\u37e6\udbc9\udf82G\":728.64930",
+      "filter": "a"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0046",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": [{\"name\": \" Maria\\t\", \"type\": \"person\", \"attributes\": {\"role\": \"\\u4d7d\\udbd3\\udf36\\u00ad\\u200b\\u9538\\u8594\\u6bdcu7]\"}}, {\"name\": \" Maria\\t\", \"type\": \"location\", \"attributes\": {\"role\": {\"\": -310, \"j\\u001d\\udbc8\\udd04\": 2825.65625, \"'\\ue817\": \"\", \"fAv\": \"\\udbff\\udfff\\ri\\ud840\\udc25QV\\u4e2d\\uee27\\udbc1\\udcd5\\udbe0\\udf65\"}}}, {\"name\": \"Acme Corp\", \"type\": \"product\"}, {\"name\": \"\", \"type\": \"location\", \"attributes\": {\"importance\": -7, \"role\": \"\\u80a4\\u3bce\\u31ba\"}}]}",
+      "filter": null
+    },
+    "expected": {
+      "writes": [
+        {
+          "messages": "Entity: Maria (person) \u2014 role: \u4d7d\udbd3\udf36\u00ad\u200b\u9538\u8594\u6bdcu7]",
+          "user_id": "u1",
+          "metadata": {
+            "memory_type": "entity",
+            "entity_name": "Maria",
+            "entity_type": "person",
+            "importance": 0.8,
+            "role": "\u4d7d\udbd3\udf36\u00ad\u200b\u9538\u8594\u6bdcu7]"
+          },
+          "infer": true,
+          "filtered": false
+        },
+        {
+          "messages": "Entity: Maria (location) \u2014 role: {'': -310, 'j\\x1d\\U00102104': 2825.65625, \"'\\ue817\": '', 'fAv': '\\U0010ffff\\ri\ud840\udc25QV\u4e2d\\uee27\\U001004d5\\U00108365'}",
+          "user_id": "u1",
+          "metadata": {
+            "memory_type": "entity",
+            "entity_name": "Maria",
+            "entity_type": "location",
+            "importance": 0.8,
+            "role": {
+              "": -310,
+              "j\u001d\udbc8\udd04": 2825.65625,
+              "'\ue817": "",
+              "fAv": "\udbff\udfff\ri\ud840\udc25QV\u4e2d\uee27\udbc1\udcd5\udbe0\udf65"
+            }
+          },
+          "infer": true,
+          "filtered": false
+        },
+        {
+          "messages": "Entity: Acme Corp (product)",
+          "user_id": "u1",
+          "metadata": {
+            "memory_type": "entity",
+            "entity_name": "Acme Corp",
+            "entity_type": "product",
+            "importance": 0.8
+          },
+          "infer": true,
+          "filtered": false
+        }
+      ],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0047",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": [{\"name\": \"Acme Corp\", \"type\": \"person\", \"attributes\": {\"memory_type\": \"\\ubfcb\\u6ce5Y\\u2006A\\u200af \", \"importance\": \";Z\\\\\\u2028\\ud85b\\udc51\\u205f\\udbaf\\ude6d\\u3000\\u2005\\u7f5f\\u24f7\", \"role\": {}}}, {\"name\": \"  \", \"type\": \"location\", \"attributes\": {\"memory_type\": null, \"importance\": \"k>\\u62b9\"}, \"\": 713}, {\"name\": \"  \", \"type\": \"product\", \"attributes\": {\"memory_type\": [164, \"'\\u4e2d\\u001d\\u2003\\u007f\\uccad\\u6500D\", -211.28515625, true]}, \"\\u4efb\\u3159\\udbc5\\udd06l\": -860}]}",
+      "filter": "e"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0048",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": [{\"name\": \"\\u0149\\u00a0\\u1e9e\\u5b58\", \"type\": \"organization\"}, {\"name\": \"John\", \"type\": \"organization\", \"attributes\": {\"role\": {\"\\u5af7\": null}, \"\\ud859\\ude79\\u001dfb\": \"\\\"\\u00ad\\u152f\\u202f\\ufc9b\\\"F\\ud822\\udc2cR\\u001fp\\u001e\"}}]}",
+      "filter": "raise"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0049",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "",
+      "filter": "raise"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0050",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": [{\"name\": \"\\uf389\\u515f\\u465fu`\\\"?\", \"type\": \"location\", \"attributes\": {\"role\": -61}}]}",
+      "filter": "Entity"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0051",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "\n{\"entities\":[{\"name\":\"Acme Corp\",\"type\":\"\\u2002\\ufb1d\\ud6c1<\\\\\\u001e\\\\\\u00ad\\r\",\"attributes\":{},\"\\n0+\\\">\\udbc8\\udcdf\":-34}]}",
+      "filter": null
+    },
+    "expected": {
+      "writes": [
+        {
+          "messages": "Entity: Acme Corp (\u2002\ufb1d\ud6c1<\\\u001e\\\u00ad\r)",
+          "user_id": "u1",
+          "metadata": {
+            "memory_type": "entity",
+            "entity_name": "Acme Corp",
+            "entity_type": "\u2002\ufb1d\ud6c1<\\\u001e\\\u00ad\r",
+            "importance": 0.8
+          },
+          "infer": true,
+          "filtered": false
+        }
+      ],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0052",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "-53829.5",
+      "filter": "Entity"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0053",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": [{\"name\": \"Acme Corp\", \"type\": \"location\", \"attributes\": {}}, {\"name\": \"\", \"type\": \"\\u0130\\udbfd\\udf18\\ud807\\udc43\\u1680\\u3000\\u0149=M\", \"attributes\": {\"importance\": \"\\u0c3f \"}}]}",
+      "filter": "e"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0054",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": null}",
+      "filter": "raise"
+    },
+    "expected": {
+      "writes": [],
+      "raised": {
+        "error": "TypeError",
+        "message": "'NoneType' object is not iterable"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0055",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": [{\"name\": \"Acme Corp\", \"type\": \"\\uf682\\u0007Q\\ufb01\\u544d\\u2008\\ufeff\\u1680\\f\", \"attributes\": {\"importance\": 114.76318359375, \"role\": false}}]}",
+      "filter": null
+    },
+    "expected": {
+      "writes": [
+        {
+          "messages": "Entity: Acme Corp (\uf682\u0007Q\ufb01\u544d\u2008\ufeff\u1680\f) \u2014 importance: 114.76318359375, role: False",
+          "user_id": "u1",
+          "metadata": {
+            "memory_type": "entity",
+            "entity_name": "Acme Corp",
+            "entity_type": "\uf682\u0007Q\ufb01\u544d\u2008\ufeff\u1680\f",
+            "importance": 114.76318359375,
+            "role": false
+          },
+          "infer": true,
+          "filtered": false
+        }
+      ],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0056",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "\n{\"entities\": [{\"name\": \"\", \"type\"",
+      "filter": null
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0057",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": null,
+      "filter": "e"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0058",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": []}",
+      "filter": null
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0059",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "\n{\"entities\":[{\"name\":\"John\",\"type\":\"organization\",\"attributes\":{}},{\"name\":\"Acme Cor",
+      "filter": null
+    },
+    "expected": {
+      "writes": [
+        {
+          "messages": "Entity: John (organization)",
+          "user_id": "u1",
+          "metadata": {
+            "memory_type": "entity",
+            "entity_name": "John",
+            "entity_type": "organization",
+            "importance": 0.8
+          },
+          "infer": true,
+          "filtered": false
+        }
+      ],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0060",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": null,
+      "filter": "Entity"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0061",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "\n{\"entities\": [{\"name\": \"\", \"type\": \"product\"}, {\"name\": \"R\u2000\ud83d\ude00\u2008'\", \"type\": \"\ue6c3\udb94\udcd1\ud887\udcf0\u0085\u9029\\u001d\udb94\udf96\u4e2dO\", \"attributes\": \"x\"}]}",
+      "filter": "Entity"
+    },
+    "expected": {
+      "writes": [],
+      "raised": {
+        "error": "AttributeError",
+        "message": "'str' object has no attribute 'items'"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0062",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": [{\"attributes\": [], \"\\ua601Gu\\\\\\udbb5\\udca6\\u4fcc\": false}]}",
+      "filter": null
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0063",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": [{\"name\": true, \"type\": \"person\", \"attributes\": {\"memory_type\": {}}, \"\\u20b5|W\\udbe5\\udf10\\ud848\\ude27\": \"Sl \"}, \"\\u13c6ao\\udbf4\\udca6]\\\"\\u00c5\"]}",
+      "filter": "Entity"
+    },
+    "expected": {
+      "writes": [],
+      "raised": {
+        "error": "AttributeError",
+        "message": "'bool' object has no attribute 'strip'"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0064",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": " ```json\n{\"entities\": [{\"name\": \"a\u3000\u00dfLO'\u03c2\", \"type\": \"location\", \"attributes\": {\"role\": [\"\u2002\u0981\\f\\t\udbf3\udd4b\u1680\ue19dg\ud881\ude0c\u1376\", false], \"\u5e98\udb8a\udf89x\u200aI\ub67d\": {\"\": nul",
+      "filter": "e"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0065",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": null,
+      "filter": null
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0066",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": [{\"name\": \"O\\ue000\\ud81a\\udd0b\\r\", \"type\": \"product\", \"attributes\": {\"memory_type\": \"KS\\f\", \"importance\": \"\\uabdaH\\u05df\\uca3cV\", \"f\\u0130\": [\"\\u1b6c1\\u001f\\ud888\\udcdb\\nfT\\u042c\\u049f\", -450, \"\\udbec\\udcf7\\udbec\\ude11Q\\u00c52>\\uc3dd\", \"\\\\kUn\\u3f49\\u294f^dr\\u1680,\\ud854\\udc54\"]}}, {\"name\": \"r\\u292b\\u2000\\u03a3\\u8ec8\", \"type\": \"product\"}, {\"name\": \"John\", \"type\": \"product\", \"attributes\": {\"memory_type\": {\"\\r3\\f\\u5d5d\\u00a0\": \"3\\u000b\\u9618 u\\ua121\\u2029\\ua3e8\", \"\\u001f3\\u3fe3\\u65b2\": \"\\u0838_l\\u000b>5\\u1e9e\", \"S\": 34}, \"role\": \"\"}, \"}\\u618b\\u001ewA.\": 608170.7578000939}, {\"name\": \"\", \"type\": \"organization\", \"attributes\": {}}]}",
+      "filter": "Entity"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0067",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": " {\"entities\":[{\"name\":\"Acme Corp\",\"type\":\"hY\u74c5q\ud840\uddce\u6f4d\udbdf\udd40v\u56b6;i\udba0\udd5e\",\"attributes\":{},\"\udbbb\udc3e\":true},{\"name\":\"\u0149\",\"type\":\"product\",\"attributes\":0}]}",
+      "filter": "Entity"
+    },
+    "expected": {
+      "writes": [],
+      "raised": {
+        "error": "TypeError",
+        "message": "'int' object is not iterable"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0068",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": [{\"name\": \"  \", \"attributes\": {\"role\": {\"\\ud84f\\ude33\\udb85\\udebe\\u001c\\u2001\\n\\u72c7\": \"\\u606eQL\\udb9e\\ude2bS\", \"\\udb92\\udd7d\\ud86e\\ude8e\": 90330.22278001368}, \"importance\": []}}, {\"name\": \"  \", \"type\": \"location\", \"attributes\": {}, \"\": null}, {\"name\": \" Maria\\t\", \"type\": \"product\", \"\\ud846\\udd25\\ud83d\\ude00`\": \"&i31m\"}, {\"type\": \"\", \"attributes\": null}]}",
+      "filter": null
+    },
+    "expected": {
+      "writes": [
+        {
+          "messages": "Entity: Maria (product)",
+          "user_id": "u1",
+          "metadata": {
+            "memory_type": "entity",
+            "entity_name": "Maria",
+            "entity_type": "product",
+            "importance": 0.8
+          },
+          "infer": true,
+          "filtered": false
+        }
+      ],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0069",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": {}}",
+      "filter": "e"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0070",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "",
+      "filter": "a"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0071",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "\n\ue68f\n\ubf56\u503bM{\"entities\": [{\"name\": \"\\udbe3\\udeec\\udb8a\\udf2d\\u2001\\u0149\\uad60\\udbf0\\udec2\", \"type\": \"product\", \"attributes\": {\"\\u731c\\u001f\\u2028\\ud865\\udcc87\": null, \"b\": [], \"\\u3408\": {\"\": -6.247696353715034e-10, \"\\ue2ae\\u2002\": null}}}, {\"name\": \"lG~\\u150f\\u001c\\u36d5\\u504e\", \"type\": \"location\", \"\\u00adT,\": \":`K5 \\u878bA\"}, {\"name\": \"N\\ued87@\\\") d\", \"type\": \"organ",
+      "filter": "Entity"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0072",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "",
+      "filter": "Entity"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0073",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "```json\n{\n  \"entities\": []\n}\n``",
+      "filter": "e"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0074",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": [{\"name\": \"\\ud834\\udd73+\\u238d\", \"type\": \"location\"}]}",
+      "filter": "e"
+    },
+    "expected": {
+      "writes": [
+        {
+          "messages": "Entity: \ud834\udd73+\u238d (location)",
+          "user_id": "u1",
+          "metadata": {
+            "memory_type": "entity",
+            "entity_name": "\ud834\udd73+\u238d",
+            "entity_type": "location",
+            "importance": 0.8
+          },
+          "infer": true,
+          "filtered": true
+        }
+      ],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0075",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": [{\"name\": \"John\", \"type\": \"person\", \"attributes\": {}, \"T\": \"\\ud013W\\u2028\\uabf6\\ud887\\udf20\\ud887\\udd4b'P\\u9911\\u8e36\"}, {\"name\": \"Acme Corp\", \"type\": \"organization\", \"attributes\": {\"role\": {}, \"\": {\"\\u03c2\\u00a0\\u8e4b\\u2029\": \"\\u15c8\\uef5a\\u81b0h\\udbe7\\ude32B\\udbce\\udebc\\u5915K\\u205f\", \"\\u2004\": -787, \"\": 0.1}, \"importance\": 104.37179735818631}}]}",
+      "filter": "raise"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0076",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": [{\"attributes\": [1]}, {\"name\": \"John\", \"type\": \"location\", \"attributes\": {}}, {\"name\": \"\", \"attributes\": {\"role\": [-520, 0.37011234746735955, \"\\u00ad\\u8aa6d\\ucdbd\\ufeff\\u2558b\\ucb50\\uf862\"], \"memory_type\": {\"\\udb94\\udd19\\u5a5e\\t\": true}}}]}",
+      "filter": null
+    },
+    "expected": {
+      "writes": [
+        {
+          "messages": "Entity: John (location)",
+          "user_id": "u1",
+          "metadata": {
+            "memory_type": "entity",
+            "entity_name": "John",
+            "entity_type": "location",
+            "importance": 0.8
+          },
+          "infer": true,
+          "filtered": false
+        }
+      ],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0077",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": " \udb95\udc10 )P\u205faO@\"\uf511\u649bWw{\n  \"entities\":[\n    {\n      \"name\":\"\\uceef`\\u6ed0\\u2005 K\",\n      \"type\":\"person\",\n      \"attributes\":true\n    },\n    {\n      \"name\":\"  \",\n      \"type\":\"o",
+      "filter": "a"
+    },
+    "expected": {
+      "writes": [],
+      "raised": {
+        "error": "AttributeError",
+        "message": "'bool' object has no attribute 'items'"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0078",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": [{\"type\": \"organization\", \"attributes\": {\"7k,<p\\udbaa\\udf93\": -278.4007098598951}}, {\"name\": \"  \", \"type\": \"D\\u001f\\ud835\\udd18| \\u2001\\ue1be\", \"attributes\": {\"importance\": \"\\u89ae\\udbed\\udee4\", \"\": true, \"\\u6da5 \": \"\\u001f\"}}, {\"name\": \"SNe\\ud858\\udd0c\\u205f9 >\", \"type\": \"organization\", \"attributes\": \"\"}, {\"name\": \"John\", \"attributes\": \"\", \"\\u1680\\uef6dw\\ufeff\\udbff\\udfff\\u007f\": false}]}",
+      "filter": "raise"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0079",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "\n\u3000\u9fe7\udb8d\udd9c\u16807u\ud0b2\u809e\u3b5bW[\ucd3e\u00c5\u4e2d{N\u4251~\u001bA{\n  \"entities\": [\n    {\n      \"type\": \"person\",\n      \"attributes\": {}\n    },\n    {\n      \"name\": \"  \",\n      \"type\": \"product",
+      "filter": "raise"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0080",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "",
+      "filter": null
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0081",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": " {\n  \"entities\": [\n    {\n      \"name\": \"Acme Corp\",\n      \"type\": \"product\",\n      \"attributes\": [\n    ",
+      "filter": null
+    },
+    "expected": {
+      "writes": [
+        {
+          "messages": "Entity: Acme Corp (product)",
+          "user_id": "u1",
+          "metadata": {
+            "memory_type": "entity",
+            "entity_name": "Acme Corp",
+            "entity_type": "product",
+            "importance": 0.8
+          },
+          "infer": true,
+          "filtered": false
+        }
+      ],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0082",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": [{\"name\": \"Acme Corp\"}]}",
+      "filter": "raise"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0083",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": " \u8a0f\u007f\r8\udb9a\udde9{\"entities\": [{\"name\": \" Maria\\t\", \"type\": false}, {\"name\": \"\\ud859\\udd95\\u202f%<uI\", \"type\": \"location\", \"attributes\": {}, \"[\\u01301\\ueaca;\": -228}]}\uffff\u0007\u001c\ua163T\uf86e,uU",
+      "filter": null
+    },
+    "expected": {
+      "writes": [
+        {
+          "messages": "Entity: Maria (False)",
+          "user_id": "u1",
+          "metadata": {
+            "memory_type": "entity",
+            "entity_name": "Maria",
+            "entity_type": false,
+            "importance": 0.8
+          },
+          "infer": true,
+          "filtered": false
+        },
+        {
+          "messages": "Entity: \ud859\udd95\u202f%<uI (location)",
+          "user_id": "u1",
+          "metadata": {
+            "memory_type": "entity",
+            "entity_name": "\ud859\udd95\u202f%<uI",
+            "entity_type": "location",
+            "importance": 0.8
+          },
+          "infer": true,
+          "filtered": false
+        }
+      ],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0084",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": [{\"attributes\": true}, {\"name\": \" Maria\\t\", \"type\": \"product\", \"attributes\": true}]}",
+      "filter": "Entity"
+    },
+    "expected": {
+      "writes": [],
+      "raised": {
+        "error": "AttributeError",
+        "message": "'bool' object has no attribute 'items'"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0085",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "nonsense",
+      "filter": "Entity"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0086",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"enti",
+      "filter": "Entity"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0087",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "nonsense",
+      "filter": "Entity"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0088",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "\n{\"entities\": [{\"name\": \"\", \"type\": \"person\", \"attributes\": {}, \"\\u0007\u01c52p\\u001e\": true}, {\"name\": \"\", \"type\": \"organization\", \"attri",
+      "filter": null
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0089",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": []}",
+      "filter": "Entity"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0090",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": [{\"name\": \"  \", \"type\": \"organization\", \"attributes\": {\"\\u23fdu\": {\"{\\u2755\\u7e5a\": 328068.5, \"\\uc79bs\\u001fG\": \"\\\"\\udbcc\\udfd8O\"}, \"role\": 75}, \"\\u205f=\\u2000\\u6877\\u144dg\": 1e-05}, {\"name\": \"\", \"type\": \"product\", \"attributes\": {\"role\": {\"\\udbd6\\udc2b4\": \"\\u03c2\\udbd7\\uddffr\\udbad\\udd68\\u9702\\ud0c9\\ue000\\uf34eO\", \"k&\": 763, \"o2\\u0979\": \"\\ue8b2yD\"}}}]}",
+      "filter": null
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0091",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": [{\"name\": \"\\u2001\\udbdc\\udfe1\\u99cb\\ud84e\\udc663\\u202f\\u6a2a\\u8f6cX\\u01c5\", \"type\": \"person\"}, {\"type\": \"product\", \"attributes\": 0}, {\"name\": \"John\", \"type\": \"product\", \"attributes\": {}}, {\"name\": \" Maria\\t\", \"type\": \"organization\", \"attributes\": {\"role\": 8.273373660986772e-09}}]}",
+      "filter": null
+    },
+    "expected": {
+      "writes": [
+        {
+          "messages": "Entity: \udbdc\udfe1\u99cb\ud84e\udc663\u202f\u6a2a\u8f6cX\u01c5 (person)",
+          "user_id": "u1",
+          "metadata": {
+            "memory_type": "entity",
+            "entity_name": "\udbdc\udfe1\u99cb\ud84e\udc663\u202f\u6a2a\u8f6cX\u01c5",
+            "entity_type": "person",
+            "importance": 0.8
+          },
+          "infer": true,
+          "filtered": false
+        },
+        {
+          "messages": "Entity: John (product)",
+          "user_id": "u1",
+          "metadata": {
+            "memory_type": "entity",
+            "entity_name": "John",
+            "entity_type": "product",
+            "importance": 0.8
+          },
+          "infer": true,
+          "filtered": false
+        },
+        {
+          "messages": "Entity: Maria (organization) \u2014 role: 8.273373660986772e-09",
+          "user_id": "u1",
+          "metadata": {
+            "memory_type": "entity",
+            "entity_name": "Maria",
+            "entity_type": "organization",
+            "importance": 0.8,
+            "role": 8.273373660986772e-09
+          },
+          "infer": true,
+          "filtered": false
+        }
+      ],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0092",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": {\"k\": 1}}",
+      "filter": null
+    },
+    "expected": {
+      "writes": [],
+      "raised": {
+        "error": "AttributeError",
+        "message": "'str' object has no attribute 'get'"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0093",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": [{\"name\": \"\\ud835\\udfb6\\udb8f\\udd04'\\u6d40\\u001b\", \"type\": \"\\u1680u^\\u3000'\\udbda\\udf08\\ubecd\", \"attributes\": {\"\\ufb6c\\u03c2\\u9554\\u00e9\": \"\\ufb01\\udba7\\ude8d;\\uf6d8\\n\\ud842\\udd7c\\udb83\\uddb3\"}}, {\"name\": \"\", \"type\": false, \"attributes\": {}}, {\"name\": \" Maria\\t\"}, {\"name\": \"Acme Corp\", \"attributes\": {}}]}",
+      "filter": null
+    },
+    "expected": {
+      "writes": [
+        {
+          "messages": "Entity: \ud835\udfb6\udb8f\udd04'\u6d40\u001b (\u1680u^\u3000'\udbda\udf08\ubecd) \u2014 \ufb6c\u03c2\u9554\u00e9: \ufb01\udba7\ude8d;\uf6d8\n\ud842\udd7c\udb83\uddb3",
+          "user_id": "u1",
+          "metadata": {
+            "memory_type": "entity",
+            "entity_name": "\ud835\udfb6\udb8f\udd04'\u6d40\u001b",
+            "entity_type": "\u1680u^\u3000'\udbda\udf08\ubecd",
+            "importance": 0.8,
+            "\ufb6c\u03c2\u9554\u00e9": "\ufb01\udba7\ude8d;\uf6d8\n\ud842\udd7c\udb83\uddb3"
+          },
+          "infer": true,
+          "filtered": false
+        },
+        {
+          "messages": "Entity: Maria (unknown)",
+          "user_id": "u1",
+          "metadata": {
+            "memory_type": "entity",
+            "entity_name": "Maria",
+            "entity_type": "unknown",
+            "importance": 0.8
+          },
+          "infer": true,
+          "filtered": false
+        },
+        {
+          "messages": "Entity: Acme Corp (unknown)",
+          "user_id": "u1",
+          "metadata": {
+            "memory_type": "entity",
+            "entity_name": "Acme Corp",
+            "entity_type": "unknown",
+            "importance": 0.8
+          },
+          "infer": true,
+          "filtered": false
+        }
+      ],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0094",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "_\udbbc\udf98C\ud847\ude11\u1b55\to S\udbe6\udedeK)\u7891\u01c5{\"entities\": true}\u394b\u338f",
+      "filter": "raise"
+    },
+    "expected": {
+      "writes": [],
+      "raised": {
+        "error": "TypeError",
+        "message": "'bool' object is not iterable"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0095",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": [{\"name\": \"Acme Corp\", \"type\": null, \"attributes\": {\"role\": {\"\\ud885\\udc5c\\uc18f\\u000b\": null, \"p\\ub3cc\\u000b\": \"\\uf8d1\\ud879\\ude6b\\uf2ef\\u540c\\u938d\\ue4e2\", \"\\u2000\\udba8\\udf3f\\ud83d\\ude00\\ud83d\\ude00D\": -211}, \"importance\": \"\\u5625\\u0130h\\uab70\\u6299\"}}, {\"type\": false, \"attributes\": true}, {\"name\": \"/\\u7a6c>\\udb9d\\udc1f\\u00c5\\u5296\\u00e9\", \"type\": false, \"attributes\": {}}]}",
+      "filter": null
+    },
+    "expected": {
+      "writes": [
+        {
+          "messages": "Entity: Acme Corp (None) \u2014 role: {'\ud885\udc5c\uc18f\\x0b': None, 'p\ub3cc\\x0b': '\\uf8d1\ud879\ude6b\\uf2ef\u540c\u938d\\ue4e2', '\\u2000\\U000fa33f\ud83d\ude00\ud83d\ude00D': -211}, importance: \u5625\u0130h\uab70\u6299",
+          "user_id": "u1",
+          "metadata": {
+            "memory_type": "entity",
+            "entity_name": "Acme Corp",
+            "entity_type": null,
+            "importance": "\u5625\u0130h\uab70\u6299",
+            "role": {
+              "\ud885\udc5c\uc18f\u000b": null,
+              "p\ub3cc\u000b": "\uf8d1\ud879\ude6b\uf2ef\u540c\u938d\ue4e2",
+              "\u2000\udba8\udf3f\ud83d\ude00\ud83d\ude00D": -211
+            }
+          },
+          "infer": true,
+          "filtered": false
+        },
+        {
+          "messages": "Entity: /\u7a6c>\udb9d\udc1f\u00c5\u5296\u00e9 (False)",
+          "user_id": "u1",
+          "metadata": {
+            "memory_type": "entity",
+            "entity_name": "/\u7a6c>\udb9d\udc1f\u00c5\u5296\u00e9",
+            "entity_type": false,
+            "importance": 0.8
+          },
+          "infer": true,
+          "filtered": false
+        }
+      ],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0096",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": null,
+      "filter": "Entity"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0097",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "nonsense",
+      "filter": "Entity"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0098",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\":{\"k\":1}}",
+      "filter": "Entity"
+    },
+    "expected": {
+      "writes": [],
+      "raised": {
+        "error": "AttributeError",
+        "message": "'str' object has no attribute 'get'"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0099",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": \"ab\"}",
+      "filter": null
+    },
+    "expected": {
+      "writes": [],
+      "raised": {
+        "error": "AttributeError",
+        "message": "'str' object has no attribute 'get'"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0100",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": [{\"name\": \" Maria\\t\", \"type\": \"location\"}]}",
+      "filter": null
+    },
+    "expected": {
+      "writes": [
+        {
+          "messages": "Entity: Maria (location)",
+          "user_id": "u1",
+          "metadata": {
+            "memory_type": "entity",
+            "entity_name": "Maria",
+            "entity_type": "location",
+            "importance": 0.8
+          },
+          "infer": true,
+          "filtered": false
+        }
+      ],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0101",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": [{\"name\": \"Acme Corp\", \"attributes\": {\"memory_type\": []}}, {\"name\": \"TO\\ud0f7\\udb9c\\udf61)~\\u00df<\", \"type\": \"product\", \"attributes\": {\"importance\": {\"C\": false, \"\\\\\\u00a0\\u4e2d\\u73023\\udbe7\\udc96\": true, \"\\u2000\\u9df0\": \"\\udbd3\\udfa9IA\\u2029\\u0000\\u8422\\u6ae7\\t_b\\u2029\"}, \"role\": true}}]}",
+      "filter": "Entity"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0102",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "",
+      "filter": null
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0103",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "nonsense",
+      "filter": "e"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0104",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": [{\"name\": \"\\u5cff\\ud86e\\ude0b\\\\x@\", \"type\": \"organization\", \"attributes\": {\"memory_type\": \"\\u0a1c\\u202f\\u001fb\\u001f\\u2005*\\u0ae2\\u4e2d\\u200a\\u9e4a;\"}}, {\"name\": \"j\\udbbc\\udee1\\ufb01\\uffff|K;\", \"type\": \"\", \"attributes\": {\"memory_type\": \"@0\\u86d7<\\f\\u4b75[\\udb91\\ude10\\u464bK\"}}, {\"name\": 611199858082641.9, \"type\": \"person\", \"\\u6900\\u7e5b\": -50}, {\"name\": \"T\\udb90\\udf0f\\u01c5o7\\ud84b\\udc76h\\n\\u47f7)\", \"attributes\": {\"role\": 691, \"importance\": {}}}]}",
+      "filter": "e"
+    },
+    "expected": {
+      "writes": [],
+      "raised": {
+        "error": "AttributeError",
+        "message": "'float' object has no attribute 'strip'"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0105",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": [{\"name\": \"\", \"type\": 303, \"attributes\": {\"memory_type\": [], \"Bb\\ud83d\\ude00\\ud853\\uddb6\\u1680\": {}, \"importance\": null}}, {\"name\": \"\", \"type\": \"organization\", \"attributes\": false}, {\"name\": \"6\\uf856\\ud87e\\ude1d\", \"type\": \"\", \"attributes\": {}}, {\"name\": \" Maria\\t\", \"attributes\": {\"memory_type\": [\"\", 0.0001], \"importance\": \"!\\udbd2\\ude06gy\\ufb64\\ucdb7\\ud801\\udc00\"}}]}",
+      "filter": null
+    },
+    "expected": {
+      "writes": [
+        {
+          "messages": "Entity: 6\uf856\ud87e\ude1d ()",
+          "user_id": "u1",
+          "metadata": {
+            "memory_type": "entity",
+            "entity_name": "6\uf856\ud87e\ude1d",
+            "entity_type": "",
+            "importance": 0.8
+          },
+          "infer": true,
+          "filtered": false
+        },
+        {
+          "messages": "Entity: Maria (unknown) \u2014 memory_type: ['', 0.0001], importance: !\udbd2\ude06gy\ufb64\ucdb7\ud801\udc00",
+          "user_id": "u1",
+          "metadata": {
+            "memory_type": [
+              "",
+              0.0001
+            ],
+            "entity_name": "Maria",
+            "entity_type": "unknown",
+            "importance": "!\udbd2\ude06gy\ufb64\ucdb7\ud801\udc00"
+          },
+          "infer": true,
+          "filtered": false
+        }
+      ],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0106",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "\n\u7153\u03c2\u03a3\uffd3r\u001de\u00ad{\"entities\":[{\"name\":\"John\",\"type\":\"",
+      "filter": "Entity"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0107",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": [{\"name\": \"Acme Corp\", \"attributes\": {}}, {\"name\": \"John\", \"type\": \"location\", \"attributes\": {\"memory_type\": [\"\\u2007K\\u9503\\\\\\u0cb2\\u205fX\\uc30d\\u001e\\u2028\", \"\\u0da8\\u4cdd\\ud86e\\udc7f\\u000bZ\", null, \"\\u946e\\u001bi9\\u007f\\u9817\\u2006>n\\ud852\\ude73\\ud82f\\udc98\\udb9a\\udd4c\"], \"role\": null}, \"K\\u2001q\": \"\\ud80b\\udfcb\\u0130\\n1]\\u205f\\u1e9e\\ue000,f\\udba8\\udc52\"}, {\"attributes\": {\"memory_type\": {\"\\u2bff6\\u000b\\u00a0\\t\\ua3e8\": \"\\u3ace\", \"\\udbd4\\udcf7\\uab70\\ua3b1\\u3e11\\u00ad\\u007f\": \"\\ud872\\ude8f\\u9ae0\\u0405\\udb84\\udd0bsp\\u39d8\\u001b\\udbec\\ude5c\\uc7e6\\ud83d\\ude00#\", \"B\\udbbc\\udfb0\\u2003\\u1680\": \"\"}}}]}",
+      "filter": "e"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0108",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": [{\"name\": \"  \", \"type\": \"person\"}]}",
+      "filter": null
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0109",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "",
+      "filter": "e"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0110",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": [{\"name\": \"\", \"type\": \"location\", \"attributes\": {}}, {\"name\": \"\", \"type\": \"product\", \"attributes\": {\"memory_type\": 276}}, {\"name\": \"#pM \", \"\\u2004A\\u6538C\\udbca\\ude43&\": -342}]}",
+      "filter": null
+    },
+    "expected": {
+      "writes": [
+        {
+          "messages": "Entity: #pM (unknown)",
+          "user_id": "u1",
+          "metadata": {
+            "memory_type": "entity",
+            "entity_name": "#pM",
+            "entity_type": "unknown",
+            "importance": 0.8
+          },
+          "infer": true,
+          "filtered": false
+        }
+      ],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0111",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": null,
+      "filter": null
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0112",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": [{\"name\": \"  \", \"type\": \"location\", \"attributes\": {}, \"\\ud83d\\ude00\\u2606<\": -599}]}",
+      "filter": "e"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0113",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": [{\"name\": \"  \", \"attributes\": []}, {\"name\": \" Maria\\t\", \"type\": \"product\"}, {\"name\": \"  \", \"type\": \"organization\"}]}",
+      "filter": null
+    },
+    "expected": {
+      "writes": [
+        {
+          "messages": "Entity: Maria (product)",
+          "user_id": "u1",
+          "metadata": {
+            "memory_type": "entity",
+            "entity_name": "Maria",
+            "entity_type": "product",
+            "importance": 0.8
+          },
+          "infer": true,
+          "filtered": false
+        }
+      ],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0114",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": [{\"name\": \"John\", \"type\": \"organization\", \"attributes\": {}}]}",
+      "filter": "e"
+    },
+    "expected": {
+      "writes": [
+        {
+          "messages": "Entity: John (organization)",
+          "user_id": "u1",
+          "metadata": {
+            "memory_type": "entity",
+            "entity_name": "John",
+            "entity_type": "organization",
+            "importance": 0.8
+          },
+          "infer": true,
+          "filtered": true
+        }
+      ],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0115",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"\": [], \"\\uc2df\\u0000\": {\"i\\uf4f9\\u00ad$\": {\"\\u1e9e'\": true, \"\\u1e9ef?\\u68d9\": \"\\u2009\\u2003\\udbd6\\udf8e\"}}, \"\\u23a8\\ud81d\\ude48\\ua5f8\\ua5ce\\\\\\\"\": 0.0009617266432766298}",
+      "filter": "raise"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0116",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": [{\"name\": \"John\", \"type\": \"location\", \"attributes\": {}}, {\"name\": \" Maria\\t\", \"type\": \"location\", \"attributes\": {\"memory_type\": \"\\udbed\\udc06MEl\\u2028\\ud807\\udfdaO\"}}]}",
+      "filter": "a"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0117",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": [{\"name\": \"Acme Corp\", \"type\": \"location\", \"attributes\": {\"&F\\u20070\": true, \"memory_type\": \"\\ud873\\ude6ai\\u001e\"}, \"\\u2029\": \"29\\u4345k\\ufeff\\u001cJ\\u2003\\udbb5\\udc98\"}]}",
+      "filter": null
+    },
+    "expected": {
+      "writes": [
+        {
+          "messages": "Entity: Acme Corp (location) \u2014 &F\u20070: True, memory_type: \ud873\ude6ai\u001e",
+          "user_id": "u1",
+          "metadata": {
+            "memory_type": "\ud873\ude6ai\u001e",
+            "entity_name": "Acme Corp",
+            "entity_type": "location",
+            "importance": 0.8,
+            "&F\u20070": true
+          },
+          "infer": true,
+          "filtered": false
+        }
+      ],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0118",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "\n{\n  \"entities\":[\n    {\n      \"name\":\"\",\n      \"type\":\"product\",\n      \"attributes\":[]\n    },\n    {\n      \"name\":\"\",\n      \"type\":\"person\",\n      \"attributes\":[\n        1\n      ]\n    },\n    {\n      \"name\":\"John\",\n      \"type\":\"organization\",\n      \"attributes\":{\n        \"role\":0.5\n      }\n    }\n  ]\n}",
+      "filter": "e"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0119",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": [{\"name\": \"  \", \"type\": \"location\", \"attributes\": {}}, {\"name\": \"\", \"type\": \"person\", \"attributes\": {\"role\": \"\\uab70\\u2002\\u252d\"}}, {\"type\": \"person\"}]}",
+      "filter": "Entity"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0120",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": null}",
+      "filter": "a"
+    },
+    "expected": {
+      "writes": [],
+      "raised": {
+        "error": "TypeError",
+        "message": "'NoneType' object is not iterable"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0121",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": null,
+      "filter": null
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0122",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "nonsense",
+      "filter": "raise"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0123",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "nonsense",
+      "filter": "a"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0124",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "nonsense",
+      "filter": "a"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0125",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "```json\n{\n  \"entities\":[]\n}\n```",
+      "filter": "e"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0126",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "",
+      "filter": "a"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0127",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "nonsense",
+      "filter": "a"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0128",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": [{\"name\": \"\\u2333\\u00adn\\ue000\\udbe7\\udccc\\u205f\\udb8b\\ude26\\uffff\\ud870\\udd5d\", \"type\": \"person\", \"attributes\": {\"memory_type\": {\"\": 60.07350372960568}}}, {\"name\": false, \"type\": \"location\", \"attributes\": {\"importance\": -0.051358667239354255}, \"\\u46f4\\ufeffoe\": \"\\u0378'\\u007ftg\\u2001C\\u2000\\udbc6\\udd04{x\"}]}",
+      "filter": null
+    },
+    "expected": {
+      "writes": [
+        {
+          "messages": "Entity: \u2333\u00adn\ue000\udbe7\udccc\u205f\udb8b\ude26\uffff\ud870\udd5d (person) \u2014 memory_type: {'': 60.07350372960568}",
+          "user_id": "u1",
+          "metadata": {
+            "memory_type": {
+              "": 60.07350372960568
+            },
+            "entity_name": "\u2333\u00adn\ue000\udbe7\udccc\u205f\udb8b\ude26\uffff\ud870\udd5d",
+            "entity_type": "person",
+            "importance": 0.8
+          },
+          "infer": true,
+          "filtered": false
+        }
+      ],
+      "raised": {
+        "error": "AttributeError",
+        "message": "'bool' object has no attribute 'strip'"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0129",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": " {\n  \"entities\":[\n    {\n      \"name\":\"John\"\n    },\n    {\n      \"name\":\"John\",\n      \"type\":\"product\",\n      \"attributes\":{}\n    },\n    {\n      \"name\":\"\\u001b\u8a17\\u001c\\u0000\",\n      \"type\":\"location\",\n      \"attributes\":[\n        1\n      ]\n    }\n  ]\n}",
+      "filter": "a"
+    },
+    "expected": {
+      "writes": [
+        {
+          "messages": "Entity: John (unknown)",
+          "user_id": "u1",
+          "metadata": {
+            "memory_type": "entity",
+            "entity_name": "John",
+            "entity_type": "unknown",
+            "importance": 0.8
+          },
+          "infer": true,
+          "filtered": true
+        },
+        {
+          "messages": "Entity: John (product)",
+          "user_id": "u1",
+          "metadata": {
+            "memory_type": "entity",
+            "entity_name": "John",
+            "entity_type": "product",
+            "importance": 0.8
+          },
+          "infer": true,
+          "filtered": true
+        }
+      ],
+      "raised": {
+        "error": "AttributeError",
+        "message": "'list' object has no attribute 'items'"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0130",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "\ud84e\udecch$\u9347\u0130\ub266\u1e9em\u56a3{\"entities\": [{\"type\": \"location\", \"attributes\": \"\"}, {\"name\": \"John\", \"attributes\":",
+      "filter": "e"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0131",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": [{\"name\": \"\", \"type\": \"person\", \"attributes\": \"x\"}]}",
+      "filter": "a"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0132",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "nonsense",
+      "filter": "e"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0133",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "",
+      "filter": null
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0134",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": [{\"name\": \"  \", \"type\": \"location\", \"attributes\": {\"memory_type\": [-591, 45, \")h\\u2007\\uba63:\\u292f\\udbd5\\udcf5\\u87f7\\u205foR\"]}}, {\"name\": \"Acme Corp\"}, {\"name\": \" Maria\\t\", \"type\": \"organization\", \"attributes\": {\"importance\": \"\\u00c5\\u1557\\fF\\u7ec3\\u0161\", \"memory_type\": {\"Z\": \"\\u7dd3\\u0000*\\u1e9e\\u80bcau:\\u4819\", \"\\u0000\\ua7b2K\\ud81f\\udc1b\\u007f\\u1e9e\": \"\\ue322\\ud855\\uddc4\\udbbf\\udc41b\\u44cc\\u20095K\\ud801\\udc00\\r\"}}}, {\"name\": -834, \"type\": 895, \"attributes\": {\"\\uab70<0\": 804}}]}",
+      "filter": "a"
+    },
+    "expected": {
+      "writes": [
+        {
+          "messages": "Entity: Acme Corp (unknown)",
+          "user_id": "u1",
+          "metadata": {
+            "memory_type": "entity",
+            "entity_name": "Acme Corp",
+            "entity_type": "unknown",
+            "importance": 0.8
+          },
+          "infer": true,
+          "filtered": true
+        }
+      ],
+      "raised": {
+        "error": "AttributeError",
+        "message": "'int' object has no attribute 'strip'"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0135",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": [887]}",
+      "filter": "raise"
+    },
+    "expected": {
+      "writes": [],
+      "raised": {
+        "error": "AttributeError",
+        "message": "'int' object has no attribute 'get'"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0136",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": [{\"name\": \"Acme Corp\", \"type\": -431, \"attributes\": 0}, {\"name\": \"John\", \"\\ua1bd\": 2674.25390625}, {\"name\": \"\\ud856\\udc7c\\ud85c\\ude3b\", \"type\": \"product\", \"attributes\": {}}, {\"name\": \"\\u4bf0\", \"type\": \"location\"}]}",
+      "filter": null
+    },
+    "expected": {
+      "writes": [],
+      "raised": {
+        "error": "TypeError",
+        "message": "'int' object is not iterable"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0137",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "",
+      "filter": null
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0138",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "nonsense",
+      "filter": "raise"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0139",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": []}",
+      "filter": "e"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0140",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": []}",
+      "filter": null
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0141",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": [{\"name\": \"Acme Corp\"}, {\"name\": \"\\udbc8\\udd67\\u1e9e\\ud868\\ude9f\\t\\u00a0\\u001f\\udbad\\udd0aT\", \"attributes\": {\"role\": \"$\\u8653\\uc398\\\\m'\", \"\\udbf0\\ude16\\t\\udbd5\\udd36\": false, \"memory_type\": 791}, \"\\u66b0\\u4a29_\\ufa20\": \"\\udbbe\\udf63\\u001c\\u2004?E\\\">\\udbd6\\ude12\\u0085Z\"}, {\"name\": \"\\udb9e\\udc21]\\u2002\\ue169|%\\u200b\\u26e1\", \"type\": \"location\", \"attributes\": {\"\\ud378l\\ud842\\udd03\\u2001\": [\"\\u00ad^\\u2002\\udb81\\udf0eb\\u7c34S\\u2028\\u200av\\uf587:\"], \"importance\": {\"\\u744d\\udbc2\\udd09\": -908, \"\\u5631D h\": true, \"\\ua6261\\u9c4f0\": -342, \"\\r\\u2004\\u4443\": 769}, \"\\u4341\\u001c}\": \"}\"}}, {\"name\": \"\\u4321\\u0000kQ\\ud83d\\ude00,\\u00e9\", \"type\": \"location\"}]}",
+      "filter": null
+    },
+    "expected": {
+      "writes": [
+        {
+          "messages": "Entity: Acme Corp (unknown)",
+          "user_id": "u1",
+          "metadata": {
+            "memory_type": "entity",
+            "entity_name": "Acme Corp",
+            "entity_type": "unknown",
+            "importance": 0.8
+          },
+          "infer": true,
+          "filtered": false
+        },
+        {
+          "messages": "Entity: \udbc8\udd67\u1e9e\ud868\ude9f\t\u00a0\u001f\udbad\udd0aT (unknown) \u2014 role: $\u8653\uc398\\m', \udbf0\ude16\t\udbd5\udd36: False, memory_type: 791",
+          "user_id": "u1",
+          "metadata": {
+            "memory_type": 791,
+            "entity_name": "\udbc8\udd67\u1e9e\ud868\ude9f\t\u00a0\u001f\udbad\udd0aT",
+            "entity_type": "unknown",
+            "importance": 0.8,
+            "role": "$\u8653\uc398\\m'",
+            "\udbf0\ude16\t\udbd5\udd36": false
+          },
+          "infer": true,
+          "filtered": false
+        },
+        {
+          "messages": "Entity: \udb9e\udc21]\u2002\ue169|%\u200b\u26e1 (location) \u2014 \ud378l\ud842\udd03\u2001: ['\\xad^\\u2002\\U000f070eb\u7c34S\\u2028\\u200av\\uf587:'], importance: {'\u744d\\U00100909': -908, '\u5631D h': True, '\ua6261\u9c4f0': -342, '\\r\\u2004\u4443': 769}, \u4341\u001c}: }",
+          "user_id": "u1",
+          "metadata": {
+            "memory_type": "entity",
+            "entity_name": "\udb9e\udc21]\u2002\ue169|%\u200b\u26e1",
+            "entity_type": "location",
+            "importance": {
+              "\u744d\udbc2\udd09": -908,
+              "\u5631D h": true,
+              "\ua6261\u9c4f0": -342,
+              "\r\u2004\u4443": 769
+            },
+            "\ud378l\ud842\udd03\u2001": [
+              "\u00ad^\u2002\udb81\udf0eb\u7c34S\u2028\u200av\uf587:"
+            ],
+            "\u4341\u001c}": "}"
+          },
+          "infer": true,
+          "filtered": false
+        },
+        {
+          "messages": "Entity: \u4321\u0000kQ\ud83d\ude00,\u00e9 (location)",
+          "user_id": "u1",
+          "metadata": {
+            "memory_type": "entity",
+            "entity_name": "\u4321\u0000kQ\ud83d\ude00,\u00e9",
+            "entity_type": "location",
+            "importance": 0.8
+          },
+          "infer": true,
+          "filtered": false
+        }
+      ],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0142",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "",
+      "filter": "Entity"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0143",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "\nQ\u2009[\u86b2\u2cc7\udbd7\udde0x{\n  \"entities\":[\n    {\n      \"name\":\"  \",\n      \"ty",
+      "filter": "Entity"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0144",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "",
+      "filter": "a"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0145",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": null,
+      "filter": "a"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0146",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": \"ab\"}",
+      "filter": "Entity"
+    },
+    "expected": {
+      "writes": [],
+      "raised": {
+        "error": "AttributeError",
+        "message": "'str' object has no attribute 'get'"
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0147",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": [{\"name\": \"Acme Corp\", \"type\": \"organization\"}]}",
+      "filter": null
+    },
+    "expected": {
+      "writes": [
+        {
+          "messages": "Entity: Acme Corp (organization)",
+          "user_id": "u1",
+          "metadata": {
+            "memory_type": "entity",
+            "entity_name": "Acme Corp",
+            "entity_type": "organization",
+            "importance": 0.8
+          },
+          "infer": true,
+          "filtered": false
+        }
+      ],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0148",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": "{\"entities\": [{\"name\": \"?\", \"`R\\u000bq\": \"\\u00e9\\u2000\"}]}",
+      "filter": "a"
+    },
+    "expected": {
+      "writes": [
+        {
+          "messages": "Entity: ? (unknown)",
+          "user_id": "u1",
+          "metadata": {
+            "memory_type": "entity",
+            "entity_name": "?",
+            "entity_type": "unknown",
+            "importance": 0.8
+          },
+          "infer": true,
+          "filtered": true
+        }
+      ],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "memory.intelligence-entities.0149",
+    "area": "memory",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "reply": " {\"entities\":[]}",
+      "filter": "a"
+    },
+    "expected": {
+      "writes": [],
+      "raised": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  }
+]

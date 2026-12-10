@@ -1,0 +1,33 @@
+# @continuum/temporal
+
+Temporal integration for Continuum agents (port of `continuum.temporal`).
+
+```bash
+npm install @continuum/temporal @temporalio/client @temporalio/worker @temporalio/workflow @temporalio/activity
+```
+
+```ts
+import { AgentStep, WorkflowInput } from "@continuum/temporal/types";
+
+const input = WorkflowInput.parse({
+  steps: [AgentStep.parse({ agent_name: "researcher" }), AgentStep.parse({ agent_name: "writer" })],
+  initial_input: "AI in healthcare",
+  session_id: null,
+  user_id: "user-123",
+  metadata: {},
+});
+console.log(JSON.stringify(input)); // the same payload JSON a Python worker accepts
+```
+
+
+- `@continuum/temporal/types` — pure, works anywhere: the workflow payload models (`AgentStep`,
+  `ApprovalStep`, `WorkflowInput`, `WorkflowResult`, ...; `X.parse(data)` validates and fills
+  defaults), `parseStep`, `isAuthorized`, `TemporalConfig`, the Temporal errors and the
+  `AgentRegistry`. It imports no `@temporalio/*` package.
+- `@continuum/temporal` — everything above plus the runtime (workflows, activities, client, worker,
+  human-in-the-loop), which is Node only and needs the `@temporalio/*` peers.
+
+The agent registry is per module instance: each `worker_threads` thread has its own registry.
+
+
+Docs: [temporal/getting-started.md](https://github.com/shyftlabs/continuum-ts/blob/main/docs/temporal/getting-started.md). Licensed under the Apache License, Version 2.0.

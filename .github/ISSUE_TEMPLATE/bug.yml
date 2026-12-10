@@ -1,0 +1,127 @@
+name: Bug report
+description: Report a defect — something broken or behaving unexpectedly.
+title: "bug: <short description>"
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to file a bug report.
+
+        **Before submitting**, please search [existing issues](https://github.com/shyftlabs/continuum-ts/issues?q=is%3Aissue) to avoid duplicates.
+
+        > **Security issues do not belong here.** See [`SECURITY.md`](../../SECURITY.md) for the private disclosure channel.
+
+        If the bug only shows on one runtime (Node vs Bun vs Deno vs edge), say so: maintainers will add `area:runtime-compat`.
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: One sentence describing what's broken.
+      placeholder: "AgentRunner.runStream() hangs when the memory backend is unreachable."
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: |
+        Minimal, runnable steps that reproduce the bug. Issues without a reproduction are auto-closed after 14 days.
+      placeholder: |
+        1. `pnpm add @continuum/continuum@2.1.0`
+        2. Run the snippet below…
+        3. Observe …
+
+        ```ts
+        // minimal repro
+        ```
+      render: markdown
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+      placeholder: "Run should reject with a connection error within 5s."
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+      description: Include the full stack trace or relevant log output (use code fences).
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Continuum version
+      description: "Output of `pnpm list @continuum/core` (or npm/bun/deno equivalent), or the git SHA."
+      placeholder: "2.1.0-alpha.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: runtime
+    attributes:
+      label: Runtime
+      options:
+        - Node.js
+        - Bun
+        - Deno
+        - Edge (Cloudflare Workers / Vercel Edge / other)
+        - Browser
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: runtime-version
+    attributes:
+      label: Node / Bun / Deno version
+      description: "Output of `node -v`, `bun -v` or `deno -v`."
+      placeholder: "v22.12.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - macOS
+        - Linux
+        - Windows (WSL)
+        - Windows (native)
+        - Other / container
+    validations:
+      required: true
+
+  - type: textarea
+    id: env
+    attributes:
+      label: Relevant environment details
+      description: |
+        Module format (ESM / CJS), bundler, LLM provider, memory backend (Milvus / Qdrant / Redis), Temporal, Langfuse, Docker vs bare-metal: anything that might matter.
+      placeholder: |
+        - Module format: ESM
+        - Provider: Anthropic (claude-sonnet-4-6)
+        - Memory: Qdrant via docker compose
+        - Temporal: disabled
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Pre-submission checks
+      options:
+        - label: I searched existing issues and this is not a duplicate.
+          required: true
+        - label: I confirmed this is not a security vulnerability (those go to `continuum@shyftlabs.io`).
+          required: true
+        - label: I am running a supported version (Node 22.12+, Bun 1.2+ or Deno 2.1+, latest Continuum release or `main`).
+          required: true

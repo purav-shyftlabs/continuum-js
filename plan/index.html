@@ -1,0 +1,410 @@
+<title>Continuum JS Port Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,600&display=swap">
+<style>
+/* Layout: one reading column with wide tables that scroll in place; phases as a timeline of work-package tables */
+:root{
+  --bg:#f7f8f6; --surface:#ffffff; --fg:#1c211f; --muted:#5d6763; --line:#dde2df;
+  --accent:#1f6f5c; --accent-soft:#e3f0eb; --warn:#9a5b13; --warn-soft:#f8eddc; --bad:#a23b32; --bad-soft:#f7e3e1;
+  --display:"Fraunces", Georgia, serif; --body:"Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif; --mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121614; --surface:#1a1f1d; --fg:#e4e9e6; --muted:#9aa6a1; --line:#2c3431;
+  --accent:#5fc2a6; --accent-soft:#1d3029; --warn:#e0a85a; --warn-soft:#33281a; --bad:#ea8b82; --bad-soft:#3a2120; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121614; --surface:#1a1f1d; --fg:#e4e9e6; --muted:#9aa6a1; --line:#2c3431;
+  --accent:#5fc2a6; --accent-soft:#1d3029; --warn:#e0a85a; --warn-soft:#33281a; --bad:#ea8b82; --bad-soft:#3a2120; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.6 var(--body);padding-inline:16px;padding-block:32px 64px}
+main{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
+h1,h2,h3{text-wrap:balance;line-height:1.2;margin:0}
+h1{font-family:var(--display);font-size:clamp(28px,5vw,40px);font-weight:600}
+h2{font-family:var(--display);font-size:24px;font-weight:600;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:16px;font-weight:600}
+p,li{max-width:72ch}
+p{margin:0}
+section{display:flex;flex-direction:column;gap:14px;min-width:0}
+.eyebrow{font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.lede{font-size:17px;color:var(--muted)}
+code,.id{font-family:var(--mono);font-size:12.5px}
+.id{white-space:nowrap;color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.stat b{font:600 24px var(--body);font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:13px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;vertical-align:top;padding:8px 12px;border-bottom:1px solid var(--line)}
+th{font-weight:600;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;background:var(--bg);position:sticky;top:0}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chip{display:inline-block;font:500 11.5px var(--mono);padding:1px 7px;border-radius:99px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.chip.warn{background:var(--warn-soft);color:var(--warn)}
+.chip.bad{background:var(--bad-soft);color:var(--bad)}
+.phase{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.phase-head{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between}
+.phase-head h3{font-size:18px}
+.phase-head .when{font:500 12.5px var(--mono);color:var(--muted)}
+.phase .tbl{border-radius:6px}
+.gate{border-left:3px solid var(--accent);padding:6px 12px;background:var(--accent-soft);border-radius:0 6px 6px 0;font-size:14px}
+ul,ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.timeline{overflow-x:auto}
+.timeline svg{min-width:720px;width:100%;height:auto;display:block}
+.note{color:var(--muted);font-size:13px}
+</style>
+
+<main>
+<header style="display:flex;flex-direction:column;gap:10px">
+  <span class="eyebrow">shyftlabs/continuum v2.1.0 → TypeScript · plan of record</span>
+  <h1>Continuum JS Port Plan</h1>
+  <p class="lede">A complete, agent-executed port of the Continuum Python SDK to native TypeScript npm packages, at full feature parity, sharing sessions and traces with Python byte for byte. Every one of the 201 source files, 3,006 tests, 7 playground apps and every doc page is assigned to a work package below. The eight linked specs hold the file-by-file detail.</p>
+</header>
+
+<section aria-label="Totals">
+  <div class="stats">
+    <div class="stat"><b>65,576</b><span>Python source lines · 201 files</span></div>
+    <div class="stat"><b>3,006</b><span>tests · 58,449 lines · 212 files</span></div>
+    <div class="stat"><b>64</b><span>work packages in 8 groups</span></div>
+    <div class="stat"><b>≈ 950</b><span>agent-hours (SDK ≈ 580, tooling/docs/playground ≈ 370)</span></div>
+    <div class="stat"><b>6–7 wk</b><span>wall clock, 8 agents in parallel (SDK alpha at ≈ week 5)</span></div>
+    <div class="stat"><b>1</b><span>part not portable: <code>laya-mlx</code> (Apple MLX)</span></div>
+  </div>
+  <p class="note">Effort figures come from the spec agents' per-package estimates (one coding agent, tests included). Treat them as planning numbers, not commitments; the critical path, not total hours, sets the date.</p>
+</section>
+
+<section>
+  <h2>1 · Scope: what gets ported</h2>
+  <p>The source of truth is the GitHub repo at <code>main</code> (commit <code>fa2f7de</code>, tag <code>v2.1.0</code>). Its <code>src/continuum</code> is identical to the PyPI wheel <code>shyftlabs-continuum==2.1.0</code>; GitHub adds the tests, docs, playground and tooling the port needs.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Python area</th><th class="num">Lines</th><th>Main dependencies</th><th>Spec</th><th>TS package(s)</th></tr></thead>
+    <tbody>
+      <tr><td>agent core: runner, executor, services, types, config, approval</td><td class="num">≈ 10,000</td><td>pydantic, redis</td><td><a href="specs/01-agent-core.md">01</a></td><td><code>@continuum/agent</code></td></tr>
+      <tr><td>agent orchestration: workflow (13 patterns), smart_layer, handoff, trace, persistence</td><td class="num">≈ 10,000</td><td>redis</td><td><a href="specs/02-agent-orchestration.md">02</a></td><td><code>@continuum/agent</code>, <code>@continuum/trace</code></td></tr>
+      <tr><td>llm (providers, context window, headroom), security, utils, exceptions, config, logging, protocols</td><td class="num">10,128</td><td>openai, anthropic, google-genai, tiktoken, pydantic-settings</td><td><a href="specs/03-llm-foundation.md">03</a></td><td><code>@continuum/core</code>, <code>@continuum/llm</code>, <code>@continuum/headroom</code></td></tr>
+      <tr><td>tools (MCP 2.1k, executor, pinning, tool attention), connectors, CLI, infra</td><td class="num">≈ 8,000</td><td>mcp, anyio, pymilvus, sentence-transformers</td><td><a href="specs/04-tools-connectors-cli.md">04</a></td><td><code>@continuum/tools</code>, <code>@continuum/tool-attention</code>, <code>@continuum/connectors</code>, <code>@continuum/cli</code></td></tr>
+      <tr><td>session (Redis), memory (mem0, scopes, intelligence)</td><td class="num">≈ 8,900</td><td>redis, mem0ai, qdrant, milvus</td><td><a href="specs/05-session-memory.md">05</a></td><td><code>@continuum/session-redis</code>, <code>@continuum/memory</code>, <code>@continuum/memory-mem0</code></td></tr>
+      <tr><td>observability (tracing, metrics, Langfuse), core (container, lifecycle, health)</td><td class="num">9,321</td><td>langfuse, aiohttp</td><td><a href="specs/06-observability-core.md">06</a></td><td><code>@continuum/observability</code>, <code>@continuum/runtime</code></td></tr>
+      <tr><td>temporal, system_one (Jev, Laya, local NLI), evaluation, package root</td><td class="num">≈ 7,200</td><td>temporalio, deepeval, ragas, sentence-transformers, laya</td><td><a href="specs/07-temporal-systemone-eval-root.md">07</a></td><td><code>@continuum/temporal</code>, <code>@continuum/system-one</code>, <code>@continuum/laya-onnx</code>, <code>@continuum/evaluation</code>, <code>@continuum/continuum</code></td></tr>
+      <tr><td>tests, conformance, repo tooling, CI, docs, 7 playground apps, scripts</td><td class="num">58,449 tests + 17,819 playground</td><td>pytest, fakeredis, respx, docker-compose</td><td><a href="specs/08-tests-tooling-docs-playground.md">08</a></td><td><code>@continuum/test-utils</code>, <code>conformance/</code>, <code>docs/</code>, <code>playground/</code></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Coverage check run against the inventories: every source file and every test file is named in at least one spec. Raw inventories: <a href="src_inventory.json">src_inventory.json</a>, <a href="tests_inventory.json">tests_inventory.json</a>.</p>
+</section>
+
+<section>
+  <h2>2 · Dependency map</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Python</th><th>JS replacement</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>pydantic, pydantic-settings, python-dotenv</td><td>zod, zod env schema (same env names as Python)</td><td><span class="chip">direct</span></td></tr>
+      <tr><td>openai, anthropic, google-genai</td><td><code>openai</code>, <code>@anthropic-ai/sdk</code>, <code>@google/genai</code></td><td><span class="chip">direct</span></td></tr>
+      <tr><td>httpx, aiohttp</td><td>fetch / undici (injectable, so cassettes can replay)</td><td><span class="chip">direct</span></td></tr>
+      <tr><td>mcp</td><td><code>@modelcontextprotocol/sdk</code> ≥ 1.20</td><td><span class="chip">direct</span></td></tr>
+      <tr><td>redis</td><td><code>ioredis</code>; Upstash HTTP adapter for edge</td><td><span class="chip">direct</span></td></tr>
+      <tr><td>tiktoken</td><td><code>js-tiktoken</code></td><td><span class="chip">direct</span></td></tr>
+      <tr><td>langfuse (&lt;3)</td><td><code>langfuse</code> JS</td><td><span class="chip">direct</span></td></tr>
+      <tr><td>mem0ai, qdrant-client, pymilvus</td><td><code>mem0ai</code>, <code>@qdrant/js-client-rest</code>, <code>@zilliz/milvus2-sdk-node</code></td><td><span class="chip">direct</span></td></tr>
+      <tr><td>temporalio</td><td><code>@temporalio/*</code> (TS workflow sandbox: determinism rules differ)</td><td><span class="chip warn">redesign</span></td></tr>
+      <tr><td>sentence-transformers, cohere</td><td><code>@huggingface/transformers</code>, <code>cohere-ai</code></td><td><span class="chip warn">scores may differ slightly</span></td></tr>
+      <tr><td>deepeval</td><td><code>deepeval</code> npm (TS beta 0.9.x: 47 of 49 metrics; no Synthesizer)</td><td><span class="chip warn">beta</span></td></tr>
+      <tr><td>ragas</td><td>Rebuilt on deepeval TS metrics (faithfulness, answer relevancy, context precision/recall)</td><td><span class="chip warn">rebuilt</span></td></tr>
+      <tr><td>headroom-ai</td><td>Sidecar HTTP mode only (in-process mode is a Python library)</td><td><span class="chip warn">sidecar</span></td></tr>
+      <tr><td>laya</td><td>ONNX via onnxruntime-node (<code>@continuum/laya-onnx</code>); 4 h spike first</td><td><span class="chip warn">spike</span></td></tr>
+      <tr><td>laya-mlx</td><td>Not ported (Apple MLX has no JS runtime); the same model runs through Laya ONNX</td><td><span class="chip bad">dropped</span></td></tr>
+      <tr><td>contextvars, asyncio, threads</td><td>AsyncLocalStorage, Promise/AbortController, worker_threads</td><td><span class="chip">pattern</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>3 · Ground rules every agent follows</h2>
+  <div class="cols">
+    <div class="card"><h3>Byte-compatible with Python</h3><p>Redis session keys and JSON, decision-trace JSON (schema v2), event types, tool schemas, error codes and messages, env var names and defaults stay identical. A Python process and a JS process can continue the same session and read each other's traces.</p></div>
+    <div class="card"><h3>Conformance suite gates merges</h3><p>Shared JSON cases in <code>conformance/</code> run against both Python and TS in CI (pycompat, session, trace, CLI, events). A drift job fails the build when either side changes behaviour alone.</p></div>
+    <div class="card"><h3>Parity map for every test</h3><p>Each of the 3,006 Python tests maps to a TS test or a written exception. <code>pnpm parity:check</code> fails on an unmapped test. LLM calls replay from shared cassettes, offline, in both languages.</p></div>
+    <div class="card"><h3>Python quirks kept on purpose</h3><p>A <code>pycompat</code> module reproduces Python's isoformat timestamps, float repr, <code>json.dumps</code> spacing, <code>str.splitlines</code> and regex dialect, so output matches exactly. fnmatch for tool approval is hand-ported (a security boundary), not picomatch.</p></div>
+    <div class="card"><h3>Repo conventions</h3><p>Follow the Python repo's AGENTS.md and CONTRIBUTING.md (agent instructions in AGENTS.md only). pnpm workspaces, tsup ESM + CJS, strict tsc, Biome, vitest, changesets, typedoc. Node 22 and 24, Bun and Deno in CI.</p></div>
+    <div class="card"><h3>Small packages, optional peers</h3><p>Providers, Redis, mem0, Temporal, Laya, deepeval and transformers.js are optional peer dependencies, so <code>@continuum/core</code> installs light and runs on edge runtimes.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>4 · Timeline</h2>
+  <div class="timeline" role="img" aria-label="Seven phases across about seven weeks, overlapping">
+    <svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" font-family="Instrument Sans, system-ui, sans-serif" font-size="12">
+      <g fill="var(--muted)">
+        <text x="150" y="16">W1</text><text x="236" y="16">W2</text><text x="322" y="16">W3</text><text x="408" y="16">W4</text><text x="494" y="16">W5</text><text x="580" y="16">W6</text><text x="666" y="16">W7</text>
+      </g>
+      <g stroke="var(--line)"><line x1="140" y1="24" x2="140" y2="244"/><line x1="226" y1="24" x2="226" y2="244"/><line x1="312" y1="24" x2="312" y2="244"/><line x1="398" y1="24" x2="398" y2="244"/><line x1="484" y1="24" x2="484" y2="244"/><line x1="570" y1="24" x2="570" y2="244"/><line x1="656" y1="24" x2="656" y2="244"/><line x1="742" y1="24" x2="742" y2="244"/></g>
+      <g fill="var(--fg)">
+        <text x="0" y="45">P0 Bootstrap</text><text x="0" y="75">P1 Foundation</text><text x="0" y="105">P2 Platform</text><text x="0" y="135">P3 Agent</text><text x="0" y="165">P4 Orchestration</text><text x="0" y="195">P5 Release</text><text x="0" y="225">P6 Playground</text>
+      </g>
+      <g fill="var(--accent)" opacity=".85">
+        <rect x="140" y="32" width="60" height="18" rx="3"/>
+        <rect x="190" y="62" width="100" height="18" rx="3"/>
+        <rect x="270" y="92" width="150" height="18" rx="3"/>
+        <rect x="360" y="122" width="150" height="18" rx="3"/>
+        <rect x="460" y="152" width="120" height="18" rx="3"/>
+        <rect x="540" y="182" width="116" height="18" rx="3"/>
+        <rect x="500" y="212" width="242" height="18" rx="3"/>
+      </g>
+    </svg>
+  </div>
+  <p class="note">Critical path: P0 core primitives → settings/logging → security and LLM data model → LLM client → agent executor and runner → workflow orchestrators → umbrella package. Docs (08-WP7) run alongside every phase; each group writes its own page.</p>
+</section>
+
+<section>
+  <h2>5 · Phases and work packages</h2>
+  <p>Hours are agent-hours from the specs. "Depends on" lists the hard prerequisites; work packages inside a phase run in parallel unless chained. Acceptance criteria for each package are in its spec.</p>
+
+  <div class="phase">
+    <div class="phase-head"><h3>P0 · Bootstrap</h3><span class="when">week 1 · ≈ 90 h</span></div>
+    <p>Monorepo, shared test infrastructure, conformance framework, CI, and the two primitives everything imports. Two spikes settle open questions before code depends on them.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>ID</th><th>Scope</th><th>Depends on</th><th class="num">Hours</th></tr></thead>
+      <tbody>
+        <tr><td class="id">08-WP1</td><td>Monorepo skeleton: pnpm workspace, tsconfig, Biome, tsup preset, vitest workspace, changesets, typedoc, package template</td><td>—</td><td class="num">12</td></tr>
+        <tr><td class="id">08-WP2</td><td><code>@continuum/test-utils</code>: every fixture and fake (fakeredis → ioredis-mock, respx → MockAgent/msw, monkeypatch → vi.mock) with self-tests</td><td>08-WP1</td><td class="num">16</td></tr>
+        <tr><td class="id">08-WP3</td><td>Parity tooling: <code>pnpm parity:check</code> over 3,006 + 196 playground test nodes</td><td>08-WP1</td><td class="num">8</td></tr>
+        <tr><td class="id">08-WP4</td><td>Conformance framework: case schema, Python generators, TS + Python runners, drift and interop jobs</td><td>08-WP1, 08-WP2</td><td class="num">24</td></tr>
+        <tr><td class="id">08-WP6</td><td>CI and release: ci, nightly, release (npm provenance), security scan, docs workflows</td><td>08-WP1, 08-WP4</td><td class="num">12</td></tr>
+        <tr><td class="id">03-WP1</td><td>Core primitives and <code>pycompat</code> parity helpers (840 lines + new compat)</td><td>— (blocks every group)</td><td class="num">20</td></tr>
+        <tr><td class="id">06-WP1</td><td>Async-context primitive (AsyncLocalStorage), core context, background tasks</td><td>logging interface</td><td class="num">5</td></tr>
+        <tr><td class="id">SPIKE-1</td><td>Laya checkpoint → ONNX, outputs compared with Python (within 0.002)</td><td>—</td><td class="num">4</td></tr>
+        <tr><td class="id">SPIKE-2</td><td>DeepEval TS: confirm metric parity for the 8 metrics used, and whether dataset builders need the Synthesizer</td><td>—</td><td class="num">3</td></tr>
+      </tbody>
+    </table></div>
+    <div class="gate">Gate: empty <code>@continuum/core</code> builds ESM + CJS and passes publint/attw; CI green on Node 22/24, Bun, Deno; conformance drift job runs; both spikes have a written result.</div>
+  </div>
+
+  <div class="phase">
+    <div class="phase-head"><h3>P1 · Foundation</h3><span class="when">weeks 1–2 · ≈ 130 h</span></div>
+    <p>Settings, logging, exceptions, security and the LLM data model; the base layers of every other group.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>ID</th><th>Scope</th><th>Depends on</th><th class="num">Hours</th></tr></thead>
+      <tbody>
+        <tr><td class="id">03-WP2</td><td>Settings (every env var, same names and defaults) and logging (1,317 lines)</td><td>03-WP1</td><td class="num">24</td></tr>
+        <tr><td class="id">03-WP3</td><td>Security (policy, policy context, secrets guard) and LLM data model (1,443 lines)</td><td>03-WP1, 03-WP2</td><td class="num">24</td></tr>
+        <tr><td class="id">06-WP2</td><td>Observability config, redaction, provider base and registry, Langfuse client and provider</td><td>06-WP1, settings</td><td class="num">7</td></tr>
+        <tr><td class="id">06-WP3</td><td>Provider manager, initialization, error reporter</td><td>06-WP2</td><td class="num">6</td></tr>
+        <tr><td class="id">05-WP1</td><td>Session foundations: types, exceptions, identity, ownership, principal, base, config (1,122 lines)</td><td>pycompat</td><td class="num" rowspan="2">≈ 20</td></tr>
+        <tr><td class="id">05-WP2</td><td>Memory foundations: types, exceptions, scopes, base, provider registry (1,492 lines)</td><td>exceptions</td></tr>
+        <tr><td class="id">04-WP1</td><td>Tools foundations: exceptions, types, schema, naming, hardening</td><td>core, llm <code>strip_hidden_chars</code></td><td class="num">10</td></tr>
+        <tr><td class="id">02-WP1</td><td>Decision-trace package (schema v2 JSON) and pycompat helpers</td><td>settings, logger, span id</td><td class="num">8</td></tr>
+        <tr><td class="id">07-WP1</td><td>System One core layer: types, exceptions, registry, <code>classify()</code></td><td>core</td><td class="num" rowspan="2">≈ 14</td></tr>
+        <tr><td class="id">07-WP4</td><td>Temporal pure layer: types, exceptions, config, registry</td><td>core, settings</td></tr>
+      </tbody>
+    </table></div>
+    <div class="gate">Gate: settings parity test (every env var and default matches Python); pycompat and session conformance cases green in both languages.</div>
+  </div>
+
+  <div class="phase">
+    <div class="phase-head"><h3>P2 · Platform</h3><span class="when">weeks 2–4 · ≈ 260 h</span></div>
+    <p>LLM providers and client, observability tracing and metrics, MCP and the tool executor, session providers, memory client.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>ID</th><th>Scope</th><th>Depends on</th><th class="num">Hours</th></tr></thead>
+      <tbody>
+        <tr><td class="id">03-WP4</td><td>OpenAI-family providers (OpenAI, gateway, Gemini via OpenAI-compatible), registry, timing probe (1,707 lines)</td><td>03-WP3</td><td class="num">28</td></tr>
+        <tr><td class="id">03-WP5</td><td>Anthropic provider, untrusted content (byte-exact), dispatcher, context window (1,699 lines)</td><td>03-WP3, 03-WP4 base</td><td class="num">28</td></tr>
+        <tr><td class="id">03-WP6</td><td>Headroom compression, sidecar client (1,001 lines)</td><td>03-WP2, 03-WP3</td><td class="num">16</td></tr>
+        <tr><td class="id">03-WP7</td><td><code>LLMClient</code>, callbacks, context management, barrel (2,121 lines)</td><td>03-WP4, 03-WP5, 03-WP6</td><td class="num">36</td></tr>
+        <tr><td class="id">06-WP4</td><td>Trace context and tracing object model</td><td>06-WP1–WP3</td><td class="num">9</td></tr>
+        <tr><td class="id">06-WP5</td><td>Decorators (as higher-order functions) and observability barrel</td><td>06-WP3, 06-WP4</td><td class="num">7</td></tr>
+        <tr><td class="id">06-WP6</td><td>Metrics collector and exporters</td><td>06-WP3, 06-WP4</td><td class="num">6</td></tr>
+        <tr><td class="id">04-WP2</td><td>Pinning, MCPServer base, in-process function server</td><td>04-WP1</td><td class="num">10</td></tr>
+        <tr><td class="id">04-WP3</td><td>Session-based MCP servers and transports: trust gate, drift, retries</td><td>04-WP2</td><td class="num">16</td></tr>
+        <tr><td class="id">04-WP4</td><td>MCPUtil and <code>ToolExecutor</code> (approval gate sits here)</td><td>04-WP3, llm types, agent approval types</td><td class="num">16</td></tr>
+        <tr><td class="id">04-WP6</td><td>Connectors: Redis, Langfuse, Temporal, vector store, registry</td><td>core helpers</td><td class="num">9</td></tr>
+        <tr><td class="id">05-WP3</td><td>Memory config, client, barrel (1,645 lines)</td><td>05-WP2, security, llm</td><td class="num" rowspan="2">≈ 25</td></tr>
+        <tr><td class="id">05-WP6</td><td>Session providers: in-memory (core), Redis and Upstash (<code>@continuum/session-redis</code>)</td><td>05-WP1, Redis connector</td></tr>
+        <tr><td class="id">07-WP2</td><td>Typed wire, Jev/OpenRouter backends, System One contract suite</td><td>07-WP1</td><td class="num" rowspan="3">≈ 22</td></tr>
+        <tr><td class="id">07-WP3</td><td>Local NLI (transformers.js) and Laya (ONNX)</td><td>07-WP2, SPIKE-1</td></tr>
+        <tr><td class="id">07-WP5</td><td>Temporal workflows: agent, sequential, parallel, loop</td><td>07-WP4</td></tr>
+        <tr><td class="id">08-WP5</td><td>LLM cassettes shared by both suites: format, recorder, scrubber, nightly record job</td><td>08-WP2, 03 fetch seam</td><td class="num">16</td></tr>
+      </tbody>
+    </table></div>
+    <div class="gate">Gate: all four providers pass recorded-cassette tests; MCP trust/drift tests green; Redis session interop round trip (Python writes, TS reads and the reverse) passes.</div>
+  </div>
+
+  <div class="phase">
+    <div class="phase-head"><h3>P3 · Agent</h3><span class="when">weeks 3–5 · ≈ 160 h</span></div>
+    <p>The agent itself: base agent, executor loop, streaming, runner; plus handoff, smart layer, memory providers and session client.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>ID</th><th>Scope</th><th>Depends on</th><th class="num">Hours</th></tr></thead>
+      <tbody>
+        <tr><td class="id">01-WP1</td><td>Agent foundations: types, exceptions (exact messages), small utils</td><td>core exceptions, logging, settings, ALS</td><td class="num">7</td></tr>
+        <tr><td class="id">01-WP2</td><td>Config, approval (tool approval gate semantics), BaseAgent</td><td>01-WP1</td><td class="num">7</td></tr>
+        <tr><td class="id">01-WP3</td><td>Interfaces, services (tool, session, memory), validation utils</td><td>01-WP2, persistence, tools, session, memory types</td><td class="num">9</td></tr>
+        <tr><td class="id">01-WP4</td><td>Execution support: message builder (exact block order), finalizer, lifecycle, handoff executor, tool handler, trace capture</td><td>01-WP3, handoff, trace, llm context management</td><td class="num">11</td></tr>
+        <tr><td class="id">01-WP5</td><td>Executor loop and deprecated stream executor</td><td>01-WP4, <code>LLMClient</code></td><td class="num">11</td></tr>
+        <tr><td class="id">01-WP6</td><td><code>AgentRunner</code>: construction, prepare, run, workflow dispatch, save_turn, fork</td><td>01-WP5, smart layer, container</td><td class="num">11</td></tr>
+        <tr><td class="id">01-WP7</td><td><code>AgentRunner</code> streaming (exact event sequences) and package facade</td><td>01-WP6, <code>chat_stream</code></td><td class="num">9</td></tr>
+        <tr><td class="id">02-WP2</td><td>Smart-layer core and run-state persistence (Redis format shared with Python)</td><td>02-WP1, 01 configs, <code>LLMClient</code></td><td class="num">6</td></tr>
+        <tr><td class="id">02-WP3</td><td>Handoff and System One approval handler</td><td>02-WP1, llm untrusted content, System One</td><td class="num">8</td></tr>
+        <tr><td class="id">04-WP5</td><td>Tool attention (Milvus + transformers.js embeddings)</td><td>04-WP4</td><td class="num">7</td></tr>
+        <tr><td class="id">04-WP7</td><td>CLI and bundled infra (commander)</td><td>04-WP2, 04-WP3</td><td class="num">7</td></tr>
+        <tr><td class="id">05-WP4</td><td>mem0 provider and pre-write gate (<code>@continuum/memory-mem0</code>)</td><td>05-WP3</td><td class="num" rowspan="3">≈ 34</td></tr>
+        <tr><td class="id">05-WP5</td><td><code>IntelligentMemoryClient</code></td><td>05-WP3, <code>LLMClient</code></td></tr>
+        <tr><td class="id">05-WP7</td><td><code>SessionClient</code> and barrel (1,422 lines)</td><td>05-WP1, 05-WP6, 05-WP3</td></tr>
+      </tbody>
+    </table></div>
+    <div class="gate">Gate: a single agent with tools, memory and Redis sessions runs end to end on cassettes, streaming events match the Python sequence byte for byte, and its session continues in Python.</div>
+  </div>
+
+  <div class="phase">
+    <div class="phase-head"><h3>P4 · Orchestration and runtime</h3><span class="when">weeks 4–6 · ≈ 150 h</span></div>
+    <p>All workflow patterns, health and lifecycle, Temporal runtime, evaluation, and the cross-language live suites.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>ID</th><th>Scope</th><th>Depends on</th><th class="num">Hours</th></tr></thead>
+      <tbody>
+        <tr><td class="id">02-WP4</td><td>Workflow foundation, Sequential, Router, smart-layer facade</td><td>02-WP1, 02-WP2, 01 runner</td><td class="num">9</td></tr>
+        <tr><td class="id">02-WP5</td><td>Concurrent orchestrators: Parallel, Scatter, DAG (cancellation and ordering parity)</td><td>02-WP4</td><td class="num">10</td></tr>
+        <tr><td class="id">02-WP6</td><td>Iterative and quality-gated: Loop, Reflection, Supervised</td><td>02-WP4, System One</td><td class="num">10</td></tr>
+        <tr><td class="id">02-WP7</td><td>Debate, Planner, workflow barrel, end-to-end</td><td>02-WP4–WP6</td><td class="num">10</td></tr>
+        <tr><td class="id">06-WP7</td><td>Health checks and DI container</td><td>06-WP4, llm, memory, session, connectors</td><td class="num">9</td></tr>
+        <tr><td class="id">06-WP8</td><td>Lifecycle and core barrel</td><td>06-WP7, temporal, memory, session</td><td class="num">6</td></tr>
+        <tr><td class="id">07-WP6</td><td>Temporal runtime: activities, client, worker, human-in-loop, approval adapter</td><td>07-WP4, 07-WP5, connectors, agent</td><td class="num" rowspan="4">≈ 26</td></tr>
+        <tr><td class="id">07-WP7</td><td>Evaluation core: types, evaluator agent (prompts verbatim), Langfuse datasets</td><td>agent</td></tr>
+        <tr><td class="id">07-WP8</td><td>DeepEval wrapper and RAGAS-on-deepeval</td><td>07-WP7, SPIKE-2</td></tr>
+        <tr><td class="id">07-WP9</td><td>Dataset scripts: build_golden_dataset, generate_eval_dataset</td><td>07-WP7, 07-WP8</td></tr>
+        <tr><td class="id">01-WP8</td><td>Agent cross-group parity and live suites</td><td>01-WP1–WP7, groups 02, 04, 05</td><td class="num">5</td></tr>
+        <tr><td class="id">05-WP8</td><td>Session/memory cross-language compatibility and live integration (Redis, Qdrant, Milvus)</td><td>05-WP4, 05-WP5, 05-WP7</td><td class="num">≈ 6</td></tr>
+      </tbody>
+    </table></div>
+    <div class="gate">Gate: all 13 workflow patterns pass their ported tests; decision traces from TS and Python are interchangeable; Temporal workflows run on a local Temporal server.</div>
+  </div>
+
+  <div class="phase">
+    <div class="phase-head"><h3>P5 · Release</h3><span class="when">weeks 5–6 · ≈ 110 h</span></div>
+    <p>Umbrella package, CLI parity, docs completion, full parity map, alpha → beta → 2.1.0.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>ID</th><th>Scope</th><th>Depends on</th><th class="num">Hours</th></tr></thead>
+      <tbody>
+        <tr><td class="id">07-WP10</td><td>Umbrella <code>@continuum/continuum</code>: root exports, version generation</td><td>every group's public API</td><td class="num">≈ 4</td></tr>
+        <tr><td class="id">08-WP9</td><td>Scripts (health check, memory bench, structured-output check) and CLI parity fixtures</td><td>04-WP7, health, session</td><td class="num">12</td></tr>
+        <tr><td class="id">08-WP7</td><td>Docs: every Python doc page → TS page, typedoc, AGENTS.md; all code blocks compile (runs through every phase)</td><td>each group's API being final</td><td class="num">80</td></tr>
+        <tr><td class="id">REL</td><td><code>2.1.0-alpha.0</code> → beta (external testers) → <code>2.1.0</code>; parity map at 100% mapped</td><td>all of the above</td><td class="num">≈ 12</td></tr>
+      </tbody>
+    </table></div>
+    <div class="gate">Gate: parity check shows every Python test mapped; conformance green in both languages; docs check green; release dry run publishes with provenance.</div>
+  </div>
+
+  <div class="phase">
+    <div class="phase-head"><h3>P6 · Playground</h3><span class="when">weeks 5–7 · ≈ 190 h</span></div>
+    <p>The six Python demo apps ported to TS, each returning the same JSON as Python for a scripted session; the two existing frontends move over.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>ID</th><th>App</th><th class="num">Python lines</th><th>Uses</th></tr></thead>
+      <tbody>
+        <tr><td class="id">08-WP8a</td><td>gateway-local-shop</td><td class="num">3,382</td><td>agent, tools, MCP, session</td></tr>
+        <tr><td class="id">08-WP8b</td><td>temporal-leadflow</td><td class="num">1,563</td><td>temporal, human-in-loop</td></tr>
+        <tr><td class="id">08-WP8c</td><td>decision-trace-timetravel</td><td class="num">1,518</td><td>trace, fork</td></tr>
+        <tr><td class="id">08-WP8d</td><td>headroom-compression-incident-desk</td><td class="num">2,291</td><td>headroom sidecar</td></tr>
+        <tr><td class="id">08-WP8e</td><td>gateway-multi-agent-shop</td><td class="num">3,506</td><td>handoff, workflows</td></tr>
+        <tr><td class="id">08-WP8f</td><td>data-label-clinic</td><td class="num">5,559</td><td>data labels, policy, memory</td></tr>
+        <tr><td class="id">08-WP8g</td><td>frontend/commerce-chat and assortment (already JS)</td><td class="num">—</td><td>moved; assortment dropped unless kept</td></tr>
+      </tbody>
+    </table></div>
+    <div class="gate">Gate: 196 playground tests ported or mapped as exceptions; each app runs once against real services.</div>
+  </div>
+</section>
+
+<section>
+  <h2>6 · How the agents run it</h2>
+  <div class="cols">
+    <div class="card">
+      <h3>Models</h3>
+      <ul>
+        <li><b>Implementer:</b> one agent per work package (the model is set once in the orchestrator config).</li>
+        <li><b>Reviewer:</b> a reviewer agent reviews every diff against the spec, and runs a second adversarial pass on the security-marked packages below.</li>
+        <li><b>Mechanical work:</b> agents for the parity-map scan, fixture generation and docs link/compile sweeps.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Loop per work package</h3>
+      <ol>
+        <li>Read its spec section and the Python files named there.</li>
+        <li>Port the code and the listed tests; add conformance cases.</li>
+        <li>Run lint, typecheck, unit tests, conformance; fix until green.</li>
+        <li>Reviewer agent checks the diff against the spec's "behaviour that must be preserved" list.</li>
+        <li>Merge to <code>dev</code>; parity map updated automatically.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>Concurrency and gates</h3>
+      <ul>
+        <li>8 implementer lanes in parallel, scheduled by the dependency graph above.</li>
+        <li>Each phase ends at its gate; a person signs off before the next phase's packages that depend on it start.</li>
+        <li>One branch per work package; a lane never edits another package's files.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Security-marked package</th><th>Why it gets a second review</th></tr></thead>
+    <tbody>
+      <tr><td class="id">01-WP2 · 04-WP4</td><td>Tool approval gate: approved / denied / deferred; every failure path must deny; hand-ported fnmatch</td></tr>
+      <tr><td class="id">03-WP3</td><td>Security policy, policy context, secrets guard</td></tr>
+      <tr><td class="id">03-WP5</td><td>Untrusted content fencing and hidden-character stripping (byte-exact)</td></tr>
+      <tr><td class="id">04-WP3</td><td>MCP trust gate, pinning and drift detection</td></tr>
+      <tr><td class="id">05-WP1 · 05-WP7</td><td>Session ownership and principal binding</td></tr>
+      <tr><td class="id">06-WP2</td><td>Redaction of logged and traced content</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>7 · Cost</h2>
+  <p>Writing these specs used 2.3 million tokens. A rough range for the full port, including test porting, review passes and fix rounds, is <b>150–400 million tokens</b>. The spread comes mostly from how many fix rounds the conformance and parity gates force; track actual use after P0 and P1 and re-estimate then.</p>
+</section>
+
+<section>
+  <h2>8 · Risks</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Risk</th><th>Effect</th><th>Mitigation</th></tr></thead>
+    <tbody>
+      <tr><td>Python formatting quirks (timestamps, float repr, JSON spacing) not matched</td><td>Sessions and traces not shareable</td><td><code>pycompat</code> golden fixtures generated from real Python output in P0; conformance drift job</td></tr>
+      <tr><td>Temporal TS workflow sandbox differs from Python</td><td>Workflow code needs restructuring</td><td>Workflows split into deterministic defs and activity code (spec 07 §4); local Temporal server in CI</td></tr>
+      <tr><td>DeepEval TS is beta</td><td>Metric scores drift between versions</td><td>Pin an exact version; mocked tests; SPIKE-2 before 07-WP8</td></tr>
+      <tr><td>Laya does not convert cleanly to ONNX</td><td>No local Laya backend in JS</td><td>SPIKE-1 first; fallback is Jev/OpenRouter and local NLI backends</td></tr>
+      <tr><td>Python repo keeps moving during the port</td><td>Port targets a stale version</td><td>Pin to v2.1.0; after release, a weekly diff job turns new Python commits into port tickets</td></tr>
+      <tr><td>Circular imports between Python packages (llm ↔ agent, session ↔ memory)</td><td>ESM load-order bugs</td><td>Type-only imports and interface modules decided in the specs; lint rule against value cycles</td></tr>
+      <tr><td>Agents drift from the spec across 64 packages</td><td>Inconsistent APIs</td><td>Reviewer agent per diff, phase gates with human sign-off, conformance and parity checks as hard CI gates</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>9 · Decisions needed (each has a default)</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>#</th><th>Decision</th><th>Default the plan uses</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td>npm scope and package names</td><td><code>@continuum/*</code> as in the specs. The scope is not registered on npm under any package yet, but ownership could not be checked; <code>@shyftlabs/*</code> is the fallback.</td></tr>
+      <tr><td class="num">2</td><td>Repo: new <code>shyftlabs/continuum-ts</code> or a folder in the Python repo</td><td>New repo <code>continuum-ts</code></td></tr>
+      <tr><td class="num">3</td><td>Where the conformance suite lives</td><td><code>conformance/</code> in the TS repo; Python CI checks it out</td></tr>
+      <tr><td class="num">4</td><td>Playground frontends</td><td>Move commerce-chat as is; drop assortment</td></tr>
+      <tr><td class="num">5</td><td>Docs site</td><td>One site per SDK</td></tr>
+      <tr><td class="num">6</td><td>Publish to JSR for Deno</td><td>No (Deno uses <code>npm:</code> specifiers)</td></tr>
+      <tr><td class="num">7</td><td>Upstream Python PRs (conformance runner, cassette replay, mypy and integration in Python CI, unused dev deps removed)</td><td>Propose them; the port does not wait on them</td></tr>
+      <tr><td class="num">8</td><td>Version numbering</td><td>Start at <code>2.1.0</code> to match the Python release it ports</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>10 · Specs</h2>
+  <p>Each spec has the same sections: overview and public API, a file-by-file table (Python path, TS path, Python-specific constructs and their translation, dependencies, difficulty, risks), behaviour that must be preserved exactly, what cannot be ported 1:1, the tests that cover it, and its work packages with acceptance criteria.</p>
+  <ul>
+    <li><a href="specs/01-agent-core.md">01 · Agent core</a></li>
+    <li><a href="specs/02-agent-orchestration.md">02 · Agent orchestration</a></li>
+    <li><a href="specs/03-llm-foundation.md">03 · LLM foundation</a></li>
+    <li><a href="specs/04-tools-connectors-cli.md">04 · Tools, connectors, CLI</a></li>
+    <li><a href="specs/05-session-memory.md">05 · Session and memory</a></li>
+    <li><a href="specs/06-observability-core.md">06 · Observability and core</a></li>
+    <li><a href="specs/07-temporal-systemone-eval-root.md">07 · Temporal, System One, evaluation, root</a></li>
+    <li><a href="specs/08-tests-tooling-docs-playground.md">08 · Tests, tooling, docs, playground</a></li>
+  </ul>
+</section>
+</main>

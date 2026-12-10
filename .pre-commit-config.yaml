@@ -1,0 +1,43 @@
+# Pre-commit hooks for Continuum (TypeScript).
+#
+#   pnpm install
+#   pre-commit install                          # hygiene hooks + Biome run on `git commit`
+#   pre-commit install --hook-type pre-push     # tsc runs on `git push`
+#
+# Run against everything:  pnpm lint:all   (= pre-commit run --all-files)
+# Bump pinned versions:    pre-commit autoupdate
+#
+# Biome reads its config from biome.json; tsc from tsconfig.json.
+exclude: ^(reference|plan)/
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-toml
+      - id: check-json
+        exclude: (^|/)tsconfig[^/]*\.json$ # tsconfig allows comments (JSONC)
+      - id: check-merge-conflict
+      - id: check-case-conflict
+      - id: detect-private-key
+      - id: check-added-large-files
+        args: ["--maxkb=2048"]
+      - id: mixed-line-ending
+        args: ["--fix=lf"]
+
+  - repo: local
+    hooks:
+      - id: biome
+        name: biome (lint + format, autofix)
+        entry: pnpm exec biome check --write --no-errors-on-unmatched --files-ignore-unknown=true
+        language: system
+        types_or: [ts, tsx, javascript, json]
+      - id: typecheck
+        name: tsc -b
+        entry: pnpm -w typecheck
+        language: system
+        pass_filenames: false
+        stages: [pre-push]

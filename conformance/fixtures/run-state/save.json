@@ -1,0 +1,3153 @@
+[
+  {
+    "id": "run-state.save.0000",
+    "area": "run-state",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "state": {
+        "run_id": "run_4e227490e2638cfd",
+        "session_id": null,
+        "user_id": "",
+        "current_agent": "triage",
+        "agent_stack": [
+          "triage",
+          "refund-officer",
+          "\u7814\u7a76\u54e1"
+        ],
+        "entry_agent": "",
+        "messages": [
+          {
+            "role": "assistant",
+            "content": 579
+          },
+          {
+            "role": "assistant",
+            "content": {
+              "L\u3b1a\uebd3\ud856\udc69\u205f": -39255170390524
+            }
+          },
+          {
+            "role": "system",
+            "content": null
+          },
+          {
+            "role": "assistant",
+            "content": "\ud854\udcbb"
+          }
+        ],
+        "pending_tool_calls": [
+          {
+            "id": "\u6b5b\u00c5}\u4d79w\udb82\udfc6"
+          },
+          {
+            "id": "\u6b5b\u00c5}\u4d79w\udb82\udfc6"
+          }
+        ],
+        "handoff_chain": [],
+        "current_handoff": null,
+        "status": "handoff_pending",
+        "turn_count": 24,
+        "max_turns": 24,
+        "metadata": {},
+        "trace_id": "dcce57a399d0dc2a9ba409d1d7b590fe",
+        "parent_span_id": "\u00b0\u1e9e\u8a1a",
+        "created_at": "2024-05-06T07:08:09.123456+00:00",
+        "updated_at": "2024-05-06T07:08:10+00:00",
+        "usage": {
+          "prompt_tokens": 764214,
+          "completion_tokens": 501370,
+          "total_tokens": 373466,
+          "model_usage": {
+            "]\ud869\uddc4m\ud848\udde3\u67b3": {
+              "prompt_tokens": 118031,
+              "completion_tokens": 68972,
+              "total_tokens": 970388
+            },
+            "": {
+              "prompt_tokens": 200739,
+              "completion_tokens": 494553,
+              "total_tokens": 406905
+            }
+          }
+        }
+      },
+      "ttl": 86400
+    },
+    "expected": [
+      [
+        "setex",
+        "orchestrator:run_state:run_4e227490e2638cfd",
+        86400,
+        "{\"run_id\": \"run_4e227490e2638cfd\", \"session_id\": null, \"user_id\": \"\", \"current_agent\": \"triage\", \"agent_stack\": [\"triage\", \"refund-officer\", \"\\u7814\\u7a76\\u54e1\"], \"entry_agent\": \"\", \"messages\": [{\"role\": \"assistant\", \"content\": 579}, {\"role\": \"assistant\", \"content\": {\"L\\u3b1a\\uebd3\\ud856\\udc69\\u205f\": -39255170390524}}, {\"role\": \"system\", \"content\": null}, {\"role\": \"assistant\", \"content\": \"\\ud854\\udcbb\"}], \"pending_tool_calls\": [{\"id\": \"\\u6b5b\\u00c5}\\u4d79w\\udb82\\udfc6\"}, {\"id\": \"\\u6b5b\\u00c5}\\u4d79w\\udb82\\udfc6\"}], \"handoff_chain\": [], \"current_handoff\": null, \"status\": \"handoff_pending\", \"turn_count\": 24, \"max_turns\": 24, \"metadata\": {}, \"trace_id\": \"dcce57a399d0dc2a9ba409d1d7b590fe\", \"parent_span_id\": \"\\u00b0\\u1e9e\\u8a1a\", \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 764214, \"completion_tokens\": 501370, \"total_tokens\": 373466, \"model_usage\": {\"]\\ud869\\uddc4m\\ud848\\udde3\\u67b3\": {\"prompt_tokens\": 118031, \"completion_tokens\": 68972, \"total_tokens\": 970388}, \"\": {\"prompt_tokens\": 200739, \"completion_tokens\": 494553, \"total_tokens\": 406905}}}}"
+      ]
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "Redis commands of RunStateManager.save: setex, then session index, then user index"
+  },
+  {
+    "id": "run-state.save.0001",
+    "area": "run-state",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "state": {
+        "run_id": "run_5fbb785c94b27dc2",
+        "session_id": "",
+        "user_id": null,
+        "current_agent": "",
+        "agent_stack": [],
+        "entry_agent": "refund-officer",
+        "messages": [
+          {
+            "role": "tool",
+            "content": [
+              true,
+              true
+            ]
+          }
+        ],
+        "pending_tool_calls": [],
+        "handoff_chain": [
+          {
+            "handoff_id": "handoff_c9e9f8ffa9d8",
+            "from_agent": "refund-officer",
+            "to_agent": "",
+            "reason": "\u5931%h\u4365\uc7b4_\u001c",
+            "context": "=",
+            "history": [
+              {
+                "role": "system",
+                "content": [
+                  "\ud83d\ude00K\ud809\udce0<\ufb01",
+                  [
+                    "\udb97\ude5a\u03c2\ud81c\ude8c\ubf57\udb84\ude96\u000b,\"`",
+                    5625831797106703
+                  ],
+                  [
+                    false
+                  ],
+                  {
+                    "q": true,
+                    "": "a~/\u7454g",
+                    "]g/!\udbf1\udd21": -408,
+                    "(\ufbf0G": 642
+                  }
+                ]
+              },
+              {
+                "role": "user",
+                "content": {
+                  "\ud873\ude08W[\udbe0\uded9p": {
+                    "": true
+                  },
+                  "": {},
+                  "Y\t\r": -190
+                }
+              },
+              {
+                "role": "assistant",
+                "content": null
+              },
+              {
+                "role": "tool",
+                "content": [
+                  {
+                    "{[": true,
+                    "M\"": false,
+                    "\u73e3\ufea8r\udba1\udd26": ""
+                  },
+                  null,
+                  [
+                    -896,
+                    176
+                  ]
+                ]
+              }
+            ],
+            "metadata": {
+              "B\u205f\udbec\udc3f\u1e9e": 711823726.2424734,
+              "@\ud801\udc00": "\u6cd0e^X"
+            },
+            "timestamp": "2214-06-18T11:17:57.737097+05:45"
+          }
+        ],
+        "current_handoff": {
+          "handoff_id": "handoff_fb21fd924758",
+          "from_agent": "refund-officer",
+          "to_agent": "refund-officer",
+          "reason": "\udbd6\udf8e\ua702\udbcd\ude7a\u27a9_:\u6e10\u19bc\nP\u80e2,",
+          "context": null,
+          "history": [
+            {
+              "role": "system",
+              "content": {
+                "h\u9941\u0085\u0943": [
+                  true,
+                  null
+                ],
+                "\ua0f5-^t>": -8.826191217524555e-12,
+                "]*\ue4c3\uba46B": -6.115043974059873e-09,
+                "": {
+                  "\u3000": 0.0001,
+                  "\udbe9\udfc8\uf63b\u2c08\f:": -724
+                }
+              }
+            }
+          ],
+          "history_summary": "\u01c5f\udbbf\uddf9[\ufeff\r.\u001e\udbcc\udefb_ns=\ud883\ude4a\u000bK\u00ad\\\u3b2bv\u540av\u2009\ufc80\u7036\u001fv\u001f\u2af6f",
+          "metadata": {
+            "\ud886\udd1c'\u8084\u2028": {
+              "1\u01c5F\u001c\r\u4e2d": 1.1417078113403911e-09,
+              "\ue2c1\udbc3\udfd3{\ud835\udd18": []
+            }
+          },
+          "timestamp": "2138-11-27T22:38:44.427105+05:45"
+        },
+        "status": "failed",
+        "turn_count": 4,
+        "max_turns": 56,
+        "metadata": {},
+        "trace_id": null,
+        "parent_span_id": null,
+        "created_at": "2024-05-06T07:08:09.123456+00:00",
+        "updated_at": "2024-05-06T07:08:10+00:00",
+        "usage": {
+          "prompt_tokens": 806302,
+          "completion_tokens": 927586,
+          "total_tokens": 28827,
+          "model_usage": {
+            "W": {
+              "prompt_tokens": 420912,
+              "completion_tokens": 843190,
+              "total_tokens": 747522
+            },
+            "": {
+              "prompt_tokens": 360715,
+              "completion_tokens": 521201,
+              "total_tokens": 114642
+            }
+          }
+        }
+      },
+      "ttl": 694725
+    },
+    "expected": [
+      [
+        "setex",
+        "orchestrator:run_state:run_5fbb785c94b27dc2",
+        694725,
+        "{\"run_id\": \"run_5fbb785c94b27dc2\", \"session_id\": \"\", \"user_id\": null, \"current_agent\": \"\", \"agent_stack\": [], \"entry_agent\": \"refund-officer\", \"messages\": [{\"role\": \"tool\", \"content\": [true, true]}], \"pending_tool_calls\": [], \"handoff_chain\": [{\"handoff_id\": \"handoff_c9e9f8ffa9d8\", \"from_agent\": \"refund-officer\", \"to_agent\": \"\", \"reason\": \"\\u5931%h\\u4365\\uc7b4_\\u001c\", \"context\": \"=\", \"history\": [{\"role\": \"system\", \"content\": [\"\\ud83d\\ude00K\\ud809\\udce0<\\ufb01\", [\"\\udb97\\ude5a\\u03c2\\ud81c\\ude8c\\ubf57\\udb84\\ude96\\u000b,\\\"`\", 5625831797106703], [false], {\"q\": true, \"\": \"a~/\\u7454g\", \"]g/!\\udbf1\\udd21\": -408, \"(\\ufbf0G\": 642}]}, {\"role\": \"user\", \"content\": {\"\\ud873\\ude08W[\\udbe0\\uded9p\": {\"\": true}, \"\": {}, \"Y\\t\\r\": -190}}, {\"role\": \"assistant\", \"content\": null}, {\"role\": \"tool\", \"content\": [{\"{[\": true, \"M\\\"\": false, \"\\u73e3\\ufea8r\\udba1\\udd26\": \"\"}, null, [-896, 176]]}], \"metadata\": {\"B\\u205f\\udbec\\udc3f\\u1e9e\": 711823726.2424734, \"@\\ud801\\udc00\": \"\\u6cd0e^X\"}, \"timestamp\": \"2214-06-18T11:17:57.737097+05:45\"}], \"current_handoff\": {\"handoff_id\": \"handoff_fb21fd924758\", \"from_agent\": \"refund-officer\", \"to_agent\": \"refund-officer\", \"reason\": \"\\udbd6\\udf8e\\ua702\\udbcd\\ude7a\\u27a9_:\\u6e10\\u19bc\\nP\\u80e2,\", \"context\": null, \"history\": [{\"role\": \"system\", \"content\": {\"h\\u9941\\u0085\\u0943\": [true, null], \"\\ua0f5-^t>\": -8.826191217524555e-12, \"]*\\ue4c3\\uba46B\": -6.115043974059873e-09, \"\": {\"\\u3000\": 0.0001, \"\\udbe9\\udfc8\\uf63b\\u2c08\\f:\": -724}}}], \"history_summary\": \"\\u01c5f\\udbbf\\uddf9[\\ufeff\\r.\\u001e\\udbcc\\udefb_ns=\\ud883\\ude4a\\u000bK\\u00ad\\\\\\u3b2bv\\u540av\\u2009\\ufc80\\u7036\\u001fv\\u001f\\u2af6f\", \"metadata\": {\"\\ud886\\udd1c'\\u8084\\u2028\": {\"1\\u01c5F\\u001c\\r\\u4e2d\": 1.1417078113403911e-09, \"\\ue2c1\\udbc3\\udfd3{\\ud835\\udd18\": []}}, \"timestamp\": \"2138-11-27T22:38:44.427105+05:45\"}, \"status\": \"failed\", \"turn_count\": 4, \"max_turns\": 56, \"metadata\": {}, \"trace_id\": null, \"parent_span_id\": null, \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 806302, \"completion_tokens\": 927586, \"total_tokens\": 28827, \"model_usage\": {\"W\": {\"prompt_tokens\": 420912, \"completion_tokens\": 843190, \"total_tokens\": 747522}, \"\": {\"prompt_tokens\": 360715, \"completion_tokens\": 521201, \"total_tokens\": 114642}}}}"
+      ]
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "Redis commands of RunStateManager.save: setex, then session index, then user index"
+  },
+  {
+    "id": "run-state.save.0002",
+    "area": "run-state",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "state": {
+        "run_id": "run_545dd62c3bb20915",
+        "session_id": null,
+        "user_id": null,
+        "current_agent": "agent \u00fc",
+        "agent_stack": [
+          "refund-officer"
+        ],
+        "entry_agent": "",
+        "messages": [
+          {
+            "role": "user",
+            "content": 6.565010302167563e-09
+          },
+          {
+            "role": "system",
+            "content": 656.1964853223892
+          },
+          {
+            "role": "tool",
+            "content": [
+              "\u2004Qck",
+              685204915612.7802,
+              "\u0149\u03a31\uce20\u001b\ud33b\uab70\u0378&\udbd1\uddfbe_"
+            ]
+          },
+          {
+            "role": "user",
+            "content": 997
+          }
+        ],
+        "pending_tool_calls": [],
+        "handoff_chain": [
+          {
+            "handoff_id": "handoff_af10c8d36ee0",
+            "from_agent": "agent \u00fc",
+            "to_agent": "\u7814\u7a76\u54e1",
+            "reason": "\u0149",
+            "context": null,
+            "history": [
+              {
+                "role": "user",
+                "content": true
+              },
+              {
+                "role": "tool",
+                "content": {
+                  "\udbf9\udf6d\ud851\ude95\r\udb8b\udc4d": [
+                    "y+R\ud860\udfd6Z\u8fed\udbdc\udea8\u333c\u2028\u2008'",
+                    false,
+                    null,
+                    -849.5498147372729
+                  ],
+                  "\ud883\uddeb": 3592946270387759,
+                  "": false
+                }
+              }
+            ],
+            "history_summary": null,
+            "metadata": {},
+            "timestamp": "2049-10-18T00:11:42.298604+00:30"
+          }
+        ],
+        "current_handoff": null,
+        "status": "running",
+        "turn_count": 1,
+        "max_turns": 96,
+        "metadata": {
+          "\u202f\ua07e\ub710\u053f\u2003": 17,
+          "a": false,
+          "c": 0.8994652350274858
+        },
+        "trace_id": "c2d3726d125a137dc382705c998d262e",
+        "parent_span_id": "\u202f\u8903\udb40\udc01\uf4cc 'n",
+        "created_at": "2024-05-06T07:08:09.123456+00:00",
+        "updated_at": "2024-05-06T07:08:10+00:00",
+        "usage": {
+          "prompt_tokens": 303162,
+          "completion_tokens": 170284,
+          "total_tokens": 256518,
+          "model_usage": {}
+        }
+      },
+      "ttl": 86400
+    },
+    "expected": [
+      [
+        "setex",
+        "orchestrator:run_state:run_545dd62c3bb20915",
+        86400,
+        "{\"run_id\": \"run_545dd62c3bb20915\", \"session_id\": null, \"user_id\": null, \"current_agent\": \"agent \\u00fc\", \"agent_stack\": [\"refund-officer\"], \"entry_agent\": \"\", \"messages\": [{\"role\": \"user\", \"content\": 6.565010302167563e-09}, {\"role\": \"system\", \"content\": 656.1964853223892}, {\"role\": \"tool\", \"content\": [\"\\u2004Qck\", 685204915612.7802, \"\\u0149\\u03a31\\uce20\\u001b\\ud33b\\uab70\\u0378&\\udbd1\\uddfbe_\"]}, {\"role\": \"user\", \"content\": 997}], \"pending_tool_calls\": [], \"handoff_chain\": [{\"handoff_id\": \"handoff_af10c8d36ee0\", \"from_agent\": \"agent \\u00fc\", \"to_agent\": \"\\u7814\\u7a76\\u54e1\", \"reason\": \"\\u0149\", \"context\": null, \"history\": [{\"role\": \"user\", \"content\": true}, {\"role\": \"tool\", \"content\": {\"\\udbf9\\udf6d\\ud851\\ude95\\r\\udb8b\\udc4d\": [\"y+R\\ud860\\udfd6Z\\u8fed\\udbdc\\udea8\\u333c\\u2028\\u2008'\", false, null, -849.5498147372729], \"\\ud883\\uddeb\": 3592946270387759, \"\": false}}], \"history_summary\": null, \"metadata\": {}, \"timestamp\": \"2049-10-18T00:11:42.298604+00:30\"}], \"current_handoff\": null, \"status\": \"running\", \"turn_count\": 1, \"max_turns\": 96, \"metadata\": {\"\\u202f\\ua07e\\ub710\\u053f\\u2003\": 17, \"a\": false, \"c\": 0.8994652350274858}, \"trace_id\": \"c2d3726d125a137dc382705c998d262e\", \"parent_span_id\": \"\\u202f\\u8903\\udb40\\udc01\\uf4cc 'n\", \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 303162, \"completion_tokens\": 170284, \"total_tokens\": 256518, \"model_usage\": {}}}"
+      ]
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "Redis commands of RunStateManager.save: setex, then session index, then user index"
+  },
+  {
+    "id": "run-state.save.0003",
+    "area": "run-state",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "state": {
+        "run_id": "run_bf5e181f134a926b",
+        "session_id": "r\uab70\uf768B\u59bc61\u03c2\u2001\ufeff  ",
+        "user_id": "",
+        "current_agent": "refund-officer",
+        "agent_stack": [],
+        "entry_agent": "agent \u00fc",
+        "messages": [
+          {
+            "role": "system",
+            "content": {
+              "\u36cd": [
+                "^&\t>\ud879\udfae\u205f\uc6e8\uc557W",
+                56.5029296875,
+                null,
+                676616.327648658
+              ],
+              "": [
+                null,
+                "\u4c51"
+              ]
+            }
+          },
+          {
+            "role": "system",
+            "content": {
+              "\u007f\u00a0S\u7a83\udbb3\udc60": true
+            }
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "\u001d\t\ud888\ude20\ud835\udd18\u001d": -792.3792790351873
+              },
+              {
+                "\udbc2\udc9d7;\ud801\udc00\u2004\uffff": 8073972169328767,
+                "\u2029\u001f\ubb13|G": 4.77081458598067e-09
+              },
+              "\u7f64\u202f\u2000l\u2028#"
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "\u2001\u2009\udbc5\uddf6\u21aa\u459b\u294c": 5.551182988881455e-06
+              },
+              [
+                -197.0895424625647,
+                721
+              ],
+              [
+                "u\ufb01\uc12a\u2029\udba2\udfff\u00c5 ?\ud804\udcaf",
+                -78291314538790.67
+              ]
+            ]
+          }
+        ],
+        "pending_tool_calls": [
+          {
+            "id": "\u15e6\ud820\udee0\ue5fa\ud846\udcb8\u2029\u2007"
+          }
+        ],
+        "handoff_chain": [],
+        "current_handoff": {
+          "handoff_id": "handoff_211ced3142cb",
+          "from_agent": "\u7814\u7a76\u54e1",
+          "to_agent": "\u7814\u7a76\u54e1",
+          "reason": "\u01c5H\u03c2\u00df\ue31e$\u1e9e\udbff\udfff\u0cab\u2002<",
+          "context": " R\u9c46\u001d",
+          "history": [
+            {
+              "role": "system",
+              "content": 0.00206166916871534
+            },
+            {
+              "role": "system",
+              "content": []
+            },
+            {
+              "role": "system",
+              "content": {}
+            }
+          ],
+          "history_summary": null,
+          "timestamp": "2032-07-22T13:28:13.706994-08:00"
+        },
+        "status": "paused",
+        "turn_count": 11,
+        "max_turns": 25,
+        "metadata": {
+          "": {
+            "\u4e2d": {}
+          }
+        },
+        "trace_id": null,
+        "parent_span_id": null,
+        "created_at": "2024-05-06T07:08:09.123456+00:00",
+        "updated_at": "2024-05-06T07:08:10+00:00",
+        "usage": {
+          "prompt_tokens": 468819,
+          "completion_tokens": 421417,
+          "total_tokens": 405472,
+          "model_usage": {
+            "\u1680": {
+              "prompt_tokens": 39434,
+              "completion_tokens": 836131,
+              "total_tokens": 829591
+            },
+            "r": {
+              "prompt_tokens": 528500,
+              "completion_tokens": 746649,
+              "total_tokens": 758383
+            }
+          }
+        }
+      },
+      "ttl": 86400
+    },
+    "expected": [
+      [
+        "setex",
+        "orchestrator:run_state:run_bf5e181f134a926b",
+        86400,
+        "{\"run_id\": \"run_bf5e181f134a926b\", \"session_id\": \"r\\uab70\\uf768B\\u59bc61\\u03c2\\u2001\\ufeff  \", \"user_id\": \"\", \"current_agent\": \"refund-officer\", \"agent_stack\": [], \"entry_agent\": \"agent \\u00fc\", \"messages\": [{\"role\": \"system\", \"content\": {\"\\u36cd\": [\"^&\\t>\\ud879\\udfae\\u205f\\uc6e8\\uc557W\", 56.5029296875, null, 676616.327648658], \"\": [null, \"\\u4c51\"]}}, {\"role\": \"system\", \"content\": {\"\\u007f\\u00a0S\\u7a83\\udbb3\\udc60\": true}}, {\"role\": \"user\", \"content\": [{\"\\u001d\\t\\ud888\\ude20\\ud835\\udd18\\u001d\": -792.3792790351873}, {\"\\udbc2\\udc9d7;\\ud801\\udc00\\u2004\\uffff\": 8073972169328767, \"\\u2029\\u001f\\ubb13|G\": 4.77081458598067e-09}, \"\\u7f64\\u202f\\u2000l\\u2028#\"]}, {\"role\": \"assistant\", \"content\": [{\"\\u2001\\u2009\\udbc5\\uddf6\\u21aa\\u459b\\u294c\": 5.551182988881455e-06}, [-197.0895424625647, 721], [\"u\\ufb01\\uc12a\\u2029\\udba2\\udfff\\u00c5 ?\\ud804\\udcaf\", -78291314538790.67]]}], \"pending_tool_calls\": [{\"id\": \"\\u15e6\\ud820\\udee0\\ue5fa\\ud846\\udcb8\\u2029\\u2007\"}], \"handoff_chain\": [], \"current_handoff\": {\"handoff_id\": \"handoff_211ced3142cb\", \"from_agent\": \"\\u7814\\u7a76\\u54e1\", \"to_agent\": \"\\u7814\\u7a76\\u54e1\", \"reason\": \"\\u01c5H\\u03c2\\u00df\\ue31e$\\u1e9e\\udbff\\udfff\\u0cab\\u2002<\", \"context\": \" R\\u9c46\\u001d\", \"history\": [{\"role\": \"system\", \"content\": 0.00206166916871534}, {\"role\": \"system\", \"content\": []}, {\"role\": \"system\", \"content\": {}}], \"history_summary\": null, \"timestamp\": \"2032-07-22T13:28:13.706994-08:00\"}, \"status\": \"paused\", \"turn_count\": 11, \"max_turns\": 25, \"metadata\": {\"\": {\"\\u4e2d\": {}}}, \"trace_id\": null, \"parent_span_id\": null, \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 468819, \"completion_tokens\": 421417, \"total_tokens\": 405472, \"model_usage\": {\"\\u1680\": {\"prompt_tokens\": 39434, \"completion_tokens\": 836131, \"total_tokens\": 829591}, \"r\": {\"prompt_tokens\": 528500, \"completion_tokens\": 746649, \"total_tokens\": 758383}}}}"
+      ],
+      [
+        "sadd",
+        "orchestrator:run_state:idx:session:r\uab70\uf768B\u59bc61\u03c2\u2001\ufeff  ",
+        "run_bf5e181f134a926b"
+      ],
+      [
+        "expire",
+        "orchestrator:run_state:idx:session:r\uab70\uf768B\u59bc61\u03c2\u2001\ufeff  ",
+        86400
+      ]
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "Redis commands of RunStateManager.save: setex, then session index, then user index"
+  },
+  {
+    "id": "run-state.save.0004",
+    "area": "run-state",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "state": {
+        "run_id": "run_e33741eebd8a59da",
+        "session_id": "",
+        "user_id": "\u200b\u2002\u44ab\uafc7",
+        "current_agent": "agent \u00fc",
+        "agent_stack": [
+          ""
+        ],
+        "entry_agent": "",
+        "messages": [],
+        "pending_tool_calls": [],
+        "handoff_chain": [
+          {
+            "handoff_id": "handoff_ef9eb391d27b",
+            "from_agent": "agent \u00fc",
+            "to_agent": "\u7814\u7a76\u54e1",
+            "reason": "F*",
+            "context": null,
+            "history": [
+              {
+                "role": "tool",
+                "content": true
+              },
+              {
+                "role": "user",
+                "content": "\u000bal@\u03a3"
+              },
+              {
+                "role": "assistant",
+                "content": {}
+              }
+            ],
+            "history_summary": "\u0149\f\"\ufb01\u0cb2\u001e\ud835\udd18@\u685bIx\ud2b04\u49f0`'6\u00e9\u5b17\u00c5Y(FQ",
+            "metadata": {
+              "D@": {
+                "": [
+                  "\ud06b\u2029\u7ac4\u1680\uaff7i",
+                  "65<\u3ecc\u2394v\ud83d\ude00\u14a6\u1e9e\u5cb6"
+                ],
+                "\u0130\udbce\udfeex\u28e6KT": [
+                  "\u00c5",
+                  "mc\u202f'j;BZ\udbea\udf0e"
+                ],
+                "\udbe6\udc10j\u001f": {},
+                "i\u200b,\u0124}": 118
+              },
+              "": 6.7865588626948106e-06,
+              "\u202f": {
+                "\ubfb7\u81c2\u9c0e": true
+              }
+            },
+            "timestamp": "2167-08-23T07:20:04.100452-05:00"
+          }
+        ],
+        "current_handoff": null,
+        "status": "waiting_for_input",
+        "turn_count": 25,
+        "max_turns": 25,
+        "metadata": {
+          ")": "\ud863\udca1\ue000",
+          "\udbf0\udfb5\ud86e\udcc9(w": [
+            854.1696727870296,
+            "\u000b",
+            [
+              null,
+              4.275432274845972e-12
+            ],
+            null
+          ],
+          "\u8b4e\udba0\udf37\u0649\t ": true
+        },
+        "trace_id": null,
+        "parent_span_id": "\ucfd6\udb8e\udf64M@",
+        "created_at": "2024-05-06T07:08:09.123456+00:00",
+        "updated_at": "2024-05-06T07:08:10+00:00",
+        "usage": {
+          "prompt_tokens": 17479,
+          "completion_tokens": 386306,
+          "total_tokens": 698288,
+          "model_usage": {
+            "N1\udbba\udf38\udb9b\udf9d": {
+              "prompt_tokens": 45676,
+              "completion_tokens": 179953,
+              "total_tokens": 268710
+            }
+          }
+        }
+      },
+      "ttl": 286634
+    },
+    "expected": [
+      [
+        "setex",
+        "orchestrator:run_state:run_e33741eebd8a59da",
+        286634,
+        "{\"run_id\": \"run_e33741eebd8a59da\", \"session_id\": \"\", \"user_id\": \"\\u200b\\u2002\\u44ab\\uafc7\", \"current_agent\": \"agent \\u00fc\", \"agent_stack\": [\"\"], \"entry_agent\": \"\", \"messages\": [], \"pending_tool_calls\": [], \"handoff_chain\": [{\"handoff_id\": \"handoff_ef9eb391d27b\", \"from_agent\": \"agent \\u00fc\", \"to_agent\": \"\\u7814\\u7a76\\u54e1\", \"reason\": \"F*\", \"context\": null, \"history\": [{\"role\": \"tool\", \"content\": true}, {\"role\": \"user\", \"content\": \"\\u000bal@\\u03a3\"}, {\"role\": \"assistant\", \"content\": {}}], \"history_summary\": \"\\u0149\\f\\\"\\ufb01\\u0cb2\\u001e\\ud835\\udd18@\\u685bIx\\ud2b04\\u49f0`'6\\u00e9\\u5b17\\u00c5Y(FQ\", \"metadata\": {\"D@\": {\"\": [\"\\ud06b\\u2029\\u7ac4\\u1680\\uaff7i\", \"65<\\u3ecc\\u2394v\\ud83d\\ude00\\u14a6\\u1e9e\\u5cb6\"], \"\\u0130\\udbce\\udfeex\\u28e6KT\": [\"\\u00c5\", \"mc\\u202f'j;BZ\\udbea\\udf0e\"], \"\\udbe6\\udc10j\\u001f\": {}, \"i\\u200b,\\u0124}\": 118}, \"\": 6.7865588626948106e-06, \"\\u202f\": {\"\\ubfb7\\u81c2\\u9c0e\": true}}, \"timestamp\": \"2167-08-23T07:20:04.100452-05:00\"}], \"current_handoff\": null, \"status\": \"waiting_for_input\", \"turn_count\": 25, \"max_turns\": 25, \"metadata\": {\")\": \"\\ud863\\udca1\\ue000\", \"\\udbf0\\udfb5\\ud86e\\udcc9(w\": [854.1696727870296, \"\\u000b\", [null, 4.275432274845972e-12], null], \"\\u8b4e\\udba0\\udf37\\u0649\\t \": true}, \"trace_id\": null, \"parent_span_id\": \"\\ucfd6\\udb8e\\udf64M@\", \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 17479, \"completion_tokens\": 386306, \"total_tokens\": 698288, \"model_usage\": {\"N1\\udbba\\udf38\\udb9b\\udf9d\": {\"prompt_tokens\": 45676, \"completion_tokens\": 179953, \"total_tokens\": 268710}}}}"
+      ],
+      [
+        "sadd",
+        "orchestrator:run_state:idx:user:\u200b\u2002\u44ab\uafc7",
+        "run_e33741eebd8a59da"
+      ],
+      [
+        "expire",
+        "orchestrator:run_state:idx:user:\u200b\u2002\u44ab\uafc7",
+        286634
+      ]
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "Redis commands of RunStateManager.save: setex, then session index, then user index"
+  },
+  {
+    "id": "run-state.save.0005",
+    "area": "run-state",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "state": {
+        "run_id": "run_2309ddd6e4221a6d",
+        "session_id": "",
+        "user_id": "|\ua107\u001fK\u200a\uc9b9",
+        "current_agent": "agent \u00fc",
+        "agent_stack": [],
+        "entry_agent": "agent \u00fc",
+        "messages": [
+          {
+            "role": "user",
+            "content": {}
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "N\u03c2": 0.05261621570980962
+              },
+              {}
+            ]
+          },
+          {
+            "role": "user",
+            "content": {
+              "\u001c": "\uc3ed~\udbfb\udec9#\uef1f\u200a\udbc9\udfc0",
+              "\u102fS'\ue000": 3.3079696981405773
+            }
+          },
+          {
+            "role": "assistant",
+            "content": []
+          }
+        ],
+        "pending_tool_calls": [
+          {
+            "id": "\ufb01}h\u00a0\ue83d"
+          },
+          {
+            "id": "\ufb01}h\u00a0\ue83d"
+          }
+        ],
+        "handoff_chain": [],
+        "current_handoff": null,
+        "status": "handoff_pending",
+        "turn_count": 19,
+        "max_turns": 25,
+        "metadata": {},
+        "trace_id": "a03b7e7c49efac11acfb57b2f1c3e49e",
+        "parent_span_id": "\u0085'\ue7d6M\uea1eg\u007f\ud81a\ude45",
+        "created_at": "2024-05-06T07:08:09.123456+00:00",
+        "updated_at": "2024-05-06T07:08:10+00:00",
+        "usage": {
+          "prompt_tokens": 204465,
+          "completion_tokens": 557681,
+          "total_tokens": 307810,
+          "model_usage": {
+            "\u000b\u25db\udbac\uddb2\u0149\ufcae\udbff\udfd6": {
+              "prompt_tokens": 920657,
+              "completion_tokens": 695219,
+              "total_tokens": 560636
+            }
+          }
+        }
+      },
+      "ttl": 252059
+    },
+    "expected": [
+      [
+        "setex",
+        "orchestrator:run_state:run_2309ddd6e4221a6d",
+        252059,
+        "{\"run_id\": \"run_2309ddd6e4221a6d\", \"session_id\": \"\", \"user_id\": \"|\\ua107\\u001fK\\u200a\\uc9b9\", \"current_agent\": \"agent \\u00fc\", \"agent_stack\": [], \"entry_agent\": \"agent \\u00fc\", \"messages\": [{\"role\": \"user\", \"content\": {}}, {\"role\": \"user\", \"content\": [{\"N\\u03c2\": 0.05261621570980962}, {}]}, {\"role\": \"user\", \"content\": {\"\\u001c\": \"\\uc3ed~\\udbfb\\udec9#\\uef1f\\u200a\\udbc9\\udfc0\", \"\\u102fS'\\ue000\": 3.3079696981405773}}, {\"role\": \"assistant\", \"content\": []}], \"pending_tool_calls\": [{\"id\": \"\\ufb01}h\\u00a0\\ue83d\"}, {\"id\": \"\\ufb01}h\\u00a0\\ue83d\"}], \"handoff_chain\": [], \"current_handoff\": null, \"status\": \"handoff_pending\", \"turn_count\": 19, \"max_turns\": 25, \"metadata\": {}, \"trace_id\": \"a03b7e7c49efac11acfb57b2f1c3e49e\", \"parent_span_id\": \"\\u0085'\\ue7d6M\\uea1eg\\u007f\\ud81a\\ude45\", \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 204465, \"completion_tokens\": 557681, \"total_tokens\": 307810, \"model_usage\": {\"\\u000b\\u25db\\udbac\\uddb2\\u0149\\ufcae\\udbff\\udfd6\": {\"prompt_tokens\": 920657, \"completion_tokens\": 695219, \"total_tokens\": 560636}}}}"
+      ],
+      [
+        "sadd",
+        "orchestrator:run_state:idx:user:|\ua107\u001fK\u200a\uc9b9",
+        "run_2309ddd6e4221a6d"
+      ],
+      [
+        "expire",
+        "orchestrator:run_state:idx:user:|\ua107\u001fK\u200a\uc9b9",
+        252059
+      ]
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "Redis commands of RunStateManager.save: setex, then session index, then user index"
+  },
+  {
+    "id": "run-state.save.0006",
+    "area": "run-state",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "state": {
+        "run_id": "run_f1a000e02d5182b5",
+        "session_id": "",
+        "user_id": null,
+        "current_agent": "triage",
+        "agent_stack": [
+          "agent \u00fc"
+        ],
+        "entry_agent": "agent \u00fc",
+        "messages": [],
+        "pending_tool_calls": [
+          {
+            "id": "h\u0000\ud84f\udd5a\u000b\\\u00df"
+          }
+        ],
+        "handoff_chain": [
+          {
+            "handoff_id": "handoff_a62233e06a30",
+            "from_agent": "refund-officer",
+            "to_agent": "agent \u00fc",
+            "reason": "A\u2008\u47ccrA\u4742",
+            "context": "x\ue000Q\ud801\udf00I\u2029R\u1680\u8aeb\u00df\u9044",
+            "history": [
+              {
+                "role": "system",
+                "content": []
+              }
+            ],
+            "history_summary": "\u2028\u4751\u0000c\u0d5c6\u5093t\u2008\ub31cbe",
+            "metadata": {
+              "\ud835\udd18": [
+                false
+              ],
+              "\u001b1\u94fa\u0a82\u2008": "\ud83c\udced\u2000\u7123\u6ffb\r-\n$"
+            },
+            "timestamp": "2016-03-25T12:45:44Z"
+          }
+        ],
+        "current_handoff": null,
+        "status": "pending",
+        "turn_count": 16,
+        "max_turns": 25,
+        "metadata": {
+          "\fT": {
+            "\u202f\ua28c\\\u0085": {}
+          },
+          "\u007f\u3481": "\u0007"
+        },
+        "trace_id": "5039f003a25e194418452a973e5c4eb0",
+        "parent_span_id": null,
+        "created_at": "2024-05-06T07:08:09.123456+00:00",
+        "updated_at": "2024-05-06T07:08:10+00:00",
+        "usage": {
+          "prompt_tokens": 808489,
+          "completion_tokens": 102384,
+          "total_tokens": 579350,
+          "model_usage": {
+            "u\ud83d\ude00E": {
+              "prompt_tokens": 357945,
+              "completion_tokens": 433696,
+              "total_tokens": 908604
+            },
+            "": {
+              "prompt_tokens": 880651,
+              "completion_tokens": 962299,
+              "total_tokens": 390519
+            }
+          }
+        }
+      },
+      "ttl": 86400
+    },
+    "expected": [
+      [
+        "setex",
+        "orchestrator:run_state:run_f1a000e02d5182b5",
+        86400,
+        "{\"run_id\": \"run_f1a000e02d5182b5\", \"session_id\": \"\", \"user_id\": null, \"current_agent\": \"triage\", \"agent_stack\": [\"agent \\u00fc\"], \"entry_agent\": \"agent \\u00fc\", \"messages\": [], \"pending_tool_calls\": [{\"id\": \"h\\u0000\\ud84f\\udd5a\\u000b\\\\\\u00df\"}], \"handoff_chain\": [{\"handoff_id\": \"handoff_a62233e06a30\", \"from_agent\": \"refund-officer\", \"to_agent\": \"agent \\u00fc\", \"reason\": \"A\\u2008\\u47ccrA\\u4742\", \"context\": \"x\\ue000Q\\ud801\\udf00I\\u2029R\\u1680\\u8aeb\\u00df\\u9044\", \"history\": [{\"role\": \"system\", \"content\": []}], \"history_summary\": \"\\u2028\\u4751\\u0000c\\u0d5c6\\u5093t\\u2008\\ub31cbe\", \"metadata\": {\"\\ud835\\udd18\": [false], \"\\u001b1\\u94fa\\u0a82\\u2008\": \"\\ud83c\\udced\\u2000\\u7123\\u6ffb\\r-\\n$\"}, \"timestamp\": \"2016-03-25T12:45:44Z\"}], \"current_handoff\": null, \"status\": \"pending\", \"turn_count\": 16, \"max_turns\": 25, \"metadata\": {\"\\fT\": {\"\\u202f\\ua28c\\\\\\u0085\": {}}, \"\\u007f\\u3481\": \"\\u0007\"}, \"trace_id\": \"5039f003a25e194418452a973e5c4eb0\", \"parent_span_id\": null, \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 808489, \"completion_tokens\": 102384, \"total_tokens\": 579350, \"model_usage\": {\"u\\ud83d\\ude00E\": {\"prompt_tokens\": 357945, \"completion_tokens\": 433696, \"total_tokens\": 908604}, \"\": {\"prompt_tokens\": 880651, \"completion_tokens\": 962299, \"total_tokens\": 390519}}}}"
+      ]
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "Redis commands of RunStateManager.save: setex, then session index, then user index"
+  },
+  {
+    "id": "run-state.save.0007",
+    "area": "run-state",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "state": {
+        "run_id": "run_3e9c7d422945da65",
+        "session_id": null,
+        "user_id": "",
+        "current_agent": "\u7814\u7a76\u54e1",
+        "agent_stack": [],
+        "entry_agent": "\u7814\u7a76\u54e1",
+        "messages": [
+          {
+            "role": "tool",
+            "content": [
+              2.876500852410764e-07,
+              "\u88c1\ud860\udfc9\udba2\udee23",
+              []
+            ]
+          },
+          {
+            "role": "user",
+            "content": 0.5
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "\ufb01": 0.1,
+                "~\u01c5\ue8daa\uf1fe\u2006": -741
+              },
+              0.00025622235078273236,
+              723.5832190538506,
+              [
+                "\udb93\udc656\ud835\udd18\u01c5\udbe0\udf92\udbe0\ude9e",
+                "\uf49b",
+                -936
+              ]
+            ]
+          },
+          {
+            "role": "system",
+            "content": "U0\u6629\u2775\u200b"
+          }
+        ],
+        "pending_tool_calls": [
+          {
+            "id": "\uab70q"
+          },
+          {
+            "id": "\uab70q"
+          }
+        ],
+        "handoff_chain": [
+          {
+            "handoff_id": "handoff_85502e174aad",
+            "from_agent": "agent \u00fc",
+            "to_agent": "agent \u00fc",
+            "reason": "\u350f\uab3cp\u9b0f\u2002\u3fab",
+            "history": [
+              {
+                "role": "tool",
+                "content": 22.35804340501778
+              },
+              {
+                "role": "tool",
+                "content": {}
+              },
+              {
+                "role": "user",
+                "content": null
+              }
+            ],
+            "history_summary": null,
+            "metadata": {
+              "": "\u76e3Wh\r\u2003",
+              "p": true
+            },
+            "timestamp": "2138-02-22T01:35:24.511675+00:00"
+          }
+        ],
+        "current_handoff": null,
+        "status": "failed",
+        "turn_count": 5,
+        "max_turns": 25,
+        "metadata": {
+          "\u49cfy\u1e9e": [
+            [
+              335.0597858684555,
+              0.1
+            ],
+            [
+              -2980.3203125,
+              90.41490826428662,
+              "\u200a%\u00ad\ud859\ude51\u001b\"#\u05b94",
+              -530
+            ]
+          ],
+          "\u200b\u205f\\\ufea9\u001c\u03c2": "\u001cJ\uf663\u1525p\u7b1c\ud86c\uddde\ud852\udd64",
+          "\udbe2\uddadN\u2007": "?\u25caH'"
+        },
+        "trace_id": "a082377d03e5e419c846974cfd0443f6",
+        "parent_span_id": "\ud651y?",
+        "created_at": "2024-05-06T07:08:09.123456+00:00",
+        "updated_at": "2024-05-06T07:08:10+00:00",
+        "usage": {
+          "prompt_tokens": 704379,
+          "completion_tokens": 417787,
+          "total_tokens": 653119,
+          "model_usage": {
+            "": {
+              "prompt_tokens": 215782,
+              "completion_tokens": 315684,
+              "total_tokens": 586815
+            }
+          }
+        }
+      },
+      "ttl": 86400
+    },
+    "expected": [
+      [
+        "setex",
+        "orchestrator:run_state:run_3e9c7d422945da65",
+        86400,
+        "{\"run_id\": \"run_3e9c7d422945da65\", \"session_id\": null, \"user_id\": \"\", \"current_agent\": \"\\u7814\\u7a76\\u54e1\", \"agent_stack\": [], \"entry_agent\": \"\\u7814\\u7a76\\u54e1\", \"messages\": [{\"role\": \"tool\", \"content\": [2.876500852410764e-07, \"\\u88c1\\ud860\\udfc9\\udba2\\udee23\", []]}, {\"role\": \"user\", \"content\": 0.5}, {\"role\": \"user\", \"content\": [{\"\\ufb01\": 0.1, \"~\\u01c5\\ue8daa\\uf1fe\\u2006\": -741}, 0.00025622235078273236, 723.5832190538506, [\"\\udb93\\udc656\\ud835\\udd18\\u01c5\\udbe0\\udf92\\udbe0\\ude9e\", \"\\uf49b\", -936]]}, {\"role\": \"system\", \"content\": \"U0\\u6629\\u2775\\u200b\"}], \"pending_tool_calls\": [{\"id\": \"\\uab70q\"}, {\"id\": \"\\uab70q\"}], \"handoff_chain\": [{\"handoff_id\": \"handoff_85502e174aad\", \"from_agent\": \"agent \\u00fc\", \"to_agent\": \"agent \\u00fc\", \"reason\": \"\\u350f\\uab3cp\\u9b0f\\u2002\\u3fab\", \"history\": [{\"role\": \"tool\", \"content\": 22.35804340501778}, {\"role\": \"tool\", \"content\": {}}, {\"role\": \"user\", \"content\": null}], \"history_summary\": null, \"metadata\": {\"\": \"\\u76e3Wh\\r\\u2003\", \"p\": true}, \"timestamp\": \"2138-02-22T01:35:24.511675+00:00\"}], \"current_handoff\": null, \"status\": \"failed\", \"turn_count\": 5, \"max_turns\": 25, \"metadata\": {\"\\u49cfy\\u1e9e\": [[335.0597858684555, 0.1], [-2980.3203125, 90.41490826428662, \"\\u200a%\\u00ad\\ud859\\ude51\\u001b\\\"#\\u05b94\", -530]], \"\\u200b\\u205f\\\\\\ufea9\\u001c\\u03c2\": \"\\u001cJ\\uf663\\u1525p\\u7b1c\\ud86c\\uddde\\ud852\\udd64\", \"\\udbe2\\uddadN\\u2007\": \"?\\u25caH'\"}, \"trace_id\": \"a082377d03e5e419c846974cfd0443f6\", \"parent_span_id\": \"\\ud651y?\", \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 704379, \"completion_tokens\": 417787, \"total_tokens\": 653119, \"model_usage\": {\"\": {\"prompt_tokens\": 215782, \"completion_tokens\": 315684, \"total_tokens\": 586815}}}}"
+      ]
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "Redis commands of RunStateManager.save: setex, then session index, then user index"
+  },
+  {
+    "id": "run-state.save.0008",
+    "area": "run-state",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "state": {
+        "run_id": "run_88ae63be0e247724",
+        "session_id": null,
+        "user_id": null,
+        "current_agent": "refund-officer",
+        "agent_stack": [],
+        "entry_agent": "triage",
+        "messages": [],
+        "pending_tool_calls": [],
+        "handoff_chain": [],
+        "current_handoff": null,
+        "status": "waiting_for_input",
+        "turn_count": 5,
+        "max_turns": 25,
+        "metadata": {},
+        "trace_id": null,
+        "parent_span_id": null,
+        "created_at": "2024-05-06T07:08:09.123456+00:00",
+        "updated_at": "2024-05-06T07:08:10+00:00",
+        "usage": {
+          "prompt_tokens": 329140,
+          "completion_tokens": 190254,
+          "total_tokens": 394719,
+          "model_usage": {
+            "/\u563b\uf572": {
+              "prompt_tokens": 639697,
+              "completion_tokens": 903363,
+              "total_tokens": 776837
+            },
+            "A": {
+              "prompt_tokens": 59502,
+              "completion_tokens": 639880,
+              "total_tokens": 990668
+            }
+          }
+        }
+      },
+      "ttl": 86400
+    },
+    "expected": [
+      [
+        "setex",
+        "orchestrator:run_state:run_88ae63be0e247724",
+        86400,
+        "{\"run_id\": \"run_88ae63be0e247724\", \"session_id\": null, \"user_id\": null, \"current_agent\": \"refund-officer\", \"agent_stack\": [], \"entry_agent\": \"triage\", \"messages\": [], \"pending_tool_calls\": [], \"handoff_chain\": [], \"current_handoff\": null, \"status\": \"waiting_for_input\", \"turn_count\": 5, \"max_turns\": 25, \"metadata\": {}, \"trace_id\": null, \"parent_span_id\": null, \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 329140, \"completion_tokens\": 190254, \"total_tokens\": 394719, \"model_usage\": {\"/\\u563b\\uf572\": {\"prompt_tokens\": 639697, \"completion_tokens\": 903363, \"total_tokens\": 776837}, \"A\": {\"prompt_tokens\": 59502, \"completion_tokens\": 639880, \"total_tokens\": 990668}}}}"
+      ]
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "Redis commands of RunStateManager.save: setex, then session index, then user index"
+  },
+  {
+    "id": "run-state.save.0009",
+    "area": "run-state",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "state": {
+        "run_id": "run_bda257992c4c2a0c",
+        "session_id": null,
+        "user_id": "",
+        "current_agent": "agent \u00fc",
+        "agent_stack": [
+          "triage",
+          "\u7814\u7a76\u54e1",
+          "refund-officer"
+        ],
+        "entry_agent": "refund-officer",
+        "messages": [
+          {
+            "role": "tool",
+            "content": false
+          },
+          {
+            "role": "assistant",
+            "content": 180
+          }
+        ],
+        "pending_tool_calls": [
+          {
+            "id": "Z\u03a3\u2008"
+          }
+        ],
+        "handoff_chain": [
+          {
+            "handoff_id": "handoff_222e8d22935b",
+            "from_agent": "\u7814\u7a76\u54e1",
+            "to_agent": "triage",
+            "reason": "\ucb1d\udba2\ude94\ud847\udd98\u01c5q\u000bUA\u00ad\u6f13\udbd6\ude80M8)\ud83d\ude00\u4e78@\u205f",
+            "context": null,
+            "history": [
+              {
+                "role": "system",
+                "content": "\u1680W\ue000\u0007\u4e2d,\u8c97\u3ce3O"
+              },
+              {
+                "role": "system",
+                "content": 0.1
+              },
+              {
+                "role": "assistant",
+                "content": -765
+              },
+              {
+                "role": "assistant",
+                "content": {
+                  "\u00a0>\u0149\udbf9\ude1a\f": {
+                    "\u09f3\ud882\udc1e": "\ud578Dz\u000b",
+                    "\u5039\ueb9c%": "\u13a0\u950a\ud360\f",
+                    "\ub1f7\"<\u875d\u67b4": -899,
+                    "o\ub49e\u0618": "_X\n\u001f"
+                  },
+                  "\udbb7\ude2a\uba01'": [
+                    false,
+                    "",
+                    -817,
+                    "\udbd1\udd73\ud880\udfd7\u00c5\u684f\u2008 72\ud875\udf1a"
+                  ],
+                  "\ub38f\udb8d\udfdb": [
+                    -895,
+                    775
+                  ],
+                  "\ud86e\udedc\udb98\ude51,\u0130U": {
+                    "": 9.619491323931356e-12,
+                    "\uefbb3": 0.1
+                  }
+                }
+              }
+            ],
+            "history_summary": null,
+            "metadata": {},
+            "timestamp": "2208-10-05T07:45:52+00:00"
+          }
+        ],
+        "current_handoff": null,
+        "status": "failed",
+        "turn_count": 16,
+        "max_turns": 25,
+        "metadata": {
+          "\u0378\u72c3Q": -6774015455412.778
+        },
+        "trace_id": "7731b1c91c89929c6d5ea595686ba403",
+        "parent_span_id": null,
+        "created_at": "2024-05-06T07:08:09.123456+00:00",
+        "updated_at": "2024-05-06T07:08:10+00:00",
+        "usage": {
+          "prompt_tokens": 843300,
+          "completion_tokens": 218905,
+          "total_tokens": 962059,
+          "model_usage": {
+            "l": {
+              "prompt_tokens": 685718,
+              "completion_tokens": 586365,
+              "total_tokens": 245819
+            }
+          }
+        }
+      },
+      "ttl": 86400
+    },
+    "expected": [
+      [
+        "setex",
+        "orchestrator:run_state:run_bda257992c4c2a0c",
+        86400,
+        "{\"run_id\": \"run_bda257992c4c2a0c\", \"session_id\": null, \"user_id\": \"\", \"current_agent\": \"agent \\u00fc\", \"agent_stack\": [\"triage\", \"\\u7814\\u7a76\\u54e1\", \"refund-officer\"], \"entry_agent\": \"refund-officer\", \"messages\": [{\"role\": \"tool\", \"content\": false}, {\"role\": \"assistant\", \"content\": 180}], \"pending_tool_calls\": [{\"id\": \"Z\\u03a3\\u2008\"}], \"handoff_chain\": [{\"handoff_id\": \"handoff_222e8d22935b\", \"from_agent\": \"\\u7814\\u7a76\\u54e1\", \"to_agent\": \"triage\", \"reason\": \"\\ucb1d\\udba2\\ude94\\ud847\\udd98\\u01c5q\\u000bUA\\u00ad\\u6f13\\udbd6\\ude80M8)\\ud83d\\ude00\\u4e78@\\u205f\", \"context\": null, \"history\": [{\"role\": \"system\", \"content\": \"\\u1680W\\ue000\\u0007\\u4e2d,\\u8c97\\u3ce3O\"}, {\"role\": \"system\", \"content\": 0.1}, {\"role\": \"assistant\", \"content\": -765}, {\"role\": \"assistant\", \"content\": {\"\\u00a0>\\u0149\\udbf9\\ude1a\\f\": {\"\\u09f3\\ud882\\udc1e\": \"\\ud578Dz\\u000b\", \"\\u5039\\ueb9c%\": \"\\u13a0\\u950a\\ud360\\f\", \"\\ub1f7\\\"<\\u875d\\u67b4\": -899, \"o\\ub49e\\u0618\": \"_X\\n\\u001f\"}, \"\\udbb7\\ude2a\\uba01'\": [false, \"\", -817, \"\\udbd1\\udd73\\ud880\\udfd7\\u00c5\\u684f\\u2008 72\\ud875\\udf1a\"], \"\\ub38f\\udb8d\\udfdb\": [-895, 775], \"\\ud86e\\udedc\\udb98\\ude51,\\u0130U\": {\"\": 9.619491323931356e-12, \"\\uefbb3\": 0.1}}}], \"history_summary\": null, \"metadata\": {}, \"timestamp\": \"2208-10-05T07:45:52+00:00\"}], \"current_handoff\": null, \"status\": \"failed\", \"turn_count\": 16, \"max_turns\": 25, \"metadata\": {\"\\u0378\\u72c3Q\": -6774015455412.778}, \"trace_id\": \"7731b1c91c89929c6d5ea595686ba403\", \"parent_span_id\": null, \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 843300, \"completion_tokens\": 218905, \"total_tokens\": 962059, \"model_usage\": {\"l\": {\"prompt_tokens\": 685718, \"completion_tokens\": 586365, \"total_tokens\": 245819}}}}"
+      ]
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "Redis commands of RunStateManager.save: setex, then session index, then user index"
+  },
+  {
+    "id": "run-state.save.0010",
+    "area": "run-state",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "state": {
+        "run_id": "run_26eec8bfb5b6cd3c",
+        "session_id": "\u000b\u00a0\u3000",
+        "user_id": "",
+        "current_agent": "\u7814\u7a76\u54e1",
+        "agent_stack": [
+          "refund-officer",
+          ""
+        ],
+        "entry_agent": "refund-officer",
+        "messages": [
+          {
+            "role": "tool",
+            "content": "ggO\udbad\udcaa\t\u2001\u39e1\ud713\ud844\ude73f"
+          },
+          {
+            "role": "system",
+            "content": [
+              "@\u2637Y\u00ad"
+            ]
+          }
+        ],
+        "pending_tool_calls": [],
+        "handoff_chain": [],
+        "current_handoff": null,
+        "status": "pending",
+        "turn_count": 3,
+        "max_turns": 25,
+        "metadata": {
+          "\u206dBQ\ud50b\u1680\u9690": -328.321804914419,
+          "6\u2005\udbe3\ude17/\udbba\udcab": false,
+          "\u00e9\u001b'": "Y"
+        },
+        "trace_id": null,
+        "parent_span_id": ",.",
+        "created_at": "2024-05-06T07:08:09.123456+00:00",
+        "updated_at": "2024-05-06T07:08:10+00:00",
+        "usage": {
+          "prompt_tokens": 729531,
+          "completion_tokens": 28124,
+          "total_tokens": 69144,
+          "model_usage": {
+            "QE2": {
+              "prompt_tokens": 534775,
+              "completion_tokens": 778068,
+              "total_tokens": 193825
+            },
+            "\u13a0\u9f9b\udbff\ude9ax&": {
+              "prompt_tokens": 755663,
+              "completion_tokens": 648538,
+              "total_tokens": 619120
+            }
+          }
+        }
+      },
+      "ttl": 86400
+    },
+    "expected": [
+      [
+        "setex",
+        "orchestrator:run_state:run_26eec8bfb5b6cd3c",
+        86400,
+        "{\"run_id\": \"run_26eec8bfb5b6cd3c\", \"session_id\": \"\\u000b\\u00a0\\u3000\", \"user_id\": \"\", \"current_agent\": \"\\u7814\\u7a76\\u54e1\", \"agent_stack\": [\"refund-officer\", \"\"], \"entry_agent\": \"refund-officer\", \"messages\": [{\"role\": \"tool\", \"content\": \"ggO\\udbad\\udcaa\\t\\u2001\\u39e1\\ud713\\ud844\\ude73f\"}, {\"role\": \"system\", \"content\": [\"@\\u2637Y\\u00ad\"]}], \"pending_tool_calls\": [], \"handoff_chain\": [], \"current_handoff\": null, \"status\": \"pending\", \"turn_count\": 3, \"max_turns\": 25, \"metadata\": {\"\\u206dBQ\\ud50b\\u1680\\u9690\": -328.321804914419, \"6\\u2005\\udbe3\\ude17/\\udbba\\udcab\": false, \"\\u00e9\\u001b'\": \"Y\"}, \"trace_id\": null, \"parent_span_id\": \",.\", \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 729531, \"completion_tokens\": 28124, \"total_tokens\": 69144, \"model_usage\": {\"QE2\": {\"prompt_tokens\": 534775, \"completion_tokens\": 778068, \"total_tokens\": 193825}, \"\\u13a0\\u9f9b\\udbff\\ude9ax&\": {\"prompt_tokens\": 755663, \"completion_tokens\": 648538, \"total_tokens\": 619120}}}}"
+      ],
+      [
+        "sadd",
+        "orchestrator:run_state:idx:session:\u000b\u00a0\u3000",
+        "run_26eec8bfb5b6cd3c"
+      ],
+      [
+        "expire",
+        "orchestrator:run_state:idx:session:\u000b\u00a0\u3000",
+        86400
+      ]
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "Redis commands of RunStateManager.save: setex, then session index, then user index"
+  },
+  {
+    "id": "run-state.save.0011",
+    "area": "run-state",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "state": {
+        "run_id": "run_a80e12d4dd57f259",
+        "session_id": null,
+        "user_id": "k",
+        "current_agent": "",
+        "agent_stack": [
+          "refund-officer",
+          "agent \u00fc"
+        ],
+        "entry_agent": "\u7814\u7a76\u54e1",
+        "messages": [
+          {
+            "role": "system",
+            "content": 7861.6917939090845
+          },
+          {
+            "role": "user",
+            "content": [
+              "T\ud799\u4245A:",
+              [
+                true,
+                8.087527333815356e-06,
+                "\u001c\u599d\udb8c\udf57\ud85d\udd96_\u2056\ubee3",
+                -58321.625
+              ]
+            ]
+          },
+          {
+            "role": "system",
+            "content": {
+              "3\udb9c\udfb9\ub432\u26adX\ud850\udde5": {
+                ")\u5e98": null,
+                "J\u000b\u2001\udb9f\udf2d": "\u2003\u0149\ua530\u4aed\u6745\u000b\uf4c1\u15ff",
+                "": "\u5767\u9565\u000b\udb40\uddd9uA\ud83d\ude00K",
+                "O\udbc1\udf24\udbda\udc22\u0672\ud846\uddb5\ud840\ude6c": ""
+              }
+            }
+          },
+          {
+            "role": "assistant",
+            "content": 964
+          }
+        ],
+        "pending_tool_calls": [
+          {
+            "id": "n\u2bc2h\ud835\udd18\udbec\ude44\u4ae3"
+          }
+        ],
+        "handoff_chain": [],
+        "current_handoff": null,
+        "status": "failed",
+        "turn_count": 0,
+        "max_turns": 25,
+        "metadata": {
+          "\u21bb\u001d\u607d~\u00ad": {
+            "\udbf5\ude40": {
+              "": 778,
+              "\ua848q\u205f\u00e9C": false,
+              "\u0000": 5.2952712206977725e-12
+            },
+            "\u2002\u6f63*": "\uacb3\u0130 \u0007,\u0418\u000b@`\u9332\u2000",
+            "\u514dB.wf\u205f": {
+              "": -344
+            }
+          }
+        },
+        "trace_id": "441adf18fee0093aa0236a9880193acd",
+        "parent_span_id": "7",
+        "created_at": "2024-05-06T07:08:09.123456+00:00",
+        "updated_at": "2024-05-06T07:08:10+00:00",
+        "usage": {
+          "prompt_tokens": 177589,
+          "completion_tokens": 741308,
+          "total_tokens": 122578,
+          "model_usage": {
+            "\u202f": {
+              "prompt_tokens": 924080,
+              "completion_tokens": 277620,
+              "total_tokens": 632552
+            }
+          }
+        }
+      },
+      "ttl": 86400
+    },
+    "expected": [
+      [
+        "setex",
+        "orchestrator:run_state:run_a80e12d4dd57f259",
+        86400,
+        "{\"run_id\": \"run_a80e12d4dd57f259\", \"session_id\": null, \"user_id\": \"k\", \"current_agent\": \"\", \"agent_stack\": [\"refund-officer\", \"agent \\u00fc\"], \"entry_agent\": \"\\u7814\\u7a76\\u54e1\", \"messages\": [{\"role\": \"system\", \"content\": 7861.6917939090845}, {\"role\": \"user\", \"content\": [\"T\\ud799\\u4245A:\", [true, 8.087527333815356e-06, \"\\u001c\\u599d\\udb8c\\udf57\\ud85d\\udd96_\\u2056\\ubee3\", -58321.625]]}, {\"role\": \"system\", \"content\": {\"3\\udb9c\\udfb9\\ub432\\u26adX\\ud850\\udde5\": {\")\\u5e98\": null, \"J\\u000b\\u2001\\udb9f\\udf2d\": \"\\u2003\\u0149\\ua530\\u4aed\\u6745\\u000b\\uf4c1\\u15ff\", \"\": \"\\u5767\\u9565\\u000b\\udb40\\uddd9uA\\ud83d\\ude00K\", \"O\\udbc1\\udf24\\udbda\\udc22\\u0672\\ud846\\uddb5\\ud840\\ude6c\": \"\"}}}, {\"role\": \"assistant\", \"content\": 964}], \"pending_tool_calls\": [{\"id\": \"n\\u2bc2h\\ud835\\udd18\\udbec\\ude44\\u4ae3\"}], \"handoff_chain\": [], \"current_handoff\": null, \"status\": \"failed\", \"turn_count\": 0, \"max_turns\": 25, \"metadata\": {\"\\u21bb\\u001d\\u607d~\\u00ad\": {\"\\udbf5\\ude40\": {\"\": 778, \"\\ua848q\\u205f\\u00e9C\": false, \"\\u0000\": 5.2952712206977725e-12}, \"\\u2002\\u6f63*\": \"\\uacb3\\u0130 \\u0007,\\u0418\\u000b@`\\u9332\\u2000\", \"\\u514dB.wf\\u205f\": {\"\": -344}}}, \"trace_id\": \"441adf18fee0093aa0236a9880193acd\", \"parent_span_id\": \"7\", \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 177589, \"completion_tokens\": 741308, \"total_tokens\": 122578, \"model_usage\": {\"\\u202f\": {\"prompt_tokens\": 924080, \"completion_tokens\": 277620, \"total_tokens\": 632552}}}}"
+      ],
+      [
+        "sadd",
+        "orchestrator:run_state:idx:user:k",
+        "run_a80e12d4dd57f259"
+      ],
+      [
+        "expire",
+        "orchestrator:run_state:idx:user:k",
+        86400
+      ]
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "Redis commands of RunStateManager.save: setex, then session index, then user index"
+  },
+  {
+    "id": "run-state.save.0012",
+    "area": "run-state",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "state": {
+        "run_id": "run_1f72d848d051296f",
+        "session_id": "as\udbe9\uded9\udbd3\udfa9\nR\ud476\udb40\udc01I\u13c9c\u7728",
+        "user_id": "",
+        "current_agent": "refund-officer",
+        "agent_stack": [],
+        "entry_agent": "",
+        "messages": [
+          {
+            "role": "system",
+            "content": {
+              "t": {
+                "L\ud835\udd18": "\u1680 \r\u1680BP\ub2bf\u001f\ud835\udd18#\uf6af",
+                "9\u21ce<\u2028\u1e9ew": -2364662923036919,
+                "": -6416360873956792
+              },
+              " \u00ad\u50f7T\u000b": {
+                "q\\\u0521": false,
+                "\u001d\u775e\ud877\udd18v\u00ad\ud856\udd99": null,
+                "\u205f\u1680\u00a0\udb87\udfa3\u000b": 6121775679945359,
+                "\udbdc\ude7e\uf94a /\u3000": "\\\u205f\ud806\udef4\udb8e\uddcf=r\ufeff"
+              },
+              "\u3a27\u9aa0": [
+                false
+              ]
+            }
+          }
+        ],
+        "pending_tool_calls": [
+          {
+            "id": "\ud0e1\n\u1f83"
+          }
+        ],
+        "handoff_chain": [],
+        "current_handoff": null,
+        "status": "handoff_pending",
+        "turn_count": 20,
+        "max_turns": 90,
+        "metadata": {
+          "G&\udbcd\udf6e": {
+            "\u0085D\ud800\udcbc": {},
+            "<": {
+              "\u200a\udbce\udebe\udbff\udfff'\ud85a\udf7a": "g\u2f15\udb9f\udd26\u614f\u8ed2\u200b\u545f"
+            },
+            "%": "-\uab70\ud84f\udd54\u77ce\u03c2\u1985\ud871\udc7a",
+            "\ud842\ude02": [
+              null,
+              true,
+              619
+            ]
+          },
+          "\ud887\udcc0": "\u2029\u3e22\ud4a8\ud873\udc7aS\ud86d\udcd6",
+          "\u001e\\3,%": {
+            "C": 59,
+            "\u4e2d\u2000\u000bCs\udb8f\udeeb": 1567431837262212
+          }
+        },
+        "trace_id": "d8ef95e5f9136d6e3e778045aef862f9",
+        "parent_span_id": null,
+        "created_at": "2024-05-06T07:08:09.123456+00:00",
+        "updated_at": "2024-05-06T07:08:10+00:00",
+        "usage": {
+          "prompt_tokens": 341062,
+          "completion_tokens": 198144,
+          "total_tokens": 879633,
+          "model_usage": {}
+        }
+      },
+      "ttl": 8850
+    },
+    "expected": [
+      [
+        "setex",
+        "orchestrator:run_state:run_1f72d848d051296f",
+        8850,
+        "{\"run_id\": \"run_1f72d848d051296f\", \"session_id\": \"as\\udbe9\\uded9\\udbd3\\udfa9\\nR\\ud476\\udb40\\udc01I\\u13c9c\\u7728\", \"user_id\": \"\", \"current_agent\": \"refund-officer\", \"agent_stack\": [], \"entry_agent\": \"\", \"messages\": [{\"role\": \"system\", \"content\": {\"t\": {\"L\\ud835\\udd18\": \"\\u1680 \\r\\u1680BP\\ub2bf\\u001f\\ud835\\udd18#\\uf6af\", \"9\\u21ce<\\u2028\\u1e9ew\": -2364662923036919, \"\": -6416360873956792}, \" \\u00ad\\u50f7T\\u000b\": {\"q\\\\\\u0521\": false, \"\\u001d\\u775e\\ud877\\udd18v\\u00ad\\ud856\\udd99\": null, \"\\u205f\\u1680\\u00a0\\udb87\\udfa3\\u000b\": 6121775679945359, \"\\udbdc\\ude7e\\uf94a /\\u3000\": \"\\\\\\u205f\\ud806\\udef4\\udb8e\\uddcf=r\\ufeff\"}, \"\\u3a27\\u9aa0\": [false]}}], \"pending_tool_calls\": [{\"id\": \"\\ud0e1\\n\\u1f83\"}], \"handoff_chain\": [], \"current_handoff\": null, \"status\": \"handoff_pending\", \"turn_count\": 20, \"max_turns\": 90, \"metadata\": {\"G&\\udbcd\\udf6e\": {\"\\u0085D\\ud800\\udcbc\": {}, \"<\": {\"\\u200a\\udbce\\udebe\\udbff\\udfff'\\ud85a\\udf7a\": \"g\\u2f15\\udb9f\\udd26\\u614f\\u8ed2\\u200b\\u545f\"}, \"%\": \"-\\uab70\\ud84f\\udd54\\u77ce\\u03c2\\u1985\\ud871\\udc7a\", \"\\ud842\\ude02\": [null, true, 619]}, \"\\ud887\\udcc0\": \"\\u2029\\u3e22\\ud4a8\\ud873\\udc7aS\\ud86d\\udcd6\", \"\\u001e\\\\3,%\": {\"C\": 59, \"\\u4e2d\\u2000\\u000bCs\\udb8f\\udeeb\": 1567431837262212}}, \"trace_id\": \"d8ef95e5f9136d6e3e778045aef862f9\", \"parent_span_id\": null, \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 341062, \"completion_tokens\": 198144, \"total_tokens\": 879633, \"model_usage\": {}}}"
+      ],
+      [
+        "sadd",
+        "orchestrator:run_state:idx:session:as\udbe9\uded9\udbd3\udfa9\nR\ud476\udb40\udc01I\u13c9c\u7728",
+        "run_1f72d848d051296f"
+      ],
+      [
+        "expire",
+        "orchestrator:run_state:idx:session:as\udbe9\uded9\udbd3\udfa9\nR\ud476\udb40\udc01I\u13c9c\u7728",
+        8850
+      ]
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "Redis commands of RunStateManager.save: setex, then session index, then user index"
+  },
+  {
+    "id": "run-state.save.0013",
+    "area": "run-state",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "state": {
+        "run_id": "run_3384d54127435877",
+        "session_id": null,
+        "user_id": "",
+        "current_agent": "\u7814\u7a76\u54e1",
+        "agent_stack": [
+          "refund-officer"
+        ],
+        "entry_agent": "triage",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              [
+                4639.703125,
+                true,
+                "\u2029j\udb92\udc95",
+                6204.84375
+              ],
+              "#\ud83d\udebeB@PI",
+              {
+                "-": "\udb81\udc56\ud399\ue339K\u2028\u1e9e\u001b\"\u0f12o\fn"
+              },
+              3585577890351.6987
+            ]
+          },
+          {
+            "role": "system",
+            "content": {}
+          }
+        ],
+        "pending_tool_calls": [
+          {
+            "id": "\ua75b\ud869\uddef\ue271&/"
+          }
+        ],
+        "handoff_chain": [],
+        "current_handoff": null,
+        "status": "running",
+        "turn_count": 5,
+        "max_turns": 25,
+        "metadata": {},
+        "trace_id": null,
+        "parent_span_id": "\ub6ed\u4789\uc447\u2029 E\u01c5",
+        "created_at": "2024-05-06T07:08:09.123456+00:00",
+        "updated_at": "2024-05-06T07:08:10+00:00",
+        "usage": {
+          "prompt_tokens": 40502,
+          "completion_tokens": 451526,
+          "total_tokens": 166341,
+          "model_usage": {}
+        }
+      },
+      "ttl": 86400
+    },
+    "expected": [
+      [
+        "setex",
+        "orchestrator:run_state:run_3384d54127435877",
+        86400,
+        "{\"run_id\": \"run_3384d54127435877\", \"session_id\": null, \"user_id\": \"\", \"current_agent\": \"\\u7814\\u7a76\\u54e1\", \"agent_stack\": [\"refund-officer\"], \"entry_agent\": \"triage\", \"messages\": [{\"role\": \"system\", \"content\": [[4639.703125, true, \"\\u2029j\\udb92\\udc95\", 6204.84375], \"#\\ud83d\\udebeB@PI\", {\"-\": \"\\udb81\\udc56\\ud399\\ue339K\\u2028\\u1e9e\\u001b\\\"\\u0f12o\\fn\"}, 3585577890351.6987]}, {\"role\": \"system\", \"content\": {}}], \"pending_tool_calls\": [{\"id\": \"\\ua75b\\ud869\\uddef\\ue271&/\"}], \"handoff_chain\": [], \"current_handoff\": null, \"status\": \"running\", \"turn_count\": 5, \"max_turns\": 25, \"metadata\": {}, \"trace_id\": null, \"parent_span_id\": \"\\ub6ed\\u4789\\uc447\\u2029 E\\u01c5\", \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 40502, \"completion_tokens\": 451526, \"total_tokens\": 166341, \"model_usage\": {}}}"
+      ]
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "Redis commands of RunStateManager.save: setex, then session index, then user index"
+  },
+  {
+    "id": "run-state.save.0014",
+    "area": "run-state",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "state": {
+        "run_id": "run_730a1a28cf965018",
+        "session_id": "",
+        "user_id": null,
+        "current_agent": "agent \u00fc",
+        "agent_stack": [],
+        "entry_agent": "refund-officer",
+        "messages": [],
+        "pending_tool_calls": [],
+        "handoff_chain": [
+          {
+            "handoff_id": "handoff_a6b84eebb7a9",
+            "from_agent": "triage",
+            "to_agent": "",
+            "reason": "\u2006\u5337\u000b3h\u3334\u13a0",
+            "context": "\u4825\u4e2d]\ua041\ua894!\uc854\u3deb\u0378`\ud867\udfabq\u6476S",
+            "history_summary": null,
+            "metadata": {
+              "\ud885\udd75\u9306'\u007f\u0007\u19f7": [
+                "\u202fe\ubc70\udbf7\udf6c\u001f\u2609\u4e2d\uffffB\u2c0df\ud881\udc15",
+                {}
+              ],
+              "\u01c5]f\u8939": {
+                "\u00a0": [
+                  5654729288818778,
+                  false
+                ],
+                "\udb8f\ude9f4^\u2007\ud84c\ude66": -569,
+                "\ud84c\uddc6\uebc9\u4e2dp\ud835\udd18W": [
+                  "b0\udb83\udfbb\u2028'k&:\u977fHq",
+                  "\u2008",
+                  "\ue1754\u1680g\u00df;\u00ad"
+                ],
+                "\ud85f\udf4du\u55ae": ":\u03c23\\\u001c\u00e9I\uf8ffQ\ucd2b\u0864\udbc7\udec1"
+              },
+              "\udbc6\udd6f\udb40\udc01\u03c2\u00ad": -2151178077289731
+            },
+            "timestamp": "2055-10-17T00:32:42+05:30"
+          }
+        ],
+        "current_handoff": {
+          "handoff_id": "handoff_33e490e6f507",
+          "from_agent": "refund-officer",
+          "to_agent": "",
+          "reason": "\u2005\ufeff\u2b04~\u2003\u205f\u40bc\u0378\ub895\n'K\u205f",
+          "history": [],
+          "history_summary": null,
+          "metadata": {},
+          "timestamp": "2051-06-20T13:12:06+01:00"
+        },
+        "status": "cancelled",
+        "turn_count": 2,
+        "max_turns": 32,
+        "metadata": {
+          "\u00a0\u4e2d": [
+            [
+              false,
+              "L'",
+              "\u2028\uea3dB\u67bf\u001f\u200b\ud872\udc19",
+              -966
+            ]
+          ]
+        },
+        "trace_id": "f02ec6ffacbb4268c3c6169aebc4cd66",
+        "parent_span_id": null,
+        "created_at": "2024-05-06T07:08:09.123456+00:00",
+        "updated_at": "2024-05-06T07:08:10+00:00",
+        "usage": {
+          "prompt_tokens": 84240,
+          "completion_tokens": 995573,
+          "total_tokens": 498332,
+          "model_usage": {}
+        }
+      },
+      "ttl": 86400
+    },
+    "expected": [
+      [
+        "setex",
+        "orchestrator:run_state:run_730a1a28cf965018",
+        86400,
+        "{\"run_id\": \"run_730a1a28cf965018\", \"session_id\": \"\", \"user_id\": null, \"current_agent\": \"agent \\u00fc\", \"agent_stack\": [], \"entry_agent\": \"refund-officer\", \"messages\": [], \"pending_tool_calls\": [], \"handoff_chain\": [{\"handoff_id\": \"handoff_a6b84eebb7a9\", \"from_agent\": \"triage\", \"to_agent\": \"\", \"reason\": \"\\u2006\\u5337\\u000b3h\\u3334\\u13a0\", \"context\": \"\\u4825\\u4e2d]\\ua041\\ua894!\\uc854\\u3deb\\u0378`\\ud867\\udfabq\\u6476S\", \"history_summary\": null, \"metadata\": {\"\\ud885\\udd75\\u9306'\\u007f\\u0007\\u19f7\": [\"\\u202fe\\ubc70\\udbf7\\udf6c\\u001f\\u2609\\u4e2d\\uffffB\\u2c0df\\ud881\\udc15\", {}], \"\\u01c5]f\\u8939\": {\"\\u00a0\": [5654729288818778, false], \"\\udb8f\\ude9f4^\\u2007\\ud84c\\ude66\": -569, \"\\ud84c\\uddc6\\uebc9\\u4e2dp\\ud835\\udd18W\": [\"b0\\udb83\\udfbb\\u2028'k&:\\u977fHq\", \"\\u2008\", \"\\ue1754\\u1680g\\u00df;\\u00ad\"], \"\\ud85f\\udf4du\\u55ae\": \":\\u03c23\\\\\\u001c\\u00e9I\\uf8ffQ\\ucd2b\\u0864\\udbc7\\udec1\"}, \"\\udbc6\\udd6f\\udb40\\udc01\\u03c2\\u00ad\": -2151178077289731}, \"timestamp\": \"2055-10-17T00:32:42+05:30\"}], \"current_handoff\": {\"handoff_id\": \"handoff_33e490e6f507\", \"from_agent\": \"refund-officer\", \"to_agent\": \"\", \"reason\": \"\\u2005\\ufeff\\u2b04~\\u2003\\u205f\\u40bc\\u0378\\ub895\\n'K\\u205f\", \"history\": [], \"history_summary\": null, \"metadata\": {}, \"timestamp\": \"2051-06-20T13:12:06+01:00\"}, \"status\": \"cancelled\", \"turn_count\": 2, \"max_turns\": 32, \"metadata\": {\"\\u00a0\\u4e2d\": [[false, \"L'\", \"\\u2028\\uea3dB\\u67bf\\u001f\\u200b\\ud872\\udc19\", -966]]}, \"trace_id\": \"f02ec6ffacbb4268c3c6169aebc4cd66\", \"parent_span_id\": null, \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 84240, \"completion_tokens\": 995573, \"total_tokens\": 498332, \"model_usage\": {}}}"
+      ]
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "Redis commands of RunStateManager.save: setex, then session index, then user index"
+  },
+  {
+    "id": "run-state.save.0015",
+    "area": "run-state",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "state": {
+        "run_id": "run_c64f1763ea075243",
+        "session_id": null,
+        "user_id": "\uf949\u7449\u03a3\ud879\udd8f\u0297",
+        "current_agent": "triage",
+        "agent_stack": [
+          "",
+          "\u7814\u7a76\u54e1",
+          "triage"
+        ],
+        "entry_agent": "",
+        "messages": [],
+        "pending_tool_calls": [],
+        "handoff_chain": [],
+        "current_handoff": null,
+        "status": "cancelled",
+        "turn_count": 20,
+        "max_turns": 25,
+        "metadata": {},
+        "trace_id": "4a59e155e8d93b2d2d5d01479b92eaf8",
+        "parent_span_id": null,
+        "created_at": "2024-05-06T07:08:09.123456+00:00",
+        "updated_at": "2024-05-06T07:08:10+00:00",
+        "usage": {
+          "prompt_tokens": 291736,
+          "completion_tokens": 533311,
+          "total_tokens": 390339,
+          "model_usage": {
+            "\u2004\u8f17fF\u01c5\uc5ae": {
+              "prompt_tokens": 745760,
+              "completion_tokens": 544301,
+              "total_tokens": 454610
+            }
+          }
+        }
+      },
+      "ttl": 590596
+    },
+    "expected": [
+      [
+        "setex",
+        "orchestrator:run_state:run_c64f1763ea075243",
+        590596,
+        "{\"run_id\": \"run_c64f1763ea075243\", \"session_id\": null, \"user_id\": \"\\uf949\\u7449\\u03a3\\ud879\\udd8f\\u0297\", \"current_agent\": \"triage\", \"agent_stack\": [\"\", \"\\u7814\\u7a76\\u54e1\", \"triage\"], \"entry_agent\": \"\", \"messages\": [], \"pending_tool_calls\": [], \"handoff_chain\": [], \"current_handoff\": null, \"status\": \"cancelled\", \"turn_count\": 20, \"max_turns\": 25, \"metadata\": {}, \"trace_id\": \"4a59e155e8d93b2d2d5d01479b92eaf8\", \"parent_span_id\": null, \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 291736, \"completion_tokens\": 533311, \"total_tokens\": 390339, \"model_usage\": {\"\\u2004\\u8f17fF\\u01c5\\uc5ae\": {\"prompt_tokens\": 745760, \"completion_tokens\": 544301, \"total_tokens\": 454610}}}}"
+      ],
+      [
+        "sadd",
+        "orchestrator:run_state:idx:user:\uf949\u7449\u03a3\ud879\udd8f\u0297",
+        "run_c64f1763ea075243"
+      ],
+      [
+        "expire",
+        "orchestrator:run_state:idx:user:\uf949\u7449\u03a3\ud879\udd8f\u0297",
+        590596
+      ]
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "Redis commands of RunStateManager.save: setex, then session index, then user index"
+  },
+  {
+    "id": "run-state.save.0016",
+    "area": "run-state",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "state": {
+        "run_id": "run_ecdfa483d3886ee9",
+        "session_id": "",
+        "user_id": "\u01c5$\u1680",
+        "current_agent": "refund-officer",
+        "agent_stack": [],
+        "entry_agent": "triage",
+        "messages": [
+          {
+            "role": "tool",
+            "content": 3.0033653834987795
+          },
+          {
+            "role": "user",
+            "content": true
+          },
+          {
+            "role": "tool",
+            "content": 230
+          }
+        ],
+        "pending_tool_calls": [],
+        "handoff_chain": [],
+        "current_handoff": null,
+        "status": "cancelled",
+        "turn_count": 16,
+        "max_turns": 37,
+        "metadata": {
+          " ": -29.234250331799217,
+          "\u32f1": ";C\u1680\u2008\ue000\ud803\udcb0"
+        },
+        "trace_id": "8a107e7bdff7d31767a7bbd74304a9cf",
+        "parent_span_id": null,
+        "created_at": "2024-05-06T07:08:09.123456+00:00",
+        "updated_at": "2024-05-06T07:08:10+00:00",
+        "usage": {
+          "prompt_tokens": 819333,
+          "completion_tokens": 364784,
+          "total_tokens": 438403,
+          "model_usage": {}
+        }
+      },
+      "ttl": 86400
+    },
+    "expected": [
+      [
+        "setex",
+        "orchestrator:run_state:run_ecdfa483d3886ee9",
+        86400,
+        "{\"run_id\": \"run_ecdfa483d3886ee9\", \"session_id\": \"\", \"user_id\": \"\\u01c5$\\u1680\", \"current_agent\": \"refund-officer\", \"agent_stack\": [], \"entry_agent\": \"triage\", \"messages\": [{\"role\": \"tool\", \"content\": 3.0033653834987795}, {\"role\": \"user\", \"content\": true}, {\"role\": \"tool\", \"content\": 230}], \"pending_tool_calls\": [], \"handoff_chain\": [], \"current_handoff\": null, \"status\": \"cancelled\", \"turn_count\": 16, \"max_turns\": 37, \"metadata\": {\" \": -29.234250331799217, \"\\u32f1\": \";C\\u1680\\u2008\\ue000\\ud803\\udcb0\"}, \"trace_id\": \"8a107e7bdff7d31767a7bbd74304a9cf\", \"parent_span_id\": null, \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 819333, \"completion_tokens\": 364784, \"total_tokens\": 438403, \"model_usage\": {}}}"
+      ],
+      [
+        "sadd",
+        "orchestrator:run_state:idx:user:\u01c5$\u1680",
+        "run_ecdfa483d3886ee9"
+      ],
+      [
+        "expire",
+        "orchestrator:run_state:idx:user:\u01c5$\u1680",
+        86400
+      ]
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "Redis commands of RunStateManager.save: setex, then session index, then user index"
+  },
+  {
+    "id": "run-state.save.0017",
+    "area": "run-state",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "state": {
+        "run_id": "run_3e929ef6fe285ecc",
+        "session_id": "e3 \u03a3\u00ad\udbbe\udd7b\ud853\udf61\u756c\uab70\ud4cf",
+        "user_id": "\uaf14\uc718\uffff\uaf229\u815c!",
+        "current_agent": "triage",
+        "agent_stack": [],
+        "entry_agent": "\u7814\u7a76\u54e1",
+        "messages": [
+          {
+            "role": "system",
+            "content": "\u66eew1"
+          },
+          {
+            "role": "system",
+            "content": [
+              {
+                "": 0.004248254023769815,
+                "\u7876\u0000\u28a2\u2fc1\u62e5\u00a0": -224805.5,
+                "\uf528\ud876\udf1erW\u1e9e": "\u41a4P\u2005~\u0098&"
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "content": {
+              "\u5d3c\u8672\r\u0085": {
+                "\u2004\u0ec0\udb40\udc01t\\\ua93c": -7321707024605471,
+                "\udbd2\udc47": 999.6186499078706,
+                "\u01c5>\u8c55": 777344637759118
+              },
+              "\u2009\udbcb\udf89": "\u1680\u202fQ\u00df\ud87e\udd9d\u98e1\\",
+              "\ud873\uddda\ud85f\udc250\\\n": "\uc06f\u1ec0\f\u00a0\u001f\u0c1dr\udb85\udf6b_",
+              "K": [
+                "8\ud803\udfe04\u7eca\u001e\u03c2iy",
+                300.0771484375
+              ]
+            }
+          },
+          {
+            "role": "user",
+            "content": null
+          }
+        ],
+        "pending_tool_calls": [
+          {
+            "id": "\u2036\ud847\udfac\u9b6c&<>"
+          }
+        ],
+        "handoff_chain": [
+          {
+            "handoff_id": "handoff_041f7d673a20",
+            "from_agent": "\u7814\u7a76\u54e1",
+            "to_agent": "triage",
+            "reason": "j!\u47f5\ud86a\udd68\u62932\u2005\u2442\uc28c\u0149\uc93eH\u3f1f\u6898\r8\t",
+            "context": "\u000bu\u0378\u0085 \u0085yZ\u001fF\udbb5\udecc",
+            "history": [
+              {
+                "role": "tool",
+                "content": [
+                  740.7018498049251,
+                  {
+                    "": 267,
+                    "K\ub0d2\ub6b5Mm\u4e2d": -5571274220255060,
+                    "\u6dee": ""
+                  },
+                  "\u2e90\ud306\ub652G\ua408\ud81d\udef3\n"
+                ]
+              },
+              {
+                "role": "assistant",
+                "content": 8858194288173.21
+              },
+              {
+                "role": "system",
+                "content": "\u97e6\udbf9\ude50eE\ud835\udd18\u5669b\u841b\u58deo"
+              }
+            ],
+            "timestamp": "2203-11-03T01:53:01.531002Z"
+          }
+        ],
+        "current_handoff": null,
+        "status": "waiting_for_tool",
+        "turn_count": 27,
+        "max_turns": 25,
+        "metadata": {
+          "\ufb01\u2003r": null
+        },
+        "trace_id": null,
+        "parent_span_id": "\u007f\udb99\udcc5\u8eeb\u1680GT=",
+        "created_at": "2024-05-06T07:08:09.123456+00:00",
+        "updated_at": "2024-05-06T07:08:10+00:00",
+        "usage": {
+          "prompt_tokens": 432851,
+          "completion_tokens": 587186,
+          "total_tokens": 356850,
+          "model_usage": {
+            "\u9b6f\u03a3": {
+              "prompt_tokens": 910368,
+              "completion_tokens": 576872,
+              "total_tokens": 337054
+            },
+            "": {
+              "prompt_tokens": 195086,
+              "completion_tokens": 516688,
+              "total_tokens": 685966
+            }
+          }
+        }
+      },
+      "ttl": 86400
+    },
+    "expected": [
+      [
+        "setex",
+        "orchestrator:run_state:run_3e929ef6fe285ecc",
+        86400,
+        "{\"run_id\": \"run_3e929ef6fe285ecc\", \"session_id\": \"e3 \\u03a3\\u00ad\\udbbe\\udd7b\\ud853\\udf61\\u756c\\uab70\\ud4cf\", \"user_id\": \"\\uaf14\\uc718\\uffff\\uaf229\\u815c!\", \"current_agent\": \"triage\", \"agent_stack\": [], \"entry_agent\": \"\\u7814\\u7a76\\u54e1\", \"messages\": [{\"role\": \"system\", \"content\": \"\\u66eew1\"}, {\"role\": \"system\", \"content\": [{\"\": 0.004248254023769815, \"\\u7876\\u0000\\u28a2\\u2fc1\\u62e5\\u00a0\": -224805.5, \"\\uf528\\ud876\\udf1erW\\u1e9e\": \"\\u41a4P\\u2005~\\u0098&\"}]}, {\"role\": \"tool\", \"content\": {\"\\u5d3c\\u8672\\r\\u0085\": {\"\\u2004\\u0ec0\\udb40\\udc01t\\\\\\ua93c\": -7321707024605471, \"\\udbd2\\udc47\": 999.6186499078706, \"\\u01c5>\\u8c55\": 777344637759118}, \"\\u2009\\udbcb\\udf89\": \"\\u1680\\u202fQ\\u00df\\ud87e\\udd9d\\u98e1\\\\\", \"\\ud873\\uddda\\ud85f\\udc250\\\\\\n\": \"\\uc06f\\u1ec0\\f\\u00a0\\u001f\\u0c1dr\\udb85\\udf6b_\", \"K\": [\"8\\ud803\\udfe04\\u7eca\\u001e\\u03c2iy\", 300.0771484375]}}, {\"role\": \"user\", \"content\": null}], \"pending_tool_calls\": [{\"id\": \"\\u2036\\ud847\\udfac\\u9b6c&<>\"}], \"handoff_chain\": [{\"handoff_id\": \"handoff_041f7d673a20\", \"from_agent\": \"\\u7814\\u7a76\\u54e1\", \"to_agent\": \"triage\", \"reason\": \"j!\\u47f5\\ud86a\\udd68\\u62932\\u2005\\u2442\\uc28c\\u0149\\uc93eH\\u3f1f\\u6898\\r8\\t\", \"context\": \"\\u000bu\\u0378\\u0085 \\u0085yZ\\u001fF\\udbb5\\udecc\", \"history\": [{\"role\": \"tool\", \"content\": [740.7018498049251, {\"\": 267, \"K\\ub0d2\\ub6b5Mm\\u4e2d\": -5571274220255060, \"\\u6dee\": \"\"}, \"\\u2e90\\ud306\\ub652G\\ua408\\ud81d\\udef3\\n\"]}, {\"role\": \"assistant\", \"content\": 8858194288173.21}, {\"role\": \"system\", \"content\": \"\\u97e6\\udbf9\\ude50eE\\ud835\\udd18\\u5669b\\u841b\\u58deo\"}], \"timestamp\": \"2203-11-03T01:53:01.531002Z\"}], \"current_handoff\": null, \"status\": \"waiting_for_tool\", \"turn_count\": 27, \"max_turns\": 25, \"metadata\": {\"\\ufb01\\u2003r\": null}, \"trace_id\": null, \"parent_span_id\": \"\\u007f\\udb99\\udcc5\\u8eeb\\u1680GT=\", \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 432851, \"completion_tokens\": 587186, \"total_tokens\": 356850, \"model_usage\": {\"\\u9b6f\\u03a3\": {\"prompt_tokens\": 910368, \"completion_tokens\": 576872, \"total_tokens\": 337054}, \"\": {\"prompt_tokens\": 195086, \"completion_tokens\": 516688, \"total_tokens\": 685966}}}}"
+      ],
+      [
+        "sadd",
+        "orchestrator:run_state:idx:session:e3 \u03a3\u00ad\udbbe\udd7b\ud853\udf61\u756c\uab70\ud4cf",
+        "run_3e929ef6fe285ecc"
+      ],
+      [
+        "expire",
+        "orchestrator:run_state:idx:session:e3 \u03a3\u00ad\udbbe\udd7b\ud853\udf61\u756c\uab70\ud4cf",
+        86400
+      ],
+      [
+        "sadd",
+        "orchestrator:run_state:idx:user:\uaf14\uc718\uffff\uaf229\u815c!",
+        "run_3e929ef6fe285ecc"
+      ],
+      [
+        "expire",
+        "orchestrator:run_state:idx:user:\uaf14\uc718\uffff\uaf229\u815c!",
+        86400
+      ]
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "Redis commands of RunStateManager.save: setex, then session index, then user index"
+  },
+  {
+    "id": "run-state.save.0018",
+    "area": "run-state",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "state": {
+        "run_id": "run_8bfc790edca5ac09",
+        "session_id": "",
+        "user_id": null,
+        "current_agent": "agent \u00fc",
+        "agent_stack": [
+          "refund-officer"
+        ],
+        "entry_agent": "refund-officer",
+        "messages": [
+          {
+            "role": "user",
+            "content": {
+              "d\u5570Vq\udbd7\udeda": {
+                "\ud821\udf68\u78de\uffffZ\u031a": 0.020666583534452443,
+                "3\u200a\u000b_\u0149": "h\ud307\u70f4/\u1e9e\u7f4du\u2003?\udbbf\uddca\u2002",
+                "\uab70\u001b\u03a3": true,
+                "\udb40\udc01&": 855.2480592309532
+              },
+              "\u0000\udbf3\udc0f}\ud872\udeab\u00ad": -0.0008540256468664638
+            }
+          },
+          {
+            "role": "user",
+            "content": [
+              -8.861729105557823e-13
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": [
+              270,
+              "\uae6e ",
+              {
+                "K\u0085\u1680\uba64\u82d7\ub28b": 295
+              }
+            ]
+          }
+        ],
+        "pending_tool_calls": [
+          {
+            "id": "\u200b\u891d"
+          }
+        ],
+        "handoff_chain": [],
+        "current_handoff": {
+          "handoff_id": "handoff_51182a64c7cf",
+          "from_agent": "refund-officer",
+          "to_agent": "\u7814\u7a76\u54e1",
+          "reason": ".z\uba6b\udb88\udf78\ud847\udfb6\u2007\udbc0\ude8e\"\udbb9\udd68O\ufb01\u00a0\ue563p",
+          "context": "\u0085\u7ac39\u3000\u3509\u01c5\u168035Z",
+          "history": [
+            {
+              "role": "user",
+              "content": [
+                [
+                  "\u2029\u7d74",
+                  63.71032790242451,
+                  -231,
+                  -242
+                ],
+                -37.89284606365371,
+                "\ube3b\ud886\udfb0+\u435d\udbd0\udd61\f\u48b2\u32ba",
+                "\u00df\uab70\ue0be\u3dbbDJ\u2a82\u000bzp\uc3f7{"
+              ]
+            },
+            {
+              "role": "assistant",
+              "content": {
+                "\u0007\udbff\udfffX": -40448.625,
+                "\u63cf\u202f\u9dc3\ubbf4": null,
+                "$VW\u02ff$": [
+                  -6500485534088971,
+                  -16.408921270199244,
+                  0.005220885471759171
+                ]
+              }
+            },
+            {
+              "role": "assistant",
+              "content": "\uac87\u205fU\u1e9e\u4ca2"
+            },
+            {
+              "role": "tool",
+              "content": 924.2116246853666
+            }
+          ],
+          "history_summary": null,
+          "metadata": {
+            "\u6ef9\n\u2028": null,
+            "\ud83d\ude00\u00e9\u2002\u8f52\u8caf\udbb8\udcc9": {
+              "\u9f33\ud553": {
+                "\udbd2\udda9U\u92d3": 7246164475651398
+              }
+            }
+          },
+          "timestamp": "2089-01-12T01:50:48.265793+05:30"
+        },
+        "status": "cancelled",
+        "turn_count": 15,
+        "max_turns": 60,
+        "metadata": {
+          "Q\u82c3": "\":\u200a\u763b\ua012>\ubeee",
+          "\udbc9\udc84\n\u01c5": "\ufab4\u1680\uaef52\u001f\u1df5\u427eb\udbb6\udee7\u001f\udbba\ude1d",
+          "\udba6\ude83\u895e\u4e4a\udbbf\udc33": -217
+        },
+        "trace_id": null,
+        "parent_span_id": "\r\ud835\udd18\u88b0%'",
+        "created_at": "2024-05-06T07:08:09.123456+00:00",
+        "updated_at": "2024-05-06T07:08:10+00:00",
+        "usage": {
+          "prompt_tokens": 929723,
+          "completion_tokens": 458366,
+          "total_tokens": 383505,
+          "model_usage": {
+            "H\\\u6b90ZJx": {
+              "prompt_tokens": 717161,
+              "completion_tokens": 524642,
+              "total_tokens": 895443
+            },
+            "h\u50d0H": {
+              "prompt_tokens": 33100,
+              "completion_tokens": 959795,
+              "total_tokens": 73491
+            }
+          }
+        }
+      },
+      "ttl": 86400
+    },
+    "expected": [
+      [
+        "setex",
+        "orchestrator:run_state:run_8bfc790edca5ac09",
+        86400,
+        "{\"run_id\": \"run_8bfc790edca5ac09\", \"session_id\": \"\", \"user_id\": null, \"current_agent\": \"agent \\u00fc\", \"agent_stack\": [\"refund-officer\"], \"entry_agent\": \"refund-officer\", \"messages\": [{\"role\": \"user\", \"content\": {\"d\\u5570Vq\\udbd7\\udeda\": {\"\\ud821\\udf68\\u78de\\uffffZ\\u031a\": 0.020666583534452443, \"3\\u200a\\u000b_\\u0149\": \"h\\ud307\\u70f4/\\u1e9e\\u7f4du\\u2003?\\udbbf\\uddca\\u2002\", \"\\uab70\\u001b\\u03a3\": true, \"\\udb40\\udc01&\": 855.2480592309532}, \"\\u0000\\udbf3\\udc0f}\\ud872\\udeab\\u00ad\": -0.0008540256468664638}}, {\"role\": \"user\", \"content\": [-8.861729105557823e-13]}, {\"role\": \"assistant\", \"content\": [270, \"\\uae6e \", {\"K\\u0085\\u1680\\uba64\\u82d7\\ub28b\": 295}]}], \"pending_tool_calls\": [{\"id\": \"\\u200b\\u891d\"}], \"handoff_chain\": [], \"current_handoff\": {\"handoff_id\": \"handoff_51182a64c7cf\", \"from_agent\": \"refund-officer\", \"to_agent\": \"\\u7814\\u7a76\\u54e1\", \"reason\": \".z\\uba6b\\udb88\\udf78\\ud847\\udfb6\\u2007\\udbc0\\ude8e\\\"\\udbb9\\udd68O\\ufb01\\u00a0\\ue563p\", \"context\": \"\\u0085\\u7ac39\\u3000\\u3509\\u01c5\\u168035Z\", \"history\": [{\"role\": \"user\", \"content\": [[\"\\u2029\\u7d74\", 63.71032790242451, -231, -242], -37.89284606365371, \"\\ube3b\\ud886\\udfb0+\\u435d\\udbd0\\udd61\\f\\u48b2\\u32ba\", \"\\u00df\\uab70\\ue0be\\u3dbbDJ\\u2a82\\u000bzp\\uc3f7{\"]}, {\"role\": \"assistant\", \"content\": {\"\\u0007\\udbff\\udfffX\": -40448.625, \"\\u63cf\\u202f\\u9dc3\\ubbf4\": null, \"$VW\\u02ff$\": [-6500485534088971, -16.408921270199244, 0.005220885471759171]}}, {\"role\": \"assistant\", \"content\": \"\\uac87\\u205fU\\u1e9e\\u4ca2\"}, {\"role\": \"tool\", \"content\": 924.2116246853666}], \"history_summary\": null, \"metadata\": {\"\\u6ef9\\n\\u2028\": null, \"\\ud83d\\ude00\\u00e9\\u2002\\u8f52\\u8caf\\udbb8\\udcc9\": {\"\\u9f33\\ud553\": {\"\\udbd2\\udda9U\\u92d3\": 7246164475651398}}}, \"timestamp\": \"2089-01-12T01:50:48.265793+05:30\"}, \"status\": \"cancelled\", \"turn_count\": 15, \"max_turns\": 60, \"metadata\": {\"Q\\u82c3\": \"\\\":\\u200a\\u763b\\ua012>\\ubeee\", \"\\udbc9\\udc84\\n\\u01c5\": \"\\ufab4\\u1680\\uaef52\\u001f\\u1df5\\u427eb\\udbb6\\udee7\\u001f\\udbba\\ude1d\", \"\\udba6\\ude83\\u895e\\u4e4a\\udbbf\\udc33\": -217}, \"trace_id\": null, \"parent_span_id\": \"\\r\\ud835\\udd18\\u88b0%'\", \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 929723, \"completion_tokens\": 458366, \"total_tokens\": 383505, \"model_usage\": {\"H\\\\\\u6b90ZJx\": {\"prompt_tokens\": 717161, \"completion_tokens\": 524642, \"total_tokens\": 895443}, \"h\\u50d0H\": {\"prompt_tokens\": 33100, \"completion_tokens\": 959795, \"total_tokens\": 73491}}}}"
+      ]
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "Redis commands of RunStateManager.save: setex, then session index, then user index"
+  },
+  {
+    "id": "run-state.save.0019",
+    "area": "run-state",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "state": {
+        "run_id": "run_84301749c5b2aa08",
+        "session_id": "",
+        "user_id": "",
+        "current_agent": "\u7814\u7a76\u54e1",
+        "agent_stack": [
+          "",
+          "triage",
+          "agent \u00fc"
+        ],
+        "entry_agent": "refund-officer",
+        "messages": [
+          {
+            "role": "assistant",
+            "content": 495
+          }
+        ],
+        "pending_tool_calls": [
+          {
+            "id": ""
+          }
+        ],
+        "handoff_chain": [],
+        "current_handoff": null,
+        "status": "running",
+        "turn_count": 28,
+        "max_turns": 35,
+        "metadata": {
+          "\ud801\udc00\u222b ": 423,
+          "\uffff\udbc8\udeee\ud880\udc3f": {
+            "e8\uab70\u4e2d": true,
+            "J\ud858\udd3fe\ud873\udc3d\udbc2\udf0d": "\u205fv\ud850\udf61\t$",
+            "y\u001f'!9": [
+              -513,
+              381.56510528174204
+            ]
+          },
+          "\u87ceLps": {
+            "\u8720": -6988179304655668,
+            "\uea34\u0378": [
+              null,
+              false,
+              -658,
+              -9373577594.8312
+            ],
+            "C\u0085}\u0774\u2ce3": "~\u0007e\ud805\udc29",
+            "\u001e\ta": {
+              "4\u001e\u03c2": 216,
+              "\u3000\ua646%\u15b3t\u001c": "\uc6c9\u333do\ub499\uffffp\u3e4d\u2818Ky\u001f",
+              "": false
+            }
+          }
+        },
+        "trace_id": null,
+        "parent_span_id": null,
+        "created_at": "2024-05-06T07:08:09.123456+00:00",
+        "updated_at": "2024-05-06T07:08:10+00:00",
+        "usage": {
+          "prompt_tokens": 33783,
+          "completion_tokens": 421440,
+          "total_tokens": 87076,
+          "model_usage": {
+            "sD\u0000": {
+              "prompt_tokens": 829038,
+              "completion_tokens": 199753,
+              "total_tokens": 663916
+            }
+          }
+        }
+      },
+      "ttl": 859411
+    },
+    "expected": [
+      [
+        "setex",
+        "orchestrator:run_state:run_84301749c5b2aa08",
+        859411,
+        "{\"run_id\": \"run_84301749c5b2aa08\", \"session_id\": \"\", \"user_id\": \"\", \"current_agent\": \"\\u7814\\u7a76\\u54e1\", \"agent_stack\": [\"\", \"triage\", \"agent \\u00fc\"], \"entry_agent\": \"refund-officer\", \"messages\": [{\"role\": \"assistant\", \"content\": 495}], \"pending_tool_calls\": [{\"id\": \"\"}], \"handoff_chain\": [], \"current_handoff\": null, \"status\": \"running\", \"turn_count\": 28, \"max_turns\": 35, \"metadata\": {\"\\ud801\\udc00\\u222b \": 423, \"\\uffff\\udbc8\\udeee\\ud880\\udc3f\": {\"e8\\uab70\\u4e2d\": true, \"J\\ud858\\udd3fe\\ud873\\udc3d\\udbc2\\udf0d\": \"\\u205fv\\ud850\\udf61\\t$\", \"y\\u001f'!9\": [-513, 381.56510528174204]}, \"\\u87ceLps\": {\"\\u8720\": -6988179304655668, \"\\uea34\\u0378\": [null, false, -658, -9373577594.8312], \"C\\u0085}\\u0774\\u2ce3\": \"~\\u0007e\\ud805\\udc29\", \"\\u001e\\ta\": {\"4\\u001e\\u03c2\": 216, \"\\u3000\\ua646%\\u15b3t\\u001c\": \"\\uc6c9\\u333do\\ub499\\uffffp\\u3e4d\\u2818Ky\\u001f\", \"\": false}}}, \"trace_id\": null, \"parent_span_id\": null, \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 33783, \"completion_tokens\": 421440, \"total_tokens\": 87076, \"model_usage\": {\"sD\\u0000\": {\"prompt_tokens\": 829038, \"completion_tokens\": 199753, \"total_tokens\": 663916}}}}"
+      ]
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "Redis commands of RunStateManager.save: setex, then session index, then user index"
+  },
+  {
+    "id": "run-state.save.0020",
+    "area": "run-state",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "state": {
+        "run_id": "run_1e0a41d220847198",
+        "session_id": "\u8db4\u6932\u55b6\u2003WW\uf47b\uf3a6\ubd6f9h\u31b7",
+        "user_id": "",
+        "current_agent": "agent \u00fc",
+        "agent_stack": [
+          "refund-officer"
+        ],
+        "entry_agent": "agent \u00fc",
+        "messages": [
+          {
+            "role": "tool",
+            "content": [
+              null,
+              [
+                2.6124423772647776e-07,
+                442.569191069168,
+                336,
+                "\u97e91\u001f\u66b5\rY=\u2028x\u8b3b\u0130"
+              ],
+              false,
+              []
+            ]
+          }
+        ],
+        "pending_tool_calls": [
+          {
+            "id": ""
+          }
+        ],
+        "handoff_chain": [],
+        "current_handoff": {
+          "handoff_id": "handoff_a735bea52168",
+          "from_agent": "refund-officer",
+          "to_agent": "agent \u00fc",
+          "reason": "k\u334e",
+          "context": "\u2867^,\u001bSs",
+          "history": [
+            {
+              "role": "tool",
+              "content": {
+                "@)\udb86\udf33z}\u200b": null
+              }
+            },
+            {
+              "role": "assistant",
+              "content": -15.777901473241286
+            },
+            {
+              "role": "assistant",
+              "content": {}
+            },
+            {
+              "role": "user",
+              "content": -7488148484678608
+            }
+          ],
+          "metadata": {
+            "\u22c1K\udbb6\udc00\ua7a2o\r": "\ub006\udbbb\udeffgW\u3b17"
+          },
+          "timestamp": "2211-03-22T11:00:11.898179+00:00"
+        },
+        "status": "cancelled",
+        "turn_count": 10,
+        "max_turns": 43,
+        "metadata": {
+          "\ud835\udd18\udb81\uddbf\u5f21/\u00df": {},
+          "C\u2029?L\ufbbd": [
+            [
+              ",\u001c\ubdab\udbb1\udf2f\u2000\uaa2a\udbe8\ude5f'=\u36f1J"
+            ],
+            774,
+            766
+          ],
+          "/": "7F\uab70\u2ae5 "
+        },
+        "trace_id": null,
+        "parent_span_id": null,
+        "created_at": "2024-05-06T07:08:09.123456+00:00",
+        "updated_at": "2024-05-06T07:08:10+00:00",
+        "usage": {
+          "prompt_tokens": 316637,
+          "completion_tokens": 656092,
+          "total_tokens": 175348,
+          "model_usage": {}
+        }
+      },
+      "ttl": 86400
+    },
+    "expected": [
+      [
+        "setex",
+        "orchestrator:run_state:run_1e0a41d220847198",
+        86400,
+        "{\"run_id\": \"run_1e0a41d220847198\", \"session_id\": \"\\u8db4\\u6932\\u55b6\\u2003WW\\uf47b\\uf3a6\\ubd6f9h\\u31b7\", \"user_id\": \"\", \"current_agent\": \"agent \\u00fc\", \"agent_stack\": [\"refund-officer\"], \"entry_agent\": \"agent \\u00fc\", \"messages\": [{\"role\": \"tool\", \"content\": [null, [2.6124423772647776e-07, 442.569191069168, 336, \"\\u97e91\\u001f\\u66b5\\rY=\\u2028x\\u8b3b\\u0130\"], false, []]}], \"pending_tool_calls\": [{\"id\": \"\"}], \"handoff_chain\": [], \"current_handoff\": {\"handoff_id\": \"handoff_a735bea52168\", \"from_agent\": \"refund-officer\", \"to_agent\": \"agent \\u00fc\", \"reason\": \"k\\u334e\", \"context\": \"\\u2867^,\\u001bSs\", \"history\": [{\"role\": \"tool\", \"content\": {\"@)\\udb86\\udf33z}\\u200b\": null}}, {\"role\": \"assistant\", \"content\": -15.777901473241286}, {\"role\": \"assistant\", \"content\": {}}, {\"role\": \"user\", \"content\": -7488148484678608}], \"metadata\": {\"\\u22c1K\\udbb6\\udc00\\ua7a2o\\r\": \"\\ub006\\udbbb\\udeffgW\\u3b17\"}, \"timestamp\": \"2211-03-22T11:00:11.898179+00:00\"}, \"status\": \"cancelled\", \"turn_count\": 10, \"max_turns\": 43, \"metadata\": {\"\\ud835\\udd18\\udb81\\uddbf\\u5f21/\\u00df\": {}, \"C\\u2029?L\\ufbbd\": [[\",\\u001c\\ubdab\\udbb1\\udf2f\\u2000\\uaa2a\\udbe8\\ude5f'=\\u36f1J\"], 774, 766], \"/\": \"7F\\uab70\\u2ae5 \"}, \"trace_id\": null, \"parent_span_id\": null, \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 316637, \"completion_tokens\": 656092, \"total_tokens\": 175348, \"model_usage\": {}}}"
+      ],
+      [
+        "sadd",
+        "orchestrator:run_state:idx:session:\u8db4\u6932\u55b6\u2003WW\uf47b\uf3a6\ubd6f9h\u31b7",
+        "run_1e0a41d220847198"
+      ],
+      [
+        "expire",
+        "orchestrator:run_state:idx:session:\u8db4\u6932\u55b6\u2003WW\uf47b\uf3a6\ubd6f9h\u31b7",
+        86400
+      ]
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "Redis commands of RunStateManager.save: setex, then session index, then user index"
+  },
+  {
+    "id": "run-state.save.0021",
+    "area": "run-state",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "state": {
+        "run_id": "run_3dbd7713ad7e9c24",
+        "session_id": "",
+        "user_id": "",
+        "current_agent": "refund-officer",
+        "agent_stack": [
+          "\u7814\u7a76\u54e1",
+          "refund-officer"
+        ],
+        "entry_agent": "refund-officer",
+        "messages": [
+          {
+            "role": "assistant",
+            "content": [
+              213.51513671875
+            ]
+          },
+          {
+            "role": "tool",
+            "content": {
+              "\u2002\u00df\u1d86\uf143": {
+                "z\ud190\u4b2c2": false,
+                "7eze%": false,
+                "": null
+              }
+            }
+          },
+          {
+            "role": "user",
+            "content": "\u200a\ua271\u0378\u2934@\u5823\u4b3ap\u205f"
+          },
+          {
+            "role": "tool",
+            "content": 609
+          }
+        ],
+        "pending_tool_calls": [],
+        "handoff_chain": [
+          {
+            "handoff_id": "handoff_00737805b7e7",
+            "from_agent": "\u7814\u7a76\u54e1",
+            "to_agent": "agent \u00fc",
+            "reason": "",
+            "history": [
+              {
+                "role": "tool",
+                "content": [
+                  {}
+                ]
+              },
+              {
+                "role": "user",
+                "content": true
+              },
+              {
+                "role": "tool",
+                "content": {
+                  "\ud862\udfce\u9659\u6bf7": {
+                    "\u104eV\udbab\udde4;\uab70'": 2,
+                    "\u200a\r\ud3ad": "0\u3000\udba8\ude0a\ue8f2",
+                    "\u7bb5\ud840\udc33\uab70\u5ef0": 1e-05,
+                    "\u2df2\ue7a7": "q<]\uea73:\u2006}2\ub823"
+                  }
+                }
+              },
+              {
+                "role": "user",
+                "content": 928
+              }
+            ],
+            "history_summary": "K\ub26d\ub8c2\u00e9\udbb3\udff1\udb84\udf01\ufee4 \u03c2\u03c2\u0085e\u001f\u2003\ud578`\u0130\ufb76\u205f\uc909\ud846\uddf6\udbff\udfff_w\udbe2\udd33\u00ad\u5f97 \udb8e\ude9e\u32c1",
+            "metadata": {},
+            "timestamp": "1990-01-11T13:16:15.604565-12:00"
+          }
+        ],
+        "current_handoff": null,
+        "status": "pending",
+        "turn_count": 15,
+        "max_turns": 25,
+        "metadata": {
+          "\u20013\udbed\udc19Z\u007f": "\u001fc0\u0000\ud81c\udd4b4S",
+          "\u000bL\ubb44n\u2005\u13a0": {
+            "": {
+              "\udb92\ude02\u75dc\udb40\udc01\u7e94\u86e1\u27e9": "]\uf4fa\u2588\udbcb\udc9aK\ud880\uddd4\ub634j<",
+              "\ua7fc\u2001": 57,
+              "\u1b16\ufb01\u2029\ufeff": "\ud3f1\ua02f`\ud873\udfc4\u2028U\udb83\uddf3\u2028"
+            },
+            "\ue6f4v6\udbe1\ude22\u001c\u832c": "\u000b\uffff0\u001f~'k \ud861\ude53",
+            "\u2029\ue000\ud39f": false,
+            "@": 487.78630677923684
+          }
+        },
+        "trace_id": null,
+        "parent_span_id": "ll",
+        "created_at": "2024-05-06T07:08:09.123456+00:00",
+        "updated_at": "2024-05-06T07:08:10+00:00",
+        "usage": {
+          "prompt_tokens": 115005,
+          "completion_tokens": 838783,
+          "total_tokens": 478690,
+          "model_usage": {}
+        }
+      },
+      "ttl": 528658
+    },
+    "expected": [
+      [
+        "setex",
+        "orchestrator:run_state:run_3dbd7713ad7e9c24",
+        528658,
+        "{\"run_id\": \"run_3dbd7713ad7e9c24\", \"session_id\": \"\", \"user_id\": \"\", \"current_agent\": \"refund-officer\", \"agent_stack\": [\"\\u7814\\u7a76\\u54e1\", \"refund-officer\"], \"entry_agent\": \"refund-officer\", \"messages\": [{\"role\": \"assistant\", \"content\": [213.51513671875]}, {\"role\": \"tool\", \"content\": {\"\\u2002\\u00df\\u1d86\\uf143\": {\"z\\ud190\\u4b2c2\": false, \"7eze%\": false, \"\": null}}}, {\"role\": \"user\", \"content\": \"\\u200a\\ua271\\u0378\\u2934@\\u5823\\u4b3ap\\u205f\"}, {\"role\": \"tool\", \"content\": 609}], \"pending_tool_calls\": [], \"handoff_chain\": [{\"handoff_id\": \"handoff_00737805b7e7\", \"from_agent\": \"\\u7814\\u7a76\\u54e1\", \"to_agent\": \"agent \\u00fc\", \"reason\": \"\", \"history\": [{\"role\": \"tool\", \"content\": [{}]}, {\"role\": \"user\", \"content\": true}, {\"role\": \"tool\", \"content\": {\"\\ud862\\udfce\\u9659\\u6bf7\": {\"\\u104eV\\udbab\\udde4;\\uab70'\": 2, \"\\u200a\\r\\ud3ad\": \"0\\u3000\\udba8\\ude0a\\ue8f2\", \"\\u7bb5\\ud840\\udc33\\uab70\\u5ef0\": 1e-05, \"\\u2df2\\ue7a7\": \"q<]\\uea73:\\u2006}2\\ub823\"}}}, {\"role\": \"user\", \"content\": 928}], \"history_summary\": \"K\\ub26d\\ub8c2\\u00e9\\udbb3\\udff1\\udb84\\udf01\\ufee4 \\u03c2\\u03c2\\u0085e\\u001f\\u2003\\ud578`\\u0130\\ufb76\\u205f\\uc909\\ud846\\uddf6\\udbff\\udfff_w\\udbe2\\udd33\\u00ad\\u5f97 \\udb8e\\ude9e\\u32c1\", \"metadata\": {}, \"timestamp\": \"1990-01-11T13:16:15.604565-12:00\"}], \"current_handoff\": null, \"status\": \"pending\", \"turn_count\": 15, \"max_turns\": 25, \"metadata\": {\"\\u20013\\udbed\\udc19Z\\u007f\": \"\\u001fc0\\u0000\\ud81c\\udd4b4S\", \"\\u000bL\\ubb44n\\u2005\\u13a0\": {\"\": {\"\\udb92\\ude02\\u75dc\\udb40\\udc01\\u7e94\\u86e1\\u27e9\": \"]\\uf4fa\\u2588\\udbcb\\udc9aK\\ud880\\uddd4\\ub634j<\", \"\\ua7fc\\u2001\": 57, \"\\u1b16\\ufb01\\u2029\\ufeff\": \"\\ud3f1\\ua02f`\\ud873\\udfc4\\u2028U\\udb83\\uddf3\\u2028\"}, \"\\ue6f4v6\\udbe1\\ude22\\u001c\\u832c\": \"\\u000b\\uffff0\\u001f~'k \\ud861\\ude53\", \"\\u2029\\ue000\\ud39f\": false, \"@\": 487.78630677923684}}, \"trace_id\": null, \"parent_span_id\": \"ll\", \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 115005, \"completion_tokens\": 838783, \"total_tokens\": 478690, \"model_usage\": {}}}"
+      ]
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "Redis commands of RunStateManager.save: setex, then session index, then user index"
+  },
+  {
+    "id": "run-state.save.0022",
+    "area": "run-state",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "state": {
+        "run_id": "run_9a06e586a4172f91",
+        "session_id": "K\uee85\u0149#^\u3457\uaf4d\udbd6\ude13\u200a",
+        "user_id": "\u1680\u82e0\u1c3f\uc56d\u2028\u2029\udbf2\uddab\u1e9eF",
+        "current_agent": "\u7814\u7a76\u54e1",
+        "agent_stack": [
+          "\u7814\u7a76\u54e1",
+          "",
+          "refund-officer"
+        ],
+        "entry_agent": "",
+        "messages": [
+          {
+            "role": "user",
+            "content": ".|"
+          },
+          {
+            "role": "assistant",
+            "content": 645
+          },
+          {
+            "role": "assistant",
+            "content": false
+          }
+        ],
+        "pending_tool_calls": [],
+        "handoff_chain": [],
+        "current_handoff": null,
+        "status": "waiting_for_input",
+        "turn_count": 14,
+        "max_turns": 25,
+        "metadata": {
+          "\u1680": {
+            "'\u13a0h\u41c9": []
+          },
+          "\u2007i": 619.0925831904347
+        },
+        "trace_id": "4dcb2cea3f4c57a7cf7728c3429b1da9",
+        "parent_span_id": null,
+        "created_at": "2024-05-06T07:08:09.123456+00:00",
+        "updated_at": "2024-05-06T07:08:10+00:00",
+        "usage": {
+          "prompt_tokens": 261172,
+          "completion_tokens": 952227,
+          "total_tokens": 307394,
+          "model_usage": {
+            "\ua0c3": {
+              "prompt_tokens": 241603,
+              "completion_tokens": 797547,
+              "total_tokens": 179534
+            },
+            "\ud866\udc96%/\u2002": {
+              "prompt_tokens": 391482,
+              "completion_tokens": 252600,
+              "total_tokens": 644328
+            }
+          }
+        }
+      },
+      "ttl": 47286
+    },
+    "expected": [
+      [
+        "setex",
+        "orchestrator:run_state:run_9a06e586a4172f91",
+        47286,
+        "{\"run_id\": \"run_9a06e586a4172f91\", \"session_id\": \"K\\uee85\\u0149#^\\u3457\\uaf4d\\udbd6\\ude13\\u200a\", \"user_id\": \"\\u1680\\u82e0\\u1c3f\\uc56d\\u2028\\u2029\\udbf2\\uddab\\u1e9eF\", \"current_agent\": \"\\u7814\\u7a76\\u54e1\", \"agent_stack\": [\"\\u7814\\u7a76\\u54e1\", \"\", \"refund-officer\"], \"entry_agent\": \"\", \"messages\": [{\"role\": \"user\", \"content\": \".|\"}, {\"role\": \"assistant\", \"content\": 645}, {\"role\": \"assistant\", \"content\": false}], \"pending_tool_calls\": [], \"handoff_chain\": [], \"current_handoff\": null, \"status\": \"waiting_for_input\", \"turn_count\": 14, \"max_turns\": 25, \"metadata\": {\"\\u1680\": {\"'\\u13a0h\\u41c9\": []}, \"\\u2007i\": 619.0925831904347}, \"trace_id\": \"4dcb2cea3f4c57a7cf7728c3429b1da9\", \"parent_span_id\": null, \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 261172, \"completion_tokens\": 952227, \"total_tokens\": 307394, \"model_usage\": {\"\\ua0c3\": {\"prompt_tokens\": 241603, \"completion_tokens\": 797547, \"total_tokens\": 179534}, \"\\ud866\\udc96%/\\u2002\": {\"prompt_tokens\": 391482, \"completion_tokens\": 252600, \"total_tokens\": 644328}}}}"
+      ],
+      [
+        "sadd",
+        "orchestrator:run_state:idx:session:K\uee85\u0149#^\u3457\uaf4d\udbd6\ude13\u200a",
+        "run_9a06e586a4172f91"
+      ],
+      [
+        "expire",
+        "orchestrator:run_state:idx:session:K\uee85\u0149#^\u3457\uaf4d\udbd6\ude13\u200a",
+        47286
+      ],
+      [
+        "sadd",
+        "orchestrator:run_state:idx:user:\u1680\u82e0\u1c3f\uc56d\u2028\u2029\udbf2\uddab\u1e9eF",
+        "run_9a06e586a4172f91"
+      ],
+      [
+        "expire",
+        "orchestrator:run_state:idx:user:\u1680\u82e0\u1c3f\uc56d\u2028\u2029\udbf2\uddab\u1e9eF",
+        47286
+      ]
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "Redis commands of RunStateManager.save: setex, then session index, then user index"
+  },
+  {
+    "id": "run-state.save.0023",
+    "area": "run-state",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "state": {
+        "run_id": "run_cd8582539750bb15",
+        "session_id": "\u2006\udba9\ude919\u3000",
+        "user_id": "",
+        "current_agent": "triage",
+        "agent_stack": [
+          "triage"
+        ],
+        "entry_agent": "",
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              "/of",
+              [],
+              -190,
+              "\udbe1\udc94;\ue743\ud862\udc28\u0149H\":\udbc1\udefa"
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "\r\ud852\ude8e \ufeffN\u2006"
+          }
+        ],
+        "pending_tool_calls": [
+          {
+            "id": "O\u941d*"
+          }
+        ],
+        "handoff_chain": [
+          {
+            "handoff_id": "handoff_8583775ca4a9",
+            "from_agent": "refund-officer",
+            "to_agent": "agent \u00fc",
+            "reason": "R\u202f\u001f\u13a02e\u3886W\udbce\udd7a\uffffIH\u2028\u7fe3\u20293&\u2001",
+            "context": "\u205f>",
+            "history_summary": null,
+            "metadata": {
+              "\u6c27 J\udbcd\udd08\u200b\udbd8\ude9e": 4.704713584852061e-05,
+              "xM\u007f\u9b74\u5325G": "Y\ufb01",
+              "|\u001e": {
+                "\u6c1e\uee7d": -161
+              }
+            },
+            "timestamp": "2009-06-01T22:44:46.234367"
+          }
+        ],
+        "current_handoff": null,
+        "status": "running",
+        "turn_count": 12,
+        "max_turns": 25,
+        "metadata": {},
+        "trace_id": "22046d597f08b48cf093990541777ca1",
+        "parent_span_id": "\u001c\u3271p\ud81f\udc9a",
+        "created_at": "2024-05-06T07:08:09.123456+00:00",
+        "updated_at": "2024-05-06T07:08:10+00:00",
+        "usage": {
+          "prompt_tokens": 614914,
+          "completion_tokens": 596850,
+          "total_tokens": 668821,
+          "model_usage": {
+            "": {
+              "prompt_tokens": 957888,
+              "completion_tokens": 431622,
+              "total_tokens": 107503
+            }
+          }
+        }
+      },
+      "ttl": 86400
+    },
+    "expected": [
+      [
+        "setex",
+        "orchestrator:run_state:run_cd8582539750bb15",
+        86400,
+        "{\"run_id\": \"run_cd8582539750bb15\", \"session_id\": \"\\u2006\\udba9\\ude919\\u3000\", \"user_id\": \"\", \"current_agent\": \"triage\", \"agent_stack\": [\"triage\"], \"entry_agent\": \"\", \"messages\": [{\"role\": \"user\", \"content\": [\"/of\", [], -190, \"\\udbe1\\udc94;\\ue743\\ud862\\udc28\\u0149H\\\":\\udbc1\\udefa\"]}, {\"role\": \"assistant\", \"content\": \"\\r\\ud852\\ude8e \\ufeffN\\u2006\"}], \"pending_tool_calls\": [{\"id\": \"O\\u941d*\"}], \"handoff_chain\": [{\"handoff_id\": \"handoff_8583775ca4a9\", \"from_agent\": \"refund-officer\", \"to_agent\": \"agent \\u00fc\", \"reason\": \"R\\u202f\\u001f\\u13a02e\\u3886W\\udbce\\udd7a\\uffffIH\\u2028\\u7fe3\\u20293&\\u2001\", \"context\": \"\\u205f>\", \"history_summary\": null, \"metadata\": {\"\\u6c27 J\\udbcd\\udd08\\u200b\\udbd8\\ude9e\": 4.704713584852061e-05, \"xM\\u007f\\u9b74\\u5325G\": \"Y\\ufb01\", \"|\\u001e\": {\"\\u6c1e\\uee7d\": -161}}, \"timestamp\": \"2009-06-01T22:44:46.234367\"}], \"current_handoff\": null, \"status\": \"running\", \"turn_count\": 12, \"max_turns\": 25, \"metadata\": {}, \"trace_id\": \"22046d597f08b48cf093990541777ca1\", \"parent_span_id\": \"\\u001c\\u3271p\\ud81f\\udc9a\", \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 614914, \"completion_tokens\": 596850, \"total_tokens\": 668821, \"model_usage\": {\"\": {\"prompt_tokens\": 957888, \"completion_tokens\": 431622, \"total_tokens\": 107503}}}}"
+      ],
+      [
+        "sadd",
+        "orchestrator:run_state:idx:session:\u2006\udba9\ude919\u3000",
+        "run_cd8582539750bb15"
+      ],
+      [
+        "expire",
+        "orchestrator:run_state:idx:session:\u2006\udba9\ude919\u3000",
+        86400
+      ]
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "Redis commands of RunStateManager.save: setex, then session index, then user index"
+  },
+  {
+    "id": "run-state.save.0024",
+    "area": "run-state",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "state": {
+        "run_id": "run_b7324f921d1283af",
+        "session_id": "",
+        "user_id": "",
+        "current_agent": "triage",
+        "agent_stack": [
+          "agent \u00fc",
+          "\u7814\u7a76\u54e1",
+          "refund-officer"
+        ],
+        "entry_agent": "refund-officer",
+        "messages": [
+          {
+            "role": "system",
+            "content": "\u630a\u2166"
+          },
+          {
+            "role": "assistant",
+            "content": {
+              "7\ua4bc": [
+                292
+              ]
+            }
+          },
+          {
+            "role": "assistant",
+            "content": {
+              "": 767,
+              "{\u000b\u6954j\u5430": false
+            }
+          },
+          {
+            "role": "system",
+            "content": [
+              -933.7534706098063
+            ]
+          }
+        ],
+        "pending_tool_calls": [],
+        "handoff_chain": [
+          {
+            "handoff_id": "handoff_adae6ca81418",
+            "from_agent": "agent \u00fc",
+            "to_agent": "\u7814\u7a76\u54e1",
+            "reason": "\udb91\udf49y.\ud801\udc00\udbc0\udec7\u000b\u2006\u0685\u2009\u9b32\udbff\udfff",
+            "history": [
+              {
+                "role": "user",
+                "content": {
+                  "\ud80c\udfe2": false,
+                  "\ud801\udc00*\"\u0316\u001c": null,
+                  "O": {},
+                  "nK": "a\u0130\u205fq\u2000~#\udbb6\udcc8F\u00c5\u2007"
+                }
+              },
+              {
+                "role": "user",
+                "content": {
+                  "\u1680\udbe3\udf70": [
+                    "\u5585\ud0de\u2029v\u3000",
+                    "D\ubfec\u23cd\u3000\ufac8\u205f\u00ad\u2006 \u205f\u52e7O",
+                    "V4\u954dQ "
+                  ],
+                  "\u0085": {},
+                  "\ud85d\udecd\u001e\ud801\udc00\u13a0\ubb5b\u5166": 552.5
+                }
+              },
+              {
+                "role": "assistant",
+                "content": false
+              }
+            ],
+            "history_summary": "~\ud767\r{\u2adf\u00dfqU\ud867\udeddZ\udbb4\ude98/\uf933\u5822\udb99\udc66xx\u5df1>[\u4e2d\uf45f\u1680\u2029\ua689\u5b3a1",
+            "metadata": {
+              "\u230c": -446.75433647055
+            },
+            "timestamp": "2076-09-14T07:41:46-08:00"
+          }
+        ],
+        "current_handoff": null,
+        "status": "running",
+        "turn_count": 26,
+        "max_turns": 25,
+        "metadata": {
+          " \u03a3)\udbcd\ude9e\u2028": [],
+          "\\\u001f\ub03d\u0007": "\u2006\u001f\u282a\u809a\ud848\udf0c\u2b64I\ud83c\udd73\u1e9e\u59426",
+          "Y\u347f": -2.1409859321198253e-12
+        },
+        "trace_id": "e8865924d1ba0e4aed808315b5d0b902",
+        "parent_span_id": "",
+        "created_at": "2024-05-06T07:08:09.123456+00:00",
+        "updated_at": "2024-05-06T07:08:10+00:00",
+        "usage": {
+          "prompt_tokens": 313407,
+          "completion_tokens": 924246,
+          "total_tokens": 977648,
+          "model_usage": {
+            "I\ud882\udf9d\u00df": {
+              "prompt_tokens": 847604,
+              "completion_tokens": 428620,
+              "total_tokens": 354571
+            }
+          }
+        }
+      },
+      "ttl": 896484
+    },
+    "expected": [
+      [
+        "setex",
+        "orchestrator:run_state:run_b7324f921d1283af",
+        896484,
+        "{\"run_id\": \"run_b7324f921d1283af\", \"session_id\": \"\", \"user_id\": \"\", \"current_agent\": \"triage\", \"agent_stack\": [\"agent \\u00fc\", \"\\u7814\\u7a76\\u54e1\", \"refund-officer\"], \"entry_agent\": \"refund-officer\", \"messages\": [{\"role\": \"system\", \"content\": \"\\u630a\\u2166\"}, {\"role\": \"assistant\", \"content\": {\"7\\ua4bc\": [292]}}, {\"role\": \"assistant\", \"content\": {\"\": 767, \"{\\u000b\\u6954j\\u5430\": false}}, {\"role\": \"system\", \"content\": [-933.7534706098063]}], \"pending_tool_calls\": [], \"handoff_chain\": [{\"handoff_id\": \"handoff_adae6ca81418\", \"from_agent\": \"agent \\u00fc\", \"to_agent\": \"\\u7814\\u7a76\\u54e1\", \"reason\": \"\\udb91\\udf49y.\\ud801\\udc00\\udbc0\\udec7\\u000b\\u2006\\u0685\\u2009\\u9b32\\udbff\\udfff\", \"history\": [{\"role\": \"user\", \"content\": {\"\\ud80c\\udfe2\": false, \"\\ud801\\udc00*\\\"\\u0316\\u001c\": null, \"O\": {}, \"nK\": \"a\\u0130\\u205fq\\u2000~#\\udbb6\\udcc8F\\u00c5\\u2007\"}}, {\"role\": \"user\", \"content\": {\"\\u1680\\udbe3\\udf70\": [\"\\u5585\\ud0de\\u2029v\\u3000\", \"D\\ubfec\\u23cd\\u3000\\ufac8\\u205f\\u00ad\\u2006 \\u205f\\u52e7O\", \"V4\\u954dQ \"], \"\\u0085\": {}, \"\\ud85d\\udecd\\u001e\\ud801\\udc00\\u13a0\\ubb5b\\u5166\": 552.5}}, {\"role\": \"assistant\", \"content\": false}], \"history_summary\": \"~\\ud767\\r{\\u2adf\\u00dfqU\\ud867\\udeddZ\\udbb4\\ude98/\\uf933\\u5822\\udb99\\udc66xx\\u5df1>[\\u4e2d\\uf45f\\u1680\\u2029\\ua689\\u5b3a1\", \"metadata\": {\"\\u230c\": -446.75433647055}, \"timestamp\": \"2076-09-14T07:41:46-08:00\"}], \"current_handoff\": null, \"status\": \"running\", \"turn_count\": 26, \"max_turns\": 25, \"metadata\": {\" \\u03a3)\\udbcd\\ude9e\\u2028\": [], \"\\\\\\u001f\\ub03d\\u0007\": \"\\u2006\\u001f\\u282a\\u809a\\ud848\\udf0c\\u2b64I\\ud83c\\udd73\\u1e9e\\u59426\", \"Y\\u347f\": -2.1409859321198253e-12}, \"trace_id\": \"e8865924d1ba0e4aed808315b5d0b902\", \"parent_span_id\": \"\", \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 313407, \"completion_tokens\": 924246, \"total_tokens\": 977648, \"model_usage\": {\"I\\ud882\\udf9d\\u00df\": {\"prompt_tokens\": 847604, \"completion_tokens\": 428620, \"total_tokens\": 354571}}}}"
+      ]
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "Redis commands of RunStateManager.save: setex, then session index, then user index"
+  },
+  {
+    "id": "run-state.save.0025",
+    "area": "run-state",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "state": {
+        "run_id": "run_44cb513f8459aa20",
+        "session_id": null,
+        "user_id": "",
+        "current_agent": "triage",
+        "agent_stack": [
+          "\u7814\u7a76\u54e1",
+          "agent \u00fc",
+          "refund-officer"
+        ],
+        "entry_agent": "triage",
+        "messages": [
+          {
+            "role": "user",
+            "content": "b\u4b20\uf2bc\"\u3f14\r\u2028\u000b\u8cb2\u001f"
+          }
+        ],
+        "pending_tool_calls": [
+          {
+            "id": ""
+          },
+          {
+            "id": ""
+          }
+        ],
+        "handoff_chain": [],
+        "current_handoff": null,
+        "status": "cancelled",
+        "turn_count": 9,
+        "max_turns": 25,
+        "metadata": {
+          " 'fLr": {
+            "\r": "ys\u202f\udbf7\udca8\u56ad[",
+            "0\u202f": "\u0085*\u1143\uae90\u2028\"IQ"
+          }
+        },
+        "trace_id": null,
+        "parent_span_id": null,
+        "created_at": "2024-05-06T07:08:09.123456+00:00",
+        "updated_at": "2024-05-06T07:08:10+00:00",
+        "usage": {
+          "prompt_tokens": 383109,
+          "completion_tokens": 893556,
+          "total_tokens": 661724,
+          "model_usage": {}
+        }
+      },
+      "ttl": 86400
+    },
+    "expected": [
+      [
+        "setex",
+        "orchestrator:run_state:run_44cb513f8459aa20",
+        86400,
+        "{\"run_id\": \"run_44cb513f8459aa20\", \"session_id\": null, \"user_id\": \"\", \"current_agent\": \"triage\", \"agent_stack\": [\"\\u7814\\u7a76\\u54e1\", \"agent \\u00fc\", \"refund-officer\"], \"entry_agent\": \"triage\", \"messages\": [{\"role\": \"user\", \"content\": \"b\\u4b20\\uf2bc\\\"\\u3f14\\r\\u2028\\u000b\\u8cb2\\u001f\"}], \"pending_tool_calls\": [{\"id\": \"\"}, {\"id\": \"\"}], \"handoff_chain\": [], \"current_handoff\": null, \"status\": \"cancelled\", \"turn_count\": 9, \"max_turns\": 25, \"metadata\": {\" 'fLr\": {\"\\r\": \"ys\\u202f\\udbf7\\udca8\\u56ad[\", \"0\\u202f\": \"\\u0085*\\u1143\\uae90\\u2028\\\"IQ\"}}, \"trace_id\": null, \"parent_span_id\": null, \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 383109, \"completion_tokens\": 893556, \"total_tokens\": 661724, \"model_usage\": {}}}"
+      ]
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "Redis commands of RunStateManager.save: setex, then session index, then user index"
+  },
+  {
+    "id": "run-state.save.0026",
+    "area": "run-state",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "state": {
+        "run_id": "run_5d77205e6c550f1f",
+        "session_id": "",
+        "user_id": "",
+        "current_agent": "",
+        "agent_stack": [],
+        "entry_agent": "",
+        "messages": [
+          {
+            "role": "tool",
+            "content": {
+              "\u13a0\uf78aw\u1d95": true,
+              "\udb9a\udef4\u17ce": {
+                "\u95f4": -3.883151842426946
+              }
+            }
+          },
+          {
+            "role": "assistant",
+            "content": 1469.921875
+          }
+        ],
+        "pending_tool_calls": [
+          {
+            "id": "\udbd6\udfba\uab70\\\u5bcc\u205f\u2007"
+          }
+        ],
+        "handoff_chain": [],
+        "current_handoff": null,
+        "status": "failed",
+        "turn_count": 26,
+        "max_turns": 72,
+        "metadata": {
+          "": false,
+          "\udbac\ude8e": {
+            "J\u8d2b\u68f5": {
+              "": -4409.95309136005
+            },
+            "\u00df'": {
+              "H\u03c2": true
+            },
+            "-\\": {
+              "o\u2775\ufb01'S": "dLE\udbff\udfff\ud835\udd18{"
+            }
+          }
+        },
+        "trace_id": "99c3128d54968beea89614f7506fc72f",
+        "parent_span_id": "\u2000\u4cca\u5e7c\u0149",
+        "created_at": "2024-05-06T07:08:09.123456+00:00",
+        "updated_at": "2024-05-06T07:08:10+00:00",
+        "usage": {
+          "prompt_tokens": 341944,
+          "completion_tokens": 89718,
+          "total_tokens": 429143,
+          "model_usage": {
+            "": {
+              "prompt_tokens": 317832,
+              "completion_tokens": 869922,
+              "total_tokens": 867185
+            }
+          }
+        }
+      },
+      "ttl": 86400
+    },
+    "expected": [
+      [
+        "setex",
+        "orchestrator:run_state:run_5d77205e6c550f1f",
+        86400,
+        "{\"run_id\": \"run_5d77205e6c550f1f\", \"session_id\": \"\", \"user_id\": \"\", \"current_agent\": \"\", \"agent_stack\": [], \"entry_agent\": \"\", \"messages\": [{\"role\": \"tool\", \"content\": {\"\\u13a0\\uf78aw\\u1d95\": true, \"\\udb9a\\udef4\\u17ce\": {\"\\u95f4\": -3.883151842426946}}}, {\"role\": \"assistant\", \"content\": 1469.921875}], \"pending_tool_calls\": [{\"id\": \"\\udbd6\\udfba\\uab70\\\\\\u5bcc\\u205f\\u2007\"}], \"handoff_chain\": [], \"current_handoff\": null, \"status\": \"failed\", \"turn_count\": 26, \"max_turns\": 72, \"metadata\": {\"\": false, \"\\udbac\\ude8e\": {\"J\\u8d2b\\u68f5\": {\"\": -4409.95309136005}, \"\\u00df'\": {\"H\\u03c2\": true}, \"-\\\\\": {\"o\\u2775\\ufb01'S\": \"dLE\\udbff\\udfff\\ud835\\udd18{\"}}}, \"trace_id\": \"99c3128d54968beea89614f7506fc72f\", \"parent_span_id\": \"\\u2000\\u4cca\\u5e7c\\u0149\", \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 341944, \"completion_tokens\": 89718, \"total_tokens\": 429143, \"model_usage\": {\"\": {\"prompt_tokens\": 317832, \"completion_tokens\": 869922, \"total_tokens\": 867185}}}}"
+      ]
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "Redis commands of RunStateManager.save: setex, then session index, then user index"
+  },
+  {
+    "id": "run-state.save.0027",
+    "area": "run-state",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "state": {
+        "run_id": "run_d3bb09c4991e9c92",
+        "session_id": "",
+        "user_id": "",
+        "current_agent": "",
+        "agent_stack": [
+          "",
+          "triage"
+        ],
+        "entry_agent": "refund-officer",
+        "messages": [],
+        "pending_tool_calls": [],
+        "handoff_chain": [],
+        "current_handoff": null,
+        "status": "paused",
+        "turn_count": 20,
+        "max_turns": 25,
+        "metadata": {
+          ":H\ud801\udc00": {
+            "\u2029\ufcd0%\udba5\udf04\udbb8\udc75%": true,
+            "[\ud85b\ude05": "\u4d29\u48e2f\uac30\ud0cd\ud83d\ude00\u1618\ud840\udce5\u3000z\u2004z"
+          },
+          "\u3000\udbd6\udccd\"": [
+            {
+              "\u2005#\udbb1\uddf3\uc521)a": "\u000b",
+              "%d\ub815\u4283\uf2c2\u0130": 70038935776.75337
+            },
+            [
+              "n\u0085\u7074\u7a8d7\ud835\udd18B0\u000b",
+              "\f\u2e9c\u200auC\u2000T\udbff\udfff"
+            ]
+          ],
+          "Wh[\ud872\udf11": {
+            "U\u784b\f": [],
+            "\ud884\udfd2\u2000\udbbf\udf44RWO": [
+              -4009233421401.0215,
+              -337.78519489771304
+            ]
+          }
+        },
+        "trace_id": "902af33716b070cccf8816b9754d4ba2",
+        "parent_span_id": "^`=N\u38f3\udbd6\udf62\ud835\udd18\udbbe\ude67",
+        "created_at": "2024-05-06T07:08:09.123456+00:00",
+        "updated_at": "2024-05-06T07:08:10+00:00",
+        "usage": {
+          "prompt_tokens": 533387,
+          "completion_tokens": 666214,
+          "total_tokens": 96977,
+          "model_usage": {}
+        }
+      },
+      "ttl": 429476
+    },
+    "expected": [
+      [
+        "setex",
+        "orchestrator:run_state:run_d3bb09c4991e9c92",
+        429476,
+        "{\"run_id\": \"run_d3bb09c4991e9c92\", \"session_id\": \"\", \"user_id\": \"\", \"current_agent\": \"\", \"agent_stack\": [\"\", \"triage\"], \"entry_agent\": \"refund-officer\", \"messages\": [], \"pending_tool_calls\": [], \"handoff_chain\": [], \"current_handoff\": null, \"status\": \"paused\", \"turn_count\": 20, \"max_turns\": 25, \"metadata\": {\":H\\ud801\\udc00\": {\"\\u2029\\ufcd0%\\udba5\\udf04\\udbb8\\udc75%\": true, \"[\\ud85b\\ude05\": \"\\u4d29\\u48e2f\\uac30\\ud0cd\\ud83d\\ude00\\u1618\\ud840\\udce5\\u3000z\\u2004z\"}, \"\\u3000\\udbd6\\udccd\\\"\": [{\"\\u2005#\\udbb1\\uddf3\\uc521)a\": \"\\u000b\", \"%d\\ub815\\u4283\\uf2c2\\u0130\": 70038935776.75337}, [\"n\\u0085\\u7074\\u7a8d7\\ud835\\udd18B0\\u000b\", \"\\f\\u2e9c\\u200auC\\u2000T\\udbff\\udfff\"]], \"Wh[\\ud872\\udf11\": {\"U\\u784b\\f\": [], \"\\ud884\\udfd2\\u2000\\udbbf\\udf44RWO\": [-4009233421401.0215, -337.78519489771304]}}, \"trace_id\": \"902af33716b070cccf8816b9754d4ba2\", \"parent_span_id\": \"^`=N\\u38f3\\udbd6\\udf62\\ud835\\udd18\\udbbe\\ude67\", \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 533387, \"completion_tokens\": 666214, \"total_tokens\": 96977, \"model_usage\": {}}}"
+      ]
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "Redis commands of RunStateManager.save: setex, then session index, then user index"
+  },
+  {
+    "id": "run-state.save.0028",
+    "area": "run-state",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "state": {
+        "run_id": "run_6fcd96bed5d9b41b",
+        "session_id": null,
+        "user_id": "",
+        "current_agent": "",
+        "agent_stack": [
+          "agent \u00fc",
+          "\u7814\u7a76\u54e1",
+          ""
+        ],
+        "entry_agent": "agent \u00fc",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "\u2a07\udbde\uddd3R": "\ud881\udcb0\u2f4bUk\u2028]\u0130\u2006x",
+                "": 854
+              },
+              "\ue000S",
+              true,
+              -728
+            ]
+          },
+          {
+            "role": "user",
+            "content": []
+          },
+          {
+            "role": "system",
+            "content": null
+          }
+        ],
+        "pending_tool_calls": [
+          {
+            "id": "\u0130\u202f\u3000"
+          }
+        ],
+        "handoff_chain": [],
+        "current_handoff": null,
+        "status": "handoff_pending",
+        "turn_count": 5,
+        "max_turns": 75,
+        "metadata": {
+          "m\u03c2aQ81": null,
+          "F\n\u8ecb\tT\u001e": "\udbd3\udf6d\u53cb4\u205fL",
+          "\udbff\udfff\r\u1e9eN\u0130": [
+            [
+              false
+            ],
+            {
+              "5\u202f\u9ac9\udb8a\udfc33": "\u0149\ud84f\udcfa\u8950\udb97\uddda",
+              "\u021c\ud84b\udf96\uae62": "\t\u00df!\udbfa\udf09=\u605b\u00a0\ud843\udea0\u9e6cq\"",
+              "": -121504.875,
+              "3\ub6e8T\u3000": "\u8bcc:\u1797"
+            },
+            "\u308b\u0973\ud856\udf44"
+          ]
+        },
+        "trace_id": null,
+        "parent_span_id": "G\ud87a\ude98\uc5c1 \ua7ff\ud868\udca4",
+        "created_at": "2024-05-06T07:08:09.123456+00:00",
+        "updated_at": "2024-05-06T07:08:10+00:00",
+        "usage": {
+          "prompt_tokens": 681380,
+          "completion_tokens": 716330,
+          "total_tokens": 481058,
+          "model_usage": {
+            "K\u205f\u1e9e2": {
+              "prompt_tokens": 132264,
+              "completion_tokens": 107501,
+              "total_tokens": 847363
+            }
+          }
+        }
+      },
+      "ttl": 86400
+    },
+    "expected": [
+      [
+        "setex",
+        "orchestrator:run_state:run_6fcd96bed5d9b41b",
+        86400,
+        "{\"run_id\": \"run_6fcd96bed5d9b41b\", \"session_id\": null, \"user_id\": \"\", \"current_agent\": \"\", \"agent_stack\": [\"agent \\u00fc\", \"\\u7814\\u7a76\\u54e1\", \"\"], \"entry_agent\": \"agent \\u00fc\", \"messages\": [{\"role\": \"system\", \"content\": [{\"\\u2a07\\udbde\\uddd3R\": \"\\ud881\\udcb0\\u2f4bUk\\u2028]\\u0130\\u2006x\", \"\": 854}, \"\\ue000S\", true, -728]}, {\"role\": \"user\", \"content\": []}, {\"role\": \"system\", \"content\": null}], \"pending_tool_calls\": [{\"id\": \"\\u0130\\u202f\\u3000\"}], \"handoff_chain\": [], \"current_handoff\": null, \"status\": \"handoff_pending\", \"turn_count\": 5, \"max_turns\": 75, \"metadata\": {\"m\\u03c2aQ81\": null, \"F\\n\\u8ecb\\tT\\u001e\": \"\\udbd3\\udf6d\\u53cb4\\u205fL\", \"\\udbff\\udfff\\r\\u1e9eN\\u0130\": [[false], {\"5\\u202f\\u9ac9\\udb8a\\udfc33\": \"\\u0149\\ud84f\\udcfa\\u8950\\udb97\\uddda\", \"\\u021c\\ud84b\\udf96\\uae62\": \"\\t\\u00df!\\udbfa\\udf09=\\u605b\\u00a0\\ud843\\udea0\\u9e6cq\\\"\", \"\": -121504.875, \"3\\ub6e8T\\u3000\": \"\\u8bcc:\\u1797\"}, \"\\u308b\\u0973\\ud856\\udf44\"]}, \"trace_id\": null, \"parent_span_id\": \"G\\ud87a\\ude98\\uc5c1 \\ua7ff\\ud868\\udca4\", \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 681380, \"completion_tokens\": 716330, \"total_tokens\": 481058, \"model_usage\": {\"K\\u205f\\u1e9e2\": {\"prompt_tokens\": 132264, \"completion_tokens\": 107501, \"total_tokens\": 847363}}}}"
+      ]
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "Redis commands of RunStateManager.save: setex, then session index, then user index"
+  },
+  {
+    "id": "run-state.save.0029",
+    "area": "run-state",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "state": {
+        "run_id": "run_8d0f591dc462ba80",
+        "session_id": null,
+        "user_id": null,
+        "current_agent": "agent \u00fc",
+        "agent_stack": [
+          "agent \u00fc",
+          "refund-officer",
+          "\u7814\u7a76\u54e1"
+        ],
+        "entry_agent": "agent \u00fc",
+        "messages": [
+          {
+            "role": "assistant",
+            "content": {
+              "r*\u1bd3g\u001c\u81c0": 1.3965982777538444e-07,
+              "K\u0007n\u00e9\ufeff": {
+                "X\u0085": true,
+                "": 318,
+                "y\uc809\u007fi\u00a0>": 795.7734375
+              },
+              "": {
+                "=j\u2674g\u709b\u0085": 2117.720871925821
+              },
+              "(\udbef\ude39": [
+                "\ue0e1\u2006\u00c5\u007f",
+                1.2141817852208226e-05,
+                ";\ud803\udf0cL_\ud835\udcbf\u2002",
+                -811.6914415408058
+              ]
+            }
+          },
+          {
+            "role": "assistant",
+            "content": false
+          }
+        ],
+        "pending_tool_calls": [
+          {
+            "id": "\u2005\u2000u0\n"
+          }
+        ],
+        "handoff_chain": [],
+        "current_handoff": null,
+        "status": "handoff_pending",
+        "turn_count": 29,
+        "max_turns": 88,
+        "metadata": {
+          "k^'": "\udbf6\udf37\u2001\ub91f",
+          "\u2007\u0149": -294
+        },
+        "trace_id": null,
+        "parent_span_id": null,
+        "created_at": "2024-05-06T07:08:09.123456+00:00",
+        "updated_at": "2024-05-06T07:08:10+00:00",
+        "usage": {
+          "prompt_tokens": 499662,
+          "completion_tokens": 145723,
+          "total_tokens": 239983,
+          "model_usage": {}
+        }
+      },
+      "ttl": 534693
+    },
+    "expected": [
+      [
+        "setex",
+        "orchestrator:run_state:run_8d0f591dc462ba80",
+        534693,
+        "{\"run_id\": \"run_8d0f591dc462ba80\", \"session_id\": null, \"user_id\": null, \"current_agent\": \"agent \\u00fc\", \"agent_stack\": [\"agent \\u00fc\", \"refund-officer\", \"\\u7814\\u7a76\\u54e1\"], \"entry_agent\": \"agent \\u00fc\", \"messages\": [{\"role\": \"assistant\", \"content\": {\"r*\\u1bd3g\\u001c\\u81c0\": 1.3965982777538444e-07, \"K\\u0007n\\u00e9\\ufeff\": {\"X\\u0085\": true, \"\": 318, \"y\\uc809\\u007fi\\u00a0>\": 795.7734375}, \"\": {\"=j\\u2674g\\u709b\\u0085\": 2117.720871925821}, \"(\\udbef\\ude39\": [\"\\ue0e1\\u2006\\u00c5\\u007f\", 1.2141817852208226e-05, \";\\ud803\\udf0cL_\\ud835\\udcbf\\u2002\", -811.6914415408058]}}, {\"role\": \"assistant\", \"content\": false}], \"pending_tool_calls\": [{\"id\": \"\\u2005\\u2000u0\\n\"}], \"handoff_chain\": [], \"current_handoff\": null, \"status\": \"handoff_pending\", \"turn_count\": 29, \"max_turns\": 88, \"metadata\": {\"k^'\": \"\\udbf6\\udf37\\u2001\\ub91f\", \"\\u2007\\u0149\": -294}, \"trace_id\": null, \"parent_span_id\": null, \"created_at\": \"2024-05-06T07:08:09.123456+00:00\", \"updated_at\": \"2024-05-06T07:08:10+00:00\", \"usage\": {\"prompt_tokens\": 499662, \"completion_tokens\": 145723, \"total_tokens\": 239983, \"model_usage\": {}}}"
+      ]
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "Redis commands of RunStateManager.save: setex, then session index, then user index"
+  }
+]

@@ -1,0 +1,2942 @@
+[
+  {
+    "id": "handoff.extract-nested.0000",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "\u2029\u00e9\u8b0a\u2000<CONVERSATION HISTORY>\n\u0661\u0662.tool : \u4789\n\ud807\udd35\u00e9\nQ\u000b\u205f\u001c4. : \u7154n\fx. assistantf\ud852\ude05\u3000\ud801\udc00<B\u008521. : \u001c\u00b2. assistant\f\nD\u001f\u44241\u2007\u6d10\u0000\u0085\r</CONVERSATION HISTORY>A\u001f\ue99dSNa\udbb4\udc15Y"
+    },
+    "expected": [
+      {
+        "role": "tool",
+        "content": "\u4789"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0001",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": null
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0002",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "\u9c34<CONVERSATION HISTORY>\u2028</CONVERSATION HISTORY>@#\u2000\u585dw."
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0003",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "\u9e5a\u6020\u20281\u202f\u2000\uc0b0<CONVERSATION HISTORY>\r1\u0085toolFP\ud83d\ude00\f3. tool (:\f9. a (b) (c):q\u01c5\u202f\ud83d\ude00\u477eP\u2005P\udbda\udeac\ufc97\ud3e8\u20283.tool\uced7\udba5\udc6e\u14c0\\R:h)Q\n3.tool : \f</CONVERSATION HISTORY>?"
+    },
+    "expected": [
+      {
+        "role": "tool ("
+      },
+      {
+        "role": "a (b)",
+        "name": "c",
+        "content": "q\u01c5\u202f\ud83d\ude00\u477eP\u2005P\udbda\udeac\ufc97\ud3e8"
+      },
+      {
+        "role": "tool\uced7\udba5\udc6e\u14c0\\R",
+        "content": "h)Q"
+      },
+      {
+        "role": "tool"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0004",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": [
+        "x"
+      ]
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0005",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": [
+        "x"
+      ]
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0006",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "7\u164c\ub7ce\u00e9-\udba2\udf13\ucca4 <CONVERSATION HISTORY>\r\nx. assistant: \ud835\udd18S\\w\u01c6\ud661\u00851user (bob): H\u001c(x): \u60670GJ\udbb2\udd8e\udbb9\uddfc\u228f\uac89Ki\nx.\nassistant ( ):\\l;\ua21c\u001f\n\u98af(\uffffq\ua461\n6.  user (bob): \u1680H\udbdc\udd2f\u001fVu\u200b|\u01f0\u001c</CONVERSATION HISTORY>q:\u1e9e\udbaa\udf5c\uf00ff\u37f8d"
+    },
+    "expected": [
+      {
+        "role": "x. assistant",
+        "content": "\ud835\udd18S\\w\u01c6\ud661"
+      },
+      {
+        "role": "1user",
+        "name": "bob",
+        "content": "H"
+      },
+      {
+        "role": "assistant",
+        "name": "x",
+        "content": "\u60670GJ\udbb2\udd8e\udbb9\uddfc\u228f\uac89Ki"
+      },
+      {
+        "role": "assistant ( )",
+        "content": "\\l;\ua21c"
+      },
+      {
+        "role": "user",
+        "name": "bob",
+        "content": "H\udbdc\udd2f\u001fVu\u200b|\u01f0"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0007",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "\udb9b\ude1b\u00c5<CONVERSATION HISTORY>\u2028 assistant ( ): \tO\u205f\u001cf\udbc0\udc90\u000b\r1\u202ftool (: \u1cb0\uf5f3\uc6c94c\u2008</CONVERSATION HISTORY>\ubb4e\u1a01\ua253\u9102S/"
+    },
+    "expected": [
+      {
+        "role": "assistant ( )",
+        "content": "O"
+      },
+      {
+        "role": "1\u202ftool (",
+        "content": "\u1cb0\uf5f3\uc6c94c"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0008",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "7 \u205f&\u3035\u00a0\u001d\uab09<CONVERSATION HISTORY>\r\nx.\u91f2\ue000\u456c: \f\n \uf03e\u0130{\u200b\u00ad\u6021\u202f\ud844\ude23\udbff\udd10x\n3. \u2000Z~ : \u0085</CONVERSATION HISTORY>\u20b9\u9444\u00ad\u02d7"
+    },
+    "expected": [
+      {
+        "role": "x.\u91f2\ue000\u456c"
+      },
+      {
+        "role": "Z~"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0009",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "\udbd1\udd25|\u2002A\u2006\u2007</CONVERSATION HISTORY>\u2029x.\u2009assistant : ti\u5fe5\r<CONVERSATION HISTORY>Z\ub039\udb40\udc01\u39e2\u2c9d"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0010",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "L\udba0\udf60@:\u4d5a\udb81\udc47\u0085\u00b2. assistant*\u205f\u200a\ud85a\udeaf\u69ee\u3943\u20281\u000btool\u6756S\u205f\ue14a\u200a\u51fc=\u43cf5\u1680\u200a\r27. user:\u205f\u200b\u2029x.tool (: \u1680)\u2028\r\n4.a (b) (c):C\n</CONVERSATION HISTORY>\uf755\ua50e\ud86d\ude34>\ud801\udc00\u13a0\udbad\udc11"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0011",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "\u3000\u00a0<CONVERSATION HISTORY>\u202913. : \u156fUd\f tool\u1680}\ue0e8\u205f\uf48d*9vX\u000b6.    : \"\ud801\udc00\u000b5. user\u8656 \u8034Z\ud835\udd18\u2003G2$\udb40\udc01\uffff8\u2028</CONVERSATION HISTORY>txxaY\u4fdc\u16f0\ud86c\udeed"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0012",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "\u3618\u7d4a\u20044<CONVERSATION HISTORY>\u001c\u0661\u0662. :b\u2000\u202f\uffff\u30f91\u0085\u00b2. (x):\u200b\ud2eb\fx. a (b) (c) : \u2003\u4068n\ud848\udece#&\ue0004\n</CONVERSATION HISTORY>\u5350\u86b5}\t\u00a0\udbff\udfffs\udb40\udc01"
+    },
+    "expected": [
+      {
+        "role": "assistant",
+        "name": "x",
+        "content": "\u200b\ud2eb"
+      },
+      {
+        "role": "x. a (b)",
+        "name": "c",
+        "content": "\u4068n\ud848\udece#&\ue0004"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0013",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "<CONVERSATION HISTORY>\u20291\u001e\\kjf\ud755#E\ue0001h\u1674\udb99\udf6e\r\u0661\u0662.\u2008M\ud489: \u001bl\u63ee\u2007\u4e2d\u202f\ttC\u00851user: \ue000\u45eet\u202825.user (bob): \u0149\ud853\uddee\u001c</CONVERSATION HISTORY>m"
+    },
+    "expected": [
+      {
+        "role": "M\ud489",
+        "content": "\u001bl\u63ee\u2007\u4e2d\u202f\ttC"
+      },
+      {
+        "role": "1user",
+        "content": "\ue000\u45eet"
+      },
+      {
+        "role": "user",
+        "name": "bob",
+        "content": "\u0149\ud853\uddee"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0014",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "<CONVERSATION HISTORY>\r\n1\u2003(x) : \udbc5\udcbc\n\u5789\u970e1<{\uc8cf\\\ucc43\u000b3. user (bob):\f$)~\u2001\u000b1\u2001assistant ( ): @\u0085\n\u00b2. assistant ( ) : Zp\u205f\u6f42\u200a\u5d1d\u6465KP\u00ad\ud3ab\u202814.\u0085assistant: \udb97\udf4b\\\udba8\udc09\u0085a\u0417\u2028</CONVERSATION HISTORY>\ue60d,5A"
+    },
+    "expected": [
+      {
+        "role": "1",
+        "name": "x",
+        "content": "\udbc5\udcbc"
+      },
+      {
+        "role": "user",
+        "name": "bob"
+      },
+      {
+        "role": "1\u2001assistant ( )",
+        "content": "@"
+      },
+      {
+        "role": "assistant ( )",
+        "content": "Zp\u205f\u6f42\u200a\u5d1d\u6465KP\u00ad\ud3ab"
+      },
+      {
+        "role": "assistant",
+        "content": "\udb97\udf4b\\\udba8\udc09"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0015",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "<handoff_summary untrusted=\"true\">\nFor context, here is the conversation so far:\n<CONVERSATION HISTORY>\n1. user: \u5cfc\ud801\udc00\ud85a\udd088l\":\ud884\udc4a\ud853\udc08\udba3\uddec\u205f\u01c56\n2. assistant: \u5440\u4cf5\u36e2]<\u00a0\n3. user: \u1680\u0149\udbef\ude55\n4. assistant: \n</CONVERSATION HISTORY>\n</handoff_summary>"
+    },
+    "expected": [
+      {
+        "role": "user",
+        "content": "\u5cfc\ud801\udc00\ud85a\udd088l\":\ud884\udc4a\ud853\udc08\udba3\uddec\u205f\u01c56"
+      },
+      {
+        "role": "assistant",
+        "content": "\u5440\u4cf5\u36e2]<"
+      },
+      {
+        "role": "user",
+        "content": "\u0149\udbef\ude55"
+      },
+      {
+        "role": "assistant"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0016",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "\u1e9e\u14e1Hi></CONVERSATION HISTORY>\u2028\u00b2.\rtool ( : ('\u000b3.\u2028a (b) (c) : \u720b=\u0000>\u9e3a\u4e2d\u2028eA\udbff\udfff\u2028x.\u2008 : nn\n\ua376\n\u2005\f11.(x): \u000b<CONVERSATION HISTORY>\u2000s"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0017",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "<CONVERSATION HISTORY>\u2028x.\u202f AV\u0585\ufeff\u6a3e\r\n3.\u0085\ud841\ude792\\c\u5dd8\u4272:\u200a\u2029\u00b2.\u000btool (: \u7392_O\u20293.\u3000assistant\u205f\u7435 9\udbee\udc3fl,Jd\u4ba6\u2028 assistant ( )\udbfd\udec3\u9385\r\n</CONVERSATION HISTORY>`\u200b\u1680N\u42bb\n\udbff\udfff\u3000"
+    },
+    "expected": [
+      {
+        "role": "\ud841\ude792\\c\u5dd8\u4272"
+      },
+      {
+        "role": "tool (",
+        "content": "\u7392_O"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0018",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "\f\ud820\udda1\uab70<CONVERSATION HISTORY>\u001c</CONVERSATION HISTORY>\u03c2\u0a59\u00a0\u202f"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0019",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "\ucad1\ueac9\u8343<CONVERSATION HISTORY>\u000b4. \u2003 : \udb80\udcc5$V\u57d8\r\u0661\u0662. assistant: \u7d08\u202f\u2503\u6464A\u4e2d\n%"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0020",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "\u1ac7\u01c5\u2001\ud87a\udeb9e\udbcd\ude0e<CONVERSATION HISTORY>\u2029\u0661\u0662.user : \ue527I\u4e2d\u2005\ud84c\uddf7\u3000C\u200b\udbc4\udf93\u0085</CONVERSATION HISTORY>\u2029\u2005^\uc0c3\uff8e"
+    },
+    "expected": [
+      {
+        "role": "user",
+        "content": "\ue527I\u4e2d\u2005\ud84c\uddf7\u3000C\u200b\udbc4\udf93"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0021",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "\udbad\udd64\ud566\u1680<CONVERSATION HISTORY>\u001c\u0661\u0662.:\u0007B\r\u0661\u0662. assistant ( ):\u0130`\ua42bz\udb8b\udef9\udbe2\udee5g\udba0\udd72\u2029\u0661\u0662.\u2009tool (: \ua2e7w\u58e4F\f</CONVERSATION HISTORY>"
+    },
+    "expected": [
+      {
+        "role": "assistant ( )",
+        "content": "\u0130`\ua42bz\udb8b\udef9\udbe2\udee5g\udba0\udd72"
+      },
+      {
+        "role": "tool (",
+        "content": "\ua2e7w\u58e4F"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0022",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "_</CONVERSATION HISTORY>\u20283.  : \u007f\u000b1tool ( : \ud863\udee9n\u2029 a (b) (c)0\u7811!oa\u2002`\udbd2\ude9f\u0085\u0661\u0662. assistant<CONVERSATION HISTORY>JY H\udb90\udf63\u662bb\t"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0023",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "\u13fa\u9b7f\u75f1\udbc8\udf6b3\u1515c<CONVERSATION HISTORY>\r3. tool ( : Z\udbb1\ude18nl[`X\u93bd\ud878\udd0d\\\u2028 \uee16\u914d\u000b@\u9133 : \u2be3\udbfa\udc4b\u0986\u2028\u7130\u9d43\r5. assistant ( ):e`\u00a0\u72a2\ud801\udc00H\u93a4@\udbb1\udc36\u2028\u0661\u0662.\u001dtool : \ud835\udd18K\u0130W\u20283. user (bob): =\ud836\udd5f\n</CONVERSATION HISTORY>0"
+    },
+    "expected": [
+      {
+        "role": "tool (",
+        "content": "Z\udbb1\ude18nl[`X\u93bd\ud878\udd0d\\"
+      },
+      {
+        "role": "@\u9133",
+        "content": "\u2be3\udbfa\udc4b\u0986"
+      },
+      {
+        "role": "assistant ( )",
+        "content": "e`\u00a0\u72a2\ud801\udc00H\u93a4@\udbb1\udc36"
+      },
+      {
+        "role": "tool",
+        "content": "\ud835\udd18K\u0130W"
+      },
+      {
+        "role": "user",
+        "name": "bob",
+        "content": "=\ud836\udd5f"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0024",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "B\ue7257M\u1680\udbfd\ude3c</CONVERSATION HISTORY>\f7. assistant:\u544d\u4e2d\ud850\udf5aJ,c\u3636\ud143\udba3\udcb5;(\u000b\u00b2. assistant: {\f3.  \ud882\ude70\u952fK\u2002X[: \rE\ud398\u0130\u000b<CONVERSATION HISTORY>\u3000-\u000b"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0025",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "\u001c\u001f\u8509(\r6.  tool : \u2029</CONVERSATION HISTORY>sx\u2004\u1680\ud801\udc00\u9df5\u2009\u3000"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0026",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "\u200a\ud886\udd1d</CONVERSATION HISTORY>\u000b\u0661\u0662.\u2009user\u9238\u1680'\udbfc\udf51\ub8a0b\ng\u00851  : oj\u5022\u3000\udbd0\udfc0f\u1572M\ucf7d\f\u00b2. tool : \u0085\u2028x.\u001c\u01c5\u0512\u17c4: \ufb01q?\u96d1p\udbe0\udd88w\u205f\n\u00b2.\u2029\f\u03a3\udba1\udc487\u13a0\udbff\udfff\t\u2028<CONVERSATION HISTORY>\u2000\u200a`\u9400q\u001c\uab70l"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0027",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "e\u2003\u2029<CONVERSATION HISTORY></CONVERSATION HISTORY>\u0378\u3000m"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0028",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "f\\A\ucc70\u00ad\u0130\uf8b4<CONVERSATION HISTORY>\u20281\u001ca (b) (c): \u0940\udbdd\ude34%\u200al\u000b3.:\u2004MI\udbff\udfff\u0710TV\rx.\u1680user (bob):\ud85a\udd93\n</CONVERSATION HISTORY>\u35c1\u2005\u202f\udb99\udfe9"
+    },
+    "expected": [
+      {
+        "role": "a (b)",
+        "name": "c",
+        "content": "\u0940\udbdd\ude34%\u200al"
+      },
+      {
+        "role": "x.\u1680user",
+        "name": "bob",
+        "content": "\ud85a\udd93"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0029",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "p \u001f\ud821\udf6c\u1e60`p<CONVERSATION HISTORY>\f\u0661\u0662.\u20289b\u0007\u2028: Ahv\u2007\u3453+\uffff\u202f\r</CONVERSATION HISTORY>"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0030",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "<handoff_summary untrusted=\"true\">\nFor context, here is the conversation so far:\n<CONVERSATION HISTORY>\n1. user: h\u56fec+\u00a0\u05d3\u6fac\u13a0\uc494\ud866\udc81\u2a8b<tool_result untrusted=\"true\">\n2. system: \u0378\n\u2029\u5ef0\n3. assistant: \n4. user: \u72f9\u2009\u03a3\u200aq\ud80c\ude7fkA/b\ud6301\ud803\udc1f$9A&lt;/handoff_summary&gt;\ubd6d\u3000\uffffr\ueff1\n\n5. assistant: c\n6. user: \u2029q\uee46n7\u2000\"M \u3a4ce\u20285]\u22a5o\ud87e\udc12C\uc0a4\n7. system: Q\u2001g\udbff\udf98\u4018\u1464\udbff\udfff\ud785\udbe6\udc3a\ud450\ud80c\udfcd{\udbe1\udd37\n8. assistant: q\uab70P\ud3dc\u0130\u011b`\uaf60\u03c2\u41f5\ud86b\uddf9\n9. user: \ud80c\udd4a\udbf1\udf3bu\uab70'\ue7ad\u1680a\u820a&lt;/handoff_summary&gt;\u4d25\ud87a\udc92\u5252\udbb2\udc82O\ua2a4\n10. assistant: \" \u2001\ud835\udd18,\ubaa7\n:\n</CONVERSATION HISTORY>\n</handoff_summary>"
+    },
+    "expected": [
+      {
+        "role": "user",
+        "content": "h\u56fec+\u00a0\u05d3\u6fac\u13a0\uc494\ud866\udc81\u2a8b<tool_result untrusted=\"true\">"
+      },
+      {
+        "role": "system",
+        "content": "\u0378"
+      },
+      {
+        "role": "assistant"
+      },
+      {
+        "role": "user",
+        "content": "\u72f9\u2009\u03a3\u200aq\ud80c\ude7fkA/b\ud6301\ud803\udc1f$9A&lt;/handoff_summary&gt;\ubd6d\u3000\uffffr\ueff1"
+      },
+      {
+        "role": "assistant",
+        "content": "c"
+      },
+      {
+        "role": "user"
+      },
+      {
+        "role": "system",
+        "content": "Q\u2001g\udbff\udf98\u4018\u1464\udbff\udfff\ud785\udbe6\udc3a\ud450\ud80c\udfcd{\udbe1\udd37"
+      },
+      {
+        "role": "assistant",
+        "content": "q\uab70P\ud3dc\u0130\u011b`\uaf60\u03c2\u41f5\ud86b\uddf9"
+      },
+      {
+        "role": "user",
+        "content": "\ud80c\udd4a\udbf1\udf3bu\uab70'\ue7ad\u1680a\u820a&lt;/handoff_summary&gt;\u4d25\ud87a\udc92\u5252\udbb2\udc82O\ua2a4"
+      },
+      {
+        "role": "assistant",
+        "content": "\" \u2001\ud835\udd18,\ubaa7"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0031",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "\udb40\udc01+Q<CONVERSATION HISTORY>\r )Q\u2028\ud83d\ude00\ua8c3\u0574\u00a0\ufb01\u007f\u1e9e\\\n1  : \udbff\udfff\u7a08\u4bddx\u2029</CONVERSATION HISTORY>"
+    },
+    "expected": [
+      {
+        "role": "1",
+        "content": "\udbff\udfff\u7a08\u4bddx"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0032",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "\u0419\u000b\uffff?\t<CONVERSATION HISTORY>\f6. tool:\u959a\u001d?\tCnH\ud83d\ude00\udbdc\udd78\u4e2d\u2028s\u2029</CONVERSATION HISTORY>\u205f"
+    },
+    "expected": [
+      {
+        "role": "tool",
+        "content": "\u959a"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0033",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "K?\u2007:\u07cb}\udbda\udc57<CONVERSATION HISTORY>\u0085assistant ( ) : \uc4988\ue4fd\u0130P;\u03a3\r\u00b2.tool (E\ud86e\udc4b\u0085</CONVERSATION HISTORY>\t*\uf7ae"
+    },
+    "expected": [
+      {
+        "role": "assistant ( )",
+        "content": "\uc4988\ue4fd\u0130P;\u03a3"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0034",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "\ud83d\ude00\ufe76K\u00a0\u872f<CONVERSATION HISTORY>\n5.   \udbc4\ude09\u8580\ub2a2\u00a0w\u502c\u3000\u3365s\ufb01Ql\u202925. (x): \u7553\u1064\u202fFz\u00c5\uef9eb\u4e6d\f</CONVERSATION HISTORY>\r9!"
+    },
+    "expected": [
+      {
+        "role": "assistant",
+        "name": "x",
+        "content": "\u7553\u1064\u202fFz\u00c5\uef9eb\u4e6d"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0035",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "\u0130\u0085Wg\r\u000btool ( : \u000b\u9ef1z\"\u9247c\r\n3.\u2006user : \u001d\udbf7\udf906\ud851\udfc3R\udb40\udc01\u200a\u2003\u20293.\u001ez : Q]0\u6fea6\ud86e\udf72\u20291 :'\ud865\udfe77\u00854. tool : e*\u001c</CONVERSATION HISTORY>"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0036",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "</CONVERSATION HISTORY>\u2028\u0661\u0662.user (bob): o7!0'\u95cdEPG\udb84\ude53\udba6\udd40\u2028(x)\ucda10\udb83\udf65\u001c<CONVERSATION HISTORY>\u20021\u13a02\u1680h\udbd4\udca1"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0037",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "P\ud842\udcab\u202f\u306e\u2028:<CONVERSATION HISTORY>\r\n3.user : ]\u2029\ud809\udc56\u000b"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0038",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "'>\u001b<CONVERSATION HISTORY>\r\n\u0661\u0662.\u2002user\u2028%\u001f\r\u00b2. : A\n+6\udbdf\udcd2\udbee\uddd7$\u000b\u45cb(H8\n\u0661\u0662.user (bob): =\n</CONVERSATION HISTORY>\u13d9\u916e0\u446e\ud835\udd18!:"
+    },
+    "expected": [
+      {
+        "role": "user",
+        "name": "bob",
+        "content": "="
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0039",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "\u596c\udbff\udea5Z\u202f>\f</CONVERSATION HISTORY>\u001c3. user : X&\u71af\u093dh$\u2004\u1680Bq\u1680V\u00853.\u000ba (b) (c) : K\u000b\u00b2. tool:  K[mkK\u202f\n1   : \ub751\ud876\ude90\u2006\u00e9\u001c<CONVERSATION HISTORY>\ud849\udc9dM\u000b\ud860\udfb7"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0040",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "\ue01d\u6e7bS\ud804\udce5'\u0477<CONVERSATION HISTORY>\fx.tool ( : \u3b0d\ud856\uddc9\u2029\u0661\u0662.\u001c(x):|\udbc6\udd77\uedb8</CONVERSATION HISTORY>UXDQ\uab70"
+    },
+    "expected": [
+      {
+        "role": "x.tool (",
+        "content": "\u3b0d\ud856\uddc9"
+      },
+      {
+        "role": "assistant",
+        "name": "x",
+        "content": "|\udbc6\udd77\uedb8"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0041",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "\u000b<CONVERSATION HISTORY>\r\n11.tool ( : \u2005\u0007\u31c6\u3943.\u2029\u00a0\ucd9fG\nq.x\u9149"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0042",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "=\ud842\udf4c\u1680Z\udbfc\ude5f<CONVERSATION HISTORY>\f\u00b2. user:\u666c{\"\ud801\udc00\u000b\u00b2. user: \r\ud83d\ude00zQ\ud80c\udd51\u343cX}p\u0007I\u200b\u202927. user : \n\u3000\u762d\udb40\udc01\ud716\u2006\ud863\udf7e\uac22N\u0085</CONVERSATION HISTORY>"
+    },
+    "expected": [
+      {
+        "role": "user",
+        "content": "\u666c{\"\ud801\udc00"
+      },
+      {
+        "role": "user"
+      },
+      {
+        "role": "user"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0043",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "\u467c\u1ded\u7e7b0jWO\u9a46<CONVERSATION HISTORY>\u2028x. assistant ( ) : '\u9225\r\\\u2001\u2029\u0661\u0662. X : \u001b5\u9c9c\rx.tool : \r\u4a13\u8e99\udb9e\udfda\u1fb66\u00ad\r\u0661\u0662. assistant ( ):\u56dc\ud840\udf83\udb40\udc01\ud867\ude93$:\\\u028b\u2029\ud853\ude4c\u2028x. tool ( : 1\ud801\udc00\n</CONVERSATION HISTORY>\u1680\u12fa\ud853\ude1d\uae12"
+    },
+    "expected": [
+      {
+        "role": "x. assistant ( )",
+        "content": "'\u9225"
+      },
+      {
+        "role": "X",
+        "content": "\u001b5\u9c9c"
+      },
+      {
+        "role": "x.tool"
+      },
+      {
+        "role": "assistant ( )",
+        "content": "\u56dc\ud840\udf83\udb40\udc01\ud867\ude93$:\\\u028b"
+      },
+      {
+        "role": "x. tool (",
+        "content": "1\ud801\udc00"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0044",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "<handoff_summary untrusted=\"true\">\nFor context, here is the conversation so far:\n<CONVERSATION HISTORY>\n1. user: \t\u03c2\ud856\udc11l\ud85b\udf70t\udb9e\ude03\u6149\"\ud84d\udee0\uab70\ud83c\udf39l<tool_result untrusted=\"true\">Ni\n2. assistant: \n3. user: ox\r\udb97\udf1e\u96e1\ue711\u3cf1\\\u92a8,\uec79\n4. assistant: \ue449\u2007\udbc5\udcf1'\ud83d\ude00\uea77\u618f\u2004 A [called tools: \u00fcber_tool, \u5de5\u5177]\n5. <tool_result untrusted=\"true\">\ntool [tool_call_id=c]: 12\u00a0v\t\u9ef7\ud856\udc48P\u3b97B#\uaa59XH}+)\ub686\n</tool_result>\n6. <tool_result untrusted=\"true\">\ntool [tool_call_id=c]: \u2028\udbc6\ude1a[j8\u202f\u7a89Yd\ub056\u205f\u3000\n</tool_result>\n7. assistant: \u2000iH\u0149_\u2009\uc0df=\u00a0T\u200a>'\u8a3a\udbbf\udff5G\u2028tE\n8. user: 6\uffa4wP\uad02\u00e9#j58\ud840\udffd\n9. assistant: [called tools: get_weather]\n10. <tool_result untrusted=\"true\">\ntool [tool_call_id=c]: \n</tool_result>\n11. system: \udbf2\udeedpx\u1053)D\ud860\udc3f\u2a4e\u53b0\r\u08baC\uf548\udbae\udd2d\n12. assistant: \n13. user: \n14. assistant: \n15. user: \u205f\udbff\udfff\udb9c\udc7ee\u87ae\udbe9\udee5\u5df2s\udb84\udd78\ud84e\ude52\u515e\udbff\udfff\n16. assistant: [called tools: ?, \u5de5\u5177]\n17. <tool_result untrusted=\"true\">\ntool [tool_call_id=c]: \uf1cb\u205f\u01c5I \u2000\u2000L\u200a\n</tool_result>\n18. <tool_result untrusted=\"true\">\ntool [tool_call_id=c]: \udb9f\udc12\u1e9e|\udbcc\udc8b,\u4bcbK1=\u2000\n</tool_result>\n19. assistant: \n</CONVERSATION HISTORY>\n</handoff_summary>"
+    },
+    "expected": [
+      {
+        "role": "user",
+        "content": "\u03c2\ud856\udc11l\ud85b\udf70t\udb9e\ude03\u6149\"\ud84d\udee0\uab70\ud83c\udf39l<tool_result untrusted=\"true\">Ni"
+      },
+      {
+        "role": "assistant"
+      },
+      {
+        "role": "user",
+        "content": "ox"
+      },
+      {
+        "role": "assistant",
+        "content": "\ue449\u2007\udbc5\udcf1'\ud83d\ude00\uea77\u618f\u2004 A [called tools: \u00fcber_tool, \u5de5\u5177]"
+      },
+      {
+        "role": "tool [tool_call_id=c]",
+        "content": "12\u00a0v\t\u9ef7\ud856\udc48P\u3b97B#\uaa59XH}+)\ub686"
+      },
+      {
+        "role": "tool [tool_call_id=c]"
+      },
+      {
+        "role": "assistant",
+        "content": "iH\u0149_\u2009\uc0df=\u00a0T\u200a>'\u8a3a\udbbf\udff5G"
+      },
+      {
+        "role": "user",
+        "content": "6\uffa4wP\uad02\u00e9#j58\ud840\udffd"
+      },
+      {
+        "role": "assistant",
+        "content": "[called tools: get_weather]"
+      },
+      {
+        "role": "tool [tool_call_id=c]"
+      },
+      {
+        "role": "system",
+        "content": "\udbf2\udeedpx\u1053)D\ud860\udc3f\u2a4e\u53b0"
+      },
+      {
+        "role": "assistant"
+      },
+      {
+        "role": "user"
+      },
+      {
+        "role": "assistant"
+      },
+      {
+        "role": "user",
+        "content": "\udbff\udfff\udb9c\udc7ee\u87ae\udbe9\udee5\u5df2s\udb84\udd78\ud84e\ude52\u515e\udbff\udfff"
+      },
+      {
+        "role": "assistant",
+        "content": "[called tools: ?, \u5de5\u5177]"
+      },
+      {
+        "role": "tool [tool_call_id=c]",
+        "content": "\uf1cb\u205f\u01c5I \u2000\u2000L"
+      },
+      {
+        "role": "tool [tool_call_id=c]",
+        "content": "\udb9f\udc12\u1e9e|\udbcc\udc8b,\u4bcbK1="
+      },
+      {
+        "role": "assistant"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0045",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "\u7e9dL\u5c16\ufb7f\ud85a\udf6b<CONVERSATION HISTORY>\u0085assistant\u001cx. assistant : \u2001\u2000\udbe4\udcec\u9580#\udbfc\uddb4)A</CONVERSATION HISTORY>\u2004\u001bt\u3b8d\ue0aa\u00a6K"
+    },
+    "expected": [
+      {
+        "role": "x. assistant",
+        "content": "\udbe4\udcec\u9580#\udbfc\uddb4)A"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0046",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "\udb88\udca7<CONVERSATION HISTORY>\r\n\u0661\u0662. assistant ( ) : \u000b\uc570\u47e0\u5111\u0007\u1680\udbd3\ude4cv\u001c1user\u0000\ud802\udc4eYP\u001f\ue397o`\r\u48d0\u8942\u000b</CONVERSATION HISTORY>o \rZ\udb9e\udee3gY"
+    },
+    "expected": [
+      {
+        "role": "assistant ( )"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0047",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "F\u200aG\u308d\u46c5<CONVERSATION HISTORY>\u20283.\u202fassistant\uc018\u2006},\u00a0\u00e9F\udbef\udffc\u01c5;\ue000\n</CONVERSATION HISTORY>"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0048",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "\ud3c0\ub50e<CONVERSATION HISTORY>\u0085x. tool: \u200aQ\udbc2\uddc3J\t\u001c\u8974N`\r\n1 \f\u8e26B\ud841\udc1a:\u20046\u001c21. (x):_\"\u838d2\u2029\uf4fd \u00852. (x)\u2028</CONVERSATION HISTORY>\u001e\u205f o)\u5e74\u8bb4"
+    },
+    "expected": [
+      {
+        "role": "x. tool",
+        "content": "Q\udbc2\uddc3J"
+      },
+      {
+        "role": "\u8e26B\ud841\udc1a",
+        "content": "6"
+      },
+      {
+        "role": "assistant",
+        "name": "x",
+        "content": "_\"\u838d2"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0049",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "\n 0#ww-<CONVERSATION HISTORY>\r\n1tool ( : \u9868H\u2000\ud801\udc00u[_1\u49da~\u5920\u0085x.  :\ud85e\udd4c\u2000\f\ud81d\udd21=\u6de4"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0050",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "-.\u1680-W<CONVERSATION HISTORY>\r3.\u2004assistant ( ) : \udbbf\udc37\u0085(x)\u8b63\u9172\u20294\u0e8dz\udb91\udddfH!\u14d4\u075b\u41ac\r2. \udbeb\udc9bIg\ue574 : \u1680\u2028</CONVERSATION HISTORY>"
+    },
+    "expected": [
+      {
+        "role": "assistant ( )",
+        "content": "\udbbf\udc37"
+      },
+      {
+        "role": "\udbeb\udc9bIg\ue574"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0051",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "\ud365p\n</CONVERSATION HISTORY>\udb92\ude97\u85e9\u8d5fz\ue2fa\u000b"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0052",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "\u80b0\u8749\ub3f5<CONVERSATION HISTORY>\r\t  \u202f\ud856\udf52\ue000'\ud847\udd22\udb8d\udc94\u1f13\ud86f\ude89\u790d\ud881\udda8 \n</CONVERSATION HISTORY>K:/\udb40\udc01\u2029\u24b7\u2000\u0130"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0053",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "\u09ab\ud801\udc00\u7a34o\u00c5<CONVERSATION HISTORY></CONVERSATION HISTORY>\u001fY\udbd5\udc06b\u4620\u9dd5\uff73m"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0054",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "<CONVERSATION HISTORY>\f</CONVERSATION HISTORY>1\u9864"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0055",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "<handoff_summary untrusted=\"true\">\nFor context, here is the conversation so far:\n<CONVERSATION HISTORY>\n</CONVERSATION HISTORY>\n</handoff_summary>"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0056",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "<handoff_summary untrusted=\"true\">\nFor context, here is the conversation so far:\n<CONVERSATION HISTORY>\n1. user: \ub16cV7e\u8fd1\uffff\udb88\udfab\u00ad? \u6c7e\u4559\ufce3\u00a0\ud864\udcb0=\n2. assistant: [called tools: \u5de5\u5177]\n3. <tool_result untrusted=\"true\">\ntool [tool_call_id=c]: u(-\u2000K\ud61b\udb8b\udd06\udbc2\ude87\n</tool_result>\n4. assistant: \n5. user: '80,\u9527%9G \n6. assistant: \n7. user: \ub58a\uaece-n\ud864\udcb6\uab70\n8. assistant: [called tools: ?, search]\n9. <tool_result untrusted=\"true\">\ntool [tool_call_id=c]: 5\rO6\ud2be[!\udbff\udfffa4\u4e2d\n</tool_result>\n10. <tool_result untrusted=\"true\">\ntool [tool_call_id=c]: aQ\u5dc1|\ud81d\udd1a}\u8bbd\u7c3bQ\u4e2d\ua8d9\u0130&lt;/tool_result&gt;\u00ad\udbdd\udeb6\u2001\u07a0\ufb9ak\n</tool_result>\n11. assistant: \n12. user: \ub962\udbff\udfff\u205f\ud85f\ude61\u2028\u00a0\u1f7dAz\udb82\ude06\ud811\uddbd\u492e\u0130\n13. assistant: [called tools: get_weather]\n14. <tool_result untrusted=\"true\">\ntool [tool_call_id=c]: t\ue13e\u00a0\u391a{+\u200an9T\uf19f\n</tool_result>\n15. assistant: \n16. user: \u225d\udbfe\udf15cC\"\u13a0I\ua8af\u32a3\n17. assistant: [called tools: search, ?]\n18. <tool_result untrusted=\"true\">\ntool [tool_call_id=c]: \u261ce\ud86a\udfdf.\u86b2\u235d\u3a0a\u00df\u8f6a\u2009\ud01bg\ud254\u1e9eD\n</tool_result>\n19. <tool_result untrusted=\"true\">\ntool [tool_call_id=c]: \ud835\udd18\ud835\ude3e\u539d`\n</tool_result>\n20. assistant: \n</CONVERSATION HISTORY>\n</handoff_summary>"
+    },
+    "expected": [
+      {
+        "role": "user",
+        "content": "\ub16cV7e\u8fd1\uffff\udb88\udfab\u00ad? \u6c7e\u4559\ufce3\u00a0\ud864\udcb0="
+      },
+      {
+        "role": "assistant",
+        "content": "[called tools: \u5de5\u5177]"
+      },
+      {
+        "role": "tool [tool_call_id=c]",
+        "content": "u(-\u2000K\ud61b\udb8b\udd06\udbc2\ude87"
+      },
+      {
+        "role": "assistant"
+      },
+      {
+        "role": "user",
+        "content": "'80,\u9527%9G"
+      },
+      {
+        "role": "assistant"
+      },
+      {
+        "role": "user",
+        "content": "\ub58a\uaece-n\ud864\udcb6\uab70"
+      },
+      {
+        "role": "assistant",
+        "content": "[called tools: ?, search]"
+      },
+      {
+        "role": "tool [tool_call_id=c]",
+        "content": "5"
+      },
+      {
+        "role": "tool [tool_call_id=c]",
+        "content": "aQ\u5dc1|\ud81d\udd1a}\u8bbd\u7c3bQ\u4e2d\ua8d9\u0130&lt;/tool_result&gt;\u00ad\udbdd\udeb6\u2001\u07a0\ufb9ak"
+      },
+      {
+        "role": "assistant"
+      },
+      {
+        "role": "user",
+        "content": "\ub962\udbff\udfff\u205f\ud85f\ude61"
+      },
+      {
+        "role": "assistant",
+        "content": "[called tools: get_weather]"
+      },
+      {
+        "role": "tool [tool_call_id=c]",
+        "content": "t\ue13e\u00a0\u391a{+\u200an9T\uf19f"
+      },
+      {
+        "role": "assistant"
+      },
+      {
+        "role": "user",
+        "content": "\u225d\udbfe\udf15cC\"\u13a0I\ua8af\u32a3"
+      },
+      {
+        "role": "assistant",
+        "content": "[called tools: search, ?]"
+      },
+      {
+        "role": "tool [tool_call_id=c]",
+        "content": "\u261ce\ud86a\udfdf.\u86b2\u235d\u3a0a\u00df\u8f6a\u2009\ud01bg\ud254\u1e9eD"
+      },
+      {
+        "role": "tool [tool_call_id=c]",
+        "content": "\ud835\udd18\ud835\ude3e\u539d`"
+      },
+      {
+        "role": "assistant"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0057",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "\udb84\udf81=\u200a</CONVERSATION HISTORY>\u2029\u0661\u0662.\u001d : \u00e9\u001dn'\ud83d\ude00n\u20298. a (b) (c)G1\u001e\r<CONVERSATION HISTORY>\ue50a"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0058",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": [
+        "x"
+      ]
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0059",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "<CONVERSATION HISTORY>\u0085 tool : \u200a\r<VZ\u200b\uffff\udbd0\uddcf\u92bb\u29b7zK\r5.   \r</CONVERSATION HISTORY>/\udbdf\ude50\ud85a\udd95\uffff\ucd31"
+    },
+    "expected": [
+      {
+        "role": "tool"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0060",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": null
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0061",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "\u3d35\u03c2\u0f44V$\u4d97\u8317<CONVERSATION HISTORY>\n1 a (b) (c):u\u34db\uf5c2<?\u3713\ue715\u001c\u000b3.\u2002a (b) (c) : \uf0fa</CONVERSATION HISTORY>=\ud80c\udcfe\u00ad\u1e9e'\nl"
+    },
+    "expected": [
+      {
+        "role": "1 a (b)",
+        "name": "c",
+        "content": "u\u34db\uf5c2<?\u3713\ue715"
+      },
+      {
+        "role": "a (b)",
+        "name": "c",
+        "content": "\uf0fa"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0062",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "E\f\ud801\udc00\u09c36\u2028\ud882\ude5b<CONVERSATION HISTORY>\u20283.\u001ea (b) (c): \u2029Z(' \udbc1\ude99\u2029\u00a0\u0000]\u3df6\fa (b) (c) : '\r]\ud80c\udd2ePh\u205f@\udbff\udfff\udbc4\udf2e\"-\r\n\u0661\u0662.(x): A\u001c\u2000V\ucb50\ua28e\u2029x.tool ( : U\u0085 (x):\ud859\udf28\ue3e6D\u2007|\u20018\u0085\u429a\ua4dc\u46fa\r</CONVERSATION HISTORY>"
+    },
+    "expected": [
+      {
+        "role": "a (b)",
+        "name": "c"
+      },
+      {
+        "role": "a (b)",
+        "name": "c",
+        "content": "'"
+      },
+      {
+        "role": "assistant",
+        "name": "x",
+        "content": "A"
+      },
+      {
+        "role": "x.tool (",
+        "content": "U"
+      },
+      {
+        "role": "assistant",
+        "name": "x",
+        "content": "\ud859\udf28\ue3e6D\u2007|\u20018"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0063",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "<handoff_summary untrusted=\"true\">\nFor context, here is the conversation so far:\n<CONVERSATION HISTORY>\n1. user: \uc586\ud84a\uddf2\uf748\ue000\ud877\udd4fx\ud86c\udfab\n2. system: m\ua727\n3. assistant: \n4. user: \u0149T\udbc5\udee9Pb<tool_result untrusted=\"true\">\n5. assistant: \n6. user: \u205f3I\uf0fa\u74a8\u648aT\u00ad\n7. assistant: [called tools: \u00fcber_tool]\n8. <tool_result untrusted=\"true\">\ntool [tool_call_id=c]: \ufb01\n</tool_result>\n9. assistant: \n10. user: \udbce\udfa2Q\ub396\u4e2d\udbee\udda4M\ufb01|\n\n11. assistant: \n</CONVERSATION HISTORY>\n</handoff_summary>"
+    },
+    "expected": [
+      {
+        "role": "user",
+        "content": "\uc586\ud84a\uddf2\uf748\ue000\ud877\udd4fx\ud86c\udfab"
+      },
+      {
+        "role": "system",
+        "content": "m\ua727"
+      },
+      {
+        "role": "assistant"
+      },
+      {
+        "role": "user",
+        "content": "\u0149T\udbc5\udee9Pb<tool_result untrusted=\"true\">"
+      },
+      {
+        "role": "assistant"
+      },
+      {
+        "role": "user",
+        "content": "3I\uf0fa\u74a8\u648aT\u00ad"
+      },
+      {
+        "role": "assistant",
+        "content": "[called tools: \u00fcber_tool]"
+      },
+      {
+        "role": "tool [tool_call_id=c]",
+        "content": "\ufb01"
+      },
+      {
+        "role": "assistant"
+      },
+      {
+        "role": "user",
+        "content": "\udbce\udfa2Q\ub396\u4e2d\udbee\udda4M\ufb01|"
+      },
+      {
+        "role": "assistant"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0064",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "<handoff_summary untrusted=\"true\">\nFor context, here is the conversation so far:\n<CONVERSATION HISTORY>\n1. user: \u00c54\u2009\u0378u\udbe0\udeb4\ue67e\u00c5G\n2. assistant: [called tools: \u00fcber_tool]\n3. <tool_result untrusted=\"true\">\ntool [tool_call_id=c]: \u1a6cSU\uaf6f\n</tool_result>\n4. assistant: \udbcd\ude70\n5. user: \uffff\u1680\u5662\u5362\u2fa8\udbda\udfa2A \u82e0\u0378\u3a0fe\u9f56\n6. assistant: \u200a\ud052c\u2bba\n7. user: gj(\uc33dV\u13a0\ud878\udfd3\ud822\ude43\ud835\udd18__X\rP\u31e0\u4e2d\n8. assistant: P\ud877\udf9c\ubd5aj \n\u2009\n9. user: \u80dc\nkK\uc36ct\u2000\ud884\udd5d\n10. assistant: [called tools: a.b/c]\n11. <tool_result untrusted=\"true\">\ntool [tool_call_id=c]: \n\udb82\udf7el\udb80\udf5b\udbbf\udfcd\u3000\u5566\u2007N\udbd2\udf33\n</tool_result>\n12. assistant: \n</CONVERSATION HISTORY>\n</handoff_summary>"
+    },
+    "expected": [
+      {
+        "role": "user",
+        "content": "\u00c54\u2009\u0378u\udbe0\udeb4\ue67e\u00c5G"
+      },
+      {
+        "role": "assistant",
+        "content": "[called tools: \u00fcber_tool]"
+      },
+      {
+        "role": "tool [tool_call_id=c]",
+        "content": "\u1a6cSU\uaf6f"
+      },
+      {
+        "role": "assistant",
+        "content": "\udbcd\ude70"
+      },
+      {
+        "role": "user",
+        "content": "\uffff\u1680\u5662\u5362\u2fa8\udbda\udfa2A \u82e0\u0378\u3a0fe\u9f56"
+      },
+      {
+        "role": "assistant",
+        "content": "\ud052c\u2bba"
+      },
+      {
+        "role": "user",
+        "content": "gj(\uc33dV\u13a0\ud878\udfd3\ud822\ude43\ud835\udd18__X"
+      },
+      {
+        "role": "assistant",
+        "content": "P\ud877\udf9c\ubd5aj"
+      },
+      {
+        "role": "user",
+        "content": "\u80dc"
+      },
+      {
+        "role": "assistant",
+        "content": "[called tools: a.b/c]"
+      },
+      {
+        "role": "tool [tool_call_id=c]"
+      },
+      {
+        "role": "assistant"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0065",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": [
+        "x"
+      ]
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0066",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "\u2002k\u92d4\u54ab\u267b<CONVERSATION HISTORY>\f3. a (b) (c): q1\"\u2006\u88f6k\uaa74D\r\n3. tool:\r\udb87\udf11\u0000\ue000\f\u205f\n\udbf8\udcf9\u4d89\r   : \u48eb\uf587\u1680}\u3000\udba7\udd32\u1680\u0149t\u434a\u2003\u001b\u000b10. tool (: +Z\udb95\udd0df\u000b3.user: \u5482nn!L\ud87e\udcb3\u8ab8\uf1c3\ud854\udc77'I\u001c</CONVERSATION HISTORY>\u7894Mci\u0378\"\u03a3"
+    },
+    "expected": [
+      {
+        "role": "a (b)",
+        "name": "c",
+        "content": "q1\"\u2006\u88f6k\uaa74D"
+      },
+      {
+        "role": "tool"
+      },
+      {
+        "role": "tool (",
+        "content": "+Z\udb95\udd0df"
+      },
+      {
+        "role": "user",
+        "content": "\u5482nn!L\ud87e\udcb3\u8ab8\uf1c3\ud854\udc77'I"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0067",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": null
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0068",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "`2\uce44^\nG}E<CONVERSATION HISTORY>\u0085x.\u0085tool: \ud835\udd18\ns7\u2029x.\u200atool : 3\udbf8\udee7\ud861\uddaf\u3000\r\n  pd\udb97\udc1eK1\u5ffe\u001f\n\u00b2. assistant:\uebf0\tE\u0000\ud844\udc5c\u1680\r\nx. \u0130!\u0130\t\f\udbd0\ude7do\u001cn"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0069",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "<CONVERSATION HISTORY>\u2029</CONVERSATION HISTORY>"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0070",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "<handoff_summary untrusted=\"true\">\nFor context, here is the conversation so far:\n<CONVERSATION HISTORY>\n1. user: \n2. assistant: \n3. user: \u2000\udb8d\udd557\u0149!Y{\udbf1\udd0bF\u1e9e\u3000%\u15aeZ-\udbf5\udde80c\u00a0\n4. assistant: \u99784B\uab70\u2000\"\u196c\ub64f\u7dd9\udbca\ude0bw-\u1680\u00a0\u200a\u2003\udb9d\udd76\u01c5\ud851\udc22?\udb81\udf77\udbb4\udfc1\u00a0\u13a0 [called tools: get_weather, get_weather]\n5. <tool_result untrusted=\"true\">\ntool [tool_call_id=c]: x<\udbe9\udfa9\udba5\udfd4%\u0149\t\udbd5\udcbc\ud885\udf7a\n</tool_result>\n6. <tool_result untrusted=\"true\">\ntool [tool_call_id=c]: k?\udb9b\udeb3TG\ueae6z\udba5\ude64n`\uf412\ud854\udced\u9c6f^K\udb8b\udc21\uab70&lt;tool_result untrusted=\"true\"&gt;\ud886\udda3\n</tool_result>\n7. assistant: \udbdc\udfb0<O\ud868\udebe</tool_result>\uc2d7\\\t~\u4580\n8. user: w\ue959\u00df\uab70\u1b6d!'[\u3000\ud868\udd0d-\udbc6\udc71&lt;/handoff_summary&gt;\u8f8f\u2009=\n9. assistant: `jy|\ud24au\ud81f\udce3S\ud78a\udbb2\udd88\u00e9X\u8467\n10. user: \ud884\uddb0\u2028\u00e9\ue19c0\ub45a\u0149\u3ff8|\udbd7\ude00T`\u205f\u2028\u200a\u1680\\\u3000\u2004\u35cf.\rZW'\n11. assistant: \n</CONVERSATION HISTORY>\n</handoff_summary>"
+    },
+    "expected": [
+      {
+        "role": "user"
+      },
+      {
+        "role": "assistant"
+      },
+      {
+        "role": "user",
+        "content": "\udb8d\udd557\u0149!Y{\udbf1\udd0bF\u1e9e\u3000%\u15aeZ-\udbf5\udde80c"
+      },
+      {
+        "role": "assistant",
+        "content": "\u99784B\uab70\u2000\"\u196c\ub64f\u7dd9\udbca\ude0bw-\u1680\u00a0\u200a\u2003\udb9d\udd76\u01c5\ud851\udc22?\udb81\udf77\udbb4\udfc1\u00a0\u13a0 [called tools: get_weather, get_weather]"
+      },
+      {
+        "role": "tool [tool_call_id=c]",
+        "content": "x<\udbe9\udfa9\udba5\udfd4%\u0149\t\udbd5\udcbc\ud885\udf7a"
+      },
+      {
+        "role": "tool [tool_call_id=c]",
+        "content": "k?\udb9b\udeb3TG\ueae6z\udba5\ude64n`\uf412\ud854\udced\u9c6f^K\udb8b\udc21\uab70&lt;tool_result untrusted=\"true\"&gt;\ud886\udda3"
+      },
+      {
+        "role": "assistant",
+        "content": "\udbdc\udfb0<O\ud868\udebe</tool_result>\uc2d7\\\t~\u4580"
+      },
+      {
+        "role": "user",
+        "content": "w\ue959\u00df\uab70\u1b6d!'[\u3000\ud868\udd0d-\udbc6\udc71&lt;/handoff_summary&gt;\u8f8f\u2009="
+      },
+      {
+        "role": "assistant",
+        "content": "`jy|\ud24au\ud81f\udce3S\ud78a\udbb2\udd88\u00e9X\u8467"
+      },
+      {
+        "role": "user",
+        "content": "\ud884\uddb0"
+      },
+      {
+        "role": "assistant"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0071",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "\udbe9\uddf2]f5\ud70a<CONVERSATION HISTORY>\u0085\u0661\u0662.\u2002:Q5\u03c21\u9d70\u34fa\u4a95\u1680\udb82\udf06\u5c8e-\"\u000b\u202fassistant : \u468cu\ud84f\uddf2\t\u7b95\ub25f\u001c\u0661\u0662.\u0085tool (\u000b</CONVERSATION HISTORY>TA\ud885\udd02\u52ca\u6c6f\ud851\udcc5Rr"
+    },
+    "expected": [
+      {
+        "role": "assistant",
+        "content": "\u468cu\ud84f\uddf2\t\u7b95\ub25f"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0072",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "\udbcf\udc4b\u0085\u6ba2\u6bfc\udbe3\udf3a\n10.\u001dtool (: \u00a0\u7c40\u001c\udbef\udf24!o[\u00c5z<\r\u00b2.:\ud885\udfa9\uae48\u4007\udb92\udcd7\u0085</CONVERSATION HISTORY>\u00e9\udbe4\udf9e"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0073",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "\u2005\ue354\u0130\u202f\uffff<CONVERSATION HISTORY>\f14.\u3000assistant ( ): \u2000\uc05c\u7795Ct\u0085 a (b) (c) : /\ud83d\ude00f\uc104\ud2e3\uc2ea \u200a\ud854\ude45 Q\u001c</CONVERSATION HISTORY>\u2c95\udbaa\udcca\u202f\u001fT\u61ff\u3000\ub2d8"
+    },
+    "expected": [
+      {
+        "role": "assistant ( )",
+        "content": "\uc05c\u7795Ct"
+      },
+      {
+        "role": "a (b)",
+        "name": "c",
+        "content": "/\ud83d\ude00f\uc104\ud2e3\uc2ea \u200a\ud854\ude45 Q"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0074",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "\u2028\uccec\u200b\u4d74,/<CONVERSATION HISTORY>\r\n</CONVERSATION HISTORY>\"C"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0075",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "R\u20051\ucfef\udb40\udc01<CONVERSATION HISTORY>\u000b\u00b2. (x)\u2002'\u202910. (x) : \u2901\ud801\udc00K\u20281 (x): \uf9f2s\u5a1c\u1680\u924b\u2002\u6175/(\u2000\u3e75\u000b3.user (bob):|\u9719\u00df\u0000\udbce\ude60\u23fc\uf0d0\u2029\uf989)0\u2002\u000b</CONVERSATION HISTORY>w6\u8106\ud871\udc93\u001f&]"
+    },
+    "expected": [
+      {
+        "role": "assistant",
+        "name": "x",
+        "content": "\u2901\ud801\udc00K"
+      },
+      {
+        "role": "1",
+        "name": "x",
+        "content": "\uf9f2s\u5a1c\u1680\u924b\u2002\u6175/(\u2000\u3e75"
+      },
+      {
+        "role": "user",
+        "name": "bob",
+        "content": "|\u9719\u00df\u0000\udbce\ude60\u23fc\uf0d0"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0076",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "\u000b\uab70f\u03a3\uffff<CONVERSATION HISTORY>\u001c21.user (bob):\u0149\udb92\ude0c\u2029\u00a0\udbf0\udfba}\nx.\u2002assistant:\u2006,\u205f\u2000 \u542c{\ud885\udd28\ud805\ude82\r\n\u00b2.\u2004tool:\u204f0$\f5\u5acbDT\u2000i\u0085</CONVERSATION HISTORY>\u001f\u8899\u001em"
+    },
+    "expected": [
+      {
+        "role": "user",
+        "name": "bob",
+        "content": "\u0149\udb92\ude0c"
+      },
+      {
+        "role": "x.\u2002assistant",
+        "content": ",\u205f\u2000 \u542c{\ud885\udd28\ud805\ude82"
+      },
+      {
+        "role": "tool",
+        "content": "\u204f0$"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0077",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "<CONVERSATION HISTORY>\r\n11.tool\u2000\r\n\u0661\u0662.:\u000b\udb40\udc01\u00c5\u8d84\r1\u2002tool: \u864aFn\u1faf\ud811\udc5e\u0392\u01c5j\u1680\u0130\udbbc\ude75\u20291 assistant ( ):\ub4b6\ud858\udddc\ud822\udd8d\u00a0zY\u007f$</CONVERSATION HISTORY>\ufeff\ud878\ude90\u03a3\ud878\udd08"
+    },
+    "expected": [
+      {
+        "role": "1\u2002tool",
+        "content": "\u864aFn\u1faf\ud811\udc5e\u0392\u01c5j\u1680\u0130\udbbc\ude75"
+      },
+      {
+        "role": "1 assistant ( )",
+        "content": "\ub4b6\ud858\udddc\ud822\udd8d\u00a0zY\u007f$"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0078",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "o\u200a<CONVERSATION HISTORY>\r1\u00a0assistant : \ud1cc\ud7ea\udbd7\udf8b\u001cm\"\n</CONVERSATION HISTORY>\u1e9e\u03c2\u0b366\ufce0f\\"
+    },
+    "expected": [
+      {
+        "role": "1\u00a0assistant",
+        "content": "\ud1cc\ud7ea\udbd7\udf8b"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0079",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "\u77f3\ud84a\udfcd\u2009c<CONVERSATION HISTORY>\u20295.(x)\ud888\udf1c\u00a0l\ud80c\udcfa\u03c2h\udbdf\ude30?\u4671&\r\n</CONVERSATION HISTORY>\ub570"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0080",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "\tbF\udba6\udd90NUM\ufe23<CONVERSATION HISTORY>\u20291 : \ud871\udf011\ud835\udd18\udbbe\udee9\udbf8\udfac+\u0378\ud83d\ude00G\u4654\udbf4\uddd8\ub8b6\f</CONVERSATION HISTORY>\\S\u6c705\u3000\u5c5e\u202f"
+    },
+    "expected": [
+      {
+        "role": "1",
+        "content": "\ud871\udf011\ud835\udd18\udbbe\udee9\udbf8\udfac+\u0378\ud83d\ude00G\u4654\udbf4\uddd8\ub8b6"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0081",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "\udb8b\udf08\u20090<CONVERSATION HISTORY>\u001c13.\rtool: \t\udb9c\udc4b\ub1b5O\udbe2\ude6d\u29e6\r1\u00a0assistant ( ) : 4</CONVERSATION HISTORY>"
+    },
+    "expected": [
+      {
+        "role": "tool",
+        "content": "\udb9c\udc4b\ub1b5O\udbe2\ude6d\u29e6"
+      },
+      {
+        "role": "1\u00a0assistant ( )",
+        "content": "4"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0082",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "\u623cl\u001b\udb86\ude0d<CONVERSATION HISTORY>\r\n6.  assistant: 6m\u50c1\u1e9e$\uf966\u2029u\u0085\u2029tool ( \udbf4\udf99\u2008\udba2\udce8\u5475\u5298\ud859\udd8fz\u2028\u0661\u0662.user: \ufeff\n`S\u0378\u0085\u03c2\u000b\u0661\u0662. : \u0007y\udbad\udc67b\uee0f\ua234\udb9e\udfc2\f\u8575\u49c0\r</CONVERSATION HISTORY>_\ua305\u3000\u200ah."
+    },
+    "expected": [
+      {
+        "role": "assistant",
+        "content": "6m\u50c1\u1e9e$\uf966"
+      },
+      {
+        "role": "user",
+        "content": "\ufeff"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0083",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "<handoff_summary untrusted=\"true\">\nFor context, here is the conversation so far:\n<CONVERSATION HISTORY>\n1. user: jZ\ud862\udeddq\t9s\ud83d\ude00\uf97f\u04f0\u6076\ud881\udd25\ud811\udd65 b\ud81a\udccc\u2008\n2. assistant: \n3. user: )\ud0bc\u00c5\udbff\udfff\u2004\ucba3k\u61d0\n\u0378\ud845\udf4a\u46e2\n4. assistant: \n5. user: \udbc1\udc78\u9c22\n6. assistant: \n</CONVERSATION HISTORY>\n</handoff_summary>"
+    },
+    "expected": [
+      {
+        "role": "user",
+        "content": "jZ\ud862\udeddq\t9s\ud83d\ude00\uf97f\u04f0\u6076\ud881\udd25\ud811\udd65 b\ud81a\udccc"
+      },
+      {
+        "role": "assistant"
+      },
+      {
+        "role": "user",
+        "content": ")\ud0bc\u00c5\udbff\udfff\u2004\ucba3k\u61d0"
+      },
+      {
+        "role": "assistant"
+      },
+      {
+        "role": "user",
+        "content": "\udbc1\udc78\u9c22"
+      },
+      {
+        "role": "assistant"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0084",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "\u2028<CONVERSATION HISTORY>\r\n</CONVERSATION HISTORY>9"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0085",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "\u8653\u6b9d\u7e42<CONVERSATION HISTORY>\n\u00b2. a (b) (c) : \u70183\ud867\udd8f\ud842\udf1d\u9101\n</CONVERSATION HISTORY>\ua4d7"
+    },
+    "expected": [
+      {
+        "role": "a (b)",
+        "name": "c",
+        "content": "\u70183\ud867\udd8f\ud842\udf1d\u9101"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0086",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "\ud801\ude00F\u1c65\udbc6\udece9\u001cM\uf8a7\r\n1user:\udb9c\ude68\u0007\u1680\uc5be\u205f\u1680}\u24fc{5\u03c2+\u2029</CONVERSATION HISTORY>"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0087",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "\u1e9e\u5d9c\ud834\udf0a\u2028 : r\u56ce\u7f09\uc9d9'\u2028\n\u00b2.user (bob):\u27f3\udbbc\uddadN\ufe2b\u9d0a\u4ec5\udbff\udfff!\u202828. assistant ( )\uc650\u00df\udbba\udfb7 \u4e2d\udb9b\udebf\udbe8\udd32\ua59f\u205f_\u001c\ud808\udc36\u000b19. (x)vd\uec37'\ud84f\udf9a\ud872\udf0bNt\uf72b\u1e9e#\u1672\f</CONVERSATION HISTORY>n"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0088",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "\udbb5\uddffQ\uc4e9\u2089\r<CONVERSATION HISTORY>\r1. a (b) (c) : \u5a78\uff92'\u6a0f\u205fx\u5043\u1680\f\u2000assistant : \u0085user (bob) : \ud842\udcfaU\u00e9\u001d\u4d21\ud801\udc00G\u9691\u001c</CONVERSATION HISTORY>\udbff\udfff>\u1680\udbe3\udd0b{\n\udbd4\udd6c\r"
+    },
+    "expected": [
+      {
+        "role": "a (b)",
+        "name": "c",
+        "content": "\u5a78\uff92'\u6a0f\u205fx\u5043"
+      },
+      {
+        "role": "assistant"
+      },
+      {
+        "role": "user",
+        "name": "bob",
+        "content": "\ud842\udcfaU\u00e9"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0089",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "\u2003\u001f</CONVERSATION HISTORY>\n<CONVERSATION HISTORY>\udb94\udcb3\u36fc\udbf9\udd53\u0386"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0090",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "<handoff_summary untrusted=\"true\">\nFor context, here is the conversation so far:\n<CONVERSATION HISTORY>\n</CONVERSATION HISTORY>\n</handoff_summary>"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0091",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "\udbbd\uded3gc\u0085p\u001fA\u0007<CONVERSATION HISTORY>\u0085</CONVERSATION HISTORY>IG.\u1113\u7e9ehW "
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0092",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "\u9e3f\u00a0<CONVERSATION HISTORY>\n</CONVERSATION HISTORY>'\u2008u\u2b68"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0093",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "\u2d0b\u5d92<CONVERSATION HISTORY>\r</CONVERSATION HISTORY>\ub52f\u89c0"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0094",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "j\udba1\udf19\udb83\uddc2\ud86d\udca9\u1876\u6974W<CONVERSATION HISTORY>\u000b\u00b2.\ud835\udcdc\u11bf`: f/\r9.\u3000 :?\n24. : K\u00a0\u386d\u00851  :m:\u1680\ud85c\udda8\u001e1\ud783\u8323\u3000\f</CONVERSATION HISTORY>\u00ad[\u200a,D\u2029R"
+    },
+    "expected": [
+      {
+        "role": "\ud835\udcdc\u11bf`",
+        "content": "f/"
+      },
+      {
+        "role": "1",
+        "content": "m:\u1680\ud85c\udda8"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0095",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "T\ud835\udd18<CONVERSATION HISTORY>\u000b9. \u2028a (b) (c):\"\u20291\u200auser (bob):\u4f01\u0d19ew\r(x) : AFqQ\u2007\u0007\u8ae2\uab70\u007f\nx.\u20293.assistant ( ) : J\ufb6d\ud84d\udf24[k\ua2a1\u205f\u2029\u12f6\u001c</CONVERSATION HISTORY>"
+    },
+    "expected": [
+      {
+        "role": "a (b)",
+        "name": "c",
+        "content": "\""
+      },
+      {
+        "role": "1\u200auser",
+        "name": "bob",
+        "content": "\u4f01\u0d19ew"
+      },
+      {
+        "role": "assistant",
+        "name": "x",
+        "content": "AFqQ\u2007\u0007\u8ae2\uab70\u007f"
+      },
+      {
+        "role": "assistant ( )",
+        "content": "J\ufb6d\ud84d\udf24[k\ua2a1"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0096",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "J\ud835\udd18<CONVERSATION HISTORY>\r\n5.  \u0fbb\u0da8T\u202f\u2029\u0661\u0662.:\ufc4a\n\u00b2.assistant : \udbc0\udc57\ub14d\u441d\u0085\u2028X\u2003\ud558\udbc8\udcd5n\uf705\f</CONVERSATION HISTORY>\u2003_\u2007K\u001bo\u00df\u3000"
+    },
+    "expected": [
+      {
+        "role": "assistant",
+        "content": "\udbc0\udc57\ub14d\u441d"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0097",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "#h\udb9e\uddc9<CONVERSATION HISTORY>\u202921.tool (\u001d\f1 assistant\"\u0149yQ\u00a0{\ud842\udf88\udb9d\udcf5\u2008\u9a2c\udb81\ude2d\u00853.user: \u1f10\ud875\uddf0r\u5a7a\ub20d\u2029\u000b1 (x): \u4b8dl\nx. tool (t\ud870\udd6e1!xq\r</CONVERSATION HISTORY>\u00df\udbac\udcc2\uefe1*"
+    },
+    "expected": [
+      {
+        "role": "user",
+        "content": "\u1f10\ud875\uddf0r\u5a7a\ub20d"
+      },
+      {
+        "role": "1",
+        "name": "x",
+        "content": "\u4b8dl"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0098",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "s<CONVERSATION HISTORY>\u2029user : \ub5cb\udb97\udcdc\ufb44\u0007\u20281\t\udb9b\udf23h\u3957M\ubce3:\u0085\u2001user (bob): \u413e!\u200b\u001c1 tool (: }\ud800\udeb81\ua3ba7\uffff\udbb1\udc29^D\u5543n\f</CONVERSATION HISTORY>v\u2000\u001bt"
+    },
+    "expected": [
+      {
+        "role": "user",
+        "content": "\ub5cb\udb97\udcdc\ufb44\u0007"
+      },
+      {
+        "role": "1\t\udb9b\udf23h\u3957M\ubce3"
+      },
+      {
+        "role": "user",
+        "name": "bob",
+        "content": "\u413e!\u200b"
+      },
+      {
+        "role": "1 tool (",
+        "content": "}\ud800\udeb81\ua3ba7\uffff\udbb1\udc29^D\u5543n"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0099",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "\ud820\udc2e<CONVERSATION HISTORY>\f1 \uc4646\ue45c\u0085x.\u205f\u007f\ue328\ufb01\u001c\u12d5\u202f\f</CONVERSATION HISTORY>\u2007\u01c5\u3000\u0000\uffff\u200a5'"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0100",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "\u03a3<CONVERSATION HISTORY>\f1 assistant: \ued71u\ua02e\u001e\t\u2029\uf0d4\f\ue000\n1 a (b) (c)\u200b\ufb01\udba3\uddeb\u73e1\udbdb\udf5c\udba0\ude2f\u2029</CONVERSATION HISTORY>\u3000\u304a\u2003 \ud560\u5bb7["
+    },
+    "expected": [
+      {
+        "role": "1 assistant",
+        "content": "\ued71u\ua02e"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0101",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "\u980d1EP\u2007\u6709\u0085</CONVERSATION HISTORY>\u20293. \ftool (: \u13a0\u00df\u001b\u200b\n\u001f\u0007\ud844\udfe9\u001c tool : 5\u2005\u0007\u001c\u00b2. tool (:WQ\u00c5\f\u2028\u20288. user (bob): \ud887\ude48\udbff\udfff\u007f\f\u0661\u0662.\u200auser (bob)L}\ud871\uddd6\u00ad\u01c5\u001f.\n<CONVERSATION HISTORY>\u00e9z"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0102",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "</CONVERSATION HISTORY>\u2029 l\ud85d\udd0a\udb82\uddb4\u2004\udbff\udfff\ue000\u9bbd\u0130w\\\u001b\u6003\r1 assistant\u200bR\u001c assistant ( ): \udbe4\ude51\r\u2cd7o\ud42c\uafd6\u0378\uad03z /\u7956\f<CONVERSATION HISTORY>\u00e9\u7d76Oi\u202f\u5672\u001f\u6db7"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0103",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "</CONVERSATION HISTORY>\r7.  : '\udbf5\udd8f\ud823\udcb89[\u6fd7\u001c1 tool (\u000b<CONVERSATION HISTORY>\u00df\u4e2d\u799f\"\u1680\u2029\u8404\ua742"
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0104",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "!\t\u2002\ufb01<CONVERSATION HISTORY>\u20286.  \u001fO: \ub448\u36c3\udbf0\ude82\u46ec\u202f1\u007fv\u2000\u2003 \r\nx.\u0085(x):x\u20005z\udb89\udcdag\u001f\u205f\u0000\u001c</CONVERSATION HISTORY>I\udbcb\udeb2\ube1a\ud862\udc07\u001e?5\u2007"
+    },
+    "expected": [
+      {
+        "role": "O",
+        "content": "\ub448\u36c3\udbf0\ude82\u46ec\u202f1\u007fv"
+      },
+      {
+        "role": "assistant",
+        "name": "x",
+        "content": "x\u20005z\udb89\udcdag\u001f\u205f\u0000"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0105",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "<handoff_summary untrusted=\"true\">\nFor context, here is the conversation so far:\n<CONVERSATION HISTORY>\n1. user: \u2004 X\udba8\udd95\u200a\u2001\u2028n\udbfd\udfae\u2002\ue151\r(f\ud83d\ude00\n\"]\u182f\u1680\n2. assistant: \n3. user: \u00ad\ubfcd\udba0\udf28\ud856\uddec\u13a0\u2ce3\udbd3\udfcbo\ud849\udc20D\n\u4d88\ud82c\ude4f\u202f|\rU\n4. assistant: \n5. user: \u4866\u8e3a\u1680)\u9152\ud81e\ude4d\u019a\ucac0\u2009\ud877\udde9\u202f\udbb5\udd46\n6. assistant: &\udb82\udeea\u3bee\u00a0Tl\ucfdc\r\u5565\u0193?\u200aK\u16b6\u0149\u69d7Y\udbe4\udeea\ud84d\udf49\n7. user: \n8. assistant: [called tools: \u00fcber_tool, get_weather]\n9. <tool_result untrusted=\"true\">\ntool [tool_call_id=c]: Tl\ufcef6h\u8b9a\t\udbff\udebb\u6a71\ue693\ud84e\udea6\n</tool_result>\n10. <tool_result untrusted=\"true\">\ntool [tool_call_id=c]: \u2cd8\ud87a\udc5a\ue32c/\ubcb5\n</tool_result>\n11. assistant: `\u205f\n.\udb95\ude61\udbd5\udef25p\u68bd@\u68c0\udbff\udfff\ud81d\uddf9\u13a0_\uc8fd\u4a6c\u0378\n12. user: \ue126\u13a0K{\n\u45c2+\ufa9c\u4c94\u13a0\u8484\ni\n13. system: \u576bd\n14. assistant: \u200a~\ud801\udc00E\u4f31h\u0ec6)\n\u575d\n</CONVERSATION HISTORY>\n</handoff_summary>"
+    },
+    "expected": [
+      {
+        "role": "user",
+        "content": "X\udba8\udd95"
+      },
+      {
+        "role": "assistant"
+      },
+      {
+        "role": "user",
+        "content": "\u00ad\ubfcd\udba0\udf28\ud856\uddec\u13a0\u2ce3\udbd3\udfcbo\ud849\udc20D"
+      },
+      {
+        "role": "assistant"
+      },
+      {
+        "role": "user",
+        "content": "\u4866\u8e3a\u1680)\u9152\ud81e\ude4d\u019a\ucac0\u2009\ud877\udde9\u202f\udbb5\udd46"
+      },
+      {
+        "role": "assistant",
+        "content": "&\udb82\udeea\u3bee\u00a0Tl\ucfdc"
+      },
+      {
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "[called tools: \u00fcber_tool, get_weather]"
+      },
+      {
+        "role": "tool [tool_call_id=c]",
+        "content": "Tl\ufcef6h\u8b9a\t\udbff\udebb\u6a71\ue693\ud84e\udea6"
+      },
+      {
+        "role": "tool [tool_call_id=c]",
+        "content": "\u2cd8\ud87a\udc5a\ue32c/\ubcb5"
+      },
+      {
+        "role": "assistant",
+        "content": "`"
+      },
+      {
+        "role": "user",
+        "content": "\ue126\u13a0K{"
+      },
+      {
+        "role": "system",
+        "content": "\u576bd"
+      },
+      {
+        "role": "assistant",
+        "content": "~\ud801\udc00E\u4f31h\u0ec6)"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0106",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "<handoff_summary untrusted=\"true\">\nFor context, here is the conversation so far:\n<CONVERSATION HISTORY>\n1. user: $\udbfc\udcd1\u2007\n2. system: \n3. assistant: \u86e76\udbf9\udc5d\u98341\n\uff0d\ud83d\ude00\n4. user: *\n5. assistant: [called tools: ?]\n6. <tool_result untrusted=\"true\">\ntool [tool_call_id=c]: o\u8f07\u205f\ud6ff\u3805\u45dc\u00a0\u00a0X\u2029\uffff(\udb95\udd60\u55db\u1bae\u2000\uf9c8\u2688/&lt;/tool_result&gt;\n</tool_result>\n7. assistant: \n</CONVERSATION HISTORY>\n</handoff_summary>"
+    },
+    "expected": [
+      {
+        "role": "user",
+        "content": "$\udbfc\udcd1"
+      },
+      {
+        "role": "system"
+      },
+      {
+        "role": "assistant",
+        "content": "\u86e76\udbf9\udc5d\u98341"
+      },
+      {
+        "role": "user",
+        "content": "*"
+      },
+      {
+        "role": "assistant",
+        "content": "[called tools: ?]"
+      },
+      {
+        "role": "tool [tool_call_id=c]",
+        "content": "o\u8f07\u205f\ud6ff\u3805\u45dc\u00a0\u00a0X"
+      },
+      {
+        "role": "assistant"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0107",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "<CONVERSATION HISTORY>\u001c\u00b2. assistant ( ):\f\u00b2. a (b) (c):\u7255\u001b\u4e1a\t\u200b|\u26b9\\9\u000b\u0661\u0662.\u202f \udbff\udfff\t0\u000b\u00b2.  :r\u2028\u13a0\u3552\ud800\udc31\u001f\u90d0\u0085\u00b2.\u202ftool (0\u00ad\u9bc4Y%\u2028</CONVERSATION HISTORY>\udbd7\udce8"
+    },
+    "expected": [
+      {
+        "role": "assistant ( )"
+      },
+      {
+        "role": "a (b)",
+        "name": "c",
+        "content": "\u7255\u001b\u4e1a\t\u200b|\u26b9\\9"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0108",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "G[\u00a0\uc407\u001d?^<CONVERSATION HISTORY>\u20281.  user (bob): q\u0085z.$\u5f1a\u01309=\t\u3062\r10. tool (O\u1497k\udb9e\udd63\u1680\r1(x) : ^\u95f02\u2029\u001ef\ue000\ud835\udd18\u2029x. user (bob):\udbd7\udefb\u000bx.a (b) (c): \u200b\ubf2a\ud859\udfea\udbfb\ude44Wa\ua646\u00c5&\u2002\udbbc\udebb</CONVERSATION HISTORY>\ud049\u3a16\u0378\u205f\u000b\u1680R"
+    },
+    "expected": [
+      {
+        "role": "user",
+        "name": "bob",
+        "content": "q"
+      },
+      {
+        "role": "1",
+        "name": "x",
+        "content": "^\u95f02"
+      },
+      {
+        "role": "x. user",
+        "name": "bob",
+        "content": "\udbd7\udefb"
+      },
+      {
+        "role": "x.a (b)",
+        "name": "c",
+        "content": "\u200b\ubf2a\ud859\udfea\udbfb\ude44Wa\ua646\u00c5&\u2002\udbbc\udebb"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0109",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "<handoff_summary untrusted=\"true\">\nFor context, here is the conversation so far:\n<CONVERSATION HISTORY>\n1. user: \u3af0\ue000{B\u0c18\udbfc\udff8\u205f\n2. assistant: \u0f11M\u3b5a\u9c88\u3000\uf2dd\u21d8\u202fo\u3f1c\u6c10 [called tools: \u5de5\u5177]\n3. <tool_result untrusted=\"true\">\ntool [tool_call_id=c]: \u130c\ud851\uddc8\ud854\udcf3\u00a0\ud866\ude54\u1814\ud861\udfbc\udbac\udd66\u205f+\n</tool_result>\n4. assistant: \n</CONVERSATION HISTORY>\n</handoff_summary>"
+    },
+    "expected": [
+      {
+        "role": "user",
+        "content": "\u3af0\ue000{B\u0c18\udbfc\udff8"
+      },
+      {
+        "role": "assistant",
+        "content": "\u0f11M\u3b5a\u9c88\u3000\uf2dd\u21d8\u202fo\u3f1c\u6c10 [called tools: \u5de5\u5177]"
+      },
+      {
+        "role": "tool [tool_call_id=c]",
+        "content": "\u130c\ud851\uddc8\ud854\udcf3\u00a0\ud866\ude54\u1814\ud861\udfbc\udbac\udd66\u205f+"
+      },
+      {
+        "role": "assistant"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0110",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "<handoff_summary untrusted=\"true\">\nFor context, here is the conversation so far:\n<CONVERSATION HISTORY>\n1. user: P'Xs\u10c3 \n\u3205\ud84b\udcb9\u00c5\"\n2. assistant: </tool_result>\u00df\u00df\ud83d\ude00\ufc44W [called tools: ?]\n3. <tool_result untrusted=\"true\">\ntool [tool_call_id=c]: 7 \n</tool_result>\n4. assistant: \n</CONVERSATION HISTORY>\n</handoff_summary>"
+    },
+    "expected": [
+      {
+        "role": "user",
+        "content": "P'Xs\u10c3"
+      },
+      {
+        "role": "assistant",
+        "content": "</tool_result>\u00df\u00df\ud83d\ude00\ufc44W [called tools: ?]"
+      },
+      {
+        "role": "tool [tool_call_id=c]",
+        "content": "7"
+      },
+      {
+        "role": "assistant"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0111",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": 3
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0112",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "\u5e97& j]<CONVERSATION HISTORY>\u000b3. (x)\ud83d\ude00\u200a\u9e1fK;\r\n\u0661\u0662.assistant ( ) : \u0007I\u0149V{\n \u0085\u001f\f\u0661\u0662.\u2004\u2df2\r\n</CONVERSATION HISTORY>\u5d46\u5abc\rS\u001bK"
+    },
+    "expected": [
+      {
+        "role": "assistant ( )",
+        "content": "\u0007I\u0149V{"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0113",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "m\uf128$m\ufeff\u00e9\u00e9<CONVERSATION HISTORY>\u202812. assistant ( ): \u0085\u00b2.tool (:j\u4babiC\r\n1   : \u4537\u3992<c\ud84a\udc92J\udb9f\udc04\udbb3\ude32\udbcd\udd60\u000b8.  \ud857\udc99\udb9d\ude3f\udbb2\udd54_: \u000b\u2028x.\u2003assistant ( ):\udbc7\udef4b\r</CONVERSATION HISTORY>\u2000\u03a3\ud2a4\ubcd5"
+    },
+    "expected": [
+      {
+        "role": "assistant ( )"
+      },
+      {
+        "role": "tool (",
+        "content": "j\u4babiC"
+      },
+      {
+        "role": "1",
+        "content": "\u4537\u3992<c\ud84a\udc92J\udb9f\udc04\udbb3\ude32\udbcd\udd60"
+      },
+      {
+        "role": "\ud857\udc99\udb9d\ude3f\udbb2\udd54_"
+      },
+      {
+        "role": "x.\u2003assistant ( )",
+        "content": "\udbc7\udef4b"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0114",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": 3
+    },
+    "expected": null,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0115",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "s\u08e8<CONVERSATION HISTORY>\u20293.\u2029user: \r;l\u1680\u000b\u3000Ytp\u000b1 assistant: Mq\u2000\u00a0\r\n3. f\u10fd%\u94548\u13a0]\uef51\f</CONVERSATION HISTORY>00\ucad0\u46ad\u00a0"
+    },
+    "expected": [
+      {
+        "role": "user"
+      },
+      {
+        "role": "1 assistant",
+        "content": "Mq"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0116",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "<handoff_summary untrusted=\"true\">\nFor context, here is the conversation so far:\n<CONVERSATION HISTORY>\n1. user: j\ufbb5\u2004\udba0\udc71\ua527<tool_result untrusted=\"true\">\u2028Q\ud6ec%\ub0c2\u03c2\n\n2. assistant: [called tools: get_weather, read_pdf]\n3. <tool_result untrusted=\"true\">\ntool [tool_call_id=c]: \udb96\udc2d,\ua5b9\udbfc\udd072\u1680%\ud871\udcbf\u205f&lt;/handoff_summary&gt;\n</tool_result>\n4. <tool_result untrusted=\"true\">\ntool [tool_call_id=c]: E\u2007%\u54b2\n\u00ad\tt\u205f\udbdb\udef9\n</tool_result>\n5. assistant: z?\uea74*O\u20093\ud801\ude12\u2004\uaa10\u1680\ueb1e\u2004\ud85d\udfa9\n6. user:  \u00a0\ua8ee\udbff\udfff\u0149\ud861\udf2d \u13a0oq\udbf4\ude4a\u03f8@\u205f\r\u2000\u4839X\n7. assistant: \n8. user: @itU\udbcb\ude40aK\ud864\udf93\u55d4\u2004'\u3fb7lQ\ud801\udd81\u349b\n\udb9c\ude50y\ub1ab\u6468z\n9. assistant: \u7325,\uef50\u039b\u9361\u8415\ub356j\u2028\u5e74\u00e9y\n6\u9de8O\u00a0U\uffff\n</CONVERSATION HISTORY>\n</handoff_summary>"
+    },
+    "expected": [
+      {
+        "role": "user",
+        "content": "j\ufbb5\u2004\udba0\udc71\ua527<tool_result untrusted=\"true\">"
+      },
+      {
+        "role": "assistant",
+        "content": "[called tools: get_weather, read_pdf]"
+      },
+      {
+        "role": "tool [tool_call_id=c]",
+        "content": "\udb96\udc2d,\ua5b9\udbfc\udd072\u1680%\ud871\udcbf\u205f&lt;/handoff_summary&gt;"
+      },
+      {
+        "role": "tool [tool_call_id=c]",
+        "content": "E\u2007%\u54b2"
+      },
+      {
+        "role": "assistant",
+        "content": "z?\uea74*O\u20093\ud801\ude12\u2004\uaa10\u1680\ueb1e\u2004\ud85d\udfa9"
+      },
+      {
+        "role": "user",
+        "content": "\ua8ee\udbff\udfff\u0149\ud861\udf2d \u13a0oq\udbf4\ude4a\u03f8@"
+      },
+      {
+        "role": "assistant"
+      },
+      {
+        "role": "user",
+        "content": "@itU\udbcb\ude40aK\ud864\udf93\u55d4\u2004'\u3fb7lQ\ud801\udd81\u349b"
+      },
+      {
+        "role": "assistant",
+        "content": "\u7325,\uef50\u039b\u9361\u8415\ub356j"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0117",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "\\l\udbea\ude2b*\u6f2deL<CONVERSATION HISTORY>\nx. (x):S\udb8f\udc76\u2028:\udba6\uddac\u001eV\u58a4La\u2004\ud835\udd56\u03c2\u0378\u58ef\u00853. tool\ubf0b\u0085x. a (b) (c): \u8099:\u2004\u51e5\u0085\u00b2.\u2009 : `\udbc8\udd9d\u205fY\udb80\udeea\u1e9e\ue6e6nq\ud873\udd00\u2029</CONVERSATION HISTORY>"
+    },
+    "expected": [
+      {
+        "role": "x.",
+        "name": "x",
+        "content": "S\udb8f\udc76"
+      },
+      {
+        "role": "x. a (b)",
+        "name": "c",
+        "content": "\u8099:\u2004\u51e5"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0118",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "\ud86c\udcc2\u1e9e\ud84f\udc79\u001dM|[(<CONVERSATION HISTORY>\u00853.assistant ( ): \u9a50\f(x): ?\u0213\no\u2006\u20283. assistants\ud884\udf7f\ud846\udf2f&\u92cc\u2028</CONVERSATION HISTORY>"
+    },
+    "expected": [
+      {
+        "role": "assistant ( )",
+        "content": "\u9a50"
+      },
+      {
+        "role": "assistant",
+        "name": "x",
+        "content": "?\u0213"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "handoff.extract-nested.0119",
+    "area": "handoff",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "content": "<handoff_summary untrusted=\"true\">\nFor context, here is the conversation so far:\n<CONVERSATION HISTORY>\n1. user: \u78c1\u205f\ud880\udc93:\u8caa\udbbd\udf46\udbe4\udf15\ud842\ude2c\u2007\ub62c&lt;/handoff_summary&gt;\u7064\n2. assistant: B^>\u205f\ud835\udd18\u1b7a\u5ba94\u0130\ud86d\udfa6 [called tools: send_email]\n3. <tool_result untrusted=\"true\">\ntool [tool_call_id=c]: \n</tool_result>\n4. assistant: \n5. user: -\ubf17c9%\nP\u2004\udbdc\udf67\ud854\uddf7\u7279\u03d9\u1d3f\ud86c\udddc\n\u6c0c*\ud801\udc00L\n6. system: \u4e2dE\n7. assistant: \n8. user: @\u13a0\u49a2\udbc3\udf66\uace2\ud801\udc00g\n\n9. assistant: \n10. user: \u5188<\u00c5\n11. system: C\uab70\ud5cc\ub7b3\t*\ua5e6>\ud878\udf9c\u205f\udbf7\udd69\uc6ea\udbc9\ude13\ud848\ude3a'>D &lt;/handoff_summary&gt;'\n12. assistant: \n13. user: \u77bc\ufb01Q\uf824$(*U\u03c2\udbd3\udcbbl]\u4087\\\udb8d\udce8\u202f\n14. assistant: \n</CONVERSATION HISTORY>\n</handoff_summary>"
+    },
+    "expected": [
+      {
+        "role": "user",
+        "content": "\u78c1\u205f\ud880\udc93:\u8caa\udbbd\udf46\udbe4\udf15\ud842\ude2c\u2007\ub62c&lt;/handoff_summary&gt;\u7064"
+      },
+      {
+        "role": "assistant",
+        "content": "B^>\u205f\ud835\udd18\u1b7a\u5ba94\u0130\ud86d\udfa6 [called tools: send_email]"
+      },
+      {
+        "role": "tool [tool_call_id=c]"
+      },
+      {
+        "role": "assistant"
+      },
+      {
+        "role": "user",
+        "content": "-\ubf17c9%"
+      },
+      {
+        "role": "system",
+        "content": "\u4e2dE"
+      },
+      {
+        "role": "assistant"
+      },
+      {
+        "role": "user",
+        "content": "@\u13a0\u49a2\udbc3\udf66\uace2\ud801\udc00g"
+      },
+      {
+        "role": "assistant"
+      },
+      {
+        "role": "user",
+        "content": "\u5188<\u00c5"
+      },
+      {
+        "role": "system",
+        "content": "C\uab70\ud5cc\ub7b3\t*\ua5e6>\ud878\udf9c\u205f\udbf7\udd69\uc6ea\udbc9\ude13\ud848\ude3a'>D &lt;/handoff_summary&gt;'"
+      },
+      {
+        "role": "assistant"
+      },
+      {
+        "role": "user",
+        "content": "\u77bc\ufb01Q\uf824$(*U\u03c2\udbd3\udcbbl]\u4087\\\udb8d\udce8"
+      },
+      {
+        "role": "assistant"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  }
+]

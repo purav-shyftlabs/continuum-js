@@ -1,0 +1,37 @@
+[
+  {
+    "id": "headroom.retrieve-tool.0000",
+    "area": "headroom",
+    "kind": "encode",
+    "compare": "json-ordered",
+    "input": {},
+    "expected": {
+      "type": "function",
+      "function": {
+        "name": "continuum_headroom_retrieve",
+        "description": "Retrieve the original uncompressed content behind a compression marker like '[... compressed ... Retrieve more: hash=abc123]'. Call this only when the compressed view is insufficient to answer.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "hash": {
+              "type": "string",
+              "description": "The hex hash from the compression marker"
+            },
+            "query": {
+              "type": "string",
+              "description": "Optional: what you are looking for in the original"
+            }
+          },
+          "required": [
+            "hash"
+          ]
+        }
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  }
+]

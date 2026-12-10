@@ -1,0 +1,3959 @@
+[
+ {
+  "file": "continuum/__init__.py",
+  "lines": 445,
+  "classes": [],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   "continuum.agent",
+   "continuum.config",
+   "continuum.core",
+   "continuum.evaluation",
+   "continuum.exceptions",
+   "continuum.llm",
+   "continuum.logging",
+   "continuum.memory",
+   "continuum.observability",
+   "continuum.session",
+   "continuum.temporal",
+   "continuum.tools"
+  ]
+ },
+ {
+  "file": "continuum/cli.py",
+  "lines": 728,
+  "classes": [
+   "ProfileSpec"
+  ],
+  "functions": [
+   "compose_file_path",
+   "build_compose_command",
+   "render_managed_block",
+   "_user_value",
+   "apply_managed_env",
+   "_is_weak_minio_secret",
+   "ensure_minio_secret",
+   "_docker_available",
+   "_run",
+   "_env_file",
+   "_cmd_up",
+   "_cmd_down",
+   "_cmd_status",
+   "_cmd_logs",
+   "_cmd_config_path",
+   "_cmd_mcp_inspect",
+   "_read_catalogues",
+   "_cmd_mcp_diff",
+   "_cmd_mcp_approve",
+   "_cmd_mcp_rename",
+   "build_parser",
+   "main"
+  ],
+  "third_party": [],
+  "internal": [
+   "continuum.tools.mcp",
+   "continuum.tools.pinning",
+   "continuum.tools.types"
+  ]
+ },
+ {
+  "file": "continuum/config.py",
+  "lines": 564,
+  "classes": [
+   "Settings"
+  ],
+  "functions": [
+   "resolve_milvus_uri",
+   "_resolve_default_model",
+   "get_settings"
+  ],
+  "third_party": [
+   "dotenv",
+   "pydantic",
+   "pydantic_settings"
+  ],
+  "internal": [
+   "continuum.utils.secrets"
+  ]
+ },
+ {
+  "file": "continuum/exceptions.py",
+  "lines": 513,
+  "classes": [
+   "ErrorSeverity",
+   "ErrorCategory",
+   "OrchestratorError",
+   "PolicyDeniedError",
+   "ConfigurationError",
+   "InsecureConfigurationError",
+   "ValidationError",
+   "InputBlockedError",
+   "ObservabilityError",
+   "LangfuseError",
+   "TracingError",
+   "NetworkError",
+   "ProviderError"
+  ],
+  "functions": [
+   "set_error_reporter",
+   "get_error_reporter",
+   "wrap_exception"
+  ],
+  "third_party": [],
+  "internal": [
+   "continuum.utils.secrets"
+  ]
+ },
+ {
+  "file": "continuum/logging.py",
+  "lines": 753,
+  "classes": [
+   "LogLevel",
+   "LogContext",
+   "_Content",
+   "_Id",
+   "PromptContentFilter",
+   "JSONFormatter",
+   "DevelopmentFormatter",
+   "LangfuseHandler",
+   "OrchestratorLogger"
+  ],
+  "functions": [
+   "get_log_context",
+   "set_log_context",
+   "clear_log_context",
+   "log_content",
+   "_pseudonym",
+   "log_id",
+   "_context_for_output",
+   "setup_logging",
+   "get_logger",
+   "get_child_logger",
+   "logger_for_module",
+   "clear_loggers",
+   "get_logger_count"
+  ],
+  "third_party": [],
+  "internal": [
+   "continuum.config",
+   "continuum.observability.providers.langfuse_client",
+   "continuum.observability.providers.registry"
+  ]
+ },
+ {
+  "file": "continuum/protocols.py",
+  "lines": 58,
+  "classes": [
+   "ILLMClient",
+   "IMemoryClient",
+   "ISystemOneClassifier",
+   "ISessionClient"
+  ],
+  "functions": [],
+  "third_party": [],
+  "internal": []
+ },
+ {
+  "file": "continuum/temporal/__init__.py",
+  "lines": 136,
+  "classes": [],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   "continuum.temporal.activities",
+   "continuum.temporal.approval_adapter",
+   "continuum.temporal.client",
+   "continuum.temporal.config",
+   "continuum.temporal.exceptions",
+   "continuum.temporal.human_in_loop",
+   "continuum.temporal.registry",
+   "continuum.temporal.types",
+   "continuum.temporal.worker",
+   "continuum.temporal.workflows"
+  ]
+ },
+ {
+  "file": "continuum/temporal/activities.py",
+  "lines": 85,
+  "classes": [],
+  "functions": [
+   "run_agent_activity",
+   "send_notification_activity"
+  ],
+  "third_party": [
+   "temporalio"
+  ],
+  "internal": [
+   "continuum.temporal.registry",
+   "continuum.temporal.types"
+  ]
+ },
+ {
+  "file": "continuum/temporal/approval_adapter.py",
+  "lines": 269,
+  "classes": [],
+  "functions": [
+   "_heartbeat",
+   "_activity_workflow_id",
+   "_temporal_client",
+   "temporal_tool_approval",
+   "temporal_approval_handler"
+  ],
+  "third_party": [
+   "temporalio"
+  ],
+  "internal": [
+   "continuum.agent.approval",
+   "continuum.temporal.client"
+  ]
+ },
+ {
+  "file": "continuum/temporal/client.py",
+  "lines": 168,
+  "classes": [
+   "TemporalClient"
+  ],
+  "functions": [
+   "get_temporal_client",
+   "reset_temporal_client"
+  ],
+  "third_party": [
+   "temporalio"
+  ],
+  "internal": [
+   "continuum.connectors.temporal",
+   "continuum.logging",
+   "continuum.temporal.config",
+   "continuum.temporal.exceptions",
+   "continuum.temporal.workflows.agent_workflow"
+  ]
+ },
+ {
+  "file": "continuum/temporal/config.py",
+  "lines": 50,
+  "classes": [
+   "TemporalConfig"
+  ],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   "continuum.config"
+  ]
+ },
+ {
+  "file": "continuum/temporal/exceptions.py",
+  "lines": 164,
+  "classes": [
+   "TemporalError",
+   "TemporalConnectionError",
+   "TemporalWorkflowError",
+   "TemporalActivityError",
+   "AgentNotRegisteredError",
+   "ApprovalTimeoutError",
+   "WorkflowCancelledError"
+  ],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   "continuum.exceptions"
+  ]
+ },
+ {
+  "file": "continuum/temporal/human_in_loop.py",
+  "lines": 131,
+  "classes": [
+   "ApprovalNotificationConfig",
+   "HumanInLoopManager"
+  ],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   "continuum.temporal.client",
+   "continuum.temporal.types",
+   "continuum.temporal.workflows.agent_workflow"
+  ]
+ },
+ {
+  "file": "continuum/temporal/registry.py",
+  "lines": 122,
+  "classes": [
+   "AgentRegistry"
+  ],
+  "functions": [
+   "get_agent_registry",
+   "reset_agent_registry"
+  ],
+  "third_party": [],
+  "internal": [
+   "continuum.agent.base",
+   "continuum.agent.runner",
+   "continuum.temporal.exceptions"
+  ]
+ },
+ {
+  "file": "continuum/temporal/types.py",
+  "lines": 204,
+  "classes": [
+   "StepType",
+   "AgentStep",
+   "ApprovalStep",
+   "ParallelStep",
+   "ConditionalStep",
+   "WaitStep",
+   "AgentActivityParams",
+   "AgentActivityResult",
+   "NotificationParams",
+   "ApprovalRequest",
+   "ApprovalDecision",
+   "WorkflowInput",
+   "WorkflowResult"
+  ],
+  "functions": [
+   "parse_step",
+   "is_authorized"
+  ],
+  "third_party": [
+   "pydantic"
+  ],
+  "internal": []
+ },
+ {
+  "file": "continuum/temporal/worker.py",
+  "lines": 151,
+  "classes": [
+   "WorkerManager"
+  ],
+  "functions": [
+   "get_worker_manager",
+   "reset_worker_manager"
+  ],
+  "third_party": [
+   "temporalio"
+  ],
+  "internal": [
+   "continuum.logging",
+   "continuum.temporal.activities",
+   "continuum.temporal.client",
+   "continuum.temporal.config",
+   "continuum.temporal.registry",
+   "continuum.temporal.workflows.agent_workflow",
+   "continuum.temporal.workflows.loop_workflow",
+   "continuum.temporal.workflows.parallel_workflow",
+   "continuum.temporal.workflows.sequential_workflow"
+  ]
+ },
+ {
+  "file": "continuum/temporal/workflows/__init__.py",
+  "lines": 15,
+  "classes": [],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   "continuum.temporal.workflows.agent_workflow",
+   "continuum.temporal.workflows.loop_workflow",
+   "continuum.temporal.workflows.parallel_workflow",
+   "continuum.temporal.workflows.sequential_workflow"
+  ]
+ },
+ {
+  "file": "continuum/temporal/workflows/agent_workflow.py",
+  "lines": 622,
+  "classes": [
+   "AgentWorkflow"
+  ],
+  "functions": [
+   "_current_workflow_id"
+  ],
+  "third_party": [
+   "temporalio"
+  ],
+  "internal": [
+   "continuum.temporal.types"
+  ]
+ },
+ {
+  "file": "continuum/temporal/workflows/loop_workflow.py",
+  "lines": 209,
+  "classes": [
+   "LoopWorkflowInput",
+   "LoopAgentWorkflow"
+  ],
+  "functions": [],
+  "third_party": [
+   "temporalio"
+  ],
+  "internal": [
+   "continuum.temporal.types"
+  ]
+ },
+ {
+  "file": "continuum/temporal/workflows/parallel_workflow.py",
+  "lines": 111,
+  "classes": [
+   "ParallelWorkflowInput",
+   "ParallelAgentWorkflow"
+  ],
+  "functions": [],
+  "third_party": [
+   "temporalio"
+  ],
+  "internal": [
+   "continuum.temporal.types"
+  ]
+ },
+ {
+  "file": "continuum/temporal/workflows/sequential_workflow.py",
+  "lines": 193,
+  "classes": [
+   "SequentialWorkflowInput",
+   "SequentialAgentWorkflow"
+  ],
+  "functions": [],
+  "third_party": [
+   "temporalio"
+  ],
+  "internal": [
+   "continuum.temporal.types"
+  ]
+ },
+ {
+  "file": "continuum/connectors/__init__.py",
+  "lines": 34,
+  "classes": [],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   "continuum.connectors.base",
+   "continuum.connectors.registry"
+  ]
+ },
+ {
+  "file": "continuum/connectors/base.py",
+  "lines": 111,
+  "classes": [
+   "ConnectionMode",
+   "BaseConnector"
+  ],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   "continuum.logging"
+  ]
+ },
+ {
+  "file": "continuum/connectors/langfuse.py",
+  "lines": 104,
+  "classes": [
+   "LangfuseConnector"
+  ],
+  "functions": [],
+  "third_party": [
+   "langfuse"
+  ],
+  "internal": [
+   "continuum.connectors.base",
+   "continuum.logging",
+   "continuum.observability.config",
+   "continuum.utils.secrets"
+  ]
+ },
+ {
+  "file": "continuum/connectors/redis.py",
+  "lines": 156,
+  "classes": [
+   "RedisConnector"
+  ],
+  "functions": [],
+  "third_party": [
+   "redis"
+  ],
+  "internal": [
+   "continuum.connectors.base",
+   "continuum.logging",
+   "continuum.security.secrets_guard",
+   "continuum.session.config",
+   "continuum.utils.secrets"
+  ]
+ },
+ {
+  "file": "continuum/connectors/registry.py",
+  "lines": 89,
+  "classes": [],
+  "functions": [
+   "register_connector",
+   "get_connector",
+   "list_connectors",
+   "all_connectors",
+   "register_default_connectors",
+   "unregister_connector",
+   "health_check_all"
+  ],
+  "third_party": [],
+  "internal": [
+   "continuum.connectors.base",
+   "continuum.connectors.langfuse",
+   "continuum.connectors.redis",
+   "continuum.connectors.temporal",
+   "continuum.connectors.vector_store",
+   "continuum.logging"
+  ]
+ },
+ {
+  "file": "continuum/connectors/temporal.py",
+  "lines": 110,
+  "classes": [
+   "TemporalConnector"
+  ],
+  "functions": [],
+  "third_party": [
+   "temporalio"
+  ],
+  "internal": [
+   "continuum.connectors.base",
+   "continuum.logging",
+   "continuum.temporal.config",
+   "continuum.temporal.exceptions",
+   "continuum.utils.secrets"
+  ]
+ },
+ {
+  "file": "continuum/connectors/vector_store.py",
+  "lines": 212,
+  "classes": [
+   "VectorStoreConnector"
+  ],
+  "functions": [],
+  "third_party": [
+   "pymilvus",
+   "qdrant_client"
+  ],
+  "internal": [
+   "continuum.config",
+   "continuum.connectors.base",
+   "continuum.logging",
+   "continuum.memory.config",
+   "continuum.security.secrets_guard",
+   "continuum.utils.secrets"
+  ]
+ },
+ {
+  "file": "continuum/infra/__init__.py",
+  "lines": 5,
+  "classes": [],
+  "functions": [],
+  "third_party": [],
+  "internal": []
+ },
+ {
+  "file": "continuum/tools/__init__.py",
+  "lines": 111,
+  "classes": [],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   ".exceptions",
+   ".executor",
+   ".mcp",
+   ".pinning",
+   ".schema",
+   ".types",
+   ".util"
+  ]
+ },
+ {
+  "file": "continuum/tools/exceptions.py",
+  "lines": 106,
+  "classes": [
+   "ToolError",
+   "MCPError",
+   "MCPConnectionError",
+   "MCPToolError",
+   "MCPServerUnreviewedError",
+   "ToolArgumentError"
+  ],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   "continuum.exceptions"
+  ]
+ },
+ {
+  "file": "continuum/tools/executor.py",
+  "lines": 1130,
+  "classes": [
+   "ToolExecutorConfig",
+   "RateLimiter",
+   "ToolExecutor"
+  ],
+  "functions": [
+   "_combined_unreviewed_error"
+  ],
+  "third_party": [
+   "mcp"
+  ],
+  "internal": [
+   "continuum.agent.approval",
+   "continuum.agent.exceptions",
+   "continuum.llm.types",
+   "continuum.logging",
+   "continuum.observability.decorators",
+   "continuum.security.policy",
+   "continuum.tools.exceptions",
+   "continuum.tools.mcp",
+   "continuum.tools.types",
+   "continuum.tools.util"
+  ]
+ },
+ {
+  "file": "continuum/tools/mcp.py",
+  "lines": 2115,
+  "classes": [
+   "MCPServer",
+   "_MCPServerWithClientSession",
+   "MCPServerStdioParams",
+   "MCPServerStdio",
+   "MCPServerSseParams",
+   "MCPServerSse",
+   "MCPServerStreamableHttpParams",
+   "MCPServerStreamableHttp",
+   "FunctionTool",
+   "MCPServerFunction"
+  ],
+  "functions": [
+   "_clean_schema",
+   "_tool_digest",
+   "_clean_tool",
+   "_union_members",
+   "_resolve_hints",
+   "_type_to_schema",
+   "_schema_from_function",
+   "function_tool",
+   "_coerce_to_function_tool"
+  ],
+  "third_party": [
+   "anyio",
+   "mcp",
+   "pydantic",
+   "typing_extensions"
+  ],
+  "internal": [
+   "continuum.exceptions",
+   "continuum.llm.untrusted_content",
+   "continuum.logging",
+   "continuum.observability.metrics",
+   "continuum.tools.exceptions",
+   "continuum.tools.pinning",
+   "continuum.tools.schema",
+   "continuum.tools.types"
+  ]
+ },
+ {
+  "file": "continuum/tools/pinning.py",
+  "lines": 624,
+  "classes": [
+   "ToolDiff"
+  ],
+  "functions": [
+   "snapshot_tool_digests",
+   "load_pins",
+   "save_pins",
+   "diff_catalogs",
+   "_gutter",
+   "format_catalog_diff",
+   "approve_tools",
+   "review_server",
+   "rename_server",
+   "find_identical_catalog",
+   "_format_schema_descriptions",
+   "format_tool_catalog"
+  ],
+  "third_party": [
+   "mcp"
+  ],
+  "internal": [
+   "continuum.llm.untrusted_content",
+   "continuum.logging",
+   "continuum.tools.mcp",
+   "continuum.tools.util"
+  ]
+ },
+ {
+  "file": "continuum/tools/schema.py",
+  "lines": 479,
+  "classes": [],
+  "functions": [
+   "normalize_schema_for_llm",
+   "_normalize_schema_node",
+   "_normalize_array_schema",
+   "_normalize_object_schema",
+   "_apply_strict_mode",
+   "_infer_type",
+   "ensure_strict_json_schema",
+   "_type_matches",
+   "validate_arguments_against_schema"
+  ],
+  "third_party": [],
+  "internal": [
+   "continuum.logging",
+   "continuum.tools.exceptions"
+  ]
+ },
+ {
+  "file": "continuum/tools/types.py",
+  "lines": 767,
+  "classes": [
+   "MCPToolArtifact",
+   "RunArtifacts",
+   "ToolContextVariable",
+   "ToolContextConfig",
+   "ToolChangeEvent",
+   "ToolTrustConfig",
+   "ToolContextState",
+   "HttpClientFactory",
+   "ToolFilterContext",
+   "ToolFilterStatic"
+  ],
+  "functions": [
+   "_settings",
+   "create_static_tool_filter"
+  ],
+  "third_party": [
+   "httpx",
+   "mcp",
+   "typing_extensions"
+  ],
+  "internal": [
+   "continuum.config",
+   "continuum.utils.secrets"
+  ]
+ },
+ {
+  "file": "continuum/tools/util.py",
+  "lines": 719,
+  "classes": [
+   "MCPUtil"
+  ],
+  "functions": [
+   "sanitize_name_component",
+   "build_namespaced_tool_name"
+  ],
+  "third_party": [
+   "mcp"
+  ],
+  "internal": [
+   ".mcp",
+   ".types",
+   "continuum.llm.types",
+   "continuum.logging",
+   "continuum.observability.provider_manager",
+   "continuum.tools.exceptions",
+   "continuum.tools.schema",
+   "continuum.tools.types"
+  ]
+ },
+ {
+  "file": "continuum/tools/tool_attention/__init__.py",
+  "lines": 6,
+  "classes": [],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   "continuum.tools.tool_attention.config",
+   "continuum.tools.tool_attention.router"
+  ]
+ },
+ {
+  "file": "continuum/tools/tool_attention/config.py",
+  "lines": 25,
+  "classes": [
+   "ToolAttentionConfig"
+  ],
+  "functions": [],
+  "third_party": [],
+  "internal": []
+ },
+ {
+  "file": "continuum/tools/tool_attention/registry.py",
+  "lines": 173,
+  "classes": [
+   "ToolSummaryRegistry"
+  ],
+  "functions": [
+   "_tool_summary"
+  ],
+  "third_party": [
+   "pymilvus",
+   "sentence_transformers"
+  ],
+  "internal": [
+   "continuum.config",
+   "continuum.logging",
+   "continuum.tools.tool_attention.config"
+  ]
+ },
+ {
+  "file": "continuum/tools/tool_attention/router.py",
+  "lines": 269,
+  "classes": [
+   "ToolAttentionRouter"
+  ],
+  "functions": [
+   "_tool_name",
+   "_tool_one_liner",
+   "_build_summary_text",
+   "_is_anthropic",
+   "_extract_user_query",
+   "apply_tool_attention"
+  ],
+  "third_party": [],
+  "internal": [
+   "continuum.agent.base",
+   "continuum.agent.types",
+   "continuum.logging",
+   "continuum.tools.tool_attention.config",
+   "continuum.tools.tool_attention.registry"
+  ]
+ },
+ {
+  "file": "continuum/llm/__init__.py",
+  "lines": 117,
+  "classes": [],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   "continuum.llm.callbacks",
+   "continuum.llm.client",
+   "continuum.llm.config",
+   "continuum.llm.context_management",
+   "continuum.llm.context_window",
+   "continuum.llm.dispatcher",
+   "continuum.llm.exceptions",
+   "continuum.llm.types",
+   "continuum.llm.utils"
+  ]
+ },
+ {
+  "file": "continuum/llm/callbacks.py",
+  "lines": 464,
+  "classes": [
+   "LangfuseTraceContext"
+  ],
+  "functions": [
+   "setup_langfuse",
+   "get_langfuse_callback",
+   "set_trace_context",
+   "get_trace_context",
+   "clear_trace_context",
+   "get_langfuse_metadata",
+   "flush_langfuse",
+   "shutdown_langfuse",
+   "trace_context"
+  ],
+  "third_party": [
+   "langfuse"
+  ],
+  "internal": [
+   "continuum",
+   "continuum.config",
+   "continuum.logging",
+   "continuum.observability",
+   "continuum.observability.error_reporter",
+   "continuum.observability.provider_manager",
+   "continuum.observability.providers.registry",
+   "continuum.observability.trace_context"
+  ]
+ },
+ {
+  "file": "continuum/llm/client.py",
+  "lines": 693,
+  "classes": [
+   "_LLMRateLimiter",
+   "LLMClient"
+  ],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   "continuum.agent.exceptions",
+   "continuum.config",
+   "continuum.core.container",
+   "continuum.llm.callbacks",
+   "continuum.llm.config",
+   "continuum.llm.context_management",
+   "continuum.llm.context_window",
+   "continuum.llm.dispatcher",
+   "continuum.llm.exceptions",
+   "continuum.llm.headroom.compressor",
+   "continuum.llm.providers",
+   "continuum.llm.structured_output",
+   "continuum.llm.types",
+   "continuum.llm.untrusted_content",
+   "continuum.llm.utils",
+   "continuum.logging",
+   "continuum.observability.decorators",
+   "continuum.observability.trace_context",
+   "continuum.security.policy_context"
+  ]
+ },
+ {
+  "file": "continuum/llm/config.py",
+  "lines": 170,
+  "classes": [
+   "LLMConfig"
+  ],
+  "functions": [],
+  "third_party": [
+   "pydantic"
+  ],
+  "internal": [
+   "continuum.agent.base",
+   "continuum.config",
+   "continuum.llm.structured_output"
+  ]
+ },
+ {
+  "file": "continuum/llm/context_management.py",
+  "lines": 847,
+  "classes": [
+   "CompressionStrategy",
+   "ContextManagementConfig",
+   "CompressionResult",
+   "SummaryCache",
+   "ProgressiveContextManager"
+  ],
+  "functions": [
+   "_carries_tool_io",
+   "get_progressive_context_manager"
+  ],
+  "third_party": [],
+  "internal": [
+   "continuum.config",
+   "continuum.llm",
+   "continuum.llm.config",
+   "continuum.llm.context_window",
+   "continuum.llm.types",
+   "continuum.logging",
+   "continuum.observability.metrics",
+   "continuum.observability.trace_context"
+  ]
+ },
+ {
+  "file": "continuum/llm/context_window.py",
+  "lines": 726,
+  "classes": [
+   "TruncationStrategy",
+   "ModelLimits",
+   "TruncationResult",
+   "ContextWindowManager"
+  ],
+  "functions": [
+   "_block_text",
+   "_is_orphaned_tool_continuation",
+   "get_context_window_manager"
+  ],
+  "third_party": [
+   "tiktoken"
+  ],
+  "internal": [
+   "continuum.config",
+   "continuum.logging"
+  ]
+ },
+ {
+  "file": "continuum/llm/dispatcher.py",
+  "lines": 235,
+  "classes": [
+   "PriorityDispatcher",
+   "TwoLevelDispatcher"
+  ],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   "continuum.logging"
+  ]
+ },
+ {
+  "file": "continuum/llm/exceptions.py",
+  "lines": 230,
+  "classes": [
+   "LLMError",
+   "LLMAuthenticationError",
+   "LLMRateLimitError",
+   "LLMTimeoutError",
+   "LLMContextLengthError",
+   "LLMInvalidRequestError",
+   "LLMServiceUnavailableError",
+   "LLMFallbackExhaustedError",
+   "LLMToolCallError",
+   "LLMStreamingError",
+   "LLMContentFilterError"
+  ],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   "continuum.exceptions"
+  ]
+ },
+ {
+  "file": "continuum/llm/structured_output.py",
+  "lines": 254,
+  "classes": [],
+  "functions": [
+   "is_pydantic_schema",
+   "schema_prompt",
+   "to_openai_response_format",
+   "openai_schema_tool",
+   "forces_structured_tool",
+   "unwrap_structured_tool_call",
+   "schema_from_response_format",
+   "looks_like_json",
+   "_strip_to_json",
+   "_unwrap_schema_key",
+   "coerce_and_validate"
+  ],
+  "third_party": [
+   "pydantic"
+  ],
+  "internal": [
+   "continuum.llm.types"
+  ]
+ },
+ {
+  "file": "continuum/llm/timing_probe.py",
+  "lines": 423,
+  "classes": [],
+  "functions": [
+   "is_enabled",
+   "log_path",
+   "timing_turn",
+   "_next_seq",
+   "_content_text",
+   "_describe_request",
+   "_parse_timing",
+   "_is_streaming",
+   "_parse_usage",
+   "_parse_routing",
+   "_write",
+   "_elapsed_ms",
+   "_record",
+   "_stamp",
+   "_sync_request_hook",
+   "_sync_response_hook",
+   "_async_request_hook",
+   "_async_response_hook",
+   "build_sync_http_client",
+   "build_async_http_client"
+  ],
+  "third_party": [
+   "httpx",
+   "openai"
+  ],
+  "internal": [
+   "continuum.logging"
+  ]
+ },
+ {
+  "file": "continuum/llm/types.py",
+  "lines": 336,
+  "classes": [
+   "FunctionCall",
+   "ToolCall",
+   "ChatMessage",
+   "FunctionDefinition",
+   "ToolDefinition",
+   "Usage",
+   "LLMResponse",
+   "StreamChunk"
+  ],
+  "functions": [
+   "provider_extras"
+  ],
+  "third_party": [
+   "pydantic"
+  ],
+  "internal": []
+ },
+ {
+  "file": "continuum/llm/untrusted_content.py",
+  "lines": 285,
+  "classes": [],
+  "functions": [
+   "strip_hidden_chars",
+   "_tag_re",
+   "_neutralize_envelope_tags",
+   "fence_untrusted",
+   "_harden_content",
+   "harden_untrusted_tool_content",
+   "_ensure_system_instruction"
+  ],
+  "third_party": [],
+  "internal": [
+   "continuum.logging"
+  ]
+ },
+ {
+  "file": "continuum/llm/utils.py",
+  "lines": 26,
+  "classes": [],
+  "functions": [
+   "supports_tools_with_json_mode"
+  ],
+  "third_party": [],
+  "internal": []
+ },
+ {
+  "file": "continuum/llm/providers/__init__.py",
+  "lines": 189,
+  "classes": [],
+  "functions": [
+   "register_provider",
+   "register_default_provider",
+   "get_provider",
+   "_make_gemini",
+   "_make_anthropic",
+   "_make_openai"
+  ],
+  "third_party": [],
+  "internal": [
+   "continuum.config",
+   "continuum.llm.config",
+   "continuum.llm.providers.anthropic_provider",
+   "continuum.llm.providers.base",
+   "continuum.llm.providers.gateway_provider",
+   "continuum.llm.providers.gemini_provider",
+   "continuum.llm.providers.openai_provider"
+  ]
+ },
+ {
+  "file": "continuum/llm/providers/anthropic_provider.py",
+  "lines": 453,
+  "classes": [
+   "AnthropicProvider"
+  ],
+  "functions": [],
+  "third_party": [
+   "anthropic"
+  ],
+  "internal": [
+   "continuum.llm.config",
+   "continuum.llm.exceptions",
+   "continuum.llm.providers.base",
+   "continuum.llm.structured_output",
+   "continuum.llm.types",
+   "continuum.logging"
+  ]
+ },
+ {
+  "file": "continuum/llm/providers/base.py",
+  "lines": 65,
+  "classes": [
+   "BaseProvider"
+  ],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   "continuum.llm.config",
+   "continuum.llm.types"
+  ]
+ },
+ {
+  "file": "continuum/llm/providers/gateway_provider.py",
+  "lines": 152,
+  "classes": [
+   "GatewayProvider"
+  ],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   "continuum.llm.config",
+   "continuum.llm.providers.openai_provider",
+   "continuum.llm.structured_output",
+   "continuum.logging"
+  ]
+ },
+ {
+  "file": "continuum/llm/providers/gemini_provider.py",
+  "lines": 287,
+  "classes": [
+   "GeminiProvider"
+  ],
+  "functions": [],
+  "third_party": [
+   "openai"
+  ],
+  "internal": [
+   "continuum.llm.config",
+   "continuum.llm.exceptions",
+   "continuum.llm.providers.base",
+   "continuum.llm.types",
+   "continuum.logging"
+  ]
+ },
+ {
+  "file": "continuum/llm/providers/openai_provider.py",
+  "lines": 591,
+  "classes": [
+   "OpenAIProvider"
+  ],
+  "functions": [
+   "_is_reasoning_model"
+  ],
+  "third_party": [
+   "openai"
+  ],
+  "internal": [
+   "continuum.llm.config",
+   "continuum.llm.exceptions",
+   "continuum.llm.providers.base",
+   "continuum.llm.structured_output",
+   "continuum.llm.timing_probe",
+   "continuum.llm.types",
+   "continuum.logging"
+  ]
+ },
+ {
+  "file": "continuum/llm/headroom/__init__.py",
+  "lines": 21,
+  "classes": [],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   "continuum.llm.headroom.client"
+  ]
+ },
+ {
+  "file": "continuum/llm/headroom/client.py",
+  "lines": 171,
+  "classes": [
+   "CompressionStats",
+   "HeadroomClient"
+  ],
+  "functions": [
+   "_compact_messages"
+  ],
+  "third_party": [
+   "httpx"
+  ],
+  "internal": [
+   "continuum.logging"
+  ]
+ },
+ {
+  "file": "continuum/llm/headroom/compressor.py",
+  "lines": 559,
+  "classes": [
+   "HeadroomBackend",
+   "HeadroomCompressor",
+   "_NullBackend"
+  ],
+  "functions": [
+   "_scan_marker_hashes",
+   "get_headroom_client",
+   "new_run_compressor",
+   "get_headroom_compressor",
+   "enter_run_compressor",
+   "exit_run_compressor",
+   "use_run_compressor_if_enabled",
+   "reset_headroom_compressor"
+  ],
+  "third_party": [
+   "tiktoken"
+  ],
+  "internal": [
+   "continuum.config",
+   "continuum.llm.headroom.client",
+   "continuum.llm.headroom.local_client",
+   "continuum.logging"
+  ]
+ },
+ {
+  "file": "continuum/llm/headroom/local_client.py",
+  "lines": 250,
+  "classes": [
+   "LocalHeadroomClient"
+  ],
+  "functions": [],
+  "third_party": [
+   "headroom"
+  ],
+  "internal": [
+   "continuum.llm.headroom.client",
+   "continuum.logging"
+  ]
+ },
+ {
+  "file": "continuum/core/__init__.py",
+  "lines": 54,
+  "classes": [],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   "continuum.core.container",
+   "continuum.core.health",
+   "continuum.core.lifecycle"
+  ]
+ },
+ {
+  "file": "continuum/core/background_tasks.py",
+  "lines": 137,
+  "classes": [
+   "BackgroundTaskRegistry"
+  ],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   "continuum.logging"
+  ]
+ },
+ {
+  "file": "continuum/core/container.py",
+  "lines": 727,
+  "classes": [
+   "ContainerConfig",
+   "Container"
+  ],
+  "functions": [
+   "get_container",
+   "reset_container"
+  ],
+  "third_party": [],
+  "internal": [
+   "continuum.config",
+   "continuum.connectors.registry",
+   "continuum.core.background_tasks",
+   "continuum.llm",
+   "continuum.logging",
+   "continuum.memory",
+   "continuum.memory.client",
+   "continuum.observability",
+   "continuum.observability.providers.registry",
+   "continuum.protocols",
+   "continuum.session",
+   "continuum.session.base",
+   "continuum.session.client",
+   "continuum.system_one.registry",
+   "continuum.tools"
+  ]
+ },
+ {
+  "file": "continuum/core/context.py",
+  "lines": 389,
+  "classes": [
+   "ExecutionContext",
+   "ContextManager",
+   "ContextToken",
+   "ContextScope"
+  ],
+  "functions": [
+   "get_context_manager",
+   "get_current_context",
+   "get_trace_id",
+   "get_span_id",
+   "get_user_id",
+   "get_session_id",
+   "get_run_id",
+   "get_agent_name"
+  ],
+  "third_party": [],
+  "internal": [
+   "continuum.logging"
+  ]
+ },
+ {
+  "file": "continuum/core/health.py",
+  "lines": 731,
+  "classes": [
+   "HealthStatus",
+   "HealthCheckResult",
+   "OverallHealthResult",
+   "HealthCheck"
+  ],
+  "functions": [
+   "get_health_checker",
+   "check_all_health"
+  ],
+  "third_party": [
+   "langfuse",
+   "pymilvus",
+   "qdrant_client",
+   "redis",
+   "temporalio"
+  ],
+  "internal": [
+   "continuum.config",
+   "continuum.core.container",
+   "continuum.llm.context_window",
+   "continuum.logging"
+  ]
+ },
+ {
+  "file": "continuum/core/lifecycle.py",
+  "lines": 814,
+  "classes": [
+   "ConfigurationError",
+   "LifecycleState",
+   "InitializationResult",
+   "OrchestratorLifecycle"
+  ],
+  "functions": [
+   "validate_configuration",
+   "get_lifecycle_manager",
+   "initialize_orchestrator",
+   "shutdown_orchestrator"
+  ],
+  "third_party": [],
+  "internal": [
+   "continuum.config",
+   "continuum.core.container",
+   "continuum.core.health",
+   "continuum.logging",
+   "continuum.memory",
+   "continuum.memory.client",
+   "continuum.observability",
+   "continuum.session",
+   "continuum.temporal"
+  ]
+ },
+ {
+  "file": "continuum/memory/__init__.py",
+  "lines": 175,
+  "classes": [],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   "continuum.memory.base",
+   "continuum.memory.client",
+   "continuum.memory.config",
+   "continuum.memory.exceptions",
+   "continuum.memory.intelligence",
+   "continuum.memory.providers",
+   "continuum.memory.scopes",
+   "continuum.memory.types"
+  ]
+ },
+ {
+  "file": "continuum/memory/base.py",
+  "lines": 344,
+  "classes": [
+   "BaseMemoryProvider"
+  ],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   "continuum.memory.types"
+  ]
+ },
+ {
+  "file": "continuum/memory/client.py",
+  "lines": 946,
+  "classes": [
+   "MemoryClient"
+  ],
+  "functions": [
+   "_strip_hidden_from_messages",
+   "initialize_global_memory",
+   "get_global_memory_client",
+   "reset_global_memory"
+  ],
+  "third_party": [],
+  "internal": [
+   "continuum.agent.exceptions",
+   "continuum.llm.untrusted_content",
+   "continuum.logging",
+   "continuum.memory.base",
+   "continuum.memory.config",
+   "continuum.memory.exceptions",
+   "continuum.memory.providers",
+   "continuum.memory.scopes",
+   "continuum.memory.types",
+   "continuum.security.policy",
+   "continuum.security.policy_context"
+  ]
+ },
+ {
+  "file": "continuum/memory/config.py",
+  "lines": 524,
+  "classes": [
+   "MemoryConfig"
+  ],
+  "functions": [
+   "_gateway_memory_model",
+   "_secure_fallback_history_dir"
+  ],
+  "third_party": [
+   "pydantic"
+  ],
+  "internal": [
+   "continuum.config",
+   "continuum.connectors.vector_store",
+   "continuum.memory.exceptions"
+  ]
+ },
+ {
+  "file": "continuum/memory/exceptions.py",
+  "lines": 206,
+  "classes": [
+   "MemoryError",
+   "MemoryConfigurationError",
+   "MemoryNotEnabledError",
+   "MemoryConnectionError",
+   "MemorySearchError",
+   "MemoryAddError",
+   "MemoryDeleteError",
+   "MemoryUpdateError",
+   "MemoryIdentifierError"
+  ],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   "continuum.exceptions"
+  ]
+ },
+ {
+  "file": "continuum/memory/intelligence.py",
+  "lines": 938,
+  "classes": [
+   "IntelligenceConfig",
+   "IntelligentMemoryClient"
+  ],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   "continuum.config",
+   "continuum.core.container",
+   "continuum.llm.config",
+   "continuum.logging",
+   "continuum.memory.client",
+   "continuum.memory.config",
+   "continuum.memory.types",
+   "continuum.security.policy"
+  ]
+ },
+ {
+  "file": "continuum/memory/scopes.py",
+  "lines": 586,
+  "classes": [
+   "ScopeDefinition",
+   "MemoryIsolationLevel",
+   "MemoryScope"
+  ],
+  "functions": [
+   "register_scope",
+   "get_scope_definition",
+   "list_scopes",
+   "is_scope_registered"
+  ],
+  "third_party": [],
+  "internal": []
+ },
+ {
+  "file": "continuum/memory/types.py",
+  "lines": 245,
+  "classes": [
+   "MemoryMetadata",
+   "MemoryEntry",
+   "MemorySearchResult",
+   "MemoryAddResult",
+   "MemoryFilter"
+  ],
+  "functions": [],
+  "third_party": [
+   "pydantic"
+  ],
+  "internal": []
+ },
+ {
+  "file": "continuum/memory/providers/__init__.py",
+  "lines": 111,
+  "classes": [],
+  "functions": [
+   "register_provider",
+   "get_provider_class",
+   "create_provider",
+   "list_providers",
+   "is_mem0_available"
+  ],
+  "third_party": [],
+  "internal": [
+   "continuum.memory.base",
+   "continuum.memory.config",
+   "continuum.memory.providers.mem0"
+  ]
+ },
+ {
+  "file": "continuum/memory/providers/filtered_memory.py",
+  "lines": 235,
+  "classes": [
+   "Mem0SeamError",
+   "FilteredMemory"
+  ],
+  "functions": [
+   "assert_mem0_seam_intact",
+   "use_pre_store_filter",
+   "_allowed",
+   "build_filtered_memory_class"
+  ],
+  "third_party": [
+   "mem0"
+  ],
+  "internal": []
+ },
+ {
+  "file": "continuum/memory/providers/mem0.py",
+  "lines": 816,
+  "classes": [
+   "Mem0Provider"
+  ],
+  "functions": [
+   "_loggable_config"
+  ],
+  "third_party": [
+   "mem0"
+  ],
+  "internal": [
+   "continuum.logging",
+   "continuum.memory.base",
+   "continuum.memory.config",
+   "continuum.memory.exceptions",
+   "continuum.memory.providers.filtered_memory",
+   "continuum.memory.types",
+   "continuum.observability.decorators",
+   "continuum.observability.error_reporter",
+   "continuum.utils.secrets"
+  ]
+ },
+ {
+  "file": "continuum/security/__init__.py",
+  "lines": 9,
+  "classes": [],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   "continuum.security.policy"
+  ]
+ },
+ {
+  "file": "continuum/security/policy.py",
+  "lines": 160,
+  "classes": [
+   "AccessPolicy",
+   "PolicyDecision",
+   "PolicyStore"
+  ],
+  "functions": [
+   "_matches_any"
+  ],
+  "third_party": [],
+  "internal": []
+ },
+ {
+  "file": "continuum/security/policy_context.py",
+  "lines": 120,
+  "classes": [
+   "ActivePolicy"
+  ],
+  "functions": [
+   "get_active_policy",
+   "resolve_active_policy",
+   "set_active_policy",
+   "reset_active_policy",
+   "use_active_policy"
+  ],
+  "third_party": [],
+  "internal": []
+ },
+ {
+  "file": "continuum/security/secrets_guard.py",
+  "lines": 138,
+  "classes": [],
+  "functions": [
+   "is_weak_secret",
+   "_allow_insecure",
+   "enforce_credential"
+  ],
+  "third_party": [],
+  "internal": [
+   "continuum.exceptions",
+   "continuum.logging"
+  ]
+ },
+ {
+  "file": "continuum/system_one/__init__.py",
+  "lines": 89,
+  "classes": [],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   "continuum.protocols",
+   "continuum.system_one.exceptions",
+   "continuum.system_one.layer",
+   "continuum.system_one.registry",
+   "continuum.system_one.types"
+  ]
+ },
+ {
+  "file": "continuum/system_one/exceptions.py",
+  "lines": 121,
+  "classes": [
+   "SystemOneError",
+   "SystemOneNotConfiguredError",
+   "SystemOneDisabledError",
+   "SystemOneCapabilityError",
+   "SystemOneResponseError",
+   "SystemOneBackendError",
+   "SystemOneTimeoutError",
+   "SystemOneAccessDeniedError"
+  ],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   "continuum.exceptions"
+  ]
+ },
+ {
+  "file": "continuum/system_one/layer.py",
+  "lines": 312,
+  "classes": [],
+  "functions": [
+   "system_one_disabled",
+   "egress_resource",
+   "classify",
+   "_enforce_egress",
+   "_plan",
+   "_score_as_choice",
+   "_choice_as_binaries",
+   "_batches",
+   "_merge_usage",
+   "_answer",
+   "_choice_distribution",
+   "_get",
+   "_int_keys",
+   "_normalise"
+  ],
+  "third_party": [],
+  "internal": [
+   "continuum.config",
+   "continuum.logging",
+   "continuum.protocols",
+   "continuum.security.policy_context",
+   "continuum.system_one.exceptions",
+   "continuum.system_one.registry",
+   "continuum.system_one.types"
+  ]
+ },
+ {
+  "file": "continuum/system_one/registry.py",
+  "lines": 178,
+  "classes": [],
+  "functions": [
+   "_builtin",
+   "register_backend",
+   "clear_classifier_cache",
+   "_parse",
+   "_factory_for",
+   "create_classifier",
+   "_cached",
+   "resolve_classifier",
+   "require_backend"
+  ],
+  "third_party": [],
+  "internal": [
+   "continuum.config",
+   "continuum.core.container",
+   "continuum.logging",
+   "continuum.protocols",
+   "continuum.system_one.exceptions"
+  ]
+ },
+ {
+  "file": "continuum/system_one/testing.py",
+  "lines": 167,
+  "classes": [
+   "SystemOneContract"
+  ],
+  "functions": [
+   "_outcomes"
+  ],
+  "third_party": [],
+  "internal": [
+   "continuum.system_one.exceptions",
+   "continuum.system_one.types"
+  ]
+ },
+ {
+  "file": "continuum/system_one/types.py",
+  "lines": 211,
+  "classes": [
+   "BinaryQuestion",
+   "ChoiceQuestion",
+   "ScoreQuestion",
+   "SystemOneCapabilities",
+   "SystemOneRawResult",
+   "BinaryAnswer",
+   "ChoiceAnswer",
+   "ScoreAnswer",
+   "Provenance",
+   "SystemOneResponse"
+  ],
+  "functions": [
+   "_require_instructions"
+  ],
+  "third_party": [],
+  "internal": []
+ },
+ {
+  "file": "continuum/system_one/backends/__init__.py",
+  "lines": 1,
+  "classes": [],
+  "functions": [],
+  "third_party": [],
+  "internal": []
+ },
+ {
+  "file": "continuum/system_one/backends/jev.py",
+  "lines": 235,
+  "classes": [
+   "JevClassifier",
+   "JevOpenRouterClassifier"
+  ],
+  "functions": [
+   "_user_agent",
+   "_status_hint",
+   "_request_id",
+   "_retry_after"
+  ],
+  "third_party": [
+   "httpx"
+  ],
+  "internal": [
+   "continuum",
+   "continuum.config",
+   "continuum.logging",
+   "continuum.system_one.backends.typed_wire",
+   "continuum.system_one.exceptions",
+   "continuum.system_one.types"
+  ]
+ },
+ {
+  "file": "continuum/system_one/backends/laya.py",
+  "lines": 157,
+  "classes": [
+   "LayaClassifier",
+   "LayaMLXClassifier"
+  ],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   "continuum.logging",
+   "continuum.system_one.backends.typed_wire",
+   "continuum.system_one.exceptions",
+   "continuum.system_one.types"
+  ]
+ },
+ {
+  "file": "continuum/system_one/backends/local_nli.py",
+  "lines": 181,
+  "classes": [
+   "LocalNLIClassifier"
+  ],
+  "functions": [
+   "_text",
+   "_label_index"
+  ],
+  "third_party": [
+   "sentence_transformers"
+  ],
+  "internal": [
+   "continuum.logging",
+   "continuum.system_one.exceptions",
+   "continuum.system_one.types"
+  ]
+ },
+ {
+  "file": "continuum/system_one/backends/typed_wire.py",
+  "lines": 93,
+  "classes": [],
+  "functions": [
+   "to_wire",
+   "parse_answers"
+  ],
+  "third_party": [],
+  "internal": [
+   "continuum.system_one.exceptions",
+   "continuum.system_one.types"
+  ]
+ },
+ {
+  "file": "continuum/utils/__init__.py",
+  "lines": 23,
+  "classes": [],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   "continuum.utils.sanitization",
+   "continuum.utils.secrets"
+  ]
+ },
+ {
+  "file": "continuum/utils/sanitization.py",
+  "lines": 161,
+  "classes": [
+   "InvalidIdentifierError"
+  ],
+  "functions": [
+   "detect_injection_patterns",
+   "sanitize_user_input",
+   "sanitize_message_content",
+   "_validate_id",
+   "validate_user_id",
+   "validate_conversation_id"
+  ],
+  "third_party": [],
+  "internal": []
+ },
+ {
+  "file": "continuum/utils/secrets.py",
+  "lines": 85,
+  "classes": [],
+  "functions": [
+   "mask_value",
+   "is_sensitive_key",
+   "redact_dict",
+   "redact_sensitive_values"
+  ],
+  "third_party": [],
+  "internal": []
+ },
+ {
+  "file": "continuum/agent/__init__.py",
+  "lines": 286,
+  "classes": [],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   "continuum.agent.base",
+   "continuum.agent.config",
+   "continuum.agent.exceptions",
+   "continuum.agent.execution",
+   "continuum.agent.handoff",
+   "continuum.agent.interfaces",
+   "continuum.agent.persistence",
+   "continuum.agent.runner",
+   "continuum.agent.services",
+   "continuum.agent.types",
+   "continuum.agent.utils",
+   "continuum.agent.workflow",
+   "continuum.agent.workflow.loop",
+   "continuum.agent.workflow.parallel",
+   "continuum.agent.workflow.router",
+   "continuum.agent.workflow.sequential"
+  ]
+ },
+ {
+  "file": "continuum/agent/approval.py",
+  "lines": 320,
+  "classes": [
+   "ToolApprovalRequest",
+   "ToolApprovalDecision",
+   "ToolApprovalSettings"
+  ],
+  "functions": [
+   "_ask_lock",
+   "build_approval_settings",
+   "needs_approval",
+   "request_approval",
+   "warn_if_approval_unwired",
+   "warn_if_taint_rule_unfed"
+  ],
+  "third_party": [],
+  "internal": []
+ },
+ {
+  "file": "continuum/agent/base.py",
+  "lines": 710,
+  "classes": [
+   "_SafeFormatMap",
+   "BaseAgent"
+  ],
+  "functions": [
+   "agent_as_tool",
+   "create_agent"
+  ],
+  "third_party": [
+   "pydantic"
+  ],
+  "internal": [
+   "continuum.agent.config",
+   "continuum.agent.exceptions",
+   "continuum.agent.types",
+   "continuum.config",
+   "continuum.llm.headroom.compressor",
+   "continuum.llm.types",
+   "continuum.logging",
+   "continuum.security.policy",
+   "continuum.tools"
+  ]
+ },
+ {
+  "file": "continuum/agent/config.py",
+  "lines": 732,
+  "classes": [
+   "AgentMemoryConfig",
+   "HandoffConfig",
+   "ReflectionConfig",
+   "AgentConfig",
+   "RunnerConfig",
+   "SequentialConfig",
+   "ParallelConfig",
+   "LoopConfig",
+   "PlanningConfig",
+   "RouterConfig"
+  ],
+  "functions": [
+   "apply_llm_route_env_overrides"
+  ],
+  "third_party": [],
+  "internal": [
+   "continuum.agent.approval",
+   "continuum.agent.types",
+   "continuum.agent.workflow._quality_gate",
+   "continuum.config",
+   "continuum.llm.context_management",
+   "continuum.tools.tool_attention.config"
+  ]
+ },
+ {
+  "file": "continuum/agent/exceptions.py",
+  "lines": 618,
+  "classes": [
+   "AgentError",
+   "AgentNotFoundError",
+   "AgentConfigurationError",
+   "AgentExecutionError",
+   "AgentTimeoutError",
+   "MaxTurnsExceededError",
+   "StructuredOutputError",
+   "HandoffError",
+   "HandoffNotAllowedError",
+   "HandoffDepthExceededError",
+   "HandoffTargetNotFoundError",
+   "HandoffCycleDetectedError",
+   "HandoffLoopError",
+   "AgentToolError",
+   "ToolAccessDeniedError",
+   "ToolApprovalDeniedError",
+   "MemoryAccessDeniedError",
+   "MemoryReviewRequiredError",
+   "ModelAccessDeniedError",
+   "WorkflowError",
+   "SequentialWorkflowError",
+   "ParallelWorkflowError",
+   "LoopWorkflowError",
+   "LoopMaxIterationsError",
+   "PlannerWorkflowError",
+   "RunStateError",
+   "RunStateNotFoundError",
+   "RunStatePersistenceError",
+   "RouterError",
+   "NoRouteFoundError"
+  ],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   "continuum.exceptions"
+  ]
+ },
+ {
+  "file": "continuum/agent/runner.py",
+  "lines": 2030,
+  "classes": [
+   "AgentRunner"
+  ],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   "continuum.agent.base",
+   "continuum.agent.config",
+   "continuum.agent.exceptions",
+   "continuum.agent.execution.executor",
+   "continuum.agent.execution.handoff_executor",
+   "continuum.agent.execution.message_builder",
+   "continuum.agent.execution.run_finalizer",
+   "continuum.agent.execution.run_lifecycle",
+   "continuum.agent.execution.stream_executor",
+   "continuum.agent.execution.tool_handler",
+   "continuum.agent.execution.trace_capture",
+   "continuum.agent.handoff.manager",
+   "continuum.agent.interfaces.forkable",
+   "continuum.agent.persistence.state",
+   "continuum.agent.services.context_service",
+   "continuum.agent.services.memory_service",
+   "continuum.agent.services.session_service",
+   "continuum.agent.services.tool_service",
+   "continuum.agent.smart_layer.runner_facade",
+   "continuum.agent.smart_layer.types",
+   "continuum.agent.trace.config",
+   "continuum.agent.trace.fork",
+   "continuum.agent.trace.recorder",
+   "continuum.agent.trace.types",
+   "continuum.agent.types",
+   "continuum.agent.utils.circuit_breaker",
+   "continuum.agent.utils.context_utils",
+   "continuum.agent.utils.message_utils",
+   "continuum.agent.utils.validation_utils",
+   "continuum.agent.workflow.router",
+   "continuum.config",
+   "continuum.core.container",
+   "continuum.llm",
+   "continuum.llm.config",
+   "continuum.llm.headroom.compressor",
+   "continuum.llm.structured_output",
+   "continuum.llm.types",
+   "continuum.logging",
+   "continuum.memory",
+   "continuum.observability",
+   "continuum.security.policy_context",
+   "continuum.session",
+   "continuum.session.exceptions",
+   "continuum.tools",
+   "continuum.tools.tool_attention.router",
+   "continuum.utils.sanitization"
+  ]
+ },
+ {
+  "file": "continuum/agent/system_one_approval.py",
+  "lines": 243,
+  "classes": [],
+  "functions": [
+   "system_one_approval_handler"
+  ],
+  "third_party": [],
+  "internal": [
+   "continuum.agent.approval",
+   "continuum.logging",
+   "continuum.system_one"
+  ]
+ },
+ {
+  "file": "continuum/agent/types.py",
+  "lines": 1084,
+  "classes": [
+   "RunStatus",
+   "ResponseStatus",
+   "EventType",
+   "MemoryScope",
+   "MergeStrategy",
+   "FailStrategy",
+   "TerminationType",
+   "HistorySummarizationMode",
+   "TokenUsage",
+   "Handoff",
+   "HandoffData",
+   "HandoffResult",
+   "RunState",
+   "AgentResponse",
+   "AgentEvent",
+   "StepResult",
+   "TerminationConfig",
+   "Route",
+   "ToolExecutionSummary",
+   "RunContext",
+   "PrepareRunResult"
+  ],
+  "functions": [
+   "generate_run_id",
+   "generate_handoff_id",
+   "_log_missing_timestamp"
+  ],
+  "third_party": [
+   "pydantic"
+  ],
+  "internal": [
+   "continuum.llm.types",
+   "continuum.logging"
+  ]
+ },
+ {
+  "file": "continuum/agent/trace/__init__.py",
+  "lines": 35,
+  "classes": [],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   "continuum.agent.trace.diff",
+   "continuum.agent.trace.fork",
+   "continuum.agent.trace.types"
+  ]
+ },
+ {
+  "file": "continuum/agent/trace/config.py",
+  "lines": 56,
+  "classes": [],
+  "functions": [
+   "is_trace_enabled",
+   "trace_detail",
+   "checkpoint_enabled",
+   "get_trace_store"
+  ],
+  "third_party": [],
+  "internal": [
+   "continuum.agent.trace.store",
+   "continuum.agent.trace.types",
+   "continuum.config"
+  ]
+ },
+ {
+  "file": "continuum/agent/trace/diff.py",
+  "lines": 57,
+  "classes": [],
+  "functions": [
+   "_step_view",
+   "diff_traces"
+  ],
+  "third_party": [],
+  "internal": [
+   "continuum.agent.trace.types"
+  ]
+ },
+ {
+  "file": "continuum/agent/trace/fork.py",
+  "lines": 55,
+  "classes": [],
+  "functions": [
+   "apply_override"
+  ],
+  "third_party": [],
+  "internal": []
+ },
+ {
+  "file": "continuum/agent/trace/recorder.py",
+  "lines": 313,
+  "classes": [
+   "TraceRecorder"
+  ],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   "continuum.agent.trace.types",
+   "continuum.observability.trace_context"
+  ]
+ },
+ {
+  "file": "continuum/agent/trace/store.py",
+  "lines": 132,
+  "classes": [
+   "TraceStore",
+   "NullTraceStore",
+   "InMemoryTraceStore",
+   "RedisTraceStore"
+  ],
+  "functions": [],
+  "third_party": [
+   "redis"
+  ],
+  "internal": [
+   "continuum.agent.trace.types",
+   "continuum.config",
+   "continuum.logging"
+  ]
+ },
+ {
+  "file": "continuum/agent/trace/types.py",
+  "lines": 232,
+  "classes": [
+   "StepKind",
+   "TraceDetail",
+   "DecisionStep",
+   "DecisionTrace"
+  ],
+  "functions": [
+   "_utcnow",
+   "redaction_marker"
+  ],
+  "third_party": [],
+  "internal": []
+ },
+ {
+  "file": "continuum/agent/smart_layer/__init__.py",
+  "lines": 85,
+  "classes": [],
+  "functions": [
+   "__getattr__"
+  ],
+  "third_party": [],
+  "internal": [
+   "continuum.agent.smart_layer.classifier",
+   "continuum.agent.smart_layer.defaults",
+   "continuum.agent.smart_layer.errors",
+   "continuum.agent.smart_layer.heuristics",
+   "continuum.agent.smart_layer.json_parse",
+   "continuum.agent.smart_layer.resolve",
+   "continuum.agent.smart_layer.runner_facade",
+   "continuum.agent.smart_layer.types"
+  ]
+ },
+ {
+  "file": "continuum/agent/smart_layer/classifier.py",
+  "lines": 198,
+  "classes": [],
+  "functions": [
+   "_classifier_llm_config",
+   "classify_product_tier"
+  ],
+  "third_party": [],
+  "internal": [
+   "continuum.agent.config",
+   "continuum.agent.smart_layer.defaults",
+   "continuum.agent.smart_layer.errors",
+   "continuum.agent.smart_layer.heuristics",
+   "continuum.agent.smart_layer.json_parse",
+   "continuum.agent.smart_layer.types",
+   "continuum.config",
+   "continuum.llm",
+   "continuum.llm.config"
+  ]
+ },
+ {
+  "file": "continuum/agent/smart_layer/completion.py",
+  "lines": 45,
+  "classes": [],
+  "functions": [
+   "temperature_for_tier",
+   "build_model_tier_messages",
+   "complete_non_stream"
+  ],
+  "third_party": [],
+  "internal": [
+   "continuum.agent.smart_layer.defaults",
+   "continuum.agent.smart_layer.types",
+   "continuum.llm",
+   "continuum.llm.config"
+  ]
+ },
+ {
+  "file": "continuum/agent/smart_layer/defaults.py",
+  "lines": 34,
+  "classes": [],
+  "functions": [
+   "default_model_for_tier"
+  ],
+  "third_party": [],
+  "internal": [
+   "continuum.agent.smart_layer.types"
+  ]
+ },
+ {
+  "file": "continuum/agent/smart_layer/errors.py",
+  "lines": 5,
+  "classes": [
+   "TierClassifierError"
+  ],
+  "functions": [],
+  "third_party": [],
+  "internal": []
+ },
+ {
+  "file": "continuum/agent/smart_layer/heuristics.py",
+  "lines": 74,
+  "classes": [],
+  "functions": [
+   "heuristic_tier"
+  ],
+  "third_party": [],
+  "internal": [
+   "continuum.agent.smart_layer.types"
+  ]
+ },
+ {
+  "file": "continuum/agent/smart_layer/json_parse.py",
+  "lines": 88,
+  "classes": [],
+  "functions": [
+   "_coerce_classifier_tier_from_text",
+   "parse_classifier_json",
+   "parse_classifier_tier_strict"
+  ],
+  "third_party": [],
+  "internal": [
+   "continuum.agent.smart_layer.errors",
+   "continuum.agent.smart_layer.types"
+  ]
+ },
+ {
+  "file": "continuum/agent/smart_layer/resolve.py",
+  "lines": 47,
+  "classes": [],
+  "functions": [
+   "resolve_model_for_tier",
+   "effective_completion_model"
+  ],
+  "third_party": [],
+  "internal": [
+   "continuum.agent.config",
+   "continuum.agent.smart_layer.defaults",
+   "continuum.agent.smart_layer.types"
+  ]
+ },
+ {
+  "file": "continuum/agent/smart_layer/runner_facade.py",
+  "lines": 249,
+  "classes": [],
+  "functions": [
+   "_routing_payload",
+   "extract_last_user_text",
+   "run_model_tier_turn",
+   "stream_model_tier_turn"
+  ],
+  "third_party": [],
+  "internal": [
+   "continuum.agent.execution.executor",
+   "continuum.agent.smart_layer.classifier",
+   "continuum.agent.smart_layer.completion",
+   "continuum.agent.smart_layer.resolve",
+   "continuum.agent.smart_layer.types",
+   "continuum.agent.utils.context_utils",
+   "continuum.agent.workflow.router",
+   "continuum.config",
+   "continuum.llm",
+   "continuum.llm.config",
+   "continuum.logging"
+  ]
+ },
+ {
+  "file": "continuum/agent/smart_layer/types.py",
+  "lines": 75,
+  "classes": [
+   "ProductTier",
+   "ModelTierResult",
+   "ClassifyOutcome",
+   "StreamYield"
+  ],
+  "functions": [
+   "parse_product_tier",
+   "tier_dispatch_priority"
+  ],
+  "third_party": [],
+  "internal": []
+ },
+ {
+  "file": "continuum/agent/handoff/__init__.py",
+  "lines": 25,
+  "classes": [],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   "continuum.agent.handoff.history",
+   "continuum.agent.handoff.manager"
+  ]
+ },
+ {
+  "file": "continuum/agent/handoff/history.py",
+  "lines": 498,
+  "classes": [
+   "HistorySummarizer"
+  ],
+  "functions": [
+   "_fence_summary",
+   "_format_and_fence",
+   "set_history_markers",
+   "reset_history_markers",
+   "get_history_markers",
+   "_find_turn_boundary",
+   "format_message_for_summary",
+   "_stringify_content",
+   "default_history_mapper",
+   "summarize_conversation",
+   "extract_nested_history",
+   "_parse_summary_line",
+   "_split_role_and_name",
+   "flatten_nested_history"
+  ],
+  "third_party": [],
+  "internal": [
+   "continuum.agent.types",
+   "continuum.llm.config",
+   "continuum.llm.types",
+   "continuum.llm.untrusted_content",
+   "continuum.logging"
+  ]
+ },
+ {
+  "file": "continuum/agent/handoff/manager.py",
+  "lines": 520,
+  "classes": [
+   "HandoffManager"
+  ],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   "continuum.agent.base",
+   "continuum.agent.exceptions",
+   "continuum.agent.handoff.history",
+   "continuum.agent.types",
+   "continuum.llm",
+   "continuum.llm.untrusted_content",
+   "continuum.logging",
+   "continuum.observability",
+   "continuum.observability.provider_manager",
+   "continuum.observability.trace_context"
+  ]
+ },
+ {
+  "file": "continuum/agent/utils/__init__.py",
+  "lines": 19,
+  "classes": [],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   "continuum.agent.utils.context_utils",
+   "continuum.agent.utils.message_utils",
+   "continuum.agent.utils.validation_utils"
+  ]
+ },
+ {
+  "file": "continuum/agent/utils/circuit_breaker.py",
+  "lines": 87,
+  "classes": [
+   "CircuitState",
+   "CircuitBreakerOpen",
+   "CircuitBreaker"
+  ],
+  "functions": [],
+  "third_party": [],
+  "internal": []
+ },
+ {
+  "file": "continuum/agent/utils/context_utils.py",
+  "lines": 124,
+  "classes": [],
+  "functions": [
+   "publish_active_policy",
+   "create_run_context",
+   "inject_tool_context_to_prompt"
+  ],
+  "third_party": [],
+  "internal": [
+   "continuum.agent.types",
+   "continuum.security.policy_context",
+   "continuum.tools.types"
+  ]
+ },
+ {
+  "file": "continuum/agent/utils/message_utils.py",
+  "lines": 26,
+  "classes": [],
+  "functions": [
+   "message_to_dict"
+  ],
+  "third_party": [],
+  "internal": []
+ },
+ {
+  "file": "continuum/agent/utils/validation_utils.py",
+  "lines": 175,
+  "classes": [],
+  "functions": [
+   "last_user_prompt",
+   "scanner_failure_reason",
+   "apply_output_scanners",
+   "validate_input"
+  ],
+  "third_party": [
+   "pydantic"
+  ],
+  "internal": [
+   "continuum.agent.base",
+   "continuum.agent.types",
+   "continuum.llm.types",
+   "continuum.logging"
+  ]
+ },
+ {
+  "file": "continuum/agent/execution/__init__.py",
+  "lines": 19,
+  "classes": [],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   "continuum.agent.execution.executor",
+   "continuum.agent.execution.handoff_executor",
+   "continuum.agent.execution.message_builder",
+   "continuum.agent.execution.stream_executor",
+   "continuum.agent.execution.tool_handler"
+  ]
+ },
+ {
+  "file": "continuum/agent/execution/executor.py",
+  "lines": 1328,
+  "classes": [
+   "Executor"
+  ],
+  "functions": [
+   "_catalogue_insert_index",
+   "_handoff_args",
+   "_handoff_payload_key",
+   "_enrich_config_for_gateway",
+   "_usage_with_model"
+  ],
+  "third_party": [],
+  "internal": [
+   "continuum.agent.base",
+   "continuum.agent.exceptions",
+   "continuum.agent.execution.handoff_executor",
+   "continuum.agent.execution.message_builder",
+   "continuum.agent.execution.tool_handler",
+   "continuum.agent.execution.trace_capture",
+   "continuum.agent.interfaces.executor_interface",
+   "continuum.agent.types",
+   "continuum.agent.utils.message_utils",
+   "continuum.config",
+   "continuum.llm",
+   "continuum.llm.config",
+   "continuum.llm.headroom.compressor",
+   "continuum.llm.structured_output",
+   "continuum.llm.types",
+   "continuum.logging",
+   "continuum.observability.metrics",
+   "continuum.observability.trace_context",
+   "continuum.security.policy_context",
+   "continuum.tools.tool_attention.router"
+  ]
+ },
+ {
+  "file": "continuum/agent/execution/handoff_executor.py",
+  "lines": 493,
+  "classes": [
+   "HandoffExecutor"
+  ],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   "continuum.agent.base",
+   "continuum.agent.handoff.manager",
+   "continuum.agent.interfaces.handler_interface",
+   "continuum.agent.types",
+   "continuum.agent.utils.validation_utils",
+   "continuum.logging",
+   "continuum.observability.decorators",
+   "continuum.utils"
+  ]
+ },
+ {
+  "file": "continuum/agent/execution/message_builder.py",
+  "lines": 583,
+  "classes": [
+   "MessageBuilder"
+  ],
+  "functions": [
+   "_render_memory_context",
+   "_build_react_template"
+  ],
+  "third_party": [],
+  "internal": [
+   "continuum.agent.base",
+   "continuum.agent.exceptions",
+   "continuum.agent.interfaces.handler_interface",
+   "continuum.agent.services.memory_service",
+   "continuum.agent.services.session_service",
+   "continuum.agent.types",
+   "continuum.agent.utils.validation_utils",
+   "continuum.exceptions",
+   "continuum.llm.context_management",
+   "continuum.llm.untrusted_content",
+   "continuum.logging",
+   "continuum.memory.types",
+   "continuum.observability.decorators",
+   "continuum.session.exceptions",
+   "continuum.tools.executor",
+   "continuum.tools.tool_attention.router",
+   "continuum.tools.types",
+   "continuum.utils.sanitization"
+  ]
+ },
+ {
+  "file": "continuum/agent/execution/run_finalizer.py",
+  "lines": 304,
+  "classes": [
+   "RunFinalizer"
+  ],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   "continuum.agent.base",
+   "continuum.agent.execution.run_lifecycle",
+   "continuum.agent.services.context_service",
+   "continuum.agent.services.session_service",
+   "continuum.agent.trace.config",
+   "continuum.agent.trace.types",
+   "continuum.agent.types",
+   "continuum.agent.utils.validation_utils",
+   "continuum.logging",
+   "continuum.observability.metrics",
+   "continuum.security.policy_context"
+  ]
+ },
+ {
+  "file": "continuum/agent/execution/run_lifecycle.py",
+  "lines": 252,
+  "classes": [
+   "RunLifecycle"
+  ],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   "continuum.agent.base",
+   "continuum.agent.types",
+   "continuum.logging",
+   "continuum.observability",
+   "continuum.observability.data_redaction",
+   "continuum.observability.decorators",
+   "continuum.observability.error_reporter",
+   "continuum.observability.metrics",
+   "continuum.observability.trace_context"
+  ]
+ },
+ {
+  "file": "continuum/agent/execution/stream_executor.py",
+  "lines": 243,
+  "classes": [
+   "StreamExecutor"
+  ],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   "continuum.agent.base",
+   "continuum.agent.execution.executor",
+   "continuum.agent.interfaces.executor_interface",
+   "continuum.agent.types",
+   "continuum.llm",
+   "continuum.llm.config",
+   "continuum.logging"
+  ]
+ },
+ {
+  "file": "continuum/agent/execution/tool_handler.py",
+  "lines": 69,
+  "classes": [
+   "ToolHandler"
+  ],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   "continuum.agent.base",
+   "continuum.agent.interfaces.handler_interface",
+   "continuum.agent.services.tool_service",
+   "continuum.agent.types",
+   "continuum.llm.types"
+  ]
+ },
+ {
+  "file": "continuum/agent/execution/trace_capture.py",
+  "lines": 142,
+  "classes": [],
+  "functions": [
+   "capture_snapshot",
+   "record_llm_turn",
+   "step_event_payload",
+   "latest_step_payload",
+   "record_tool_steps"
+  ],
+  "third_party": [],
+  "internal": [
+   "continuum.agent.utils.message_utils"
+  ]
+ },
+ {
+  "file": "continuum/agent/workflow/__init__.py",
+  "lines": 53,
+  "classes": [],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   "continuum.agent.workflow.dag",
+   "continuum.agent.workflow.debate",
+   "continuum.agent.workflow.loop",
+   "continuum.agent.workflow.parallel",
+   "continuum.agent.workflow.planner",
+   "continuum.agent.workflow.reflection",
+   "continuum.agent.workflow.router",
+   "continuum.agent.workflow.scatter",
+   "continuum.agent.workflow.sequential",
+   "continuum.agent.workflow.supervised"
+  ]
+ },
+ {
+  "file": "continuum/agent/workflow/_forkable.py",
+  "lines": 133,
+  "classes": [],
+  "functions": [
+   "segment_by_markers",
+   "resumed_input",
+   "link_lineage",
+   "branch_recorder_context",
+   "branch_outputs_from_trace"
+  ],
+  "third_party": [],
+  "internal": [
+   "continuum.agent.trace.fork",
+   "continuum.agent.trace.recorder",
+   "continuum.agent.trace.types"
+  ]
+ },
+ {
+  "file": "continuum/agent/workflow/_quality_gate.py",
+  "lines": 93,
+  "classes": [],
+  "functions": [
+   "validate_gate_settings",
+   "system_one_approves"
+  ],
+  "third_party": [],
+  "internal": [
+   "continuum.logging",
+   "continuum.system_one"
+  ]
+ },
+ {
+  "file": "continuum/agent/workflow/dag.py",
+  "lines": 460,
+  "classes": [
+   "DAGError",
+   "DAGCycleError",
+   "DAGStageError",
+   "DAGStage",
+   "DAGAgent"
+  ],
+  "functions": [
+   "_wait_any",
+   "create_dag_agent"
+  ],
+  "third_party": [],
+  "internal": [
+   "continuum.agent.base",
+   "continuum.agent.exceptions",
+   "continuum.agent.runner",
+   "continuum.agent.types",
+   "continuum.agent.utils.context_utils",
+   "continuum.logging",
+   "continuum.observability.trace_context"
+  ]
+ },
+ {
+  "file": "continuum/agent/workflow/debate.py",
+  "lines": 765,
+  "classes": [
+   "DebateConfig",
+   "DebateAgent"
+  ],
+  "functions": [
+   "create_debate_agent"
+  ],
+  "third_party": [],
+  "internal": [
+   "continuum.agent.base",
+   "continuum.agent.config",
+   "continuum.agent.exceptions",
+   "continuum.agent.runner",
+   "continuum.agent.types",
+   "continuum.agent.utils.context_utils",
+   "continuum.agent.workflow._forkable",
+   "continuum.config",
+   "continuum.core.container",
+   "continuum.llm.config",
+   "continuum.logging",
+   "continuum.observability.trace_context"
+  ]
+ },
+ {
+  "file": "continuum/agent/workflow/loop.py",
+  "lines": 568,
+  "classes": [
+   "LoopAgent"
+  ],
+  "functions": [
+   "create_loop_agent"
+  ],
+  "third_party": [],
+  "internal": [
+   "continuum.agent.base",
+   "continuum.agent.config",
+   "continuum.agent.exceptions",
+   "continuum.agent.runner",
+   "continuum.agent.types",
+   "continuum.agent.utils.context_utils",
+   "continuum.agent.workflow._forkable",
+   "continuum.config",
+   "continuum.core.container",
+   "continuum.llm",
+   "continuum.llm.config",
+   "continuum.logging",
+   "continuum.system_one"
+  ]
+ },
+ {
+  "file": "continuum/agent/workflow/parallel.py",
+  "lines": 482,
+  "classes": [
+   "ParallelAgent"
+  ],
+  "functions": [
+   "create_parallel_agent"
+  ],
+  "third_party": [],
+  "internal": [
+   "continuum.agent.base",
+   "continuum.agent.config",
+   "continuum.agent.exceptions",
+   "continuum.agent.runner",
+   "continuum.agent.types",
+   "continuum.agent.utils.context_utils",
+   "continuum.agent.workflow._forkable",
+   "continuum.core.container",
+   "continuum.llm",
+   "continuum.llm.config",
+   "continuum.logging"
+  ]
+ },
+ {
+  "file": "continuum/agent/workflow/planner.py",
+  "lines": 888,
+  "classes": [
+   "PlannerAgent"
+  ],
+  "functions": [
+   "create_planner_agent"
+  ],
+  "third_party": [],
+  "internal": [
+   "continuum.agent.base",
+   "continuum.agent.config",
+   "continuum.agent.exceptions",
+   "continuum.agent.runner",
+   "continuum.agent.trace.types",
+   "continuum.agent.types",
+   "continuum.agent.utils.context_utils",
+   "continuum.agent.workflow._forkable",
+   "continuum.core.container",
+   "continuum.llm.config",
+   "continuum.logging",
+   "continuum.observability.trace_context"
+  ]
+ },
+ {
+  "file": "continuum/agent/workflow/reflection.py",
+  "lines": 589,
+  "classes": [
+   "ReflectionAgent"
+  ],
+  "functions": [
+   "is_pass_verdict",
+   "generate_critique_prompt",
+   "create_reflection_agent"
+  ],
+  "third_party": [],
+  "internal": [
+   "continuum.agent.base",
+   "continuum.agent.config",
+   "continuum.agent.exceptions",
+   "continuum.agent.runner",
+   "continuum.agent.types",
+   "continuum.agent.utils.context_utils",
+   "continuum.agent.workflow._forkable",
+   "continuum.agent.workflow._quality_gate",
+   "continuum.config",
+   "continuum.core.container",
+   "continuum.llm.config",
+   "continuum.logging",
+   "continuum.system_one"
+  ]
+ },
+ {
+  "file": "continuum/agent/workflow/router.py",
+  "lines": 636,
+  "classes": [
+   "RouterAgent"
+  ],
+  "functions": [
+   "_names",
+   "create_router_agent"
+  ],
+  "third_party": [],
+  "internal": [
+   "continuum.agent.base",
+   "continuum.agent.config",
+   "continuum.agent.exceptions",
+   "continuum.agent.smart_layer.defaults",
+   "continuum.agent.trace.types",
+   "continuum.agent.types",
+   "continuum.agent.utils.context_utils",
+   "continuum.agent.workflow._forkable",
+   "continuum.config",
+   "continuum.core.container",
+   "continuum.llm",
+   "continuum.llm.config",
+   "continuum.logging",
+   "continuum.observability.trace_context",
+   "continuum.system_one"
+  ]
+ },
+ {
+  "file": "continuum/agent/workflow/scatter.py",
+  "lines": 650,
+  "classes": [
+   "ScatterConfig",
+   "ScatterAgent"
+  ],
+  "functions": [
+   "create_scatter_agent"
+  ],
+  "third_party": [],
+  "internal": [
+   "continuum.agent.base",
+   "continuum.agent.exceptions",
+   "continuum.agent.runner",
+   "continuum.agent.trace.types",
+   "continuum.agent.types",
+   "continuum.agent.utils.context_utils",
+   "continuum.agent.workflow._forkable",
+   "continuum.config",
+   "continuum.core.container",
+   "continuum.llm",
+   "continuum.llm.config",
+   "continuum.logging",
+   "continuum.observability.trace_context"
+  ]
+ },
+ {
+  "file": "continuum/agent/workflow/sequential.py",
+  "lines": 393,
+  "classes": [
+   "SequentialAgent"
+  ],
+  "functions": [
+   "create_sequential_agent"
+  ],
+  "third_party": [],
+  "internal": [
+   "continuum.agent.base",
+   "continuum.agent.config",
+   "continuum.agent.exceptions",
+   "continuum.agent.runner",
+   "continuum.agent.types",
+   "continuum.agent.utils.context_utils",
+   "continuum.agent.workflow._forkable",
+   "continuum.logging",
+   "continuum.observability.trace_context"
+  ]
+ },
+ {
+  "file": "continuum/agent/workflow/supervised.py",
+  "lines": 697,
+  "classes": [
+   "SupervisedConfig",
+   "SupervisedSequentialAgent"
+  ],
+  "functions": [
+   "_max_tokens",
+   "create_supervised_agent"
+  ],
+  "third_party": [],
+  "internal": [
+   "continuum.agent.base",
+   "continuum.agent.exceptions",
+   "continuum.agent.runner",
+   "continuum.agent.types",
+   "continuum.agent.utils.context_utils",
+   "continuum.agent.workflow._forkable",
+   "continuum.agent.workflow._quality_gate",
+   "continuum.config",
+   "continuum.core.container",
+   "continuum.llm.config",
+   "continuum.logging",
+   "continuum.observability.trace_context",
+   "continuum.system_one"
+  ]
+ },
+ {
+  "file": "continuum/agent/persistence/__init__.py",
+  "lines": 17,
+  "classes": [],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   "continuum.agent.persistence.state"
+  ]
+ },
+ {
+  "file": "continuum/agent/persistence/state.py",
+  "lines": 474,
+  "classes": [
+   "RunStateManager"
+  ],
+  "functions": [
+   "initialize_global_state_manager",
+   "get_global_state_manager"
+  ],
+  "third_party": [
+   "redis"
+  ],
+  "internal": [
+   "continuum.agent.exceptions",
+   "continuum.agent.types",
+   "continuum.config",
+   "continuum.logging"
+  ]
+ },
+ {
+  "file": "continuum/agent/services/__init__.py",
+  "lines": 17,
+  "classes": [],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   "continuum.agent.services.context_service",
+   "continuum.agent.services.memory_service",
+   "continuum.agent.services.session_service",
+   "continuum.agent.services.tool_service"
+  ]
+ },
+ {
+  "file": "continuum/agent/services/context_service.py",
+  "lines": 109,
+  "classes": [
+   "ContextService"
+  ],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   "continuum.agent.base",
+   "continuum.agent.config",
+   "continuum.agent.interfaces.service_interface",
+   "continuum.agent.persistence.state",
+   "continuum.agent.types",
+   "continuum.logging"
+  ]
+ },
+ {
+  "file": "continuum/agent/services/memory_service.py",
+  "lines": 378,
+  "classes": [
+   "MemoryService"
+  ],
+  "functions": [
+   "_row_provenance_labels"
+  ],
+  "third_party": [],
+  "internal": [
+   "continuum.agent.base",
+   "continuum.agent.exceptions",
+   "continuum.agent.interfaces.service_interface",
+   "continuum.agent.types",
+   "continuum.logging",
+   "continuum.memory.types",
+   "continuum.observability.decorators"
+  ]
+ },
+ {
+  "file": "continuum/agent/services/session_service.py",
+  "lines": 370,
+  "classes": [
+   "SessionService"
+  ],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   "continuum.agent.base",
+   "continuum.agent.interfaces.service_interface",
+   "continuum.llm.types",
+   "continuum.logging",
+   "continuum.observability.decorators",
+   "continuum.session.exceptions",
+   "continuum.tools.types"
+  ]
+ },
+ {
+  "file": "continuum/agent/services/tool_service.py",
+  "lines": 643,
+  "classes": [
+   "ToolService"
+  ],
+  "functions": [
+   "resolve_tool_data_labels",
+   "_matching_registry_keys"
+  ],
+  "third_party": [],
+  "internal": [
+   "continuum.agent.approval",
+   "continuum.agent.base",
+   "continuum.agent.config",
+   "continuum.agent.exceptions",
+   "continuum.agent.interfaces.service_interface",
+   "continuum.agent.types",
+   "continuum.llm.types",
+   "continuum.logging",
+   "continuum.observability.metrics",
+   "continuum.observability.trace_context"
+  ]
+ },
+ {
+  "file": "continuum/agent/interfaces/__init__.py",
+  "lines": 38,
+  "classes": [],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   "continuum.agent.interfaces.executor_interface",
+   "continuum.agent.interfaces.handler_interface",
+   "continuum.agent.interfaces.service_interface"
+  ]
+ },
+ {
+  "file": "continuum/agent/interfaces/executor_interface.py",
+  "lines": 66,
+  "classes": [
+   "IExecutor",
+   "IStreamExecutor"
+  ],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   "continuum.agent.base",
+   "continuum.agent.types"
+  ]
+ },
+ {
+  "file": "continuum/agent/interfaces/forkable.py",
+  "lines": 46,
+  "classes": [
+   "Forkable"
+  ],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   "continuum.agent.runner",
+   "continuum.agent.trace.types",
+   "continuum.agent.types"
+  ]
+ },
+ {
+  "file": "continuum/agent/interfaces/handler_interface.py",
+  "lines": 85,
+  "classes": [
+   "IMessageBuilder",
+   "IToolHandler",
+   "IHandoffExecutor"
+  ],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   "continuum.agent.base",
+   "continuum.agent.types",
+   "continuum.llm.types",
+   "continuum.tools.executor",
+   "continuum.tools.types"
+  ]
+ },
+ {
+  "file": "continuum/agent/interfaces/service_interface.py",
+  "lines": 163,
+  "classes": [
+   "IExecutionService",
+   "IContextService",
+   "ISessionService",
+   "IMemoryService",
+   "IToolService"
+  ],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   "continuum.agent.base",
+   "continuum.agent.types",
+   "continuum.llm.types",
+   "continuum.tools.types"
+  ]
+ },
+ {
+  "file": "continuum/observability/__init__.py",
+  "lines": 151,
+  "classes": [],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   "continuum.observability.config",
+   "continuum.observability.decorators",
+   "continuum.observability.error_reporter",
+   "continuum.observability.initialization",
+   "continuum.observability.metrics",
+   "continuum.observability.provider_manager",
+   "continuum.observability.providers.base",
+   "continuum.observability.providers.langfuse",
+   "continuum.observability.providers.registry",
+   "continuum.observability.trace_context",
+   "continuum.observability.tracing"
+  ]
+ },
+ {
+  "file": "continuum/observability/config.py",
+  "lines": 163,
+  "classes": [
+   "ObservabilityConfig"
+  ],
+  "functions": [],
+  "third_party": [
+   "pydantic"
+  ],
+  "internal": [
+   "continuum.config"
+  ]
+ },
+ {
+  "file": "continuum/observability/data_redaction.py",
+  "lines": 62,
+  "classes": [],
+  "functions": [
+   "redact_for_telemetry"
+  ],
+  "third_party": [],
+  "internal": [
+   "continuum.security.policy_context",
+   "continuum.utils.secrets"
+  ]
+ },
+ {
+  "file": "continuum/observability/decorators.py",
+  "lines": 711,
+  "classes": [
+   "ObservationContext"
+  ],
+  "functions": [
+   "_record_observe_exception",
+   "_is_method",
+   "_get_function_input",
+   "_serialize_output",
+   "observe",
+   "trace_tool",
+   "trace_agent"
+  ],
+  "third_party": [],
+  "internal": [
+   "continuum.exceptions",
+   "continuum.logging",
+   "continuum.observability.error_reporter",
+   "continuum.observability.provider_manager",
+   "continuum.observability.trace_context",
+   "continuum.observability.tracing"
+  ]
+ },
+ {
+  "file": "continuum/observability/error_reporter.py",
+  "lines": 552,
+  "classes": [
+   "ErrorReporter",
+   "ErrorReportingContext"
+  ],
+  "functions": [
+   "get_error_reporter",
+   "report_error",
+   "report_exception",
+   "enable_error_reporting",
+   "disable_error_reporting",
+   "flush_errors",
+   "_cleanup"
+  ],
+  "third_party": [],
+  "internal": [
+   "continuum.config",
+   "continuum.exceptions",
+   "continuum.logging",
+   "continuum.observability.provider_manager",
+   "continuum.utils.secrets"
+  ]
+ },
+ {
+  "file": "continuum/observability/initialization.py",
+  "lines": 175,
+  "classes": [],
+  "functions": [
+   "initialize_observability",
+   "_determine_providers",
+   "_create_provider",
+   "is_initialized",
+   "reset_initialization"
+  ],
+  "third_party": [],
+  "internal": [
+   "continuum.exceptions",
+   "continuum.logging",
+   "continuum.observability.config",
+   "continuum.observability.error_reporter",
+   "continuum.observability.provider_manager",
+   "continuum.observability.providers.base",
+   "continuum.observability.providers.langfuse",
+   "continuum.observability.providers.registry"
+  ]
+ },
+ {
+  "file": "continuum/observability/metrics.py",
+  "lines": 1190,
+  "classes": [
+   "LatencyMetric",
+   "TokenUsageMetric",
+   "ErrorMetric",
+   "MetricsCollector",
+   "MetricsExporter",
+   "PrometheusExporter",
+   "JSONFileExporter",
+   "StatsD_Exporter",
+   "CompositeExporter"
+  ],
+  "functions": [
+   "get_metrics_collector",
+   "initialize_metrics_collector",
+   "reset_metrics",
+   "get_metrics_summary",
+   "export_metrics"
+  ],
+  "third_party": [
+   "aiohttp"
+  ],
+  "internal": [
+   "continuum.logging",
+   "continuum.observability.provider_manager",
+   "continuum.observability.tracing"
+  ]
+ },
+ {
+  "file": "continuum/observability/provider_manager.py",
+  "lines": 468,
+  "classes": [
+   "ProviderManager"
+  ],
+  "functions": [
+   "get_provider_manager"
+  ],
+  "third_party": [],
+  "internal": [
+   "continuum.logging",
+   "continuum.observability.providers.base",
+   "continuum.observability.providers.registry"
+  ]
+ },
+ {
+  "file": "continuum/observability/trace_context.py",
+  "lines": 686,
+  "classes": [
+   "TraceContextToken",
+   "TraceScope",
+   "SpanScope"
+  ],
+  "functions": [
+   "get_current_trace_id",
+   "get_current_trace_client",
+   "get_current_span_id",
+   "get_current_span_client",
+   "get_current_user_id",
+   "get_current_session_id",
+   "get_current_agent_name",
+   "get_current_run_id",
+   "is_sampling_enabled",
+   "get_parent_observation_id",
+   "get_parent_client",
+   "set_trace_context",
+   "restore_trace_context",
+   "clear_trace_context",
+   "set_sampling_enabled",
+   "truncate_data",
+   "get_trace_metadata",
+   "build_langfuse_metadata",
+   "traced_operation"
+  ],
+  "third_party": [
+   "langfuse"
+  ],
+  "internal": [
+   "continuum.exceptions",
+   "continuum.logging",
+   "continuum.observability.data_redaction",
+   "continuum.observability.provider_manager"
+  ]
+ },
+ {
+  "file": "continuum/observability/tracing.py",
+  "lines": 1005,
+  "classes": [
+   "SpanLevel",
+   "SpanKind",
+   "TraceData",
+   "SpanData",
+   "GenerationData",
+   "Span",
+   "GenerationSpan",
+   "Trace",
+   "TracingManager"
+  ],
+  "functions": [],
+  "third_party": [
+   "langfuse",
+   "pydantic"
+  ],
+  "internal": [
+   "continuum.logging",
+   "continuum.observability.provider_manager",
+   "continuum.observability.trace_context"
+  ]
+ },
+ {
+  "file": "continuum/observability/providers/__init__.py",
+  "lines": 27,
+  "classes": [],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   "continuum.observability.providers.base",
+   "continuum.observability.providers.langfuse",
+   "continuum.observability.providers.registry"
+  ]
+ },
+ {
+  "file": "continuum/observability/providers/base.py",
+  "lines": 365,
+  "classes": [
+   "ProviderCapabilities",
+   "ObservabilityProvider"
+  ],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   "continuum.logging"
+  ]
+ },
+ {
+  "file": "continuum/observability/providers/langfuse.py",
+  "lines": 320,
+  "classes": [
+   "LangfuseProvider"
+  ],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   "continuum.logging",
+   "continuum.observability.config",
+   "continuum.observability.providers.base",
+   "continuum.observability.providers.langfuse_client"
+  ]
+ },
+ {
+  "file": "continuum/observability/providers/langfuse_client.py",
+  "lines": 413,
+  "classes": [
+   "LangfuseClient"
+  ],
+  "functions": [],
+  "third_party": [
+   "langfuse"
+  ],
+  "internal": [
+   "continuum.logging",
+   "continuum.observability.config"
+  ]
+ },
+ {
+  "file": "continuum/observability/providers/registry.py",
+  "lines": 181,
+  "classes": [
+   "ProviderRegistry"
+  ],
+  "functions": [
+   "get_provider_registry",
+   "register_provider",
+   "get_provider"
+  ],
+  "third_party": [],
+  "internal": [
+   "continuum.logging",
+   "continuum.observability.providers.base"
+  ]
+ },
+ {
+  "file": "continuum/evaluation/__init__.py",
+  "lines": 68,
+  "classes": [],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   "continuum.evaluation.deepeval_eval",
+   "continuum.evaluation.evaluator_agent",
+   "continuum.evaluation.langfuse_datasets",
+   "continuum.evaluation.ragas_eval",
+   "continuum.evaluation.types"
+  ]
+ },
+ {
+  "file": "continuum/evaluation/build_golden_dataset.py",
+  "lines": 667,
+  "classes": [],
+  "functions": [
+   "_require_known_source_type",
+   "_psql",
+   "get_source_refs",
+   "get_chunks_for_refs",
+   "_get_openai_client",
+   "build_doc_context",
+   "generate_qa_from_document",
+   "call_rag_api",
+   "_citations_to_context",
+   "save_cases",
+   "save_results",
+   "print_summary",
+   "run_ragas",
+   "run_deepeval",
+   "main",
+   "eval_only"
+  ],
+  "third_party": [
+   "deepeval",
+   "httpx",
+   "openai"
+  ],
+  "internal": [
+   "continuum.evaluation",
+   "continuum.evaluation.types"
+  ]
+ },
+ {
+  "file": "continuum/evaluation/deepeval_eval.py",
+  "lines": 182,
+  "classes": [
+   "DeepEvalEvaluator"
+  ],
+  "functions": [
+   "_require_deepeval"
+  ],
+  "third_party": [
+   "deepeval"
+  ],
+  "internal": [
+   "continuum.evaluation.types",
+   "continuum.logging"
+  ]
+ },
+ {
+  "file": "continuum/evaluation/evaluator_agent.py",
+  "lines": 414,
+  "classes": [
+   "EvaluatorAgent",
+   "_ParseError"
+  ],
+  "functions": [
+   "_parse_json_response",
+   "create_evaluator_agent"
+  ],
+  "third_party": [],
+  "internal": [
+   "continuum.agent.base",
+   "continuum.agent.config",
+   "continuum.agent.exceptions",
+   "continuum.agent.runner",
+   "continuum.agent.types",
+   "continuum.config",
+   "continuum.core.container",
+   "continuum.evaluation.types",
+   "continuum.llm.config",
+   "continuum.logging"
+  ]
+ },
+ {
+  "file": "continuum/evaluation/generate_eval_dataset.py",
+  "lines": 674,
+  "classes": [],
+  "functions": [
+   "_require_known_source_type",
+   "_pick_template",
+   "_clean_section_label",
+   "load_irc_sections",
+   "load_chunks_from_db",
+   "make_question",
+   "make_expected_output",
+   "call_rag_api",
+   "_citations_to_context",
+   "generate_dataset",
+   "run_ragas",
+   "run_deepeval",
+   "save_cases",
+   "save_results",
+   "print_summary",
+   "main"
+  ],
+  "third_party": [
+   "deepeval",
+   "httpx"
+  ],
+  "internal": [
+   "continuum.evaluation",
+   "continuum.evaluation.types"
+  ]
+ },
+ {
+  "file": "continuum/evaluation/langfuse_datasets.py",
+  "lines": 369,
+  "classes": [
+   "LangfuseDatasetClient"
+  ],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   "continuum.core.container",
+   "continuum.evaluation.types",
+   "continuum.logging"
+  ]
+ },
+ {
+  "file": "continuum/evaluation/ragas_eval.py",
+  "lines": 253,
+  "classes": [
+   "RagasEvaluator"
+  ],
+  "functions": [
+   "_require_ragas",
+   "_build_metrics"
+  ],
+  "third_party": [
+   "datasets",
+   "langchain_openai",
+   "ragas"
+  ],
+  "internal": [
+   "continuum.evaluation.types",
+   "continuum.logging"
+  ]
+ },
+ {
+  "file": "continuum/evaluation/types.py",
+  "lines": 192,
+  "classes": [
+   "EvalStatus",
+   "EvalCase",
+   "CriterionScore",
+   "EvalResult"
+  ],
+  "functions": [],
+  "third_party": [],
+  "internal": []
+ },
+ {
+  "file": "continuum/session/__init__.py",
+  "lines": 96,
+  "classes": [],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   "continuum.session.base",
+   "continuum.session.client",
+   "continuum.session.config",
+   "continuum.session.exceptions",
+   "continuum.session.identity",
+   "continuum.session.ownership",
+   "continuum.session.principal",
+   "continuum.session.providers",
+   "continuum.session.types"
+  ]
+ },
+ {
+  "file": "continuum/session/base.py",
+  "lines": 189,
+  "classes": [
+   "BaseSessionProvider"
+  ],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   "continuum.session.types"
+  ]
+ },
+ {
+  "file": "continuum/session/client.py",
+  "lines": 1326,
+  "classes": [
+   "SessionClient"
+  ],
+  "functions": [
+   "_in_temporal_activity",
+   "initialize_global_session_client",
+   "get_global_session_client",
+   "reset_global_session"
+  ],
+  "third_party": [
+   "temporalio"
+  ],
+  "internal": [
+   "continuum.agent.exceptions",
+   "continuum.core.background_tasks",
+   "continuum.core.container",
+   "continuum.exceptions",
+   "continuum.logging",
+   "continuum.memory",
+   "continuum.observability.decorators",
+   "continuum.observability.error_reporter",
+   "continuum.observability.metrics",
+   "continuum.session.base",
+   "continuum.session.config",
+   "continuum.session.exceptions",
+   "continuum.session.ownership",
+   "continuum.session.principal",
+   "continuum.session.providers",
+   "continuum.session.providers.memory",
+   "continuum.session.types"
+  ]
+ },
+ {
+  "file": "continuum/session/config.py",
+  "lines": 332,
+  "classes": [
+   "SessionConfig"
+  ],
+  "functions": [],
+  "third_party": [
+   "pydantic"
+  ],
+  "internal": [
+   "continuum.config",
+   "continuum.security.secrets_guard",
+   "continuum.session.exceptions"
+  ]
+ },
+ {
+  "file": "continuum/session/exceptions.py",
+  "lines": 101,
+  "classes": [
+   "SessionError",
+   "SessionNotEnabledError",
+   "SessionConfigurationError",
+   "SessionConnectionError",
+   "SessionNotFoundError",
+   "SessionNotCreatedError",
+   "SessionMessageLimitError",
+   "SessionOwnershipError"
+  ],
+  "functions": [],
+  "third_party": [],
+  "internal": []
+ },
+ {
+  "file": "continuum/session/identity.py",
+  "lines": 130,
+  "classes": [],
+  "functions": [
+   "derive_plaintext_key",
+   "hash_key",
+   "compute_session_id",
+   "legacy_session_id"
+  ],
+  "third_party": [],
+  "internal": [
+   "continuum.session.types",
+   "continuum.utils.sanitization"
+  ]
+ },
+ {
+  "file": "continuum/session/ownership.py",
+  "lines": 161,
+  "classes": [
+   "OwnershipCheck"
+  ],
+  "functions": [
+   "evaluate_ownership",
+   "_find_problem",
+   "describe"
+  ],
+  "third_party": [],
+  "internal": []
+ },
+ {
+  "file": "continuum/session/principal.py",
+  "lines": 81,
+  "classes": [],
+  "functions": [
+   "get_principal",
+   "set_principal",
+   "reset_principal",
+   "bind_principal"
+  ],
+  "third_party": [],
+  "internal": []
+ },
+ {
+  "file": "continuum/session/types.py",
+  "lines": 128,
+  "classes": [
+   "SessionMetadata",
+   "Session",
+   "SessionMessage"
+  ],
+  "functions": [
+   "generate_session_id"
+  ],
+  "third_party": [
+   "pydantic"
+  ],
+  "internal": [
+   "continuum.llm.types"
+  ]
+ },
+ {
+  "file": "continuum/session/providers/__init__.py",
+  "lines": 118,
+  "classes": [],
+  "functions": [
+   "register_provider",
+   "get_provider_class",
+   "create_provider",
+   "list_providers",
+   "is_redis_available"
+  ],
+  "third_party": [],
+  "internal": [
+   "continuum.session.base",
+   "continuum.session.config",
+   "continuum.session.providers.memory",
+   "continuum.session.providers.redis"
+  ]
+ },
+ {
+  "file": "continuum/session/providers/memory.py",
+  "lines": 252,
+  "classes": [
+   "MemorySessionProvider"
+  ],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   "continuum.logging",
+   "continuum.session.base",
+   "continuum.session.config",
+   "continuum.session.exceptions",
+   "continuum.session.identity",
+   "continuum.session.types"
+  ]
+ },
+ {
+  "file": "continuum/session/providers/redis.py",
+  "lines": 852,
+  "classes": [
+   "RedisSessionProvider"
+  ],
+  "functions": [],
+  "third_party": [],
+  "internal": [
+   "continuum.config",
+   "continuum.connectors.redis",
+   "continuum.exceptions",
+   "continuum.logging",
+   "continuum.observability.decorators",
+   "continuum.session.base",
+   "continuum.session.config",
+   "continuum.session.exceptions",
+   "continuum.session.identity",
+   "continuum.session.types"
+  ]
+ }
+]

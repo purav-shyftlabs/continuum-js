@@ -1,0 +1,103 @@
+{
+  "schema": "continuum-cassette/1",
+  "recorded_with": {
+    "sdk": "python",
+    "version": "2.1.0",
+    "at": "2026-12-10T07:27:50.247937+00:00",
+    "synthetic": true,
+    "note": "synthetic, re-record in nightly"
+  },
+  "interactions": [
+    {
+      "provider": "gateway",
+      "request": {
+        "method": "POST",
+        "url": "https://gateway.example.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "auto/mid",
+          "stream": true,
+          "messages": [
+            {
+              "role": "system",
+              "content": "日本語で"
+            },
+            {
+              "role": "user",
+              "content": "Reply with one word"
+            }
+          ],
+          "top_p": 0.5
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream"
+        },
+        "body": null,
+        "sse": [
+          "data: {\"id\": \"chatcmpl-323f637d9eef1c05\", \"object\": \"chat.completion.chunk\", \"created\": 1765723642, \"model\": \"auto/mid\", \"choices\": [{\"index\": 0, \"delta\": {\"role\": \"assistant\", \"content\": \"\"}, \"logprobs\": null, \"finish_reason\": null}]}",
+          "data: {\"id\": \"chatcmpl-323f637d9eef1c05\", \"object\": \"chat.completion.chunk\", \"created\": 1765723642, \"model\": \"auto/mid\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \"4\"}, \"logprobs\": null, \"finish_reason\": null}]}",
+          "data: {\"id\": \"chatcmpl-323f637d9eef1c05\", \"object\": \"chat.completion.chunk\", \"created\": 1765723642, \"model\": \"auto/mid\", \"choices\": [{\"index\": 0, \"delta\": {}, \"logprobs\": null, \"finish_reason\": \"stop\"}]}",
+          "data: [DONE]"
+        ]
+      }
+    }
+  ],
+  "call": {
+    "provider": "gateway",
+    "provider_options": {
+      "gateway_url": "https://gateway.example.com/v1",
+      "router_mode": null
+    },
+    "kind": "astream",
+    "messages": [
+      {
+        "role": "system",
+        "content": "日本語で"
+      },
+      {
+        "role": "user",
+        "content": "Reply with one word"
+      }
+    ],
+    "config": {
+      "model": "gpt-4o-mini",
+      "temperature": null,
+      "max_tokens": null,
+      "top_p": 0.5
+    },
+    "tools": null,
+    "tool_choice": null,
+    "expected": [
+      {
+        "id": "chatcmpl-323f637d9eef1c05",
+        "model": "auto/mid",
+        "content": "4",
+        "role": null,
+        "tool_calls": null,
+        "finish_reason": null,
+        "is_finished": false
+      },
+      {
+        "id": null,
+        "model": null,
+        "content": null,
+        "role": null,
+        "tool_calls": null,
+        "finish_reason": "stop",
+        "is_finished": true
+      }
+    ]
+  }
+}

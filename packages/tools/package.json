@@ -1,0 +1,219 @@
+{
+  "name": "@continuum/tools",
+  "version": "0.0.0",
+  "description": "Continuum tools: MCP servers, function tools, tool executor, schema normalisation and validation, tool-catalogue trust and pinning, tool-context state and artifacts.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shyftlabs/continuum-ts.git",
+    "directory": "packages/tools"
+  },
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22.12"
+  },
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./exceptions": {
+      "import": {
+        "types": "./dist/exceptions.d.ts",
+        "default": "./dist/exceptions.js"
+      },
+      "require": {
+        "types": "./dist/exceptions.d.cts",
+        "default": "./dist/exceptions.cjs"
+      }
+    },
+    "./types": {
+      "import": {
+        "types": "./dist/types.d.ts",
+        "default": "./dist/types.js"
+      },
+      "require": {
+        "types": "./dist/types.d.cts",
+        "default": "./dist/types.cjs"
+      }
+    },
+    "./schema": {
+      "import": {
+        "types": "./dist/schema.d.ts",
+        "default": "./dist/schema.js"
+      },
+      "require": {
+        "types": "./dist/schema.d.cts",
+        "default": "./dist/schema.cjs"
+      }
+    },
+    "./naming": {
+      "import": {
+        "types": "./dist/naming.d.ts",
+        "default": "./dist/naming.js"
+      },
+      "require": {
+        "types": "./dist/naming.d.cts",
+        "default": "./dist/naming.cjs"
+      }
+    },
+    "./hardening": {
+      "import": {
+        "types": "./dist/hardening.d.ts",
+        "default": "./dist/hardening.js"
+      },
+      "require": {
+        "types": "./dist/hardening.d.cts",
+        "default": "./dist/hardening.cjs"
+      }
+    },
+    "./pinning": {
+      "import": {
+        "types": "./dist/pinning.d.ts",
+        "default": "./dist/pinning.js"
+      },
+      "require": {
+        "types": "./dist/pinning.d.cts",
+        "default": "./dist/pinning.cjs"
+      }
+    },
+    "./pinning-fs": {
+      "import": {
+        "types": "./dist/pinning-fs.d.ts",
+        "default": "./dist/pinning-fs.js"
+      },
+      "require": {
+        "types": "./dist/pinning-fs.d.cts",
+        "default": "./dist/pinning-fs.cjs"
+      }
+    },
+    "./mcp": {
+      "import": {
+        "types": "./dist/mcp/index.d.ts",
+        "default": "./dist/mcp/index.js"
+      },
+      "require": {
+        "types": "./dist/mcp/index.d.cts",
+        "default": "./dist/mcp/index.cjs"
+      }
+    },
+    "./util": {
+      "import": {
+        "types": "./dist/mcp-util.d.ts",
+        "default": "./dist/mcp-util.js"
+      },
+      "require": {
+        "types": "./dist/mcp-util.d.cts",
+        "default": "./dist/mcp-util.cjs"
+      }
+    },
+    "./executor": {
+      "import": {
+        "types": "./dist/tool-executor.d.ts",
+        "default": "./dist/tool-executor.js"
+      },
+      "require": {
+        "types": "./dist/tool-executor.d.cts",
+        "default": "./dist/tool-executor.cjs"
+      }
+    },
+    "./attention": {
+      "import": {
+        "types": "./dist/attention/index.d.ts",
+        "default": "./dist/attention/index.js"
+      },
+      "require": {
+        "types": "./dist/attention/index.d.cts",
+        "default": "./dist/attention/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "typesVersions": {
+    "*": {
+      "exceptions": [
+        "./dist/exceptions.d.cts"
+      ],
+      "types": [
+        "./dist/types.d.cts"
+      ],
+      "schema": [
+        "./dist/schema.d.cts"
+      ],
+      "naming": [
+        "./dist/naming.d.cts"
+      ],
+      "hardening": [
+        "./dist/hardening.d.cts"
+      ],
+      "pinning": [
+        "./dist/pinning.d.cts"
+      ],
+      "pinning-fs": [
+        "./dist/pinning-fs.d.cts"
+      ],
+      "mcp": [
+        "./dist/mcp/index.d.cts"
+      ],
+      "util": [
+        "./dist/mcp-util.d.cts"
+      ],
+      "executor": [
+        "./dist/tool-executor.d.cts"
+      ],
+      "attention": [
+        "./dist/attention/index.d.cts"
+      ]
+    }
+  },
+  "files": [
+    "dist",
+    "assets",
+    "LICENSE",
+    "NOTICE",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --project unit --dir test"
+  },
+  "dependencies": {
+    "@continuum/core": "workspace:*",
+    "@continuum/llm": "workspace:*",
+    "@continuum/observability": "workspace:*",
+    "@noble/hashes": "~1.4.0"
+  },
+  "peerDependencies": {
+    "@modelcontextprotocol/sdk": ">=1.20.0 <2"
+  },
+  "peerDependenciesMeta": {
+    "@huggingface/transformers": {
+      "optional": true
+    },
+    "@modelcontextprotocol/sdk": {
+      "optional": true
+    },
+    "@zilliz/milvus2-sdk-node": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "3.25.76"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

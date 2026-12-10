@@ -1,0 +1,4234 @@
+[
+  {
+    "id": "session.provider-migration.0000",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "user_id": "f.4Vt9ReYOCA7i2",
+      "conversation_id": "nW_SpLsJ8w",
+      "secret": null,
+      "legacy": [
+        {
+          "role": "assistant",
+          "content": null
+        },
+        {
+          "role": "function",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "call_x9\u205f\\\u00c5\u000b\u0000\ud845\ude4f",
+              "type": "function",
+              "function": {
+                "name": "\u2ea5=\u2029\u2001/&",
+                "arguments": "{\"\\ud84c\\udc7a,l\\u1fa5\\u0007\\u00c5\": 527.9827846638136}",
+                "thought_signature": "jw\ud85a\uddf7]\ub4d4C\u001c"
+              }
+            }
+          ]
+        },
+        {
+          "role": "system",
+          "content": "\ufb01`\u1680v\u000b\u200a\uab70\u202f\u376cU>\u3000G\u573csp\ud854\udc1dQ\ucc26\u2009r\u007f\u3000\u200b\udbc2\udd7d",
+          "tool_calls": []
+        },
+        {
+          "role": "tool",
+          "content": "\r\ue000"
+        }
+      ],
+      "existing": null
+    },
+    "expected": {
+      "session_id": "c:nW_SpLsJ8w:u:f.4Vt9ReYOCA7i2",
+      "messages": [
+        {
+          "role": "assistant"
+        },
+        {
+          "role": "function",
+          "tool_calls": [
+            {
+              "id": "call_x9\u205f\\\u00c5\u000b\u0000\ud845\ude4f",
+              "type": "function",
+              "function": {
+                "name": "\u2ea5=\u2029\u2001/&",
+                "arguments": "{\"\\ud84c\\udc7a,l\\u1fa5\\u0007\\u00c5\": 527.9827846638136}",
+                "thought_signature": "jw\ud85a\uddf7]\ub4d4C\u001c"
+              }
+            }
+          ]
+        },
+        {
+          "role": "system",
+          "content": "\ufb01`\u1680v\u000b\u200a\uab70\u202f\u376cU>\u3000G\u573csp\ud854\udc1dQ\ucc26\u2009r\u007f\u3000\u200b\udbc2\udd7d",
+          "tool_calls": []
+        },
+        {
+          "role": "tool",
+          "content": "\r\ue000"
+        }
+      ],
+      "metadata": {
+        "session_id": "c:nW_SpLsJ8w:u:f.4Vt9ReYOCA7i2",
+        "user_id": "f.4Vt9ReYOCA7i2",
+        "conversation_id": "nW_SpLsJ8w",
+        "message_count": 4
+      },
+      "legacy_id": "c:nW_SpLsJ8w:u:f.4Vt9ReYOCA7i2",
+      "legacy_remains": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "legacy plaintext session moved under its HMAC id on first touch (memory and redis)"
+  },
+  {
+    "id": "session.provider-migration.0001",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "memory",
+      "user_id": "68r5BcGtor",
+      "conversation_id": "k9bdpxfnIW",
+      "secret": "c97d007762e78fb0c7bbf72543cdc98e416a607d401329c3718b45a66cd6e497",
+      "legacy": [
+        {
+          "role": "tool",
+          "content": "\ud82f\udc31\u00e9bd\ud858\udc42\fx$]\ue4d9\uebe0\u202f\udb99\ude43)\u9e75\u146c\ue292\\X\u6524"
+        }
+      ],
+      "existing": null
+    },
+    "expected": {
+      "session_id": "s_9924d552c68eef166e962a47690a6fca",
+      "messages": [
+        {
+          "role": "tool",
+          "content": "\ud82f\udc31\u00e9bd\ud858\udc42\fx$]\ue4d9\uebe0\u202f\udb99\ude43)\u9e75\u146c\ue292\\X\u6524"
+        }
+      ],
+      "metadata": {
+        "session_id": "s_9924d552c68eef166e962a47690a6fca",
+        "user_id": "68r5BcGtor",
+        "conversation_id": "k9bdpxfnIW",
+        "message_count": 1
+      },
+      "legacy_id": "c:k9bdpxfnIW:u:68r5BcGtor",
+      "legacy_remains": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "legacy plaintext session moved under its HMAC id on first touch (memory and redis)"
+  },
+  {
+    "id": "session.provider-migration.0002",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "user_id": "2CD",
+      "conversation_id": null,
+      "secret": null,
+      "legacy": [
+        {
+          "role": "system",
+          "content": ")\u0378a\u0b5chr\u000b\u03c2d\u3186u"
+        },
+        {
+          "role": "assistant",
+          "content": "\u3000\udbdf\udc27\u2a72\ufb01\u0085}0T",
+          "tool_call_id": "call_uq\u8e60G\ud801\udc00l"
+        },
+        {
+          "role": "user",
+          "content": "\udbc8\udf3a\u2768"
+        }
+      ],
+      "existing": [
+        {
+          "role": "function",
+          "content": "\uc73e~\u0000W\u72b1",
+          "tool_calls": []
+        },
+        {
+          "role": "system",
+          "content": "\ua91f\u1e38\ucd2f\u001c\udba6\udd25\uab70X\uea70P\uf440\uf409IM\u2003o\ud5c3$e\u2028b\ud835\udd18",
+          "tool_calls": [
+            {
+              "id": "call_K",
+              "type": "function",
+              "function": {
+                "name": "\u2ea5c\u2029\u20032\uab70/:\u4841",
+                "arguments": "{\"\\udbac\\uddce\": []}",
+                "thought_signature": "CME\u001c]\ua9a2\r\u61d5\ud84c\udf67"
+              }
+            },
+            {
+              "id": "call_\u63dc",
+              "type": "function",
+              "function": {
+                "name": "6Y]",
+                "arguments": "{\"\\ud83a\\udd29f\": [-41, \".b\\u50eduPc\\u001e#\"]}",
+                "thought_signature": "\u00c5\u1e9eP\u200a<\u2005\u01c5\u001f\ud83d\ude00\u03a39"
+              }
+            },
+            {
+              "id": "call_\u46ba\uab70\u00ad\u20025\ufc8d\u72d4+",
+              "type": "function",
+              "function": {
+                "name": "d\u001b%YUV\t",
+                "arguments": "{\"\": {\"~\\u0007\\ud847\\udc9e\": \"B\\u202fK\\u0215R\\u54f0:\\u1680\\u530a\\udbdc\\udc4b\\u03c2\", \"\\u2029\\u2251\\ucefdP\\u2028\\udbb9\\ude13\": 785.1502550633252}}"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "session_id": "u:2CD",
+      "messages": [
+        {
+          "role": "function",
+          "content": "\uc73e~\u0000W\u72b1",
+          "tool_calls": []
+        },
+        {
+          "role": "system",
+          "content": "\ua91f\u1e38\ucd2f\u001c\udba6\udd25\uab70X\uea70P\uf440\uf409IM\u2003o\ud5c3$e\u2028b\ud835\udd18",
+          "tool_calls": [
+            {
+              "id": "call_K",
+              "type": "function",
+              "function": {
+                "name": "\u2ea5c\u2029\u20032\uab70/:\u4841",
+                "arguments": "{\"\\udbac\\uddce\": []}",
+                "thought_signature": "CME\u001c]\ua9a2\r\u61d5\ud84c\udf67"
+              }
+            },
+            {
+              "id": "call_\u63dc",
+              "type": "function",
+              "function": {
+                "name": "6Y]",
+                "arguments": "{\"\\ud83a\\udd29f\": [-41, \".b\\u50eduPc\\u001e#\"]}",
+                "thought_signature": "\u00c5\u1e9eP\u200a<\u2005\u01c5\u001f\ud83d\ude00\u03a39"
+              }
+            },
+            {
+              "id": "call_\u46ba\uab70\u00ad\u20025\ufc8d\u72d4+",
+              "type": "function",
+              "function": {
+                "name": "d\u001b%YUV\t",
+                "arguments": "{\"\": {\"~\\u0007\\ud847\\udc9e\": \"B\\u202fK\\u0215R\\u54f0:\\u1680\\u530a\\udbdc\\udc4b\\u03c2\", \"\\u2029\\u2251\\ucefdP\\u2028\\udbb9\\ude13\": 785.1502550633252}}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "system",
+          "content": ")\u0378a\u0b5chr\u000b\u03c2d\u3186u"
+        },
+        {
+          "role": "assistant",
+          "content": "\u3000\udbdf\udc27\u2a72\ufb01\u0085}0T",
+          "tool_call_id": "call_uq\u8e60G\ud801\udc00l"
+        },
+        {
+          "role": "user",
+          "content": "\udbc8\udf3a\u2768"
+        }
+      ],
+      "metadata": {
+        "session_id": "u:2CD",
+        "user_id": "2CD",
+        "conversation_id": null,
+        "message_count": 5
+      },
+      "legacy_id": "u:2CD",
+      "legacy_remains": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "legacy plaintext session moved under its HMAC id on first touch (memory and redis)"
+  },
+  {
+    "id": "session.provider-migration.0003",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "user_id": "rcOOkgr3P@wgN9Zd1m9",
+      "conversation_id": "Rc9LY",
+      "secret": "43600a51469dfc2bffc0fb9e385a17d2c229d224caaa1375ca4d3c2c3221d6bd",
+      "legacy": [
+        {
+          "role": "tool",
+          "name": "M\u8ee4Y\ud887\udde8\u200b\udbbc\udd58?\ud883\udd1c",
+          "tool_calls": [],
+          "function_call": {
+            "name": "\r\u2000\u202f\t\u0fb8\udbda\udcc6",
+            "arguments": "{\"\\udbcf\\udebd\\u60e8\": 977}",
+            "thought_signature": "\uffff\n\uad6f\u1631-\u2951D\u200b\u210d\u51a2\u2006\u374f\u2005M"
+          }
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "name": ""
+        },
+        {
+          "role": "tool",
+          "content": null,
+          "name": "\u39ff\nN\r\n'",
+          "tool_call_id": "call_f\u03c2`\u202f-"
+        }
+      ],
+      "existing": null
+    },
+    "expected": {
+      "session_id": "s_1cd4b3202e1c9b9c613ec21f34d8872c",
+      "messages": [
+        {
+          "role": "tool",
+          "name": "M\u8ee4Y\ud887\udde8\u200b\udbbc\udd58?\ud883\udd1c",
+          "tool_calls": [],
+          "function_call": {
+            "name": "\r\u2000\u202f\t\u0fb8\udbda\udcc6",
+            "arguments": "{\"\\udbcf\\udebd\\u60e8\": 977}",
+            "thought_signature": "\uffff\n\uad6f\u1631-\u2951D\u200b\u210d\u51a2\u2006\u374f\u2005M"
+          }
+        },
+        {
+          "role": "assistant",
+          "name": ""
+        },
+        {
+          "role": "tool",
+          "name": "\u39ff\nN\r\n'",
+          "tool_call_id": "call_f\u03c2`\u202f-"
+        }
+      ],
+      "metadata": {
+        "session_id": "s_1cd4b3202e1c9b9c613ec21f34d8872c",
+        "user_id": "rcOOkgr3P@wgN9Zd1m9",
+        "conversation_id": "Rc9LY",
+        "message_count": 3
+      },
+      "legacy_id": "c:Rc9LY:u:rcOOkgr3P@wgN9Zd1m9",
+      "legacy_remains": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "legacy plaintext session moved under its HMAC id on first touch (memory and redis)"
+  },
+  {
+    "id": "session.provider-migration.0004",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "memory",
+      "user_id": "|bEb2.k@xtOxA2MPqsAA",
+      "conversation_id": "R8edxDvy-jNUPemmIB",
+      "secret": "498499ffddcb5ece894a75108128dd2cde0754e4bf51775871a627efd7569cc5",
+      "legacy": [
+        {
+          "role": "tool"
+        },
+        {
+          "role": "function",
+          "content": null,
+          "name": ")\u001cY\ufb01\ub16c"
+        },
+        {
+          "role": "system",
+          "content": "1\uf4f4\u71f8\ua0f9\u202fW&\u872d"
+        },
+        {
+          "role": "system",
+          "content": "\u00a0C\u000b",
+          "tool_calls": []
+        }
+      ],
+      "existing": []
+    },
+    "expected": {
+      "session_id": "s_616db340537d4715dd8e6539c3dc6e74",
+      "messages": [],
+      "metadata": {
+        "session_id": "s_616db340537d4715dd8e6539c3dc6e74",
+        "user_id": "|bEb2.k@xtOxA2MPqsAA",
+        "conversation_id": "R8edxDvy-jNUPemmIB",
+        "message_count": 0
+      },
+      "legacy_id": "c:R8edxDvy-jNUPemmIB:u:|bEb2.k@xtOxA2MPqsAA",
+      "legacy_remains": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "legacy plaintext session moved under its HMAC id on first touch (memory and redis)"
+  },
+  {
+    "id": "session.provider-migration.0005",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "memory",
+      "user_id": "@I",
+      "conversation_id": "xxRJc_uQ_14Z5",
+      "secret": "75842a644ef7737407d9c5a2f1fdcbc293986f36c00ceb3ac680ef9973fbdd50",
+      "legacy": [
+        {
+          "role": "user",
+          "content": "aJ\ufb01\u8965Q\u2007B\u2003C\u85de\u00a0\u0aafk_cw\u5825\u9c0e; \udbe3\udd75\ub3fd\u00df\u202f\u1a91\u4ad8f\ud81b\udf1d\fM"
+        },
+        {
+          "role": "user"
+        },
+        {
+          "role": "tool",
+          "content": null
+        },
+        {
+          "role": "system",
+          "content": "\u205f\u86f4/\ucda9\u8f96\udba8\udead-\uac96m\uab70\u60417a\u470a\u2000\u4f86B\u501c\ud01b\u2007\u9737\u00dfK1\u55e7(\u0085U",
+          "tool_calls": [
+            {
+              "id": "call_\ud82c\udc36\u001c\u001c",
+              "type": "function",
+              "function": {
+                "name": "X7\ud803\udfbe\u41cf\u9f7d\u8414",
+                "arguments": "{\"\\u3f04]\": 2.8798799677931056e-05}"
+              }
+            }
+          ]
+        }
+      ],
+      "existing": [
+        {
+          "role": "tool"
+        },
+        {
+          "role": "system",
+          "content": null,
+          "tool_call_id": "call_\udb92\udfd8\uf1d3\u6447\ud867\udcfdt\u00e9"
+        }
+      ]
+    },
+    "expected": {
+      "session_id": "s_add618cdd234705dcb2bcda9fde5c96e",
+      "messages": [
+        {
+          "role": "tool"
+        },
+        {
+          "role": "system",
+          "tool_call_id": "call_\udb92\udfd8\uf1d3\u6447\ud867\udcfdt\u00e9"
+        }
+      ],
+      "metadata": {
+        "session_id": "s_add618cdd234705dcb2bcda9fde5c96e",
+        "user_id": "@I",
+        "conversation_id": "xxRJc_uQ_14Z5",
+        "message_count": 2
+      },
+      "legacy_id": "c:xxRJc_uQ_14Z5:u:@I",
+      "legacy_remains": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "legacy plaintext session moved under its HMAC id on first touch (memory and redis)"
+  },
+  {
+    "id": "session.provider-migration.0006",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "memory",
+      "user_id": ".wMs",
+      "conversation_id": null,
+      "secret": "739b5f7cdfc7e964738aa55b32b0c527dae0200712b62849abea92e67ec42abe",
+      "legacy": [
+        {
+          "role": "function",
+          "content": "V\u202f8Y\ud83d\ude007\u0085\u00df\ueb4c}(\udbb0\uddcd=h\u2602\uab70\udbba\ude71-\u2003[o\u000bg\u3000",
+          "tool_call_id": "call_"
+        },
+        {
+          "role": "assistant",
+          "content": "\u01c5\t~\f\u63bd\u7af2!w\u000b\udbd5\ude6c",
+          "tool_calls": [
+            {
+              "id": "call_E_",
+              "type": "function",
+              "function": {
+                "name": "7\u220c;\f\u2006\u2029\uc141$ ",
+                "arguments": "{\"\\ue9a5A$\\f\": [\"\"]}",
+                "thought_signature": "\uee26"
+              }
+            }
+          ]
+        }
+      ],
+      "existing": null
+    },
+    "expected": {
+      "session_id": "s_d00a2e580d82ac6c5432106b4fd61bb9",
+      "messages": [
+        {
+          "role": "function",
+          "content": "V\u202f8Y\ud83d\ude007\u0085\u00df\ueb4c}(\udbb0\uddcd=h\u2602\uab70\udbba\ude71-\u2003[o\u000bg\u3000",
+          "tool_call_id": "call_"
+        },
+        {
+          "role": "assistant",
+          "content": "\u01c5\t~\f\u63bd\u7af2!w\u000b\udbd5\ude6c",
+          "tool_calls": [
+            {
+              "id": "call_E_",
+              "type": "function",
+              "function": {
+                "name": "7\u220c;\f\u2006\u2029\uc141$ ",
+                "arguments": "{\"\\ue9a5A$\\f\": [\"\"]}",
+                "thought_signature": "\uee26"
+              }
+            }
+          ]
+        }
+      ],
+      "metadata": {
+        "session_id": "s_d00a2e580d82ac6c5432106b4fd61bb9",
+        "user_id": ".wMs",
+        "conversation_id": null,
+        "message_count": 2
+      },
+      "legacy_id": "u:.wMs",
+      "legacy_remains": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "legacy plaintext session moved under its HMAC id on first touch (memory and redis)"
+  },
+  {
+    "id": "session.provider-migration.0007",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "user_id": "7USsX0lo",
+      "conversation_id": "RSpCQKBxNtag9A",
+      "secret": "9d5f4653addb5b86ee8b67926fff9759b0cac169d2c855e63306497d73118d3b",
+      "legacy": [],
+      "existing": null
+    },
+    "expected": {
+      "session_id": "s_729e0d57551be687e44ab9e74168888d",
+      "messages": [],
+      "metadata": {
+        "session_id": "s_729e0d57551be687e44ab9e74168888d",
+        "user_id": "7USsX0lo",
+        "conversation_id": "RSpCQKBxNtag9A",
+        "message_count": 0
+      },
+      "legacy_id": "c:RSpCQKBxNtag9A:u:7USsX0lo",
+      "legacy_remains": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "legacy plaintext session moved under its HMAC id on first touch (memory and redis)"
+  },
+  {
+    "id": "session.provider-migration.0008",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "memory",
+      "user_id": "D-B8n-P",
+      "conversation_id": null,
+      "secret": "02580cea3b3c6624ebf30a5c576d7ce273678537e3052df5db3d876aa5b2ef92",
+      "legacy": [
+        {
+          "role": "system",
+          "content": null,
+          "name": "",
+          "tool_calls": []
+        },
+        {
+          "role": "function",
+          "content": "'\u2007\f\u2000\ufb01"
+        }
+      ],
+      "existing": null
+    },
+    "expected": {
+      "session_id": "s_721b847771989ad1ab8034ee6d1fa41a",
+      "messages": [
+        {
+          "role": "system",
+          "name": "",
+          "tool_calls": []
+        },
+        {
+          "role": "function",
+          "content": "'\u2007\f\u2000\ufb01"
+        }
+      ],
+      "metadata": {
+        "session_id": "s_721b847771989ad1ab8034ee6d1fa41a",
+        "user_id": "D-B8n-P",
+        "conversation_id": null,
+        "message_count": 2
+      },
+      "legacy_id": "u:D-B8n-P",
+      "legacy_remains": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "legacy plaintext session moved under its HMAC id on first touch (memory and redis)"
+  },
+  {
+    "id": "session.provider-migration.0009",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "memory",
+      "user_id": "wCKyzQ3y",
+      "conversation_id": null,
+      "secret": null,
+      "legacy": [
+        {
+          "role": "system",
+          "content": "\u4e2d<bs_m\udbcd\udcdd\n\u4429\u001f9\ufeff\udb83\udd53\"",
+          "tool_calls": [
+            {
+              "id": "call_Q\u2004\udbc5\udd6b \u205f,",
+              "type": "function",
+              "function": {
+                "name": "\u001f\uea76\ubef2Faz\u6fdeH\u7fc0",
+                "arguments": "{\"\\uab70\": null}"
+              }
+            },
+            {
+              "id": "call_B",
+              "type": "function",
+              "function": {
+                "name": "",
+                "arguments": "{\"g\\u00a02.\\u2006\": {\"\": \"s\\u0085\\ud878\\udec4\\u200a-\\u474b\\u0149\\u199eJ\\u1680|\\ud86c\\udf34\"}}"
+              }
+            }
+          ]
+        }
+      ],
+      "existing": null
+    },
+    "expected": {
+      "session_id": "u:wCKyzQ3y",
+      "messages": [
+        {
+          "role": "system",
+          "content": "\u4e2d<bs_m\udbcd\udcdd\n\u4429\u001f9\ufeff\udb83\udd53\"",
+          "tool_calls": [
+            {
+              "id": "call_Q\u2004\udbc5\udd6b \u205f,",
+              "type": "function",
+              "function": {
+                "name": "\u001f\uea76\ubef2Faz\u6fdeH\u7fc0",
+                "arguments": "{\"\\uab70\": null}"
+              }
+            },
+            {
+              "id": "call_B",
+              "type": "function",
+              "function": {
+                "name": "",
+                "arguments": "{\"g\\u00a02.\\u2006\": {\"\": \"s\\u0085\\ud878\\udec4\\u200a-\\u474b\\u0149\\u199eJ\\u1680|\\ud86c\\udf34\"}}"
+              }
+            }
+          ]
+        }
+      ],
+      "metadata": {
+        "session_id": "u:wCKyzQ3y",
+        "user_id": "wCKyzQ3y",
+        "conversation_id": null,
+        "message_count": 1
+      },
+      "legacy_id": "u:wCKyzQ3y",
+      "legacy_remains": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "legacy plaintext session moved under its HMAC id on first touch (memory and redis)"
+  },
+  {
+    "id": "session.provider-migration.0010",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "user_id": "xvOwCty92_fW",
+      "conversation_id": "N_Pmgl",
+      "secret": "45d9333665acfe43eed4c7143ed3f1b335d2f90efb374d9753d7c22bb24adef8",
+      "legacy": [
+        {
+          "role": "assistant",
+          "content": "\ud883\udccd\u03c2\ud83d\uddb3\u7c70n\r`\u5dad",
+          "tool_calls": [
+            {
+              "id": "call_\u8dd1\u8ce5\u7e12\u2029",
+              "type": "function",
+              "function": {
+                "name": "r u\u7b01\u2a13",
+                "arguments": "{\"\\udbbd\\udf40\\udb83\\udeedzPBb\": \"\\u05d8\\u7fceb\"}",
+                "thought_signature": "'As"
+              }
+            },
+            {
+              "id": "call_\u5658\u5cf6",
+              "type": "function",
+              "function": {
+                "name": "\u03a3\ufc5c\u4e2d",
+                "arguments": "{\"\\uf517\\u1680\": {\"\\ua3cf\\ufb01\": \"\", \"\\ue115\\t\\udb97\\udc7a\\ud417\\ud853\\udc42s\": \"\\udb88\\ude38\\udbab\\ude4f\\u001d\\u67e8O\", \"\": 359.0010027736678, \"\\ua690{\\u202f\\u00e9\": -71.5107421875}}"
+              }
+            },
+            {
+              "id": "call_\udbe0\ude30\u89f8\u5215\udbd4\udda5\u0130",
+              "type": "function",
+              "function": {
+                "name": "",
+                "arguments": "{\"0S\": []}"
+              }
+            }
+          ]
+        }
+      ],
+      "existing": []
+    },
+    "expected": {
+      "session_id": "s_36c6352fb697b33a45784e6b96be58d6",
+      "messages": [],
+      "metadata": {
+        "session_id": "s_36c6352fb697b33a45784e6b96be58d6",
+        "user_id": "xvOwCty92_fW",
+        "conversation_id": "N_Pmgl",
+        "message_count": 0
+      },
+      "legacy_id": "c:N_Pmgl:u:xvOwCty92_fW",
+      "legacy_remains": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "legacy plaintext session moved under its HMAC id on first touch (memory and redis)"
+  },
+  {
+    "id": "session.provider-migration.0011",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "user_id": "4P9C",
+      "conversation_id": null,
+      "secret": "8b7f1a1a0cd530806de220571d5b40dd1b0991128a8861386df32ecc740ca676",
+      "legacy": [
+        {
+          "role": "system",
+          "content": "1\u200bq\u000bz\ue2d0g\u6483\u91a7\ud13c\udb8d\udcbc\udb92\uddb4\u001f\udbf6\udc82\u03a3\\\u8748\u202f\udbff\udfff\udbda\udf9c\u3000"
+        }
+      ],
+      "existing": null
+    },
+    "expected": {
+      "session_id": "s_db6ec5d3e866f688c8d7e0e0ac0a8a83",
+      "messages": [
+        {
+          "role": "system",
+          "content": "1\u200bq\u000bz\ue2d0g\u6483\u91a7\ud13c\udb8d\udcbc\udb92\uddb4\u001f\udbf6\udc82\u03a3\\\u8748\u202f\udbff\udfff\udbda\udf9c\u3000"
+        }
+      ],
+      "metadata": {
+        "session_id": "s_db6ec5d3e866f688c8d7e0e0ac0a8a83",
+        "user_id": "4P9C",
+        "conversation_id": null,
+        "message_count": 1
+      },
+      "legacy_id": "u:4P9C",
+      "legacy_remains": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "legacy plaintext session moved under its HMAC id on first touch (memory and redis)"
+  },
+  {
+    "id": "session.provider-migration.0012",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "user_id": "of-Vdh6v@1",
+      "conversation_id": null,
+      "secret": "a32ddec2c7d3f70911c4230023f46fa99254d535b5b8d2fed3323e00d2d63d96",
+      "legacy": [
+        {
+          "role": "assistant",
+          "tool_calls": []
+        },
+        {
+          "role": "function",
+          "content": null
+        },
+        {
+          "role": "system",
+          "content": "5\ub1f4\u2029\u4d28d\uc294\ufeffW",
+          "tool_call_id": "call_r-\u001f4\ud016\n5"
+        }
+      ],
+      "existing": [
+        {
+          "role": "system",
+          "content": "\"\u41dd'\u8eba\u2005\u200b8&\u758d\u1bab\u431f\u734d\u8792\ud87a\udc6f\u2244\u200aG\u72bd\u01c5",
+          "tool_calls": [
+            {
+              "id": "call_\uffff2\ue2c7'd\u1680\t\u5372",
+              "type": "function",
+              "function": {
+                "name": "3\uc73f\ud2933",
+                "arguments": "{\"G\\u01c5\\u001e&\": {\"\\ubc3e\\ud884\\uddf8\\t\\u88fe\\uebe9\": -161.0869140625}}"
+              }
+            },
+            {
+              "id": "call_'\ucf45",
+              "type": "function",
+              "function": {
+                "name": "\u7037V",
+                "arguments": "{\"K\\u35b3\\t\\u7304\\udba1\\udfaf\": \"\\u84bf\"}",
+                "thought_signature": "}\u01c5\udb40\udc01\u4e2d\ud710j\u00a0\ub258\"yZ\u6c2f\ud877\udc97\ufb01\t"
+              }
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "name": "\udbcd\udf2a"
+        }
+      ]
+    },
+    "expected": {
+      "session_id": "s_59bf58a29217999d49b23b3c21996181",
+      "messages": [
+        {
+          "role": "system",
+          "content": "\"\u41dd'\u8eba\u2005\u200b8&\u758d\u1bab\u431f\u734d\u8792\ud87a\udc6f\u2244\u200aG\u72bd\u01c5",
+          "tool_calls": [
+            {
+              "id": "call_\uffff2\ue2c7'd\u1680\t\u5372",
+              "type": "function",
+              "function": {
+                "name": "3\uc73f\ud2933",
+                "arguments": "{\"G\\u01c5\\u001e&\": {\"\\ubc3e\\ud884\\uddf8\\t\\u88fe\\uebe9\": -161.0869140625}}"
+              }
+            },
+            {
+              "id": "call_'\ucf45",
+              "type": "function",
+              "function": {
+                "name": "\u7037V",
+                "arguments": "{\"K\\u35b3\\t\\u7304\\udba1\\udfaf\": \"\\u84bf\"}",
+                "thought_signature": "}\u01c5\udb40\udc01\u4e2d\ud710j\u00a0\ub258\"yZ\u6c2f\ud877\udc97\ufb01\t"
+              }
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "name": "\udbcd\udf2a"
+        }
+      ],
+      "metadata": {
+        "session_id": "s_59bf58a29217999d49b23b3c21996181",
+        "user_id": "of-Vdh6v@1",
+        "conversation_id": null,
+        "message_count": 2
+      },
+      "legacy_id": "u:of-Vdh6v@1",
+      "legacy_remains": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "legacy plaintext session moved under its HMAC id on first touch (memory and redis)"
+  },
+  {
+    "id": "session.provider-migration.0013",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "user_id": "csgF.5Kk6_q",
+      "conversation_id": null,
+      "secret": "b11425f93fc07b14e284a5894fc3b224d3f9f423e745bf864dcb47afa53ac630",
+      "legacy": [
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "call_\ud808\udddc)\u01c5\u434c",
+              "type": "function",
+              "function": {
+                "name": "\u007fzy\u0378c\u001c",
+                "arguments": "{\"\": 696}"
+              }
+            },
+            {
+              "id": "call_\u001eM\u01c1\u0000P\ud835\udc81\u2009",
+              "type": "function",
+              "function": {
+                "name": "\u00a0\u41e3 \ud84f\uddbb\ud530\u0aa6:",
+                "arguments": "{\"\\u9820\\u4d67\\ufb01\": 16.37680609631048}"
+              }
+            }
+          ],
+          "tool_call_id": "call_\u2001"
+        },
+        {
+          "role": "assistant",
+          "content": "\f\u001e:y\udb89\udf96\ufeff\udbf1\udf3e\u239a\udbf4\uded1\u03c2r\uebab\ud804\ude40\uc98c\u5e34q\ubb72 \udbb6\udedc\u0130e\t\u205f"
+        },
+        {
+          "role": "tool",
+          "function_call": {
+            "name": "H\u00a0c\u00e9",
+            "arguments": "{\"\\uab70\\u5222\\u06dc\\u55f9\\udb8a\\udfd3[\": -778.7955774400681}"
+          }
+        },
+        {
+          "role": "user",
+          "content": ":\u202f9\u0fa7\u2149B\n\u205f^\u001e.>\u01c5\u7c47\uacf8'oQpdf\u200a\u1c7b\ua454\u200asW\udbc5\udede",
+          "tool_calls": [
+            {
+              "id": "call_\u001f\udbea\udf08r/U\ubc23\u2001",
+              "type": "function",
+              "function": {
+                "name": "\ud859\udc3c\ud84b\ude75:\u0149r4\u0007B",
+                "arguments": "{\"\\udbce\\udf78T\\udb94\\uddca/\\u17a3\\u007f\": 677}",
+                "thought_signature": ""
+              }
+            }
+          ]
+        }
+      ],
+      "existing": null
+    },
+    "expected": {
+      "session_id": "s_c852ff556faf1ace0ae0003d4c50a0b1",
+      "messages": [
+        {
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_\ud808\udddc)\u01c5\u434c",
+              "type": "function",
+              "function": {
+                "name": "\u007fzy\u0378c\u001c",
+                "arguments": "{\"\": 696}"
+              }
+            },
+            {
+              "id": "call_\u001eM\u01c1\u0000P\ud835\udc81\u2009",
+              "type": "function",
+              "function": {
+                "name": "\u00a0\u41e3 \ud84f\uddbb\ud530\u0aa6:",
+                "arguments": "{\"\\u9820\\u4d67\\ufb01\": 16.37680609631048}"
+              }
+            }
+          ],
+          "tool_call_id": "call_\u2001"
+        },
+        {
+          "role": "assistant",
+          "content": "\f\u001e:y\udb89\udf96\ufeff\udbf1\udf3e\u239a\udbf4\uded1\u03c2r\uebab\ud804\ude40\uc98c\u5e34q\ubb72 \udbb6\udedc\u0130e\t\u205f"
+        },
+        {
+          "role": "tool",
+          "function_call": {
+            "name": "H\u00a0c\u00e9",
+            "arguments": "{\"\\uab70\\u5222\\u06dc\\u55f9\\udb8a\\udfd3[\": -778.7955774400681}"
+          }
+        },
+        {
+          "role": "user",
+          "content": ":\u202f9\u0fa7\u2149B\n\u205f^\u001e.>\u01c5\u7c47\uacf8'oQpdf\u200a\u1c7b\ua454\u200asW\udbc5\udede",
+          "tool_calls": [
+            {
+              "id": "call_\u001f\udbea\udf08r/U\ubc23\u2001",
+              "type": "function",
+              "function": {
+                "name": "\ud859\udc3c\ud84b\ude75:\u0149r4\u0007B",
+                "arguments": "{\"\\udbce\\udf78T\\udb94\\uddca/\\u17a3\\u007f\": 677}",
+                "thought_signature": ""
+              }
+            }
+          ]
+        }
+      ],
+      "metadata": {
+        "session_id": "s_c852ff556faf1ace0ae0003d4c50a0b1",
+        "user_id": "csgF.5Kk6_q",
+        "conversation_id": null,
+        "message_count": 4
+      },
+      "legacy_id": "u:csgF.5Kk6_q",
+      "legacy_remains": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "legacy plaintext session moved under its HMAC id on first touch (memory and redis)"
+  },
+  {
+    "id": "session.provider-migration.0014",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "memory",
+      "user_id": "dp@E.V5RKN.7s",
+      "conversation_id": null,
+      "secret": "eb955f96b9742fa45fa514758f6c7f3572b567f11bf3ba35750f8aa7d5343480",
+      "legacy": [
+        {
+          "role": "system",
+          "content": null,
+          "tool_calls": []
+        },
+        {
+          "role": "function",
+          "content": "\u435f\u2002faT\u0444\u4f9e\u5d70\n{\uffffI\u3e6a\uffff.\u4e2d\u2004\t,\u2008\u2029\u1e9e\udbb4\udd5b\u2040\u2000P\ud835\udd18",
+          "tool_calls": [],
+          "tool_call_id": "call_\u06bc"
+        },
+        {
+          "role": "user",
+          "content": null,
+          "function_call": {
+            "name": "\u9307\ua669\ud806\udf00?\ub1af\u202fzg\t\u1680",
+            "arguments": "{\"\\ua288\\u0000\\udb40\\udc01\": -217}"
+          }
+        }
+      ],
+      "existing": [
+        {
+          "role": "user",
+          "content": null
+        }
+      ]
+    },
+    "expected": {
+      "session_id": "s_478121c835b0012e349a6c31420ff0c3",
+      "messages": [
+        {
+          "role": "user"
+        }
+      ],
+      "metadata": {
+        "session_id": "s_478121c835b0012e349a6c31420ff0c3",
+        "user_id": "dp@E.V5RKN.7s",
+        "conversation_id": null,
+        "message_count": 1
+      },
+      "legacy_id": "u:dp@E.V5RKN.7s",
+      "legacy_remains": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "legacy plaintext session moved under its HMAC id on first touch (memory and redis)"
+  },
+  {
+    "id": "session.provider-migration.0015",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "memory",
+      "user_id": "DhfCFwVqL24pzdobctX",
+      "conversation_id": null,
+      "secret": "262c228c120b295c4169b6401443e80965ae1d9d9b839e58185da3ad23639242",
+      "legacy": [
+        {
+          "role": "system",
+          "content": null
+        },
+        {
+          "role": "tool",
+          "content": ""
+        },
+        {
+          "role": "assistant",
+          "content": null
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "function_call": {
+            "name": "E\udbbf\uddcaK#\uaf77\u3000\uef08_\f\u2007",
+            "arguments": "{\"\\ue064\\u03786-\": \"\\u5205D\\udbc7\\udfbe\\u0f10\"}"
+          }
+        }
+      ],
+      "existing": null
+    },
+    "expected": {
+      "session_id": "s_9e1c975f4c6eea216e4d92da44a9223f",
+      "messages": [
+        {
+          "role": "system"
+        },
+        {
+          "role": "tool",
+          "content": ""
+        },
+        {
+          "role": "assistant"
+        },
+        {
+          "role": "assistant",
+          "function_call": {
+            "name": "E\udbbf\uddcaK#\uaf77\u3000\uef08_\f\u2007",
+            "arguments": "{\"\\ue064\\u03786-\": \"\\u5205D\\udbc7\\udfbe\\u0f10\"}"
+          }
+        }
+      ],
+      "metadata": {
+        "session_id": "s_9e1c975f4c6eea216e4d92da44a9223f",
+        "user_id": "DhfCFwVqL24pzdobctX",
+        "conversation_id": null,
+        "message_count": 4
+      },
+      "legacy_id": "u:DhfCFwVqL24pzdobctX",
+      "legacy_remains": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "legacy plaintext session moved under its HMAC id on first touch (memory and redis)"
+  },
+  {
+    "id": "session.provider-migration.0016",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "user_id": "Zl7GGM16OvlMa.@EB",
+      "conversation_id": null,
+      "secret": "8550ae4496bec719bdf5d0410f8875d8302482b59bfaf1214ab1b6d2d7f62301",
+      "legacy": [
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": []
+        },
+        {
+          "role": "system",
+          "content": "\u259axo\u000b\u9c80\u0085\n\u001fh\uf2f1"
+        },
+        {
+          "role": "tool",
+          "content": "j^\u001b\u0378\u6c32-M\u96c5Tv\u0303\uc11cT"
+        }
+      ],
+      "existing": null
+    },
+    "expected": {
+      "session_id": "s_06c32431ebcfc6b1a9605f28e01ca4fb",
+      "messages": [
+        {
+          "role": "assistant",
+          "tool_calls": []
+        },
+        {
+          "role": "system",
+          "content": "\u259axo\u000b\u9c80\u0085\n\u001fh\uf2f1"
+        },
+        {
+          "role": "tool",
+          "content": "j^\u001b\u0378\u6c32-M\u96c5Tv\u0303\uc11cT"
+        }
+      ],
+      "metadata": {
+        "session_id": "s_06c32431ebcfc6b1a9605f28e01ca4fb",
+        "user_id": "Zl7GGM16OvlMa.@EB",
+        "conversation_id": null,
+        "message_count": 3
+      },
+      "legacy_id": "u:Zl7GGM16OvlMa.@EB",
+      "legacy_remains": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "legacy plaintext session moved under its HMAC id on first touch (memory and redis)"
+  },
+  {
+    "id": "session.provider-migration.0017",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "user_id": "tUTk",
+      "conversation_id": "zaMGy.1Iu6Jb8TM|T",
+      "secret": "b796426a20f3f16b87acbe775fcb2cc1d91fec051e5cdd2d917f4252c247c5d7",
+      "legacy": [
+        {
+          "role": "assistant",
+          "content": "9Z\ud869\udc63\\P\uab3c\u2006\udbc3\udf1a\udbc6\udfa2d\u4e2d\u1680\u6f4b\u4a30\ub8f3\u2028\n\ud856\udcf3\u2003B\u000b\u4f55\u0cae",
+          "name": "G\u75e3\u1671\ubd43"
+        },
+        {
+          "role": "assistant",
+          "content": null
+        }
+      ],
+      "existing": null
+    },
+    "expected": {
+      "session_id": "s_2ec3d87f5bb5dd65b2d425e51f9c09b0",
+      "messages": [
+        {
+          "role": "assistant",
+          "content": "9Z\ud869\udc63\\P\uab3c\u2006\udbc3\udf1a\udbc6\udfa2d\u4e2d\u1680\u6f4b\u4a30\ub8f3\u2028\n\ud856\udcf3\u2003B\u000b\u4f55\u0cae",
+          "name": "G\u75e3\u1671\ubd43"
+        },
+        {
+          "role": "assistant"
+        }
+      ],
+      "metadata": {
+        "session_id": "s_2ec3d87f5bb5dd65b2d425e51f9c09b0",
+        "user_id": "tUTk",
+        "conversation_id": "zaMGy.1Iu6Jb8TM|T",
+        "message_count": 2
+      },
+      "legacy_id": "c:zaMGy.1Iu6Jb8TM|T:u:tUTk",
+      "legacy_remains": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "legacy plaintext session moved under its HMAC id on first touch (memory and redis)"
+  },
+  {
+    "id": "session.provider-migration.0018",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "memory",
+      "user_id": "82Uitoa",
+      "conversation_id": "uex2qVYg5eYg9WekR",
+      "secret": "0e60b710a84fe01ba6ff6b401e766f3eb1bb1bf16ca4a5bdf5ed8d394d1c0e0f",
+      "legacy": [
+        {
+          "role": "function",
+          "content": null,
+          "name": "\u1e9e\u3f6f\u2007\u918f\r"
+        },
+        {
+          "role": "user",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "call_\u007fK",
+              "type": "function",
+              "function": {
+                "name": "\udb89\udde7\udbe2\udcd12\ud857\udfe8\u8b13\u261e\u001b,\u4e6aC",
+                "arguments": "{\"\\u5e1eh\\u2006\\u98f5\": \"\\f\\u2000\\ua530\\u00e9\\\"J\\udb40\\udd36\\ud86a\\udc5b\"}"
+              }
+            },
+            {
+              "id": "call_\udb9c\udcf0\uab70\ud83e\uddef\u90f7\u37b4\u4265",
+              "type": "function",
+              "function": {
+                "name": "",
+                "arguments": "{\"\\udb90\\ude26n\": [\"\\u001f\", 501779283193746]}",
+                "thought_signature": ""
+              }
+            },
+            {
+              "id": "call_\ud871\udf11\udbb6\ude64n\uccb2",
+              "type": "function",
+              "function": {
+                "name": "\uab70\u38ab\u2001\uab60:\u2758",
+                "arguments": "{\"\\fl\\u1a5c\\u8f3e\\u0378\": false}",
+                "thought_signature": "\u0000\u27697\ud848\udd6a\u2cdc\u3511"
+              }
+            }
+          ]
+        }
+      ],
+      "existing": null
+    },
+    "expected": {
+      "session_id": "s_6cdf7274fb5dbb2b5994a0ab915072c3",
+      "messages": [
+        {
+          "role": "function",
+          "name": "\u1e9e\u3f6f\u2007\u918f\r"
+        },
+        {
+          "role": "user",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "call_\u007fK",
+              "type": "function",
+              "function": {
+                "name": "\udb89\udde7\udbe2\udcd12\ud857\udfe8\u8b13\u261e\u001b,\u4e6aC",
+                "arguments": "{\"\\u5e1eh\\u2006\\u98f5\": \"\\f\\u2000\\ua530\\u00e9\\\"J\\udb40\\udd36\\ud86a\\udc5b\"}"
+              }
+            },
+            {
+              "id": "call_\udb9c\udcf0\uab70\ud83e\uddef\u90f7\u37b4\u4265",
+              "type": "function",
+              "function": {
+                "name": "",
+                "arguments": "{\"\\udb90\\ude26n\": [\"\\u001f\", 501779283193746]}",
+                "thought_signature": ""
+              }
+            },
+            {
+              "id": "call_\ud871\udf11\udbb6\ude64n\uccb2",
+              "type": "function",
+              "function": {
+                "name": "\uab70\u38ab\u2001\uab60:\u2758",
+                "arguments": "{\"\\fl\\u1a5c\\u8f3e\\u0378\": false}",
+                "thought_signature": "\u0000\u27697\ud848\udd6a\u2cdc\u3511"
+              }
+            }
+          ]
+        }
+      ],
+      "metadata": {
+        "session_id": "s_6cdf7274fb5dbb2b5994a0ab915072c3",
+        "user_id": "82Uitoa",
+        "conversation_id": "uex2qVYg5eYg9WekR",
+        "message_count": 2
+      },
+      "legacy_id": "c:uex2qVYg5eYg9WekR:u:82Uitoa",
+      "legacy_remains": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "legacy plaintext session moved under its HMAC id on first touch (memory and redis)"
+  },
+  {
+    "id": "session.provider-migration.0019",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "user_id": "4DiNI",
+      "conversation_id": null,
+      "secret": "3a48030e1c4141e7b9b0b3fbb4b163f2ab38aaa9eeda9688e30e761b78bb41bc",
+      "legacy": [
+        {
+          "role": "tool",
+          "content": null
+        },
+        {
+          "role": "user",
+          "content": "\ue4f4\ue09b\u2028\u3ee7I",
+          "tool_calls": [
+            {
+              "id": "call_\u6c97\u001c\u314f\u2ff2",
+              "type": "function",
+              "function": {
+                "name": ":\ud81f\udc77)y\udbdb\udc1b",
+                "arguments": "{\"\\udb9e\\uded8\\ufba8\\u58b0\\u202f\": {\"<\": \"=\\udbbd\\uded3\\u20295\\ud83d\\ude00CX\\u0007\\u2007\"}}"
+              }
+            }
+          ],
+          "function_call": {
+            "name": "]",
+            "arguments": "{\"I \\ub72d\\u2000\\ufa48\\u3bc3\": [\"\", 9.837798521550304e-09]}"
+          }
+        },
+        {
+          "role": "system",
+          "content": null
+        },
+        {
+          "role": "function",
+          "name": "\u03c2\udbbf\udf00\ud4e6\r\uab70",
+          "tool_calls": [
+            {
+              "id": "call_\udbff\udfff\u01c5",
+              "type": "function",
+              "function": {
+                "name": "\u65e6N\u00a0\u6237r\ud856\udec3",
+                "arguments": "{\"{\\udb9f\\ude39\": 8.672536663302398e-06}"
+              }
+            },
+            {
+              "id": "call_\u8e1d",
+              "type": "function",
+              "function": {
+                "name": "",
+                "arguments": "{\"\": \"\\u13a0;\"}"
+              }
+            }
+          ]
+        }
+      ],
+      "existing": null
+    },
+    "expected": {
+      "session_id": "s_cf3931c62cc5f39185cabef9332b26ec",
+      "messages": [
+        {
+          "role": "tool"
+        },
+        {
+          "role": "user",
+          "content": "\ue4f4\ue09b\u2028\u3ee7I",
+          "tool_calls": [
+            {
+              "id": "call_\u6c97\u001c\u314f\u2ff2",
+              "type": "function",
+              "function": {
+                "name": ":\ud81f\udc77)y\udbdb\udc1b",
+                "arguments": "{\"\\udb9e\\uded8\\ufba8\\u58b0\\u202f\": {\"<\": \"=\\udbbd\\uded3\\u20295\\ud83d\\ude00CX\\u0007\\u2007\"}}"
+              }
+            }
+          ],
+          "function_call": {
+            "name": "]",
+            "arguments": "{\"I \\ub72d\\u2000\\ufa48\\u3bc3\": [\"\", 9.837798521550304e-09]}"
+          }
+        },
+        {
+          "role": "system"
+        },
+        {
+          "role": "function",
+          "name": "\u03c2\udbbf\udf00\ud4e6\r\uab70",
+          "tool_calls": [
+            {
+              "id": "call_\udbff\udfff\u01c5",
+              "type": "function",
+              "function": {
+                "name": "\u65e6N\u00a0\u6237r\ud856\udec3",
+                "arguments": "{\"{\\udb9f\\ude39\": 8.672536663302398e-06}"
+              }
+            },
+            {
+              "id": "call_\u8e1d",
+              "type": "function",
+              "function": {
+                "name": "",
+                "arguments": "{\"\": \"\\u13a0;\"}"
+              }
+            }
+          ]
+        }
+      ],
+      "metadata": {
+        "session_id": "s_cf3931c62cc5f39185cabef9332b26ec",
+        "user_id": "4DiNI",
+        "conversation_id": null,
+        "message_count": 4
+      },
+      "legacy_id": "u:4DiNI",
+      "legacy_remains": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "legacy plaintext session moved under its HMAC id on first touch (memory and redis)"
+  },
+  {
+    "id": "session.provider-migration.0020",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "user_id": "3Ey0NH6kMrQ3wKD",
+      "conversation_id": null,
+      "secret": "5417d812e0efc217e9be1bff9d325ead11d19235bdcf33d966fff0aa555bd55d",
+      "legacy": [
+        {
+          "role": "function",
+          "content": null
+        }
+      ],
+      "existing": null
+    },
+    "expected": {
+      "session_id": "s_3215f7bd9f9eb57bd5c4e736976c9ed1",
+      "messages": [
+        {
+          "role": "function"
+        }
+      ],
+      "metadata": {
+        "session_id": "s_3215f7bd9f9eb57bd5c4e736976c9ed1",
+        "user_id": "3Ey0NH6kMrQ3wKD",
+        "conversation_id": null,
+        "message_count": 1
+      },
+      "legacy_id": "u:3Ey0NH6kMrQ3wKD",
+      "legacy_remains": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "legacy plaintext session moved under its HMAC id on first touch (memory and redis)"
+  },
+  {
+    "id": "session.provider-migration.0021",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "user_id": ".vs|oeUGt",
+      "conversation_id": null,
+      "secret": null,
+      "legacy": [
+        {
+          "role": "tool"
+        }
+      ],
+      "existing": null
+    },
+    "expected": {
+      "session_id": "u:.vs|oeUGt",
+      "messages": [
+        {
+          "role": "tool"
+        }
+      ],
+      "metadata": {
+        "session_id": "u:.vs|oeUGt",
+        "user_id": ".vs|oeUGt",
+        "conversation_id": null,
+        "message_count": 1
+      },
+      "legacy_id": "u:.vs|oeUGt",
+      "legacy_remains": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "legacy plaintext session moved under its HMAC id on first touch (memory and redis)"
+  },
+  {
+    "id": "session.provider-migration.0022",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "user_id": "lVeXGDtpmtgDhu",
+      "conversation_id": null,
+      "secret": "e60e0cda6d5d2898aaf3dc511c55f2ee1eccc200546dbc6b4f7af20391294c56",
+      "legacy": [
+        {
+          "role": "function"
+        }
+      ],
+      "existing": null
+    },
+    "expected": {
+      "session_id": "s_18bcdbd23ea5c466d8699f09b6dde683",
+      "messages": [
+        {
+          "role": "function"
+        }
+      ],
+      "metadata": {
+        "session_id": "s_18bcdbd23ea5c466d8699f09b6dde683",
+        "user_id": "lVeXGDtpmtgDhu",
+        "conversation_id": null,
+        "message_count": 1
+      },
+      "legacy_id": "u:lVeXGDtpmtgDhu",
+      "legacy_remains": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "legacy plaintext session moved under its HMAC id on first touch (memory and redis)"
+  },
+  {
+    "id": "session.provider-migration.0023",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "user_id": "YY9gdqt3SA9CkhwWnT.",
+      "conversation_id": "PvvRJBtKXb@Tf5Z@TL|",
+      "secret": "f3b3e465da06480d2c87fd3cdd5aafa98c5b364e12ba53a55506da8647b01b79",
+      "legacy": [
+        {
+          "role": "function",
+          "content": "*\u7e48\uea75L\u2029\u0149\ud83d\ude00\u2007\ud83d\ude00V\u01c5^\u200a\udbff\udfff\ud838\udd43\u001eA\u03a3\u82f7D\ud865\udc68&\ucafbZ\u3000\u2009\u2003\ud886\udeddY",
+          "tool_calls": [
+            {
+              "id": "call_\ud835\ude62\n",
+              "type": "function",
+              "function": {
+                "name": "\u00ad#\udb8a\udf65ao\f\u001f\u3173",
+                "arguments": "{\"u\": {}}"
+              }
+            },
+            {
+              "id": "call_\u01c5\u5309\u2002m\u3705\ub4d7\u5816;",
+              "type": "function",
+              "function": {
+                "name": "Uv\tN$",
+                "arguments": "{\"G\\uba5f?\": [false]}",
+                "thought_signature": ":\u0085)\u001c\ud607(\u2881\u278b\u44f9=\u200b\u637a\udbed\udd33\u205f"
+              }
+            },
+            {
+              "id": "call_\\\ud804\udd5fk",
+              "type": "function",
+              "function": {
+                "name": "/",
+                "arguments": "{\"\\udb40\\udc01\\u4c82R\\uc4af\\u3000U\": {\"}\\u7137\\u03a3#&\": 276, \"o\\u001bG\\u01c5\\uff33\": 882, \"z\\u0378\\udbf2\\udd99\": false, \"d6\\u2029\\udb9c\\udeab\": \"\\u8543\"}}"
+              }
+            }
+          ],
+          "function_call": {
+            "name": "\u1fe8\r9&\u2002\r\u200a",
+            "arguments": "{\"\\u00df\\udbfb\\uddf6f\\u8897U\\uaf40\": [false]}"
+          }
+        },
+        {
+          "role": "system",
+          "content": null,
+          "tool_call_id": "call_\u6324"
+        },
+        {
+          "role": "tool",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "call_#\ud1d7\u3209\ua2cc\f",
+              "type": "function",
+              "function": {
+                "name": "\u001e\u200a\ud86f\udf51\u0085\u5138\udbe7\udd5eJ\u2000",
+                "arguments": "{\"\\uf476\\u0149\": \"/\\u9e06d\\u34b5\\u2006\"}",
+                "thought_signature": "\u200a|\ua608\r\u6937\u2005\u0085a\ufeff\ud83d\ude00d\u2ec8\ue000P\u92b3\u6cf2"
+              }
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": null
+        }
+      ],
+      "existing": null
+    },
+    "expected": {
+      "session_id": "s_41f427496b0bbf488ea722252cce5a79",
+      "messages": [
+        {
+          "role": "function",
+          "content": "*\u7e48\uea75L\u2029\u0149\ud83d\ude00\u2007\ud83d\ude00V\u01c5^\u200a\udbff\udfff\ud838\udd43\u001eA\u03a3\u82f7D\ud865\udc68&\ucafbZ\u3000\u2009\u2003\ud886\udeddY",
+          "tool_calls": [
+            {
+              "id": "call_\ud835\ude62\n",
+              "type": "function",
+              "function": {
+                "name": "\u00ad#\udb8a\udf65ao\f\u001f\u3173",
+                "arguments": "{\"u\": {}}"
+              }
+            },
+            {
+              "id": "call_\u01c5\u5309\u2002m\u3705\ub4d7\u5816;",
+              "type": "function",
+              "function": {
+                "name": "Uv\tN$",
+                "arguments": "{\"G\\uba5f?\": [false]}",
+                "thought_signature": ":\u0085)\u001c\ud607(\u2881\u278b\u44f9=\u200b\u637a\udbed\udd33\u205f"
+              }
+            },
+            {
+              "id": "call_\\\ud804\udd5fk",
+              "type": "function",
+              "function": {
+                "name": "/",
+                "arguments": "{\"\\udb40\\udc01\\u4c82R\\uc4af\\u3000U\": {\"}\\u7137\\u03a3#&\": 276, \"o\\u001bG\\u01c5\\uff33\": 882, \"z\\u0378\\udbf2\\udd99\": false, \"d6\\u2029\\udb9c\\udeab\": \"\\u8543\"}}"
+              }
+            }
+          ],
+          "function_call": {
+            "name": "\u1fe8\r9&\u2002\r\u200a",
+            "arguments": "{\"\\u00df\\udbfb\\uddf6f\\u8897U\\uaf40\": [false]}"
+          }
+        },
+        {
+          "role": "system",
+          "tool_call_id": "call_\u6324"
+        },
+        {
+          "role": "tool",
+          "tool_calls": [
+            {
+              "id": "call_#\ud1d7\u3209\ua2cc\f",
+              "type": "function",
+              "function": {
+                "name": "\u001e\u200a\ud86f\udf51\u0085\u5138\udbe7\udd5eJ\u2000",
+                "arguments": "{\"\\uf476\\u0149\": \"/\\u9e06d\\u34b5\\u2006\"}",
+                "thought_signature": "\u200a|\ua608\r\u6937\u2005\u0085a\ufeff\ud83d\ude00d\u2ec8\ue000P\u92b3\u6cf2"
+              }
+            }
+          ]
+        },
+        {
+          "role": "assistant"
+        }
+      ],
+      "metadata": {
+        "session_id": "s_41f427496b0bbf488ea722252cce5a79",
+        "user_id": "YY9gdqt3SA9CkhwWnT.",
+        "conversation_id": "PvvRJBtKXb@Tf5Z@TL|",
+        "message_count": 4
+      },
+      "legacy_id": "c:PvvRJBtKXb@Tf5Z@TL|:u:YY9gdqt3SA9CkhwWnT.",
+      "legacy_remains": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "legacy plaintext session moved under its HMAC id on first touch (memory and redis)"
+  },
+  {
+    "id": "session.provider-migration.0024",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "user_id": "kV7P0M3",
+      "conversation_id": "t2@N@NdsnblSv8h-s-d",
+      "secret": "50e36129171b8488fd4576012e28cfdad00e2080b0d93a61dabb4d443bd06d5c",
+      "legacy": [
+        {
+          "role": "system",
+          "tool_calls": [
+            {
+              "id": "call_\u2029C\u03c2",
+              "type": "function",
+              "function": {
+                "name": "i\ud85c\udfc6\ua49e\u200anC\u7ee8c",
+                "arguments": "{\"m\\u1680\\u2029\\u200a\": \"\\uab70\\u0149IA\\ub0e1\\uc77c\\udbe3\\udd69\\u75f4\\udbfc\\udd38\\u000b*\\ucb5a\"}"
+              }
+            },
+            {
+              "id": "call_\ud801\udc00\uffff",
+              "type": "function",
+              "function": {
+                "name": "\u0477x\ue0b4\ufb699\u5b93\u1e9e\u0dd4",
+                "arguments": "{\"\\udbd9\\udc05:Hi\\u3ebf\\u7ee9\": {\"\": \"\\u4a3d\\u2d5eP\\\\\\u2002\\u3a6e\", \"\\uab70\\u4e40\": 2189800554820030}}"
+              }
+            },
+            {
+              "id": "call_k\udb9b\udd47\u202f\u8b93\u8909\udbbb\udd74)",
+              "type": "function",
+              "function": {
+                "name": "0\n \ud871\udf3fw",
+                "arguments": "{\"=\\u56df\\ud87a\\udccd\": [\"\\u7b80k1\\udbc5\\udc3fY\"]}",
+                "thought_signature": "\uf52d\ud878\udc1b\u3ecb\u2004wg\udbc8\ude95"
+              }
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "call_l\u001f\u6e89\u8d96",
+              "type": "function",
+              "function": {
+                "name": "\u45a3|\ud83d\ude00\u202f\u03a3",
+                "arguments": "{\"\": [8060059090907945, -9.041883300318014e-12]}"
+              }
+            },
+            {
+              "id": "call_\udbd8\udf90\u41e9M\ud801\udc00\u200a\u412ay\ufb01",
+              "type": "function",
+              "function": {
+                "name": "\u2009\u1680\u2002\ud2f8\udb40\udc01\\.8\uc7ce",
+                "arguments": "{\"K\": [5344110244516941]}"
+              }
+            },
+            {
+              "id": "call_6\u39d5\u2005\u158d\ud835\udd18\ufb01\udbc4\uded1\\",
+              "type": "function",
+              "function": {
+                "name": "",
+                "arguments": "{\"\\u00a0:! !\": {\"\\u44ce\\u00a0\\udbcd\\udd8a\": 313}}",
+                "thought_signature": "LP\u4d15"
+              }
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": "C?\u4aef\uc748s\u3000\u2003\u790d'K\uef32\u2029\u87d9~\u6d2f\u142d!\u00df"
+        },
+        {
+          "role": "tool",
+          "content": null,
+          "tool_call_id": "call_s"
+        }
+      ],
+      "existing": null
+    },
+    "expected": {
+      "session_id": "s_f4e313d8abda5dfddfeeecb8d717cae9",
+      "messages": [
+        {
+          "role": "system",
+          "tool_calls": [
+            {
+              "id": "call_\u2029C\u03c2",
+              "type": "function",
+              "function": {
+                "name": "i\ud85c\udfc6\ua49e\u200anC\u7ee8c",
+                "arguments": "{\"m\\u1680\\u2029\\u200a\": \"\\uab70\\u0149IA\\ub0e1\\uc77c\\udbe3\\udd69\\u75f4\\udbfc\\udd38\\u000b*\\ucb5a\"}"
+              }
+            },
+            {
+              "id": "call_\ud801\udc00\uffff",
+              "type": "function",
+              "function": {
+                "name": "\u0477x\ue0b4\ufb699\u5b93\u1e9e\u0dd4",
+                "arguments": "{\"\\udbd9\\udc05:Hi\\u3ebf\\u7ee9\": {\"\": \"\\u4a3d\\u2d5eP\\\\\\u2002\\u3a6e\", \"\\uab70\\u4e40\": 2189800554820030}}"
+              }
+            },
+            {
+              "id": "call_k\udb9b\udd47\u202f\u8b93\u8909\udbbb\udd74)",
+              "type": "function",
+              "function": {
+                "name": "0\n \ud871\udf3fw",
+                "arguments": "{\"=\\u56df\\ud87a\\udccd\": [\"\\u7b80k1\\udbc5\\udc3fY\"]}",
+                "thought_signature": "\uf52d\ud878\udc1b\u3ecb\u2004wg\udbc8\ude95"
+              }
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_l\u001f\u6e89\u8d96",
+              "type": "function",
+              "function": {
+                "name": "\u45a3|\ud83d\ude00\u202f\u03a3",
+                "arguments": "{\"\": [8060059090907945, -9.041883300318014e-12]}"
+              }
+            },
+            {
+              "id": "call_\udbd8\udf90\u41e9M\ud801\udc00\u200a\u412ay\ufb01",
+              "type": "function",
+              "function": {
+                "name": "\u2009\u1680\u2002\ud2f8\udb40\udc01\\.8\uc7ce",
+                "arguments": "{\"K\": [5344110244516941]}"
+              }
+            },
+            {
+              "id": "call_6\u39d5\u2005\u158d\ud835\udd18\ufb01\udbc4\uded1\\",
+              "type": "function",
+              "function": {
+                "name": "",
+                "arguments": "{\"\\u00a0:! !\": {\"\\u44ce\\u00a0\\udbcd\\udd8a\": 313}}",
+                "thought_signature": "LP\u4d15"
+              }
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": "C?\u4aef\uc748s\u3000\u2003\u790d'K\uef32\u2029\u87d9~\u6d2f\u142d!\u00df"
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_s"
+        }
+      ],
+      "metadata": {
+        "session_id": "s_f4e313d8abda5dfddfeeecb8d717cae9",
+        "user_id": "kV7P0M3",
+        "conversation_id": "t2@N@NdsnblSv8h-s-d",
+        "message_count": 4
+      },
+      "legacy_id": "c:t2@N@NdsnblSv8h-s-d:u:kV7P0M3",
+      "legacy_remains": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "legacy plaintext session moved under its HMAC id on first touch (memory and redis)"
+  },
+  {
+    "id": "session.provider-migration.0025",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "memory",
+      "user_id": "0T0D",
+      "conversation_id": null,
+      "secret": "91eb034cbb337ad819734fbc062d8b5b4781440019bb6d4940ccb9170c30cb75",
+      "legacy": [
+        {
+          "role": "function",
+          "content": null,
+          "name": "\udba4\udfb4_",
+          "tool_calls": [
+            {
+              "id": "call_6",
+              "type": "function",
+              "function": {
+                "name": "\u31ca\u200a",
+                "arguments": "{\"\\ud835\\udd18;P\\u2004w\\uf256\": {\"{\\ub894\\u00a0\\u0130\\udbe3\\uddf9\": \"\", \"\\u1680\\u8be3\": 321.86762544762837, \"?\\\\\\ufb01\\ud0f19\\u2f9b\": -977.3412722756005}}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "\uacae",
+          "tool_calls": [
+            {
+              "id": "call_\u49b0\u47e1}u\ud85b\udd42\udb8b\udc01h\u5ecf",
+              "type": "function",
+              "function": {
+                "name": "\ud866\udfc8",
+                "arguments": "{\"\\u64e3HN\\u5cbf\\udbac\\uddb6\": {\"\\ub4fd\": -162, \"\\u1680x\\ue000\\u0234p\": 378.1963671412054}}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": "n\t\u00a0`C=\ua1716\u9618!l9\udb9a\uded2\u202f\u0085\u978d\r\u8d93\u2029\u202f"
+        }
+      ],
+      "existing": null
+    },
+    "expected": {
+      "session_id": "s_111881b63fc0b3dce403729a2aea9d87",
+      "messages": [
+        {
+          "role": "function",
+          "name": "\udba4\udfb4_",
+          "tool_calls": [
+            {
+              "id": "call_6",
+              "type": "function",
+              "function": {
+                "name": "\u31ca\u200a",
+                "arguments": "{\"\\ud835\\udd18;P\\u2004w\\uf256\": {\"{\\ub894\\u00a0\\u0130\\udbe3\\uddf9\": \"\", \"\\u1680\\u8be3\": 321.86762544762837, \"?\\\\\\ufb01\\ud0f19\\u2f9b\": -977.3412722756005}}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "\uacae",
+          "tool_calls": [
+            {
+              "id": "call_\u49b0\u47e1}u\ud85b\udd42\udb8b\udc01h\u5ecf",
+              "type": "function",
+              "function": {
+                "name": "\ud866\udfc8",
+                "arguments": "{\"\\u64e3HN\\u5cbf\\udbac\\uddb6\": {\"\\ub4fd\": -162, \"\\u1680x\\ue000\\u0234p\": 378.1963671412054}}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": "n\t\u00a0`C=\ua1716\u9618!l9\udb9a\uded2\u202f\u0085\u978d\r\u8d93\u2029\u202f"
+        }
+      ],
+      "metadata": {
+        "session_id": "s_111881b63fc0b3dce403729a2aea9d87",
+        "user_id": "0T0D",
+        "conversation_id": null,
+        "message_count": 3
+      },
+      "legacy_id": "u:0T0D",
+      "legacy_remains": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "legacy plaintext session moved under its HMAC id on first touch (memory and redis)"
+  },
+  {
+    "id": "session.provider-migration.0026",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "user_id": "YgY",
+      "conversation_id": "4QiZQJ7AC.oA-wXQYx",
+      "secret": "573e35c404b2bc3c0ea9f01826913e79dfdbb6be73907c1a7fadb3a0178a8933",
+      "legacy": [
+        {
+          "role": "user",
+          "content": null,
+          "tool_call_id": "call_\u00e9\u5a49\udbeb\uddcf\u68e4"
+        },
+        {
+          "role": "function"
+        },
+        {
+          "role": "function",
+          "content": null,
+          "name": "\u001f0\u38b9\ud02e=G+",
+          "tool_calls": [
+            {
+              "id": "call_\ud847\udf5fZ6\u2003",
+              "type": "function",
+              "function": {
+                "name": "s\ue442\u007f",
+                "arguments": "{\"%\\u9ae4\\u15fa\": \"\\u0378\\udbf5\\udfa1j\\u3ea9\"}"
+              }
+            },
+            {
+              "id": "call_(",
+              "type": "function",
+              "function": {
+                "name": "\u2006\ud847\udfb4\u00c5.",
+                "arguments": "{\"\\u00df\\u001b.\": {\"\\u74b2\\u3735\\u1b8d\": 4072119796028987, \"\\u205fh\\udbeb\\udc9aDo\\u0149\": 2.5e-308}}",
+                "thought_signature": "\u21682\u4c3fNt\u1a4e\u205f\udbf8\udff9\ubac5\u2006\ua447\uef59"
+              }
+            }
+          ]
+        }
+      ],
+      "existing": [
+        {
+          "role": "user",
+          "content": null,
+          "tool_call_id": "call_#8"
+        }
+      ]
+    },
+    "expected": {
+      "session_id": "s_8c06b66b8add03584943ef2de0f72382",
+      "messages": [
+        {
+          "role": "user",
+          "tool_call_id": "call_#8"
+        }
+      ],
+      "metadata": {
+        "session_id": "s_8c06b66b8add03584943ef2de0f72382",
+        "user_id": "YgY",
+        "conversation_id": "4QiZQJ7AC.oA-wXQYx",
+        "message_count": 1
+      },
+      "legacy_id": "c:4QiZQJ7AC.oA-wXQYx:u:YgY",
+      "legacy_remains": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "legacy plaintext session moved under its HMAC id on first touch (memory and redis)"
+  },
+  {
+    "id": "session.provider-migration.0027",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "memory",
+      "user_id": "z.X__MJTealO",
+      "conversation_id": null,
+      "secret": null,
+      "legacy": [],
+      "existing": [
+        {
+          "role": "system",
+          "tool_calls": []
+        },
+        {
+          "role": "assistant",
+          "content": null
+        }
+      ]
+    },
+    "expected": {
+      "session_id": "u:z.X__MJTealO",
+      "messages": [
+        {
+          "role": "system",
+          "tool_calls": []
+        },
+        {
+          "role": "assistant"
+        }
+      ],
+      "metadata": {
+        "session_id": "u:z.X__MJTealO",
+        "user_id": "z.X__MJTealO",
+        "conversation_id": null,
+        "message_count": 2
+      },
+      "legacy_id": "u:z.X__MJTealO",
+      "legacy_remains": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "legacy plaintext session moved under its HMAC id on first touch (memory and redis)"
+  },
+  {
+    "id": "session.provider-migration.0028",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "memory",
+      "user_id": "9O",
+      "conversation_id": null,
+      "secret": "ae57def3d5eda0ce2cfd03624b7b56476b05337a52f446a3c0ca5c64ade584bd",
+      "legacy": [],
+      "existing": null
+    },
+    "expected": {
+      "session_id": "s_a6de7a2ff9fad2fb0bd8eddc8d6ac858",
+      "messages": [],
+      "metadata": {
+        "session_id": "s_a6de7a2ff9fad2fb0bd8eddc8d6ac858",
+        "user_id": "9O",
+        "conversation_id": null,
+        "message_count": 0
+      },
+      "legacy_id": "u:9O",
+      "legacy_remains": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "legacy plaintext session moved under its HMAC id on first touch (memory and redis)"
+  },
+  {
+    "id": "session.provider-migration.0029",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "memory",
+      "user_id": "n.Dj1tfZ",
+      "conversation_id": null,
+      "secret": "9a1750e39287167a76bf301d0a3a1a0f6ec672d8d7df7082c82921cb72cb1139",
+      "legacy": [
+        {
+          "role": "tool",
+          "content": null,
+          "name": "\\\ff\udbff\udfff\u000b"
+        },
+        {
+          "role": "user",
+          "content": null
+        }
+      ],
+      "existing": [
+        {
+          "role": "tool",
+          "content": "\ud85f\udde0\u00df\u00e9\u007f[\u0149 \u2005\u3000\u7946\udbe5\udfc3\u63e0'\u3000\f \ufb01}\ud81f\udfcc\u001cK\u3d3a\u1e9e\u671b\u001cM",
+          "name": ""
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "call_\u007f@m\n",
+              "type": "function",
+              "function": {
+                "name": ")*\ud83d\ude00\u00c5Ci\uffff\u12f2",
+                "arguments": "{\"k\": \"\\u813b\"}"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "session_id": "s_24d1537f3289396490e7c41baa2d7700",
+      "messages": [
+        {
+          "role": "tool",
+          "content": "\ud85f\udde0\u00df\u00e9\u007f[\u0149 \u2005\u3000\u7946\udbe5\udfc3\u63e0'\u3000\f \ufb01}\ud81f\udfcc\u001cK\u3d3a\u1e9e\u671b\u001cM",
+          "name": ""
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_\u007f@m\n",
+              "type": "function",
+              "function": {
+                "name": ")*\ud83d\ude00\u00c5Ci\uffff\u12f2",
+                "arguments": "{\"k\": \"\\u813b\"}"
+              }
+            }
+          ]
+        }
+      ],
+      "metadata": {
+        "session_id": "s_24d1537f3289396490e7c41baa2d7700",
+        "user_id": "n.Dj1tfZ",
+        "conversation_id": null,
+        "message_count": 2
+      },
+      "legacy_id": "u:n.Dj1tfZ",
+      "legacy_remains": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "legacy plaintext session moved under its HMAC id on first touch (memory and redis)"
+  },
+  {
+    "id": "session.provider-migration.0030",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "memory",
+      "user_id": "oF5cRK4ajcRzDYa5q",
+      "conversation_id": "SSurT",
+      "secret": null,
+      "legacy": [
+        {
+          "role": "tool",
+          "content": "\u13a0\u202f\ufb01\uab70|0\u2029\ud835\ude07\u248e\u2002g\udb9a\udc0d\u13a0\u00a05 \ud456\udbf6\udf82\ucd09\ufa9a\u1680\udbda\udcd9u\u03d2\u1680\ufeff\\-{L",
+          "name": "dls\u2003",
+          "tool_call_id": "call_"
+        },
+        {
+          "role": "assistant",
+          "content": null
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "call_\u20093\u0a9b\u001f\u202f",
+              "type": "function",
+              "function": {
+                "name": "\u2d51\u00ad\u8774P\udbdd\udc2e\u001e\uf525\u920b\uc1d3\udb9e\udd69",
+                "arguments": "{\"\\ub55e\\ueb50\\u8a8a\": \"<\\u7caa\\ud5aa\\u0000\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "content": null
+        }
+      ],
+      "existing": null
+    },
+    "expected": {
+      "session_id": "c:SSurT:u:oF5cRK4ajcRzDYa5q",
+      "messages": [
+        {
+          "role": "tool",
+          "content": "\u13a0\u202f\ufb01\uab70|0\u2029\ud835\ude07\u248e\u2002g\udb9a\udc0d\u13a0\u00a05 \ud456\udbf6\udf82\ucd09\ufa9a\u1680\udbda\udcd9u\u03d2\u1680\ufeff\\-{L",
+          "name": "dls\u2003",
+          "tool_call_id": "call_"
+        },
+        {
+          "role": "assistant"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_\u20093\u0a9b\u001f\u202f",
+              "type": "function",
+              "function": {
+                "name": "\u2d51\u00ad\u8774P\udbdd\udc2e\u001e\uf525\u920b\uc1d3\udb9e\udd69",
+                "arguments": "{\"\\ub55e\\ueb50\\u8a8a\": \"<\\u7caa\\ud5aa\\u0000\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool"
+        }
+      ],
+      "metadata": {
+        "session_id": "c:SSurT:u:oF5cRK4ajcRzDYa5q",
+        "user_id": "oF5cRK4ajcRzDYa5q",
+        "conversation_id": "SSurT",
+        "message_count": 4
+      },
+      "legacy_id": "c:SSurT:u:oF5cRK4ajcRzDYa5q",
+      "legacy_remains": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "legacy plaintext session moved under its HMAC id on first touch (memory and redis)"
+  },
+  {
+    "id": "session.provider-migration.0031",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "memory",
+      "user_id": "WyxHT8g1",
+      "conversation_id": "e|JqrN83x",
+      "secret": "82fd670cdff5e8f6efe662a01a12e03127886b5684637307416c519b71f1f4fb",
+      "legacy": [],
+      "existing": null
+    },
+    "expected": {
+      "session_id": "s_15209c8ff39f730c7026ca58c30ffe60",
+      "messages": [],
+      "metadata": {
+        "session_id": "s_15209c8ff39f730c7026ca58c30ffe60",
+        "user_id": "WyxHT8g1",
+        "conversation_id": "e|JqrN83x",
+        "message_count": 0
+      },
+      "legacy_id": "c:e|JqrN83x:u:WyxHT8g1",
+      "legacy_remains": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "legacy plaintext session moved under its HMAC id on first touch (memory and redis)"
+  },
+  {
+    "id": "session.provider-migration.0032",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "user_id": "@xoix16Aahhr",
+      "conversation_id": "i2.FMmc",
+      "secret": "d52af98a737af622cb94b62f9d9203d2e356aa25270764f9f656768dcc38d8ee",
+      "legacy": [
+        {
+          "role": "function",
+          "content": "\ud3eb\ud16e\u13a0\u2005\u0085\u0149nt\u0007\u2028T\udbc3\udfe5&\uc252W\u2009",
+          "tool_calls": []
+        }
+      ],
+      "existing": []
+    },
+    "expected": {
+      "session_id": "s_843ebe64a0fba893f22c20ae0f4fc85b",
+      "messages": [],
+      "metadata": {
+        "session_id": "s_843ebe64a0fba893f22c20ae0f4fc85b",
+        "user_id": "@xoix16Aahhr",
+        "conversation_id": "i2.FMmc",
+        "message_count": 0
+      },
+      "legacy_id": "c:i2.FMmc:u:@xoix16Aahhr",
+      "legacy_remains": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "legacy plaintext session moved under its HMAC id on first touch (memory and redis)"
+  },
+  {
+    "id": "session.provider-migration.0033",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "memory",
+      "user_id": "ZoD",
+      "conversation_id": "DXNZgY6L.1gOD@QiG",
+      "secret": null,
+      "legacy": [
+        {
+          "role": "assistant",
+          "content": ":\u2028y\uc5fa\\\u6944\u200a\uef10\ud850\udd82\u001f\uf7a9\ud846\udde5\uf188\u7529\u8142\ud858\udcd83\udbea\udf16\u13a0L\u01c5~\u03c2\u000b\u0000\ufcba\n"
+        },
+        {
+          "role": "tool",
+          "content": "\u001c>\u2028pz",
+          "tool_calls": [],
+          "tool_call_id": "call_\ua432"
+        },
+        {
+          "role": "assistant",
+          "content": null
+        }
+      ],
+      "existing": null
+    },
+    "expected": {
+      "session_id": "c:DXNZgY6L.1gOD@QiG:u:ZoD",
+      "messages": [
+        {
+          "role": "assistant",
+          "content": ":\u2028y\uc5fa\\\u6944\u200a\uef10\ud850\udd82\u001f\uf7a9\ud846\udde5\uf188\u7529\u8142\ud858\udcd83\udbea\udf16\u13a0L\u01c5~\u03c2\u000b\u0000\ufcba\n"
+        },
+        {
+          "role": "tool",
+          "content": "\u001c>\u2028pz",
+          "tool_calls": [],
+          "tool_call_id": "call_\ua432"
+        },
+        {
+          "role": "assistant"
+        }
+      ],
+      "metadata": {
+        "session_id": "c:DXNZgY6L.1gOD@QiG:u:ZoD",
+        "user_id": "ZoD",
+        "conversation_id": "DXNZgY6L.1gOD@QiG",
+        "message_count": 3
+      },
+      "legacy_id": "c:DXNZgY6L.1gOD@QiG:u:ZoD",
+      "legacy_remains": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "legacy plaintext session moved under its HMAC id on first touch (memory and redis)"
+  },
+  {
+    "id": "session.provider-migration.0034",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "user_id": "S",
+      "conversation_id": null,
+      "secret": "a72ebbc8df727369d4f562a9e227d6b092b0794d6d18cbe254742d7e4eabc562",
+      "legacy": [
+        {
+          "role": "user",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "call_\u1680",
+              "type": "function",
+              "function": {
+                "name": "",
+                "arguments": "{\"\\uf1e1Z\\u00a07\": {\"\": null}}",
+                "thought_signature": "{\udb91\udc40\uc445b\\\udbea\udeea\u200b\uae7d"
+              }
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": "\udb98\udf3d\u000b\ua0cb^&i\u300c7\udbcd\udd09\u1e9e\ud801\udc00\u205f"
+        }
+      ],
+      "existing": null
+    },
+    "expected": {
+      "session_id": "s_dc5c82ba7513a3b4fb30050c7c711cae",
+      "messages": [
+        {
+          "role": "user",
+          "tool_calls": [
+            {
+              "id": "call_\u1680",
+              "type": "function",
+              "function": {
+                "name": "",
+                "arguments": "{\"\\uf1e1Z\\u00a07\": {\"\": null}}",
+                "thought_signature": "{\udb91\udc40\uc445b\\\udbea\udeea\u200b\uae7d"
+              }
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": "\udb98\udf3d\u000b\ua0cb^&i\u300c7\udbcd\udd09\u1e9e\ud801\udc00\u205f"
+        }
+      ],
+      "metadata": {
+        "session_id": "s_dc5c82ba7513a3b4fb30050c7c711cae",
+        "user_id": "S",
+        "conversation_id": null,
+        "message_count": 2
+      },
+      "legacy_id": "u:S",
+      "legacy_remains": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "legacy plaintext session moved under its HMAC id on first touch (memory and redis)"
+  },
+  {
+    "id": "session.provider-migration.0035",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "memory",
+      "user_id": "d-DdY9wt@I0",
+      "conversation_id": null,
+      "secret": null,
+      "legacy": [],
+      "existing": null
+    },
+    "expected": {
+      "session_id": "u:d-DdY9wt@I0",
+      "messages": [],
+      "metadata": {
+        "session_id": "u:d-DdY9wt@I0",
+        "user_id": "d-DdY9wt@I0",
+        "conversation_id": null,
+        "message_count": 0
+      },
+      "legacy_id": "u:d-DdY9wt@I0",
+      "legacy_remains": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "legacy plaintext session moved under its HMAC id on first touch (memory and redis)"
+  },
+  {
+    "id": "session.provider-migration.0036",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "user_id": "Id",
+      "conversation_id": null,
+      "secret": null,
+      "legacy": [
+        {
+          "role": "user",
+          "content": "l]j\u7105\u2004c\u00df\u0085-\u03a3e2\n",
+          "function_call": {
+            "name": "\u200a",
+            "arguments": "{\"LD9\\udbed\\ude63T\\u001c\": 2082.88671875}"
+          }
+        },
+        {
+          "role": "function",
+          "content": "'g\u2005M&B\u0378\ud835\udd18\udba2\udc5b\u200aB"
+        }
+      ],
+      "existing": []
+    },
+    "expected": {
+      "session_id": "u:Id",
+      "messages": [
+        {
+          "role": "user",
+          "content": "l]j\u7105\u2004c\u00df\u0085-\u03a3e2\n",
+          "function_call": {
+            "name": "\u200a",
+            "arguments": "{\"LD9\\udbed\\ude63T\\u001c\": 2082.88671875}"
+          }
+        },
+        {
+          "role": "function",
+          "content": "'g\u2005M&B\u0378\ud835\udd18\udba2\udc5b\u200aB"
+        }
+      ],
+      "metadata": {
+        "session_id": "u:Id",
+        "user_id": "Id",
+        "conversation_id": null,
+        "message_count": 2
+      },
+      "legacy_id": "u:Id",
+      "legacy_remains": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "legacy plaintext session moved under its HMAC id on first touch (memory and redis)"
+  },
+  {
+    "id": "session.provider-migration.0037",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "memory",
+      "user_id": "9g6q_0EEtQ",
+      "conversation_id": "w|hTaHXddmgtq-",
+      "secret": "ffc030f57f111da40b1553231b8a250b74db85a2c653587433fbd09021f95c95",
+      "legacy": [
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": []
+        },
+        {
+          "role": "tool",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "call_\u0489",
+              "type": "function",
+              "function": {
+                "name": "=f{\u2001 h",
+                "arguments": "{\"\\ud84f\\ude7b'\\u1b34S\\u1680\\u202f\": \"\\u1680\\u2009\\ud847\\udd1a4U\\udb92\\uddc3L\\u2006\\u060c\"}"
+              }
+            },
+            {
+              "id": "call_'\udba6\ude94\u001b",
+              "type": "function",
+              "function": {
+                "name": "\u928b\"\u03c2M_\ud836\udce5\u881c@r\u2000",
+                "arguments": "{\"\\udbff\\udfff\": -788.6080734357224}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": null
+        }
+      ],
+      "existing": null
+    },
+    "expected": {
+      "session_id": "s_671197241ca83cce13cce741f8e3695c",
+      "messages": [
+        {
+          "role": "assistant",
+          "tool_calls": []
+        },
+        {
+          "role": "tool",
+          "tool_calls": [
+            {
+              "id": "call_\u0489",
+              "type": "function",
+              "function": {
+                "name": "=f{\u2001 h",
+                "arguments": "{\"\\ud84f\\ude7b'\\u1b34S\\u1680\\u202f\": \"\\u1680\\u2009\\ud847\\udd1a4U\\udb92\\uddc3L\\u2006\\u060c\"}"
+              }
+            },
+            {
+              "id": "call_'\udba6\ude94\u001b",
+              "type": "function",
+              "function": {
+                "name": "\u928b\"\u03c2M_\ud836\udce5\u881c@r\u2000",
+                "arguments": "{\"\\udbff\\udfff\": -788.6080734357224}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "user"
+        }
+      ],
+      "metadata": {
+        "session_id": "s_671197241ca83cce13cce741f8e3695c",
+        "user_id": "9g6q_0EEtQ",
+        "conversation_id": "w|hTaHXddmgtq-",
+        "message_count": 3
+      },
+      "legacy_id": "c:w|hTaHXddmgtq-:u:9g6q_0EEtQ",
+      "legacy_remains": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "legacy plaintext session moved under its HMAC id on first touch (memory and redis)"
+  },
+  {
+    "id": "session.provider-migration.0038",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "user_id": "|6jxthziUTl@",
+      "conversation_id": "WdUHMIGP1wgFu@@6E",
+      "secret": "4da59502f9d66f42d61f65281d89f08f3b171fc3edb34d5c4726ff2cd017dd47",
+      "legacy": [
+        {
+          "role": "tool",
+          "content": "\ud801\udc00\t",
+          "function_call": {
+            "name": "E\u2029)\ubbba8",
+            "arguments": "{\"7\\u4b54\": [503.3232421875, -228.91148388694376]}",
+            "thought_signature": "HvY\u0d79\u2007\n\n\u001f\u1e9e"
+          }
+        },
+        {
+          "role": "assistant",
+          "content": "\udbb4\udc10D\u03c2%\u2006\u001fE\udbf7\udd90",
+          "function_call": {
+            "name": "0\u202f\ud872\udef8(W\u251c\uc1e1",
+            "arguments": "{\"\\u2029u\\u205fP\": \"B2\\u202f\\u200aU\\r9\\u1e9eb\"}"
+          }
+        },
+        {
+          "role": "assistant",
+          "content": "\ucc91\uf26f5\uf593`\u001c\u03c2\u3e21o\u6f42@\u2028\u00a0\u00e9g}j{\"h*"
+        },
+        {
+          "role": "assistant"
+        }
+      ],
+      "existing": []
+    },
+    "expected": {
+      "session_id": "s_ea9671da607c9ed76a7a64a09cc0fc2a",
+      "messages": [],
+      "metadata": {
+        "session_id": "s_ea9671da607c9ed76a7a64a09cc0fc2a",
+        "user_id": "|6jxthziUTl@",
+        "conversation_id": "WdUHMIGP1wgFu@@6E",
+        "message_count": 0
+      },
+      "legacy_id": "c:WdUHMIGP1wgFu@@6E:u:|6jxthziUTl@",
+      "legacy_remains": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "legacy plaintext session moved under its HMAC id on first touch (memory and redis)"
+  },
+  {
+    "id": "session.provider-migration.0039",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "memory",
+      "user_id": "M4fSnx0",
+      "conversation_id": null,
+      "secret": null,
+      "legacy": [
+        {
+          "role": "assistant",
+          "content": "\u678a7\u001c\udba1\ude8f)Y\ud0bdNq\u2007a\uefc4\u9b43w\ud879\ude62\udb9b\udd5dtJ\u09a50\u2005\u4e2d\udbcb\ude99\u7587"
+        },
+        {
+          "role": "user"
+        }
+      ],
+      "existing": null
+    },
+    "expected": {
+      "session_id": "u:M4fSnx0",
+      "messages": [
+        {
+          "role": "assistant",
+          "content": "\u678a7\u001c\udba1\ude8f)Y\ud0bdNq\u2007a\uefc4\u9b43w\ud879\ude62\udb9b\udd5dtJ\u09a50\u2005\u4e2d\udbcb\ude99\u7587"
+        },
+        {
+          "role": "user"
+        }
+      ],
+      "metadata": {
+        "session_id": "u:M4fSnx0",
+        "user_id": "M4fSnx0",
+        "conversation_id": null,
+        "message_count": 2
+      },
+      "legacy_id": "u:M4fSnx0",
+      "legacy_remains": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "legacy plaintext session moved under its HMAC id on first touch (memory and redis)"
+  },
+  {
+    "id": "session.provider-migration.0040",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "memory",
+      "user_id": "q18|ZRH",
+      "conversation_id": "_Nj@.h",
+      "secret": null,
+      "legacy": [
+        {
+          "role": "tool",
+          "content": null,
+          "tool_call_id": "call_"
+        }
+      ],
+      "existing": null
+    },
+    "expected": {
+      "session_id": "c:_Nj@.h:u:q18|ZRH",
+      "messages": [
+        {
+          "role": "tool",
+          "tool_call_id": "call_"
+        }
+      ],
+      "metadata": {
+        "session_id": "c:_Nj@.h:u:q18|ZRH",
+        "user_id": "q18|ZRH",
+        "conversation_id": "_Nj@.h",
+        "message_count": 1
+      },
+      "legacy_id": "c:_Nj@.h:u:q18|ZRH",
+      "legacy_remains": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "legacy plaintext session moved under its HMAC id on first touch (memory and redis)"
+  },
+  {
+    "id": "session.provider-migration.0041",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "user_id": "tC",
+      "conversation_id": null,
+      "secret": "3264dbc0675a6b9ebcf5b875d8b43cf747fd682287815523378caf6429d6e370",
+      "legacy": [
+        {
+          "role": "tool",
+          "content": "\ud84c\udc8dt\ub712\u001b\u00df\u0085\u1680\udb40\udc01kU\ud807\udd8a-\udb8e\udd9c\t:<\u0007uK\u18c6\u00a0\u1680\u2004%u\ud879\udc33\udbff\udfff\u001b\u2004\u2028"
+        },
+        {
+          "role": "system",
+          "content": null,
+          "name": "o\u04fd"
+        }
+      ],
+      "existing": [
+        {
+          "role": "assistant",
+          "content": null
+        },
+        {
+          "role": "system",
+          "tool_calls": []
+        }
+      ]
+    },
+    "expected": {
+      "session_id": "s_b23c0ceb6212ee428ce4d011934344aa",
+      "messages": [
+        {
+          "role": "assistant"
+        },
+        {
+          "role": "system",
+          "tool_calls": []
+        }
+      ],
+      "metadata": {
+        "session_id": "s_b23c0ceb6212ee428ce4d011934344aa",
+        "user_id": "tC",
+        "conversation_id": null,
+        "message_count": 2
+      },
+      "legacy_id": "u:tC",
+      "legacy_remains": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "legacy plaintext session moved under its HMAC id on first touch (memory and redis)"
+  },
+  {
+    "id": "session.provider-migration.0042",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "memory",
+      "user_id": "gq7YOY_.heuGC|e",
+      "conversation_id": "ZT@dd3",
+      "secret": "2515cc28595f02f029324d62dfe48abbb9515183041a0176b61effd82a5ab96a",
+      "legacy": [
+        {
+          "role": "assistant",
+          "content": "\u0378\udb84\ude72\u0371\u2009\udbc7\udea7>\udb40\udc01\udb8e\udc36Z\ud840\udcf2-K\u2029+\udbd8\udd6f\u2f97;L\u00ad\udba2\udd33\u001b"
+        },
+        {
+          "role": "system",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "call_",
+              "type": "function",
+              "function": {
+                "name": "#\u37b8!>\ud835\udd18",
+                "arguments": "{\",\": null}"
+              }
+            },
+            {
+              "id": "call_\udb83\udd06\u00c5)\ud864\udd98\u4500\ud06c\u7328",
+              "type": "function",
+              "function": {
+                "name": "4\t\"\u7d8e\ud840\udf93\udba0\ude6dA",
+                "arguments": "{\"\\udba9\\udf1d\\u6d64\": -790}",
+                "thought_signature": "\ud835\udd18\u65bc\u91d7=>\u001c\udbe3\udeec\u00df\u00e9ym\ue000\uedaa.P\ud801\udc00"
+              }
+            }
+          ],
+          "tool_call_id": "call_:"
+        }
+      ],
+      "existing": null
+    },
+    "expected": {
+      "session_id": "s_23756afef8a32adb6b8ef0f06fd1fdbc",
+      "messages": [
+        {
+          "role": "assistant",
+          "content": "\u0378\udb84\ude72\u0371\u2009\udbc7\udea7>\udb40\udc01\udb8e\udc36Z\ud840\udcf2-K\u2029+\udbd8\udd6f\u2f97;L\u00ad\udba2\udd33\u001b"
+        },
+        {
+          "role": "system",
+          "tool_calls": [
+            {
+              "id": "call_",
+              "type": "function",
+              "function": {
+                "name": "#\u37b8!>\ud835\udd18",
+                "arguments": "{\",\": null}"
+              }
+            },
+            {
+              "id": "call_\udb83\udd06\u00c5)\ud864\udd98\u4500\ud06c\u7328",
+              "type": "function",
+              "function": {
+                "name": "4\t\"\u7d8e\ud840\udf93\udba0\ude6dA",
+                "arguments": "{\"\\udba9\\udf1d\\u6d64\": -790}",
+                "thought_signature": "\ud835\udd18\u65bc\u91d7=>\u001c\udbe3\udeec\u00df\u00e9ym\ue000\uedaa.P\ud801\udc00"
+              }
+            }
+          ],
+          "tool_call_id": "call_:"
+        }
+      ],
+      "metadata": {
+        "session_id": "s_23756afef8a32adb6b8ef0f06fd1fdbc",
+        "user_id": "gq7YOY_.heuGC|e",
+        "conversation_id": "ZT@dd3",
+        "message_count": 2
+      },
+      "legacy_id": "c:ZT@dd3:u:gq7YOY_.heuGC|e",
+      "legacy_remains": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "legacy plaintext session moved under its HMAC id on first touch (memory and redis)"
+  },
+  {
+    "id": "session.provider-migration.0043",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "user_id": "wmtUufo",
+      "conversation_id": "G0qaioFnq",
+      "secret": null,
+      "legacy": [
+        {
+          "role": "system",
+          "content": "Sk\ucbf9\u00a0[r\u29d0\u2000@\f\u2004\ud807\udc9e",
+          "tool_calls": [
+            {
+              "id": "call_v|J",
+              "type": "function",
+              "function": {
+                "name": "X}Sh`",
+                "arguments": "{\"?\": {}}"
+              }
+            },
+            {
+              "id": "call_\udb88\udf4aR",
+              "type": "function",
+              "function": {
+                "name": "\u6094\u3000&\udbc5\udcec\u30b3\u5dd2\udbba\ude58",
+                "arguments": "{\"\\u3000\\u0130\\u2000\\ud856\\udef6\": {\"\\u200a\\u2000'\\u0149r\": \"\"}}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "tool_calls": [
+            {
+              "id": "call_\r\u2009\u834e",
+              "type": "function",
+              "function": {
+                "name": "ly\u13a0\u06a2\u8654",
+                "arguments": "{\"$a+om\\u2000\": []}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "call_\u970b\u0007\ud83d\ude00",
+              "type": "function",
+              "function": {
+                "name": "\ud880\udf91\u26ee\u00a0\uf83c\"",
+                "arguments": "{\"\": {\"\\u0085\\ue71d\": -1102351025791077, \"f\\u8c3c\\uf31b\\u3000\": \"\", \"\": null, \"\\ufeff\\udbd7\\udf5d\": 4136115262004758}}"
+              }
+            },
+            {
+              "id": "call_\t\udb9e\udc23\ubef3\ud873\udf05\uaddf",
+              "type": "function",
+              "function": {
+                "name": "G\u00ad8",
+                "arguments": "{\"1z\\u03a3\": \"'\"}",
+                "thought_signature": "\ue96a!4oLm\udbad\udda3E^"
+              }
+            }
+          ]
+        },
+        {
+          "role": "function",
+          "content": null
+        }
+      ],
+      "existing": [
+        {
+          "role": "function",
+          "content": "\ue000\uf2e6\\\u1e9e\ub9ae\u1df8\u2001",
+          "tool_calls": [
+            {
+              "id": "call_r\r\u200a",
+              "type": "function",
+              "function": {
+                "name": " \ud85e\udf78\u9e19\u205f\udb91\udd5c\u001eM~\n\uc441",
+                "arguments": "{\"\\u2000\\n\\u00a0\\u6a2c\": {\"[!\": -44}}",
+                "thought_signature": "\udb99\udf44\u6361k\u1359\uc259\u00e9\u93b5t\u9241^\u03c2\ue602\\>("
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "session_id": "c:G0qaioFnq:u:wmtUufo",
+      "messages": [
+        {
+          "role": "function",
+          "content": "\ue000\uf2e6\\\u1e9e\ub9ae\u1df8\u2001",
+          "tool_calls": [
+            {
+              "id": "call_r\r\u200a",
+              "type": "function",
+              "function": {
+                "name": " \ud85e\udf78\u9e19\u205f\udb91\udd5c\u001eM~\n\uc441",
+                "arguments": "{\"\\u2000\\n\\u00a0\\u6a2c\": {\"[!\": -44}}",
+                "thought_signature": "\udb99\udf44\u6361k\u1359\uc259\u00e9\u93b5t\u9241^\u03c2\ue602\\>("
+              }
+            }
+          ]
+        },
+        {
+          "role": "system",
+          "content": "Sk\ucbf9\u00a0[r\u29d0\u2000@\f\u2004\ud807\udc9e",
+          "tool_calls": [
+            {
+              "id": "call_v|J",
+              "type": "function",
+              "function": {
+                "name": "X}Sh`",
+                "arguments": "{\"?\": {}}"
+              }
+            },
+            {
+              "id": "call_\udb88\udf4aR",
+              "type": "function",
+              "function": {
+                "name": "\u6094\u3000&\udbc5\udcec\u30b3\u5dd2\udbba\ude58",
+                "arguments": "{\"\\u3000\\u0130\\u2000\\ud856\\udef6\": {\"\\u200a\\u2000'\\u0149r\": \"\"}}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "tool_calls": [
+            {
+              "id": "call_\r\u2009\u834e",
+              "type": "function",
+              "function": {
+                "name": "ly\u13a0\u06a2\u8654",
+                "arguments": "{\"$a+om\\u2000\": []}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_calls": [
+            {
+              "id": "call_\u970b\u0007\ud83d\ude00",
+              "type": "function",
+              "function": {
+                "name": "\ud880\udf91\u26ee\u00a0\uf83c\"",
+                "arguments": "{\"\": {\"\\u0085\\ue71d\": -1102351025791077, \"f\\u8c3c\\uf31b\\u3000\": \"\", \"\": null, \"\\ufeff\\udbd7\\udf5d\": 4136115262004758}}"
+              }
+            },
+            {
+              "id": "call_\t\udb9e\udc23\ubef3\ud873\udf05\uaddf",
+              "type": "function",
+              "function": {
+                "name": "G\u00ad8",
+                "arguments": "{\"1z\\u03a3\": \"'\"}",
+                "thought_signature": "\ue96a!4oLm\udbad\udda3E^"
+              }
+            }
+          ]
+        },
+        {
+          "role": "function"
+        }
+      ],
+      "metadata": {
+        "session_id": "c:G0qaioFnq:u:wmtUufo",
+        "user_id": "wmtUufo",
+        "conversation_id": "G0qaioFnq",
+        "message_count": 5
+      },
+      "legacy_id": "c:G0qaioFnq:u:wmtUufo",
+      "legacy_remains": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "legacy plaintext session moved under its HMAC id on first touch (memory and redis)"
+  },
+  {
+    "id": "session.provider-migration.0044",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "memory",
+      "user_id": "ps|cie9ubsLm9UsMYKc",
+      "conversation_id": null,
+      "secret": null,
+      "legacy": [
+        {
+          "role": "tool",
+          "content": null,
+          "tool_call_id": "call_\ud81f\ude96C\u26f1\u2028\u246d\udbc4\udc82Zo"
+        },
+        {
+          "role": "assistant",
+          "content": "Cu\u0130\uf5c2b\u00e9\u2251\ucd1c\ud1a4\u00a02\u03c2\\\u4760\u000b\ud82c\ude59\u001c\uab70\udbf5\udc5dg 5{"
+        },
+        {
+          "role": "assistant",
+          "content": null
+        },
+        {
+          "role": "assistant",
+          "content": null
+        }
+      ],
+      "existing": null
+    },
+    "expected": {
+      "session_id": "u:ps|cie9ubsLm9UsMYKc",
+      "messages": [
+        {
+          "role": "tool",
+          "tool_call_id": "call_\ud81f\ude96C\u26f1\u2028\u246d\udbc4\udc82Zo"
+        },
+        {
+          "role": "assistant",
+          "content": "Cu\u0130\uf5c2b\u00e9\u2251\ucd1c\ud1a4\u00a02\u03c2\\\u4760\u000b\ud82c\ude59\u001c\uab70\udbf5\udc5dg 5{"
+        },
+        {
+          "role": "assistant"
+        },
+        {
+          "role": "assistant"
+        }
+      ],
+      "metadata": {
+        "session_id": "u:ps|cie9ubsLm9UsMYKc",
+        "user_id": "ps|cie9ubsLm9UsMYKc",
+        "conversation_id": null,
+        "message_count": 4
+      },
+      "legacy_id": "u:ps|cie9ubsLm9UsMYKc",
+      "legacy_remains": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "legacy plaintext session moved under its HMAC id on first touch (memory and redis)"
+  },
+  {
+    "id": "session.provider-migration.0045",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "user_id": "NO1S.es",
+      "conversation_id": null,
+      "secret": "2d95b6d8f63aaa5d451b3f3510acfcdc75ff6d76e2af6063628d09b67f56d03f",
+      "legacy": [],
+      "existing": null
+    },
+    "expected": {
+      "session_id": "s_2be128346f7f2acf0f95cd227fb7c08c",
+      "messages": [],
+      "metadata": {
+        "session_id": "s_2be128346f7f2acf0f95cd227fb7c08c",
+        "user_id": "NO1S.es",
+        "conversation_id": null,
+        "message_count": 0
+      },
+      "legacy_id": "u:NO1S.es",
+      "legacy_remains": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "legacy plaintext session moved under its HMAC id on first touch (memory and redis)"
+  },
+  {
+    "id": "session.provider-migration.0046",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "memory",
+      "user_id": "HRA-mebnyggxZQj",
+      "conversation_id": null,
+      "secret": "f4a74c7860a6c3925953e7131ce74950b27987b1f10627f467b36aac4924604f",
+      "legacy": [
+        {
+          "role": "assistant",
+          "content": "\u03a3\u096d\udbfe\udc7a'\u844d lw\ud87a\udfba`\u45a2\u2002\ubf45\u2006\u64d4\u2b58\u000b\u9981\u176eL\u00a0\u001c=\"x",
+          "function_call": {
+            "name": "$\udbe6\udcf2N\u3285J<\u205f\ud835\udd18",
+            "arguments": "{\"\\ube36;\\t\": [-492]}",
+            "thought_signature": ""
+          }
+        },
+        {
+          "role": "tool",
+          "content": "d\u2008p\u000bs\u2001"
+        },
+        {
+          "role": "user",
+          "content": null
+        },
+        {
+          "role": "tool"
+        }
+      ],
+      "existing": null
+    },
+    "expected": {
+      "session_id": "s_8e65021ebc35a44a0227ec784085c18b",
+      "messages": [
+        {
+          "role": "assistant",
+          "content": "\u03a3\u096d\udbfe\udc7a'\u844d lw\ud87a\udfba`\u45a2\u2002\ubf45\u2006\u64d4\u2b58\u000b\u9981\u176eL\u00a0\u001c=\"x",
+          "function_call": {
+            "name": "$\udbe6\udcf2N\u3285J<\u205f\ud835\udd18",
+            "arguments": "{\"\\ube36;\\t\": [-492]}",
+            "thought_signature": ""
+          }
+        },
+        {
+          "role": "tool",
+          "content": "d\u2008p\u000bs\u2001"
+        },
+        {
+          "role": "user"
+        },
+        {
+          "role": "tool"
+        }
+      ],
+      "metadata": {
+        "session_id": "s_8e65021ebc35a44a0227ec784085c18b",
+        "user_id": "HRA-mebnyggxZQj",
+        "conversation_id": null,
+        "message_count": 4
+      },
+      "legacy_id": "u:HRA-mebnyggxZQj",
+      "legacy_remains": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "legacy plaintext session moved under its HMAC id on first touch (memory and redis)"
+  },
+  {
+    "id": "session.provider-migration.0047",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "user_id": "en@.11t",
+      "conversation_id": null,
+      "secret": "e4253bf62daad9621be0dee9df795d648abd4f11bcffcd0a043adb2f258e46b0",
+      "legacy": [
+        {
+          "role": "tool",
+          "tool_calls": [
+            {
+              "id": "call_\uebd1\u8c05jJ2\u2005A\u3156",
+              "type": "function",
+              "function": {
+                "name": "\u80cb",
+                "arguments": "{\"\\u0085~\\u00c5D$\": null}",
+                "thought_signature": ".\ud801\udc00\u001f>\udbdb\udd87"
+              }
+            }
+          ],
+          "tool_call_id": "call_q\udbff\udfff\u2000"
+        }
+      ],
+      "existing": [
+        {
+          "role": "assistant",
+          "content": null
+        }
+      ]
+    },
+    "expected": {
+      "session_id": "s_b21bf7bd8f9ae464b358f7b6061d4cec",
+      "messages": [
+        {
+          "role": "assistant"
+        }
+      ],
+      "metadata": {
+        "session_id": "s_b21bf7bd8f9ae464b358f7b6061d4cec",
+        "user_id": "en@.11t",
+        "conversation_id": null,
+        "message_count": 1
+      },
+      "legacy_id": "u:en@.11t",
+      "legacy_remains": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "legacy plaintext session moved under its HMAC id on first touch (memory and redis)"
+  },
+  {
+    "id": "session.provider-migration.0048",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "user_id": "ecLZT6hN",
+      "conversation_id": "Q6Knkizi",
+      "secret": "b823f7440e8879d378c75874cd4244002637fcd2900bb97c1c61f3ce10e17b4b",
+      "legacy": [
+        {
+          "role": "assistant",
+          "content": "\u13a0Q\ud873\udd0a\uffffA\u3000\u2294[B\u2001\ufb23\udb9f\udcb7&b\ua1d5o\uf3aa\u007fa\u000b(\ud86b\uddb1m"
+        },
+        {
+          "role": "assistant",
+          "content": null
+        }
+      ],
+      "existing": []
+    },
+    "expected": {
+      "session_id": "s_218d4e6d0704b6c0060dfdbdb2c6e078",
+      "messages": [],
+      "metadata": {
+        "session_id": "s_218d4e6d0704b6c0060dfdbdb2c6e078",
+        "user_id": "ecLZT6hN",
+        "conversation_id": "Q6Knkizi",
+        "message_count": 0
+      },
+      "legacy_id": "c:Q6Knkizi:u:ecLZT6hN",
+      "legacy_remains": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "legacy plaintext session moved under its HMAC id on first touch (memory and redis)"
+  },
+  {
+    "id": "session.provider-migration.0049",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "memory",
+      "user_id": "fYIc.I4syh4v|c0g3V",
+      "conversation_id": null,
+      "secret": null,
+      "legacy": [
+        {
+          "role": "user",
+          "content": "s\ud81c\udece\udbd0\udcabA\u2003$\ub8c67\u0c32,N\ud87e\udd1c\ud83b\udc75\ud861\udc19>t\u03c2\ub507\u6f92\u2004\u297eUZ\u3e1c\uffffMD",
+          "tool_calls": [
+            {
+              "id": "call_",
+              "type": "function",
+              "function": {
+                "name": "\\\u001fHx{\udbc4\udc80`W ",
+                "arguments": "{\"\": \"/$)\\u870ag\\u7265\"}",
+                "thought_signature": "\ud84b\udccc4A!v\u00ad\u53f2-\ueb52\u49d5C\u47cab"
+              }
+            },
+            {
+              "id": "call_\uc779'",
+              "type": "function",
+              "function": {
+                "name": "j8\u0085\uaabc%\u340d",
+                "arguments": "{\";B\\u00e9Xx\\udbfc\\ude49\": [7.481009935247023e-06, \"b\\u5bb0$\", 4940902210728609, \"\\uab70\\f\\u3000\\udb84\\ude94\\u2009\"]}",
+                "thought_signature": "\u0130*\uc88e\u6aab\udba2\udc0d0H\u4369\u782f\ub7449\\P"
+              }
+            }
+          ],
+          "tool_call_id": "call_0\ud835\udd18\ud820\udec4aq-'\u8be3"
+        }
+      ],
+      "existing": null
+    },
+    "expected": {
+      "session_id": "u:fYIc.I4syh4v|c0g3V",
+      "messages": [
+        {
+          "role": "user",
+          "content": "s\ud81c\udece\udbd0\udcabA\u2003$\ub8c67\u0c32,N\ud87e\udd1c\ud83b\udc75\ud861\udc19>t\u03c2\ub507\u6f92\u2004\u297eUZ\u3e1c\uffffMD",
+          "tool_calls": [
+            {
+              "id": "call_",
+              "type": "function",
+              "function": {
+                "name": "\\\u001fHx{\udbc4\udc80`W ",
+                "arguments": "{\"\": \"/$)\\u870ag\\u7265\"}",
+                "thought_signature": "\ud84b\udccc4A!v\u00ad\u53f2-\ueb52\u49d5C\u47cab"
+              }
+            },
+            {
+              "id": "call_\uc779'",
+              "type": "function",
+              "function": {
+                "name": "j8\u0085\uaabc%\u340d",
+                "arguments": "{\";B\\u00e9Xx\\udbfc\\ude49\": [7.481009935247023e-06, \"b\\u5bb0$\", 4940902210728609, \"\\uab70\\f\\u3000\\udb84\\ude94\\u2009\"]}",
+                "thought_signature": "\u0130*\uc88e\u6aab\udba2\udc0d0H\u4369\u782f\ub7449\\P"
+              }
+            }
+          ],
+          "tool_call_id": "call_0\ud835\udd18\ud820\udec4aq-'\u8be3"
+        }
+      ],
+      "metadata": {
+        "session_id": "u:fYIc.I4syh4v|c0g3V",
+        "user_id": "fYIc.I4syh4v|c0g3V",
+        "conversation_id": null,
+        "message_count": 1
+      },
+      "legacy_id": "u:fYIc.I4syh4v|c0g3V",
+      "legacy_remains": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "legacy plaintext session moved under its HMAC id on first touch (memory and redis)"
+  },
+  {
+    "id": "session.provider-migration.0050",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "user_id": "7jj",
+      "conversation_id": null,
+      "secret": "40b201d37147f09a6ae8ff9dd560443cf2c827eec1dc0c78fbb1b41f30077ca3",
+      "legacy": [],
+      "existing": null
+    },
+    "expected": {
+      "session_id": "s_9d323b900d9bcaa222e3ac2d262a00b9",
+      "messages": [],
+      "metadata": {
+        "session_id": "s_9d323b900d9bcaa222e3ac2d262a00b9",
+        "user_id": "7jj",
+        "conversation_id": null,
+        "message_count": 0
+      },
+      "legacy_id": "u:7jj",
+      "legacy_remains": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "legacy plaintext session moved under its HMAC id on first touch (memory and redis)"
+  },
+  {
+    "id": "session.provider-migration.0051",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "memory",
+      "user_id": "7LqOCnbYqYCfZxA",
+      "conversation_id": "-O51CA_WhUIu8MoLwM0Y",
+      "secret": "a2e9b9328becc55bb667126cd45419c075612a3c8d9f948399b8f298451d0b3c",
+      "legacy": [
+        {
+          "role": "system",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "call_W\t\u1680\udbbd\udd4e",
+              "type": "function",
+              "function": {
+                "name": "\udbb1\ude77y\ufe38\u05e1C\ud834\uddc2\udbff\udfff",
+                "arguments": "{\"\": {}}",
+                "thought_signature": "\ud87b\uddbaC\u4899"
+              }
+            },
+            {
+              "id": "call_\u000bH",
+              "type": "function",
+              "function": {
+                "name": "H \u0085u[\u330f\u0000\\\ud863\udd8d\udbae\udf31",
+                "arguments": "{\"\\u69bb\\ud835\\udd18\\u0007g\\u8caf\\u6655\": [-158, \"y\\u20296\\ufeff\\u03a3\\ud85c\\udc72\"]}",
+                "thought_signature": "#\u1680[\u000b.\u6118v\uefb4\ud821\udf4f"
+              }
+            },
+            {
+              "id": "call_B\ue083\udbdf\udd61",
+              "type": "function",
+              "function": {
+                "name": "\u0085\udbca\udcd5\uf5d1\u5fa5y\u01c5",
+                "arguments": "{\"\\u001f\\ud869\\udfbd\": {\"%C\\r\\u00a0\": 6.610025508852901e-12, \"m\\u00df\\uec34\": -5239065443.471369}}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "function",
+          "content": null
+        },
+        {
+          "role": "user",
+          "content": null,
+          "name": "",
+          "tool_calls": []
+        }
+      ],
+      "existing": null
+    },
+    "expected": {
+      "session_id": "s_c4b012d5f501d15113a2041693e1792a",
+      "messages": [
+        {
+          "role": "system",
+          "tool_calls": [
+            {
+              "id": "call_W\t\u1680\udbbd\udd4e",
+              "type": "function",
+              "function": {
+                "name": "\udbb1\ude77y\ufe38\u05e1C\ud834\uddc2\udbff\udfff",
+                "arguments": "{\"\": {}}",
+                "thought_signature": "\ud87b\uddbaC\u4899"
+              }
+            },
+            {
+              "id": "call_\u000bH",
+              "type": "function",
+              "function": {
+                "name": "H \u0085u[\u330f\u0000\\\ud863\udd8d\udbae\udf31",
+                "arguments": "{\"\\u69bb\\ud835\\udd18\\u0007g\\u8caf\\u6655\": [-158, \"y\\u20296\\ufeff\\u03a3\\ud85c\\udc72\"]}",
+                "thought_signature": "#\u1680[\u000b.\u6118v\uefb4\ud821\udf4f"
+              }
+            },
+            {
+              "id": "call_B\ue083\udbdf\udd61",
+              "type": "function",
+              "function": {
+                "name": "\u0085\udbca\udcd5\uf5d1\u5fa5y\u01c5",
+                "arguments": "{\"\\u001f\\ud869\\udfbd\": {\"%C\\r\\u00a0\": 6.610025508852901e-12, \"m\\u00df\\uec34\": -5239065443.471369}}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "function"
+        },
+        {
+          "role": "user",
+          "name": "",
+          "tool_calls": []
+        }
+      ],
+      "metadata": {
+        "session_id": "s_c4b012d5f501d15113a2041693e1792a",
+        "user_id": "7LqOCnbYqYCfZxA",
+        "conversation_id": "-O51CA_WhUIu8MoLwM0Y",
+        "message_count": 3
+      },
+      "legacy_id": "c:-O51CA_WhUIu8MoLwM0Y:u:7LqOCnbYqYCfZxA",
+      "legacy_remains": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "legacy plaintext session moved under its HMAC id on first touch (memory and redis)"
+  },
+  {
+    "id": "session.provider-migration.0052",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "user_id": "SwD",
+      "conversation_id": null,
+      "secret": null,
+      "legacy": [],
+      "existing": null
+    },
+    "expected": {
+      "session_id": "u:SwD",
+      "messages": [],
+      "metadata": {
+        "session_id": "u:SwD",
+        "user_id": "SwD",
+        "conversation_id": null,
+        "message_count": 0
+      },
+      "legacy_id": "u:SwD",
+      "legacy_remains": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "legacy plaintext session moved under its HMAC id on first touch (memory and redis)"
+  },
+  {
+    "id": "session.provider-migration.0053",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "user_id": "M",
+      "conversation_id": null,
+      "secret": "18cc7536c7af737550cbca089c2ebfc580b46af22a83ec61d04d915d1fede498",
+      "legacy": [
+        {
+          "role": "tool",
+          "tool_calls": [
+            {
+              "id": "call_v\u82be,!\u2009\u928a",
+              "type": "function",
+              "function": {
+                "name": "\u70fd%\u205f\uffff\u1813\ucbdd\ub9eb{\u1680",
+                "arguments": "{\"\": true}",
+                "thought_signature": "\u0378\u2029}\u01305"
+              }
+            },
+            {
+              "id": "call_\u0130t",
+              "type": "function",
+              "function": {
+                "name": "\uc5d0\r\u7efa",
+                "arguments": "{\"\\u2000\\ub385\\u202f'\": \"{\\uc3ecr\\u6ba1b\"}",
+                "thought_signature": "\u2007\ud822\ude94\u1a2d\u0d34\u00e9\ud881\udc91\u000b\u2002\u001f\u2006\u00ad\u4f6eX"
+              }
+            },
+            {
+              "id": "call_\u0130s3\udbc9\udc71\u000b",
+              "type": "function",
+              "function": {
+                "name": "\udbc9\udf102\udbaf\udccf\u00c5\udb88\udefc\uf2e1L",
+                "arguments": "{\"\\u2029\\f\\u8a6b\\u0b41\\u93c2\": {\"\": null, \"\\u5dbe\\u1f44tu\\u91bc\": true}}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "content": null,
+          "function_call": {
+            "name": "\u29a2\u00c5\u202f\u88e5\u2a88\u2008",
+            "arguments": "{\"\": -1.674564546345336e-08}"
+          }
+        }
+      ],
+      "existing": null
+    },
+    "expected": {
+      "session_id": "s_42a4412d0c670a5deb4e2a39157fe332",
+      "messages": [
+        {
+          "role": "tool",
+          "tool_calls": [
+            {
+              "id": "call_v\u82be,!\u2009\u928a",
+              "type": "function",
+              "function": {
+                "name": "\u70fd%\u205f\uffff\u1813\ucbdd\ub9eb{\u1680",
+                "arguments": "{\"\": true}",
+                "thought_signature": "\u0378\u2029}\u01305"
+              }
+            },
+            {
+              "id": "call_\u0130t",
+              "type": "function",
+              "function": {
+                "name": "\uc5d0\r\u7efa",
+                "arguments": "{\"\\u2000\\ub385\\u202f'\": \"{\\uc3ecr\\u6ba1b\"}",
+                "thought_signature": "\u2007\ud822\ude94\u1a2d\u0d34\u00e9\ud881\udc91\u000b\u2002\u001f\u2006\u00ad\u4f6eX"
+              }
+            },
+            {
+              "id": "call_\u0130s3\udbc9\udc71\u000b",
+              "type": "function",
+              "function": {
+                "name": "\udbc9\udf102\udbaf\udccf\u00c5\udb88\udefc\uf2e1L",
+                "arguments": "{\"\\u2029\\f\\u8a6b\\u0b41\\u93c2\": {\"\": null, \"\\u5dbe\\u1f44tu\\u91bc\": true}}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "function_call": {
+            "name": "\u29a2\u00c5\u202f\u88e5\u2a88\u2008",
+            "arguments": "{\"\": -1.674564546345336e-08}"
+          }
+        }
+      ],
+      "metadata": {
+        "session_id": "s_42a4412d0c670a5deb4e2a39157fe332",
+        "user_id": "M",
+        "conversation_id": null,
+        "message_count": 2
+      },
+      "legacy_id": "u:M",
+      "legacy_remains": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "legacy plaintext session moved under its HMAC id on first touch (memory and redis)"
+  },
+  {
+    "id": "session.provider-migration.0054",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "memory",
+      "user_id": "quu",
+      "conversation_id": "fgvs",
+      "secret": "c543814472e0bb692fa82e9a450f3ce51a5d89f8303fdf2a6390374e2872dee5",
+      "legacy": [
+        {
+          "role": "tool",
+          "content": null
+        },
+        {
+          "role": "tool",
+          "content": null
+        }
+      ],
+      "existing": []
+    },
+    "expected": {
+      "session_id": "s_92d95ce1499490c25a27ab0394b30a02",
+      "messages": [],
+      "metadata": {
+        "session_id": "s_92d95ce1499490c25a27ab0394b30a02",
+        "user_id": "quu",
+        "conversation_id": "fgvs",
+        "message_count": 0
+      },
+      "legacy_id": "c:fgvs:u:quu",
+      "legacy_remains": true
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "legacy plaintext session moved under its HMAC id on first touch (memory and redis)"
+  },
+  {
+    "id": "session.provider-migration.0055",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "user_id": "bUW45@0Pb3k-Jy_-N",
+      "conversation_id": "Yt@s.fPm4o3DlAbejyV",
+      "secret": "bb608651378459ef0c8712aaa4b72ff9285e7e4b39dbdf149accce8140f6c07b",
+      "legacy": [
+        {
+          "role": "system",
+          "content": "\u16d0\ud0ed\ud84a\udd78>Q\u2a54E\ufd43\u00856%\t\u3000\uad72\udb9f\udded\u1e9e\u2712'\u202f\u13a0\uffff\u81e4k%",
+          "name": ".\ub011\u28f8\u72e0\u1c3fa\u000b",
+          "tool_calls": [
+            {
+              "id": "call_o\ud854\ude78U",
+              "type": "function",
+              "function": {
+                "name": "\ube76k",
+                "arguments": "{\"-\\t3\\u03c2\\r\": {\"\\ue000N\\u00c5\\udbfe\\udfa6\\udbf6\\udeb8v\": true, \"\\ue6b5\\ubc8d\\u001f\\u00ad*\\u0085\": true, \"\\udbff\\udfffH\\udbab\\udd66\\u8427^\\udbfa\\udec2\": \"\\udbeb\\udebf\\u8cc6\", \"%\\u202f\\uad45?\\u2028\": 756}}",
+                "thought_signature": "\u000b\u0085\u2fcdP\u2008\u42b6\u3761\u0085\u7786|\uc946\u586a"
+              }
+            },
+            {
+              "id": "call_\u2009}\udbc9\udf0aC5_A\u1e39",
+              "type": "function",
+              "function": {
+                "name": "\ue430\t\u202fJ\ud5fe\u0af9\u205f\n\ud81a\udc9b",
+                "arguments": "{\"\\u2000\": {\"\\u1680\\ud886\\udc16:#\\udbfb\\uddb6K\": \"\\udbd8\\udd07\\u200b\\u0b08@\\ufeffG\\u4336\"}}"
+              }
+            },
+            {
+              "id": "call_",
+              "type": "function",
+              "function": {
+                "name": "",
+                "arguments": "{\"\\u13a0N\\uc4b1\\udb8e\\udde5\\\"l\": \"%\\ud17a\\u5791n;g\\u08c6\\u2008\\uf8e0*\\u0085\\ua73c\"}"
+              }
+            }
+          ]
+        }
+      ],
+      "existing": null
+    },
+    "expected": {
+      "session_id": "s_abd891a97853783957264c59ed2497d7",
+      "messages": [
+        {
+          "role": "system",
+          "content": "\u16d0\ud0ed\ud84a\udd78>Q\u2a54E\ufd43\u00856%\t\u3000\uad72\udb9f\udded\u1e9e\u2712'\u202f\u13a0\uffff\u81e4k%",
+          "name": ".\ub011\u28f8\u72e0\u1c3fa\u000b",
+          "tool_calls": [
+            {
+              "id": "call_o\ud854\ude78U",
+              "type": "function",
+              "function": {
+                "name": "\ube76k",
+                "arguments": "{\"-\\t3\\u03c2\\r\": {\"\\ue000N\\u00c5\\udbfe\\udfa6\\udbf6\\udeb8v\": true, \"\\ue6b5\\ubc8d\\u001f\\u00ad*\\u0085\": true, \"\\udbff\\udfffH\\udbab\\udd66\\u8427^\\udbfa\\udec2\": \"\\udbeb\\udebf\\u8cc6\", \"%\\u202f\\uad45?\\u2028\": 756}}",
+                "thought_signature": "\u000b\u0085\u2fcdP\u2008\u42b6\u3761\u0085\u7786|\uc946\u586a"
+              }
+            },
+            {
+              "id": "call_\u2009}\udbc9\udf0aC5_A\u1e39",
+              "type": "function",
+              "function": {
+                "name": "\ue430\t\u202fJ\ud5fe\u0af9\u205f\n\ud81a\udc9b",
+                "arguments": "{\"\\u2000\": {\"\\u1680\\ud886\\udc16:#\\udbfb\\uddb6K\": \"\\udbd8\\udd07\\u200b\\u0b08@\\ufeffG\\u4336\"}}"
+              }
+            },
+            {
+              "id": "call_",
+              "type": "function",
+              "function": {
+                "name": "",
+                "arguments": "{\"\\u13a0N\\uc4b1\\udb8e\\udde5\\\"l\": \"%\\ud17a\\u5791n;g\\u08c6\\u2008\\uf8e0*\\u0085\\ua73c\"}"
+              }
+            }
+          ]
+        }
+      ],
+      "metadata": {
+        "session_id": "s_abd891a97853783957264c59ed2497d7",
+        "user_id": "bUW45@0Pb3k-Jy_-N",
+        "conversation_id": "Yt@s.fPm4o3DlAbejyV",
+        "message_count": 1
+      },
+      "legacy_id": "c:Yt@s.fPm4o3DlAbejyV:u:bUW45@0Pb3k-Jy_-N",
+      "legacy_remains": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "legacy plaintext session moved under its HMAC id on first touch (memory and redis)"
+  },
+  {
+    "id": "session.provider-migration.0056",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "user_id": "HdCSAq@Zk4T9P",
+      "conversation_id": "iTKy",
+      "secret": "d9f2db1892a7387f3605553c0a6cc738022b705000b3f16897037ae1915cc0cc",
+      "legacy": [
+        {
+          "role": "system",
+          "content": "\ud821\udcae\ufb01J\udb9f\udd7a\u6c97\u2028\u2000\udbff\udfff\u3c28#\n\uea39!|G\ud822\udd70jVI\ufeff\u0085\u0007\"K0\u200a",
+          "function_call": {
+            "name": "\u7576\udbff\udfff^^",
+            "arguments": "{\"i\\r\\u75de%\\ub4c9\\u72f8\": -156}"
+          }
+        }
+      ],
+      "existing": null
+    },
+    "expected": {
+      "session_id": "s_c2a8c9d018de798d7b4374ff8efea510",
+      "messages": [
+        {
+          "role": "system",
+          "content": "\ud821\udcae\ufb01J\udb9f\udd7a\u6c97\u2028\u2000\udbff\udfff\u3c28#\n\uea39!|G\ud822\udd70jVI\ufeff\u0085\u0007\"K0\u200a",
+          "function_call": {
+            "name": "\u7576\udbff\udfff^^",
+            "arguments": "{\"i\\r\\u75de%\\ub4c9\\u72f8\": -156}"
+          }
+        }
+      ],
+      "metadata": {
+        "session_id": "s_c2a8c9d018de798d7b4374ff8efea510",
+        "user_id": "HdCSAq@Zk4T9P",
+        "conversation_id": "iTKy",
+        "message_count": 1
+      },
+      "legacy_id": "c:iTKy:u:HdCSAq@Zk4T9P",
+      "legacy_remains": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "legacy plaintext session moved under its HMAC id on first touch (memory and redis)"
+  },
+  {
+    "id": "session.provider-migration.0057",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "memory",
+      "user_id": "ajSrC8ELBIq",
+      "conversation_id": "BdJIaEsI@bI",
+      "secret": "575cdf22eecc7f5c1f708dcf71537552073f7364f4ee3cf8e33be7276649231f",
+      "legacy": [
+        {
+          "role": "tool",
+          "content": "\ucdf1\u2028\udbe9\udc93\u7066\u000bx;\u0378Y\uab70r,6\u2d91u\u3c22\u2000\u3000\u3f51"
+        }
+      ],
+      "existing": null
+    },
+    "expected": {
+      "session_id": "s_a063ef449dee95c3025c08ccb231d989",
+      "messages": [
+        {
+          "role": "tool",
+          "content": "\ucdf1\u2028\udbe9\udc93\u7066\u000bx;\u0378Y\uab70r,6\u2d91u\u3c22\u2000\u3000\u3f51"
+        }
+      ],
+      "metadata": {
+        "session_id": "s_a063ef449dee95c3025c08ccb231d989",
+        "user_id": "ajSrC8ELBIq",
+        "conversation_id": "BdJIaEsI@bI",
+        "message_count": 1
+      },
+      "legacy_id": "c:BdJIaEsI@bI:u:ajSrC8ELBIq",
+      "legacy_remains": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "legacy plaintext session moved under its HMAC id on first touch (memory and redis)"
+  },
+  {
+    "id": "session.provider-migration.0058",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "user_id": "A5",
+      "conversation_id": "CvUO",
+      "secret": null,
+      "legacy": [
+        {
+          "role": "tool",
+          "name": " /3"
+        },
+        {
+          "role": "system",
+          "content": null,
+          "tool_call_id": "call_\u01e6\ubc2cx\ny\ud801\udc00"
+        }
+      ],
+      "existing": null
+    },
+    "expected": {
+      "session_id": "c:CvUO:u:A5",
+      "messages": [
+        {
+          "role": "tool",
+          "name": " /3"
+        },
+        {
+          "role": "system",
+          "tool_call_id": "call_\u01e6\ubc2cx\ny\ud801\udc00"
+        }
+      ],
+      "metadata": {
+        "session_id": "c:CvUO:u:A5",
+        "user_id": "A5",
+        "conversation_id": "CvUO",
+        "message_count": 2
+      },
+      "legacy_id": "c:CvUO:u:A5",
+      "legacy_remains": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "legacy plaintext session moved under its HMAC id on first touch (memory and redis)"
+  },
+  {
+    "id": "session.provider-migration.0059",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "provider": "redis",
+      "user_id": "hUfcV6F|E7GfPzrhK",
+      "conversation_id": "DTEeqITGGKGEvmkHmq",
+      "secret": null,
+      "legacy": [
+        {
+          "role": "user",
+          "content": null
+        },
+        {
+          "role": "function",
+          "content": "x\udb8e\udd6dZ\u2005\u2007\udb9a\udd16\ud801\udc00\t\ubb22",
+          "function_call": {
+            "name": "\ud852\udc8f\u200b",
+            "arguments": "{\"zP\\ubae9\\u820e\\u025a\": {\"]\": \"\\u3fc4\", \"\\udbbf\\udd2f\": 440}}"
+          }
+        }
+      ],
+      "existing": null
+    },
+    "expected": {
+      "session_id": "c:DTEeqITGGKGEvmkHmq:u:hUfcV6F|E7GfPzrhK",
+      "messages": [
+        {
+          "role": "user"
+        },
+        {
+          "role": "function",
+          "content": "x\udb8e\udd6dZ\u2005\u2007\udb9a\udd16\ud801\udc00\t\ubb22",
+          "function_call": {
+            "name": "\ud852\udc8f\u200b",
+            "arguments": "{\"zP\\ubae9\\u820e\\u025a\": {\"]\": \"\\u3fc4\", \"\\udbbf\\udd2f\": 440}}"
+          }
+        }
+      ],
+      "metadata": {
+        "session_id": "c:DTEeqITGGKGEvmkHmq:u:hUfcV6F|E7GfPzrhK",
+        "user_id": "hUfcV6F|E7GfPzrhK",
+        "conversation_id": "DTEeqITGGKGEvmkHmq",
+        "message_count": 2
+      },
+      "legacy_id": "c:DTEeqITGGKGEvmkHmq:u:hUfcV6F|E7GfPzrhK",
+      "legacy_remains": false
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "legacy plaintext session moved under its HMAC id on first touch (memory and redis)"
+  }
+]

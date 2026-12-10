@@ -1,0 +1,236 @@
+[
+  {
+    "id": "cli.json-spec.0000",
+    "area": "cli",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "argv": [
+        "--json-spec"
+      ]
+    },
+    "expected": {
+      "prog": "continuum",
+      "arguments": [],
+      "options": [],
+      "commands": {
+        "up": {
+          "arguments": [
+            {
+              "name": "profile",
+              "required": false,
+              "choices": [
+                "minimal",
+                "standard",
+                "full"
+              ],
+              "default": "minimal"
+            }
+          ],
+          "options": [],
+          "commands": {}
+        },
+        "down": {
+          "arguments": [],
+          "options": [
+            {
+              "flags": [
+                "-v",
+                "--volumes"
+              ],
+              "takes_value": false,
+              "repeatable": false,
+              "choices": null,
+              "default": false
+            }
+          ],
+          "commands": {}
+        },
+        "status": {
+          "arguments": [],
+          "options": [],
+          "commands": {}
+        },
+        "logs": {
+          "arguments": [
+            {
+              "name": "service",
+              "required": false,
+              "choices": null,
+              "default": null
+            }
+          ],
+          "options": [
+            {
+              "flags": [
+                "-f",
+                "--follow"
+              ],
+              "takes_value": false,
+              "repeatable": false,
+              "choices": null,
+              "default": false
+            }
+          ],
+          "commands": {}
+        },
+        "config-path": {
+          "arguments": [],
+          "options": [],
+          "commands": {}
+        },
+        "mcp": {
+          "arguments": [],
+          "options": [],
+          "commands": {
+            "inspect": {
+              "arguments": [
+                {
+                  "name": "url",
+                  "required": true,
+                  "choices": null,
+                  "default": null
+                }
+              ],
+              "options": [
+                {
+                  "flags": [
+                    "--name"
+                  ],
+                  "takes_value": true,
+                  "repeatable": false,
+                  "choices": null,
+                  "default": null
+                },
+                {
+                  "flags": [
+                    "--write-pins"
+                  ],
+                  "takes_value": true,
+                  "repeatable": false,
+                  "choices": null,
+                  "default": null
+                }
+              ],
+              "commands": {}
+            },
+            "diff": {
+              "arguments": [
+                {
+                  "name": "server",
+                  "required": true,
+                  "choices": null,
+                  "default": null
+                }
+              ],
+              "options": [
+                {
+                  "flags": [
+                    "--pins"
+                  ],
+                  "takes_value": true,
+                  "repeatable": false,
+                  "choices": null,
+                  "default": "tool-pins.json"
+                },
+                {
+                  "flags": [
+                    "--record"
+                  ],
+                  "takes_value": true,
+                  "repeatable": false,
+                  "choices": null,
+                  "default": null
+                }
+              ],
+              "commands": {}
+            },
+            "approve": {
+              "arguments": [
+                {
+                  "name": "server",
+                  "required": true,
+                  "choices": null,
+                  "default": null
+                }
+              ],
+              "options": [
+                {
+                  "flags": [
+                    "--tool"
+                  ],
+                  "takes_value": true,
+                  "repeatable": true,
+                  "choices": null,
+                  "default": []
+                },
+                {
+                  "flags": [
+                    "--all"
+                  ],
+                  "takes_value": false,
+                  "repeatable": false,
+                  "choices": null,
+                  "default": false
+                },
+                {
+                  "flags": [
+                    "--pins"
+                  ],
+                  "takes_value": true,
+                  "repeatable": false,
+                  "choices": null,
+                  "default": "tool-pins.json"
+                },
+                {
+                  "flags": [
+                    "--record"
+                  ],
+                  "takes_value": true,
+                  "repeatable": false,
+                  "choices": null,
+                  "default": null
+                }
+              ],
+              "commands": {}
+            },
+            "rename": {
+              "arguments": [
+                {
+                  "name": "old",
+                  "required": true,
+                  "choices": null,
+                  "default": null
+                },
+                {
+                  "name": "new",
+                  "required": true,
+                  "choices": null,
+                  "default": null
+                }
+              ],
+              "options": [
+                {
+                  "flags": [
+                    "--pins"
+                  ],
+                  "takes_value": true,
+                  "repeatable": false,
+                  "choices": null,
+                  "default": "tool-pins.json"
+                }
+              ],
+              "commands": {}
+            }
+          }
+        }
+      }
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "the parser definition from build_parser(); help text is not compared"
+  }
+]

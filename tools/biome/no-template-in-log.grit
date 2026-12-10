@@ -1,0 +1,21 @@
+// Counterpart of ruff G004: a log message must be a constant format string with the values
+// passed as arguments, so redaction can reach them. Flags a template literal with `${...}`
+// as the first argument of a level call on a logger (a receiver named *log or *logger).
+language js
+
+`$logger.$level($msg, $...)` where {
+  $logger <: r".*[Ll]og(?:ger)?",
+  $level <: or {
+    `trace`,
+    `debug`,
+    `info`,
+    `warn`,
+    `warning`,
+    `error`,
+    `critical`,
+    `exception`,
+    `fatal`
+  },
+  $msg <: JsTemplateExpression(elements=contains JsTemplateElement()),
+  register_diagnostic(span=$msg, message="Do not build a log message with a template literal: pass a constant message and the values as arguments.")
+}

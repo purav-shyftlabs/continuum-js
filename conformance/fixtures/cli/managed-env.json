@@ -1,0 +1,1261 @@
+[
+  {
+    "id": "cli.managed-env.0000",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "profile": "full",
+      "env": "OPENAI_API_KEY=MinioSecret\n  MINIO_ROOT_PASSWORD=true\n VECTOR_STORE_PROVIDER=milvus\n"
+    },
+    "expected": {
+      "env": "OPENAI_API_KEY=MinioSecret\n  MINIO_ROOT_PASSWORD=true\n VECTOR_STORE_PROVIDER=milvus\n\n# >>> continuum managed >>>\n# Managed by `continuum up full` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=milvus\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=true\n# <<< continuum managed <<<\n",
+      "warnings": []
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "apply_managed_env on a .env with this text"
+  },
+  {
+    "id": "cli.managed-env.0001",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "profile": "minimal",
+      "env": "MINIO_ROOT_PASSWORD=milvus\n# \udbc7\udc7cKp\uc29f\n# u\u001f\n VECTOR_STORE_PROVIDER=\n\n\n"
+    },
+    "expected": {
+      "env": "MINIO_ROOT_PASSWORD=milvus\n# \udbc7\udc7cKp\uc29f\n# u\u001f\n VECTOR_STORE_PROVIDER=\n\n# >>> continuum managed >>>\n# Managed by `continuum up minimal` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=qdrant\nLANGFUSE_ENABLED=false\nTEMPORAL_ENABLED=false\n# <<< continuum managed <<<\n",
+      "warnings": [
+        "VECTOR_STORE_PROVIDER is set to '' outside the managed block; the 'minimal' profile expects 'qdrant'. Your value wins \u2014 remove it to let the profile manage it."
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "apply_managed_env on a .env with this text"
+  },
+  {
+    "id": "cli.managed-env.0002",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "profile": "standard",
+      "env": " LANGFUSE_ENABLED=0fd8b684a3b7916c029c28a08bf0ba22\n SESSION_ENABLED=milvus\n# >>> continuum managed >>>\n# Managed by `continuum up full` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=milvus\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=true\n# <<< continuum managed <<<\nVECTOR_STORE_PROVIDER=\n\n MINIO_ROOT_PASSWORD=false"
+    },
+    "expected": {
+      "env": " LANGFUSE_ENABLED=0fd8b684a3b7916c029c28a08bf0ba22\n SESSION_ENABLED=milvusVECTOR_STORE_PROVIDER=\n\n MINIO_ROOT_PASSWORD=false\n\n# >>> continuum managed >>>\n# Managed by `continuum up standard` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=qdrant\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=false\n# <<< continuum managed <<<\n",
+      "warnings": [
+        "LANGFUSE_ENABLED is set to '0fd8b684a3b7916c029c28a08bf0ba22' outside the managed block; the 'standard' profile expects 'true'. Your value wins \u2014 remove it to let the profile manage it."
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "apply_managed_env on a .env with this text"
+  },
+  {
+    "id": "cli.managed-env.0003",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "profile": "full",
+      "env": "\n\n"
+    },
+    "expected": {
+      "env": "# >>> continuum managed >>>\n# Managed by `continuum up full` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=milvus\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=true\n# <<< continuum managed <<<\n",
+      "warnings": []
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "apply_managed_env on a .env with this text"
+  },
+  {
+    "id": "cli.managed-env.0004",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "profile": "full",
+      "env": null
+    },
+    "expected": {
+      "env": "# >>> continuum managed >>>\n# Managed by `continuum up full` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=milvus\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=true\n# <<< continuum managed <<<\n",
+      "warnings": []
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "apply_managed_env on a .env with this text"
+  },
+  {
+    "id": "cli.managed-env.0005",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "profile": "standard",
+      "env": "\n"
+    },
+    "expected": {
+      "env": "# >>> continuum managed >>>\n# Managed by `continuum up standard` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=qdrant\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=false\n# <<< continuum managed <<<\n",
+      "warnings": []
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "apply_managed_env on a .env with this text"
+  },
+  {
+    "id": "cli.managed-env.0006",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "profile": "minimal",
+      "env": "# >>> continuum managed >>>\n# Managed by `continuum up standard` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=qdrant\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=false\n# <<< continuum managed <<<\n\n"
+    },
+    "expected": {
+      "env": "# >>> continuum managed >>>\n# Managed by `continuum up minimal` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=qdrant\nLANGFUSE_ENABLED=false\nTEMPORAL_ENABLED=false\n# <<< continuum managed <<<\n",
+      "warnings": []
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "apply_managed_env on a .env with this text"
+  },
+  {
+    "id": "cli.managed-env.0007",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "profile": "standard",
+      "env": "  MINIO_ROOT_PASSWORD=milvus\n\n"
+    },
+    "expected": {
+      "env": "  MINIO_ROOT_PASSWORD=milvus\n\n# >>> continuum managed >>>\n# Managed by `continuum up standard` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=qdrant\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=false\n# <<< continuum managed <<<\n",
+      "warnings": []
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "apply_managed_env on a .env with this text"
+  },
+  {
+    "id": "cli.managed-env.0008",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "profile": "full",
+      "env": "# >>> continuum managed >>>\n# Managed by `continuum up full` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=milvus\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=true\n# <<< continuum managed <<<"
+    },
+    "expected": {
+      "env": "# >>> continuum managed >>>\n# Managed by `continuum up full` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=milvus\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=true\n# <<< continuum managed <<<\n",
+      "warnings": []
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "apply_managed_env on a .env with this text"
+  },
+  {
+    "id": "cli.managed-env.0009",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "profile": "minimal",
+      "env": "# >>> continuum managed >>>\n# Managed by `continuum up standard` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=qdrant\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=false\n# <<< continuum managed <<<\n  VECTOR_STORE_PROVIDER=milvus\n\nVECTOR_STORE_PROVIDER=milvus\n  OPENAI_API_KEY=miniosecret"
+    },
+    "expected": {
+      "env": "  VECTOR_STORE_PROVIDER=milvus\n\nVECTOR_STORE_PROVIDER=milvus\n  OPENAI_API_KEY=miniosecret\n\n# >>> continuum managed >>>\n# Managed by `continuum up minimal` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=qdrant\nLANGFUSE_ENABLED=false\nTEMPORAL_ENABLED=false\n# <<< continuum managed <<<\n",
+      "warnings": [
+        "VECTOR_STORE_PROVIDER is set to 'milvus' outside the managed block; the 'minimal' profile expects 'qdrant'. Your value wins \u2014 remove it to let the profile manage it."
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "apply_managed_env on a .env with this text"
+  },
+  {
+    "id": "cli.managed-env.0010",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "profile": "minimal",
+      "env": " LANGFUSE_ENABLED=x y\n  MINIO_ROOT_PASSWORD=15a7cd4885d56982466f488da85ad0a8\n\n"
+    },
+    "expected": {
+      "env": " LANGFUSE_ENABLED=x y\n  MINIO_ROOT_PASSWORD=15a7cd4885d56982466f488da85ad0a8\n\n# >>> continuum managed >>>\n# Managed by `continuum up minimal` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=qdrant\nLANGFUSE_ENABLED=false\nTEMPORAL_ENABLED=false\n# <<< continuum managed <<<\n",
+      "warnings": [
+        "LANGFUSE_ENABLED is set to 'x y' outside the managed block; the 'minimal' profile expects 'false'. Your value wins \u2014 remove it to let the profile manage it."
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "apply_managed_env on a .env with this text"
+  },
+  {
+    "id": "cli.managed-env.0011",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "profile": "full",
+      "env": "# >>> continuum managed >>>\n# Managed by `continuum up standard` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=qdrant\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=false\n# <<< continuum managed <<<\n# \u9662\n\n"
+    },
+    "expected": {
+      "env": "# \u9662\n\n# >>> continuum managed >>>\n# Managed by `continuum up full` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=milvus\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=true\n# <<< continuum managed <<<\n",
+      "warnings": []
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "apply_managed_env on a .env with this text"
+  },
+  {
+    "id": "cli.managed-env.0012",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "profile": "minimal",
+      "env": " SESSION_ENABLED=efbb5dcf1576b704ddd7162e491a47c1\n# >>> continuum managed >>>\n# Managed by `continuum up full` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=milvus\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=true\n# <<< continuum managed <<<\n  OPENAI_API_KEY=false\n REDIS_URL=miniosecret"
+    },
+    "expected": {
+      "env": " SESSION_ENABLED=efbb5dcf1576b704ddd7162e491a47c1  OPENAI_API_KEY=false\n REDIS_URL=miniosecret\n\n# >>> continuum managed >>>\n# Managed by `continuum up minimal` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=qdrant\nLANGFUSE_ENABLED=false\nTEMPORAL_ENABLED=false\n# <<< continuum managed <<<\n",
+      "warnings": []
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "apply_managed_env on a .env with this text"
+  },
+  {
+    "id": "cli.managed-env.0013",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "profile": "minimal",
+      "env": " VECTOR_STORE_PROVIDER=milvus\n  LANGFUSE_ENABLED=changeme"
+    },
+    "expected": {
+      "env": " VECTOR_STORE_PROVIDER=milvus\n  LANGFUSE_ENABLED=changeme\n\n# >>> continuum managed >>>\n# Managed by `continuum up minimal` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=qdrant\nLANGFUSE_ENABLED=false\nTEMPORAL_ENABLED=false\n# <<< continuum managed <<<\n",
+      "warnings": [
+        "VECTOR_STORE_PROVIDER is set to 'milvus' outside the managed block; the 'minimal' profile expects 'qdrant'. Your value wins \u2014 remove it to let the profile manage it.",
+        "LANGFUSE_ENABLED is set to 'changeme' outside the managed block; the 'minimal' profile expects 'false'. Your value wins \u2014 remove it to let the profile manage it."
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "apply_managed_env on a .env with this text"
+  },
+  {
+    "id": "cli.managed-env.0014",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "profile": "minimal",
+      "env": "\nTEMPORAL_ENABLED=MinioSecret\n# >>> continuum managed >>>\n# Managed by `continuum up full` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=milvus\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=true\n# <<< continuum managed <<<\n LOG_LEVEL=changeme\n\n\n"
+    },
+    "expected": {
+      "env": "\nTEMPORAL_ENABLED=MinioSecret LOG_LEVEL=changeme\n\n# >>> continuum managed >>>\n# Managed by `continuum up minimal` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=qdrant\nLANGFUSE_ENABLED=false\nTEMPORAL_ENABLED=false\n# <<< continuum managed <<<\n",
+      "warnings": [
+        "TEMPORAL_ENABLED is set to 'MinioSecret LOG_LEVEL=changeme' outside the managed block; the 'minimal' profile expects 'false'. Your value wins \u2014 remove it to let the profile manage it."
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "apply_managed_env on a .env with this text"
+  },
+  {
+    "id": "cli.managed-env.0015",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "profile": "standard",
+      "env": " VECTOR_STORE_PROVIDER=MinioSecret\n  SESSION_ENABLED=7578575c44ab0457f7f2f37418d4f65a\n  REDIS_URL=0c2c76571d9d13cf7ac26ce23d390dea\nMINIO_ROOT_PASSWORD=qdrant\n# >>> continuum managed >>>\n# Managed by `continuum up full` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=milvus\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=true\n# <<< continuum managed <<<\n MINIO_ROOT_PASSWORD=changeme\n LANGFUSE_ENABLED=milvus\n\n"
+    },
+    "expected": {
+      "env": " VECTOR_STORE_PROVIDER=MinioSecret\n  SESSION_ENABLED=7578575c44ab0457f7f2f37418d4f65a\n  REDIS_URL=0c2c76571d9d13cf7ac26ce23d390dea\nMINIO_ROOT_PASSWORD=qdrant MINIO_ROOT_PASSWORD=changeme\n LANGFUSE_ENABLED=milvus\n\n# >>> continuum managed >>>\n# Managed by `continuum up standard` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=qdrant\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=false\n# <<< continuum managed <<<\n",
+      "warnings": [
+        "VECTOR_STORE_PROVIDER is set to 'MinioSecret' outside the managed block; the 'standard' profile expects 'qdrant'. Your value wins \u2014 remove it to let the profile manage it.",
+        "LANGFUSE_ENABLED is set to 'milvus' outside the managed block; the 'standard' profile expects 'true'. Your value wins \u2014 remove it to let the profile manage it."
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "apply_managed_env on a .env with this text"
+  },
+  {
+    "id": "cli.managed-env.0016",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "profile": "minimal",
+      "env": "# >>> continuum managed >>>\n# Managed by `continuum up full` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=milvus\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=true\n# <<< continuum managed <<<\n  TEMPORAL_ENABLED=changeme\n  LOG_LEVEL=miniosecret\n# \u00a0\"\u981f\ud859\udecd\uc1e8\u9217\u2029\n\n"
+    },
+    "expected": {
+      "env": "  TEMPORAL_ENABLED=changeme\n  LOG_LEVEL=miniosecret\n# \u00a0\"\u981f\ud859\udecd\uc1e8\u9217\u2029\n\n# >>> continuum managed >>>\n# Managed by `continuum up minimal` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=qdrant\nLANGFUSE_ENABLED=false\nTEMPORAL_ENABLED=false\n# <<< continuum managed <<<\n",
+      "warnings": [
+        "TEMPORAL_ENABLED is set to 'changeme' outside the managed block; the 'minimal' profile expects 'false'. Your value wins \u2014 remove it to let the profile manage it."
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "apply_managed_env on a .env with this text"
+  },
+  {
+    "id": "cli.managed-env.0017",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "profile": "minimal",
+      "env": "  VECTOR_STORE_PROVIDER=changeme\n# >>> continuum managed >>>\n# Managed by `continuum up full` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=milvus\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=true\n# <<< continuum managed <<<\n  VECTOR_STORE_PROVIDER=x y\n"
+    },
+    "expected": {
+      "env": "  VECTOR_STORE_PROVIDER=changeme  VECTOR_STORE_PROVIDER=x y\n\n# >>> continuum managed >>>\n# Managed by `continuum up minimal` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=qdrant\nLANGFUSE_ENABLED=false\nTEMPORAL_ENABLED=false\n# <<< continuum managed <<<\n",
+      "warnings": [
+        "VECTOR_STORE_PROVIDER is set to 'changeme  VECTOR_STORE_PROVIDER=x y' outside the managed block; the 'minimal' profile expects 'qdrant'. Your value wins \u2014 remove it to let the profile manage it."
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "apply_managed_env on a .env with this text"
+  },
+  {
+    "id": "cli.managed-env.0018",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "profile": "standard",
+      "env": ""
+    },
+    "expected": {
+      "env": "# >>> continuum managed >>>\n# Managed by `continuum up standard` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=qdrant\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=false\n# <<< continuum managed <<<\n",
+      "warnings": []
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "apply_managed_env on a .env with this text"
+  },
+  {
+    "id": "cli.managed-env.0019",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "profile": "standard",
+      "env": " LOG_LEVEL=0b97562ec05d490eefb8561c09270083\n\n"
+    },
+    "expected": {
+      "env": " LOG_LEVEL=0b97562ec05d490eefb8561c09270083\n\n# >>> continuum managed >>>\n# Managed by `continuum up standard` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=qdrant\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=false\n# <<< continuum managed <<<\n",
+      "warnings": []
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "apply_managed_env on a .env with this text"
+  },
+  {
+    "id": "cli.managed-env.0020",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "profile": "minimal",
+      "env": ""
+    },
+    "expected": {
+      "env": "# >>> continuum managed >>>\n# Managed by `continuum up minimal` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=qdrant\nLANGFUSE_ENABLED=false\nTEMPORAL_ENABLED=false\n# <<< continuum managed <<<\n",
+      "warnings": []
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "apply_managed_env on a .env with this text"
+  },
+  {
+    "id": "cli.managed-env.0021",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "profile": "standard",
+      "env": "# >>> continuum managed >>>\n# Managed by `continuum up full` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=milvus\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=true\n# <<< continuum managed <<<\nLOG_LEVEL=true\n TEMPORAL_ENABLED=x y\n LOG_LEVEL=a680dacb39453dc1933a4676c62b1e6e\n"
+    },
+    "expected": {
+      "env": "LOG_LEVEL=true\n TEMPORAL_ENABLED=x y\n LOG_LEVEL=a680dacb39453dc1933a4676c62b1e6e\n\n# >>> continuum managed >>>\n# Managed by `continuum up standard` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=qdrant\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=false\n# <<< continuum managed <<<\n",
+      "warnings": [
+        "TEMPORAL_ENABLED is set to 'x y' outside the managed block; the 'standard' profile expects 'false'. Your value wins \u2014 remove it to let the profile manage it."
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "apply_managed_env on a .env with this text"
+  },
+  {
+    "id": "cli.managed-env.0022",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "profile": "standard",
+      "env": " SESSION_ENABLED=MinioSecret\n# \u2005\u73e1\u4434\\\n# \u0148\u001f\r\u2028\n# \udb83\udc7f\u00c5\ue3c1"
+    },
+    "expected": {
+      "env": " SESSION_ENABLED=MinioSecret\n# \u2005\u73e1\u4434\\\n# \u0148\u001f\n\u2028\n# \udb83\udc7f\u00c5\ue3c1\n\n# >>> continuum managed >>>\n# Managed by `continuum up standard` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=qdrant\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=false\n# <<< continuum managed <<<\n",
+      "warnings": []
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "apply_managed_env on a .env with this text"
+  },
+  {
+    "id": "cli.managed-env.0023",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "profile": "full",
+      "env": "  REDIS_URL=changeme\n# >>> continuum managed >>>\n# Managed by `continuum up minimal` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=qdrant\nLANGFUSE_ENABLED=false\nTEMPORAL_ENABLED=false\n# <<< continuum managed <<<\nTEMPORAL_ENABLED=\n REDIS_URL=true\n# \u001c\n"
+    },
+    "expected": {
+      "env": "  REDIS_URL=changemeTEMPORAL_ENABLED=\n REDIS_URL=true\n# \u001c\n\n# >>> continuum managed >>>\n# Managed by `continuum up full` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=milvus\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=true\n# <<< continuum managed <<<\n",
+      "warnings": []
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "apply_managed_env on a .env with this text"
+  },
+  {
+    "id": "cli.managed-env.0024",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "profile": "minimal",
+      "env": "\nLOG_LEVEL=x y\n# >>> continuum managed >>>\n# Managed by `continuum up full` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=milvus\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=true\n# <<< continuum managed <<<\n OPENAI_API_KEY=x y\n# \ue022\n LANGFUSE_ENABLED=x y\n"
+    },
+    "expected": {
+      "env": "\nLOG_LEVEL=x y OPENAI_API_KEY=x y\n# \ue022\n LANGFUSE_ENABLED=x y\n\n# >>> continuum managed >>>\n# Managed by `continuum up minimal` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=qdrant\nLANGFUSE_ENABLED=false\nTEMPORAL_ENABLED=false\n# <<< continuum managed <<<\n",
+      "warnings": [
+        "LANGFUSE_ENABLED is set to 'x y' outside the managed block; the 'minimal' profile expects 'false'. Your value wins \u2014 remove it to let the profile manage it."
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "apply_managed_env on a .env with this text"
+  },
+  {
+    "id": "cli.managed-env.0025",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "profile": "full",
+      "env": "# \u2008\udb40\udc01\nOPENAI_API_KEY=09c5a3d2106e244946866391c0e37652\n\n# \n  REDIS_URL=milvus\n"
+    },
+    "expected": {
+      "env": "# \u2008\udb40\udc01\nOPENAI_API_KEY=09c5a3d2106e244946866391c0e37652\n\n# \n  REDIS_URL=milvus\n\n# >>> continuum managed >>>\n# Managed by `continuum up full` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=milvus\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=true\n# <<< continuum managed <<<\n",
+      "warnings": []
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "apply_managed_env on a .env with this text"
+  },
+  {
+    "id": "cli.managed-env.0026",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "profile": "full",
+      "env": "# \u001fL\u381e\u2002n\u2007\u5d9c'\nOPENAI_API_KEY=milvus\n# I\u27b7\u03c2\u1178D\u90e5ck\n  OPENAI_API_KEY=false\nVECTOR_STORE_PROVIDER=MinioSecret\n# >>> continuum managed >>>\n# Managed by `continuum up full` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=milvus\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=true\n# <<< continuum managed <<<\n\n"
+    },
+    "expected": {
+      "env": "# \u001fL\u381e\u2002n\u2007\u5d9c'\nOPENAI_API_KEY=milvus\n# I\u27b7\u03c2\u1178D\u90e5ck\n  OPENAI_API_KEY=false\nVECTOR_STORE_PROVIDER=MinioSecret\n\n# >>> continuum managed >>>\n# Managed by `continuum up full` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=milvus\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=true\n# <<< continuum managed <<<\n",
+      "warnings": [
+        "VECTOR_STORE_PROVIDER is set to 'MinioSecret' outside the managed block; the 'full' profile expects 'milvus'. Your value wins \u2014 remove it to let the profile manage it."
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "apply_managed_env on a .env with this text"
+  },
+  {
+    "id": "cli.managed-env.0027",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "profile": "full",
+      "env": " OPENAI_API_KEY=changeme\n VECTOR_STORE_PROVIDER=\n"
+    },
+    "expected": {
+      "env": " OPENAI_API_KEY=changeme\n VECTOR_STORE_PROVIDER=\n\n# >>> continuum managed >>>\n# Managed by `continuum up full` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=milvus\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=true\n# <<< continuum managed <<<\n",
+      "warnings": [
+        "VECTOR_STORE_PROVIDER is set to '' outside the managed block; the 'full' profile expects 'milvus'. Your value wins \u2014 remove it to let the profile manage it."
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "apply_managed_env on a .env with this text"
+  },
+  {
+    "id": "cli.managed-env.0028",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "profile": "standard",
+      "env": "  TEMPORAL_ENABLED=x y\nVECTOR_STORE_PROVIDER=false\n# D\ub5de\u2289\u2bd3\n# \u2002\udb9d\udc42\u01c5\u2009\t\u2008\uaee0\u2009\u41d64"
+    },
+    "expected": {
+      "env": "  TEMPORAL_ENABLED=x y\nVECTOR_STORE_PROVIDER=false\n# D\ub5de\u2289\u2bd3\n# \u2002\udb9d\udc42\u01c5\u2009\t\u2008\uaee0\u2009\u41d64\n\n# >>> continuum managed >>>\n# Managed by `continuum up standard` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=qdrant\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=false\n# <<< continuum managed <<<\n",
+      "warnings": [
+        "VECTOR_STORE_PROVIDER is set to 'false' outside the managed block; the 'standard' profile expects 'qdrant'. Your value wins \u2014 remove it to let the profile manage it.",
+        "TEMPORAL_ENABLED is set to 'x y' outside the managed block; the 'standard' profile expects 'false'. Your value wins \u2014 remove it to let the profile manage it."
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "apply_managed_env on a .env with this text"
+  },
+  {
+    "id": "cli.managed-env.0029",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "profile": "full",
+      "env": "MINIO_ROOT_PASSWORD=x y\nLANGFUSE_ENABLED=MinioSecret\nVECTOR_STORE_PROVIDER=qdrant\n MINIO_ROOT_PASSWORD=qdrant\n\n"
+    },
+    "expected": {
+      "env": "MINIO_ROOT_PASSWORD=x y\nLANGFUSE_ENABLED=MinioSecret\nVECTOR_STORE_PROVIDER=qdrant\n MINIO_ROOT_PASSWORD=qdrant\n\n# >>> continuum managed >>>\n# Managed by `continuum up full` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=milvus\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=true\n# <<< continuum managed <<<\n",
+      "warnings": [
+        "VECTOR_STORE_PROVIDER is set to 'qdrant' outside the managed block; the 'full' profile expects 'milvus'. Your value wins \u2014 remove it to let the profile manage it.",
+        "LANGFUSE_ENABLED is set to 'MinioSecret' outside the managed block; the 'full' profile expects 'true'. Your value wins \u2014 remove it to let the profile manage it."
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "apply_managed_env on a .env with this text"
+  },
+  {
+    "id": "cli.managed-env.0030",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "profile": "minimal",
+      "env": "# \"\u3947\uc21f\u07a4'\u000b\u2002\n# >>> continuum managed >>>\n# Managed by `continuum up minimal` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=qdrant\nLANGFUSE_ENABLED=false\nTEMPORAL_ENABLED=false\n# <<< continuum managed <<<\n# \u01c5\uc288\u03a3\u4576\r \u5f33\u007f\n\n"
+    },
+    "expected": {
+      "env": "# \"\u3947\uc21f\u07a4'\u000b\u2002# \u01c5\uc288\u03a3\u4576\n \u5f33\u007f\n\n# >>> continuum managed >>>\n# Managed by `continuum up minimal` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=qdrant\nLANGFUSE_ENABLED=false\nTEMPORAL_ENABLED=false\n# <<< continuum managed <<<\n",
+      "warnings": []
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "apply_managed_env on a .env with this text"
+  },
+  {
+    "id": "cli.managed-env.0031",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "profile": "standard",
+      "env": " VECTOR_STORE_PROVIDER=qdrant\nMINIO_ROOT_PASSWORD=false\n OPENAI_API_KEY=milvus\n\n  TEMPORAL_ENABLED=milvus\n# >>> continuum managed >>>\n# Managed by `continuum up standard` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=qdrant\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=false\n# <<< continuum managed <<<"
+    },
+    "expected": {
+      "env": " VECTOR_STORE_PROVIDER=qdrant\nMINIO_ROOT_PASSWORD=false\n OPENAI_API_KEY=milvus\n\n  TEMPORAL_ENABLED=milvus\n\n# >>> continuum managed >>>\n# Managed by `continuum up standard` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=qdrant\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=false\n# <<< continuum managed <<<\n",
+      "warnings": [
+        "TEMPORAL_ENABLED is set to 'milvus' outside the managed block; the 'standard' profile expects 'false'. Your value wins \u2014 remove it to let the profile manage it."
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "apply_managed_env on a .env with this text"
+  },
+  {
+    "id": "cli.managed-env.0032",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "profile": "full",
+      "env": ""
+    },
+    "expected": {
+      "env": "# >>> continuum managed >>>\n# Managed by `continuum up full` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=milvus\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=true\n# <<< continuum managed <<<\n",
+      "warnings": []
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "apply_managed_env on a .env with this text"
+  },
+  {
+    "id": "cli.managed-env.0033",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "profile": "standard",
+      "env": "VECTOR_STORE_PROVIDER=qdrant\n# >>> continuum managed >>>\n# Managed by `continuum up full` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=milvus\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=true\n# <<< continuum managed <<<\n  TEMPORAL_ENABLED=changeme\n  REDIS_URL=x y\n\n"
+    },
+    "expected": {
+      "env": "VECTOR_STORE_PROVIDER=qdrant  TEMPORAL_ENABLED=changeme\n  REDIS_URL=x y\n\n# >>> continuum managed >>>\n# Managed by `continuum up standard` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=qdrant\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=false\n# <<< continuum managed <<<\n",
+      "warnings": [
+        "VECTOR_STORE_PROVIDER is set to 'qdrant  TEMPORAL_ENABLED=changeme' outside the managed block; the 'standard' profile expects 'qdrant'. Your value wins \u2014 remove it to let the profile manage it."
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "apply_managed_env on a .env with this text"
+  },
+  {
+    "id": "cli.managed-env.0034",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "profile": "standard",
+      "env": "LANGFUSE_ENABLED=changeme\nMINIO_ROOT_PASSWORD=765a0f881e85ed98484322fbc1521e09\n TEMPORAL_ENABLED=false\n# >>> continuum managed >>>\n# Managed by `continuum up minimal` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=qdrant\nLANGFUSE_ENABLED=false\nTEMPORAL_ENABLED=false\n# <<< continuum managed <<<\n MINIO_ROOT_PASSWORD=92fa20d6681a0ab5ef8ce01adfd04c72"
+    },
+    "expected": {
+      "env": "LANGFUSE_ENABLED=changeme\nMINIO_ROOT_PASSWORD=765a0f881e85ed98484322fbc1521e09\n TEMPORAL_ENABLED=false MINIO_ROOT_PASSWORD=92fa20d6681a0ab5ef8ce01adfd04c72\n\n# >>> continuum managed >>>\n# Managed by `continuum up standard` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=qdrant\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=false\n# <<< continuum managed <<<\n",
+      "warnings": [
+        "LANGFUSE_ENABLED is set to 'changeme' outside the managed block; the 'standard' profile expects 'true'. Your value wins \u2014 remove it to let the profile manage it.",
+        "TEMPORAL_ENABLED is set to 'false MINIO_ROOT_PASSWORD=92fa20d6681a0ab5ef8ce01adfd04c72' outside the managed block; the 'standard' profile expects 'false'. Your value wins \u2014 remove it to let the profile manage it."
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "apply_managed_env on a .env with this text"
+  },
+  {
+    "id": "cli.managed-env.0035",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "profile": "standard",
+      "env": " LOG_LEVEL=false\n VECTOR_STORE_PROVIDER=false\n  MINIO_ROOT_PASSWORD=true\n\n"
+    },
+    "expected": {
+      "env": " LOG_LEVEL=false\n VECTOR_STORE_PROVIDER=false\n  MINIO_ROOT_PASSWORD=true\n\n# >>> continuum managed >>>\n# Managed by `continuum up standard` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=qdrant\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=false\n# <<< continuum managed <<<\n",
+      "warnings": [
+        "VECTOR_STORE_PROVIDER is set to 'false' outside the managed block; the 'standard' profile expects 'qdrant'. Your value wins \u2014 remove it to let the profile manage it."
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "apply_managed_env on a .env with this text"
+  },
+  {
+    "id": "cli.managed-env.0036",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "profile": "standard",
+      "env": null
+    },
+    "expected": {
+      "env": "# >>> continuum managed >>>\n# Managed by `continuum up standard` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=qdrant\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=false\n# <<< continuum managed <<<\n",
+      "warnings": []
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "apply_managed_env on a .env with this text"
+  },
+  {
+    "id": "cli.managed-env.0037",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "profile": "full",
+      "env": " REDIS_URL=changeme\n SESSION_ENABLED=MinioSecret\nSESSION_ENABLED=x y\n\n"
+    },
+    "expected": {
+      "env": " REDIS_URL=changeme\n SESSION_ENABLED=MinioSecret\nSESSION_ENABLED=x y\n\n# >>> continuum managed >>>\n# Managed by `continuum up full` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=milvus\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=true\n# <<< continuum managed <<<\n",
+      "warnings": []
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "apply_managed_env on a .env with this text"
+  },
+  {
+    "id": "cli.managed-env.0038",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "profile": "full",
+      "env": "\n\n"
+    },
+    "expected": {
+      "env": "# >>> continuum managed >>>\n# Managed by `continuum up full` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=milvus\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=true\n# <<< continuum managed <<<\n",
+      "warnings": []
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "apply_managed_env on a .env with this text"
+  },
+  {
+    "id": "cli.managed-env.0039",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "profile": "full",
+      "env": "\n"
+    },
+    "expected": {
+      "env": "# >>> continuum managed >>>\n# Managed by `continuum up full` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=milvus\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=true\n# <<< continuum managed <<<\n",
+      "warnings": []
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "apply_managed_env on a .env with this text"
+  },
+  {
+    "id": "cli.managed-env.0040",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "profile": "minimal",
+      "env": "VECTOR_STORE_PROVIDER=miniosecret\n  LANGFUSE_ENABLED=qdrant\n VECTOR_STORE_PROVIDER=20737a542cfe75205e7f72d4c4ae44eb\nLANGFUSE_ENABLED=MinioSecret\nTEMPORAL_ENABLED=milvus\n# "
+    },
+    "expected": {
+      "env": "VECTOR_STORE_PROVIDER=miniosecret\n  LANGFUSE_ENABLED=qdrant\n VECTOR_STORE_PROVIDER=20737a542cfe75205e7f72d4c4ae44eb\nLANGFUSE_ENABLED=MinioSecret\nTEMPORAL_ENABLED=milvus\n# \n\n# >>> continuum managed >>>\n# Managed by `continuum up minimal` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=qdrant\nLANGFUSE_ENABLED=false\nTEMPORAL_ENABLED=false\n# <<< continuum managed <<<\n",
+      "warnings": [
+        "VECTOR_STORE_PROVIDER is set to 'miniosecret' outside the managed block; the 'minimal' profile expects 'qdrant'. Your value wins \u2014 remove it to let the profile manage it.",
+        "LANGFUSE_ENABLED is set to 'qdrant' outside the managed block; the 'minimal' profile expects 'false'. Your value wins \u2014 remove it to let the profile manage it.",
+        "TEMPORAL_ENABLED is set to 'milvus' outside the managed block; the 'minimal' profile expects 'false'. Your value wins \u2014 remove it to let the profile manage it."
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "apply_managed_env on a .env with this text"
+  },
+  {
+    "id": "cli.managed-env.0041",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "profile": "standard",
+      "env": "LOG_LEVEL=x y\n OPENAI_API_KEY=true\n  OPENAI_API_KEY=false\n"
+    },
+    "expected": {
+      "env": "LOG_LEVEL=x y\n OPENAI_API_KEY=true\n  OPENAI_API_KEY=false\n\n# >>> continuum managed >>>\n# Managed by `continuum up standard` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=qdrant\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=false\n# <<< continuum managed <<<\n",
+      "warnings": []
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "apply_managed_env on a .env with this text"
+  },
+  {
+    "id": "cli.managed-env.0042",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "profile": "full",
+      "env": "# .v\u8009\uc1e4^\u3000\udbff\udfff\udbfd\udffa\n\n# >>> continuum managed >>>\n# Managed by `continuum up minimal` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=qdrant\nLANGFUSE_ENABLED=false\nTEMPORAL_ENABLED=false\n# <<< continuum managed <<<\n  MINIO_ROOT_PASSWORD=miniosecret"
+    },
+    "expected": {
+      "env": "# .v\u8009\uc1e4^\u3000\udbff\udfff\udbfd\udffa\n  MINIO_ROOT_PASSWORD=miniosecret\n\n# >>> continuum managed >>>\n# Managed by `continuum up full` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=milvus\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=true\n# <<< continuum managed <<<\n",
+      "warnings": []
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "apply_managed_env on a .env with this text"
+  },
+  {
+    "id": "cli.managed-env.0043",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "profile": "standard",
+      "env": "# \u00e9\u2000\f\\\n REDIS_URL=c524cb5b39bb94a19c04d4d0d60f47a4\n REDIS_URL=true\n  MINIO_ROOT_PASSWORD=changeme\nSESSION_ENABLED=qdrant"
+    },
+    "expected": {
+      "env": "# \u00e9\u2000\f\\\n REDIS_URL=c524cb5b39bb94a19c04d4d0d60f47a4\n REDIS_URL=true\n  MINIO_ROOT_PASSWORD=changeme\nSESSION_ENABLED=qdrant\n\n# >>> continuum managed >>>\n# Managed by `continuum up standard` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=qdrant\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=false\n# <<< continuum managed <<<\n",
+      "warnings": []
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "apply_managed_env on a .env with this text"
+  },
+  {
+    "id": "cli.managed-env.0044",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "profile": "standard",
+      "env": "LOG_LEVEL=milvus\n\n  VECTOR_STORE_PROVIDER=false\n SESSION_ENABLED=miniosecret\n# >>> continuum managed >>>\n# Managed by `continuum up standard` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=qdrant\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=false\n# <<< continuum managed <<<\n  OPENAI_API_KEY=291aff77bc2b4e67ed5f4bcf80307091"
+    },
+    "expected": {
+      "env": "LOG_LEVEL=milvus\n\n  VECTOR_STORE_PROVIDER=false\n SESSION_ENABLED=miniosecret  OPENAI_API_KEY=291aff77bc2b4e67ed5f4bcf80307091\n\n# >>> continuum managed >>>\n# Managed by `continuum up standard` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=qdrant\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=false\n# <<< continuum managed <<<\n",
+      "warnings": [
+        "VECTOR_STORE_PROVIDER is set to 'false' outside the managed block; the 'standard' profile expects 'qdrant'. Your value wins \u2014 remove it to let the profile manage it."
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "apply_managed_env on a .env with this text"
+  },
+  {
+    "id": "cli.managed-env.0045",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "profile": "full",
+      "env": null
+    },
+    "expected": {
+      "env": "# >>> continuum managed >>>\n# Managed by `continuum up full` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=milvus\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=true\n# <<< continuum managed <<<\n",
+      "warnings": []
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "apply_managed_env on a .env with this text"
+  },
+  {
+    "id": "cli.managed-env.0046",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "profile": "full",
+      "env": "  TEMPORAL_ENABLED=false\nLANGFUSE_ENABLED=miniosecret\n TEMPORAL_ENABLED=changeme\n REDIS_URL=x y\n# >>> continuum managed >>>\n# Managed by `continuum up minimal` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=qdrant\nLANGFUSE_ENABLED=false\nTEMPORAL_ENABLED=false\n# <<< continuum managed <<<\n# b\ud84b\udc6b38\uf468\ud849\udfc9\n# \u03c2\ud856\udda2R\n"
+    },
+    "expected": {
+      "env": "  TEMPORAL_ENABLED=false\nLANGFUSE_ENABLED=miniosecret\n TEMPORAL_ENABLED=changeme\n REDIS_URL=x y# b\ud84b\udc6b38\uf468\ud849\udfc9\n# \u03c2\ud856\udda2R\n\n# >>> continuum managed >>>\n# Managed by `continuum up full` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=milvus\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=true\n# <<< continuum managed <<<\n",
+      "warnings": [
+        "LANGFUSE_ENABLED is set to 'miniosecret' outside the managed block; the 'full' profile expects 'true'. Your value wins \u2014 remove it to let the profile manage it.",
+        "TEMPORAL_ENABLED is set to 'false' outside the managed block; the 'full' profile expects 'true'. Your value wins \u2014 remove it to let the profile manage it."
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "apply_managed_env on a .env with this text"
+  },
+  {
+    "id": "cli.managed-env.0047",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "profile": "full",
+      "env": "# E\ud835\udd18^\u000b\ufce8D\u2008\u2004A\n  REDIS_URL=false\nREDIS_URL=f676246287b0d3e64b0ed944e8de5a39\n SESSION_ENABLED=true\nLOG_LEVEL=true"
+    },
+    "expected": {
+      "env": "# E\ud835\udd18^\u000b\ufce8D\u2008\u2004A\n  REDIS_URL=false\nREDIS_URL=f676246287b0d3e64b0ed944e8de5a39\n SESSION_ENABLED=true\nLOG_LEVEL=true\n\n# >>> continuum managed >>>\n# Managed by `continuum up full` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=milvus\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=true\n# <<< continuum managed <<<\n",
+      "warnings": []
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "apply_managed_env on a .env with this text"
+  },
+  {
+    "id": "cli.managed-env.0048",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "profile": "minimal",
+      "env": "# >>> continuum managed >>>\n# Managed by `continuum up minimal` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=qdrant\nLANGFUSE_ENABLED=false\nTEMPORAL_ENABLED=false\n# <<< continuum managed <<<\n\nMINIO_ROOT_PASSWORD=true\n\n"
+    },
+    "expected": {
+      "env": "\nMINIO_ROOT_PASSWORD=true\n\n# >>> continuum managed >>>\n# Managed by `continuum up minimal` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=qdrant\nLANGFUSE_ENABLED=false\nTEMPORAL_ENABLED=false\n# <<< continuum managed <<<\n",
+      "warnings": []
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "apply_managed_env on a .env with this text"
+  },
+  {
+    "id": "cli.managed-env.0049",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "profile": "minimal",
+      "env": "# \u2029#%\u2028\u200b,\u205f6\n REDIS_URL=119a530efda68eb269278b9b0c802e8b\nLANGFUSE_ENABLED=\n# >>> continuum managed >>>\n# Managed by `continuum up minimal` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=qdrant\nLANGFUSE_ENABLED=false\nTEMPORAL_ENABLED=false\n# <<< continuum managed <<<\n SESSION_ENABLED=x y\n# \u2590\u4e2d%q\ud87a\udd06\uf921"
+    },
+    "expected": {
+      "env": "# \u2029#%\u2028\u200b,\u205f6\n REDIS_URL=119a530efda68eb269278b9b0c802e8b\nLANGFUSE_ENABLED= SESSION_ENABLED=x y\n# \u2590\u4e2d%q\ud87a\udd06\uf921\n\n# >>> continuum managed >>>\n# Managed by `continuum up minimal` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=qdrant\nLANGFUSE_ENABLED=false\nTEMPORAL_ENABLED=false\n# <<< continuum managed <<<\n",
+      "warnings": [
+        "LANGFUSE_ENABLED is set to 'SESSION_ENABLED=x y' outside the managed block; the 'minimal' profile expects 'false'. Your value wins \u2014 remove it to let the profile manage it."
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "apply_managed_env on a .env with this text"
+  },
+  {
+    "id": "cli.managed-env.0050",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "profile": "standard",
+      "env": "# >>> continuum managed >>>\n# Managed by `continuum up minimal` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=qdrant\nLANGFUSE_ENABLED=false\nTEMPORAL_ENABLED=false\n# <<< continuum managed <<<\nLOG_LEVEL=miniosecret\n"
+    },
+    "expected": {
+      "env": "LOG_LEVEL=miniosecret\n\n# >>> continuum managed >>>\n# Managed by `continuum up standard` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=qdrant\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=false\n# <<< continuum managed <<<\n",
+      "warnings": []
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "apply_managed_env on a .env with this text"
+  },
+  {
+    "id": "cli.managed-env.0051",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "profile": "full",
+      "env": "MINIO_ROOT_PASSWORD=\n# >>> continuum managed >>>\n# Managed by `continuum up standard` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=qdrant\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=false\n# <<< continuum managed <<<\n\n"
+    },
+    "expected": {
+      "env": "MINIO_ROOT_PASSWORD=\n\n# >>> continuum managed >>>\n# Managed by `continuum up full` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=milvus\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=true\n# <<< continuum managed <<<\n",
+      "warnings": []
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "apply_managed_env on a .env with this text"
+  },
+  {
+    "id": "cli.managed-env.0052",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "profile": "standard",
+      "env": null
+    },
+    "expected": {
+      "env": "# >>> continuum managed >>>\n# Managed by `continuum up standard` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=qdrant\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=false\n# <<< continuum managed <<<\n",
+      "warnings": []
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "apply_managed_env on a .env with this text"
+  },
+  {
+    "id": "cli.managed-env.0053",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "profile": "minimal",
+      "env": null
+    },
+    "expected": {
+      "env": "# >>> continuum managed >>>\n# Managed by `continuum up minimal` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=qdrant\nLANGFUSE_ENABLED=false\nTEMPORAL_ENABLED=false\n# <<< continuum managed <<<\n",
+      "warnings": []
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "apply_managed_env on a .env with this text"
+  },
+  {
+    "id": "cli.managed-env.0054",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "profile": "standard",
+      "env": " TEMPORAL_ENABLED=\n# >>> continuum managed >>>\n# Managed by `continuum up minimal` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=qdrant\nLANGFUSE_ENABLED=false\nTEMPORAL_ENABLED=false\n# <<< continuum managed <<<\n  OPENAI_API_KEY=milvus\n  OPENAI_API_KEY=milvus\n"
+    },
+    "expected": {
+      "env": " TEMPORAL_ENABLED=  OPENAI_API_KEY=milvus\n  OPENAI_API_KEY=milvus\n\n# >>> continuum managed >>>\n# Managed by `continuum up standard` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=qdrant\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=false\n# <<< continuum managed <<<\n",
+      "warnings": [
+        "TEMPORAL_ENABLED is set to 'OPENAI_API_KEY=milvus' outside the managed block; the 'standard' profile expects 'false'. Your value wins \u2014 remove it to let the profile manage it."
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "apply_managed_env on a .env with this text"
+  },
+  {
+    "id": "cli.managed-env.0055",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "profile": "minimal",
+      "env": ""
+    },
+    "expected": {
+      "env": "# >>> continuum managed >>>\n# Managed by `continuum up minimal` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=qdrant\nLANGFUSE_ENABLED=false\nTEMPORAL_ENABLED=false\n# <<< continuum managed <<<\n",
+      "warnings": []
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "apply_managed_env on a .env with this text"
+  },
+  {
+    "id": "cli.managed-env.0056",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "profile": "standard",
+      "env": "  REDIS_URL=MinioSecret\nTEMPORAL_ENABLED=miniosecret\n VECTOR_STORE_PROVIDER=x y"
+    },
+    "expected": {
+      "env": "  REDIS_URL=MinioSecret\nTEMPORAL_ENABLED=miniosecret\n VECTOR_STORE_PROVIDER=x y\n\n# >>> continuum managed >>>\n# Managed by `continuum up standard` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=qdrant\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=false\n# <<< continuum managed <<<\n",
+      "warnings": [
+        "VECTOR_STORE_PROVIDER is set to 'x y' outside the managed block; the 'standard' profile expects 'qdrant'. Your value wins \u2014 remove it to let the profile manage it.",
+        "TEMPORAL_ENABLED is set to 'miniosecret' outside the managed block; the 'standard' profile expects 'false'. Your value wins \u2014 remove it to let the profile manage it."
+      ]
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "apply_managed_env on a .env with this text"
+  },
+  {
+    "id": "cli.managed-env.0057",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "profile": "full",
+      "env": "SESSION_ENABLED=milvus\n REDIS_URL=qdrant\n# >>> continuum managed >>>\n# Managed by `continuum up minimal` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=qdrant\nLANGFUSE_ENABLED=false\nTEMPORAL_ENABLED=false\n# <<< continuum managed <<<\n LANGFUSE_ENABLED=true\n\n\n"
+    },
+    "expected": {
+      "env": "SESSION_ENABLED=milvus\n REDIS_URL=qdrant LANGFUSE_ENABLED=true\n\n# >>> continuum managed >>>\n# Managed by `continuum up full` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=milvus\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=true\n# <<< continuum managed <<<\n",
+      "warnings": []
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "apply_managed_env on a .env with this text"
+  },
+  {
+    "id": "cli.managed-env.0058",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "profile": "full",
+      "env": "  OPENAI_API_KEY=\n REDIS_URL=milvus\nREDIS_URL=changeme\n# >>> continuum managed >>>\n# Managed by `continuum up standard` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=qdrant\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=false\n# <<< continuum managed <<<"
+    },
+    "expected": {
+      "env": "  OPENAI_API_KEY=\n REDIS_URL=milvus\nREDIS_URL=changeme\n\n# >>> continuum managed >>>\n# Managed by `continuum up full` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=milvus\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=true\n# <<< continuum managed <<<\n",
+      "warnings": []
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "apply_managed_env on a .env with this text"
+  },
+  {
+    "id": "cli.managed-env.0059",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json-ordered",
+    "input": {
+      "profile": "full",
+      "env": "# >>> continuum managed >>>\n# Managed by `continuum up full` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=milvus\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=true\n# <<< continuum managed <<<\n\n"
+    },
+    "expected": {
+      "env": "# >>> continuum managed >>>\n# Managed by `continuum up full` \u2014 edits inside this block are overwritten.\nVECTOR_STORE_PROVIDER=milvus\nLANGFUSE_ENABLED=true\nTEMPORAL_ENABLED=true\n# <<< continuum managed <<<\n",
+      "warnings": []
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "apply_managed_env on a .env with this text"
+  }
+]

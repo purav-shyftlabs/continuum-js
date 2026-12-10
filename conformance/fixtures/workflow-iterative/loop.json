@@ -1,0 +1,6393 @@
+[
+  {
+    "id": "workflow-iterative.loop.0000",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "c_3",
+      "model": "m2",
+      "temperature": null,
+      "termination": {
+        "type": "system_one_classifier",
+        "max_iterations": 2,
+        "tool_name": null,
+        "pattern": "^x",
+        "contains": null,
+        "decision_prompt": null,
+        "decision_max_tokens": 32,
+        "decision_temperature": 0.1,
+        "system_one_threshold": 0.5
+      },
+      "replies": [
+        "done 42",
+        "stop STOP",
+        "\ud886\udeda",
+        {
+          "error": "",
+          "content": null
+        },
+        "\u23cezSK,\u2004\uf5f9\u2028\udb9a\ude66p"
+      ],
+      "llm_replies": [
+        "**Complete**",
+        "COMPLETE",
+        null,
+        "**Complete**",
+        ""
+      ],
+      "pass_llm": true,
+      "s1": true,
+      "p": 0.6,
+      "disabled": false,
+      "input": "Ol\udba5\udd52\u000b=\u3f97\u2088",
+      "session_id": null,
+      "trace": true,
+      "memory": false
+    },
+    "expected": {
+      "value": {
+        "content": "done 42",
+        "agent_name": "loop",
+        "status": "success",
+        "run_id": "run-1",
+        "turn_count": 1,
+        "agents_used": [],
+        "usage": [
+          3,
+          2,
+          5
+        ]
+      },
+      "calls": [
+        {
+          "agent": "c_3",
+          "input": "Ol\udba5\udd52\u000b=\u3f97\u2088",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [],
+      "turns": [],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "loop",
+        "user_query": "Ol\udba5\udd52\u000b=\u3f97\u2088",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "loop",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "loop"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "c_3"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "c_3",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "c_3"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "done 42",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "Ol\udba5\udd52\u000b=\u3f97\u2088"
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "states": [
+        {
+          "task": "Ol\udba5\udd52\u000b=\u3f97\u2088",
+          "latest_output": "done 42"
+        }
+      ],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.loop.0001",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "a",
+      "model": "m2",
+      "temperature": null,
+      "termination": {
+        "type": "llm_decision",
+        "max_iterations": 2,
+        "tool_name": "finish",
+        "pattern": "o{,2}k",
+        "contains": null,
+        "decision_prompt": null,
+        "decision_max_tokens": null,
+        "decision_temperature": 0.5,
+        "system_one_threshold": 1.0
+      },
+      "replies": [
+        {
+          "error": "",
+          "content": null
+        },
+        "done 42",
+        "a-b\n",
+        "",
+        "ok\n"
+      ],
+      "llm_replies": [
+        "COMPLETE",
+        "**Complete**",
+        "",
+        "INCOMPLETE",
+        "INCOMPLETE"
+      ],
+      "pass_llm": true,
+      "s1": false,
+      "p": 0.95,
+      "disabled": false,
+      "input": "\"\u4e2d\r\u3784ARP\u2004\u2000\u2602/\uc8ef\u7d1dx\u03c2",
+      "session_id": "",
+      "trace": true,
+      "memory": false
+    },
+    "expected": {
+      "error": {
+        "error": "LoopWorkflowError",
+        "message": "[ORCHESTRATOR_ERROR] Iteration 1 failed: iteration failed | Context: run_id=run-1, workflow_type=loop, iteration=1 | Caused by: RuntimeError: iteration failed"
+      },
+      "calls": [
+        {
+          "agent": "a",
+          "input": "\"\u4e2d\r\u3784ARP\u2004\u2000\u2602/\uc8ef\u7d1dx\u03c2",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [],
+      "turns": [],
+      "persisted": 0,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "loop",
+        "user_query": "\"\u4e2d\r\u3784ARP\u2004\u2000\u2602/\uc8ef\u7d1dx\u03c2",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "loop",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "loop"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "a"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.loop.0002",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "writer",
+      "model": "m2",
+      "temperature": 0.7,
+      "termination": {
+        "type": "output_match",
+        "max_iterations": 4,
+        "tool_name": null,
+        "pattern": "\\bok\\b",
+        "contains": null,
+        "decision_prompt": null,
+        "decision_max_tokens": 32,
+        "decision_temperature": 0.5,
+        "system_one_threshold": 0.5
+      },
+      "replies": [
+        "{\"status\": \"done\"}",
+        {
+          "raise": ""
+        },
+        "a\nb",
+        "[DONE] x}",
+        "[DONE] x}"
+      ],
+      "llm_replies": [
+        {
+          "raise": "x"
+        },
+        null,
+        "COMPLETE",
+        {
+          "raise": "x"
+        },
+        "**Complete**"
+      ],
+      "pass_llm": true,
+      "s1": false,
+      "p": 0.2,
+      "disabled": false,
+      "input": "r\u202f\udb91\uddc5c\ud853\uddf4\u55f1LY\ue77f\u59d9\ud82c\ude29\fG",
+      "session_id": "",
+      "trace": true,
+      "memory": false
+    },
+    "expected": {
+      "error": {
+        "error": "LoopWorkflowError",
+        "message": "[ORCHESTRATOR_ERROR] Iteration 2 failed:  | Context: run_id=run-1, workflow_type=loop, iteration=2 | Caused by: RuntimeError: "
+      },
+      "calls": [
+        {
+          "agent": "writer",
+          "input": "r\u202f\udb91\uddc5c\ud853\uddf4\u55f1LY\ue77f\u59d9\ud82c\ude29\fG",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "writer",
+          "input": "Original task: r\u202f\udb91\uddc5c\ud853\uddf4\u55f1LY\ue77f\u59d9\ud82c\ude29\fG\n\nPrevious output (iteration 1):\n{\"status\": \"done\"}\n\nPlease continue improving or refining the output. If the task is complete, indicate completion.",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [],
+      "turns": [],
+      "persisted": 0,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "loop",
+        "user_query": "r\u202f\udb91\uddc5c\ud853\uddf4\u55f1LY\ue77f\u59d9\ud82c\ude29\fG",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "loop",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "loop"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "writer"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "writer",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "writer"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "{\"status\": \"done\"}",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "r\u202f\udb91\uddc5c\ud853\uddf4\u55f1LY\ue77f\u59d9\ud82c\ude29\fG"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "workflow_step",
+            "agent_name": "loop",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "loop"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 1,
+              "label": "writer"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.loop.0003",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "b-2",
+      "model": "worker-model",
+      "temperature": null,
+      "termination": {
+        "type": "custom",
+        "max_iterations": 1,
+        "tool_name": "finish",
+        "pattern": "o{,2}k",
+        "contains": "ok",
+        "decision_prompt": null,
+        "decision_max_tokens": null,
+        "decision_temperature": 0.5,
+        "system_one_threshold": 1.0
+      },
+      "replies": [
+        "done 42",
+        "[DONE] x}",
+        "[DONE] x}",
+        "a-b\n",
+        "\ufb01\u1680\u7748\udb40\udc01\u1680\n\udbfc\udcf6\u8370\ua528x"
+      ],
+      "llm_replies": [
+        "**Complete**",
+        {
+          "raise": "x"
+        },
+        "COMPLETE",
+        "**Complete**",
+        ""
+      ],
+      "pass_llm": true,
+      "s1": false,
+      "p": 0.6,
+      "disabled": false,
+      "input": "",
+      "session_id": "sess-1",
+      "trace": true,
+      "memory": false
+    },
+    "expected": {
+      "value": {
+        "content": "done 42",
+        "agent_name": "loop",
+        "status": "success",
+        "run_id": "run-1",
+        "turn_count": 1,
+        "agents_used": [],
+        "usage": [
+          3,
+          2,
+          5
+        ]
+      },
+      "calls": [
+        {
+          "agent": "b-2",
+          "input": "",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [],
+      "turns": [
+        [
+          "sess-1",
+          "",
+          "done 42",
+          null
+        ]
+      ],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "loop",
+        "user_query": "",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "loop",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "loop"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "b-2"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "b-2",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "b-2"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "done 42",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": ""
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.loop.0004",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "b-2",
+      "model": "m2",
+      "temperature": 0.2,
+      "termination": {
+        "type": "llm_decision",
+        "max_iterations": 4,
+        "tool_name": "finish",
+        "pattern": "[\\w]+\u00e9$",
+        "contains": null,
+        "decision_prompt": " \udbad\ude36\u200b\u09bc\u2008\ud83d\ude00\u7932\u1e9e",
+        "decision_max_tokens": 32,
+        "decision_temperature": 0.5,
+        "system_one_threshold": 1.0
+      },
+      "replies": [
+        "\u00e9 \u00e9",
+        "[DONE] x}",
+        null,
+        "DONE",
+        "\u00e9 \u00e9"
+      ],
+      "llm_replies": [
+        "CONTINUE",
+        "**Complete**",
+        "**Complete**",
+        "**Complete**",
+        "**Complete**"
+      ],
+      "pass_llm": true,
+      "s1": false,
+      "p": null,
+      "disabled": false,
+      "input": "\ueee3*",
+      "session_id": "",
+      "trace": true,
+      "memory": true
+    },
+    "expected": {
+      "value": {
+        "content": "[DONE] x}",
+        "agent_name": "loop",
+        "status": "success",
+        "run_id": "run-1",
+        "turn_count": 2,
+        "agents_used": [],
+        "usage": [
+          6,
+          4,
+          10
+        ]
+      },
+      "calls": [
+        {
+          "agent": "b-2",
+          "input": "\ueee3*",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "b-2",
+          "input": "Original task: \ueee3*\n\nPrevious output (iteration 1):\n\u00e9 \u00e9\n\nPlease continue improving or refining the output. If the task is complete, indicate completion.",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " \udbad\ude36\u200b\u09bc\u2008\ud83d\ude00\u7932\u1e9e\n\nOriginal task:\n\ueee3*\n\nRecent iterations:\nIteration 1: \u00e9 \u00e9...\n\nCurrent output:\n\u00e9 \u00e9\n\nIs the task complete? Respond with exactly 'COMPLETE' or 'CONTINUE':"
+            }
+          ],
+          "model": "m2",
+          "temperature": 0.5,
+          "max_tokens": 32,
+          "auto_session": true
+        },
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": " \udbad\ude36\u200b\u09bc\u2008\ud83d\ude00\u7932\u1e9e\n\nOriginal task:\n\ueee3*\n\nRecent iterations:\nIteration 1: \u00e9 \u00e9...\nIteration 2: [DONE] x}...\n\nCurrent output:\n[DONE] x}\n\nIs the task complete? Respond with exactly 'COMPLETE' or 'CONTINUE':"
+            }
+          ],
+          "model": "m2",
+          "temperature": 0.5,
+          "max_tokens": 32,
+          "auto_session": true
+        }
+      ],
+      "turns": [],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "loop",
+        "user_query": "\ueee3*",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "loop",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "loop"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "b-2"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "b-2",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "b-2"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "\u00e9 \u00e9",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\ueee3*"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "workflow_step",
+            "agent_name": "loop",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "loop"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 1,
+              "label": "b-2"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "llm_call",
+            "agent_name": "b-2",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "b-2"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "[DONE] x}",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "Original task: \ueee3*\n\nPrevious output (iteration 1):\n\u00e9 \u00e9\n\nPlease continue improving or refining the output. If the task is complete, indicate completion."
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.loop.0005",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "b-2",
+      "model": "m2",
+      "temperature": 0.2,
+      "termination": {
+        "type": "output_match",
+        "max_iterations": 3,
+        "tool_name": "finish",
+        "pattern": "\\d+$",
+        "contains": null,
+        "decision_prompt": null,
+        "decision_max_tokens": 32,
+        "decision_temperature": 0.5,
+        "system_one_threshold": 0.9
+      },
+      "replies": [
+        {
+          "raise": ""
+        },
+        "stop STOP",
+        {
+          "error": "breaker open",
+          "content": "prose"
+        },
+        {
+          "error": "",
+          "content": null
+        },
+        "DONE"
+      ],
+      "llm_replies": [
+        null,
+        "INCOMPLETE",
+        null,
+        null,
+        "CONTINUE"
+      ],
+      "pass_llm": true,
+      "s1": false,
+      "p": null,
+      "disabled": false,
+      "input": "",
+      "session_id": "",
+      "trace": true,
+      "memory": false
+    },
+    "expected": {
+      "error": {
+        "error": "LoopWorkflowError",
+        "message": "[ORCHESTRATOR_ERROR] Iteration 1 failed:  | Context: run_id=run-1, workflow_type=loop, iteration=1 | Caused by: RuntimeError: "
+      },
+      "calls": [
+        {
+          "agent": "b-2",
+          "input": "",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [],
+      "turns": [],
+      "persisted": 0,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "loop",
+        "user_query": "",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "loop",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "loop"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "b-2"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.loop.0006",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "reviewer",
+      "model": "m2",
+      "temperature": 0.2,
+      "termination": {
+        "type": "system_one_classifier",
+        "max_iterations": 4,
+        "tool_name": null,
+        "pattern": "\\Aok\\Z",
+        "contains": null,
+        "decision_prompt": "YI\u1318\u2008",
+        "decision_max_tokens": 32,
+        "decision_temperature": 0.1,
+        "system_one_threshold": 0.9
+      },
+      "replies": [
+        "done 42",
+        "oo ok",
+        "DONE",
+        "oo ok",
+        "{\"status\": \"done\"}"
+      ],
+      "llm_replies": [
+        "COMPLETE",
+        "CONTINUE",
+        "COMPLETE",
+        "**Complete**",
+        ""
+      ],
+      "pass_llm": true,
+      "s1": true,
+      "p": 0.6,
+      "disabled": false,
+      "input": "d\u2028",
+      "session_id": null,
+      "trace": true,
+      "memory": false
+    },
+    "expected": {
+      "value": {
+        "content": "oo ok",
+        "agent_name": "loop",
+        "status": "success",
+        "run_id": "run-1",
+        "turn_count": 4,
+        "agents_used": [],
+        "usage": [
+          12,
+          8,
+          20
+        ]
+      },
+      "calls": [
+        {
+          "agent": "reviewer",
+          "input": "d\u2028",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "reviewer",
+          "input": "Original task: d\u2028\n\nPrevious output (iteration 1):\ndone 42\n\nPlease continue improving or refining the output. If the task is complete, indicate completion.",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "reviewer",
+          "input": "Original task: d\u2028\n\nPrevious output (iteration 2):\noo ok\n\nPlease continue improving or refining the output. If the task is complete, indicate completion.",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "reviewer",
+          "input": "Original task: d\u2028\n\nPrevious output (iteration 3):\nDONE\n\nPlease continue improving or refining the output. If the task is complete, indicate completion.",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [],
+      "turns": [],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "loop",
+        "user_query": "d\u2028",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "loop",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "loop"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "reviewer"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "reviewer",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "reviewer"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "done 42",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "d\u2028"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "workflow_step",
+            "agent_name": "loop",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "loop"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 1,
+              "label": "reviewer"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "llm_call",
+            "agent_name": "reviewer",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "reviewer"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "oo ok",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "Original task: d\u2028\n\nPrevious output (iteration 1):\ndone 42\n\nPlease continue improving or refining the output. If the task is complete, indicate completion."
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s5",
+            "kind": "workflow_step",
+            "agent_name": "loop",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "loop"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 2,
+              "label": "reviewer"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s6",
+            "kind": "llm_call",
+            "agent_name": "reviewer",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "reviewer"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "DONE",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "Original task: d\u2028\n\nPrevious output (iteration 2):\noo ok\n\nPlease continue improving or refining the output. If the task is complete, indicate completion."
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s7",
+            "kind": "workflow_step",
+            "agent_name": "loop",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "loop"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 3,
+              "label": "reviewer"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s8",
+            "kind": "llm_call",
+            "agent_name": "reviewer",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "reviewer"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "oo ok",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "Original task: d\u2028\n\nPrevious output (iteration 3):\nDONE\n\nPlease continue improving or refining the output. If the task is complete, indicate completion."
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "states": [
+        {
+          "task": "d\u2028",
+          "latest_output": "done 42"
+        },
+        {
+          "task": "d\u2028",
+          "latest_output": "oo ok"
+        },
+        {
+          "task": "d\u2028",
+          "latest_output": "DONE"
+        },
+        {
+          "task": "d\u2028",
+          "latest_output": "oo ok"
+        }
+      ],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.loop.0007",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "c_3",
+      "model": "m2",
+      "temperature": 0.7,
+      "termination": {
+        "type": "llm_decision",
+        "max_iterations": 4,
+        "tool_name": "finish",
+        "pattern": "\\bok\\b",
+        "contains": null,
+        "decision_prompt": "Grade it.",
+        "decision_max_tokens": null,
+        "decision_temperature": 0.5,
+        "system_one_threshold": 1.0
+      },
+      "replies": [
+        "a\nb",
+        "a\nb",
+        "[DONE] x}",
+        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "a-b\n"
+      ],
+      "llm_replies": [
+        "COMPLETE",
+        "**Complete**",
+        "**Complete**",
+        "CONTINUE",
+        "INCOMPLETE"
+      ],
+      "pass_llm": false,
+      "s1": false,
+      "p": null,
+      "disabled": false,
+      "input": "v\u205fe\u9c73A~\no\u03a3\udb40\udc01m\u502d\u5a72\u1b24",
+      "session_id": "sess-1",
+      "trace": true,
+      "memory": false
+    },
+    "expected": {
+      "value": {
+        "content": "a\nb",
+        "agent_name": "loop",
+        "status": "success",
+        "run_id": "run-1",
+        "turn_count": 1,
+        "agents_used": [],
+        "usage": [
+          3,
+          2,
+          5
+        ]
+      },
+      "calls": [
+        {
+          "agent": "c_3",
+          "input": "v\u205fe\u9c73A~\no\u03a3\udb40\udc01m\u502d\u5a72\u1b24",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "Grade it.\n\nOriginal task:\nv\u205fe\u9c73A~\no\u03a3\udb40\udc01m\u502d\u5a72\u1b24\n\nRecent iterations:\nIteration 1: a\nb...\n\nCurrent output:\na\nb\n\nIs the task complete? Respond with exactly 'COMPLETE' or 'CONTINUE':"
+            }
+          ],
+          "model": "m2",
+          "temperature": 0.5,
+          "max_tokens": 4096,
+          "auto_session": true
+        }
+      ],
+      "turns": [
+        [
+          "sess-1",
+          "v\u205fe\u9c73A~\no\u03a3\udb40\udc01m\u502d\u5a72\u1b24",
+          "a\nb",
+          null
+        ]
+      ],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "loop",
+        "user_query": "v\u205fe\u9c73A~\no\u03a3\udb40\udc01m\u502d\u5a72\u1b24",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "loop",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "loop"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "c_3"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "c_3",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "c_3"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "a\nb",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "v\u205fe\u9c73A~\no\u03a3\udb40\udc01m\u502d\u5a72\u1b24"
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.loop.0008",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "researcher",
+      "model": "worker-model",
+      "temperature": 0.7,
+      "termination": {
+        "type": "output_match",
+        "max_iterations": 0,
+        "tool_name": null,
+        "pattern": "\\bok\\b",
+        "contains": null,
+        "decision_prompt": "\ua025\udbff\udfff\u2000\u2003",
+        "decision_max_tokens": null,
+        "decision_temperature": 0.1,
+        "system_one_threshold": 0.5
+      },
+      "replies": [
+        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        {
+          "raise": "\u0378"
+        },
+        {
+          "raise": "\ued9a\uc751\u4f00"
+        },
+        "stop STOP",
+        {
+          "tool": null,
+          "content": "t"
+        }
+      ],
+      "llm_replies": [
+        null,
+        "INCOMPLETE",
+        "INCOMPLETE",
+        "INCOMPLETE",
+        null
+      ],
+      "pass_llm": true,
+      "s1": false,
+      "p": 0.2,
+      "disabled": false,
+      "input": "\ud841\udf8d\u9f3d\u0f47x)\u200a$Z",
+      "session_id": "",
+      "trace": true,
+      "memory": false
+    },
+    "expected": {
+      "value": {
+        "content": "No iterations completed",
+        "agent_name": "loop",
+        "status": "error",
+        "run_id": "run-1",
+        "turn_count": 0,
+        "agents_used": [],
+        "usage": [
+          0,
+          0,
+          0
+        ]
+      },
+      "calls": [],
+      "llm": [],
+      "turns": [],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "loop",
+        "user_query": "\ud841\udf8d\u9f3d\u0f47x)\u200a$Z",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": []
+      },
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.loop.0009",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "a",
+      "model": "m2",
+      "temperature": 0.2,
+      "termination": {
+        "type": "tool_call",
+        "max_iterations": 2,
+        "tool_name": "finish",
+        "pattern": "\\bok\\b",
+        "contains": null,
+        "decision_prompt": "`\r\u001f\udbff\udfff\uaba3\u7426",
+        "decision_max_tokens": 32,
+        "decision_temperature": 0.1,
+        "system_one_threshold": 0.9
+      },
+      "replies": [
+        {
+          "tool": null,
+          "content": "t"
+        },
+        {
+          "tool": "search",
+          "content": "t"
+        },
+        "stop STOP",
+        {
+          "tool": "finish",
+          "content": "t"
+        },
+        {
+          "tool": null,
+          "content": "t"
+        }
+      ],
+      "llm_replies": [
+        "**Complete**",
+        "INCOMPLETE",
+        "COMPLETE",
+        null,
+        "CONTINUE"
+      ],
+      "pass_llm": false,
+      "s1": true,
+      "p": 0.95,
+      "disabled": false,
+      "input": "_1\ubead\u4ad3\ud803\udcc2",
+      "session_id": "sess-1",
+      "trace": true,
+      "memory": true
+    },
+    "expected": {
+      "error": {
+        "error": "LoopWorkflowError",
+        "message": "[ORCHESTRATOR_ERROR] Iteration 1 failed: 'NoneType' object has no attribute 'get' | Context: run_id=run-1, workflow_type=loop, iteration=1 | Caused by: AttributeError: 'NoneType' object has no attribute 'get'"
+      },
+      "calls": [
+        {
+          "agent": "a",
+          "input": "_1\ubead\u4ad3\ud803\udcc2",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [],
+      "turns": [],
+      "persisted": 0,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "loop",
+        "user_query": "_1\ubead\u4ad3\ud803\udcc2",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "loop",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "loop"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "a"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.loop.0010",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "b-2",
+      "model": "m2",
+      "temperature": 0.2,
+      "termination": {
+        "type": "output_match",
+        "max_iterations": 1,
+        "tool_name": null,
+        "pattern": null,
+        "contains": null,
+        "decision_prompt": "Grade it.",
+        "decision_max_tokens": 32,
+        "decision_temperature": null,
+        "system_one_threshold": 0.5
+      },
+      "replies": [
+        "a-b\n",
+        null,
+        "",
+        "{\"status\": \"done\"}",
+        "DONE"
+      ],
+      "llm_replies": [
+        null,
+        "COMPLETE",
+        "",
+        "INCOMPLETE",
+        "CONTINUE"
+      ],
+      "pass_llm": true,
+      "s1": false,
+      "p": 0.95,
+      "disabled": false,
+      "input": "<4\uab70\u2029Y",
+      "session_id": "",
+      "trace": true,
+      "memory": true
+    },
+    "expected": {
+      "value": {
+        "content": "a-b\n",
+        "agent_name": "loop",
+        "status": "success",
+        "run_id": "run-1",
+        "turn_count": 1,
+        "agents_used": [],
+        "usage": [
+          3,
+          2,
+          5
+        ]
+      },
+      "calls": [
+        {
+          "agent": "b-2",
+          "input": "<4\uab70\u2029Y",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [],
+      "turns": [],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "loop",
+        "user_query": "<4\uab70\u2029Y",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "loop",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "loop"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "b-2"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "b-2",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "b-2"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "a-b\n",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "<4\uab70\u2029Y"
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.loop.0011",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "reviewer",
+      "model": "m2",
+      "temperature": 0.2,
+      "termination": {
+        "type": "llm_decision",
+        "max_iterations": 3,
+        "tool_name": null,
+        "pattern": "^x",
+        "contains": null,
+        "decision_prompt": "Grade it.",
+        "decision_max_tokens": 32,
+        "decision_temperature": null,
+        "system_one_threshold": 0.5
+      },
+      "replies": [
+        "[DONE] x}",
+        "[DONE] x}",
+        "a-b\n",
+        "a-b\n",
+        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      ],
+      "llm_replies": [
+        "COMPLETE",
+        "COMPLETE",
+        "**Complete**",
+        {
+          "raise": "x"
+        },
+        "**Complete**"
+      ],
+      "pass_llm": true,
+      "s1": false,
+      "p": 0.95,
+      "disabled": false,
+      "input": "\u7ad5'b\r\u00df\ubae7a4\ue000\u007f",
+      "session_id": "sess-1",
+      "trace": true,
+      "memory": false
+    },
+    "expected": {
+      "value": {
+        "content": "[DONE] x}",
+        "agent_name": "loop",
+        "status": "success",
+        "run_id": "run-1",
+        "turn_count": 1,
+        "agents_used": [],
+        "usage": [
+          3,
+          2,
+          5
+        ]
+      },
+      "calls": [
+        {
+          "agent": "reviewer",
+          "input": "\u7ad5'b\r\u00df\ubae7a4\ue000\u007f",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "Grade it.\n\nOriginal task:\n\u7ad5'b\r\u00df\ubae7a4\ue000\u007f\n\nRecent iterations:\nIteration 1: [DONE] x}...\n\nCurrent output:\n[DONE] x}\n\nIs the task complete? Respond with exactly 'COMPLETE' or 'CONTINUE':"
+            }
+          ],
+          "model": "m2",
+          "temperature": null,
+          "max_tokens": 32,
+          "auto_session": true
+        }
+      ],
+      "turns": [
+        [
+          "sess-1",
+          "\u7ad5'b\r\u00df\ubae7a4\ue000\u007f",
+          "[DONE] x}",
+          null
+        ]
+      ],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "loop",
+        "user_query": "\u7ad5'b\r\u00df\ubae7a4\ue000\u007f",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "loop",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "loop"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "reviewer"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "reviewer",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "reviewer"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "[DONE] x}",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\u7ad5'b\r\u00df\ubae7a4\ue000\u007f"
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.loop.0012",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "researcher",
+      "model": "m2",
+      "temperature": 0.7,
+      "termination": {
+        "type": "llm_decision",
+        "max_iterations": 3,
+        "tool_name": null,
+        "pattern": "STOP",
+        "contains": null,
+        "decision_prompt": "\u81de\"\udbf0\udda3]\f\ubb1f][",
+        "decision_max_tokens": null,
+        "decision_temperature": 0.5,
+        "system_one_threshold": 1.0
+      },
+      "replies": [
+        "done 42",
+        "{\"status\": \"done\"}",
+        {
+          "raise": "\u1680]\ud867\udf64D\uec4f"
+        },
+        "",
+        "a-b\n"
+      ],
+      "llm_replies": [
+        "",
+        {
+          "raise": "x"
+        },
+        "COMPLETE",
+        "",
+        "INCOMPLETE"
+      ],
+      "pass_llm": true,
+      "s1": false,
+      "p": null,
+      "disabled": true,
+      "input": "\u463aE\udbd1\udefe\udbff\udfff\ud808\ude46\u3a3d\udbf0\udf1e\ufb01\udbc7\udfd7 \u13a05*",
+      "session_id": "sess-1",
+      "trace": true,
+      "memory": false
+    },
+    "expected": {
+      "error": {
+        "error": "LoopWorkflowError",
+        "message": "[ORCHESTRATOR_ERROR] Iteration 3 failed: \u1680]\ud867\udf64D\uec4f | Context: run_id=run-1, workflow_type=loop, iteration=3 | Caused by: RuntimeError: \u1680]\ud867\udf64D\uec4f"
+      },
+      "calls": [
+        {
+          "agent": "researcher",
+          "input": "\u463aE\udbd1\udefe\udbff\udfff\ud808\ude46\u3a3d\udbf0\udf1e\ufb01\udbc7\udfd7 \u13a05*",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "researcher",
+          "input": "Original task: \u463aE\udbd1\udefe\udbff\udfff\ud808\ude46\u3a3d\udbf0\udf1e\ufb01\udbc7\udfd7 \u13a05*\n\nPrevious output (iteration 1):\ndone 42\n\nPlease continue improving or refining the output. If the task is complete, indicate completion.",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "researcher",
+          "input": "Original task: \u463aE\udbd1\udefe\udbff\udfff\ud808\ude46\u3a3d\udbf0\udf1e\ufb01\udbc7\udfd7 \u13a05*\n\nPrevious output (iteration 2):\n{\"status\": \"done\"}\n\nPlease continue improving or refining the output. If the task is complete, indicate completion.",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "\u81de\"\udbf0\udda3]\f\ubb1f][\n\nOriginal task:\n\u463aE\udbd1\udefe\udbff\udfff\ud808\ude46\u3a3d\udbf0\udf1e\ufb01\udbc7\udfd7 \u13a05*\n\nRecent iterations:\nIteration 1: done 42...\n\nCurrent output:\ndone 42\n\nIs the task complete? Respond with exactly 'COMPLETE' or 'CONTINUE':"
+            }
+          ],
+          "model": "m2",
+          "temperature": 0.5,
+          "max_tokens": 4096,
+          "auto_session": true
+        },
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "\u81de\"\udbf0\udda3]\f\ubb1f][\n\nOriginal task:\n\u463aE\udbd1\udefe\udbff\udfff\ud808\ude46\u3a3d\udbf0\udf1e\ufb01\udbc7\udfd7 \u13a05*\n\nRecent iterations:\nIteration 1: done 42...\nIteration 2: {\"status\": \"done\"}...\n\nCurrent output:\n{\"status\": \"done\"}\n\nIs the task complete? Respond with exactly 'COMPLETE' or 'CONTINUE':"
+            }
+          ],
+          "model": "m2",
+          "temperature": 0.5,
+          "max_tokens": 4096,
+          "auto_session": true
+        }
+      ],
+      "turns": [],
+      "persisted": 0,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "loop",
+        "user_query": "\u463aE\udbd1\udefe\udbff\udfff\ud808\ude46\u3a3d\udbf0\udf1e\ufb01\udbc7\udfd7 \u13a05*",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "loop",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "loop"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "researcher"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "researcher",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "researcher"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "done 42",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\u463aE\udbd1\udefe\udbff\udfff\ud808\ude46\u3a3d\udbf0\udf1e\ufb01\udbc7\udfd7 \u13a05*"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "workflow_step",
+            "agent_name": "loop",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "loop"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 1,
+              "label": "researcher"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "llm_call",
+            "agent_name": "researcher",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "researcher"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "{\"status\": \"done\"}",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "Original task: \u463aE\udbd1\udefe\udbff\udfff\ud808\ude46\u3a3d\udbf0\udf1e\ufb01\udbc7\udfd7 \u13a05*\n\nPrevious output (iteration 1):\ndone 42\n\nPlease continue improving or refining the output. If the task is complete, indicate completion."
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s5",
+            "kind": "workflow_step",
+            "agent_name": "loop",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "loop"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 2,
+              "label": "researcher"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.loop.0013",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "writer",
+      "model": "worker-model",
+      "temperature": 0.2,
+      "termination": {
+        "type": "output_match",
+        "max_iterations": 3,
+        "tool_name": null,
+        "pattern": "(?s)a.b",
+        "contains": null,
+        "decision_prompt": "\ufcab",
+        "decision_max_tokens": null,
+        "decision_temperature": 0.5,
+        "system_one_threshold": 1.0
+      },
+      "replies": [
+        "oo ok",
+        {
+          "error": "",
+          "content": null
+        },
+        "",
+        "a-b\n",
+        "\u6ad6V\u001cq\u5cb5\u582b&Gq8"
+      ],
+      "llm_replies": [
+        "COMPLETE",
+        "INCOMPLETE",
+        "INCOMPLETE",
+        "**Complete**",
+        "INCOMPLETE"
+      ],
+      "pass_llm": true,
+      "s1": false,
+      "p": 0.2,
+      "disabled": true,
+      "input": "\u13a0\u3000\"\u6a38\u8a76Xe\udbd0\udeb4Rn\udbee\udf09\u58c3\u001e",
+      "session_id": null,
+      "trace": true,
+      "memory": false
+    },
+    "expected": {
+      "error": {
+        "error": "LoopWorkflowError",
+        "message": "[ORCHESTRATOR_ERROR] Iteration 2 failed: iteration failed | Context: run_id=run-1, workflow_type=loop, iteration=2 | Caused by: RuntimeError: iteration failed"
+      },
+      "calls": [
+        {
+          "agent": "writer",
+          "input": "\u13a0\u3000\"\u6a38\u8a76Xe\udbd0\udeb4Rn\udbee\udf09\u58c3\u001e",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "writer",
+          "input": "Original task: \u13a0\u3000\"\u6a38\u8a76Xe\udbd0\udeb4Rn\udbee\udf09\u58c3\u001e\n\nPrevious output (iteration 1):\noo ok\n\nPlease continue improving or refining the output. If the task is complete, indicate completion.",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [],
+      "turns": [],
+      "persisted": 0,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "loop",
+        "user_query": "\u13a0\u3000\"\u6a38\u8a76Xe\udbd0\udeb4Rn\udbee\udf09\u58c3\u001e",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "loop",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "loop"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "writer"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "writer",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "writer"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "oo ok",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\u13a0\u3000\"\u6a38\u8a76Xe\udbd0\udeb4Rn\udbee\udf09\u58c3\u001e"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "workflow_step",
+            "agent_name": "loop",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "loop"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 1,
+              "label": "writer"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.loop.0014",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "b-2",
+      "model": "m2",
+      "temperature": 0.2,
+      "termination": {
+        "type": "llm_decision",
+        "max_iterations": 4,
+        "tool_name": null,
+        "pattern": "{\"status\": \"done\"}",
+        "contains": null,
+        "decision_prompt": null,
+        "decision_max_tokens": 32,
+        "decision_temperature": 0.1,
+        "system_one_threshold": 0.9
+      },
+      "replies": [
+        "a\nb",
+        "oo ok",
+        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "ok\n",
+        "{\"status\": \"done\"}"
+      ],
+      "llm_replies": [
+        {
+          "raise": "x"
+        },
+        "INCOMPLETE",
+        "INCOMPLETE",
+        {
+          "raise": "x"
+        },
+        "INCOMPLETE"
+      ],
+      "pass_llm": true,
+      "s1": false,
+      "p": 0.6,
+      "disabled": false,
+      "input": "\u0000\u000b;\u2003\ud800\udd30]",
+      "session_id": "sess-1",
+      "trace": true,
+      "memory": true
+    },
+    "expected": {
+      "value": {
+        "content": "ok\n",
+        "agent_name": "loop",
+        "status": "success",
+        "run_id": "run-1",
+        "turn_count": 4,
+        "agents_used": [],
+        "usage": [
+          12,
+          8,
+          20
+        ]
+      },
+      "calls": [
+        {
+          "agent": "b-2",
+          "input": "\u0000\u000b;\u2003\ud800\udd30]",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "b-2",
+          "input": "Original task: \u0000\u000b;\u2003\ud800\udd30]\n\nPrevious output (iteration 1):\na\nb\n\nPlease continue improving or refining the output. If the task is complete, indicate completion.",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "b-2",
+          "input": "Original task: \u0000\u000b;\u2003\ud800\udd30]\n\nPrevious output (iteration 2):\noo ok\n\nPlease continue improving or refining the output. If the task is complete, indicate completion.",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "b-2",
+          "input": "Original task: \u0000\u000b;\u2003\ud800\udd30]\n\nPrevious output (iteration 3):\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n\nPlease continue improving or refining the output. If the task is complete, indicate completion.",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "Is the task complete? Respond with 'COMPLETE' if done, or 'CONTINUE' if more work is needed.\n\nOriginal task:\n\u0000\u000b;\u2003\ud800\udd30]\n\nRecent iterations:\nIteration 1: a\nb...\n\nCurrent output:\na\nb\n\nIs the task complete? Respond with exactly 'COMPLETE' or 'CONTINUE':"
+            }
+          ],
+          "model": "m2",
+          "temperature": 0.1,
+          "max_tokens": 32,
+          "auto_session": true
+        },
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "Is the task complete? Respond with 'COMPLETE' if done, or 'CONTINUE' if more work is needed.\n\nOriginal task:\n\u0000\u000b;\u2003\ud800\udd30]\n\nRecent iterations:\nIteration 1: a\nb...\nIteration 2: oo ok...\n\nCurrent output:\noo ok\n\nIs the task complete? Respond with exactly 'COMPLETE' or 'CONTINUE':"
+            }
+          ],
+          "model": "m2",
+          "temperature": 0.1,
+          "max_tokens": 32,
+          "auto_session": true
+        },
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "Is the task complete? Respond with 'COMPLETE' if done, or 'CONTINUE' if more work is needed.\n\nOriginal task:\n\u0000\u000b;\u2003\ud800\udd30]\n\nRecent iterations:\nIteration 1: a\nb...\nIteration 2: oo ok...\nIteration 3: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...\n\nCurrent output:\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n\nIs the task complete? Respond with exactly 'COMPLETE' or 'CONTINUE':"
+            }
+          ],
+          "model": "m2",
+          "temperature": 0.1,
+          "max_tokens": 32,
+          "auto_session": true
+        },
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "Is the task complete? Respond with 'COMPLETE' if done, or 'CONTINUE' if more work is needed.\n\nOriginal task:\n\u0000\u000b;\u2003\ud800\udd30]\n\nRecent iterations:\nIteration 2: oo ok...\nIteration 3: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...\nIteration 4: ok\n...\n\nCurrent output:\nok\n\n\nIs the task complete? Respond with exactly 'COMPLETE' or 'CONTINUE':"
+            }
+          ],
+          "model": "m2",
+          "temperature": 0.1,
+          "max_tokens": 32,
+          "auto_session": true
+        }
+      ],
+      "turns": [
+        [
+          "sess-1",
+          "\u0000\u000b;\u2003\ud800\udd30]",
+          "ok\n",
+          "mem"
+        ]
+      ],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "loop",
+        "user_query": "\u0000\u000b;\u2003\ud800\udd30]",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "loop",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "loop"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "b-2"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "b-2",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "b-2"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "a\nb",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\u0000\u000b;\u2003\ud800\udd30]"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "workflow_step",
+            "agent_name": "loop",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "loop"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 1,
+              "label": "b-2"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "llm_call",
+            "agent_name": "b-2",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "b-2"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "oo ok",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "Original task: \u0000\u000b;\u2003\ud800\udd30]\n\nPrevious output (iteration 1):\na\nb\n\nPlease continue improving or refining the output. If the task is complete, indicate completion."
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s5",
+            "kind": "workflow_step",
+            "agent_name": "loop",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "loop"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 2,
+              "label": "b-2"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s6",
+            "kind": "llm_call",
+            "agent_name": "b-2",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "b-2"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "Original task: \u0000\u000b;\u2003\ud800\udd30]\n\nPrevious output (iteration 2):\noo ok\n\nPlease continue improving or refining the output. If the task is complete, indicate completion."
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s7",
+            "kind": "workflow_step",
+            "agent_name": "loop",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "loop"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 3,
+              "label": "b-2"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s8",
+            "kind": "llm_call",
+            "agent_name": "b-2",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "b-2"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "ok\n",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "Original task: \u0000\u000b;\u2003\ud800\udd30]\n\nPrevious output (iteration 3):\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n\nPlease continue improving or refining the output. If the task is complete, indicate completion."
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.loop.0015",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "researcher",
+      "model": "m2",
+      "temperature": null,
+      "termination": {
+        "type": "tool_call",
+        "max_iterations": 0,
+        "tool_name": "finish",
+        "pattern": "{\"status\": \"done\"}",
+        "contains": null,
+        "decision_prompt": "Grade it.",
+        "decision_max_tokens": 32,
+        "decision_temperature": null,
+        "system_one_threshold": 0.9
+      },
+      "replies": [
+        {
+          "tool": "finish",
+          "content": "t"
+        },
+        {
+          "tool": "finish",
+          "content": "t"
+        },
+        {
+          "tool": "finish",
+          "content": "t"
+        },
+        {
+          "tool": "finish",
+          "content": "t"
+        },
+        {
+          "tool": "",
+          "content": "t"
+        }
+      ],
+      "llm_replies": [
+        "**Complete**",
+        "**Complete**",
+        "**Complete**",
+        {
+          "raise": "x"
+        },
+        ""
+      ],
+      "pass_llm": true,
+      "s1": false,
+      "p": 0.6,
+      "disabled": false,
+      "input": "\ud878\udcba\u2029\u0dd32B\u2003(7\u200b",
+      "session_id": "",
+      "trace": true,
+      "memory": false
+    },
+    "expected": {
+      "value": {
+        "content": "No iterations completed",
+        "agent_name": "loop",
+        "status": "error",
+        "run_id": "run-1",
+        "turn_count": 0,
+        "agents_used": [],
+        "usage": [
+          0,
+          0,
+          0
+        ]
+      },
+      "calls": [],
+      "llm": [],
+      "turns": [],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "loop",
+        "user_query": "\ud878\udcba\u2029\u0dd32B\u2003(7\u200b",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": []
+      },
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.loop.0016",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "researcher",
+      "model": "m2",
+      "temperature": 0.7,
+      "termination": {
+        "type": "llm_decision",
+        "max_iterations": 1,
+        "tool_name": "finish",
+        "pattern": "a\\-b",
+        "contains": null,
+        "decision_prompt": "Grade it.",
+        "decision_max_tokens": 32,
+        "decision_temperature": 0.5,
+        "system_one_threshold": 1.0
+      },
+      "replies": [
+        "a\nb",
+        "",
+        "DONE",
+        null,
+        {
+          "error": "breaker open",
+          "content": "prose"
+        }
+      ],
+      "llm_replies": [
+        {
+          "raise": "x"
+        },
+        "**Complete**",
+        null,
+        {
+          "raise": "x"
+        },
+        "INCOMPLETE"
+      ],
+      "pass_llm": true,
+      "s1": false,
+      "p": 0.6,
+      "disabled": false,
+      "input": "\udbb8\udea3",
+      "session_id": null,
+      "trace": true,
+      "memory": false
+    },
+    "expected": {
+      "value": {
+        "content": "a\nb",
+        "agent_name": "loop",
+        "status": "success",
+        "run_id": "run-1",
+        "turn_count": 1,
+        "agents_used": [],
+        "usage": [
+          3,
+          2,
+          5
+        ]
+      },
+      "calls": [
+        {
+          "agent": "researcher",
+          "input": "\udbb8\udea3",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "Grade it.\n\nOriginal task:\n\udbb8\udea3\n\nRecent iterations:\nIteration 1: a\nb...\n\nCurrent output:\na\nb\n\nIs the task complete? Respond with exactly 'COMPLETE' or 'CONTINUE':"
+            }
+          ],
+          "model": "m2",
+          "temperature": 0.5,
+          "max_tokens": 32,
+          "auto_session": true
+        }
+      ],
+      "turns": [],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "loop",
+        "user_query": "\udbb8\udea3",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "loop",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "loop"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "researcher"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "researcher",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "researcher"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "a\nb",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\udbb8\udea3"
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.loop.0017",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "c_3",
+      "model": "m2",
+      "temperature": 0.2,
+      "termination": {
+        "type": "custom",
+        "max_iterations": 3,
+        "tool_name": "finish",
+        "pattern": "ok",
+        "contains": "DONE",
+        "decision_prompt": "\udbcf\udff3qG",
+        "decision_max_tokens": null,
+        "decision_temperature": 0.1,
+        "system_one_threshold": 0.9
+      },
+      "replies": [
+        "stop STOP",
+        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "stop STOP",
+        "ok",
+        "a-b\n"
+      ],
+      "llm_replies": [
+        "COMPLETE",
+        {
+          "raise": "x"
+        },
+        "**Complete**",
+        "",
+        "CONTINUE"
+      ],
+      "pass_llm": false,
+      "s1": false,
+      "p": null,
+      "disabled": true,
+      "input": "\u73db~Y\u001f\u2028M\udbf6\udcd9\udb84\udcfb",
+      "session_id": "sess-1",
+      "trace": true,
+      "memory": true
+    },
+    "expected": {
+      "value": {
+        "content": "stop STOP",
+        "agent_name": "loop",
+        "status": "success",
+        "run_id": "run-1",
+        "turn_count": 3,
+        "agents_used": [],
+        "usage": [
+          9,
+          6,
+          15
+        ]
+      },
+      "calls": [
+        {
+          "agent": "c_3",
+          "input": "\u73db~Y\u001f\u2028M\udbf6\udcd9\udb84\udcfb",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "c_3",
+          "input": "Original task: \u73db~Y\u001f\u2028M\udbf6\udcd9\udb84\udcfb\n\nPrevious output (iteration 1):\nstop STOP\n\nPlease continue improving or refining the output. If the task is complete, indicate completion.",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "c_3",
+          "input": "Original task: \u73db~Y\u001f\u2028M\udbf6\udcd9\udb84\udcfb\n\nPrevious output (iteration 2):\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n\nPlease continue improving or refining the output. If the task is complete, indicate completion.",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [],
+      "turns": [
+        [
+          "sess-1",
+          "\u73db~Y\u001f\u2028M\udbf6\udcd9\udb84\udcfb",
+          "stop STOP",
+          "mem"
+        ]
+      ],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "loop",
+        "user_query": "\u73db~Y\u001f\u2028M\udbf6\udcd9\udb84\udcfb",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "loop",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "loop"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "c_3"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "c_3",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "c_3"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "stop STOP",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\u73db~Y\u001f\u2028M\udbf6\udcd9\udb84\udcfb"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "workflow_step",
+            "agent_name": "loop",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "loop"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 1,
+              "label": "c_3"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "llm_call",
+            "agent_name": "c_3",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "c_3"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "Original task: \u73db~Y\u001f\u2028M\udbf6\udcd9\udb84\udcfb\n\nPrevious output (iteration 1):\nstop STOP\n\nPlease continue improving or refining the output. If the task is complete, indicate completion."
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s5",
+            "kind": "workflow_step",
+            "agent_name": "loop",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "loop"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 2,
+              "label": "c_3"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s6",
+            "kind": "llm_call",
+            "agent_name": "c_3",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "c_3"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "stop STOP",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "Original task: \u73db~Y\u001f\u2028M\udbf6\udcd9\udb84\udcfb\n\nPrevious output (iteration 2):\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n\nPlease continue improving or refining the output. If the task is complete, indicate completion."
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.loop.0018",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "writer",
+      "model": "m2",
+      "temperature": null,
+      "termination": {
+        "type": "output_match",
+        "max_iterations": 0,
+        "tool_name": "finish",
+        "pattern": "^x",
+        "contains": null,
+        "decision_prompt": null,
+        "decision_max_tokens": null,
+        "decision_temperature": 0.5,
+        "system_one_threshold": 1.0
+      },
+      "replies": [
+        "a\nb",
+        "a\nb",
+        "",
+        "ok",
+        {
+          "error": "breaker open",
+          "content": "prose"
+        }
+      ],
+      "llm_replies": [
+        null,
+        "COMPLETE",
+        "",
+        "INCOMPLETE",
+        ""
+      ],
+      "pass_llm": true,
+      "s1": false,
+      "p": 0.95,
+      "disabled": false,
+      "input": "\u0130Cq\u5a89K \ufc98\udbab\udf3a\",s\u5d4c\u2029/\u0085",
+      "session_id": "sess-1",
+      "trace": true,
+      "memory": false
+    },
+    "expected": {
+      "value": {
+        "content": "No iterations completed",
+        "agent_name": "loop",
+        "status": "error",
+        "run_id": "run-1",
+        "turn_count": 0,
+        "agents_used": [],
+        "usage": [
+          0,
+          0,
+          0
+        ]
+      },
+      "calls": [],
+      "llm": [],
+      "turns": [],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "loop",
+        "user_query": "\u0130Cq\u5a89K \ufc98\udbab\udf3a\",s\u5d4c\u2029/\u0085",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": []
+      },
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.loop.0019",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "c_3",
+      "model": "worker-model",
+      "temperature": 0.7,
+      "termination": {
+        "type": "tool_call",
+        "max_iterations": 0,
+        "tool_name": "finish",
+        "pattern": "\\bok\\b",
+        "contains": null,
+        "decision_prompt": "",
+        "decision_max_tokens": null,
+        "decision_temperature": 0.5,
+        "system_one_threshold": 0.5
+      },
+      "replies": [
+        {
+          "tool": "finish",
+          "content": "t"
+        },
+        {
+          "tool": "search",
+          "content": "t"
+        },
+        {
+          "tool": "",
+          "content": "t"
+        },
+        {
+          "tool": null,
+          "content": "t"
+        },
+        "oo ok"
+      ],
+      "llm_replies": [
+        "COMPLETE",
+        "**Complete**",
+        null,
+        "",
+        "CONTINUE"
+      ],
+      "pass_llm": true,
+      "s1": false,
+      "p": 0.6,
+      "disabled": false,
+      "input": "\u00df7\udba3\udfc8\ucbac&\udb98\uddfd\u172a\t",
+      "session_id": "",
+      "trace": true,
+      "memory": false
+    },
+    "expected": {
+      "value": {
+        "content": "No iterations completed",
+        "agent_name": "loop",
+        "status": "error",
+        "run_id": "run-1",
+        "turn_count": 0,
+        "agents_used": [],
+        "usage": [
+          0,
+          0,
+          0
+        ]
+      },
+      "calls": [],
+      "llm": [],
+      "turns": [],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "loop",
+        "user_query": "\u00df7\udba3\udfc8\ucbac&\udb98\uddfd\u172a\t",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": []
+      },
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.loop.0020",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "c_3",
+      "model": "m2",
+      "temperature": 0.7,
+      "termination": {
+        "type": "llm_decision",
+        "max_iterations": 4,
+        "tool_name": null,
+        "pattern": "o{,2}k",
+        "contains": null,
+        "decision_prompt": null,
+        "decision_max_tokens": 32,
+        "decision_temperature": 0.1,
+        "system_one_threshold": 0.5
+      },
+      "replies": [
+        "\u00e9 \u00e9",
+        "DONE",
+        "\u00e9 \u00e9",
+        "a-b\n",
+        "a\nb"
+      ],
+      "llm_replies": [
+        "COMPLETE",
+        "COMPLETE",
+        "",
+        {
+          "raise": "x"
+        },
+        "INCOMPLETE"
+      ],
+      "pass_llm": true,
+      "s1": false,
+      "p": 0.6,
+      "disabled": false,
+      "input": "\ub0ed\u2009",
+      "session_id": null,
+      "trace": true,
+      "memory": false
+    },
+    "expected": {
+      "value": {
+        "content": "\u00e9 \u00e9",
+        "agent_name": "loop",
+        "status": "success",
+        "run_id": "run-1",
+        "turn_count": 1,
+        "agents_used": [],
+        "usage": [
+          3,
+          2,
+          5
+        ]
+      },
+      "calls": [
+        {
+          "agent": "c_3",
+          "input": "\ub0ed\u2009",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "Is the task complete? Respond with 'COMPLETE' if done, or 'CONTINUE' if more work is needed.\n\nOriginal task:\n\ub0ed\u2009\n\nRecent iterations:\nIteration 1: \u00e9 \u00e9...\n\nCurrent output:\n\u00e9 \u00e9\n\nIs the task complete? Respond with exactly 'COMPLETE' or 'CONTINUE':"
+            }
+          ],
+          "model": "m2",
+          "temperature": 0.1,
+          "max_tokens": 32,
+          "auto_session": true
+        }
+      ],
+      "turns": [],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "loop",
+        "user_query": "\ub0ed\u2009",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "loop",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "loop"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "c_3"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "c_3",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "c_3"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "\u00e9 \u00e9",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\ub0ed\u2009"
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.loop.0021",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "c_3",
+      "model": "worker-model",
+      "temperature": null,
+      "termination": {
+        "type": "system_one_classifier",
+        "max_iterations": 2,
+        "tool_name": null,
+        "pattern": "\\Aok\\Z",
+        "contains": null,
+        "decision_prompt": null,
+        "decision_max_tokens": 32,
+        "decision_temperature": 0.5,
+        "system_one_threshold": 0.9
+      },
+      "replies": [
+        "ok\n",
+        "\uc9a8!\u001b",
+        "ok\n",
+        "ok",
+        "DONE"
+      ],
+      "llm_replies": [
+        {
+          "raise": "x"
+        },
+        "INCOMPLETE",
+        "",
+        "CONTINUE",
+        "**Complete**"
+      ],
+      "pass_llm": false,
+      "s1": true,
+      "p": null,
+      "disabled": false,
+      "input": "\ud868\udc7fi\udbbc\udfdd\u3680\udbff\udfff\ub698\u03a38\u09dfq\uc608",
+      "session_id": "sess-1",
+      "trace": true,
+      "memory": false
+    },
+    "expected": {
+      "value": {
+        "content": "\uc9a8!\u001b",
+        "agent_name": "loop",
+        "status": "success",
+        "run_id": "run-1",
+        "turn_count": 2,
+        "agents_used": [],
+        "usage": [
+          6,
+          4,
+          10
+        ]
+      },
+      "calls": [
+        {
+          "agent": "c_3",
+          "input": "\ud868\udc7fi\udbbc\udfdd\u3680\udbff\udfff\ub698\u03a38\u09dfq\uc608",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "c_3",
+          "input": "Original task: \ud868\udc7fi\udbbc\udfdd\u3680\udbff\udfff\ub698\u03a38\u09dfq\uc608\n\nPrevious output (iteration 1):\nok\n\n\nPlease continue improving or refining the output. If the task is complete, indicate completion.",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "Is the task complete? Respond with 'COMPLETE' if done, or 'CONTINUE' if more work is needed.\n\nOriginal task:\n\ud868\udc7fi\udbbc\udfdd\u3680\udbff\udfff\ub698\u03a38\u09dfq\uc608\n\nRecent iterations:\nIteration 1: ok\n...\n\nCurrent output:\nok\n\n\nIs the task complete? Respond with exactly 'COMPLETE' or 'CONTINUE':"
+            }
+          ],
+          "model": "worker-model",
+          "temperature": 0.5,
+          "max_tokens": 32,
+          "auto_session": true
+        },
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "Is the task complete? Respond with 'COMPLETE' if done, or 'CONTINUE' if more work is needed.\n\nOriginal task:\n\ud868\udc7fi\udbbc\udfdd\u3680\udbff\udfff\ub698\u03a38\u09dfq\uc608\n\nRecent iterations:\nIteration 1: ok\n...\nIteration 2: \uc9a8!\u001b...\n\nCurrent output:\n\uc9a8!\u001b\n\nIs the task complete? Respond with exactly 'COMPLETE' or 'CONTINUE':"
+            }
+          ],
+          "model": "worker-model",
+          "temperature": 0.5,
+          "max_tokens": 32,
+          "auto_session": true
+        }
+      ],
+      "turns": [
+        [
+          "sess-1",
+          "\ud868\udc7fi\udbbc\udfdd\u3680\udbff\udfff\ub698\u03a38\u09dfq\uc608",
+          "\uc9a8!\u001b",
+          null
+        ]
+      ],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "loop",
+        "user_query": "\ud868\udc7fi\udbbc\udfdd\u3680\udbff\udfff\ub698\u03a38\u09dfq\uc608",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "loop",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "loop"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "c_3"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "c_3",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "c_3"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "ok\n",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\ud868\udc7fi\udbbc\udfdd\u3680\udbff\udfff\ub698\u03a38\u09dfq\uc608"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "workflow_step",
+            "agent_name": "loop",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "loop"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 1,
+              "label": "c_3"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "llm_call",
+            "agent_name": "c_3",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "c_3"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "\uc9a8!\u001b",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "Original task: \ud868\udc7fi\udbbc\udfdd\u3680\udbff\udfff\ub698\u03a38\u09dfq\uc608\n\nPrevious output (iteration 1):\nok\n\n\nPlease continue improving or refining the output. If the task is complete, indicate completion."
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "states": [
+        {
+          "task": "\ud868\udc7fi\udbbc\udfdd\u3680\udbff\udfff\ub698\u03a38\u09dfq\uc608",
+          "latest_output": "ok\n"
+        },
+        {
+          "task": "\ud868\udc7fi\udbbc\udfdd\u3680\udbff\udfff\ub698\u03a38\u09dfq\uc608",
+          "latest_output": "\uc9a8!\u001b"
+        }
+      ],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.loop.0022",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "c_3",
+      "model": "m2",
+      "temperature": 0.7,
+      "termination": {
+        "type": "output_match",
+        "max_iterations": 0,
+        "tool_name": "finish",
+        "pattern": "\\[DONE]",
+        "contains": null,
+        "decision_prompt": null,
+        "decision_max_tokens": 32,
+        "decision_temperature": 0.1,
+        "system_one_threshold": 0.9
+      },
+      "replies": [
+        "ok\n",
+        "a\nb",
+        {
+          "error": "breaker open",
+          "content": "prose"
+        },
+        "\u00e9 \u00e9",
+        "a-b\n"
+      ],
+      "llm_replies": [
+        null,
+        "INCOMPLETE",
+        "COMPLETE",
+        "",
+        null
+      ],
+      "pass_llm": true,
+      "s1": false,
+      "p": 0.6,
+      "disabled": true,
+      "input": "\u001d3\u73b8S\u77b1",
+      "session_id": null,
+      "trace": true,
+      "memory": true
+    },
+    "expected": {
+      "value": {
+        "content": "No iterations completed",
+        "agent_name": "loop",
+        "status": "error",
+        "run_id": "run-1",
+        "turn_count": 0,
+        "agents_used": [],
+        "usage": [
+          0,
+          0,
+          0
+        ]
+      },
+      "calls": [],
+      "llm": [],
+      "turns": [],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "loop",
+        "user_query": "\u001d3\u73b8S\u77b1",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": []
+      },
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.loop.0023",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "a",
+      "model": "worker-model",
+      "temperature": 0.2,
+      "termination": {
+        "type": "output_match",
+        "max_iterations": 1,
+        "tool_name": null,
+        "pattern": "x}",
+        "contains": null,
+        "decision_prompt": "Grade it.",
+        "decision_max_tokens": 32,
+        "decision_temperature": 0.1,
+        "system_one_threshold": 0.9
+      },
+      "replies": [
+        "done 42",
+        {
+          "raise": "\u1e9e>"
+        },
+        "{\"status\": \"done\"}",
+        {
+          "error": "breaker open",
+          "content": "prose"
+        },
+        {
+          "tool": "search",
+          "content": "t"
+        }
+      ],
+      "llm_replies": [
+        "",
+        "**Complete**",
+        null,
+        "**Complete**",
+        "INCOMPLETE"
+      ],
+      "pass_llm": true,
+      "s1": true,
+      "p": 0.6,
+      "disabled": false,
+      "input": "\u14f1D.[\ud873\udce4 9",
+      "session_id": "",
+      "trace": true,
+      "memory": true
+    },
+    "expected": {
+      "value": {
+        "content": "done 42",
+        "agent_name": "loop",
+        "status": "success",
+        "run_id": "run-1",
+        "turn_count": 1,
+        "agents_used": [],
+        "usage": [
+          3,
+          2,
+          5
+        ]
+      },
+      "calls": [
+        {
+          "agent": "a",
+          "input": "\u14f1D.[\ud873\udce4 9",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [],
+      "turns": [],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "loop",
+        "user_query": "\u14f1D.[\ud873\udce4 9",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "loop",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "loop"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "a"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "a",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "a"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "done 42",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\u14f1D.[\ud873\udce4 9"
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.loop.0024",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "researcher",
+      "model": "m2",
+      "temperature": 0.7,
+      "termination": {
+        "type": "output_match",
+        "max_iterations": 2,
+        "tool_name": null,
+        "pattern": null,
+        "contains": null,
+        "decision_prompt": "Grade it.",
+        "decision_max_tokens": null,
+        "decision_temperature": 0.5,
+        "system_one_threshold": 0.5
+      },
+      "replies": [
+        {
+          "raise": ""
+        },
+        "stop STOP",
+        "a-b\n",
+        "oo ok",
+        "oo ok"
+      ],
+      "llm_replies": [
+        "",
+        "INCOMPLETE",
+        {
+          "raise": "x"
+        },
+        null,
+        "COMPLETE"
+      ],
+      "pass_llm": true,
+      "s1": false,
+      "p": 0.6,
+      "disabled": false,
+      "input": "",
+      "session_id": "sess-1",
+      "trace": true,
+      "memory": false
+    },
+    "expected": {
+      "error": {
+        "error": "LoopWorkflowError",
+        "message": "[ORCHESTRATOR_ERROR] Iteration 1 failed:  | Context: run_id=run-1, workflow_type=loop, iteration=1 | Caused by: RuntimeError: "
+      },
+      "calls": [
+        {
+          "agent": "researcher",
+          "input": "",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [],
+      "turns": [],
+      "persisted": 0,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "loop",
+        "user_query": "",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "loop",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "loop"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "researcher"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.loop.0025",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "reviewer",
+      "model": "m2",
+      "temperature": null,
+      "termination": {
+        "type": "tool_call",
+        "max_iterations": 0,
+        "tool_name": "finish",
+        "pattern": "(?P<w>DONE)",
+        "contains": null,
+        "decision_prompt": null,
+        "decision_max_tokens": null,
+        "decision_temperature": 0.1,
+        "system_one_threshold": 0.5
+      },
+      "replies": [
+        {
+          "tool": "",
+          "content": "t"
+        },
+        {
+          "tool": "search",
+          "content": "t"
+        },
+        {
+          "tool": "",
+          "content": "t"
+        },
+        {
+          "tool": "search",
+          "content": "t"
+        },
+        "oo ok"
+      ],
+      "llm_replies": [
+        "",
+        {
+          "raise": "x"
+        },
+        "**Complete**",
+        null,
+        "**Complete**"
+      ],
+      "pass_llm": false,
+      "s1": false,
+      "p": 0.95,
+      "disabled": false,
+      "input": "\u5e87\ua205\uce34D\u200a\ud863\udd68\u0007$\u831cT'",
+      "session_id": "",
+      "trace": true,
+      "memory": false
+    },
+    "expected": {
+      "value": {
+        "content": "No iterations completed",
+        "agent_name": "loop",
+        "status": "error",
+        "run_id": "run-1",
+        "turn_count": 0,
+        "agents_used": [],
+        "usage": [
+          0,
+          0,
+          0
+        ]
+      },
+      "calls": [],
+      "llm": [],
+      "turns": [],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "loop",
+        "user_query": "\u5e87\ua205\uce34D\u200a\ud863\udd68\u0007$\u831cT'",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": []
+      },
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.loop.0026",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "a",
+      "model": "m2",
+      "temperature": 0.2,
+      "termination": {
+        "type": "system_one_classifier",
+        "max_iterations": 0,
+        "tool_name": "finish",
+        "pattern": "STOP",
+        "contains": null,
+        "decision_prompt": null,
+        "decision_max_tokens": 32,
+        "decision_temperature": null,
+        "system_one_threshold": 0.9
+      },
+      "replies": [
+        {
+          "tool": "finish",
+          "content": "t"
+        },
+        "ok",
+        "[DONE] x}",
+        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        null
+      ],
+      "llm_replies": [
+        "COMPLETE",
+        "CONTINUE",
+        "**Complete**",
+        "COMPLETE",
+        null
+      ],
+      "pass_llm": false,
+      "s1": true,
+      "p": 0.6,
+      "disabled": false,
+      "input": "",
+      "session_id": "sess-1",
+      "trace": true,
+      "memory": false
+    },
+    "expected": {
+      "value": {
+        "content": "No iterations completed",
+        "agent_name": "loop",
+        "status": "error",
+        "run_id": "run-1",
+        "turn_count": 0,
+        "agents_used": [],
+        "usage": [
+          0,
+          0,
+          0
+        ]
+      },
+      "calls": [],
+      "llm": [],
+      "turns": [],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "loop",
+        "user_query": "",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": []
+      },
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.loop.0027",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "c_3",
+      "model": "worker-model",
+      "temperature": 0.2,
+      "termination": {
+        "type": "custom",
+        "max_iterations": 2,
+        "tool_name": null,
+        "pattern": "(?P<w>DONE)",
+        "contains": "DONE",
+        "decision_prompt": "Grade it.",
+        "decision_max_tokens": 32,
+        "decision_temperature": null,
+        "system_one_threshold": 0.9
+      },
+      "replies": [
+        "done 42",
+        "oo ok",
+        {
+          "error": "",
+          "content": null
+        },
+        "done 42",
+        ""
+      ],
+      "llm_replies": [
+        "**Complete**",
+        "**Complete**",
+        {
+          "raise": "x"
+        },
+        "INCOMPLETE",
+        "**Complete**"
+      ],
+      "pass_llm": false,
+      "s1": true,
+      "p": null,
+      "disabled": false,
+      "input": "\"\udb83\udd7b\u0149\u1680\udbad\udc2a\u893c\u0398e",
+      "session_id": null,
+      "trace": true,
+      "memory": true
+    },
+    "expected": {
+      "value": {
+        "content": "oo ok",
+        "agent_name": "loop",
+        "status": "success",
+        "run_id": "run-1",
+        "turn_count": 2,
+        "agents_used": [],
+        "usage": [
+          6,
+          4,
+          10
+        ]
+      },
+      "calls": [
+        {
+          "agent": "c_3",
+          "input": "\"\udb83\udd7b\u0149\u1680\udbad\udc2a\u893c\u0398e",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "c_3",
+          "input": "Original task: \"\udb83\udd7b\u0149\u1680\udbad\udc2a\u893c\u0398e\n\nPrevious output (iteration 1):\ndone 42\n\nPlease continue improving or refining the output. If the task is complete, indicate completion.",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [],
+      "turns": [],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "loop",
+        "user_query": "\"\udb83\udd7b\u0149\u1680\udbad\udc2a\u893c\u0398e",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "loop",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "loop"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "c_3"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "c_3",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "c_3"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "done 42",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\"\udb83\udd7b\u0149\u1680\udbad\udc2a\u893c\u0398e"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "workflow_step",
+            "agent_name": "loop",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "loop"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 1,
+              "label": "c_3"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "llm_call",
+            "agent_name": "c_3",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "c_3"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "oo ok",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "Original task: \"\udb83\udd7b\u0149\u1680\udbad\udc2a\u893c\u0398e\n\nPrevious output (iteration 1):\ndone 42\n\nPlease continue improving or refining the output. If the task is complete, indicate completion."
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.loop.0028",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "a",
+      "model": "worker-model",
+      "temperature": null,
+      "termination": {
+        "type": "custom",
+        "max_iterations": 0,
+        "tool_name": "finish",
+        "pattern": "(?P<q>o)(?P=q)",
+        "contains": "ok",
+        "decision_prompt": "\u001f8",
+        "decision_max_tokens": 32,
+        "decision_temperature": 0.1,
+        "system_one_threshold": 0.9
+      },
+      "replies": [
+        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "stop STOP",
+        "stop STOP",
+        "ok",
+        "done 42"
+      ],
+      "llm_replies": [
+        "INCOMPLETE",
+        "COMPLETE",
+        "COMPLETE",
+        "**Complete**",
+        ""
+      ],
+      "pass_llm": true,
+      "s1": true,
+      "p": 0.2,
+      "disabled": false,
+      "input": "\u3000\u28d5",
+      "session_id": "",
+      "trace": true,
+      "memory": false
+    },
+    "expected": {
+      "value": {
+        "content": "No iterations completed",
+        "agent_name": "loop",
+        "status": "error",
+        "run_id": "run-1",
+        "turn_count": 0,
+        "agents_used": [],
+        "usage": [
+          0,
+          0,
+          0
+        ]
+      },
+      "calls": [],
+      "llm": [],
+      "turns": [],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "loop",
+        "user_query": "\u3000\u28d5",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": []
+      },
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.loop.0029",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "reviewer",
+      "model": "worker-model",
+      "temperature": 0.2,
+      "termination": {
+        "type": "custom",
+        "max_iterations": 0,
+        "tool_name": "finish",
+        "pattern": null,
+        "contains": null,
+        "decision_prompt": "Grade it.",
+        "decision_max_tokens": null,
+        "decision_temperature": null,
+        "system_one_threshold": 0.9
+      },
+      "replies": [
+        "DONE",
+        {
+          "tool": "search",
+          "content": "t"
+        },
+        "[DONE] x}",
+        "",
+        "{\"status\": \"done\"}"
+      ],
+      "llm_replies": [
+        "COMPLETE",
+        "",
+        {
+          "raise": "x"
+        },
+        null,
+        "INCOMPLETE"
+      ],
+      "pass_llm": true,
+      "s1": false,
+      "p": 0.95,
+      "disabled": false,
+      "input": "\uf1f9",
+      "session_id": null,
+      "trace": false,
+      "memory": false
+    },
+    "expected": {
+      "value": {
+        "content": "No iterations completed",
+        "agent_name": "loop",
+        "status": "error",
+        "run_id": "run-1",
+        "turn_count": 0,
+        "agents_used": [],
+        "usage": [
+          0,
+          0,
+          0
+        ]
+      },
+      "calls": [],
+      "llm": [],
+      "turns": [],
+      "persisted": 0,
+      "trace": null,
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.loop.0030",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "researcher",
+      "model": "worker-model",
+      "temperature": null,
+      "termination": {
+        "type": "llm_decision",
+        "max_iterations": 4,
+        "tool_name": null,
+        "pattern": "ok",
+        "contains": null,
+        "decision_prompt": "Grade it.",
+        "decision_max_tokens": null,
+        "decision_temperature": null,
+        "system_one_threshold": 0.5
+      },
+      "replies": [
+        "",
+        "{\"status\": \"done\"}",
+        "DONE",
+        "a-b\n",
+        "\udbe5\udf62"
+      ],
+      "llm_replies": [
+        "INCOMPLETE",
+        {
+          "raise": "x"
+        },
+        "",
+        "**Complete**",
+        "COMPLETE"
+      ],
+      "pass_llm": false,
+      "s1": false,
+      "p": 0.2,
+      "disabled": false,
+      "input": "\u30001m\f\u2029\u001f\ud857\udd44\u001fY\u2cd4",
+      "session_id": null,
+      "trace": true,
+      "memory": false
+    },
+    "expected": {
+      "value": {
+        "content": "a-b\n",
+        "agent_name": "loop",
+        "status": "success",
+        "run_id": "run-1",
+        "turn_count": 4,
+        "agents_used": [],
+        "usage": [
+          12,
+          8,
+          20
+        ]
+      },
+      "calls": [
+        {
+          "agent": "researcher",
+          "input": "\u30001m\f\u2029\u001f\ud857\udd44\u001fY\u2cd4",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "researcher",
+          "input": "Original task: \u30001m\f\u2029\u001f\ud857\udd44\u001fY\u2cd4\n\nPrevious output (iteration 1):\n\n\nPlease continue improving or refining the output. If the task is complete, indicate completion.",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "researcher",
+          "input": "Original task: \u30001m\f\u2029\u001f\ud857\udd44\u001fY\u2cd4\n\nPrevious output (iteration 2):\n{\"status\": \"done\"}\n\nPlease continue improving or refining the output. If the task is complete, indicate completion.",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "researcher",
+          "input": "Original task: \u30001m\f\u2029\u001f\ud857\udd44\u001fY\u2cd4\n\nPrevious output (iteration 3):\nDONE\n\nPlease continue improving or refining the output. If the task is complete, indicate completion.",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "Grade it.\n\nOriginal task:\n\u30001m\f\u2029\u001f\ud857\udd44\u001fY\u2cd4\n\nRecent iterations:\nIteration 1: ...\n\nCurrent output:\n\n\nIs the task complete? Respond with exactly 'COMPLETE' or 'CONTINUE':"
+            }
+          ],
+          "model": "worker-model",
+          "temperature": null,
+          "max_tokens": 4096,
+          "auto_session": true
+        },
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "Grade it.\n\nOriginal task:\n\u30001m\f\u2029\u001f\ud857\udd44\u001fY\u2cd4\n\nRecent iterations:\nIteration 1: ...\nIteration 2: {\"status\": \"done\"}...\n\nCurrent output:\n{\"status\": \"done\"}\n\nIs the task complete? Respond with exactly 'COMPLETE' or 'CONTINUE':"
+            }
+          ],
+          "model": "worker-model",
+          "temperature": null,
+          "max_tokens": 4096,
+          "auto_session": true
+        },
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "Grade it.\n\nOriginal task:\n\u30001m\f\u2029\u001f\ud857\udd44\u001fY\u2cd4\n\nRecent iterations:\nIteration 1: ...\nIteration 2: {\"status\": \"done\"}...\nIteration 3: DONE...\n\nCurrent output:\nDONE\n\nIs the task complete? Respond with exactly 'COMPLETE' or 'CONTINUE':"
+            }
+          ],
+          "model": "worker-model",
+          "temperature": null,
+          "max_tokens": 4096,
+          "auto_session": true
+        },
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "Grade it.\n\nOriginal task:\n\u30001m\f\u2029\u001f\ud857\udd44\u001fY\u2cd4\n\nRecent iterations:\nIteration 2: {\"status\": \"done\"}...\nIteration 3: DONE...\nIteration 4: a-b\n...\n\nCurrent output:\na-b\n\n\nIs the task complete? Respond with exactly 'COMPLETE' or 'CONTINUE':"
+            }
+          ],
+          "model": "worker-model",
+          "temperature": null,
+          "max_tokens": 4096,
+          "auto_session": true
+        }
+      ],
+      "turns": [],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "loop",
+        "user_query": "\u30001m\f\u2029\u001f\ud857\udd44\u001fY\u2cd4",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "loop",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "loop"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "researcher"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "researcher",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "researcher"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\u30001m\f\u2029\u001f\ud857\udd44\u001fY\u2cd4"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "workflow_step",
+            "agent_name": "loop",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "loop"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 1,
+              "label": "researcher"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "llm_call",
+            "agent_name": "researcher",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "researcher"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "{\"status\": \"done\"}",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "Original task: \u30001m\f\u2029\u001f\ud857\udd44\u001fY\u2cd4\n\nPrevious output (iteration 1):\n\n\nPlease continue improving or refining the output. If the task is complete, indicate completion."
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s5",
+            "kind": "workflow_step",
+            "agent_name": "loop",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "loop"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 2,
+              "label": "researcher"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s6",
+            "kind": "llm_call",
+            "agent_name": "researcher",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "researcher"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "DONE",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "Original task: \u30001m\f\u2029\u001f\ud857\udd44\u001fY\u2cd4\n\nPrevious output (iteration 2):\n{\"status\": \"done\"}\n\nPlease continue improving or refining the output. If the task is complete, indicate completion."
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s7",
+            "kind": "workflow_step",
+            "agent_name": "loop",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "loop"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 3,
+              "label": "researcher"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s8",
+            "kind": "llm_call",
+            "agent_name": "researcher",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "researcher"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "a-b\n",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "Original task: \u30001m\f\u2029\u001f\ud857\udd44\u001fY\u2cd4\n\nPrevious output (iteration 3):\nDONE\n\nPlease continue improving or refining the output. If the task is complete, indicate completion."
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.loop.0031",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "a",
+      "model": "worker-model",
+      "temperature": 0.7,
+      "termination": {
+        "type": "tool_call",
+        "max_iterations": 3,
+        "tool_name": "finish",
+        "pattern": "\\[DONE]",
+        "contains": null,
+        "decision_prompt": "\nr,",
+        "decision_max_tokens": null,
+        "decision_temperature": 0.5,
+        "system_one_threshold": 0.9
+      },
+      "replies": [
+        {
+          "tool": "finish",
+          "content": "t"
+        },
+        {
+          "raise": "8"
+        },
+        {
+          "tool": "search",
+          "content": "t"
+        },
+        {
+          "tool": "finish",
+          "content": "t"
+        },
+        "V\u60fa\u00df\u35c3\udbba\udd03\ub7ffk\u5a4b\udbbd\udee7a"
+      ],
+      "llm_replies": [
+        "",
+        "**Complete**",
+        "COMPLETE",
+        null,
+        {
+          "raise": "x"
+        }
+      ],
+      "pass_llm": true,
+      "s1": true,
+      "p": null,
+      "disabled": false,
+      "input": "i\u3ea2\u0130\u53c3 /\u001f\u200a",
+      "session_id": null,
+      "trace": true,
+      "memory": false
+    },
+    "expected": {
+      "value": {
+        "content": "t",
+        "agent_name": "loop",
+        "status": "success",
+        "run_id": "run-1",
+        "turn_count": 1,
+        "agents_used": [],
+        "usage": [
+          0,
+          0,
+          0
+        ]
+      },
+      "calls": [
+        {
+          "agent": "a",
+          "input": "i\u3ea2\u0130\u53c3 /\u001f\u200a",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [],
+      "turns": [],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "loop",
+        "user_query": "i\u3ea2\u0130\u53c3 /\u001f\u200a",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "loop",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "loop"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "a"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.loop.0032",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "b-2",
+      "model": "worker-model",
+      "temperature": 0.7,
+      "termination": {
+        "type": "llm_decision",
+        "max_iterations": 1,
+        "tool_name": null,
+        "pattern": null,
+        "contains": null,
+        "decision_prompt": "\u6dde",
+        "decision_max_tokens": null,
+        "decision_temperature": 0.1,
+        "system_one_threshold": 0.9
+      },
+      "replies": [
+        "",
+        null,
+        "6\u001f\ud0a41\u9df1\u4e2d\u2c67T",
+        "{\"status\": \"done\"}",
+        "ok"
+      ],
+      "llm_replies": [
+        {
+          "raise": "x"
+        },
+        "COMPLETE",
+        "",
+        {
+          "raise": "x"
+        },
+        "COMPLETE"
+      ],
+      "pass_llm": true,
+      "s1": true,
+      "p": null,
+      "disabled": false,
+      "input": "\ud81d\udebb\udbb8\udf33.V\ub8f2]\ufb01Y\u200az6\ufd5e\ufb61",
+      "session_id": null,
+      "trace": false,
+      "memory": false
+    },
+    "expected": {
+      "value": {
+        "content": "",
+        "agent_name": "loop",
+        "status": "success",
+        "run_id": "run-1",
+        "turn_count": 1,
+        "agents_used": [],
+        "usage": [
+          3,
+          2,
+          5
+        ]
+      },
+      "calls": [
+        {
+          "agent": "b-2",
+          "input": "\ud81d\udebb\udbb8\udf33.V\ub8f2]\ufb01Y\u200az6\ufd5e\ufb61",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "\u6dde\n\nOriginal task:\n\ud81d\udebb\udbb8\udf33.V\ub8f2]\ufb01Y\u200az6\ufd5e\ufb61\n\nRecent iterations:\nIteration 1: ...\n\nCurrent output:\n\n\nIs the task complete? Respond with exactly 'COMPLETE' or 'CONTINUE':"
+            }
+          ],
+          "model": "worker-model",
+          "temperature": 0.1,
+          "max_tokens": 4096,
+          "auto_session": true
+        }
+      ],
+      "turns": [],
+      "persisted": 0,
+      "trace": null,
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.loop.0033",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "b-2",
+      "model": "m2",
+      "temperature": null,
+      "termination": {
+        "type": "system_one_classifier",
+        "max_iterations": 1,
+        "tool_name": "finish",
+        "pattern": "\\[DONE]",
+        "contains": null,
+        "decision_prompt": "\u0000L\u0007\u001d^\u00a0",
+        "decision_max_tokens": 32,
+        "decision_temperature": 0.1,
+        "system_one_threshold": 0.9
+      },
+      "replies": [
+        "a-b\n",
+        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "stop STOP",
+        "ok\n",
+        "a\nb"
+      ],
+      "llm_replies": [
+        {
+          "raise": "x"
+        },
+        null,
+        "COMPLETE",
+        {
+          "raise": "x"
+        },
+        ""
+      ],
+      "pass_llm": true,
+      "s1": true,
+      "p": 0.95,
+      "disabled": false,
+      "input": "Z\udbe4\udd2a&&",
+      "session_id": "sess-1",
+      "trace": true,
+      "memory": true
+    },
+    "expected": {
+      "value": {
+        "content": "a-b\n",
+        "agent_name": "loop",
+        "status": "success",
+        "run_id": "run-1",
+        "turn_count": 1,
+        "agents_used": [],
+        "usage": [
+          3,
+          2,
+          5
+        ]
+      },
+      "calls": [
+        {
+          "agent": "b-2",
+          "input": "Z\udbe4\udd2a&&",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [],
+      "turns": [
+        [
+          "sess-1",
+          "Z\udbe4\udd2a&&",
+          "a-b\n",
+          "mem"
+        ]
+      ],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "loop",
+        "user_query": "Z\udbe4\udd2a&&",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "loop",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "loop"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "b-2"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "b-2",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "b-2"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "a-b\n",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "Z\udbe4\udd2a&&"
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "states": [
+        {
+          "task": "Z\udbe4\udd2a&&",
+          "latest_output": "a-b\n"
+        }
+      ],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.loop.0034",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "b-2",
+      "model": "m2",
+      "temperature": 0.7,
+      "termination": {
+        "type": "tool_call",
+        "max_iterations": 1,
+        "tool_name": "finish",
+        "pattern": "(?P<w>DONE)",
+        "contains": null,
+        "decision_prompt": "Grade it.",
+        "decision_max_tokens": null,
+        "decision_temperature": 0.5,
+        "system_one_threshold": 1.0
+      },
+      "replies": [
+        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        {
+          "tool": null,
+          "content": "t"
+        },
+        {
+          "error": "breaker open",
+          "content": "prose"
+        },
+        {
+          "tool": null,
+          "content": "t"
+        },
+        {
+          "tool": "finish",
+          "content": "t"
+        }
+      ],
+      "llm_replies": [
+        "",
+        "",
+        {
+          "raise": "x"
+        },
+        null,
+        {
+          "raise": "x"
+        }
+      ],
+      "pass_llm": true,
+      "s1": false,
+      "p": 0.2,
+      "disabled": false,
+      "input": "\udba3\udd14\u2a75\u000b\u43fe6\ue000G\u200a\\y\u2000\u1c7e\uffff",
+      "session_id": "sess-1",
+      "trace": true,
+      "memory": true
+    },
+    "expected": {
+      "value": {
+        "content": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "agent_name": "loop",
+        "status": "success",
+        "run_id": "run-1",
+        "turn_count": 1,
+        "agents_used": [],
+        "usage": [
+          3,
+          2,
+          5
+        ]
+      },
+      "calls": [
+        {
+          "agent": "b-2",
+          "input": "\udba3\udd14\u2a75\u000b\u43fe6\ue000G\u200a\\y\u2000\u1c7e\uffff",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [],
+      "turns": [
+        [
+          "sess-1",
+          "\udba3\udd14\u2a75\u000b\u43fe6\ue000G\u200a\\y\u2000\u1c7e\uffff",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "mem"
+        ]
+      ],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "loop",
+        "user_query": "\udba3\udd14\u2a75\u000b\u43fe6\ue000G\u200a\\y\u2000\u1c7e\uffff",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "loop",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "loop"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "b-2"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "b-2",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "b-2"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\udba3\udd14\u2a75\u000b\u43fe6\ue000G\u200a\\y\u2000\u1c7e\uffff"
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.loop.0035",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "researcher",
+      "model": "m2",
+      "temperature": 0.7,
+      "termination": {
+        "type": "llm_decision",
+        "max_iterations": 4,
+        "tool_name": null,
+        "pattern": "(?i)done\\b",
+        "contains": null,
+        "decision_prompt": "Grade it.",
+        "decision_max_tokens": 32,
+        "decision_temperature": null,
+        "system_one_threshold": 1.0
+      },
+      "replies": [
+        "ok\n",
+        {
+          "error": "",
+          "content": null
+        },
+        "a\nb",
+        {
+          "tool": "search",
+          "content": "t"
+        },
+        "done 42"
+      ],
+      "llm_replies": [
+        {
+          "raise": "x"
+        },
+        null,
+        "**Complete**",
+        {
+          "raise": "x"
+        },
+        {
+          "raise": "x"
+        }
+      ],
+      "pass_llm": false,
+      "s1": false,
+      "p": 0.2,
+      "disabled": false,
+      "input": "\u2009\uab70",
+      "session_id": "",
+      "trace": true,
+      "memory": true
+    },
+    "expected": {
+      "error": {
+        "error": "LoopWorkflowError",
+        "message": "[ORCHESTRATOR_ERROR] Iteration 2 failed: iteration failed | Context: run_id=run-1, workflow_type=loop, iteration=2 | Caused by: RuntimeError: iteration failed"
+      },
+      "calls": [
+        {
+          "agent": "researcher",
+          "input": "\u2009\uab70",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "researcher",
+          "input": "Original task: \u2009\uab70\n\nPrevious output (iteration 1):\nok\n\n\nPlease continue improving or refining the output. If the task is complete, indicate completion.",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "Grade it.\n\nOriginal task:\n\u2009\uab70\n\nRecent iterations:\nIteration 1: ok\n...\n\nCurrent output:\nok\n\n\nIs the task complete? Respond with exactly 'COMPLETE' or 'CONTINUE':"
+            }
+          ],
+          "model": "m2",
+          "temperature": null,
+          "max_tokens": 32,
+          "auto_session": true
+        }
+      ],
+      "turns": [],
+      "persisted": 0,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "loop",
+        "user_query": "\u2009\uab70",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "loop",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "loop"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "researcher"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "researcher",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "researcher"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "ok\n",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "\u2009\uab70"
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "workflow_step",
+            "agent_name": "loop",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "loop"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 1,
+              "label": "researcher"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.loop.0036",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "writer",
+      "model": "worker-model",
+      "temperature": 0.7,
+      "termination": {
+        "type": "custom",
+        "max_iterations": 2,
+        "tool_name": "finish",
+        "pattern": "a\\-b",
+        "contains": null,
+        "decision_prompt": null,
+        "decision_max_tokens": null,
+        "decision_temperature": null,
+        "system_one_threshold": 0.9
+      },
+      "replies": [
+        null,
+        "DONE",
+        {
+          "error": "",
+          "content": null
+        },
+        "ok",
+        {
+          "raise": ""
+        }
+      ],
+      "llm_replies": [
+        {
+          "raise": "x"
+        },
+        "**Complete**",
+        "**Complete**",
+        "CONTINUE",
+        "COMPLETE"
+      ],
+      "pass_llm": false,
+      "s1": false,
+      "p": null,
+      "disabled": true,
+      "input": "F\uc369\u200b ",
+      "session_id": null,
+      "trace": true,
+      "memory": true
+    },
+    "expected": {
+      "value": {
+        "content": "DONE",
+        "agent_name": "loop",
+        "status": "success",
+        "run_id": "run-1",
+        "turn_count": 2,
+        "agents_used": [],
+        "usage": [
+          6,
+          4,
+          10
+        ]
+      },
+      "calls": [
+        {
+          "agent": "writer",
+          "input": "F\uc369\u200b ",
+          "pipeline_context": null,
+          "suppress": true
+        },
+        {
+          "agent": "writer",
+          "input": "Original task: F\uc369\u200b \n\nPrevious output (iteration 1):\nNone\n\nPlease continue improving or refining the output. If the task is complete, indicate completion.",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [],
+      "turns": [],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "loop",
+        "user_query": "F\uc369\u200b ",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "loop",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "loop"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "writer"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "writer",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "writer"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "F\uc369\u200b "
+              }
+            ],
+            "data_labels": []
+          },
+          {
+            "step_id": "s3",
+            "kind": "workflow_step",
+            "agent_name": "loop",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "loop"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 1,
+              "label": "writer"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s4",
+            "kind": "llm_call",
+            "agent_name": "writer",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "writer"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "DONE",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "Original task: F\uc369\u200b \n\nPrevious output (iteration 1):\nNone\n\nPlease continue improving or refining the output. If the task is complete, indicate completion."
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.loop.0037",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "reviewer",
+      "model": "m2",
+      "temperature": null,
+      "termination": {
+        "type": "system_one_classifier",
+        "max_iterations": 1,
+        "tool_name": "finish",
+        "pattern": "x}",
+        "contains": null,
+        "decision_prompt": "",
+        "decision_max_tokens": null,
+        "decision_temperature": null,
+        "system_one_threshold": 1.0
+      },
+      "replies": [
+        "oo ok",
+        {
+          "error": "breaker open",
+          "content": "prose"
+        },
+        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "\u00c5\udb85\udf68\udbab\udc1e\u205f\u0000 \u0832",
+        {
+          "error": "",
+          "content": null
+        }
+      ],
+      "llm_replies": [
+        "INCOMPLETE",
+        {
+          "raise": "x"
+        },
+        "INCOMPLETE",
+        "**Complete**",
+        "INCOMPLETE"
+      ],
+      "pass_llm": true,
+      "s1": true,
+      "p": 0.95,
+      "disabled": false,
+      "input": "%\ud843\udcddU(m\ud864\udd7bLV\ud861\udf1a\u3000\uf413",
+      "session_id": "",
+      "trace": true,
+      "memory": false
+    },
+    "expected": {
+      "value": {
+        "content": "oo ok",
+        "agent_name": "loop",
+        "status": "success",
+        "run_id": "run-1",
+        "turn_count": 1,
+        "agents_used": [],
+        "usage": [
+          3,
+          2,
+          5
+        ]
+      },
+      "calls": [
+        {
+          "agent": "reviewer",
+          "input": "%\ud843\udcddU(m\ud864\udd7bLV\ud861\udf1a\u3000\uf413",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [],
+      "turns": [],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "loop",
+        "user_query": "%\ud843\udcddU(m\ud864\udd7bLV\ud861\udf1a\u3000\uf413",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "loop",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "loop"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "reviewer"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          },
+          {
+            "step_id": "s2",
+            "kind": "llm_call",
+            "agent_name": "reviewer",
+            "turn": 1,
+            "parent_id": null,
+            "agent_stack": [
+              "reviewer"
+            ],
+            "input": null,
+            "decision": "final_answer",
+            "rationale": null,
+            "output": "oo ok",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": [
+              {
+                "role": "user",
+                "content": "%\ud843\udcddU(m\ud864\udd7bLV\ud861\udf1a\u3000\uf413"
+              }
+            ],
+            "data_labels": []
+          }
+        ]
+      },
+      "states": [
+        {
+          "task": "%\ud843\udcddU(m\ud864\udd7bLV\ud861\udf1a\u3000\uf413",
+          "latest_output": "oo ok"
+        }
+      ],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.loop.0038",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "writer",
+      "model": "worker-model",
+      "temperature": 0.7,
+      "termination": {
+        "type": "tool_call",
+        "max_iterations": 1,
+        "tool_name": "finish",
+        "pattern": "a\\-b",
+        "contains": null,
+        "decision_prompt": null,
+        "decision_max_tokens": null,
+        "decision_temperature": null,
+        "system_one_threshold": 0.9
+      },
+      "replies": [
+        {
+          "tool": null,
+          "content": "t"
+        },
+        {
+          "tool": "search",
+          "content": "t"
+        },
+        {
+          "tool": "search",
+          "content": "t"
+        },
+        {
+          "tool": null,
+          "content": "t"
+        },
+        {
+          "error": "breaker open",
+          "content": "prose"
+        }
+      ],
+      "llm_replies": [
+        {
+          "raise": "x"
+        },
+        null,
+        "**Complete**",
+        "CONTINUE",
+        "**Complete**"
+      ],
+      "pass_llm": false,
+      "s1": false,
+      "p": 0.6,
+      "disabled": true,
+      "input": "\u202f\ue58c\ud86a\udec9~\ufe24\ud74bFq\u1680\u0149\u2029",
+      "session_id": null,
+      "trace": true,
+      "memory": false
+    },
+    "expected": {
+      "error": {
+        "error": "LoopWorkflowError",
+        "message": "[ORCHESTRATOR_ERROR] Iteration 1 failed: 'NoneType' object has no attribute 'get' | Context: run_id=run-1, workflow_type=loop, iteration=1 | Caused by: AttributeError: 'NoneType' object has no attribute 'get'"
+      },
+      "calls": [
+        {
+          "agent": "writer",
+          "input": "\u202f\ue58c\ud86a\udec9~\ufe24\ud74bFq\u1680\u0149\u2029",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [],
+      "turns": [],
+      "persisted": 0,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "loop",
+        "user_query": "\u202f\ue58c\ud86a\udec9~\ufe24\ud74bFq\u1680\u0149\u2029",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "loop",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "loop"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "writer"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  },
+  {
+    "id": "workflow-iterative.loop.0039",
+    "area": "workflow-iterative",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "agent": "writer",
+      "model": "worker-model",
+      "temperature": 0.7,
+      "termination": {
+        "type": "output_match",
+        "max_iterations": 1,
+        "tool_name": "finish",
+        "pattern": "\\[DONE]",
+        "contains": null,
+        "decision_prompt": "Grade it.",
+        "decision_max_tokens": null,
+        "decision_temperature": null,
+        "system_one_threshold": 0.9
+      },
+      "replies": [
+        {
+          "tool": "",
+          "content": "t"
+        },
+        {
+          "error": "",
+          "content": null
+        },
+        "G\u2008\u47e7'\ud863\ude72",
+        "\u00e9 \u00e9",
+        "_\udb40\udc01\ud835\udd18\u000b\u00a0\"j\u03a3\u42b7"
+      ],
+      "llm_replies": [
+        "CONTINUE",
+        {
+          "raise": "x"
+        },
+        "CONTINUE",
+        null,
+        ""
+      ],
+      "pass_llm": false,
+      "s1": false,
+      "p": 0.2,
+      "disabled": false,
+      "input": "\u9db16\u42db\u63dc\udbb1\udc45mZ*",
+      "session_id": "",
+      "trace": true,
+      "memory": false
+    },
+    "expected": {
+      "value": {
+        "content": "t",
+        "agent_name": "loop",
+        "status": "success",
+        "run_id": "run-1",
+        "turn_count": 1,
+        "agents_used": [],
+        "usage": [
+          0,
+          0,
+          0
+        ]
+      },
+      "calls": [
+        {
+          "agent": "writer",
+          "input": "\u9db16\u42db\u63dc\udbb1\udc45mZ*",
+          "pipeline_context": null,
+          "suppress": true
+        }
+      ],
+      "llm": [],
+      "turns": [],
+      "persisted": 1,
+      "trace": {
+        "run_id": "run-1",
+        "root_agent": "loop",
+        "user_query": "\u9db16\u42db\u63dc\udbb1\udc45mZ*",
+        "parent_run_id": null,
+        "forked_from_step": null,
+        "edit": null,
+        "handoff_chain": [],
+        "steps": [
+          {
+            "step_id": "s1",
+            "kind": "workflow_step",
+            "agent_name": "loop",
+            "turn": 0,
+            "parent_id": null,
+            "agent_stack": [
+              "loop"
+            ],
+            "input": null,
+            "decision": {
+              "stage": 0,
+              "label": "writer"
+            },
+            "rationale": null,
+            "output": null,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0,
+            "status": "ok",
+            "error": null,
+            "messages_snapshot": null,
+            "data_labels": []
+          }
+        ]
+      },
+      "states": [],
+      "suppress": true,
+      "hist": null
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    }
+  }
+]

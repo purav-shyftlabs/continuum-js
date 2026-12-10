@@ -1,0 +1,177 @@
+{
+  "schema": "continuum-cassette/1",
+  "recorded_with": {
+    "sdk": "python",
+    "version": "2.1.0",
+    "at": "2026-12-10T18:57:42.212475+00:00",
+    "synthetic": true,
+    "note": "synthetic, re-record in nightly"
+  },
+  "interactions": [
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Analyze this user request and determine which agent should handle it.\n\nAvailable agents:\n- w0-b: w0-b handles billing refund\n- w1-b: w1-b handles server outage\n\nUser request: beta café alpha q\"uote back\\slash billing refund\n\nRespond with ONLY the agent name from the list above, or \"none\" if no agent fits.\nAgent name:"
+            }
+          ],
+          "max_tokens": 4096,
+          "temperature": 0.1
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wf140bedbf",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "none",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 14,
+            "completion_tokens": 5,
+            "total_tokens": 19
+          }
+        },
+        "sse": null
+      }
+    },
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "system",
+              "content": "naïve naïve"
+            },
+            {
+              "role": "user",
+              "content": "beta café alpha q\"uote back\\slash billing refund"
+            }
+          ],
+          "temperature": 0.7
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wfe0363a2b",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "🙂 q\"uote gamma 42 42 gamma 🙂 naïve 42",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 12,
+            "completion_tokens": 5,
+            "total_tokens": 17
+          }
+        },
+        "sse": null
+      }
+    }
+  ],
+  "call": {
+    "name": "router_llm-00",
+    "pattern": "router_llm",
+    "base": "router_llm",
+    "input": "beta café alpha q\"uote back\\slash billing refund",
+    "agents": [
+      {
+        "name": "w0-b",
+        "instructions": "🙂 alpha gamma 🙂"
+      },
+      {
+        "name": "w1-b",
+        "instructions": "naïve naïve"
+      }
+    ],
+    "merge": "structured",
+    "pass_full_history": false,
+    "max_iterations": 1,
+    "max_reflections": 1,
+    "summarise": true,
+    "truncate_chars": 2000,
+    "replanning": false,
+    "max_steps": 2,
+    "fork_pick": 0.8982810231302054,
+    "fork_edit": "back\\slash",
+    "seed": "20261211:router_llm:0",
+    "expected": {
+      "response": {
+        "content": "🙂 q\"uote gamma 42 42 gamma 🙂 naïve 42",
+        "status": "success",
+        "error": null,
+        "turn_count": 1,
+        "agent_name": "wf-router_llm",
+        "agents_used": [
+          "wf-router_llm",
+          "w1-b"
+        ],
+        "usage": [
+          12,
+          5,
+          17
+        ],
+        "trace": "{\"completed_at\": \"<ts>\", \"created_at\": \"<ts>\", \"edit\": null, \"final_response\": \"🙂 q\\\"uote gamma 42 42 gamma 🙂 naïve 42\", \"forked_from_step\": null, \"handoff_chain\": [], \"metrics\": {\"agents\": [\"w1-b\", \"wf-router_llm\"], \"error_count\": 0, \"step_count\": 2, \"total_latency_ms\": 0, \"total_tokens\": 17, \"turn_count\": 1}, \"parent_run_id\": null, \"root_agent\": \"wf-router_llm\", \"run_id\": \"<id>\", \"schema_version\": 2, \"status\": \"success\", \"steps\": [{\"agent_name\": \"wf-router_llm\", \"agent_stack\": [\"wf-router_llm\"], \"completion_tokens\": 0, \"data_labels\": [], \"decision\": {\"forced\": false, \"route\": \"w1-b\"}, \"error\": null, \"input\": \"beta café alpha q\\\"uote back\\\\slash billing refund\", \"kind\": \"routing\", \"latency_ms\": 0, \"messages_snapshot\": null, \"output\": null, \"parent_id\": null, \"prompt_tokens\": 0, \"rationale\": \"routed to w1-b\", \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s1\", \"total_tokens\": 0, \"turn\": 0}, {\"agent_name\": \"w1-b\", \"agent_stack\": [\"w1-b\"], \"completion_tokens\": 5, \"data_labels\": [], \"decision\": \"final_answer\", \"error\": null, \"input\": null, \"kind\": \"llm_call\", \"latency_ms\": 0, \"messages_snapshot\": [{\"content\": \"naïve naïve\", \"role\": \"system\"}, {\"content\": \"beta café alpha q\\\"uote back\\\\slash billing refund\", \"role\": \"user\"}], \"output\": \"🙂 q\\\"uote gamma 42 42 gamma 🙂 naïve 42\", \"parent_id\": null, \"prompt_tokens\": 12, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s2\", \"total_tokens\": 17, \"turn\": 1}], \"user_query\": \"beta café alpha q\\\"uote back\\\\slash billing refund\"}"
+      }
+    }
+  }
+}

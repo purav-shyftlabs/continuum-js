@@ -1,0 +1,3593 @@
+[
+  {
+    "id": "trace.override.0000",
+    "area": "trace",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "messages": [],
+      "override": {
+        "replace_last_user": "@!\u001c\u3a23\u2106Be\u2028\u4e17",
+        "append": {
+          "role": "assistant",
+          "content": "\u202fYY\u0f3f\u1270:\ud835\udd18\u424b@"
+        }
+      }
+    },
+    "expected": [
+      {
+        "role": "assistant",
+        "content": "\u202fYY\u0f3f\u1270:\ud835\udd18\u424b@"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "fork.apply_override: system, set_tool_result, replace_last_user, append, in that order"
+  },
+  {
+    "id": "trace.override.0001",
+    "area": "trace",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "messages": [
+        {
+          "role": "tool",
+          "content": null,
+          "tool_call_id": ""
+        },
+        {
+          "role": "system",
+          "content": "T\u2029\u4352m\ua902=\u200aa\u89ef\ud83d\ude00`;\u477b\ud879\udfa3\u2009n\t\udbff\udfff\ud841\udd10\u200a"
+        }
+      ],
+      "override": null
+    },
+    "expected": [
+      {
+        "role": "tool",
+        "content": null,
+        "tool_call_id": ""
+      },
+      {
+        "role": "system",
+        "content": "T\u2029\u4352m\ua902=\u200aa\u89ef\ud83d\ude00`;\u477b\ud879\udfa3\u2009n\t\udbff\udfff\ud841\udd10\u200a"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "fork.apply_override: system, set_tool_result, replace_last_user, append, in that order"
+  },
+  {
+    "id": "trace.override.0002",
+    "area": "trace",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "messages": [
+        {
+          "role": "assistant",
+          "content": {
+            "\ud846\ude39\uf2b9\t\ufc17C\u2001": {
+              "M@'\ud863\uddde4*": 621,
+              "\u18f2\u00e2vD": 8.660985535648464e-05,
+              "\u200a\ud852\udd9c": "<\u1680\u001bom\ud855\udf87[\uae9d\udbae\ude20"
+            },
+            "\ud6b4\u1e9e\udb96\udf0e\u60eft\uab70": "Q\u659f\u00ad",
+            "\u467b\ub15a\u01c5ac\u8be4": "\ud875\ude85\u669c\ud5f8\u697b\ud859\udd43r\u133f\udb91\udd63\""
+          }
+        },
+        {
+          "role": "user",
+          "content": "\u9d82\ud859\udc29\u4b0a\u0a71\u3a6eN\u2004\ud801\udc00?\ud867\udd55\udbc1\udd71\ue000\ud85e\udfaa\udb92\udc0dV\r"
+        },
+        {
+          "role": "assistant",
+          "content": -2145.74609375
+        },
+        {
+          "role": "system",
+          "content": "}\r\u202f\f\ud886\uddd6\ud83d\ude00\u494a5V\udbc8\uddce \u624f\u809fk\u2005V"
+        },
+        {
+          "role": "assistant",
+          "content": "I\udbd1\ude72\u001f"
+        },
+        {
+          "role": "assistant",
+          "content": "\ua7d0[\uef0fJ_\ufb01\ufb01\u87ad|\u38f4\ud86e\udeb0\udbb5\udde4|\u202f\u1e9e\u9583"
+        }
+      ],
+      "override": {
+        "replace_last_user": "\ue000\u03a3'f\u4aa4\ud801\udc00\ue356",
+        "append": {
+          "role": "assistant",
+          "content": "R\u8411,\ua65f\u205fD\u3c87E  \ue61b"
+        }
+      }
+    },
+    "expected": [
+      {
+        "role": "assistant",
+        "content": {
+          "\ud846\ude39\uf2b9\t\ufc17C\u2001": {
+            "M@'\ud863\uddde4*": 621,
+            "\u18f2\u00e2vD": 8.660985535648464e-05,
+            "\u200a\ud852\udd9c": "<\u1680\u001bom\ud855\udf87[\uae9d\udbae\ude20"
+          },
+          "\ud6b4\u1e9e\udb96\udf0e\u60eft\uab70": "Q\u659f\u00ad",
+          "\u467b\ub15a\u01c5ac\u8be4": "\ud875\ude85\u669c\ud5f8\u697b\ud859\udd43r\u133f\udb91\udd63\""
+        }
+      },
+      {
+        "role": "user",
+        "content": "\ue000\u03a3'f\u4aa4\ud801\udc00\ue356"
+      },
+      {
+        "role": "assistant",
+        "content": -2145.74609375
+      },
+      {
+        "role": "system",
+        "content": "}\r\u202f\f\ud886\uddd6\ud83d\ude00\u494a5V\udbc8\uddce \u624f\u809fk\u2005V"
+      },
+      {
+        "role": "assistant",
+        "content": "I\udbd1\ude72\u001f"
+      },
+      {
+        "role": "assistant",
+        "content": "\ua7d0[\uef0fJ_\ufb01\ufb01\u87ad|\u38f4\ud86e\udeb0\udbb5\udde4|\u202f\u1e9e\u9583"
+      },
+      {
+        "role": "assistant",
+        "content": "R\u8411,\ua65f\u205fD\u3c87E  \ue61b"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "fork.apply_override: system, set_tool_result, replace_last_user, append, in that order"
+  },
+  {
+    "id": "trace.override.0003",
+    "area": "trace",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "messages": [
+        {
+          "role": "tool",
+          "content": [
+            7.555252391237998e-05,
+            false
+          ],
+          "tool_call_id": "call-2"
+        },
+        {
+          "role": "tool",
+          "content": null,
+          "tool_call_id": "call-2"
+        },
+        {
+          "role": "user",
+          "content": "I\u00c5 v\ud84a\ude73\u1112\uf7a7\u00c5|\u5cce\ue7cck J\ud834\udf51\uf021'"
+        },
+        {
+          "role": "tool",
+          "content": null,
+          "tool_call_id": "call-2"
+        },
+        {
+          "role": "user",
+          "content": null
+        }
+      ],
+      "override": {
+        "set_tool_result": {
+          "tool_call_id": null,
+          "content": []
+        }
+      }
+    },
+    "expected": [
+      {
+        "role": "tool",
+        "content": [
+          7.555252391237998e-05,
+          false
+        ],
+        "tool_call_id": "call-2"
+      },
+      {
+        "role": "tool",
+        "content": null,
+        "tool_call_id": "call-2"
+      },
+      {
+        "role": "user",
+        "content": "I\u00c5 v\ud84a\ude73\u1112\uf7a7\u00c5|\u5cce\ue7cck J\ud834\udf51\uf021'"
+      },
+      {
+        "role": "tool",
+        "content": null,
+        "tool_call_id": "call-2"
+      },
+      {
+        "role": "user",
+        "content": null
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "fork.apply_override: system, set_tool_result, replace_last_user, append, in that order"
+  },
+  {
+    "id": "trace.override.0004",
+    "area": "trace",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "messages": [],
+      "override": {
+        "system": "\tE\ud84c\udf92h\u200b\udbd6\udde6\u01c5\r\udbff\ude91N\ufeff>|V\u4e5a\u6138\u8e50:\udbd7\udf7c",
+        "set_tool_result": {
+          "tool_call_id": "call-1",
+          "content": {
+            "\u6f06\u00a0\ub70dE": -841.2257360216254,
+            "E\udbb0\ude39p=\u2c70L": {
+              "\u1680": "\u77f9rZ\uf4a1\u9af4\u0a1aF\ua079q",
+              "": -8458532657673280,
+              "k\u0085Ag\u5ad8": "\u1bde\u6c9c\ud835\udd18\u2005\u5434\u89e0\u2cd2"
+            },
+            ";": {
+              "\ud83d\ude00\uf5f6\u068e#T": -509
+            }
+          }
+        },
+        "replace_last_user": "\u20010",
+        "append": {
+          "role": "user",
+          "content": "\u1e9e\n\\[+-\ud801\udc00\u7636\t\udba2\udd4b\u3020\ud85a\udd62\u2000\u0600"
+        }
+      }
+    },
+    "expected": [
+      {
+        "role": "system",
+        "content": "\tE\ud84c\udf92h\u200b\udbd6\udde6\u01c5\r\udbff\ude91N\ufeff>|V\u4e5a\u6138\u8e50:\udbd7\udf7c"
+      },
+      {
+        "role": "user",
+        "content": "\u1e9e\n\\[+-\ud801\udc00\u7636\t\udba2\udd4b\u3020\ud85a\udd62\u2000\u0600"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "fork.apply_override: system, set_tool_result, replace_last_user, append, in that order"
+  },
+  {
+    "id": "trace.override.0005",
+    "area": "trace",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "messages": [
+        {
+          "role": "tool",
+          "content": "3",
+          "tool_call_id": "`\ud87b\udca0\udb9e\udf48\u000b;c"
+        },
+        {
+          "role": "tool",
+          "content": [
+            {
+              "-z": "\u03a3",
+              "": null
+            },
+            -345,
+            {
+              "k}-": "\ud86e\udd06",
+              "\ud81f\uddacP\ua021\ua705\"": "D>\u00a0a",
+              " \u34a5": "1.\ub1c4\uab70\u0149\u3fd6\u2002\u0130\u000b",
+              "\u713a\u811f\udb87\udc2c\ud853\uddf0\u001d": "\ud656\u0149\ue8f5[\u205f^\ud855\udf4d\u87a6"
+            }
+          ],
+          "tool_call_id": "v5\u007fO9\ud294"
+        },
+        {
+          "role": "user",
+          "content": [
+            [],
+            {
+              "\f\u76bc\u9bb6\uc41b": "A\u2004.\u8901",
+              "": "g\u1054\ud835\udd27",
+              "\udbe4\udc7cg\ud858\ude3a\uede01": 454,
+              "<\u001f\ue000\u6a21": "\udbdc\udfae\ud854\udd6bC\ub73a\u001b"
+            },
+            [
+              "\u0378\udbdc\udd5cK\u000b^\u34a7\ufb01\uaf83\u00df\ud56e!\udbd3\udd8c",
+              "\udb40\udc01\u149b%\u9948"
+            ],
+            [
+              -1983824490514832,
+              null,
+              "\u92a3\u2002\u2001"
+            ]
+          ]
+        }
+      ],
+      "override": {
+        "system": "`4\ufeff\u4870\ue89c/",
+        "set_tool_result": {
+          "tool_call_id": null,
+          "content": "`-\udbbe\udf7d\ub1ef\uc373h#{\udbff\udcf5\u31f6\u1f18@"
+        },
+        "replace_last_user": "\u6235\ub1a9\r\udbb0\udeeb"
+      }
+    },
+    "expected": [
+      {
+        "role": "system",
+        "content": "`4\ufeff\u4870\ue89c/"
+      },
+      {
+        "role": "tool",
+        "content": "3",
+        "tool_call_id": "`\ud87b\udca0\udb9e\udf48\u000b;c"
+      },
+      {
+        "role": "tool",
+        "content": [
+          {
+            "-z": "\u03a3",
+            "": null
+          },
+          -345,
+          {
+            "k}-": "\ud86e\udd06",
+            "\ud81f\uddacP\ua021\ua705\"": "D>\u00a0a",
+            " \u34a5": "1.\ub1c4\uab70\u0149\u3fd6\u2002\u0130\u000b",
+            "\u713a\u811f\udb87\udc2c\ud853\uddf0\u001d": "\ud656\u0149\ue8f5[\u205f^\ud855\udf4d\u87a6"
+          }
+        ],
+        "tool_call_id": "v5\u007fO9\ud294"
+      },
+      {
+        "role": "user",
+        "content": "\u6235\ub1a9\r\udbb0\udeeb"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "fork.apply_override: system, set_tool_result, replace_last_user, append, in that order"
+  },
+  {
+    "id": "trace.override.0006",
+    "area": "trace",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "messages": [
+        {
+          "role": "assistant",
+          "content": null
+        },
+        {
+          "role": "system",
+          "content": 281
+        },
+        {
+          "role": "tool",
+          "content": null,
+          "tool_call_id": "call-2"
+        }
+      ],
+      "override": {
+        "replace_last_user": "'\\KiU\ud835\udd18[\udbe1\udc70\u1e9eSno*1\u01c5\u200b\udb85\udd1bS6\uc44f"
+      }
+    },
+    "expected": [
+      {
+        "role": "assistant",
+        "content": null
+      },
+      {
+        "role": "system",
+        "content": 281
+      },
+      {
+        "role": "tool",
+        "content": null,
+        "tool_call_id": "call-2"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "fork.apply_override: system, set_tool_result, replace_last_user, append, in that order"
+  },
+  {
+    "id": "trace.override.0007",
+    "area": "trace",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "messages": [
+        {
+          "role": "assistant",
+          "content": null
+        },
+        {
+          "role": "assistant",
+          "content": null
+        },
+        {
+          "role": "assistant",
+          "content": "L\u200b\u3328\uae8e"
+        }
+      ],
+      "override": {
+        "system": "-W\uf66b\u007f9\u04a0Ssu",
+        "set_tool_result": {
+          "tool_call_id": null,
+          "content": [
+            {
+              "\uab70\u2003\ud805\udc85": -843,
+              "l\ua732\udbeb\udc5a-\udb83\uddf9%": "\udbdb\udcda<\u527b\u3202*w8\u7c9c\u5c81#"
+            }
+          ]
+        },
+        "replace_last_user": "\udbff\udfff\u2009"
+      }
+    },
+    "expected": [
+      {
+        "role": "system",
+        "content": "-W\uf66b\u007f9\u04a0Ssu"
+      },
+      {
+        "role": "assistant",
+        "content": null
+      },
+      {
+        "role": "assistant",
+        "content": null
+      },
+      {
+        "role": "assistant",
+        "content": "L\u200b\u3328\uae8e"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "fork.apply_override: system, set_tool_result, replace_last_user, append, in that order"
+  },
+  {
+    "id": "trace.override.0008",
+    "area": "trace",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "messages": [
+        {
+          "role": "assistant",
+          "content": [
+            [
+              true,
+              "",
+              "\u6f55\ud835\udd18',\u200a\ufeffG\u200b\\\u0085",
+              592
+            ],
+            {
+              "y": "\uebfe\u45bc\u3892\uaa57",
+              "\u2009": false
+            },
+            [
+              -974.9912109375,
+              -247,
+              "\u0866\uf606",
+              "\u6790\u1e9e\u2a35i "
+            ]
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": [
+            -563,
+            "\udbdb\ude3b\ubea6",
+            -718511081.3088118
+          ]
+        },
+        {
+          "role": "user",
+          "content": null
+        },
+        {
+          "role": "assistant",
+          "content": {
+            "\udbce\udf69\u5628\ue3dfA": {}
+          }
+        }
+      ],
+      "override": {
+        "set_tool_result": {
+          "tool_call_id": null,
+          "content": true
+        }
+      }
+    },
+    "expected": [
+      {
+        "role": "assistant",
+        "content": [
+          [
+            true,
+            "",
+            "\u6f55\ud835\udd18',\u200a\ufeffG\u200b\\\u0085",
+            592
+          ],
+          {
+            "y": "\uebfe\u45bc\u3892\uaa57",
+            "\u2009": false
+          },
+          [
+            -974.9912109375,
+            -247,
+            "\u0866\uf606",
+            "\u6790\u1e9e\u2a35i "
+          ]
+        ]
+      },
+      {
+        "role": "assistant",
+        "content": [
+          -563,
+          "\udbdb\ude3b\ubea6",
+          -718511081.3088118
+        ]
+      },
+      {
+        "role": "user",
+        "content": null
+      },
+      {
+        "role": "assistant",
+        "content": {
+          "\udbce\udf69\u5628\ue3dfA": {}
+        }
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "fork.apply_override: system, set_tool_result, replace_last_user, append, in that order"
+  },
+  {
+    "id": "trace.override.0009",
+    "area": "trace",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "messages": [
+        {
+          "role": "tool",
+          "content": "\u98b9",
+          "tool_call_id": "call-1"
+        }
+      ],
+      "override": {
+        "system": "\ud86f\ude59P\u2000\u202f\u68adu",
+        "replace_last_user": "\uca873\ud847\ude6e\u0000Vd\\c.R\u00a0\r\ub58b\u001c",
+        "append": {
+          "role": "assistant",
+          "content": "\u2029\u00a0m\u5c889\uabe7\u001e"
+        }
+      }
+    },
+    "expected": [
+      {
+        "role": "system",
+        "content": "\ud86f\ude59P\u2000\u202f\u68adu"
+      },
+      {
+        "role": "tool",
+        "content": "\u98b9",
+        "tool_call_id": "call-1"
+      },
+      {
+        "role": "assistant",
+        "content": "\u2029\u00a0m\u5c889\uabe7\u001e"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "fork.apply_override: system, set_tool_result, replace_last_user, append, in that order"
+  },
+  {
+    "id": "trace.override.0010",
+    "area": "trace",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "messages": [
+        {
+          "role": "assistant",
+          "content": [
+            5402091294646817
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "\f\ud835\udf23\ud886\udcd6\u77d6\u200a)\uff14"
+        },
+        {
+          "role": "tool",
+          "content": null,
+          "tool_call_id": "call-1"
+        }
+      ],
+      "override": {
+        "set_tool_result": {
+          "tool_call_id": null,
+          "content": {}
+        },
+        "replace_last_user": "\u2ea50\u200a\u202f\u62a9\u0378",
+        "append": {
+          "role": "user",
+          "content": "\u9336f\uf46aK\u0085\u03a3e)\r(V"
+        }
+      }
+    },
+    "expected": [
+      {
+        "role": "assistant",
+        "content": [
+          5402091294646817
+        ]
+      },
+      {
+        "role": "assistant",
+        "content": "\f\ud835\udf23\ud886\udcd6\u77d6\u200a)\uff14"
+      },
+      {
+        "role": "tool",
+        "content": null,
+        "tool_call_id": "call-1"
+      },
+      {
+        "role": "user",
+        "content": "\u9336f\uf46aK\u0085\u03a3e)\r(V"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "fork.apply_override: system, set_tool_result, replace_last_user, append, in that order"
+  },
+  {
+    "id": "trace.override.0011",
+    "area": "trace",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "messages": [
+        {
+          "role": "user",
+          "content": true
+        },
+        {
+          "role": "system",
+          "content": null
+        },
+        {
+          "role": "user",
+          "content": null
+        }
+      ],
+      "override": {
+        "replace_last_user": "\ud804\uded0a_n\ueb4b\u00df"
+      }
+    },
+    "expected": [
+      {
+        "role": "user",
+        "content": true
+      },
+      {
+        "role": "system",
+        "content": null
+      },
+      {
+        "role": "user",
+        "content": "\ud804\uded0a_n\ueb4b\u00df"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "fork.apply_override: system, set_tool_result, replace_last_user, append, in that order"
+  },
+  {
+    "id": "trace.override.0012",
+    "area": "trace",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "messages": [
+        {
+          "role": "system",
+          "content": null
+        },
+        {
+          "role": "tool",
+          "content": null,
+          "tool_call_id": "o\u38ad\udb8a\udc7c\u33b6\u8ce3"
+        },
+        {
+          "role": "assistant",
+          "content": [
+            true,
+            [
+              true
+            ],
+            [],
+            {
+              "\u6de1\u2029\ub746\ud86a\udedd\u00df": "R52Y\ud801\udc00\u007f\uab70{wB\u2a35\u71c1",
+              "\u2003f\u2029X\u93ac": false,
+              "\u6ed4\u205f\u200bo\u2029": "\uad52\u2002\ue6f0\u200a'\u001e\ud859\udca2\u00c5"
+            }
+          ]
+        }
+      ],
+      "override": {}
+    },
+    "expected": [
+      {
+        "role": "system",
+        "content": null
+      },
+      {
+        "role": "tool",
+        "content": null,
+        "tool_call_id": "o\u38ad\udb8a\udc7c\u33b6\u8ce3"
+      },
+      {
+        "role": "assistant",
+        "content": [
+          true,
+          [
+            true
+          ],
+          [],
+          {
+            "\u6de1\u2029\ub746\ud86a\udedd\u00df": "R52Y\ud801\udc00\u007f\uab70{wB\u2a35\u71c1",
+            "\u2003f\u2029X\u93ac": false,
+            "\u6ed4\u205f\u200bo\u2029": "\uad52\u2002\ue6f0\u200a'\u001e\ud859\udca2\u00c5"
+          }
+        ]
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "fork.apply_override: system, set_tool_result, replace_last_user, append, in that order"
+  },
+  {
+    "id": "trace.override.0013",
+    "area": "trace",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "messages": [
+        {
+          "role": "assistant",
+          "content": {}
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "": "\u0007\u3000\ub9f0\u2004",
+              "\u5293\u202f": false,
+              "\ube88o\u2001": -4639.5,
+              "\uaee9\ua50d\u7cb0\u1f12\u305f": "\u4c65"
+            },
+            "d\u5f6a"
+          ]
+        },
+        {
+          "role": "system",
+          "content": null
+        },
+        {
+          "role": "user",
+          "content": -9.564769036620758e-11
+        }
+      ],
+      "override": {
+        "system": "\udba8\udf00\u00e9}\ud87a\ude31\ud801\udc00{\u3000zc\ue000\u1474X\u4ab3\udbf3\udf9c\u2f52\t\ud843\udd19\udbb7\udfec\ucad7,",
+        "append": {
+          "role": "assistant",
+          "content": "\udbff\udfff\u7c8f\u8ca3m\ud862\uddcfmM8\u001c\uca19\u9c2f\ud856\udfabal\\\ud835\udd18"
+        }
+      }
+    },
+    "expected": [
+      {
+        "role": "system",
+        "content": "\udba8\udf00\u00e9}\ud87a\ude31\ud801\udc00{\u3000zc\ue000\u1474X\u4ab3\udbf3\udf9c\u2f52\t\ud843\udd19\udbb7\udfec\ucad7,"
+      },
+      {
+        "role": "assistant",
+        "content": {}
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "": "\u0007\u3000\ub9f0\u2004",
+            "\u5293\u202f": false,
+            "\ube88o\u2001": -4639.5,
+            "\uaee9\ua50d\u7cb0\u1f12\u305f": "\u4c65"
+          },
+          "d\u5f6a"
+        ]
+      },
+      {
+        "role": "system",
+        "content": null
+      },
+      {
+        "role": "user",
+        "content": -9.564769036620758e-11
+      },
+      {
+        "role": "assistant",
+        "content": "\udbff\udfff\u7c8f\u8ca3m\ud862\uddcfmM8\u001c\uca19\u9c2f\ud856\udfabal\\\ud835\udd18"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "fork.apply_override: system, set_tool_result, replace_last_user, append, in that order"
+  },
+  {
+    "id": "trace.override.0014",
+    "area": "trace",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "messages": [
+        {
+          "role": "tool",
+          "content": null,
+          "tool_call_id": "call-1"
+        },
+        {
+          "role": "system",
+          "content": "\u2029\ua2d1\u2004&"
+        },
+        {
+          "role": "system",
+          "content": null
+        },
+        {
+          "role": "system",
+          "content": null
+        },
+        {
+          "role": "tool",
+          "content": null,
+          "tool_call_id": "\ud801\udc00\u001b\ud803\ude99'"
+        },
+        {
+          "role": "tool",
+          "content": "\ny\uc43c\ud861\udfbc\uee35C\u6e21",
+          "tool_call_id": "\ub756\u73e4)\u202f\u4a46"
+        }
+      ],
+      "override": {
+        "replace_last_user": "/Q\udb8b\ude55A\ua155\n\u0007D\u202f\u202f\u00c54",
+        "append": {
+          "role": "assistant",
+          "content": "I\udbc5\udeb6\udbff\udd88\u2029\u345e\u205fcX\u4e2dp\u6e834x\u4e2d\u001f\u205f\u0c82"
+        }
+      }
+    },
+    "expected": [
+      {
+        "role": "tool",
+        "content": null,
+        "tool_call_id": "call-1"
+      },
+      {
+        "role": "system",
+        "content": "\u2029\ua2d1\u2004&"
+      },
+      {
+        "role": "system",
+        "content": null
+      },
+      {
+        "role": "system",
+        "content": null
+      },
+      {
+        "role": "tool",
+        "content": null,
+        "tool_call_id": "\ud801\udc00\u001b\ud803\ude99'"
+      },
+      {
+        "role": "tool",
+        "content": "\ny\uc43c\ud861\udfbc\uee35C\u6e21",
+        "tool_call_id": "\ub756\u73e4)\u202f\u4a46"
+      },
+      {
+        "role": "assistant",
+        "content": "I\udbc5\udeb6\udbff\udd88\u2029\u345e\u205fcX\u4e2dp\u6e834x\u4e2d\u001f\u205f\u0c82"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "fork.apply_override: system, set_tool_result, replace_last_user, append, in that order"
+  },
+  {
+    "id": "trace.override.0015",
+    "area": "trace",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "messages": [
+        {
+          "role": "tool",
+          "content": "s>~\uc405c*}h\u048b\u03a3\ubc34\u1b04\u2000\"EQ\ucede\udb89\udc22\udbec\ude71\u1680",
+          "tool_call_id": "call-2"
+        },
+        {
+          "role": "tool",
+          "content": {
+            "\u202f\u2003*QX": [
+              null,
+              true,
+              null,
+              6290348940081552
+            ],
+            "\ud77f\u76cf\u3000\u00a0": {
+              "": "\ud851\udecdS7\ud801\udcdc4\uc384",
+              "\ue7b1": null,
+              "&\u8486zr\u03a3\u001c": 0.0006107319091840546,
+              "\u1395\u00df\udb40\udc01\u00ad_\udbbe\ude27": "\ue4f3\ub29d\t\u200b\ua5e5\udbff\udfff\u5af7\u1ce2"
+            }
+          },
+          "tool_call_id": "call-1"
+        },
+        {
+          "role": "tool",
+          "content": null,
+          "tool_call_id": "call-2"
+        },
+        {
+          "role": "tool",
+          "content": null,
+          "tool_call_id": "call-1"
+        },
+        {
+          "role": "system",
+          "content": "\u001f\ue561\ud87a\udf01\u5090\\\udb85\ude4c\u0149\u507c\u4e2dqn\u2009"
+        },
+        {
+          "role": "system",
+          "content": null
+        }
+      ],
+      "override": null
+    },
+    "expected": [
+      {
+        "role": "tool",
+        "content": "s>~\uc405c*}h\u048b\u03a3\ubc34\u1b04\u2000\"EQ\ucede\udb89\udc22\udbec\ude71\u1680",
+        "tool_call_id": "call-2"
+      },
+      {
+        "role": "tool",
+        "content": {
+          "\u202f\u2003*QX": [
+            null,
+            true,
+            null,
+            6290348940081552
+          ],
+          "\ud77f\u76cf\u3000\u00a0": {
+            "": "\ud851\udecdS7\ud801\udcdc4\uc384",
+            "\ue7b1": null,
+            "&\u8486zr\u03a3\u001c": 0.0006107319091840546,
+            "\u1395\u00df\udb40\udc01\u00ad_\udbbe\ude27": "\ue4f3\ub29d\t\u200b\ua5e5\udbff\udfff\u5af7\u1ce2"
+          }
+        },
+        "tool_call_id": "call-1"
+      },
+      {
+        "role": "tool",
+        "content": null,
+        "tool_call_id": "call-2"
+      },
+      {
+        "role": "tool",
+        "content": null,
+        "tool_call_id": "call-1"
+      },
+      {
+        "role": "system",
+        "content": "\u001f\ue561\ud87a\udf01\u5090\\\udb85\ude4c\u0149\u507c\u4e2dqn\u2009"
+      },
+      {
+        "role": "system",
+        "content": null
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "fork.apply_override: system, set_tool_result, replace_last_user, append, in that order"
+  },
+  {
+    "id": "trace.override.0016",
+    "area": "trace",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "messages": [
+        {
+          "role": "tool",
+          "content": null,
+          "tool_call_id": "call-2"
+        },
+        {
+          "role": "assistant",
+          "content": null
+        },
+        {
+          "role": "user",
+          "content": true
+        },
+        {
+          "role": "tool",
+          "content": null,
+          "tool_call_id": "call-2"
+        }
+      ],
+      "override": {
+        "append": {
+          "role": "assistant",
+          "content": "\udbee\udd19"
+        }
+      }
+    },
+    "expected": [
+      {
+        "role": "tool",
+        "content": null,
+        "tool_call_id": "call-2"
+      },
+      {
+        "role": "assistant",
+        "content": null
+      },
+      {
+        "role": "user",
+        "content": true
+      },
+      {
+        "role": "tool",
+        "content": null,
+        "tool_call_id": "call-2"
+      },
+      {
+        "role": "assistant",
+        "content": "\udbee\udd19"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "fork.apply_override: system, set_tool_result, replace_last_user, append, in that order"
+  },
+  {
+    "id": "trace.override.0017",
+    "area": "trace",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "messages": [
+        {
+          "role": "user",
+          "content": "-\u5160\u01301\u2001\u0378\u001c <CF\u2028\u001e\u2000v\u001d\udbf7\udfb1"
+        },
+        {
+          "role": "user",
+          "content": {
+            "F": [
+              397754.7291045791,
+              447.00710894563895,
+              47.79845878934793,
+              true
+            ]
+          }
+        },
+        {
+          "role": "user",
+          "content": null
+        },
+        {
+          "role": "assistant",
+          "content": null
+        },
+        {
+          "role": "user",
+          "content": []
+        }
+      ],
+      "override": {
+        "append": {
+          "role": "user",
+          "content": "\u01c5r\f\udb40\udc017\ud856\udf70\udbff\udfffg\u1ab5"
+        }
+      }
+    },
+    "expected": [
+      {
+        "role": "user",
+        "content": "-\u5160\u01301\u2001\u0378\u001c <CF\u2028\u001e\u2000v\u001d\udbf7\udfb1"
+      },
+      {
+        "role": "user",
+        "content": {
+          "F": [
+            397754.7291045791,
+            447.00710894563895,
+            47.79845878934793,
+            true
+          ]
+        }
+      },
+      {
+        "role": "user",
+        "content": null
+      },
+      {
+        "role": "assistant",
+        "content": null
+      },
+      {
+        "role": "user",
+        "content": []
+      },
+      {
+        "role": "user",
+        "content": "\u01c5r\f\udb40\udc017\ud856\udf70\udbff\udfffg\u1ab5"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "fork.apply_override: system, set_tool_result, replace_last_user, append, in that order"
+  },
+  {
+    "id": "trace.override.0018",
+    "area": "trace",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "messages": [
+        {
+          "role": "tool",
+          "content": null,
+          "tool_call_id": "call-2"
+        }
+      ],
+      "override": null
+    },
+    "expected": [
+      {
+        "role": "tool",
+        "content": null,
+        "tool_call_id": "call-2"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "fork.apply_override: system, set_tool_result, replace_last_user, append, in that order"
+  },
+  {
+    "id": "trace.override.0019",
+    "area": "trace",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "messages": [
+        {
+          "role": "user",
+          "content": "\u4e2d\u200a\udbe6\ude8b\u001bK\u202f\udbdf\udc96B\udbff\udfff"
+        },
+        {
+          "role": "tool",
+          "content": null,
+          "tool_call_id": "call-2"
+        },
+        {
+          "role": "tool",
+          "content": "\u01c5\udbeb\ude45\u007f\u708c-",
+          "tool_call_id": "call-1"
+        },
+        {
+          "role": "system",
+          "content": null
+        },
+        {
+          "role": "assistant",
+          "content": null
+        }
+      ],
+      "override": null
+    },
+    "expected": [
+      {
+        "role": "user",
+        "content": "\u4e2d\u200a\udbe6\ude8b\u001bK\u202f\udbdf\udc96B\udbff\udfff"
+      },
+      {
+        "role": "tool",
+        "content": null,
+        "tool_call_id": "call-2"
+      },
+      {
+        "role": "tool",
+        "content": "\u01c5\udbeb\ude45\u007f\u708c-",
+        "tool_call_id": "call-1"
+      },
+      {
+        "role": "system",
+        "content": null
+      },
+      {
+        "role": "assistant",
+        "content": null
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "fork.apply_override: system, set_tool_result, replace_last_user, append, in that order"
+  },
+  {
+    "id": "trace.override.0020",
+    "area": "trace",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "messages": [
+        {
+          "role": "assistant",
+          "content": [
+            {},
+            {
+              "@\u4369": "\uc882{B\u54bcr",
+              "": 427.3418530967622,
+              "\u29df\udba4\udeca\udb40\udc01z0": -8.840385397079162e-11
+            }
+          ]
+        }
+      ],
+      "override": {
+        "set_tool_result": {
+          "tool_call_id": "call-2",
+          "content": true
+        },
+        "replace_last_user": "\u200a6O\ud804\udedd\udbc5\udf64\udba1\udc9d\u03c2\ud87a\udc5b\u2005\ube6b I\ud84c\udf88)\u6e03",
+        "append": {
+          "role": "user",
+          "content": "\u0085A\ud801\udc00xU\u202f\u2004\uab70"
+        }
+      }
+    },
+    "expected": [
+      {
+        "role": "assistant",
+        "content": [
+          {},
+          {
+            "@\u4369": "\uc882{B\u54bcr",
+            "": 427.3418530967622,
+            "\u29df\udba4\udeca\udb40\udc01z0": -8.840385397079162e-11
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": "\u0085A\ud801\udc00xU\u202f\u2004\uab70"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "fork.apply_override: system, set_tool_result, replace_last_user, append, in that order"
+  },
+  {
+    "id": "trace.override.0021",
+    "area": "trace",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "messages": [
+        {
+          "role": "assistant",
+          "content": null
+        }
+      ],
+      "override": {
+        "system": "\n\u007f\u2028<\uc0dfE\u0378P\udb40\udc01\u001b\ue843\ucd0d\u8a89\u0378C\u2858\ud81c\uddef\ube93\u200a",
+        "replace_last_user": "\u1e9e\udbbd\ude2bo\u03c2\u2008\ud801\udc00\u991d\uc3fb\ud870\udfbe\ud861\udc7ed\u00a0\u2028\u13a0N83\r",
+        "append": {
+          "role": "user",
+          "content": "\ubc1e\u2008\u4896\ua744\u2028\u0149\u7c51\udbd2\udc8a\n\"6X\u202f\ud870\udf6f\u0000\ud852\udf15)d"
+        }
+      }
+    },
+    "expected": [
+      {
+        "role": "system",
+        "content": "\n\u007f\u2028<\uc0dfE\u0378P\udb40\udc01\u001b\ue843\ucd0d\u8a89\u0378C\u2858\ud81c\uddef\ube93\u200a"
+      },
+      {
+        "role": "assistant",
+        "content": null
+      },
+      {
+        "role": "user",
+        "content": "\ubc1e\u2008\u4896\ua744\u2028\u0149\u7c51\udbd2\udc8a\n\"6X\u202f\ud870\udf6f\u0000\ud852\udf15)d"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "fork.apply_override: system, set_tool_result, replace_last_user, append, in that order"
+  },
+  {
+    "id": "trace.override.0022",
+    "area": "trace",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "messages": [
+        {
+          "role": "tool",
+          "content": "\u200a\u001f=\u2c52\u0f95}\u5431\ud870\udc29\ua3eb\ud81a\uddd3\u4ef5\u001f\\8\u000b+\u8a43\u2004\u7b52\u5f27",
+          "tool_call_id": "B\u8fcai\u001e\u8079r"
+        },
+        {
+          "role": "assistant",
+          "content": null
+        },
+        {
+          "role": "assistant",
+          "content": null
+        },
+        {
+          "role": "tool",
+          "content": 1711247885998722,
+          "tool_call_id": "\u6ce6J\u205fp4\udbe5\ude98"
+        },
+        {
+          "role": "tool",
+          "content": [
+            911
+          ],
+          "tool_call_id": "call-1"
+        },
+        {
+          "role": "user",
+          "content": 21
+        }
+      ],
+      "override": {
+        "system": "\u938fl\uab703\ufeff\uc74d",
+        "replace_last_user": "}\u00ad\u2029\ud854\ude00\ud869\udd13\u0d4c\u001b\u2003pW5\uf588\u565a\u001b\u611d\u20087",
+        "append": {
+          "role": "assistant",
+          "content": "\u9340\u0007o\udb88\udeb1\u00c5"
+        }
+      }
+    },
+    "expected": [
+      {
+        "role": "system",
+        "content": "\u938fl\uab703\ufeff\uc74d"
+      },
+      {
+        "role": "tool",
+        "content": "\u200a\u001f=\u2c52\u0f95}\u5431\ud870\udc29\ua3eb\ud81a\uddd3\u4ef5\u001f\\8\u000b+\u8a43\u2004\u7b52\u5f27",
+        "tool_call_id": "B\u8fcai\u001e\u8079r"
+      },
+      {
+        "role": "assistant",
+        "content": null
+      },
+      {
+        "role": "assistant",
+        "content": null
+      },
+      {
+        "role": "tool",
+        "content": 1711247885998722,
+        "tool_call_id": "\u6ce6J\u205fp4\udbe5\ude98"
+      },
+      {
+        "role": "tool",
+        "content": [
+          911
+        ],
+        "tool_call_id": "call-1"
+      },
+      {
+        "role": "user",
+        "content": "}\u00ad\u2029\ud854\ude00\ud869\udd13\u0d4c\u001b\u2003pW5\uf588\u565a\u001b\u611d\u20087"
+      },
+      {
+        "role": "assistant",
+        "content": "\u9340\u0007o\udb88\udeb1\u00c5"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "fork.apply_override: system, set_tool_result, replace_last_user, append, in that order"
+  },
+  {
+    "id": "trace.override.0023",
+    "area": "trace",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "messages": [
+        {
+          "role": "tool",
+          "content": null,
+          "tool_call_id": "call-2"
+        },
+        {
+          "role": "tool",
+          "content": 557,
+          "tool_call_id": " \ud801\udc00~\ud822\udc0d\udb9d\ude73"
+        },
+        {
+          "role": "system",
+          "content": [
+            {}
+          ]
+        },
+        {
+          "role": "system",
+          "content": []
+        },
+        {
+          "role": "system",
+          "content": null
+        }
+      ],
+      "override": {
+        "set_tool_result": {
+          "tool_call_id": "call-2",
+          "content": {}
+        }
+      }
+    },
+    "expected": [
+      {
+        "role": "tool",
+        "content": {},
+        "tool_call_id": "call-2"
+      },
+      {
+        "role": "tool",
+        "content": 557,
+        "tool_call_id": " \ud801\udc00~\ud822\udc0d\udb9d\ude73"
+      },
+      {
+        "role": "system",
+        "content": [
+          {}
+        ]
+      },
+      {
+        "role": "system",
+        "content": []
+      },
+      {
+        "role": "system",
+        "content": null
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "fork.apply_override: system, set_tool_result, replace_last_user, append, in that order"
+  },
+  {
+    "id": "trace.override.0024",
+    "area": "trace",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "messages": [
+        {
+          "role": "tool",
+          "content": "\u2000\udbff\udfff\udbd3\ude6fq\udbf0\ude9f\u0378\u3df3\u0dca",
+          "tool_call_id": "call-1"
+        },
+        {
+          "role": "user",
+          "content": null
+        },
+        {
+          "role": "tool",
+          "content": "%(",
+          "tool_call_id": "call-2"
+        },
+        {
+          "role": "system",
+          "content": "T\u07ac\u9d19\ua474\udbbc\udeea\u519c\u6a8b\u886c\u200a\u200a\u2004\ufc46"
+        }
+      ],
+      "override": {
+        "replace_last_user": "\u00a0\udb84\udc84\\i\u200bXQ"
+      }
+    },
+    "expected": [
+      {
+        "role": "tool",
+        "content": "\u2000\udbff\udfff\udbd3\ude6fq\udbf0\ude9f\u0378\u3df3\u0dca",
+        "tool_call_id": "call-1"
+      },
+      {
+        "role": "user",
+        "content": "\u00a0\udb84\udc84\\i\u200bXQ"
+      },
+      {
+        "role": "tool",
+        "content": "%(",
+        "tool_call_id": "call-2"
+      },
+      {
+        "role": "system",
+        "content": "T\u07ac\u9d19\ua474\udbbc\udeea\u519c\u6a8b\u886c\u200a\u200a\u2004\ufc46"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "fork.apply_override: system, set_tool_result, replace_last_user, append, in that order"
+  },
+  {
+    "id": "trace.override.0025",
+    "area": "trace",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "messages": [],
+      "override": {
+        "system": "&h\u4c17\uffff\udba5\udc7bx\u2003\nr\ud848\udd53\u0085"
+      }
+    },
+    "expected": [
+      {
+        "role": "system",
+        "content": "&h\u4c17\uffff\udba5\udc7bx\u2003\nr\ud848\udd53\u0085"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "fork.apply_override: system, set_tool_result, replace_last_user, append, in that order"
+  },
+  {
+    "id": "trace.override.0026",
+    "area": "trace",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "messages": [
+        {
+          "role": "system",
+          "content": null
+        },
+        {
+          "role": "user",
+          "content": "\ubaa1\u06adyX\u007f\udb87\udfb8\ua139\u2c73\u3000;A"
+        },
+        {
+          "role": "user",
+          "content": {
+            "\udbdb\udde9\u2007\u94b0": "\u0085\ud865\ude19\u608c\udbcf\ude6e\u2005\u2028y\u1382",
+            "\udb96\ude0ap\ud84e\udf70": {
+              "": -534
+            },
+            "'\udbe4\udf2bJ\t": {
+              "\ud85a\udd8d\u2009\ud852\udef7\u0f8e": "\r\u5382",
+              "\u7f5d\r\udbff\udfff": 387,
+              "I&/W\u97c9": -677
+            }
+          }
+        },
+        {
+          "role": "user",
+          "content": "\u001dS\u3000.^15\ud882\udfa8\n"
+        },
+        {
+          "role": "tool",
+          "content": [],
+          "tool_call_id": "call-2"
+        }
+      ],
+      "override": {
+        "system": "",
+        "set_tool_result": {
+          "tool_call_id": "call-1",
+          "content": {
+            "3\u0378": 442.34538652798847
+          }
+        }
+      }
+    },
+    "expected": [
+      {
+        "role": "system",
+        "content": ""
+      },
+      {
+        "role": "user",
+        "content": "\ubaa1\u06adyX\u007f\udb87\udfb8\ua139\u2c73\u3000;A"
+      },
+      {
+        "role": "user",
+        "content": {
+          "\udbdb\udde9\u2007\u94b0": "\u0085\ud865\ude19\u608c\udbcf\ude6e\u2005\u2028y\u1382",
+          "\udb96\ude0ap\ud84e\udf70": {
+            "": -534
+          },
+          "'\udbe4\udf2bJ\t": {
+            "\ud85a\udd8d\u2009\ud852\udef7\u0f8e": "\r\u5382",
+            "\u7f5d\r\udbff\udfff": 387,
+            "I&/W\u97c9": -677
+          }
+        }
+      },
+      {
+        "role": "user",
+        "content": "\u001dS\u3000.^15\ud882\udfa8\n"
+      },
+      {
+        "role": "tool",
+        "content": [],
+        "tool_call_id": "call-2"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "fork.apply_override: system, set_tool_result, replace_last_user, append, in that order"
+  },
+  {
+    "id": "trace.override.0027",
+    "area": "trace",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "messages": [
+        {
+          "role": "system",
+          "content": null
+        },
+        {
+          "role": "assistant",
+          "content": false
+        },
+        {
+          "role": "assistant",
+          "content": "\ufdb8\u743a\u1e9e"
+        }
+      ],
+      "override": {
+        "system": "/ -\ud64f!99\\\ud806\ude60\ue2d4\ud81d\udc7db\u0378\u2008",
+        "set_tool_result": {
+          "tool_call_id": null,
+          "content": "\u001d\ud801\udc5d!\u03c2/\ud886\udd43\u01c5\u0149h\u7c7e"
+        },
+        "replace_last_user": "\udbea\udcb7\u2028s \u202f\u205fS\u000bh\u000b\u03a3\u4e2d\ue000\u2029\u205f5\n\ud864\udf0c\uee54G",
+        "append": {
+          "role": "user",
+          "content": "Wr\ud847\udeb98"
+        }
+      }
+    },
+    "expected": [
+      {
+        "role": "system",
+        "content": "/ -\ud64f!99\\\ud806\ude60\ue2d4\ud81d\udc7db\u0378\u2008"
+      },
+      {
+        "role": "assistant",
+        "content": false
+      },
+      {
+        "role": "assistant",
+        "content": "\ufdb8\u743a\u1e9e"
+      },
+      {
+        "role": "user",
+        "content": "Wr\ud847\udeb98"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "fork.apply_override: system, set_tool_result, replace_last_user, append, in that order"
+  },
+  {
+    "id": "trace.override.0028",
+    "area": "trace",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "\ud836\udc6c\u53ae\u5f03k\u910e\u859f\udba8\udfd9"
+        },
+        {
+          "role": "user",
+          "content": [
+            [
+              "\u205f\u0085",
+              null,
+              2640010782563636
+            ]
+          ]
+        },
+        {
+          "role": "tool",
+          "content": "\udbc6\udd28S\u007f\u0378\u1680\u007f\u7300\udbef\udc8f\ubd6a\u7663-%1`m\uffff\u000b\u000bXt",
+          "tool_call_id": "call-1"
+        },
+        {
+          "role": "tool",
+          "content": "{\u000b\udba8\udf79",
+          "tool_call_id": "$\u23fe"
+        },
+        {
+          "role": "user",
+          "content": " \ud80c\ude0c\ud81c\ude82\u33cd\u2028J\udbdb\udd22\u6c4d7"
+        }
+      ],
+      "override": null
+    },
+    "expected": [
+      {
+        "role": "system",
+        "content": "\ud836\udc6c\u53ae\u5f03k\u910e\u859f\udba8\udfd9"
+      },
+      {
+        "role": "user",
+        "content": [
+          [
+            "\u205f\u0085",
+            null,
+            2640010782563636
+          ]
+        ]
+      },
+      {
+        "role": "tool",
+        "content": "\udbc6\udd28S\u007f\u0378\u1680\u007f\u7300\udbef\udc8f\ubd6a\u7663-%1`m\uffff\u000b\u000bXt",
+        "tool_call_id": "call-1"
+      },
+      {
+        "role": "tool",
+        "content": "{\u000b\udba8\udf79",
+        "tool_call_id": "$\u23fe"
+      },
+      {
+        "role": "user",
+        "content": " \ud80c\ude0c\ud81c\ude82\u33cd\u2028J\udbdb\udd22\u6c4d7"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "fork.apply_override: system, set_tool_result, replace_last_user, append, in that order"
+  },
+  {
+    "id": "trace.override.0029",
+    "area": "trace",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "messages": [
+        {
+          "role": "assistant",
+          "content": "lgY\u2005"
+        },
+        {
+          "role": "user",
+          "content": "J|\u2003\u001f\ud863\udf21\udbb8\udedb\ub173X\u200a"
+        },
+        {
+          "role": "user",
+          "content": "R\ub127"
+        }
+      ],
+      "override": {
+        "append": {
+          "role": "assistant",
+          "content": ""
+        }
+      }
+    },
+    "expected": [
+      {
+        "role": "assistant",
+        "content": "lgY\u2005"
+      },
+      {
+        "role": "user",
+        "content": "J|\u2003\u001f\ud863\udf21\udbb8\udedb\ub173X\u200a"
+      },
+      {
+        "role": "user",
+        "content": "R\ub127"
+      },
+      {
+        "role": "assistant",
+        "content": ""
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "fork.apply_override: system, set_tool_result, replace_last_user, append, in that order"
+  },
+  {
+    "id": "trace.override.0030",
+    "area": "trace",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "b  f\u5ce6Ut\ua6c5\u000bHI\r\u3f61\udbff\udfff\u20069\u2212c"
+        },
+        {
+          "role": "tool",
+          "content": null,
+          "tool_call_id": ""
+        },
+        {
+          "role": "user",
+          "content": "\u202f/\u4591\ud83d\ude00\u000bK\udb8d\udc8f"
+        },
+        {
+          "role": "tool",
+          "content": "[\ub654\u0085e\ud85c\udf95\uc9b1TG;\ud801\udc00",
+          "tool_call_id": "\u01c5t"
+        },
+        {
+          "role": "tool",
+          "content": "\u67c4\uab70G%\udb9f\ude8be5\u0378\u9c5e",
+          "tool_call_id": "K\f\u20041"
+        },
+        {
+          "role": "assistant",
+          "content": null
+        }
+      ],
+      "override": {}
+    },
+    "expected": [
+      {
+        "role": "system",
+        "content": "b  f\u5ce6Ut\ua6c5\u000bHI\r\u3f61\udbff\udfff\u20069\u2212c"
+      },
+      {
+        "role": "tool",
+        "content": null,
+        "tool_call_id": ""
+      },
+      {
+        "role": "user",
+        "content": "\u202f/\u4591\ud83d\ude00\u000bK\udb8d\udc8f"
+      },
+      {
+        "role": "tool",
+        "content": "[\ub654\u0085e\ud85c\udf95\uc9b1TG;\ud801\udc00",
+        "tool_call_id": "\u01c5t"
+      },
+      {
+        "role": "tool",
+        "content": "\u67c4\uab70G%\udb9f\ude8be5\u0378\u9c5e",
+        "tool_call_id": "K\f\u20041"
+      },
+      {
+        "role": "assistant",
+        "content": null
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "fork.apply_override: system, set_tool_result, replace_last_user, append, in that order"
+  },
+  {
+    "id": "trace.override.0031",
+    "area": "trace",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "mM\udb92\udc6e&\udb40\udc01\udb80\udcccC\u001f\u202f6\udba4\udd6b\u2028\udbd9\udf09\u14fa\u0085\udb94\udf4b"
+        },
+        {
+          "role": "assistant",
+          "content": null
+        },
+        {
+          "role": "tool",
+          "content": null,
+          "tool_call_id": "call-1"
+        },
+        {
+          "role": "tool",
+          "content": [
+            {
+              "\ufb01\u28fc\u001f\ue1805": 0.6535935883017788,
+              "\uf241\u483b\n\udbdf\udf98": 38,
+              "=": 6.140692692488436e-07
+            },
+            0.9696564341373987,
+            {
+              "\u3fb9\u001c": 570.3060610224643,
+              "": "\ufdaf\u7758\u16804",
+              "\u7d5e\udb9a\ude79\u639e\u2006-\ud85f\udc45": ""
+            }
+          ],
+          "tool_call_id": "\udbe2\udd19%"
+        },
+        {
+          "role": "tool",
+          "content": "\u13a0\u200b\u7489\ua542",
+          "tool_call_id": "d\u024eK\u00c5\u241c"
+        }
+      ],
+      "override": {
+        "set_tool_result": {
+          "tool_call_id": null,
+          "content": 62.52440980981678
+        },
+        "append": {
+          "role": "user",
+          "content": "\\K\ua25a\u5cbd{\u2003\udbff\udfff\\\ud811\uddae\u1680\u205f\u001bK\u001d\u2007\udbfc\udd9a"
+        }
+      }
+    },
+    "expected": [
+      {
+        "role": "system",
+        "content": "mM\udb92\udc6e&\udb40\udc01\udb80\udcccC\u001f\u202f6\udba4\udd6b\u2028\udbd9\udf09\u14fa\u0085\udb94\udf4b"
+      },
+      {
+        "role": "assistant",
+        "content": null
+      },
+      {
+        "role": "tool",
+        "content": null,
+        "tool_call_id": "call-1"
+      },
+      {
+        "role": "tool",
+        "content": [
+          {
+            "\ufb01\u28fc\u001f\ue1805": 0.6535935883017788,
+            "\uf241\u483b\n\udbdf\udf98": 38,
+            "=": 6.140692692488436e-07
+          },
+          0.9696564341373987,
+          {
+            "\u3fb9\u001c": 570.3060610224643,
+            "": "\ufdaf\u7758\u16804",
+            "\u7d5e\udb9a\ude79\u639e\u2006-\ud85f\udc45": ""
+          }
+        ],
+        "tool_call_id": "\udbe2\udd19%"
+      },
+      {
+        "role": "tool",
+        "content": "\u13a0\u200b\u7489\ua542",
+        "tool_call_id": "d\u024eK\u00c5\u241c"
+      },
+      {
+        "role": "user",
+        "content": "\\K\ua25a\u5cbd{\u2003\udbff\udfff\\\ud811\uddae\u1680\u205f\u001bK\u001d\u2007\udbfc\udd9a"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "fork.apply_override: system, set_tool_result, replace_last_user, append, in that order"
+  },
+  {
+    "id": "trace.override.0032",
+    "area": "trace",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "messages": [
+        {
+          "role": "tool",
+          "content": null,
+          "tool_call_id": "call-2"
+        },
+        {
+          "role": "tool",
+          "content": null,
+          "tool_call_id": "call-1"
+        },
+        {
+          "role": "assistant",
+          "content": [
+            {
+              "\ub5c6\ud876\uddbaH;": "\u2029\uc084c\u001e\ud801\udc008\uab70\u6e9e"
+            },
+            {
+              ",Y": 376.994634895644
+            },
+            "\u6d03\udbcb\udd60"
+          ]
+        }
+      ],
+      "override": {
+        "system": " \u1680\ud841\udefc\uc7e2\u2008\u08903\u178a\ud5d9\udbeb\ude48\ucc7b\ud84c\udc6cq\u200a\udb85\uddeb9",
+        "replace_last_user": "\ue49d\u5c4c_\u9374\uf9cegF \udb80\udf8aI\udbf4\udd3ck#",
+        "append": {
+          "role": "user",
+          "content": "\u966c\uc884\u0b881\ueae3\u117b\ud83e\uddea\u2028'\u001ft\ud80c\udcfc=f"
+        }
+      }
+    },
+    "expected": [
+      {
+        "role": "system",
+        "content": " \u1680\ud841\udefc\uc7e2\u2008\u08903\u178a\ud5d9\udbeb\ude48\ucc7b\ud84c\udc6cq\u200a\udb85\uddeb9"
+      },
+      {
+        "role": "tool",
+        "content": null,
+        "tool_call_id": "call-2"
+      },
+      {
+        "role": "tool",
+        "content": null,
+        "tool_call_id": "call-1"
+      },
+      {
+        "role": "assistant",
+        "content": [
+          {
+            "\ub5c6\ud876\uddbaH;": "\u2029\uc084c\u001e\ud801\udc008\uab70\u6e9e"
+          },
+          {
+            ",Y": 376.994634895644
+          },
+          "\u6d03\udbcb\udd60"
+        ]
+      },
+      {
+        "role": "user",
+        "content": "\u966c\uc884\u0b881\ueae3\u117b\ud83e\uddea\u2028'\u001ft\ud80c\udcfc=f"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "fork.apply_override: system, set_tool_result, replace_last_user, append, in that order"
+  },
+  {
+    "id": "trace.override.0033",
+    "area": "trace",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "messages": [
+        {
+          "role": "assistant",
+          "content": {
+            "\u2029": "\udbff\udfff3FJ\u080c&",
+            "%\u4363\uf53a\u0000\u6bc1\ufeff": {},
+            "\u001d3\u2029": true
+          }
+        },
+        {
+          "role": "system",
+          "content": null
+        },
+        {
+          "role": "user",
+          "content": null
+        },
+        {
+          "role": "tool",
+          "content": "",
+          "tool_call_id": "k"
+        },
+        {
+          "role": "tool",
+          "content": -310,
+          "tool_call_id": "call-1"
+        },
+        {
+          "role": "system",
+          "content": "\ue000\udbff\udfff"
+        }
+      ],
+      "override": {
+        "set_tool_result": {
+          "tool_call_id": "call-1",
+          "content": [
+            [
+              0.0389735762090517
+            ]
+          ]
+        },
+        "append": {
+          "role": "assistant",
+          "content": "\u7405D\u0130\u001c"
+        }
+      }
+    },
+    "expected": [
+      {
+        "role": "assistant",
+        "content": {
+          "\u2029": "\udbff\udfff3FJ\u080c&",
+          "%\u4363\uf53a\u0000\u6bc1\ufeff": {},
+          "\u001d3\u2029": true
+        }
+      },
+      {
+        "role": "system",
+        "content": null
+      },
+      {
+        "role": "user",
+        "content": null
+      },
+      {
+        "role": "tool",
+        "content": "",
+        "tool_call_id": "k"
+      },
+      {
+        "role": "tool",
+        "content": [
+          [
+            0.0389735762090517
+          ]
+        ],
+        "tool_call_id": "call-1"
+      },
+      {
+        "role": "system",
+        "content": "\ue000\udbff\udfff"
+      },
+      {
+        "role": "assistant",
+        "content": "\u7405D\u0130\u001c"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "fork.apply_override: system, set_tool_result, replace_last_user, append, in that order"
+  },
+  {
+    "id": "trace.override.0034",
+    "area": "trace",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "messages": [
+        {
+          "role": "user",
+          "content": "\u4e2d\udbfb\udcaf\ua518\udbfc\ude9f\u3000K(\u0007\u346e(bW"
+        }
+      ],
+      "override": {
+        "system": "\u001eG1(\u07540n"
+      }
+    },
+    "expected": [
+      {
+        "role": "system",
+        "content": "\u001eG1(\u07540n"
+      },
+      {
+        "role": "user",
+        "content": "\u4e2d\udbfb\udcaf\ua518\udbfc\ude9f\u3000K(\u0007\u346e(bW"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "fork.apply_override: system, set_tool_result, replace_last_user, append, in that order"
+  },
+  {
+    "id": "trace.override.0035",
+    "area": "trace",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "messages": [],
+      "override": {
+        "system": "\ud85e\udfefZx7\ud81f\udc84\uc2a8F\u23aa\udbe9\udd2a\u13a0\udba0\udf129\udbb7\udc9b\udb8c\udcec~\u001d",
+        "append": {
+          "role": "user",
+          "content": ""
+        }
+      }
+    },
+    "expected": [
+      {
+        "role": "system",
+        "content": "\ud85e\udfefZx7\ud81f\udc84\uc2a8F\u23aa\udbe9\udd2a\u13a0\udba0\udf129\udbb7\udc9b\udb8c\udcec~\u001d"
+      },
+      {
+        "role": "user",
+        "content": ""
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "fork.apply_override: system, set_tool_result, replace_last_user, append, in that order"
+  },
+  {
+    "id": "trace.override.0036",
+    "area": "trace",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "messages": [
+        {
+          "role": "tool",
+          "content": {
+            "": "i\u867d\u2028\u03a3\udbf0\udda0\u6789\ud862\udc99u\u2028",
+            "m\u4a67\ub7bdi\udb88\uddd2": {},
+            "\u9da3\u5d53,\udbf2\udf73": {
+              "m\u1590\u8c9e\u001c\u6e40": 165645.5,
+              "": ".I\uba5bjx\u6b33\u24d5\u001f\t\u20012\u6752",
+              "-\u0130\u84b7\udbb6\udd81\uc21a\u3000": true
+            }
+          },
+          "tool_call_id": "call-1"
+        },
+        {
+          "role": "system",
+          "content": null
+        },
+        {
+          "role": "tool",
+          "content": null,
+          "tool_call_id": "call-1"
+        },
+        {
+          "role": "tool",
+          "content": null,
+          "tool_call_id": "\uce17"
+        }
+      ],
+      "override": {
+        "set_tool_result": {
+          "tool_call_id": "call-1",
+          "content": "\ud876\ude10\u0085\ucc8b\uac7a\u1b8a\ub619\u2003D#hK"
+        },
+        "replace_last_user": "\ud81f\udeb0_f\u2029\uab70D\udbaf\udf74\u205f\u59fc\u988e\u2028\udb89\udd300}^\ueafc\udbff\udfffG"
+      }
+    },
+    "expected": [
+      {
+        "role": "tool",
+        "content": "\ud876\ude10\u0085\ucc8b\uac7a\u1b8a\ub619\u2003D#hK",
+        "tool_call_id": "call-1"
+      },
+      {
+        "role": "system",
+        "content": null
+      },
+      {
+        "role": "tool",
+        "content": "\ud876\ude10\u0085\ucc8b\uac7a\u1b8a\ub619\u2003D#hK",
+        "tool_call_id": "call-1"
+      },
+      {
+        "role": "tool",
+        "content": null,
+        "tool_call_id": "\uce17"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "fork.apply_override: system, set_tool_result, replace_last_user, append, in that order"
+  },
+  {
+    "id": "trace.override.0037",
+    "area": "trace",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "messages": [
+        {
+          "role": "tool",
+          "content": "\ub167v)W4\ud867\udd90\ud801\udc00Z\u00a0\ud85a\udf57\u200b\udbb2\udfc4p\ufb01R\u44cb-r",
+          "tool_call_id": "call-1"
+        },
+        {
+          "role": "user",
+          "content": [
+            364.107421875,
+            false,
+            {
+              "l\udbff\udfff\t\u2002": -497.59367350787056,
+              "\udbcf\udc4a\u001c": "\ub408\udbee\udef5\u9cd6o\u8560\u0308Lj}]O\ud821\ude2c"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": null
+        }
+      ],
+      "override": {
+        "system": "Gt\\c\uf8b0s\\\u0130",
+        "set_tool_result": {
+          "tool_call_id": "call-2",
+          "content": "\u7010\udbff\udfffJ\u2007\u47bc\u80cd\u0000"
+        },
+        "append": {
+          "role": "user",
+          "content": "\ud869\udf85%\u001d\uc54b[l\u001f\udb88\udd25\u2006\u0378\udbf4\udc3c\ud86b\udd6f hH\udbcb\ude97\ud02f"
+        }
+      }
+    },
+    "expected": [
+      {
+        "role": "system",
+        "content": "Gt\\c\uf8b0s\\\u0130"
+      },
+      {
+        "role": "tool",
+        "content": "\ub167v)W4\ud867\udd90\ud801\udc00Z\u00a0\ud85a\udf57\u200b\udbb2\udfc4p\ufb01R\u44cb-r",
+        "tool_call_id": "call-1"
+      },
+      {
+        "role": "user",
+        "content": [
+          364.107421875,
+          false,
+          {
+            "l\udbff\udfff\t\u2002": -497.59367350787056,
+            "\udbcf\udc4a\u001c": "\ub408\udbee\udef5\u9cd6o\u8560\u0308Lj}]O\ud821\ude2c"
+          }
+        ]
+      },
+      {
+        "role": "assistant",
+        "content": null
+      },
+      {
+        "role": "user",
+        "content": "\ud869\udf85%\u001d\uc54b[l\u001f\udb88\udd25\u2006\u0378\udbf4\udc3c\ud86b\udd6f hH\udbcb\ude97\ud02f"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "fork.apply_override: system, set_tool_result, replace_last_user, append, in that order"
+  },
+  {
+    "id": "trace.override.0038",
+    "area": "trace",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "messages": [
+        {
+          "role": "assistant",
+          "content": "\u3000~H\u3cabq\u26d9\u4e2d\u743d\uec4fz\udbf8\udf93"
+        },
+        {
+          "role": "user",
+          "content": null
+        },
+        {
+          "role": "system",
+          "content": "]V\r\ud83d\ude00\udba2\ude30y\ud852\udedeE\u0a86h\u1c9f\u1b20~\ue40a\u001d\uea22m\r4\u200a"
+        }
+      ],
+      "override": {
+        "append": {
+          "role": "assistant",
+          "content": ""
+        }
+      }
+    },
+    "expected": [
+      {
+        "role": "assistant",
+        "content": "\u3000~H\u3cabq\u26d9\u4e2d\u743d\uec4fz\udbf8\udf93"
+      },
+      {
+        "role": "user",
+        "content": null
+      },
+      {
+        "role": "system",
+        "content": "]V\r\ud83d\ude00\udba2\ude30y\ud852\udedeE\u0a86h\u1c9f\u1b20~\ue40a\u001d\uea22m\r4\u200a"
+      },
+      {
+        "role": "assistant",
+        "content": ""
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "fork.apply_override: system, set_tool_result, replace_last_user, append, in that order"
+  },
+  {
+    "id": "trace.override.0039",
+    "area": "trace",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "messages": [],
+      "override": {
+        "system": "5\u00a0\u2009Y",
+        "set_tool_result": {
+          "tool_call_id": null,
+          "content": "Y\u001c\u3cf4\u2029\u00c5"
+        }
+      }
+    },
+    "expected": [
+      {
+        "role": "system",
+        "content": "5\u00a0\u2009Y"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "fork.apply_override: system, set_tool_result, replace_last_user, append, in that order"
+  },
+  {
+    "id": "trace.override.0040",
+    "area": "trace",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "messages": [
+        {
+          "role": "user",
+          "content": "\u200a\u0149\ucb04\u00a0i"
+        },
+        {
+          "role": "tool",
+          "content": null,
+          "tool_call_id": "\u4057"
+        },
+        {
+          "role": "system",
+          "content": "\u202f\ud849\udcc1i\udb88\udd8a\u202f\udbef\udc8b\u001c\u001f\u00a0\ud85b\udf21\udbb9\udc56\ud863\udf3f\u37aa"
+        },
+        {
+          "role": "user",
+          "content": {}
+        }
+      ],
+      "override": {
+        "replace_last_user": "\u3d7e\u001c\"\t\u8b55;\u2028\u0378\ub497\t\uc0bcC\u5211[a"
+      }
+    },
+    "expected": [
+      {
+        "role": "user",
+        "content": "\u200a\u0149\ucb04\u00a0i"
+      },
+      {
+        "role": "tool",
+        "content": null,
+        "tool_call_id": "\u4057"
+      },
+      {
+        "role": "system",
+        "content": "\u202f\ud849\udcc1i\udb88\udd8a\u202f\udbef\udc8b\u001c\u001f\u00a0\ud85b\udf21\udbb9\udc56\ud863\udf3f\u37aa"
+      },
+      {
+        "role": "user",
+        "content": "\u3d7e\u001c\"\t\u8b55;\u2028\u0378\ub497\t\uc0bcC\u5211[a"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "fork.apply_override: system, set_tool_result, replace_last_user, append, in that order"
+  },
+  {
+    "id": "trace.override.0041",
+    "area": "trace",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "messages": [
+        {
+          "role": "user",
+          "content": "T}\u2de4\ud874\udf3d2\u3000\ubb97\u2005\u925e"
+        },
+        {
+          "role": "system",
+          "content": {
+            "\ud7ef\u0000\u0d6cg9M": [
+              "\udbf1\udcf7",
+              -3838351408538662,
+              "@a3"
+            ],
+            "\fI]": -777
+          }
+        },
+        {
+          "role": "user",
+          "content": "\ua882"
+        },
+        {
+          "role": "tool",
+          "content": false,
+          "tool_call_id": "\ud872\udccd\ud84d\udd6d"
+        }
+      ],
+      "override": {
+        "set_tool_result": {
+          "tool_call_id": null,
+          "content": "\ucdfeR\uffff\u3000\u3000\uffa3"
+        },
+        "append": {
+          "role": "user",
+          "content": "\uffff"
+        }
+      }
+    },
+    "expected": [
+      {
+        "role": "user",
+        "content": "T}\u2de4\ud874\udf3d2\u3000\ubb97\u2005\u925e"
+      },
+      {
+        "role": "system",
+        "content": {
+          "\ud7ef\u0000\u0d6cg9M": [
+            "\udbf1\udcf7",
+            -3838351408538662,
+            "@a3"
+          ],
+          "\fI]": -777
+        }
+      },
+      {
+        "role": "user",
+        "content": "\ua882"
+      },
+      {
+        "role": "tool",
+        "content": false,
+        "tool_call_id": "\ud872\udccd\ud84d\udd6d"
+      },
+      {
+        "role": "user",
+        "content": "\uffff"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "fork.apply_override: system, set_tool_result, replace_last_user, append, in that order"
+  },
+  {
+    "id": "trace.override.0042",
+    "area": "trace",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "messages": [
+        {
+          "role": "user",
+          "content": -546.9266200769773
+        },
+        {
+          "role": "tool",
+          "content": "q\u0149V\u00a0\u9529b\u38e9",
+          "tool_call_id": "call-1"
+        }
+      ],
+      "override": {}
+    },
+    "expected": [
+      {
+        "role": "user",
+        "content": -546.9266200769773
+      },
+      {
+        "role": "tool",
+        "content": "q\u0149V\u00a0\u9529b\u38e9",
+        "tool_call_id": "call-1"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "fork.apply_override: system, set_tool_result, replace_last_user, append, in that order"
+  },
+  {
+    "id": "trace.override.0043",
+    "area": "trace",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "messages": [
+        {
+          "role": "tool",
+          "content": null,
+          "tool_call_id": "call-1"
+        },
+        {
+          "role": "user",
+          "content": null
+        }
+      ],
+      "override": {
+        "set_tool_result": {
+          "tool_call_id": "call-2",
+          "content": -990
+        },
+        "replace_last_user": "\ud885\udf25\ud842\udcd2t\ud879\ude32"
+      }
+    },
+    "expected": [
+      {
+        "role": "tool",
+        "content": null,
+        "tool_call_id": "call-1"
+      },
+      {
+        "role": "user",
+        "content": "\ud885\udf25\ud842\udcd2t\ud879\ude32"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "fork.apply_override: system, set_tool_result, replace_last_user, append, in that order"
+  },
+  {
+    "id": "trace.override.0044",
+    "area": "trace",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "messages": [
+        {
+          "role": "tool",
+          "content": null,
+          "tool_call_id": "call-1"
+        },
+        {
+          "role": "tool",
+          "content": null,
+          "tool_call_id": "call-1"
+        }
+      ],
+      "override": {
+        "system": "\udbfe\udc63?\u2007\u73cb\udbff\udfff\udba8\udc8a\uab70\u2000\u001c\u1274U\ubc2d\u000b\uadd5\rMiyj;",
+        "append": {
+          "role": "assistant",
+          "content": "Eq\u3579\u2066\ue90cL\u001d'\udb8f\udc94u\udb8f\udc92"
+        }
+      }
+    },
+    "expected": [
+      {
+        "role": "system",
+        "content": "\udbfe\udc63?\u2007\u73cb\udbff\udfff\udba8\udc8a\uab70\u2000\u001c\u1274U\ubc2d\u000b\uadd5\rMiyj;"
+      },
+      {
+        "role": "tool",
+        "content": null,
+        "tool_call_id": "call-1"
+      },
+      {
+        "role": "tool",
+        "content": null,
+        "tool_call_id": "call-1"
+      },
+      {
+        "role": "assistant",
+        "content": "Eq\u3579\u2066\ue90cL\u001d'\udb8f\udc94u\udb8f\udc92"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "fork.apply_override: system, set_tool_result, replace_last_user, append, in that order"
+  },
+  {
+    "id": "trace.override.0045",
+    "area": "trace",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "messages": [
+        {
+          "role": "user",
+          "content": null
+        },
+        {
+          "role": "tool",
+          "content": null,
+          "tool_call_id": "call-1"
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "": "+\f",
+              "Ko": -947.4625217217658,
+              "\ud820\ude18": "[P;\u8ef7\ua649NI\u2028e\u8359"
+            }
+          ]
+        },
+        {
+          "role": "system",
+          "content": "\ud869\udfcf\ud874\udd60N5\u000b"
+        },
+        {
+          "role": "tool",
+          "content": 4595.9921875,
+          "tool_call_id": "call-1"
+        }
+      ],
+      "override": {
+        "replace_last_user": "}\u5ad8e\ud881\udd65r\u01308\u73dd'W%"
+      }
+    },
+    "expected": [
+      {
+        "role": "user",
+        "content": null
+      },
+      {
+        "role": "tool",
+        "content": null,
+        "tool_call_id": "call-1"
+      },
+      {
+        "role": "user",
+        "content": "}\u5ad8e\ud881\udd65r\u01308\u73dd'W%"
+      },
+      {
+        "role": "system",
+        "content": "\ud869\udfcf\ud874\udd60N5\u000b"
+      },
+      {
+        "role": "tool",
+        "content": 4595.9921875,
+        "tool_call_id": "call-1"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "fork.apply_override: system, set_tool_result, replace_last_user, append, in that order"
+  },
+  {
+    "id": "trace.override.0046",
+    "area": "trace",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "messages": [
+        {
+          "role": "assistant",
+          "content": ">\u205f\u0c06\udbff\udfff\u19f2\u51f6\u0085\udba8\udf05.\u7554\u2006w\u200a:\u8bc9"
+        },
+        {
+          "role": "assistant",
+          "content": "\f\u13a0\u205fp\ufbb65\u001c\ud866\udce6"
+        },
+        {
+          "role": "system",
+          "content": null
+        }
+      ],
+      "override": {
+        "system": "\ue476\ucbc8n\ud844\udc58\udbbb\udf9d\u119a\u37b8\ue000i{K\u13a0b\ud884\udfa3{.\udbff\udfff",
+        "set_tool_result": {
+          "tool_call_id": null,
+          "content": {}
+        }
+      }
+    },
+    "expected": [
+      {
+        "role": "system",
+        "content": "\ue476\ucbc8n\ud844\udc58\udbbb\udf9d\u119a\u37b8\ue000i{K\u13a0b\ud884\udfa3{.\udbff\udfff"
+      },
+      {
+        "role": "assistant",
+        "content": ">\u205f\u0c06\udbff\udfff\u19f2\u51f6\u0085\udba8\udf05.\u7554\u2006w\u200a:\u8bc9"
+      },
+      {
+        "role": "assistant",
+        "content": "\f\u13a0\u205fp\ufbb65\u001c\ud866\udce6"
+      },
+      {
+        "role": "system",
+        "content": null
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "fork.apply_override: system, set_tool_result, replace_last_user, append, in that order"
+  },
+  {
+    "id": "trace.override.0047",
+    "area": "trace",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "messages": [
+        {
+          "role": "tool",
+          "content": [
+            171,
+            {
+              "\t": 794293618155841,
+              "\uc20c": "(",
+              "v{\u9391": "["
+            },
+            null
+          ],
+          "tool_call_id": "call-1"
+        },
+        {
+          "role": "tool",
+          "content": "\u0007\u001f\u2008\u16800\"\u25b7\udba4\ude6c3[\fd\ub7bd",
+          "tool_call_id": "call-1"
+        }
+      ],
+      "override": {
+        "replace_last_user": "\u7520\udbe5\udeba\u2028\u001b\uffff1\u01c5\u9571\uf170\u2be0",
+        "append": {
+          "role": "user",
+          "content": "d\ud841\udf26\u3000l\\\u1f50H\udbf7\udd3f\u2dfcN\u01c5\udbf9\udf58\u2002\ubad1\ue000m\u200bP&\u2001"
+        }
+      }
+    },
+    "expected": [
+      {
+        "role": "tool",
+        "content": [
+          171,
+          {
+            "\t": 794293618155841,
+            "\uc20c": "(",
+            "v{\u9391": "["
+          },
+          null
+        ],
+        "tool_call_id": "call-1"
+      },
+      {
+        "role": "tool",
+        "content": "\u0007\u001f\u2008\u16800\"\u25b7\udba4\ude6c3[\fd\ub7bd",
+        "tool_call_id": "call-1"
+      },
+      {
+        "role": "user",
+        "content": "d\ud841\udf26\u3000l\\\u1f50H\udbf7\udd3f\u2dfcN\u01c5\udbf9\udf58\u2002\ubad1\ue000m\u200bP&\u2001"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "fork.apply_override: system, set_tool_result, replace_last_user, append, in that order"
+  },
+  {
+    "id": "trace.override.0048",
+    "area": "trace",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "messages": [
+        {
+          "role": "tool",
+          "content": null,
+          "tool_call_id": "call-2"
+        },
+        {
+          "role": "system",
+          "content": null
+        },
+        {
+          "role": "user",
+          "content": null
+        },
+        {
+          "role": "assistant",
+          "content": "\uc27e|\u0085\nMo8R\u99e2\ueb68\ub9c1\\\u01c5\ud879\udd3e\\\udbb4\udc5eL\udbd1\uddde"
+        },
+        {
+          "role": "assistant",
+          "content": "\tn \u1e9eb"
+        }
+      ],
+      "override": {
+        "set_tool_result": {
+          "tool_call_id": null,
+          "content": {
+            "\"\u2008\u0000\u6665\uaea9\uffff": {
+              "*\"\u00a0-\u6822": "\ubc61\u00e9\u001f\udb87\udc3eR\udb9b\udc69@-\t\ud85f\udddd\u5680\u0085",
+              "<\n8\u0130": 3188203551402158,
+              "\ud866\udc81\u2002Af,\ud84d\udf47": "\u001c\"\u1e9e\udb40\udc01>"
+            },
+            "\u000b\uffffU\udbe2\udf2d\u370d": {},
+            "I\u200a\ucb24\uef59\udbc7\udfc4": {
+              "\u4e2d\u00f7\u894b\u1e9eI7": -21,
+              "": "'\udb8d\udc60\u4fe0a\u200bv\u001e",
+              "\u1e9e": true
+            }
+          }
+        },
+        "append": {
+          "role": "user",
+          "content": "\u03a3\u205fwZ\u3133\u0085loc\u000b\u9039.-h\uef63"
+        }
+      }
+    },
+    "expected": [
+      {
+        "role": "tool",
+        "content": null,
+        "tool_call_id": "call-2"
+      },
+      {
+        "role": "system",
+        "content": null
+      },
+      {
+        "role": "user",
+        "content": null
+      },
+      {
+        "role": "assistant",
+        "content": "\uc27e|\u0085\nMo8R\u99e2\ueb68\ub9c1\\\u01c5\ud879\udd3e\\\udbb4\udc5eL\udbd1\uddde"
+      },
+      {
+        "role": "assistant",
+        "content": "\tn \u1e9eb"
+      },
+      {
+        "role": "user",
+        "content": "\u03a3\u205fwZ\u3133\u0085loc\u000b\u9039.-h\uef63"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "fork.apply_override: system, set_tool_result, replace_last_user, append, in that order"
+  },
+  {
+    "id": "trace.override.0049",
+    "area": "trace",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "messages": [],
+      "override": {
+        "set_tool_result": {
+          "tool_call_id": null,
+          "content": -138
+        },
+        "append": {
+          "role": "user",
+          "content": "c e\u545d\u202f\udbf4\udf77+\u01c5|\u9d1bW\u00ad"
+        }
+      }
+    },
+    "expected": [
+      {
+        "role": "user",
+        "content": "c e\u545d\u202f\udbf4\udf77+\u01c5|\u9d1bW\u00ad"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "fork.apply_override: system, set_tool_result, replace_last_user, append, in that order"
+  },
+  {
+    "id": "trace.override.0050",
+    "area": "trace",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "messages": [
+        {
+          "role": "user",
+          "content": null
+        },
+        {
+          "role": "tool",
+          "content": "",
+          "tool_call_id": "call-2"
+        },
+        {
+          "role": "assistant",
+          "content": null
+        }
+      ],
+      "override": {
+        "replace_last_user": "\"^!\ue452n"
+      }
+    },
+    "expected": [
+      {
+        "role": "user",
+        "content": "\"^!\ue452n"
+      },
+      {
+        "role": "tool",
+        "content": "",
+        "tool_call_id": "call-2"
+      },
+      {
+        "role": "assistant",
+        "content": null
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "fork.apply_override: system, set_tool_result, replace_last_user, append, in that order"
+  },
+  {
+    "id": "trace.override.0051",
+    "area": "trace",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "messages": [
+        {
+          "role": "user",
+          "content": null
+        }
+      ],
+      "override": null
+    },
+    "expected": [
+      {
+        "role": "user",
+        "content": null
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "fork.apply_override: system, set_tool_result, replace_last_user, append, in that order"
+  },
+  {
+    "id": "trace.override.0052",
+    "area": "trace",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "messages": [
+        {
+          "role": "assistant",
+          "content": "7\u7d01\u3d9b\udbb4\ude18\t\uab70\ued38)1\uf4f1"
+        },
+        {
+          "role": "tool",
+          "content": null,
+          "tool_call_id": "call-2"
+        },
+        {
+          "role": "assistant",
+          "content": [
+            -3.3375354181624273,
+            "o\u00a0\u9abb\u2000G\ud801\udc00\u0085d\uc992\ue000"
+          ]
+        }
+      ],
+      "override": {
+        "system": "K^\ud86a\udd32\u1e9e8\\\u00a0\u202f\udbf0\udf7eu%\u13a0\"6\ua7ca\u437c\u01c5\u4e20\ue4a7 ",
+        "replace_last_user": "\f\u2002\u5187\ud835\udd18\ud84f\udf8c\u2029\uc882",
+        "append": {
+          "role": "assistant",
+          "content": "\u202f\udba5\ude9d\udbd0\udd25s\ud861\ude28\u0000\u8457"
+        }
+      }
+    },
+    "expected": [
+      {
+        "role": "system",
+        "content": "K^\ud86a\udd32\u1e9e8\\\u00a0\u202f\udbf0\udf7eu%\u13a0\"6\ua7ca\u437c\u01c5\u4e20\ue4a7 "
+      },
+      {
+        "role": "assistant",
+        "content": "7\u7d01\u3d9b\udbb4\ude18\t\uab70\ued38)1\uf4f1"
+      },
+      {
+        "role": "tool",
+        "content": null,
+        "tool_call_id": "call-2"
+      },
+      {
+        "role": "assistant",
+        "content": [
+          -3.3375354181624273,
+          "o\u00a0\u9abb\u2000G\ud801\udc00\u0085d\uc992\ue000"
+        ]
+      },
+      {
+        "role": "assistant",
+        "content": "\u202f\udba5\ude9d\udbd0\udd25s\ud861\ude28\u0000\u8457"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "fork.apply_override: system, set_tool_result, replace_last_user, append, in that order"
+  },
+  {
+    "id": "trace.override.0053",
+    "area": "trace",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "messages": [],
+      "override": null
+    },
+    "expected": [],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "fork.apply_override: system, set_tool_result, replace_last_user, append, in that order"
+  },
+  {
+    "id": "trace.override.0054",
+    "area": "trace",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "messages": [
+        {
+          "role": "user",
+          "content": null
+        },
+        {
+          "role": "user",
+          "content": "Z\udbf6\uddb2\u63abH\u1c9c\uec78\u000bl\u40ac\uffff\u71a0\ud858\udc99?\u2029"
+        },
+        {
+          "role": "user",
+          "content": null
+        },
+        {
+          "role": "system",
+          "content": "\u205f\uad9c6\u00a0\ua93am\u45c4"
+        }
+      ],
+      "override": {
+        "set_tool_result": {
+          "tool_call_id": "call-1",
+          "content": -560936527291993.25
+        },
+        "replace_last_user": "\u202f\u3000\u2007\uf951\ud835\udd18n\ud05c\u00e9N"
+      }
+    },
+    "expected": [
+      {
+        "role": "user",
+        "content": null
+      },
+      {
+        "role": "user",
+        "content": "Z\udbf6\uddb2\u63abH\u1c9c\uec78\u000bl\u40ac\uffff\u71a0\ud858\udc99?\u2029"
+      },
+      {
+        "role": "user",
+        "content": "\u202f\u3000\u2007\uf951\ud835\udd18n\ud05c\u00e9N"
+      },
+      {
+        "role": "system",
+        "content": "\u205f\uad9c6\u00a0\ua93am\u45c4"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "fork.apply_override: system, set_tool_result, replace_last_user, append, in that order"
+  },
+  {
+    "id": "trace.override.0055",
+    "area": "trace",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "messages": [
+        {
+          "role": "system",
+          "content": null
+        }
+      ],
+      "override": {
+        "system": "\u00e9\uc83eI $\u7e77\ud868\udf9a\u001f\u231e\u0085\u0149\u28d0",
+        "set_tool_result": {
+          "tool_call_id": "call-2",
+          "content": "\ud86f\udde3\r\u14e7N"
+        }
+      }
+    },
+    "expected": [
+      {
+        "role": "system",
+        "content": "\u00e9\uc83eI $\u7e77\ud868\udf9a\u001f\u231e\u0085\u0149\u28d0"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "fork.apply_override: system, set_tool_result, replace_last_user, append, in that order"
+  },
+  {
+    "id": "trace.override.0056",
+    "area": "trace",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "messages": [
+        {
+          "role": "user",
+          "content": "\ud852\ude6c\ud875\ude80\ud85c\ude0e\\\u2000n2\u2006e\u0007\u200a2\ue8da\uab6al\u370a\u2002\uee5c\u01c5>"
+        },
+        {
+          "role": "tool",
+          "content": "q",
+          "tool_call_id": "call-1"
+        },
+        {
+          "role": "user",
+          "content": "t\u18a3G"
+        },
+        {
+          "role": "user",
+          "content": "\"\udbf5\udd75\u0085V\ud801\udc00\u2009\u585d0\u2f70"
+        },
+        {
+          "role": "tool",
+          "content": 0.0028554157495055553,
+          "tool_call_id": "call-2"
+        },
+        {
+          "role": "user",
+          "content": null
+        }
+      ],
+      "override": {
+        "system": "<",
+        "set_tool_result": {
+          "tool_call_id": null,
+          "content": "\udbb1\udd22N\u33793\u00a0"
+        },
+        "replace_last_user": "\ue546x\ud801\udc00",
+        "append": {
+          "role": "user",
+          "content": "7\ud846\udc9f9\u2003i"
+        }
+      }
+    },
+    "expected": [
+      {
+        "role": "system",
+        "content": "<"
+      },
+      {
+        "role": "user",
+        "content": "\ud852\ude6c\ud875\ude80\ud85c\ude0e\\\u2000n2\u2006e\u0007\u200a2\ue8da\uab6al\u370a\u2002\uee5c\u01c5>"
+      },
+      {
+        "role": "tool",
+        "content": "q",
+        "tool_call_id": "call-1"
+      },
+      {
+        "role": "user",
+        "content": "t\u18a3G"
+      },
+      {
+        "role": "user",
+        "content": "\"\udbf5\udd75\u0085V\ud801\udc00\u2009\u585d0\u2f70"
+      },
+      {
+        "role": "tool",
+        "content": 0.0028554157495055553,
+        "tool_call_id": "call-2"
+      },
+      {
+        "role": "user",
+        "content": "\ue546x\ud801\udc00"
+      },
+      {
+        "role": "user",
+        "content": "7\ud846\udc9f9\u2003i"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "fork.apply_override: system, set_tool_result, replace_last_user, append, in that order"
+  },
+  {
+    "id": "trace.override.0057",
+    "area": "trace",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "messages": [
+        {
+          "role": "assistant",
+          "content": null
+        }
+      ],
+      "override": {
+        "set_tool_result": {
+          "tool_call_id": "call-1",
+          "content": 6401.414099499248
+        }
+      }
+    },
+    "expected": [
+      {
+        "role": "assistant",
+        "content": null
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "fork.apply_override: system, set_tool_result, replace_last_user, append, in that order"
+  },
+  {
+    "id": "trace.override.0058",
+    "area": "trace",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "\u5b8b6\u2c50\u2ca2)/ +\u4cf4H"
+        },
+        {
+          "role": "user",
+          "content": null
+        },
+        {
+          "role": "tool",
+          "content": "\ud0b4 <B\u20069\u0000\u886a",
+          "tool_call_id": "\u00e9\udbaa\udc4a\uf10d\u001b\u8a31\u69d9"
+        }
+      ],
+      "override": {
+        "replace_last_user": "\ub78a\u03a3\\E\u3471:\f\ube96"
+      }
+    },
+    "expected": [
+      {
+        "role": "system",
+        "content": "\u5b8b6\u2c50\u2ca2)/ +\u4cf4H"
+      },
+      {
+        "role": "user",
+        "content": "\ub78a\u03a3\\E\u3471:\f\ube96"
+      },
+      {
+        "role": "tool",
+        "content": "\ud0b4 <B\u20069\u0000\u886a",
+        "tool_call_id": "\u00e9\udbaa\udc4a\uf10d\u001b\u8a31\u69d9"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "fork.apply_override: system, set_tool_result, replace_last_user, append, in that order"
+  },
+  {
+    "id": "trace.override.0059",
+    "area": "trace",
+    "kind": "derive",
+    "compare": "json-ordered",
+    "input": {
+      "messages": [
+        {
+          "role": "system",
+          "content": -614870240014086
+        }
+      ],
+      "override": {
+        "system": "\ufb01hdU"
+      }
+    },
+    "expected": [
+      {
+        "role": "system",
+        "content": "\ufb01hdU"
+      }
+    ],
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "fork.apply_override: system, set_tool_result, replace_last_user, append, in that order"
+  }
+]

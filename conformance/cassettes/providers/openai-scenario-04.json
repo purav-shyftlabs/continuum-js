@@ -1,0 +1,134 @@
+{
+  "schema": "continuum-cassette/1",
+  "recorded_with": {
+    "sdk": "python",
+    "version": "2.1.0",
+    "at": "2026-12-10T07:27:50.153469+00:00",
+    "synthetic": true,
+    "note": "synthetic, re-record in nightly"
+  },
+  "interactions": [
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4.1",
+          "messages": [
+            {
+              "role": "system",
+              "content": "line\nbreak"
+            },
+            {
+              "role": "user",
+              "content": "🙂"
+            },
+            {
+              "role": "assistant",
+              "content": "line\nbreak"
+            },
+            {
+              "role": "user",
+              "content": "What is 2+2?"
+            }
+          ],
+          "max_tokens": 256,
+          "stop": [
+            "END",
+            "STOP"
+          ]
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-6fc62979903289b9",
+          "object": "chat.completion",
+          "created": 1765380248,
+          "model": "gpt-4.1",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "x gamma beta naïve",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 764,
+            "completion_tokens": 195,
+            "total_tokens": 959
+          },
+          "system_fingerprint": "fp_cassette"
+        },
+        "sse": null
+      }
+    }
+  ],
+  "call": {
+    "provider": "openai",
+    "provider_options": {},
+    "kind": "acomplete",
+    "messages": [
+      {
+        "role": "system",
+        "content": "line\nbreak"
+      },
+      {
+        "role": "user",
+        "content": "🙂"
+      },
+      {
+        "role": "assistant",
+        "content": "line\nbreak"
+      },
+      {
+        "role": "user",
+        "content": "What is 2+2?"
+      }
+    ],
+    "config": {
+      "model": "gpt-4.1",
+      "temperature": null,
+      "max_tokens": 256,
+      "stop": [
+        "END",
+        "STOP"
+      ]
+    },
+    "tools": null,
+    "tool_choice": null,
+    "expected": {
+      "id": "chatcmpl-6fc62979903289b9",
+      "model": "gpt-4.1",
+      "content": "x gamma beta naïve",
+      "role": "assistant",
+      "tool_calls": null,
+      "function_call": null,
+      "usage": {
+        "prompt_tokens": 764,
+        "completion_tokens": 195,
+        "total_tokens": 959
+      },
+      "finish_reason": "stop"
+    }
+  }
+}

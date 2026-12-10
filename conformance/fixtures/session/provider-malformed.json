@@ -1,0 +1,2302 @@
+[
+  {
+    "id": "session.provider-malformed.0000",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "entries": [
+        "{\"timestamp\": \"2090-01-29T12:18:58+05:30\"}",
+        "{\"message\": {\"role\": \"user\", \"content\": null, \"name\": \"\\ud885\\udcb7\\u9127\\ub7f0\"}, \"timestamp\": \"1987-08-04T14:02:02.705287+00:30\", \"metadata\": {\"@s\\u001f\\uca06\\u10ff\\ubddc\": -1192978735843668}}"
+      ],
+      "limit": 1
+    },
+    "expected": {
+      "messages": [
+        {
+          "role": "user",
+          "name": "\ud885\udcb7\u9127\ub7f0"
+        }
+      ],
+      "llen": 2
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "malformed :messages entries are skipped; LLEN still counts them"
+  },
+  {
+    "id": "session.provider-malformed.0001",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "entries": [
+        "{\"message\": {\"role\": \"assistant\", \"name\": \"\", \"function_call\": {\"name\": \"__\\uffff\\ue3f1\\u3000G\\u13a0\", \"arguments\": \"{\\\"E \\\": [\\\"\\\", \\\"A\\\\udb40\\\\udc01t\\\\u3000\\\\u00a0U\\\\uab70B\\\\ub700\\\\u8f7d9\\\\u06f0\\\"]}\"}}, \"timestamp\": \"2127-05-27T20:59:09.698185\", \"metadata\": {\"\\ucf53\\udbf8\\udca2\\ud859\\udc57\\u1680R\": [{\"\": -308, \"\\uf214\\udbd1\\uddec\": \"j\\ud85f\\uddff\\ufb01\\u0085\\ud864\\udca6\\u001f\"}, false]}}"
+      ],
+      "limit": 0
+    },
+    "expected": {
+      "messages": [
+        {
+          "role": "assistant",
+          "name": "",
+          "function_call": {
+            "name": "__\uffff\ue3f1\u3000G\u13a0",
+            "arguments": "{\"E \": [\"\", \"A\\udb40\\udc01t\\u3000\\u00a0U\\uab70B\\ub700\\u8f7d9\\u06f0\"]}"
+          }
+        }
+      ],
+      "llen": 1
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "malformed :messages entries are skipped; LLEN still counts them"
+  },
+  {
+    "id": "session.provider-malformed.0002",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "entries": [
+        "{\"message\": {\"role\": \"function\", \"content\": \"\\u2009J*\\udbd7\\udef9\\udbb5\\udc02+K\\ufd8e\", \"name\": \"\\u0000\"}, \"timestamp\": \"yesterday\"}",
+        "{\"message\": {\"role\": \"function\", \"content\": null, \"tool_calls\": [{\"id\": \"call_K\\u2a08C\\ud847\\udee8\\udbc0\\udeef\\u9394\\u1680\", \"type\": \"function\", \"function\": {\"name\": \"\\u2000X\\udbc1\\udc69\\u3afd\\uca18Ls\\u1b2e\\udbca\\udc53\", \"arguments\": \"{\\\"\\\": []}\"}}], \"tool_call_id\": \"call_\\uf0b6\\u2029?|\"}, \"timestamp\": \"2045-09-20T20:40:09.117615+00:30\", \"metadata\": null}",
+        "{\"message\": {\"role\": \"assistant\", \"content\": \"\\ufdb4\\ud808\\uddfd\\u001f\\u6148\\u007fHr\\fT\\ue000oW\\u7d01\\uc5a2\\u0000\\u001e7WQ\\ud7d6{\\u30f18\\u00a0\\u001f\\ud869\\udd1c\\u001c\\u00a0s\", \"tool_call_id\": \"call_\\ud801\\udc00K\"}, \"timestamp\": \"2170-04-04T10:30:24+00:00\"}",
+        "{\"message\": {\"role\": \"assistant\", \"content\": \"\\udbec\\ude1e\\u03c2\\ud808\\udcaf\\uffff\\u001e\\u1599\\ue8d8'\\udbbf\\ude7a\\ub514J\\uab70\\u000b\\ud801\\udc000#E\\u2029\\u2006\\u2002\\ud876\\udc564\\uab70\\u4e2d\\udb40\\udc01I\\ud835\\udd18\"}, \"timestamp\": \"1972-05-05T05:37:20.138804+10:00\"}",
+        "{\"timestamp\": \"2152-04-16T10:57:57.550181+00:00\"}",
+        "{\"message\": {\"role\": \"tool\", \"content\": \"\\u1016\\uab700\\udbd8\\ude8fv\\udbdb\\udf07[\\u00c5\\ufb20f\\u6fe4\\udba6\\udcce\\u001d\\ud83d\\ude00_\", \"tool_calls\": [{\"id\": \"call_\\uedb1-\\u001d\\t\", \"type\": \"function\", \"function\": {\"name\": \"D\\udbe1\\udc99)\\u2028\\udbe3\\ude10y\", \"arguments\": \"{\\\"e\\\\ufb01d\\\": {}}\"}}, {\"id\": \"call_YE!U\", \"type\": \"function\", \"function\": {\"name\": \"\\u001c\\udbed\\ude31Pv\\ue89d\\ud846\\udf9a\\ue91f\\\"\\udbf0\\ude7bE\", \"arguments\": \"{\\\"\\\\u6c73\\\\u2003\\\\u18d7\\\": 83.57690859254944}\"}}, {\"id\": \"call_\\u1680\", \"type\": \"function\", \"function\": {\"name\": \"JQ\\u2006\\udbd3\\udfa8\\u00c5,\\udbf6\\udedf\\ubad5\\udbd5\\udc4c\", \"arguments\": \"{\\\"\\\\u01c5\\\\u2d89\\\\u2004}\\\": {\\\"\\\\u4e2d\\\\udbd1\\\\udf50\\\\u202f?\\\\udbf5\\\\ude97\\\": 404146.88165988756}}\"}}], \"tool_call_id\": \"call_\"}, \"timestamp\": \"2084-10-13T03:11:52.863979\"}"
+      ],
+      "limit": -1
+    },
+    "expected": {
+      "messages": [
+        {
+          "role": "assistant",
+          "content": "\ufdb4\ud808\uddfd\u001f\u6148\u007fHr\fT\ue000oW\u7d01\uc5a2\u0000\u001e7WQ\ud7d6{\u30f18\u00a0\u001f\ud869\udd1c\u001c\u00a0s",
+          "tool_call_id": "call_\ud801\udc00K"
+        },
+        {
+          "role": "assistant",
+          "content": "\udbec\ude1e\u03c2\ud808\udcaf\uffff\u001e\u1599\ue8d8'\udbbf\ude7a\ub514J\uab70\u000b\ud801\udc000#E\u2029\u2006\u2002\ud876\udc564\uab70\u4e2d\udb40\udc01I\ud835\udd18"
+        },
+        {
+          "role": "tool",
+          "content": "\u1016\uab700\udbd8\ude8fv\udbdb\udf07[\u00c5\ufb20f\u6fe4\udba6\udcce\u001d\ud83d\ude00_",
+          "tool_calls": [
+            {
+              "id": "call_\uedb1-\u001d\t",
+              "type": "function",
+              "function": {
+                "name": "D\udbe1\udc99)\u2028\udbe3\ude10y",
+                "arguments": "{\"e\\ufb01d\": {}}"
+              }
+            },
+            {
+              "id": "call_YE!U",
+              "type": "function",
+              "function": {
+                "name": "\u001c\udbed\ude31Pv\ue89d\ud846\udf9a\ue91f\"\udbf0\ude7bE",
+                "arguments": "{\"\\u6c73\\u2003\\u18d7\": 83.57690859254944}"
+              }
+            },
+            {
+              "id": "call_\u1680",
+              "type": "function",
+              "function": {
+                "name": "JQ\u2006\udbd3\udfa8\u00c5,\udbf6\udedf\ubad5\udbd5\udc4c",
+                "arguments": "{\"\\u01c5\\u2d89\\u2004}\": {\"\\u4e2d\\udbd1\\udf50\\u202f?\\udbf5\\ude97\": 404146.88165988756}}"
+              }
+            }
+          ],
+          "tool_call_id": "call_"
+        }
+      ],
+      "llen": 6
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "malformed :messages entries are skipped; LLEN still counts them"
+  },
+  {
+    "id": "session.provider-malformed.0003",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "entries": [
+        "null",
+        "{\"message\": {\"role\": \"user\", \"content\": \"\\u007f\\ud849\\udd55\\u4e2d\\ud834\\udc98\\u3b4a\\u001b\\u2b3d~\\u752e\"}, \"timestamp\": \"2176-05-06T00:38:11.695814+10:00\"}",
+        "5",
+        "{\"message\": {\"role\": \"system\", \"content\": \"\\u0000c\\u3956\\u007f\\u2029\\u0007\\u080b\\uea5d\", \"name\": \"\\udbd4\\udcd0\\u2004\\u1e9e\\ua2cd\\uae41\\ua1ca\\u0f02\\u2000\"}, \"timestamp\": \"2127-09-02T05:17:36.049138+01:00\", \"metadata\": {\"|\": [-2298.234375, [], 2.352523142336871e-05]}}",
+        "{\"message\": {\"role\": \"function\", \"content\": null, \"function_call\": {\"name\": \"\\ud83d\\ude00\\ue649\\u0007C\\u3779\", \"arguments\": \"{\\\"\\\\u1107\\\\u213a\\\\t\\\\ud801\\\\udc00x\\\": 1e-05}\"}}, \"timestamp\": \"2037-12-13T14:57:54+05:45\"}",
+        "{\"message\": {\"role\": \"assistant\", \"tool_calls\": []}, \"timestamp\": \"2000-09-23T01:38:07.697494+00:00\"}"
+      ],
+      "limit": 0
+    },
+    "expected": {
+      "messages": [
+        {
+          "role": "user",
+          "content": "\u007f\ud849\udd55\u4e2d\ud834\udc98\u3b4a\u001b\u2b3d~\u752e"
+        },
+        {
+          "role": "system",
+          "content": "\u0000c\u3956\u007f\u2029\u0007\u080b\uea5d",
+          "name": "\udbd4\udcd0\u2004\u1e9e\ua2cd\uae41\ua1ca\u0f02\u2000"
+        },
+        {
+          "role": "function",
+          "function_call": {
+            "name": "\ud83d\ude00\ue649\u0007C\u3779",
+            "arguments": "{\"\\u1107\\u213a\\t\\ud801\\udc00x\": 1e-05}"
+          }
+        },
+        {
+          "role": "assistant",
+          "tool_calls": []
+        }
+      ],
+      "llen": 6
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "malformed :messages entries are skipped; LLEN still counts them"
+  },
+  {
+    "id": "session.provider-malformed.0004",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "entries": [
+        "THIS IS NOT JSON {{{",
+        "{\"message\": {\"role\": \"user\", \"tool_calls\": [{\"id\": \"call_\\u2029\", \"type\": \"function\", \"function\": {\"name\": \"\\u2673\\uf763\\udbd0\\udcf6\\udba5\\udc6c?\\u2000\\ud1acQ\\u2003\\ufbfc\", \"arguments\": \"{\\\"\\\\ud83d\\\\ude00\\\": -418575585133309}\"}}, {\"id\": \"call_\\u9351\", \"type\": \"function\", \"function\": {\"name\": \"\\udba4\\udd48\\ued4eU%P1\", \"arguments\": \"{\\\"\\\": -6}\", \"thought_signature\": \"F\\udba9\\udea46}9\\udbae\\udd83\\u0500k\\uf5ba\\u453c\\udbf2\\udc58\\ud40b\\ud884\\udcb6\\u322c@\"}}], \"function_call\": {\"name\": \"\\u2ebd\\u6e7f\", \"arguments\": \"{\\\"\\\\u3000\\\\u2005\\\\u2006\\\": null}\"}}, \"timestamp\": \"2048-10-19T14:10:12-05:00\"}"
+      ],
+      "limit": 10
+    },
+    "expected": {
+      "messages": [
+        {
+          "role": "user",
+          "tool_calls": [
+            {
+              "id": "call_\u2029",
+              "type": "function",
+              "function": {
+                "name": "\u2673\uf763\udbd0\udcf6\udba5\udc6c?\u2000\ud1acQ\u2003\ufbfc",
+                "arguments": "{\"\\ud83d\\ude00\": -418575585133309}"
+              }
+            },
+            {
+              "id": "call_\u9351",
+              "type": "function",
+              "function": {
+                "name": "\udba4\udd48\ued4eU%P1",
+                "arguments": "{\"\": -6}",
+                "thought_signature": "F\udba9\udea46}9\udbae\udd83\u0500k\uf5ba\u453c\udbf2\udc58\ud40b\ud884\udcb6\u322c@"
+              }
+            }
+          ],
+          "function_call": {
+            "name": "\u2ebd\u6e7f",
+            "arguments": "{\"\\u3000\\u2005\\u2006\": null}"
+          }
+        }
+      ],
+      "llen": 2
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "malformed :messages entries are skipped; LLEN still counts them"
+  },
+  {
+    "id": "session.provider-malformed.0005",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "entries": [
+        "{\"timestamp\": \"2208-03-08T05:56:08.960534-05:00\"}",
+        "{\"message\": {\"role\": \"tool\"}, \"timestamp\": \"2032-02-23T10:13:08.775377+14:00\", \"metadata\": null}",
+        "{\"message\": {\"role\": \"tool\", \"content\": null, \"tool_calls\": [{\"id\": \"call_\\u2000\\u200bt\\u2006}\", \"type\": \"function\", \"function\": {\"name\": \"}\\u7276{S4\\n\", \"arguments\": \"{\\\"V\\\\r\\\": [null, 6.1496753033634e-05, \\\"\\\"]}\", \"thought_signature\": \"l\\u368b\\u06f2`\\u3000\\udbb9\\udea26\"}}]}, \"timestamp\": \"2093-09-15T16:02:25.756823-08:00\"}",
+        "{\"message\": {\"role\": \"tool\", \"content\": \"\\u16440\\udbb9\\udffd\\ueaf2\\u0130,dm\\u6ce6\\u46bd\\u5e11_@\\udbe9\\udcb1\\u001c\\u2006\", \"name\": \"#\", \"tool_calls\": [{\"id\": \"call_SY\\n>K\\u97e7(\", \"type\": \"function\", \"function\": {\"name\": \"\\u001c\\udb94\\udf19D\\u2029k\\u3000\\u202f\\u2029\\ud2a7\", \"arguments\": \"{\\\"\\\\u4567\\\\u7524)\\\": 185951727.2386062}\"}}, {\"id\": \"call_[C\\\\\\fj\", \"type\": \"function\", \"function\": {\"name\": \"\\u1aa7\\u0445\\u2009r\\u03c2\\\"t4\\u200a\", \"arguments\": \"{\\\"X\\\\u1144\\\\u03c2\\\\ud861\\\\udda9_\\\": {\\\"B\\\\u6c84\\\\t\\\\udbde\\\\udf27Tl\\\": -875, \\\"|\\\\\\\\\\\": \\\"\\\\u6f72\\\"}}\"}}, {\"id\": \"call_\\u2004G,\\u2c4a\", \"type\": \"function\", \"function\": {\"name\": \",{x\\u200a\\ue000\\u4e2d*\\uae76z\", \"arguments\": \"{\\\"\\\": {\\\"8j\\\\u226c\\\\u200b\\\\ud875\\\\ude85\\\\ua0d3\\\": 915}}\"}}], \"tool_call_id\": \"call_z\", \"function_call\": {\"name\": \"\\u202f\\t\\u412b\\u2005\\u202f\\u2008u\\udbbe\\udf75\\n\", \"arguments\": \"{\\\"\\\": 2.5e-308}\"}}, \"timestamp\": \"yesterday\"}",
+        "{\"message\": {\"role\": \"tool\", \"function_call\": {\"name\": \"rGw\\u0366\\u85a8\\ud858\\udec1\\u2006\\u2001\\ud531A\", \"arguments\": \"{\\\"\\\": \\\"D6\\\\u8a28\\\\u9576\\\\u001d\\\\ud858\\\\ude90\\\\u205f\\\\udbd5\\\\udcb6\\\\ud851\\\\udff5\\\\u00853\\\\u00e9\\\"}\", \"thought_signature\": \"\\u3593w\\u001eK(\\u00ad\\u8920\\ud847\\udf65\\t\\u001d\\u0085\\uffff;]\\u7211\\ub8dd\"}}, \"timestamp\": \"2081-02-01T20:17:59.216928-05:00\", \"metadata\": {\"\\u1680\\uc6da\\ue000P\\u2002P\": \"\\u7c4d\\u205f\\ued47r\\u2028\\udbc1\\udc28;\\ue466\\udbba\\udddc\\udbba\\udec9\\u200bw\"}}"
+      ],
+      "limit": null
+    },
+    "expected": {
+      "messages": [
+        {
+          "role": "tool",
+          "tool_calls": [
+            {
+              "id": "call_\u2000\u200bt\u2006}",
+              "type": "function",
+              "function": {
+                "name": "}\u7276{S4\n",
+                "arguments": "{\"V\\r\": [null, 6.1496753033634e-05, \"\"]}",
+                "thought_signature": "l\u368b\u06f2`\u3000\udbb9\udea26"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "function_call": {
+            "name": "rGw\u0366\u85a8\ud858\udec1\u2006\u2001\ud531A",
+            "arguments": "{\"\": \"D6\\u8a28\\u9576\\u001d\\ud858\\ude90\\u205f\\udbd5\\udcb6\\ud851\\udff5\\u00853\\u00e9\"}",
+            "thought_signature": "\u3593w\u001eK(\u00ad\u8920\ud847\udf65\t\u001d\u0085\uffff;]\u7211\ub8dd"
+          }
+        }
+      ],
+      "llen": 5
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "malformed :messages entries are skipped; LLEN still counts them"
+  },
+  {
+    "id": "session.provider-malformed.0006",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "entries": [
+        "{\"message\": {\"role\": \"tool\"}, \"timestamp\": \"2141-03-23T16:02:40.612445-12:00\"}"
+      ],
+      "limit": null
+    },
+    "expected": {
+      "messages": [
+        {
+          "role": "tool"
+        }
+      ],
+      "llen": 1
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "malformed :messages entries are skipped; LLEN still counts them"
+  },
+  {
+    "id": "session.provider-malformed.0007",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "entries": [
+        "{\"message\": {\"role\": \"tool\", \"content\": null}, \"timestamp\": \"2168-04-21T05:54:36.120506-12:00\"}"
+      ],
+      "limit": 3
+    },
+    "expected": {
+      "messages": [],
+      "llen": 1
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "malformed :messages entries are skipped; LLEN still counts them"
+  },
+  {
+    "id": "session.provider-malformed.0008",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "entries": [
+        "{\"message\": {\"role\": \"system\", \"content\": \"m\\u001c\\udb8d\\udf46\\u0130\\u200b\\u03c2m\\u4331}Z\\u159d\\\"\\u552c\\udbff\\udfffm\"}}",
+        "{\"message\": {\"role\": \"function\", \"name\": \"M\\u5c50,\"}, \"timestamp\": \"2042-11-11T03:12:48+10:00\"}",
+        "{\"message\": {\"role\": \"user\", \"content\": null, \"name\": \"\\ua589\\ud842\\udec6\\u2002\\u2029/\\u001b\", \"tool_calls\": [{\"id\": \"call_3b,k\\u0007q\", \"type\": \"function\", \"function\": {\"name\": \"N\\u2006O\\n\\ud842\\ude52q\", \"arguments\": \"{\\\"\\\\u2f00\\\\u2283\\\\u2029\\\\u1bd9\\\\u2005\\\": \\\"\\\\u80d4\\\\u01c5\\\\u2005B=u\\\\u00cf\\\"}\"}}, {\"id\": \"call_,\", \"type\": \"function\", \"function\": {\"name\": \"N\\u6f77\\u0007\\udbe3\\udfd7~\", \"arguments\": \"{\\\"y\\\\udb8e\\\\ude31\\\\u00a0\\\\u4a14u\\\": false}\"}}]}, \"timestamp\": \"2129-08-22T05:07:18.732140-12:00\"}",
+        "{\"message\": {\"role\": \"user\", \"content\": null, \"tool_calls\": [{\"id\": \"call_\\tL\\ud864\\udee3\", \"type\": \"function\", \"function\": {\"name\": \"\", \"arguments\": \"{\\\"\\\": \\\"\\\\u51b3\\\\udb80\\\\uddec#\\\\ud804\\\\ude0b}oY\\\"}\"}}, {\"id\": \"call_\", \"type\": \"function\", \"function\": {\"name\": \"\\u00ad\\u205f\\ud84a\\ude01\\u2001F\\ud859\\udcc1ea\\u5b74}\", \"arguments\": \"{\\\"\\\": {}}\", \"thought_signature\": \")\\u05a2:\\\"u7+\\ud884\\uddc7;d\"}}, {\"id\": \"call_\\uc5a2\", \"type\": \"function\", \"function\": {\"name\": \"\\u0007\\udbaa\\udce3\\udbfa\\udf15\\u01c5\\u000bA\\u0000.\", \"arguments\": \"{\\\"2h\\\\ud840\\\\udcdc\\\\uab70q\\\": {\\\"\\\\udb83\\\\udec6\\\": -737, \\\"\\\\u0000_<\\\": -98, \\\"\\\\u13a0M\\\\udbc9\\\\udda7GsA\\\": \\\"z\\\\udbbe\\\\ude37\\\\udbd3\\\\udf7ah\\\\u202f \\\\uff20\\\\udb91\\\\ude59\\\\u001f\\\\udb94\\\\ude1c\\\"}}\"}}]}, \"timestamp\": \"2073-11-29T19:36:25.799244-12:00\"}"
+      ],
+      "limit": 2
+    },
+    "expected": {
+      "messages": [
+        {
+          "role": "user",
+          "name": "\ua589\ud842\udec6\u2002\u2029/\u001b",
+          "tool_calls": [
+            {
+              "id": "call_3b,k\u0007q",
+              "type": "function",
+              "function": {
+                "name": "N\u2006O\n\ud842\ude52q",
+                "arguments": "{\"\\u2f00\\u2283\\u2029\\u1bd9\\u2005\": \"\\u80d4\\u01c5\\u2005B=u\\u00cf\"}"
+              }
+            },
+            {
+              "id": "call_,",
+              "type": "function",
+              "function": {
+                "name": "N\u6f77\u0007\udbe3\udfd7~",
+                "arguments": "{\"y\\udb8e\\ude31\\u00a0\\u4a14u\": false}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "tool_calls": [
+            {
+              "id": "call_\tL\ud864\udee3",
+              "type": "function",
+              "function": {
+                "name": "",
+                "arguments": "{\"\": \"\\u51b3\\udb80\\uddec#\\ud804\\ude0b}oY\"}"
+              }
+            },
+            {
+              "id": "call_",
+              "type": "function",
+              "function": {
+                "name": "\u00ad\u205f\ud84a\ude01\u2001F\ud859\udcc1ea\u5b74}",
+                "arguments": "{\"\": {}}",
+                "thought_signature": ")\u05a2:\"u7+\ud884\uddc7;d"
+              }
+            },
+            {
+              "id": "call_\uc5a2",
+              "type": "function",
+              "function": {
+                "name": "\u0007\udbaa\udce3\udbfa\udf15\u01c5\u000bA\u0000.",
+                "arguments": "{\"2h\\ud840\\udcdc\\uab70q\": {\"\\udb83\\udec6\": -737, \"\\u0000_<\": -98, \"\\u13a0M\\udbc9\\udda7GsA\": \"z\\udbbe\\ude37\\udbd3\\udf7ah\\u202f \\uff20\\udb91\\ude59\\u001f\\udb94\\ude1c\"}}"
+              }
+            }
+          ]
+        }
+      ],
+      "llen": 4
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "malformed :messages entries are skipped; LLEN still counts them"
+  },
+  {
+    "id": "session.provider-malformed.0009",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "entries": [
+        "{\"message\": {\"role\": \"user\", \"content\": null}, \"timestamp\": \"1988-06-25T23:20:56+14:00\", \"metadata\": null}",
+        "{\"message\": {\"role\": \"assistant\", \"content\": null}, \"timestamp\": \"1977-04-03T17:15:03.929189\", \"metadata\": {\"Z\": \"\\udbfd\\udc9fL\\u2002\\u897d\"}}",
+        "{\"message\": {\"role\": \"tool\", \"content\": null}, \"timestamp\": \"2088-09-12T22:13:19-05:00\", \"metadata\": null}",
+        "{\"message\": {\"role\": \"tool\", \"content\": \"u\", \"tool_calls\": [], \"tool_call_id\": \"call_\\ue276\\u200a\"}, \"timestamp\": \"yesterday\"}",
+        "{\"message\": {\"role\": \"system\"}, \"timestamp\": \"1995-12-13T11:45:42.854460-12:00\"}",
+        "{\"message\": {\"role\": \"function\", \"tool_calls\": [{\"id\": \"call_\\u00e9 0?tO\\udbf9\\ude22\", \"type\": \"function\", \"function\": {\"name\": \"\\r\\ub11e\\u1e9e\\ud0801\\u2006\\u5b60H\\u03c2&\", \"arguments\": \"{\\\"\\\\r\\\\u5c61\\\\u202f\\\\u0085\\\": [0.0029550154785269013, \\\"?\\\\udb40\\\\udc01\\\\u2000L\\\\ubef0q\\\", 0.0007777586996034096, false]}\"}}, {\"id\": \"call_\\u2028\\u0007;\", \"type\": \"function\", \"function\": {\"name\": \"\\u8e8e\", \"arguments\": \"{\\\"\\\\udbcc\\\\udfe9\\\\ua133\\\": {\\\"\\\\u2dcb\\\\ud85b\\\\udcdc\\\\u4014\\\": 843735.8569670457, \\\"\\\\ud851\\\\udfb2\\\": \\\"\\\\udbbc\\\\udfd3\\\\u64e6>\\\\udbfb\\\\udc9c&\\\", \\\"\\\\\\\\\\\": \\\"\\\\ud835\\\\udd18M\\\\u2005\\\"}}\", \"thought_signature\": \"\\u00e9\\u2007\\udbd9\\ude71[\\uf198\\u13a01'\\ua739=k\\u2006\\u4a36\\u9759\"}}]}, \"timestamp\": \"2044-11-12T15:19:41.891541+05:30\"}",
+        "THIS IS NOT JSON {{{"
+      ],
+      "limit": 10
+    },
+    "expected": {
+      "messages": [],
+      "llen": 7
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "malformed :messages entries are skipped; LLEN still counts them"
+  },
+  {
+    "id": "session.provider-malformed.0010",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "entries": [
+        "{\"message\": {\"role\": \"tool\", \"content\": null}, \"timestamp\": \"2203-12-24T00:33:14.448506\"}",
+        "{\"message\": {\"role\": \"assistant\", \"content\": null, \"name\": \"\"}}",
+        "{\"message\": {\"role\": \"function\", \"content\": \"\\u033d\\ud83d\\ude00\\noI\\u2028\\ue000\\uf44bg,\\u0149\\u0130\\udba5\\udeea\\u2028\\u001bB5 @s&\\uedc2\\u4c33@\\u000b\\u00a0\\ud886\\udc72\"}}",
+        "{\"message\": {\"role\": \"assistant\", \"content\": \"M)\\udbff\\uddcd<\\uf5f4D|5\\uf44b\\u528es\\uaa79\\ud859\\udf01\", \"tool_calls\": [{\"id\": \"call_\", \"type\": \"function\", \"function\": {\"name\": \"O#\\ue000\", \"arguments\": \"{\\\"\\\": {\\\"\\\\udbc2\\\\udc45\\\": -68490.25, \\\"\\\\ud801\\\\ude16\\\\ud875\\\\udf6f\\\\ub895\\\": null, \\\"\\\\ud85e\\\\ude69F\\\": 899, \\\"\\\\u2007\\\\ud859\\\\udd18\\\\u3f970i8\\\": -802.8697314054274}}\"}}]}, \"timestamp\": \"2037-05-25T12:48:38\"}",
+        "5",
+        "{\"message\": {\"role\": \"tool\", \"content\": null, \"name\": \"\\ud83c\\ude28M\", \"tool_call_id\": \"call_\\u1820RvB\\ufeff\\u7a04\\uab680\"}, \"timestamp\": \"2216-10-10T10:04:32.581816+00:30\"}",
+        "{\"message\": \"hello\", \"timestamp\": \"1976-11-16T12:03:33.881814+00:30\"}",
+        "{\"message\": {\"role\": \"user\"}, \"timestamp\": \"2067-11-06T22:15:13.982382-05:00\"}"
+      ],
+      "limit": -1
+    },
+    "expected": {
+      "messages": [
+        {
+          "role": "tool"
+        },
+        {
+          "role": "assistant",
+          "content": "M)\udbff\uddcd<\uf5f4D|5\uf44b\u528es\uaa79\ud859\udf01",
+          "tool_calls": [
+            {
+              "id": "call_",
+              "type": "function",
+              "function": {
+                "name": "O#\ue000",
+                "arguments": "{\"\": {\"\\udbc2\\udc45\": -68490.25, \"\\ud801\\ude16\\ud875\\udf6f\\ub895\": null, \"\\ud85e\\ude69F\": 899, \"\\u2007\\ud859\\udd18\\u3f970i8\": -802.8697314054274}}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "name": "\ud83c\ude28M",
+          "tool_call_id": "call_\u1820RvB\ufeff\u7a04\uab680"
+        },
+        {
+          "role": "user"
+        }
+      ],
+      "llen": 8
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "malformed :messages entries are skipped; LLEN still counts them"
+  },
+  {
+    "id": "session.provider-malformed.0011",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "entries": [
+        "{\"message\": {\"role\": \"user\", \"content\": \"\", \"name\": \"\\u2029\\t\\udba5\\ude2b\\uffff\\ue5b7\\u00a0\\u4056\"}, \"timestamp\": 1700000000}",
+        "{\"message\": {\"role\": \"user\", \"content\": null}, \"timestamp\": \"2071-10-18T07:16:45\", \"metadata\": null}",
+        "{\"message\": {\"role\": \"system\", \"content\": null, \"name\": \"\\uab70\", \"tool_calls\": [{\"id\": \"call_\", \"type\": \"function\", \"function\": {\"name\": \"*\\u000b\\u9d88\\udb9e\\udf9b\", \"arguments\": \"{\\\"\\\\u1db2\\\": -998}\"}}, {\"id\": \"call_Hd\\u000bw\", \"type\": \"function\", \"function\": {\"name\": \"\", \"arguments\": \"{\\\"\\\\u22a3\\\\uffa3\\\\ud83d\\\\ude00\\\\u2000\\\\uc148\\\": 717}\"}}, {\"id\": \"call_\\u2000\\udbaf\\udc8c\\u1b9cd8\\ud040\\u37e0\", \"type\": \"function\", \"function\": {\"name\": \"%\\ud86f\\ude6b\", \"arguments\": \"{\\\"\\\\ubdca\\\": 442}\"}}]}, \"timestamp\": \"2166-10-24T08:27:08.296695+01:00\"}"
+      ],
+      "limit": 10
+    },
+    "expected": {
+      "messages": [],
+      "llen": 3
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "malformed :messages entries are skipped; LLEN still counts them"
+  },
+  {
+    "id": "session.provider-malformed.0012",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "entries": [
+        "{}",
+        "{\"message\": {\"role\": \"user\", \"content\": \"\\u00c5\\u001e\\u9a3f&V\\ub3dc!\\u14c1K\", \"function_call\": {\"name\": \"\\u4291\\uf5a9\", \"arguments\": \"{\\\"\\\\ub73a\\\\u7f0a\\\": []}\"}}}",
+        "{}",
+        "{\"message\": {\"role\": \"system\", \"content\": \"i\\ub33cO\\u2311\", \"tool_calls\": [{\"id\": \"call_\\u001c\\u2007\", \"type\": \"function\", \"function\": {\"name\": \"\\ufeff>\", \"arguments\": \"{\\\"\\\": [8.582723191165617e-11]}\"}}, {\"id\": \"call_\\u2003\\u2002\", \"type\": \"function\", \"function\": {\"name\": \"q\\u2f16\\u00c5G\\u7a45\\u271b\\u2006\\u0130\\uf2d4\", \"arguments\": \"{\\\"\\\\u1680/\\\\u01c5\\\\ud749\\\\udbab\\\\uddfa3\\\": -6717664861330108}\"}}, {\"id\": \"call_\\ud880\\udd66\\udbfa\\udf48\\u00a0\\ud857\\udfe4\\t\\u7b75\\u2849\", \"type\": \"function\", \"function\": {\"name\": \"\\u2d41<\\ua20e }\", \"arguments\": \"{\\\"\\\\u1680\\\\ud856\\\\udfa0\\\\\\\"\\\\ue932r\\\\ueca2\\\": [null]}\"}}], \"tool_call_id\": \"call_\"}, \"timestamp\": \"2027-03-20T15:37:01.463677+00:00\"}",
+        "{\"message\": {\"role\": \"assistant\", \"content\": \"\\ub861\\u000b\\u0149\\ua7c1\\nd\\udbc3\\udc19\\uba61\\u001c\\t\\u00ad\\u2008\\u00c5?wB\\ud835\\udd18\\udbd8\\udf67td\\uec7a\\udbc2\\udf57L\\udbf6\\ude82\\ud85f\\udcc4\\u00dfD\", \"tool_calls\": [{\"id\": \"call_\\udbf0\\udf53\", \"type\": \"function\", \"function\": {\"name\": \"\\ud83d\\ude00\\u00ad\\u87eb\\u00e9\", \"arguments\": \"{\\\"j\\\\udbb7\\\\udd09\\\\udb8f\\\\udd39\\\\u2a5f\\\": [5203795544315710]}\"}}, {\"id\": \"call_v\", \"type\": \"function\", \"function\": {\"name\": \"\\u2007\\u9411\\udb9b\\udffc\\u0007\\\"\", \"arguments\": \"{\\\"\\\": {\\\"]\\\\u3111\\\\ud885\\\\udcb6v\\\": \\\"\\\\udbdd\\\\udce9\\\\u00a0]^\\\\u001b\\\\u3000\\\\uc36c\\\\u2007\\\", \\\"'\\\": -3507452274639341}}\", \"thought_signature\": \"\"}}]}}",
+        "{\"message\": {\"role\": \"tool\"}, \"timestamp\": \"2054-08-04T16:54:03+00:00\"}",
+        "{\"message\": {\"role\": \"function\", \"content\": \"\\u2004\\u00078\\u00ad+ \\ud81c\\udc2f/\\u1680)wOB_4I\\ud835\\udd18\\u13a0\\u0130\\u2007[\\u4e2d\\ud86a\\udfd9\\uec4f\", \"tool_call_id\": \"call_\\u978c\\u001b\\udb8c\\ude19\\u8291m\\ud835\\udd18\"}, \"timestamp\": \"2210-12-23T04:13:48.216474\", \"metadata\": {\"d\": {\"\\u001c.\\u2004\\u2004\": [], \"\": [\"\", \"\\udbb8\\udf07\\u1680\\u2006\\f\", false, 819.7215480539076], \"\\u2000\\u01c5\\udb86\\udc71\\u48ee\\ue053y\": 9.499554606930087e-06, \"\\u205f\": \"\\u3000\\udbef\\udec9\"}}}"
+      ],
+      "limit": 1
+    },
+    "expected": {
+      "messages": [],
+      "llen": 7
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "malformed :messages entries are skipped; LLEN still counts them"
+  },
+  {
+    "id": "session.provider-malformed.0013",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "entries": [
+        "null",
+        "{\"message\": \"hello\", \"timestamp\": \"2065-12-02T00:32:40.006549+10:00\"}",
+        "{\"message\": {\"role\": \"tool\", \"content\": \"\\ue3e8\\ue5c6y\\ud881\\udd4e\\u202f&g\\udbff\\udffb\\u20e3D\\udb82\\udd5d1d\\ufd4eP\\udbe6\\udebb\\u2004-\\u2029t\\u0007\\u76d6\\u1e9e\\\"D\\u0007Y\\u2305\", \"tool_calls\": [{\"id\": \"call_\\u9fcc\\u1680.\\u00a0\", \"type\": \"function\", \"function\": {\"name\": \"E\\r\\u7da4\\\"\", \"arguments\": \"{\\\"\\\\u03c2[\\\\uc3c4i\\\": -958}\"}}, {\"id\": \"call_\", \"type\": \"function\", \"function\": {\"name\": \"z\\u01c5\\u79de/\\udb9b\\udfbaK!e\\u35c9\\ua656\", \"arguments\": \"{\\\"\\\": -426}\"}}, {\"id\": \"call_\\u7745\", \"type\": \"function\", \"function\": {\"name\": \"\", \"arguments\": \"{\\\"-r\\\\u2007\\\": {\\\"\\\\u2028L\\\\ue546\\\": -456, \\\"\\\\ue000\\\\udbf5\\\\udd37\\\\u001c\\\\nK\\\": 190, \\\"\\\": \\\"\\\\u00e9Qp\\\"}}\", \"thought_signature\": \"\\ua121\\f\\u00a0\\u9ace\\u2008O\\u0149\\udb9c\\udebf\\u5499\\udbb6\\udd12h\\udb99\\udf63\\u7dc8T!J\"}}]}, \"timestamp\": \"2153-11-03T22:37:37.459274+00:30\"}",
+        "{\"timestamp\": \"2053-08-16T22:49:51.833913\"}"
+      ],
+      "limit": null
+    },
+    "expected": {
+      "messages": [
+        {
+          "role": "tool",
+          "content": "\ue3e8\ue5c6y\ud881\udd4e\u202f&g\udbff\udffb\u20e3D\udb82\udd5d1d\ufd4eP\udbe6\udebb\u2004-\u2029t\u0007\u76d6\u1e9e\"D\u0007Y\u2305",
+          "tool_calls": [
+            {
+              "id": "call_\u9fcc\u1680.\u00a0",
+              "type": "function",
+              "function": {
+                "name": "E\r\u7da4\"",
+                "arguments": "{\"\\u03c2[\\uc3c4i\": -958}"
+              }
+            },
+            {
+              "id": "call_",
+              "type": "function",
+              "function": {
+                "name": "z\u01c5\u79de/\udb9b\udfbaK!e\u35c9\ua656",
+                "arguments": "{\"\": -426}"
+              }
+            },
+            {
+              "id": "call_\u7745",
+              "type": "function",
+              "function": {
+                "name": "",
+                "arguments": "{\"-r\\u2007\": {\"\\u2028L\\ue546\": -456, \"\\ue000\\udbf5\\udd37\\u001c\\nK\": 190, \"\": \"\\u00e9Qp\"}}",
+                "thought_signature": "\ua121\f\u00a0\u9ace\u2008O\u0149\udb9c\udebf\u5499\udbb6\udd12h\udb99\udf63\u7dc8T!J"
+              }
+            }
+          ]
+        }
+      ],
+      "llen": 4
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "malformed :messages entries are skipped; LLEN still counts them"
+  },
+  {
+    "id": "session.provider-malformed.0014",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "entries": [],
+      "limit": null
+    },
+    "expected": {
+      "messages": [],
+      "llen": 0
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "malformed :messages entries are skipped; LLEN still counts them"
+  },
+  {
+    "id": "session.provider-malformed.0015",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "entries": [
+        "{\"message\": {\"role\": \"assistant\", \"content\": \">D\", \"tool_calls\": [{\"id\": \"call_R8\\u0378\", \"type\": \"function\", \"function\": {\"name\": \"~\\u0085K1\\u13a0\", \"arguments\": \"{\\\"x6\\\\u3000\\\\\\\"\\\": \\\"\\\\ud864\\\\udde9\\\\tC\\\\u52de\\\\u4658\\\\ud83d\\\\ude00\\\\udbe7\\\\uddf7\\\\u8faa\\\\u7592v\\\"}\"}}]}, \"timestamp\": \"2181-07-24T17:57:05+00:00\", \"metadata\": null}"
+      ],
+      "limit": 10
+    },
+    "expected": {
+      "messages": [],
+      "llen": 1
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "malformed :messages entries are skipped; LLEN still counts them"
+  },
+  {
+    "id": "session.provider-malformed.0016",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "entries": [
+        "{\"message\": {\"role\": \"robot\", \"content\": \"x\"}, \"timestamp\": \"2186-12-14T08:10:50.979616+14:00\"}",
+        "{\"message\": {\"role\": \"robot\", \"content\": \"x\"}, \"timestamp\": \"2045-07-04T03:23:01.536114-12:00\"}",
+        "{\"message\": {\"role\": \"function\", \"content\": \"\\u7ab4\\ud883\\udc85\\ub3a2 E\\u8104\\u7b0c\\ud81d\\ude3c^\\\\\\ufeff\\udbac\\ude7ep\\ufb01\\u0149\\ua5aa7\\u412f\\f0\\ud859\\uddcd\", \"tool_calls\": [{\"id\": \"call_\\udbe2\\udd0ev\\u205f\\u001d\\u000b\", \"type\": \"function\", \"function\": {\"name\": \"\\u200b\\u205f&\\u9acb\", \"arguments\": \"{\\\"l \\\": 73}\"}}], \"tool_call_id\": \"call_\"}, \"timestamp\": \"2080-04-30T02:04:00.706253+00:00\"}"
+      ],
+      "limit": 1
+    },
+    "expected": {
+      "messages": [],
+      "llen": 3
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "malformed :messages entries are skipped; LLEN still counts them"
+  },
+  {
+    "id": "session.provider-malformed.0017",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "entries": [
+        "{}",
+        "{\"message\": {\"role\": \"user\", \"name\": \"\\u007fQ\\r\\ufcb4\\udbba\\udd70\"}, \"timestamp\": \"2089-04-21T18:27:44.696617-05:00\"}",
+        "null",
+        "{}",
+        "{\"message\": {\"role\": \"function\", \"content\": \"\\udb86\\udcd6\\u84cb\\ud83d\\ude00\\u00a0\\u1680p\\udbd0\\udee1\\u1cc1fu\\u0007.$\\u6434\\ud0d9\\\\\\udbf7\\udd94J\\udbf6\\udc56\\udb8d\\ude26\\udbab\\ude8a\\u6605\\\"\\u725d\\ud863\\udefa\\u0007\\u55b2\\nr\"}, \"timestamp\": \"1995-07-26T04:02:25.964008+00:00\"}",
+        "{\"message\": {\"role\": \"user\", \"content\": null, \"tool_calls\": [{\"id\": \"call_\\udb94\\udc54\", \"type\": \"function\", \"function\": {\"name\": \"u\\u2029\\u4f44\\u1e9et\", \"arguments\": \"{\\\"\\\\u3000\\\\ud807\\\\udc8b\\\": \\\"\\\\u0378\\\\u1ebd: tH\\\"}\", \"thought_signature\": \"\\u1abbi\\u678c\\udbc6\\udf66\\u0000\\u061f\\u1c7cp \"}}, {\"id\": \"call_\\udbd4\\ude36\\u6309a\\udb8e\\udfe1S\", \"type\": \"function\", \"function\": {\"name\": \"\\uf4b5\\ufb01a\\udb80\\udfc1\\ud741\\udbdf\\udcda\\u1680^\\ud886\\udce0\", \"arguments\": \"{\\\"\\\\uacb5%\\\": false}\", \"thought_signature\": \"\\ua750\"}}]}, \"timestamp\": \"2098-01-01T22:23:45.432652-12:00\"}"
+      ],
+      "limit": 0
+    },
+    "expected": {
+      "messages": [
+        {
+          "role": "user",
+          "name": "\u007fQ\r\ufcb4\udbba\udd70"
+        },
+        {
+          "role": "function",
+          "content": "\udb86\udcd6\u84cb\ud83d\ude00\u00a0\u1680p\udbd0\udee1\u1cc1fu\u0007.$\u6434\ud0d9\\\udbf7\udd94J\udbf6\udc56\udb8d\ude26\udbab\ude8a\u6605\"\u725d\ud863\udefa\u0007\u55b2\nr"
+        },
+        {
+          "role": "user",
+          "tool_calls": [
+            {
+              "id": "call_\udb94\udc54",
+              "type": "function",
+              "function": {
+                "name": "u\u2029\u4f44\u1e9et",
+                "arguments": "{\"\\u3000\\ud807\\udc8b\": \"\\u0378\\u1ebd: tH\"}",
+                "thought_signature": "\u1abbi\u678c\udbc6\udf66\u0000\u061f\u1c7cp "
+              }
+            },
+            {
+              "id": "call_\udbd4\ude36\u6309a\udb8e\udfe1S",
+              "type": "function",
+              "function": {
+                "name": "\uf4b5\ufb01a\udb80\udfc1\ud741\udbdf\udcda\u1680^\ud886\udce0",
+                "arguments": "{\"\\uacb5%\": false}",
+                "thought_signature": "\ua750"
+              }
+            }
+          ]
+        }
+      ],
+      "llen": 6
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "malformed :messages entries are skipped; LLEN still counts them"
+  },
+  {
+    "id": "session.provider-malformed.0018",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "entries": [
+        "{\"message\": \"hello\", \"timestamp\": \"2088-06-11T07:49:32.554567-08:00\"}"
+      ],
+      "limit": 1
+    },
+    "expected": {
+      "messages": [],
+      "llen": 1
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "malformed :messages entries are skipped; LLEN still counts them"
+  },
+  {
+    "id": "session.provider-malformed.0019",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "entries": [
+        "{\"message\": {\"role\": \"function\", \"content\": \"\\u9291\\u2c9d\\u7b0c\\ud881\\udd2fe_\\rN\"}, \"timestamp\": \"2159-12-16T16:18:56.748543+00:00\"}",
+        "{\"message\": {\"role\": \"system\", \"content\": \"\\u3000\\ud09f\\ud801\\udc00\\u03a33w\\u2009A\\u2029'mKq\\uab70\\f\\u1680\\u754e[\\udbbc\\udfb2c\\u001e\\udbc2\\udfe6\\uc03ei\\udb40\\udc01\\u01c5/\\u02c9&3\", \"tool_calls\": [{\"id\": \"call_0\", \"type\": \"function\", \"function\": {\"name\": \"\\u202f)\\ud852\\udc08\\t\\ue000\\u1680-\\u4e2d\\u0378\", \"arguments\": \"{\\\"\\\": -482}\"}}]}, \"timestamp\": \"2164-12-06T15:07:19.508786\", \"metadata\": {\"\\ud801\\udc00\": 941}}",
+        "{\"message\": {\"role\": \"tool\", \"content\": null}, \"timestamp\": \"2034-08-09T19:27:32+14:00\"}",
+        "{\"message\": {\"role\": \"function\", \"content\": \"H\\ud888\\udf1a\\u3d94\\u00ad7\\udbdc\\udcd4\\u4f3a\\u5b6b\\uaa95\\u03c2\\u205f\\u001b\\ub5867\\u202f\\u1680\\u50a5V\\u9cf4\\u3395\\uffff\\uab70\", \"name\": \"\\u57154d\\u2007_\\u00a0;\"}, \"timestamp\": \"1973-11-25T01:45:37-08:00\", \"metadata\": {\"|\\udbf3\\udecb\\u2009G\\udb89\\udc9f\": 7024329544818457}}",
+        "{\"message\": {\"role\": \"user\", \"content\": null}, \"timestamp\": \"2189-12-13T06:37:16.728834\"}",
+        "{\"message\": \"hello\", \"timestamp\": \"2091-03-10T19:04:57+00:00\"}",
+        "{\"message\": {\"role\": \"user\", \"content\": null, \"name\": \"~\", \"tool_calls\": [{\"id\": \"call_\\u2006\\r\\u001cZ\", \"type\": \"function\", \"function\": {\"name\": \"\\udbff\\udfff\\ua445\\u2004q\\u66d2\\udbbb\\udc58,AP\\udbe6\\udd3a\", \"arguments\": \"{\\\"v\\\": \\\"n&Kzp\\\\uada7\\\\u3d75\\\"}\"}}, {\"id\": \"call_t1K9\\ud87a\\udedb\\uab70\\u7b15\", \"type\": \"function\", \"function\": {\"name\": \"G\\u1a1b\\ue510\", \"arguments\": \"{\\\"\\\": [6.024599303645043, \\\"\\\\uea92;\\\\udbbf\\\\udfb6\\\\u839f\\\\udb87\\\\udf71\\\\ua1e6\\\", -71.60945937384258, \\\"\\\\u280d{'Xa\\\\u8e4b\\\\udbf4\\\\ude71I\\\\u000b\\\"]}\", \"thought_signature\": \"\\ue9f3\\u2007\\u712aG\\ud878\\udecd\\ue7ea\"}}, {\"id\": \"call_\\udbba\\udc3f\\ube62oYu\\udbd4\\udf8a\\u001f\\ue000\", \"type\": \"function\", \"function\": {\"name\": \"6\\ud881\\ude1d\\u200a\\u0085\\ud849\\udd82\", \"arguments\": \"{\\\"\\\": 1e-05}\", \"thought_signature\": \";\\u3f52x\\ufb01\\u202f\\u8ef8I\\u0000\\u00ad\\ued36\\ud869\\udc5c\"}}], \"function_call\": {\"name\": \"_\\u2028\", \"arguments\": \"{\\\"\\\\u13a0\\\\u4e2d\\\\u0085\\\\udbdc\\\\udec3\\\": false}\"}}, \"timestamp\": \"2120-02-29T13:10:27-05:00\", \"metadata\": {\"\\udbdc\\udca6\\u0085\": \"f\"}}"
+      ],
+      "limit": -1
+    },
+    "expected": {
+      "messages": [
+        {
+          "role": "function",
+          "content": "\u9291\u2c9d\u7b0c\ud881\udd2fe_\rN"
+        },
+        {
+          "role": "system",
+          "content": "\u3000\ud09f\ud801\udc00\u03a33w\u2009A\u2029'mKq\uab70\f\u1680\u754e[\udbbc\udfb2c\u001e\udbc2\udfe6\uc03ei\udb40\udc01\u01c5/\u02c9&3",
+          "tool_calls": [
+            {
+              "id": "call_0",
+              "type": "function",
+              "function": {
+                "name": "\u202f)\ud852\udc08\t\ue000\u1680-\u4e2d\u0378",
+                "arguments": "{\"\": -482}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool"
+        },
+        {
+          "role": "function",
+          "content": "H\ud888\udf1a\u3d94\u00ad7\udbdc\udcd4\u4f3a\u5b6b\uaa95\u03c2\u205f\u001b\ub5867\u202f\u1680\u50a5V\u9cf4\u3395\uffff\uab70",
+          "name": "\u57154d\u2007_\u00a0;"
+        },
+        {
+          "role": "user"
+        },
+        {
+          "role": "user",
+          "name": "~",
+          "tool_calls": [
+            {
+              "id": "call_\u2006\r\u001cZ",
+              "type": "function",
+              "function": {
+                "name": "\udbff\udfff\ua445\u2004q\u66d2\udbbb\udc58,AP\udbe6\udd3a",
+                "arguments": "{\"v\": \"n&Kzp\\uada7\\u3d75\"}"
+              }
+            },
+            {
+              "id": "call_t1K9\ud87a\udedb\uab70\u7b15",
+              "type": "function",
+              "function": {
+                "name": "G\u1a1b\ue510",
+                "arguments": "{\"\": [6.024599303645043, \"\\uea92;\\udbbf\\udfb6\\u839f\\udb87\\udf71\\ua1e6\", -71.60945937384258, \"\\u280d{'Xa\\u8e4b\\udbf4\\ude71I\\u000b\"]}",
+                "thought_signature": "\ue9f3\u2007\u712aG\ud878\udecd\ue7ea"
+              }
+            },
+            {
+              "id": "call_\udbba\udc3f\ube62oYu\udbd4\udf8a\u001f\ue000",
+              "type": "function",
+              "function": {
+                "name": "6\ud881\ude1d\u200a\u0085\ud849\udd82",
+                "arguments": "{\"\": 1e-05}",
+                "thought_signature": ";\u3f52x\ufb01\u202f\u8ef8I\u0000\u00ad\ued36\ud869\udc5c"
+              }
+            }
+          ],
+          "function_call": {
+            "name": "_\u2028",
+            "arguments": "{\"\\u13a0\\u4e2d\\u0085\\udbdc\\udec3\": false}"
+          }
+        }
+      ],
+      "llen": 7
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "malformed :messages entries are skipped; LLEN still counts them"
+  },
+  {
+    "id": "session.provider-malformed.0020",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "entries": [
+        "{\"message\": {\"role\": \"user\", \"content\": \"\\udb8c\\udcb0\\u000bX\\u0b0a\\ud848\\uddb8\\u2003\\u14d6\\u1680,q\\u9b32z\"}, \"timestamp\": \"2027-08-12T23:35:13.115443+01:00\"}"
+      ],
+      "limit": 1
+    },
+    "expected": {
+      "messages": [
+        {
+          "role": "user",
+          "content": "\udb8c\udcb0\u000bX\u0b0a\ud848\uddb8\u2003\u14d6\u1680,q\u9b32z"
+        }
+      ],
+      "llen": 1
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "malformed :messages entries are skipped; LLEN still counts them"
+  },
+  {
+    "id": "session.provider-malformed.0021",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "entries": [
+        "{\"message\": {\"role\": \"function\", \"content\": null}, \"timestamp\": \"2152-03-19T22:05:20.847987+14:00\", \"metadata\": null}"
+      ],
+      "limit": 0
+    },
+    "expected": {
+      "messages": [],
+      "llen": 1
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "malformed :messages entries are skipped; LLEN still counts them"
+  },
+  {
+    "id": "session.provider-malformed.0022",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "entries": [
+        "{\"message\": {\"role\": \"tool\", \"content\": \"\\u2653\", \"name\": \"P\\ue4d1\\u85f2M#Et\"}, \"timestamp\": \"2004-09-25T04:04:08.859138+00:30\"}",
+        "[1]",
+        "5"
+      ],
+      "limit": 1
+    },
+    "expected": {
+      "messages": [],
+      "llen": 3
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "malformed :messages entries are skipped; LLEN still counts them"
+  },
+  {
+    "id": "session.provider-malformed.0023",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "entries": [
+        "{}",
+        "{\"message\": {\"role\": \"tool\", \"content\": null, \"tool_call_id\": \"call_\\u2000\\ud85f\\ude3d;\"}, \"timestamp\": \"2052-02-23T16:45:02.165138\", \"metadata\": {\"_\": \"\\uf312\\u357c+D\"}}",
+        "{\"message\": {\"role\": \"robot\", \"content\": \"x\"}, \"timestamp\": \"2069-05-14T18:38:09.771192-12:00\"}",
+        "{\"message\": \"hello\", \"timestamp\": \"2006-10-04T13:57:01.269478+00:30\"}",
+        "{\"message\": {\"role\": \"tool\"}, \"timestamp\": \"yesterday\"}",
+        "{\"message\": {\"role\": \"assistant\", \"content\": \"\\u2d25\\u1e9e\", \"tool_calls\": [{\"id\": \"call_p`<\\u2005\\ud804\\udc39\\u000b\", \"type\": \"function\", \"function\": {\"name\": \"X\\u90da\\u200a@\", \"arguments\": \"{\\\"\\\": -539}\"}}, {\"id\": \"call_\\udb40\\udc01\\u99c7 \\\\ \", \"type\": \"function\", \"function\": {\"name\": \"$WT\\u2007\\udbec\\udc8e\\ufb01\", \"arguments\": \"{\\\"\\\\u5afc\\\\u2b9e\\\": [\\\"\\\\u37cb\\\\u2f22\\\\u2002\\\\u007faQ\\\\u13a0`\\\\u001c\\\"]}\", \"thought_signature\": \"\"}}]}, \"timestamp\": \"2036-07-13T13:32:13.867886+05:45\"}"
+      ],
+      "limit": 10
+    },
+    "expected": {
+      "messages": [],
+      "llen": 6
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "malformed :messages entries are skipped; LLEN still counts them"
+  },
+  {
+    "id": "session.provider-malformed.0024",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "entries": [
+        "5",
+        "{\"message\": {\"role\": \"system\"}, \"timestamp\": \"2068-12-14T06:44:57.733306+05:30\", \"metadata\": null}",
+        "",
+        "THIS IS NOT JSON {{{",
+        "{\"message\": {\"role\": \"function\", \"name\": \"\\ud801\\udc00 \\u5ddaX4\\u00e9\"}, \"timestamp\": \"2152-01-21T10:06:05.368407+05:45\"}"
+      ],
+      "limit": 0
+    },
+    "expected": {
+      "messages": [
+        {
+          "role": "function",
+          "name": "\ud801\udc00 \u5ddaX4\u00e9"
+        }
+      ],
+      "llen": 5
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "malformed :messages entries are skipped; LLEN still counts them"
+  },
+  {
+    "id": "session.provider-malformed.0025",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "entries": [
+        "{}",
+        "THIS IS NOT JSON {{{",
+        "\"str\"",
+        "{\"message\": {\"role\": \"user\", \"content\": null}, \"timestamp\": \"1986-11-05T08:55:25-12:00\"}",
+        "null"
+      ],
+      "limit": 1
+    },
+    "expected": {
+      "messages": [
+        {
+          "role": "user"
+        }
+      ],
+      "llen": 5
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "malformed :messages entries are skipped; LLEN still counts them"
+  },
+  {
+    "id": "session.provider-malformed.0026",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "entries": [
+        "{\"message\": {\"role\": \"tool\", \"content\": \";c(\\u8bec\\u001b\\ucb43\\u6dd1\\u00ad\"}, \"timestamp\": \"2117-05-08T13:09:29+05:45\"}",
+        "{\"message\": {\"role\": \"assistant\", \"content\": \"\\uc450.\\ub6bbq\\ucb8d\\udb80\\udf25\\ue000n\"}, \"timestamp\": \"2027-02-19T18:47:40.265585-05:00\"}"
+      ],
+      "limit": -1
+    },
+    "expected": {
+      "messages": [
+        {
+          "role": "tool",
+          "content": ";c(\u8bec\u001b\ucb43\u6dd1\u00ad"
+        },
+        {
+          "role": "assistant",
+          "content": "\uc450.\ub6bbq\ucb8d\udb80\udf25\ue000n"
+        }
+      ],
+      "llen": 2
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "malformed :messages entries are skipped; LLEN still counts them"
+  },
+  {
+    "id": "session.provider-malformed.0027",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "entries": [
+        "{\"message\": {\"role\": \"function\", \"content\": null, \"name\": \"F\"}, \"timestamp\": \"2211-06-16T20:19:42.886567-05:00\", \"metadata\": {\"\": -300.58032017908977}}",
+        "\"str\"",
+        "{\"message\": {\"role\": \"assistant\", \"content\": \"\\u8d43\\n\\udb40\\udc01V\\uab70rc\\u5763>r)j\\udb81\\ude62\\\"\\u001cI\\udb83\\uddb8\\u05b2\\u0000\\u0085\\u8b15AA\\u00df\"}, \"timestamp\": \"2020-12-03T15:41:53.307927-05:00\", \"metadata\": {\"3\\u69a6\\\"Q\": {}}}",
+        "{\"message\": {\"role\": \"assistant\", \"content\": \"\\ud81e\\udced\\ud872\\ude5f\\u001e[\\uc014\\uc722\\u0085\\u1680\\u4357\", \"tool_call_id\": \"call_\"}, \"timestamp\": \"2203-07-08T06:03:28+10:00\"}",
+        "{\"timestamp\": \"2114-08-19T19:22:12.638260-12:00\"}",
+        "{\"message\": \"hello\", \"timestamp\": \"2144-11-28T19:01:43.655413+00:00\"}"
+      ],
+      "limit": null
+    },
+    "expected": {
+      "messages": [
+        {
+          "role": "function",
+          "name": "F"
+        },
+        {
+          "role": "assistant",
+          "content": "\u8d43\n\udb40\udc01V\uab70rc\u5763>r)j\udb81\ude62\"\u001cI\udb83\uddb8\u05b2\u0000\u0085\u8b15AA\u00df"
+        },
+        {
+          "role": "assistant",
+          "content": "\ud81e\udced\ud872\ude5f\u001e[\uc014\uc722\u0085\u1680\u4357",
+          "tool_call_id": "call_"
+        }
+      ],
+      "llen": 6
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "malformed :messages entries are skipped; LLEN still counts them"
+  },
+  {
+    "id": "session.provider-malformed.0028",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "entries": [
+        "{\"message\": {\"role\": \"assistant\", \"content\": \"\"}, \"timestamp\": \"2144-06-03T15:17:58+00:00\", \"metadata\": {\"6\\u001f\": [\"\\r\\u34b5\\uf415&\\udbc0\\udfa6`\\udbd5\\udd76\", [\"\", \"\\ucae8\\u5eec\", \"\\u1680\\ue000\"], 581.153035240799]}}",
+        "THIS IS NOT JSON {{{"
+      ],
+      "limit": 2
+    },
+    "expected": {
+      "messages": [],
+      "llen": 2
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "malformed :messages entries are skipped; LLEN still counts them"
+  },
+  {
+    "id": "session.provider-malformed.0029",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "entries": [
+        "{\"message\": {\"role\": \"system\", \"content\": null}, \"timestamp\": \"2157-11-09T14:56:00.116091+05:45\"}"
+      ],
+      "limit": -1
+    },
+    "expected": {
+      "messages": [
+        {
+          "role": "system"
+        }
+      ],
+      "llen": 1
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "malformed :messages entries are skipped; LLEN still counts them"
+  },
+  {
+    "id": "session.provider-malformed.0030",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "entries": [
+        "{\"message\": {\"role\": \"system\"}, \"timestamp\": \"1987-06-06T15:09:38.968997-12:00\", \"metadata\": {\"\": []}}",
+        "{\"message\": {\"role\": \"system\", \"content\": \"\\u2008\\udbe3\\udc3b\\u001fg\\ue084[\\u2649\\u2007m\\u390f*R>\\ua2c4K\\u19c3\\uea49\\u00a03@U\\ud882\\udd60\", \"tool_call_id\": \"call_\\f\\u00c5\\u0378\\u950bz\\ud856\\udf51\\udbb0\\udfb4\"}, \"timestamp\": \"2120-12-11T14:01:36+00:00\"}",
+        "{\"message\": {\"role\": \"system\", \"content\": \"\\udbd2\\ude86\"}, \"timestamp\": \"2198-06-13T03:20:00.565179+00:30\"}",
+        "{\"message\": {\"role\": \"user\", \"content\": \"\\u200a\\udb8b\\udec4\\u2028 \\ucebc`\\ufdfb\\u9379iI\\u1e9e\\uf693=\", \"tool_calls\": [{\"id\": \"call_\\uf62b\\udb40\\udc01m\", \"type\": \"function\", \"function\": {\"name\": \"\\udb8a\\ude50\\ue345\\u2001\\u000b\", \"arguments\": \"{\\\"\\\\u752a\\\\udbc5\\\\uddffz\\\\ubba6\\\": -426}\"}}, {\"id\": \"call_\", \"type\": \"function\", \"function\": {\"name\": \"xQ\", \"arguments\": \"{\\\"\\\\ueffe\\\\u2c75\\\\ub34bP5\\\": [\\\"\\\\u0000$^\\\\\\\"\\\\u5779F\\\\ub5b1\\\\u200a\\\\u7e3d\\\\u9752\\\"]}\", \"thought_signature\": \"K\\u001f\\u001fD\\ud860\\udc31-\\ud81f\\udd46\\ud863\\udcab\\n\\u1c6e^6\\u6922\\u202f\"}}]}, \"timestamp\": \"2162-09-02T10:21:35.400068+05:45\", \"metadata\": {\"\\\\\\u0899JL=\": true}}"
+      ],
+      "limit": null
+    },
+    "expected": {
+      "messages": [
+        {
+          "role": "system"
+        },
+        {
+          "role": "system",
+          "content": "\u2008\udbe3\udc3b\u001fg\ue084[\u2649\u2007m\u390f*R>\ua2c4K\u19c3\uea49\u00a03@U\ud882\udd60",
+          "tool_call_id": "call_\f\u00c5\u0378\u950bz\ud856\udf51\udbb0\udfb4"
+        },
+        {
+          "role": "system",
+          "content": "\udbd2\ude86"
+        },
+        {
+          "role": "user",
+          "content": "\u200a\udb8b\udec4\u2028 \ucebc`\ufdfb\u9379iI\u1e9e\uf693=",
+          "tool_calls": [
+            {
+              "id": "call_\uf62b\udb40\udc01m",
+              "type": "function",
+              "function": {
+                "name": "\udb8a\ude50\ue345\u2001\u000b",
+                "arguments": "{\"\\u752a\\udbc5\\uddffz\\ubba6\": -426}"
+              }
+            },
+            {
+              "id": "call_",
+              "type": "function",
+              "function": {
+                "name": "xQ",
+                "arguments": "{\"\\ueffe\\u2c75\\ub34bP5\": [\"\\u0000$^\\\"\\u5779F\\ub5b1\\u200a\\u7e3d\\u9752\"]}",
+                "thought_signature": "K\u001f\u001fD\ud860\udc31-\ud81f\udd46\ud863\udcab\n\u1c6e^6\u6922\u202f"
+              }
+            }
+          ]
+        }
+      ],
+      "llen": 4
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "malformed :messages entries are skipped; LLEN still counts them"
+  },
+  {
+    "id": "session.provider-malformed.0031",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "entries": [
+        "null",
+        "[1]",
+        "{\"message\": {\"role\": \"user\", \"content\": null}, \"timestamp\": \"2177-02-02T05:30:44-12:00\", \"metadata\": null}",
+        ""
+      ],
+      "limit": 10
+    },
+    "expected": {
+      "messages": [],
+      "llen": 4
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "malformed :messages entries are skipped; LLEN still counts them"
+  },
+  {
+    "id": "session.provider-malformed.0032",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "entries": [
+        "{\"message\": {\"role\": \"robot\", \"content\": \"x\"}, \"timestamp\": \"2124-10-21T00:53:10.303903-08:00\"}",
+        "{\"message\": {\"role\": \"tool\", \"content\": null}, \"timestamp\": \"2033-06-11T06:59:27+05:30\"}",
+        "[1]",
+        "null",
+        "{\"message\": {\"role\": \"system\", \"content\": null}, \"timestamp\": \"2087-02-01T05:11:06.617143-12:00\", \"metadata\": {\"\\uc6f3'#\": {\"\\f\": {\"K5R\\u000b\": -963137546731561, \"\\u001c\\u9527\": false, \"M^\": true, \"\\ud846\\udd2e\": true}, \"\\u0378S\\u200a]\": [-578, \"\\udbff\\udfff\\u205fK\\u078a\\u1e9e's \\u1963^\\u380c\", -631]}}}"
+      ],
+      "limit": 3
+    },
+    "expected": {
+      "messages": [],
+      "llen": 5
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "malformed :messages entries are skipped; LLEN still counts them"
+  },
+  {
+    "id": "session.provider-malformed.0033",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "entries": [],
+      "limit": 1
+    },
+    "expected": {
+      "messages": [],
+      "llen": 0
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "malformed :messages entries are skipped; LLEN still counts them"
+  },
+  {
+    "id": "session.provider-malformed.0034",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "entries": [
+        "{\"message\": {\"role\": \"user\", \"content\": null, \"tool_call_id\": \"call_\\u1e9e\\u2000\"}, \"timestamp\": \"2093-10-01T04:16:36.261996\"}",
+        "{\"message\": {\"role\": \"tool\"}, \"timestamp\": \"2046-03-03T08:24:38.590207-12:00\", \"metadata\": {\"{\\ucedfJ\\u205ffy\": {\"\": true, \"\\u0007\\u20003\": {\"\\udbfc\\ude1f\\u2000\\f\\u6d1c\": null, \"\\ue000\\ud844\\udef3!\\u0085\": 940378.61825034, \"\\u20020\\f8\\u3a29\\u3000\": false, \"\\u00df\\udb9c\\udf18\\u007f\": false}, \"!r_z\": \"\\u001fs\"}}}",
+        "{\"message\": {\"role\": \"system\", \"content\": \"\\ubf71\\u01d8'z\\u001b\\u1e9e5.\\r\\ud800\\udc2b\\u0aaf\\u42b0\\u2001\\u6047\\ud84c\\udf4b8\\u2f580+V\"}, \"timestamp\": \"2106-01-03T22:25:06.189158\", \"metadata\": {\"K\\f\": {\"\\ufb01\\udbb1\\udd18\\u000b{\\u001be\": [\"Z\\u00e9\\uab70h)\\u000b\\r\\u5996A\\ufeb5\", \"\\ud83d\\udd38\"], \"\\u6af0\\u2004iL\\ufdf4e\": [153692.5, \"\\udb40\\udc01\", \"Z\\u00e9\\\"b\\ua920\\ud86a\\uddaf\", 84.36135432659285], \"\\ub438\": []}}}",
+        "{\"message\": \"hello\", \"timestamp\": \"1984-10-10T06:39:09.212926-12:00\"}",
+        "THIS IS NOT JSON {{{",
+        "{\"message\": {\"role\": \"user\", \"content\": null, \"tool_calls\": [{\"id\": \"call_\", \"type\": \"function\", \"function\": {\"name\": \"\\u2028u\\f\\u8ba1G\\u06fc\\u205f\", \"arguments\": \"{\\\"\\\\u200a\\\\ud862\\\\ude77e>\\\": {\\\"\\\": 2.5e-308, \\\"`D\\\": false, \\\"\\\\u9a19_\\\": 7.056242801261853e-07}}\"}}, {\"id\": \"call_\\ud885\\udc79\\ud852\\udc8a\", \"type\": \"function\", \"function\": {\"name\": \"f\\u2003\\udbcb\\udebea  \\uc223?\\ud83d\\ude00\", \"arguments\": \"{\\\"\\\\u2000=\\\\u00e99\\\": \\\"R\\\\udba8\\\\udfb6\\\\ud848\\\\udf98\\\"}\", \"thought_signature\": \"z\"}}], \"tool_call_id\": \"call_\\u7228\"}, \"timestamp\": \"2034-05-03T22:52:45.074359-08:00\"}"
+      ],
+      "limit": 10
+    },
+    "expected": {
+      "messages": [
+        {
+          "role": "user",
+          "tool_call_id": "call_\u1e9e\u2000"
+        },
+        {
+          "role": "tool"
+        },
+        {
+          "role": "system",
+          "content": "\ubf71\u01d8'z\u001b\u1e9e5.\r\ud800\udc2b\u0aaf\u42b0\u2001\u6047\ud84c\udf4b8\u2f580+V"
+        },
+        {
+          "role": "user",
+          "tool_calls": [
+            {
+              "id": "call_",
+              "type": "function",
+              "function": {
+                "name": "\u2028u\f\u8ba1G\u06fc\u205f",
+                "arguments": "{\"\\u200a\\ud862\\ude77e>\": {\"\": 2.5e-308, \"`D\": false, \"\\u9a19_\": 7.056242801261853e-07}}"
+              }
+            },
+            {
+              "id": "call_\ud885\udc79\ud852\udc8a",
+              "type": "function",
+              "function": {
+                "name": "f\u2003\udbcb\udebea  \uc223?\ud83d\ude00",
+                "arguments": "{\"\\u2000=\\u00e99\": \"R\\udba8\\udfb6\\ud848\\udf98\"}",
+                "thought_signature": "z"
+              }
+            }
+          ],
+          "tool_call_id": "call_\u7228"
+        }
+      ],
+      "llen": 6
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "malformed :messages entries are skipped; LLEN still counts them"
+  },
+  {
+    "id": "session.provider-malformed.0035",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "entries": [
+        "{\"message\": {\"role\": \"assistant\"}, \"timestamp\": \"2115-02-27T13:12:56.869529+10:00\"}",
+        "{\"message\": {\"role\": \"tool\", \"content\": \";b\\u5694\\ud801\\udc00\\u0149Me\\ue65as\\u00a0~\\u07ca]0a%\\u2008\\uc152\\u9b044;c+\\ub0f4\", \"name\": \"&4\\u0085%1\\u1680\", \"tool_calls\": [{\"id\": \"call_(,Z~\\ue383\", \"type\": \"function\", \"function\": {\"name\": \"\\u0689C\\t\\\\y\\ud83d\\ude00\\u80194\", \"arguments\": \"{\\\"\\\\u001e\\\\ud83d\\\\ude00\\\": \\\"\\\\ud83d\\\\ude00[\\\\ud861\\\\udc32\\\"}\"}}, {\"id\": \"call_N\", \"type\": \"function\", \"function\": {\"name\": \"\\u8b37\\ud86d\\uddd8\\u08d4\\u01c5\", \"arguments\": \"{\\\"\\\": [true, -78.87603793909739, 2945.8290504111574]}\"}}], \"tool_call_id\": \"call_a%'\\u001e\\ud866\\udf75\\udb9d\\udd85\\u386fR\"}, \"timestamp\": \"yesterday\"}",
+        "5",
+        "{\"message\": {\"role\": \"function\", \"content\": \"\\u205f~U\\u3527\\u4e2d\\u2029\\udb9a\\ude6f\\u001c\\u4717(\\u4af58\\u4e2d\\udbff\\udfff\\uc9e2\\uc932\\u001f\\u205f\\n\\ud885\\udd3f\\ufb01\\ud823\\udc16\\ud86d\\udeddo\\u8230\\u498a\\udbc6\\udd94\\udbbd\\udca6\\u17c9q\", \"tool_call_id\": \"call_\\ue6a8F\\u3c45u\\udbff\\udfff%\\u00e9A\", \"function_call\": {\"name\": \"}\", \"arguments\": \"{\\\"\\\\u007f?\\\": [null, 6956980672946985, \\\"K\\\\u3b4f\\\\udbd0\\\\udcfb\\\\udbcd\\\\udd96o\\\\ue7f2\\\\u1463\\\\ue919\\\", \\\"X\\\\ub2d9\\\\u000b\\\"]}\"}}, \"timestamp\": \"2200-06-12T17:37:15.708891+10:00\"}",
+        "{}",
+        "THIS IS NOT JSON {{{",
+        "{\"message\": {\"role\": \"tool\", \"tool_calls\": [{\"id\": \"call_N&P\\udb98\\ude520\\u97d3n\", \"type\": \"function\", \"function\": {\"name\": \"!\\udbd2\\ude04\\ubf96\\u016aK\\u00c5\\udbbe\\udf6b\", \"arguments\": \"{\\\"\\\\u001bL\\\\ucd41z\\\": true}\"}}], \"tool_call_id\": \"call_\\u2000\"}, \"timestamp\": \"2084-02-10T01:24:28.885189-08:00\"}"
+      ],
+      "limit": 10
+    },
+    "expected": {
+      "messages": [],
+      "llen": 7
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "malformed :messages entries are skipped; LLEN still counts them"
+  },
+  {
+    "id": "session.provider-malformed.0036",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "entries": [
+        "{\"message\": {\"role\": \"tool\"}, \"timestamp\": 1700000000}",
+        "{\"message\": {\"role\": \"function\", \"content\": null}, \"timestamp\": \"2158-08-12T04:09:23.746552+05:45\"}",
+        "5",
+        "{\"message\": {\"role\": \"tool\", \"content\": null}, \"timestamp\": \"2042-01-21T06:01:46\", \"metadata\": {\"\": 2981955256878355}}",
+        "{\"message\": {\"role\": \"system\", \"content\": \"\\ud877\\udf01J\\u2002\\u2001Xf\\ud84a\\udea1\\udbec\\udcf6\\udbce\\udde1\\udbc1\\udc42\\ud877\\udcbe\\udbff\\udfffL\\u001c6\\udb8d\\udfa9\\udb90\\ude21Vh\\u2004 S\\u0baf\\\\\\n\\u4f4b\\udb8b\\ude08\\u4a60\\u65b5\\u00d8\", \"tool_calls\": [{\"id\": \"call_\\ueb8c\\u3000\\uc466\\u0807\\u1b5d\", \"type\": \"function\", \"function\": {\"name\": \"\\u4ed8i\", \"arguments\": \"{\\\"P\\\\u13a0\\\\udbb0\\\\udcc0\\\\udbd8\\\\udceb\\\": {\\\"W\\\\u200a\\\\ua6b4\\\": \\\"\\\\u2009\\\\u5047\\\\uab70\\\\udb97\\\\udee3\\\\udb8b\\\\uddb3\\\", \\\"\\\": \\\"a \\\\ud51f\\\\u028c\\\\udb94\\\\ude9b\\\\u9397-\\\\udbd8\\\\ude13\\\\rd\\\", \\\"\\\\u00a0\\\": -41397.125, \\\"\\\\r\\\": false}}\", \"thought_signature\": \"\\ud801\\udc00\\udbf6\\ude2cv\\ud864\\udf69\\\"\\\"r\\ub583\\udbb0\\udd53(u\"}}, {\"id\": \"call_B([N\\u03c2X\\u200a\", \"type\": \"function\", \"function\": {\"name\": \"+\\ud852\\ude775\\u00e9\\ud883\\udfa5\\u200a\\ud87a\\udf3f\", \"arguments\": \"{\\\"\\\\u889f(\\\": \\\"\\\\udbce\\\\udfdc\\\\udb94\\\\ude11K\\\\u2001\\\\u2186\\\\udbd4\\\\ude68\\\\\\\"\\\\u007f\\\\u48ff\\\"}\"}}], \"tool_call_id\": \"call_)X$\\udbff\\udfff\"}, \"timestamp\": \"1990-12-08T21:51:07.876929+00:30\", \"metadata\": {\"\\u202f\": \"VLkpt:\\udbf5\\udcddy\\ud864\\udf45\\\"\"}}",
+        "{\"message\": {\"role\": \"system\", \"content\": null}, \"timestamp\": \"1980-05-09T22:26:38.723629+14:00\", \"metadata\": {\"T\": \"\\u4e2d\\u0000\\u0007\\\"J\"}}",
+        "{\"message\": {\"role\": \"assistant\", \"content\": null, \"tool_call_id\": \"call_T\"}, \"timestamp\": \"2160-08-05T21:50:18.766537+05:45\"}"
+      ],
+      "limit": 3
+    },
+    "expected": {
+      "messages": [],
+      "llen": 7
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "malformed :messages entries are skipped; LLEN still counts them"
+  },
+  {
+    "id": "session.provider-malformed.0037",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "entries": [
+        "[1]",
+        "{\"message\": {\"role\": \"user\", \"content\": \"\\u001c\\ud4bf\\u3465]\\udbdc\\udc34{\\u00a0\\u00df#s\\u13a0\\uff87.\\u001e$\\ubbd5\\u2029\\u4d9c\\udb81\\udcd3r\\u87dc\\uab63\\u9b17\\u00e9\\u4d93\\u03c2`\\u205f\", \"tool_call_id\": \"call_\", \"function_call\": {\"name\": \"\\udb80\\ude07\", \"arguments\": \"{\\\"\\\": \\\"\\\\udbf5\\\\udde3\\\\u2029\\\\u6a87\\\\udb81\\\\udd3b|\\\\u2006D\\\"}\", \"thought_signature\": \"O\\\\M!\\u2028z\\udbc5\\ude51\\u2005\\u8824H9}\"}}, \"timestamp\": \"2044-08-11T20:51:56.419920\", \"metadata\": {\"\\u450d\": true}}",
+        "{\"message\": {\"role\": \"assistant\", \"content\": \"\\uee29\\u133d\\u0130O\\u001c\\u02f5eP\\u2029\\ufb01\\u5da2ElS;L\", \"name\": \"Dgm\\ucdc25\"}, \"timestamp\": \"2133-09-28T17:50:15.897840+05:30\"}",
+        "{}"
+      ],
+      "limit": null
+    },
+    "expected": {
+      "messages": [
+        {
+          "role": "user",
+          "content": "\u001c\ud4bf\u3465]\udbdc\udc34{\u00a0\u00df#s\u13a0\uff87.\u001e$\ubbd5\u2029\u4d9c\udb81\udcd3r\u87dc\uab63\u9b17\u00e9\u4d93\u03c2`\u205f",
+          "tool_call_id": "call_",
+          "function_call": {
+            "name": "\udb80\ude07",
+            "arguments": "{\"\": \"\\udbf5\\udde3\\u2029\\u6a87\\udb81\\udd3b|\\u2006D\"}",
+            "thought_signature": "O\\M!\u2028z\udbc5\ude51\u2005\u8824H9}"
+          }
+        },
+        {
+          "role": "assistant",
+          "content": "\uee29\u133d\u0130O\u001c\u02f5eP\u2029\ufb01\u5da2ElS;L",
+          "name": "Dgm\ucdc25"
+        }
+      ],
+      "llen": 4
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "malformed :messages entries are skipped; LLEN still counts them"
+  },
+  {
+    "id": "session.provider-malformed.0038",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "entries": [
+        "[1]",
+        "{\"message\": {\"role\": \"system\", \"content\": \"\\uaa75\\u2007f\\u22e3\\u1680\\u001f*\\\\\\u2001\\u453dG\\ue380E\\u3aa9\\u202f\\udbf0\\uddf9A\\ucb59z\\u2c8fI\\u01c5\\u8daf\\u03a3\\u0882\\ud862\\udd23\\u492ah\\uffff\"}, \"timestamp\": \"2062-01-31T23:41:36.611175+05:30\", \"metadata\": null}",
+        "{\"message\": {\"role\": \"assistant\", \"content\": null, \"function_call\": {\"name\": \"\\u000b\\u83ae\\u3000\\f\\f.\\u59c5\\u00e9vg\", \"arguments\": \"{\\\"C\\\\\\\"\\\\rF\\\": {\\\"**w\\\\ubadfC\\\": null, \\\"\\\": null, \\\"w!\\\\udb8c\\\\udcfe\\\": \\\"\\\\u3000\\\\ud10b\\\\u46d8\\\\u098c\\\\u4e2d\\\\u5d6a\\\", \\\"\\\\ue61b\\\\u7b71\\\": \\\"\\\\u1e9ed\\\\u1884\\\\u001b\\\\u2006\\\\u76ec\\\\u0000\\\\u00ad\\\\u2029\\\\u000b\\\\u673e&\\\"}}\"}}, \"timestamp\": \"1989-08-11T08:55:15-05:00\", \"metadata\": {\"\\uaffa\\u2000\": -911.0556640625}}",
+        "{\"message\": {\"role\": \"system\", \"content\": null}, \"timestamp\": \"2018-10-23T01:01:05\"}",
+        "{}",
+        "{}",
+        "{\"message\": {\"role\": \"user\", \"content\": \"MS\\u7ba6<\\n\\u8f7f\\u0007\\u001f\\u8ec5Z\\ubd23 \\udbdc\\udda9\\uee36\\udbfc\\udda4w\\rU\\udbd1\\udd1d~\\u20b1\\ub93e5\\ud843\\udce0Y\\udb40\\udc01\\ue94fh\\u1680\", \"name\": \"\", \"tool_calls\": []}, \"timestamp\": \"2074-07-23T08:51:19.795656-12:00\"}",
+        "{\"message\": {\"role\": \"function\", \"content\": \"\", \"tool_calls\": [{\"id\": \"call_z\", \"type\": \"function\", \"function\": {\"name\": \"\\u03a3\\ud835\\udd18Q\\udbf7\\ude0a\\u0085=\\u885f\\u2029\", \"arguments\": \"{\\\"g\\\\u00c5\\\\u1105\\\\ud800\\\\ude86\\\": 49}\"}}, {\"id\": \"call_\\u2002\\uc6a4\\u3000w\", \"type\": \"function\", \"function\": {\"name\": \"\\n*\\u7d80\\ud86d\\ude8b\", \"arguments\": \"{\\\"\\\\uc26a\\\\u001d\\\": -806}\"}}, {\"id\": \"call_\\u13a0\\u2000\", \"type\": \"function\", \"function\": {\"name\": \"\\u80e5\\u0000\\ud874\\ude38\\tu6\", \"arguments\": \"{\\\"\\\": [857, 776, \\\"ofQ\\\\u00e9\\\\tO\\\\u13a0er\\\"]}\"}}]}, \"timestamp\": \"1999-05-08T07:15:39.531278+05:30\"}"
+      ],
+      "limit": -1
+    },
+    "expected": {
+      "messages": [
+        {
+          "role": "assistant",
+          "function_call": {
+            "name": "\u000b\u83ae\u3000\f\f.\u59c5\u00e9vg",
+            "arguments": "{\"C\\\"\\rF\": {\"**w\\ubadfC\": null, \"\": null, \"w!\\udb8c\\udcfe\": \"\\u3000\\ud10b\\u46d8\\u098c\\u4e2d\\u5d6a\", \"\\ue61b\\u7b71\": \"\\u1e9ed\\u1884\\u001b\\u2006\\u76ec\\u0000\\u00ad\\u2029\\u000b\\u673e&\"}}"
+          }
+        },
+        {
+          "role": "system"
+        },
+        {
+          "role": "user",
+          "content": "MS\u7ba6<\n\u8f7f\u0007\u001f\u8ec5Z\ubd23 \udbdc\udda9\uee36\udbfc\udda4w\rU\udbd1\udd1d~\u20b1\ub93e5\ud843\udce0Y\udb40\udc01\ue94fh\u1680",
+          "name": "",
+          "tool_calls": []
+        },
+        {
+          "role": "function",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "call_z",
+              "type": "function",
+              "function": {
+                "name": "\u03a3\ud835\udd18Q\udbf7\ude0a\u0085=\u885f\u2029",
+                "arguments": "{\"g\\u00c5\\u1105\\ud800\\ude86\": 49}"
+              }
+            },
+            {
+              "id": "call_\u2002\uc6a4\u3000w",
+              "type": "function",
+              "function": {
+                "name": "\n*\u7d80\ud86d\ude8b",
+                "arguments": "{\"\\uc26a\\u001d\": -806}"
+              }
+            },
+            {
+              "id": "call_\u13a0\u2000",
+              "type": "function",
+              "function": {
+                "name": "\u80e5\u0000\ud874\ude38\tu6",
+                "arguments": "{\"\": [857, 776, \"ofQ\\u00e9\\tO\\u13a0er\"]}"
+              }
+            }
+          ]
+        }
+      ],
+      "llen": 8
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "malformed :messages entries are skipped; LLEN still counts them"
+  },
+  {
+    "id": "session.provider-malformed.0039",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "entries": [],
+      "limit": 0
+    },
+    "expected": {
+      "messages": [],
+      "llen": 0
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "malformed :messages entries are skipped; LLEN still counts them"
+  },
+  {
+    "id": "session.provider-malformed.0040",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "entries": [
+        "{}",
+        "{\"message\": {\"role\": \"assistant\", \"tool_call_id\": \"call_\\uae4e\\ufb01\\u2009\\udbeb\\udc88Z\"}, \"timestamp\": \"1972-02-29T11:51:54.893343+00:30\"}",
+        "{\"message\": {\"role\": \"tool\", \"name\": \"\\u00a0\\u00a0\\u001ey\", \"tool_calls\": [{\"id\": \"call_\\u9854+\\u1680\\u7237d\", \"type\": \"function\", \"function\": {\"name\": \"\\u4bd5\\u0085\\u1872\\ufc2b\\udbff\\udfff\\ufb01\\u2003\", \"arguments\": \"{\\\"\\\\u202fi\\\\ue6f1VR\\\\u8a6d\\\": \\\"\\\\udb9d\\\\udd65\\\\u2003\\\\u48cd\\\\uc72c\\\\u00df\\\\uab70\\\\ud864\\\\udd759\\\\ucf55\\\\uc30c\\\\u86b2\\\"}\", \"thought_signature\": \"\\udbf0\\udca6\\u4c67;~!f\"}}, {\"id\": \"call_jZ\", \"type\": \"function\", \"function\": {\"name\": \"=e\\uae84\\u00dfF\\uf287\\u04cea\\ud867\\udd9a\\u3157\", \"arguments\": \"{\\\"C\\\\ubb92p}\\\\u5519\\\\u8199\\\": true}\"}}, {\"id\": \"call_\", \"type\": \"function\", \"function\": {\"name\": \"',\\udbd0\\ude22>\\u0000\\u205fQY\\u16b8?\", \"arguments\": \"{\\\"\\\\u00a01\\\\ubf35z\\\": [129.763427734375, \\\"\\\\\\\\\\\", 3492.34375]}\"}}]}, \"timestamp\": \"2049-12-04T09:38:43.719765+00:00\"}",
+        "{\"message\": {\"role\": \"system\", \"name\": \"\"}, \"timestamp\": \"2019-06-16T18:58:29.142738+00:00\"}"
+      ],
+      "limit": null
+    },
+    "expected": {
+      "messages": [
+        {
+          "role": "assistant",
+          "tool_call_id": "call_\uae4e\ufb01\u2009\udbeb\udc88Z"
+        },
+        {
+          "role": "tool",
+          "name": "\u00a0\u00a0\u001ey",
+          "tool_calls": [
+            {
+              "id": "call_\u9854+\u1680\u7237d",
+              "type": "function",
+              "function": {
+                "name": "\u4bd5\u0085\u1872\ufc2b\udbff\udfff\ufb01\u2003",
+                "arguments": "{\"\\u202fi\\ue6f1VR\\u8a6d\": \"\\udb9d\\udd65\\u2003\\u48cd\\uc72c\\u00df\\uab70\\ud864\\udd759\\ucf55\\uc30c\\u86b2\"}",
+                "thought_signature": "\udbf0\udca6\u4c67;~!f"
+              }
+            },
+            {
+              "id": "call_jZ",
+              "type": "function",
+              "function": {
+                "name": "=e\uae84\u00dfF\uf287\u04cea\ud867\udd9a\u3157",
+                "arguments": "{\"C\\ubb92p}\\u5519\\u8199\": true}"
+              }
+            },
+            {
+              "id": "call_",
+              "type": "function",
+              "function": {
+                "name": "',\udbd0\ude22>\u0000\u205fQY\u16b8?",
+                "arguments": "{\"\\u00a01\\ubf35z\": [129.763427734375, \"\\\\\", 3492.34375]}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "system",
+          "name": ""
+        }
+      ],
+      "llen": 4
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "malformed :messages entries are skipped; LLEN still counts them"
+  },
+  {
+    "id": "session.provider-malformed.0041",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "entries": [
+        "{\"message\": {\"role\": \"tool\"}, \"timestamp\": \"2168-05-29T10:52:46.636201+01:00\"}"
+      ],
+      "limit": 3
+    },
+    "expected": {
+      "messages": [],
+      "llen": 1
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "malformed :messages entries are skipped; LLEN still counts them"
+  },
+  {
+    "id": "session.provider-malformed.0042",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "entries": [
+        "{\"message\": {\"role\": \"user\", \"content\": \"\\ufeff\\ud870\\udf7f\\u49848\\u1680-\\udb40\\udc01?\\u5ff9\\u2009\\ud84e\\udc8b \\u121e\\ud858\\udcd7)Q\\ud801\\udc00\\u03c2\", \"name\": \"\\u001f\\u0149\"}, \"timestamp\": \"1982-02-25T19:40:16.237207-05:00\"}",
+        "{\"message\": {\"role\": \"function\", \"content\": \"\\uc6ad\\f\\u59aa\\u2003\\u00df\\u205f$c\\t\\u2001\\u0085\\udbb9\\udea3\\tc)\\u266b\", \"tool_calls\": [], \"tool_call_id\": \"call_\\udbbd\\udf9f<\\udbe9\\udfec\\u0085\"}, \"timestamp\": \"2040-04-27T19:22:56+10:00\"}",
+        "{\"message\": {\"role\": \"user\", \"content\": null}, \"timestamp\": \"2049-10-08T08:19:55.460674-05:00\"}",
+        "{\"message\": {\"role\": \"function\"}, \"timestamp\": 1700000000}",
+        "{\"message\": {\"role\": \"function\"}, \"timestamp\": \"2133-11-04T18:25:38.053882+05:30\"}",
+        "null"
+      ],
+      "limit": 2
+    },
+    "expected": {
+      "messages": [
+        {
+          "role": "user",
+          "content": "\ufeff\ud870\udf7f\u49848\u1680-\udb40\udc01?\u5ff9\u2009\ud84e\udc8b \u121e\ud858\udcd7)Q\ud801\udc00\u03c2",
+          "name": "\u001f\u0149"
+        },
+        {
+          "role": "function",
+          "content": "\uc6ad\f\u59aa\u2003\u00df\u205f$c\t\u2001\u0085\udbb9\udea3\tc)\u266b",
+          "tool_calls": [],
+          "tool_call_id": "call_\udbbd\udf9f<\udbe9\udfec\u0085"
+        },
+        {
+          "role": "user"
+        },
+        {
+          "role": "function"
+        }
+      ],
+      "llen": 6
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "malformed :messages entries are skipped; LLEN still counts them"
+  },
+  {
+    "id": "session.provider-malformed.0043",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "entries": [
+        "5",
+        "{\"message\": \"hello\", \"timestamp\": \"1987-01-25T11:03:17+00:00\"}"
+      ],
+      "limit": 1
+    },
+    "expected": {
+      "messages": [],
+      "llen": 2
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "malformed :messages entries are skipped; LLEN still counts them"
+  },
+  {
+    "id": "session.provider-malformed.0044",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "entries": [
+        "{\"message\": {\"role\": \"system\", \"tool_calls\": [{\"id\": \"call_\", \"type\": \"function\", \"function\": {\"name\": \"\\ud80c\\udca3\\u2741\\ufeecB\\ud886\\udf0c\\uc4c67yY\", \"arguments\": \"{\\\"\\\\udb97\\\\udfe6:\\\\ue000\\\\ub474\\\\\\\\\\\": null}\"}}, {\"id\": \"call_\\u200a\\udbef\\uddd1\\u5218<R\", \"type\": \"function\", \"function\": {\"name\": \"\\u8473\\u2028\", \"arguments\": \"{\\\"oh\\\\u001eg\\\": {}}\", \"thought_signature\": \"\\u2000\\udbcc\\ude61\\f`\\u2000i\\n\\u9e88\\u00e9i\\u85e4\\u6a4c\\u3e09\"}}, {\"id\": \"call_[\\u00e9h8au\\u7807\\u001d\", \"type\": \"function\", \"function\": {\"name\": \"\\u00a0\", \"arguments\": \"{\\\"\\\\u4699R\\\\u9f49\\\\t\\\\udbc9\\\\udfe3\\\": []}\"}}]}, \"timestamp\": \"2170-12-23T03:22:10.163452+01:00\"}",
+        "{\"message\": {\"role\": \"function\", \"tool_call_id\": \"call_\\udbfc\\udd27\\u0d40\\u3f25\\\"6k*\"}, \"timestamp\": \"2140-10-16T17:09:29.812634\"}",
+        "",
+        "{\"message\": {\"role\": \"assistant\", \"content\": null, \"tool_calls\": [{\"id\": \"call_\\u476d\\udbf5\\udd709\\ud874\\udcac\\ud84f\\udec2\\u674b\", \"type\": \"function\", \"function\": {\"name\": \"GI\\udb84\\udea3\\ud836\\udd60\\u000b\", \"arguments\": \"{\\\"\\\\ud85a\\\\ude34\\\": \\\"q\\\\u200a'1-\\\\ud16b\\\\uefc9\\\\u0149\\\"}\", \"thought_signature\": \"\"}}]}, \"timestamp\": \"2180-09-12T04:44:44.283796-12:00\"}",
+        "{\"message\": \"hello\", \"timestamp\": \"2159-12-01T21:44:54.953137+10:00\"}",
+        "{\"message\": {\"role\": \"tool\", \"tool_calls\": [{\"id\": \"call_@\\ud81f\\udd98\\ud875\\udf9e\\u7f6f!\\n\\udbb5\\udffcA\", \"type\": \"function\", \"function\": {\"name\": \"\\n\\t\", \"arguments\": \"{\\\"\\\\u0085\\\\udb9e\\\\udf1d(\\\": {\\\"\\\": -774, \\\"\\\\uab70\\\": \\\"\\\\ud845\\\\udea5\\\\n\\\\u4e2d\\\\u2000\\\\u0149B\\\\u1680\\\\ud877\\\\udecfQ\\\\uf43d\\\\udbc6\\\\udffe\\\\f\\\", \\\"M\\\": \\\"+\\\", \\\"\\\\ua960\\\\ufb01\\\": \\\"8\\\\uc0ac4\\\\u3000\\\"}}\"}}]}, \"timestamp\": \"yesterday\"}"
+      ],
+      "limit": -1
+    },
+    "expected": {
+      "messages": [
+        {
+          "role": "system",
+          "tool_calls": [
+            {
+              "id": "call_",
+              "type": "function",
+              "function": {
+                "name": "\ud80c\udca3\u2741\ufeecB\ud886\udf0c\uc4c67yY",
+                "arguments": "{\"\\udb97\\udfe6:\\ue000\\ub474\\\\\": null}"
+              }
+            },
+            {
+              "id": "call_\u200a\udbef\uddd1\u5218<R",
+              "type": "function",
+              "function": {
+                "name": "\u8473\u2028",
+                "arguments": "{\"oh\\u001eg\": {}}",
+                "thought_signature": "\u2000\udbcc\ude61\f`\u2000i\n\u9e88\u00e9i\u85e4\u6a4c\u3e09"
+              }
+            },
+            {
+              "id": "call_[\u00e9h8au\u7807\u001d",
+              "type": "function",
+              "function": {
+                "name": "\u00a0",
+                "arguments": "{\"\\u4699R\\u9f49\\t\\udbc9\\udfe3\": []}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "function",
+          "tool_call_id": "call_\udbfc\udd27\u0d40\u3f25\"6k*"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_\u476d\udbf5\udd709\ud874\udcac\ud84f\udec2\u674b",
+              "type": "function",
+              "function": {
+                "name": "GI\udb84\udea3\ud836\udd60\u000b",
+                "arguments": "{\"\\ud85a\\ude34\": \"q\\u200a'1-\\ud16b\\uefc9\\u0149\"}",
+                "thought_signature": ""
+              }
+            }
+          ]
+        }
+      ],
+      "llen": 6
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "malformed :messages entries are skipped; LLEN still counts them"
+  },
+  {
+    "id": "session.provider-malformed.0045",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "entries": [
+        "{\"message\": {\"role\": \"tool\", \"content\": \")J\\udbe3\\udd2f\\u001c:\\u762fr\\u03c2\\ufa1a\\u2004\\u13a0\\u46db\\u2003y\\udba2\\ude3dgO\\u202f%+\\u2029i\\ubd0b\"}, \"timestamp\": \"2017-02-16T06:02:24.129135+00:00\"}",
+        "{\"message\": {\"role\": \"robot\", \"content\": \"x\"}, \"timestamp\": \"2019-04-14T14:51:38.873588-12:00\"}",
+        "{\"message\": {\"role\": \"assistant\"}}",
+        "{\"message\": {\"role\": \"function\", \"content\": null, \"name\": \"\"}, \"timestamp\": \"2152-01-22T19:56:54.670123+10:00\"}",
+        "{\"message\": {\"role\": \"system\", \"name\": \"\"}, \"timestamp\": \"2083-02-05T09:16:44.225586-08:00\"}",
+        "{\"message\": {\"role\": \"function\", \"content\": null}, \"timestamp\": \"2077-12-14T07:38:54.180955-08:00\"}",
+        "{}",
+        "{\"message\": {\"role\": \"assistant\", \"content\": \"\\ue221\\u03a1\"}, \"timestamp\": \"2057-07-13T19:40:53.951977+00:00\", \"metadata\": {\"\\u0149\\uc46f \\ufb01\": true}}"
+      ],
+      "limit": 1
+    },
+    "expected": {
+      "messages": [],
+      "llen": 8
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "malformed :messages entries are skipped; LLEN still counts them"
+  },
+  {
+    "id": "session.provider-malformed.0046",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "entries": [
+        "{\"message\": {\"role\": \"function\", \"content\": null, \"name\": \"\\t\\uc292\\u85f0T\\udbd9\\udd2d\\u13a0\", \"tool_calls\": [{\"id\": \"call_\", \"type\": \"function\", \"function\": {\"name\": \"\\u64e9\", \"arguments\": \"{\\\"\\\\u007f\\\\ue371\\\": 869168.222529595}\", \"thought_signature\": \"\\udbf1\\udffb\\udbb3\\udc27 }?\\ud860\\ude9fS\\u03c2\\u001fv\\u202f\\u7896\\ud83d\\ude00G\\u00c5\"}}]}, \"timestamp\": \"1971-12-12T11:04:42-12:00\", \"metadata\": {\"\": {\"W\\ue000\\ua68e\": {}}}}",
+        "{\"message\": {\"role\": \"assistant\", \"content\": null}, \"timestamp\": \"2194-08-06T21:41:02+14:00\"}",
+        "null"
+      ],
+      "limit": 1
+    },
+    "expected": {
+      "messages": [],
+      "llen": 3
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "malformed :messages entries are skipped; LLEN still counts them"
+  },
+  {
+    "id": "session.provider-malformed.0047",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "entries": [
+        "null",
+        "{\"message\": {\"role\": \"tool\", \"name\": \"+\\udbca\\udfb1\\f]\\f\\ro>\", \"tool_calls\": [{\"id\": \"call_a\", \"type\": \"function\", \"function\": {\"name\": \"9\\u001d\", \"arguments\": \"{\\\"\\\": {\\\"\\\\udbc1\\\\udf8d_\\\\ud87e\\\\udc27\\\\ufeff\\\\ud838\\\\udc1b\\\": true, \\\"\\\": 36, \\\"\\\\u200ad\\\\uf238\\\\ud845\\\\udf56d\\\": 475, \\\"\\\\ud860\\\\udd7aW\\\\udbfd\\\\udfc1\\\\udbf9\\\\udeaaG\\\": true}}\"}}], \"tool_call_id\": \"call_\\ud876\\udf65{k\"}, \"timestamp\": \"2017-01-18T19:39:15.313023+00:30\", \"metadata\": {\"\\ud887\\udc58\\n\\u5f77]3\": {}}}",
+        "{\"message\": {\"role\": \"assistant\", \"content\": null, \"tool_calls\": []}, \"timestamp\": \"2111-02-13T12:25:21+00:00\"}"
+      ],
+      "limit": 1
+    },
+    "expected": {
+      "messages": [],
+      "llen": 3
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "malformed :messages entries are skipped; LLEN still counts them"
+  },
+  {
+    "id": "session.provider-malformed.0048",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "entries": [
+        "{\"message\": \"hello\", \"timestamp\": \"2060-02-09T17:39:14.485282+00:30\"}",
+        "[1]",
+        "{\"message\": \"hello\", \"timestamp\": \"2134-12-28T03:42:59.359237\"}",
+        "{\"message\": {\"role\": \"tool\", \"content\": \"\\ucba6\\udbff\\udfff\\u2000\\u2029\\ua1d9\\u2004\\u1680\\u000b\\uf018##U[N\\u20060Y\\u205f\\ud835\\udd18\\u36dd\\ucd3f\\uf44f\\f\\udbb1\\ude8e\\u000b\\u4830\", \"tool_calls\": [{\"id\": \"call_\\u14f4*  \", \"type\": \"function\", \"function\": {\"name\": \"K\\u2029]\\u200a\\u0085\\u3f26\\ue4c5\\u2008j\", \"arguments\": \"{\\\"\\\\ua096\\\\u00ad\\\\uab70\\\": 589314239862494}\", \"thought_signature\": \"\\u18a1\\ua0f4\\u001b\\ub596*\\uc18b\\tl\\u2a20V\\uea76p\\ub3e3MX\"}}]}, \"timestamp\": \"2058-01-24T11:03:51.906124+10:00\", \"metadata\": {\"\": []}}",
+        "{\"timestamp\": \"2172-08-30T04:55:01.538450\"}",
+        "{\"message\": {\"role\": \"function\", \"content\": null, \"tool_call_id\": \"call_\\u2006\\udb81\\udfb69\\ud864\\udc93L~5G\", \"function_call\": {\"name\": \"\", \"arguments\": \"{\\\"\\\\ud823\\\\udccd\\\\u0598\\\\u2002\\\\u53f0\\\\udbe5\\\\udc70\\\": [933, true, false, \\\"\\\\u2001\\\\ubbb6\\\\u200a\\\\u20013\\\"]}\", \"thought_signature\": \"\\udb9e\\ude4e\\\"\\u0149\\r\\u0983\\u252e\\u2008 \\ud878\\udec7\"}}, \"timestamp\": \"2149-04-27T11:24:18.121205+05:45\", \"metadata\": null}",
+        "{\"message\": {\"role\": \"user\", \"content\": null, \"name\": \"\\u2001\\udba0\\uddee\\u0085\", \"tool_calls\": [{\"id\": \"call_\\u2001\\udbde\\udc52D\\udbee\\udde23\", \"type\": \"function\", \"function\": {\"name\": \"_\\ufeff\\u001e\", \"arguments\": \"{\\\"|\\\\u001c\\\\ud801\\\\udc00\\\\f\\\": []}\"}}], \"tool_call_id\": \"call_=\\n\\ubbf7\\udbde\\udc9b\\u5374\\uc714r\"}, \"timestamp\": \"2090-06-29T15:46:19.014204+00:00\"}",
+        "{\"message\": {\"role\": \"tool\", \"content\": null}, \"timestamp\": \"2073-11-29T16:02:33\", \"metadata\": {\"\\u7ea88c\": true}}"
+      ],
+      "limit": null
+    },
+    "expected": {
+      "messages": [
+        {
+          "role": "tool",
+          "content": "\ucba6\udbff\udfff\u2000\u2029\ua1d9\u2004\u1680\u000b\uf018##U[N\u20060Y\u205f\ud835\udd18\u36dd\ucd3f\uf44f\f\udbb1\ude8e\u000b\u4830",
+          "tool_calls": [
+            {
+              "id": "call_\u14f4*  ",
+              "type": "function",
+              "function": {
+                "name": "K\u2029]\u200a\u0085\u3f26\ue4c5\u2008j",
+                "arguments": "{\"\\ua096\\u00ad\\uab70\": 589314239862494}",
+                "thought_signature": "\u18a1\ua0f4\u001b\ub596*\uc18b\tl\u2a20V\uea76p\ub3e3MX"
+              }
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "name": "\u2001\udba0\uddee\u0085",
+          "tool_calls": [
+            {
+              "id": "call_\u2001\udbde\udc52D\udbee\udde23",
+              "type": "function",
+              "function": {
+                "name": "_\ufeff\u001e",
+                "arguments": "{\"|\\u001c\\ud801\\udc00\\f\": []}"
+              }
+            }
+          ],
+          "tool_call_id": "call_=\n\ubbf7\udbde\udc9b\u5374\uc714r"
+        },
+        {
+          "role": "tool"
+        }
+      ],
+      "llen": 8
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "malformed :messages entries are skipped; LLEN still counts them"
+  },
+  {
+    "id": "session.provider-malformed.0049",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "entries": [],
+      "limit": 3
+    },
+    "expected": {
+      "messages": [],
+      "llen": 0
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "malformed :messages entries are skipped; LLEN still counts them"
+  },
+  {
+    "id": "session.provider-malformed.0050",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "entries": [
+        "{\"message\": {\"role\": \"tool\", \"content\": null, \"name\": \"\\u200a\\udb8d\\udfea\\u200b\\u2029\", \"tool_call_id\": \"call_\\u0d7c\\u000b\\u229f\\f~\\u00a0\\u001e\\r\"}, \"timestamp\": \"2127-11-10T00:06:10.320353-08:00\", \"metadata\": {\"\": [true, \"\\ua2da$\\u0130U6 [\", 769]}}",
+        "\"str\""
+      ],
+      "limit": 2
+    },
+    "expected": {
+      "messages": [],
+      "llen": 2
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "malformed :messages entries are skipped; LLEN still counts them"
+  },
+  {
+    "id": "session.provider-malformed.0051",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "entries": [
+        "{\"message\": {\"role\": \"system\", \"content\": \"\\u0085\\u01c5\\u3544\\uca7c \\u5975g\\ub373]\\uac9f\\u0085\\udbb4\\udc1f \\ue2d7R\\ub3d0\\udb9f\\udc59\\u8ca8rl\"}, \"timestamp\": \"2081-01-28T14:16:01.593176-12:00\"}"
+      ],
+      "limit": 3
+    },
+    "expected": {
+      "messages": [],
+      "llen": 1
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "malformed :messages entries are skipped; LLEN still counts them"
+  },
+  {
+    "id": "session.provider-malformed.0052",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "entries": [
+        "{\"message\": {\"role\": \"tool\", \"content\": \"\\u001ci\", \"name\": \"\"}, \"timestamp\": \"2126-02-19T01:57:01.695361-12:00\", \"metadata\": {\"\\\"\\ud861\\ude28\\u9332\\t\": []}}"
+      ],
+      "limit": 0
+    },
+    "expected": {
+      "messages": [
+        {
+          "role": "tool",
+          "content": "\u001ci",
+          "name": ""
+        }
+      ],
+      "llen": 1
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "malformed :messages entries are skipped; LLEN still counts them"
+  },
+  {
+    "id": "session.provider-malformed.0053",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "entries": [
+        "{\"message\": {\"role\": \"function\", \"content\": null}, \"timestamp\": \"2093-06-13T13:55:46+10:00\"}"
+      ],
+      "limit": 0
+    },
+    "expected": {
+      "messages": [
+        {
+          "role": "function"
+        }
+      ],
+      "llen": 1
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "malformed :messages entries are skipped; LLEN still counts them"
+  },
+  {
+    "id": "session.provider-malformed.0054",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "entries": [
+        "{\"message\": \"hello\", \"timestamp\": \"1981-04-21T17:17:33.096011+00:00\"}",
+        "{\"message\": {\"role\": \"function\", \"content\": null}, \"timestamp\": \"2218-12-31T13:08:49.551855-05:00\", \"metadata\": {\"b\\udbbc\\udf03\\u93e0\": true}}",
+        "{\"message\": {\"role\": \"assistant\", \"content\": null, \"tool_calls\": [{\"id\": \"call_s+\\u9348\\udb9a\\udcc9+\\u001d(\", \"type\": \"function\", \"function\": {\"name\": \"\", \"arguments\": \"{\\\"P\\\\ud842\\\\udce1\\\": [449.75537109375]}\", \"thought_signature\": \"\\ue802\\n\\u001fbr\\u0085=@.\\u001c\\u01c5O\\ue9c1\\\\j\"}}, {\"id\": \"call_\\u63eai\\u21dfu\", \"type\": \"function\", \"function\": {\"name\": \"X\\u3000\\u9bf8lr\\u001d\", \"arguments\": \"{\\\"\\\\u001f8\\\\ua3f2\\\\u0000\\\": 0.007576761262445983}\"}}]}, \"timestamp\": \"2050-06-16T05:17:53.269957-12:00\", \"metadata\": null}",
+        "{\"message\": {\"role\": \"system\", \"content\": \"A\\ud886\\udf84p@\\u0149\\u2003\\n\\u2006\\u2006\\u2003\\ud835\\udd18\\t,@\\u0211M\"}, \"timestamp\": \"2218-12-22T22:28:31.052990\"}"
+      ],
+      "limit": 10
+    },
+    "expected": {
+      "messages": [],
+      "llen": 4
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "malformed :messages entries are skipped; LLEN still counts them"
+  },
+  {
+    "id": "session.provider-malformed.0055",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "entries": [
+        "{\"message\": {\"role\": \"tool\", \"content\": \"\\ud852\\udef2\\ud851\\udd49\\ud80c\\udf1aIi\\u98fa\\u2004\\ue622\\ufb01\", \"tool_calls\": [{\"id\": \"call_\\u00ad\\ucc31\\u092a\\ud875\\udd07\", \"type\": \"function\", \"function\": {\"name\": \"\\\\\\ud820\\udf75\\u00a0u\\udbfd\\udebb>\\n\\ud81e\\udda2\\uba4e\", \"arguments\": \"{\\\"\\\\ud855\\\\udfdax\\\\u0378\\\\u30005\\\\ub56a\\\": 843}\", \"thought_signature\": \"\\u200atmJY\\ud83d\\ude00\\u464eZ9\\rbH\\u47a3\\u3000\\ud83d\\ude00\\udb8a\\udf0a\"}}, {\"id\": \"call_\\u7dde79\", \"type\": \"function\", \"function\": {\"name\": \"\\r\\t{\\u2001\\u001c5m\\ubd3f\\u202f\\u0085\", \"arguments\": \"{\\\"\\\\u04f1r\\\\u025c.\\\\uffff\\\\u1680\\\": {\\\"\\\\ufeff\\\\u1079\\\\ue86dQ\\\": 401, \\\"\\\": -26805.9375, \\\"\\\\udb9c\\\\udc7c\\\\r\\\\u1b10Ns\\\": true}}\"}}, {\"id\": \"call_e\\u000b\\u4e2d\", \"type\": \"function\", \"function\": {\"name\": \"\\u8789\\u37f7t\\udbf9\\udeba\", \"arguments\": \"{\\\"\\\\u1833\\\\ucf44u\\\\uc9d2\\\\ubd59\\\\u2028\\\": 918}\"}}]}, \"timestamp\": 1700000000}",
+        "{\"message\": {\"role\": \"assistant\", \"content\": \"$_2\\u1680u\\ud835\\udd18{\\u00e9\\u1e9e\\u000b'\\u13a0!\\u4827K\"}, \"timestamp\": \"2121-12-31T14:53:21.457747+00:00\"}",
+        "{\"message\": {\"role\": \"function\", \"content\": \"@=\\u687ds\\u75b9\\u9a73\\uf02c}\\u7e43\\uc304\\u1111%M\\u0085Z\\uacf1\"}, \"timestamp\": \"2084-08-25T22:23:55.657041+10:00\"}",
+        "{\"message\": {\"role\": \"user\", \"content\": \"\\u2009\\u2028S7%\\r\\udbc1\\udeea>\", \"tool_call_id\": \"call_\\u0085\\u1e9eL\\t\\ufe22G<f\"}}",
+        "{\"message\": {\"role\": \"function\", \"content\": null, \"tool_call_id\": \"call_$\\u1b9b\"}}"
+      ],
+      "limit": 1
+    },
+    "expected": {
+      "messages": [],
+      "llen": 5
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "malformed :messages entries are skipped; LLEN still counts them"
+  },
+  {
+    "id": "session.provider-malformed.0056",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "entries": [
+        "{\"message\": {\"role\": \"assistant\", \"content\": \"#x\\u4e2d h\\u6c20Fg\\u001d\\u007f\\ud854\\ude6dmA[\\ua609g\\uffff=\\uaa11>\\u2002\\u1680q\\u282db\\u0378\\ud835\\udd18\", \"name\": \"\\u3000\\tx#f\", \"tool_call_id\": \"call_\\udbe9\\udf99\\uc53e\\u43d9Q\\uba46M\"}, \"timestamp\": \"2010-07-10T20:50:11.442194+10:00\"}",
+        "{\"message\": {\"role\": \"user\", \"content\": null, \"tool_calls\": [{\"id\": \"call_\", \"type\": \"function\", \"function\": {\"name\": \"\\u66fe\", \"arguments\": \"{\\\"\\\\u2000\\\\udbde\\\\udfd3\\\\ud801\\\\udc00p\\\": false}\", \"thought_signature\": \"]9\"}}, {\"id\": \"call_\\u5cecq\\uca9d\\u6dd7\\u42f4\\udbf1\\udfbe\", \"type\": \"function\", \"function\": {\"name\": \")/\\u72ba?\\u03a3\\r\\u066b\", \"arguments\": \"{\\\"\\\\udbde\\\\udd2a\\\": \\\"\\\\uc7a9\\\\u2029\\\\u42bd\\\\ud81a\\\\udd15J4\\\"}\"}}], \"tool_call_id\": \"call_NW.2\\u1e9e\"}, \"timestamp\": \"2174-11-21T04:43:55.882217+10:00\"}",
+        "{\"message\": {\"role\": \"system\", \"content\": \"\\u2007a\\udb8c\\udfb2m\\u2f00\\u2a55\\u3e83\\u01c5\\u3000\\u3512\\ud836\\udde4\\u9b04\\udbed\\ude44\\u0130g\\ue119}C\\u001f\\u80b0\\u4e2d\\ufb01\\u2003\\u9d10nE\"}, \"timestamp\": \"2204-08-25T19:23:27.014807+14:00\"}",
+        "\"str\"",
+        "{\"message\": {\"role\": \"tool\", \"content\": \"q0\\u202fT\\u57b6\\u2029\\udbc1\\uddcdYn\\u504dJ\\u891e\\u00df^\\u001c|T\\udbb0\\udce2\\u13580\\ua9b9\\tA\\u20097\\u2009C\\u0a95\", \"tool_call_id\": \"call_\\u1698,\\ud849\\udc50\\ud801\\udc00\\udbae\\udf38\"}, \"timestamp\": \"2211-05-06T11:22:44.873765+01:00\"}",
+        "{\"message\": {\"role\": \"system\", \"content\": null, \"tool_calls\": [{\"id\": \"call_\\f\\u5ace\", \"type\": \"function\", \"function\": {\"name\": \"\\udb88\\udc226\", \"arguments\": \"{\\\"\\\\u001c}\\\\u2029\\\": 137546.5}\"}}, {\"id\": \"call_\\u00adKx!\\u0085\\ua35c09\", \"type\": \"function\", \"function\": {\"name\": \"\\r\\u5b22\\u58e6W\\u202f\\u262c\\u2003\", \"arguments\": \"{\\\"\\\\udb86\\\\udfb5\\\": \\\"\\\\u0085-y`H\\\\ud873\\\\ude33\\\"}\", \"thought_signature\": \"y\\ua65e\\u202f\\ue7b4\\ud867\\ude19\\u744b*\\ucbc94\"}}, {\"id\": \"call_0c\\udbfe\\udd29\\udbff\\udfff\", \"type\": \"function\", \"function\": {\"name\": \"\\u825a#\", \"arguments\": \"{\\\"#>\\\\udb86\\\\udec7\\\\ud83d\\\\ude00\\\\u2029\\\": -3369508948270180}\"}}], \"tool_call_id\": \"call_p\\u5e2c\\udbef\\ude99H\\u5ad0\\u001f)7\"}, \"timestamp\": \"2142-03-26T21:19:23+01:00\"}",
+        "{\"message\": {\"role\": \"assistant\", \"content\": null}, \"timestamp\": \"1996-07-19T06:18:02.014699-05:00\", \"metadata\": {\"\\r\": {\"\\\\!\\ue000\\u01c5,\": []}}}"
+      ],
+      "limit": 10
+    },
+    "expected": {
+      "messages": [
+        {
+          "role": "user",
+          "tool_calls": [
+            {
+              "id": "call_",
+              "type": "function",
+              "function": {
+                "name": "\u66fe",
+                "arguments": "{\"\\u2000\\udbde\\udfd3\\ud801\\udc00p\": false}",
+                "thought_signature": "]9"
+              }
+            },
+            {
+              "id": "call_\u5cecq\uca9d\u6dd7\u42f4\udbf1\udfbe",
+              "type": "function",
+              "function": {
+                "name": ")/\u72ba?\u03a3\r\u066b",
+                "arguments": "{\"\\udbde\\udd2a\": \"\\uc7a9\\u2029\\u42bd\\ud81a\\udd15J4\"}"
+              }
+            }
+          ],
+          "tool_call_id": "call_NW.2\u1e9e"
+        },
+        {
+          "role": "system",
+          "content": "\u2007a\udb8c\udfb2m\u2f00\u2a55\u3e83\u01c5\u3000\u3512\ud836\udde4\u9b04\udbed\ude44\u0130g\ue119}C\u001f\u80b0\u4e2d\ufb01\u2003\u9d10nE"
+        },
+        {
+          "role": "tool",
+          "content": "q0\u202fT\u57b6\u2029\udbc1\uddcdYn\u504dJ\u891e\u00df^\u001c|T\udbb0\udce2\u13580\ua9b9\tA\u20097\u2009C\u0a95",
+          "tool_call_id": "call_\u1698,\ud849\udc50\ud801\udc00\udbae\udf38"
+        },
+        {
+          "role": "system",
+          "tool_calls": [
+            {
+              "id": "call_\f\u5ace",
+              "type": "function",
+              "function": {
+                "name": "\udb88\udc226",
+                "arguments": "{\"\\u001c}\\u2029\": 137546.5}"
+              }
+            },
+            {
+              "id": "call_\u00adKx!\u0085\ua35c09",
+              "type": "function",
+              "function": {
+                "name": "\r\u5b22\u58e6W\u202f\u262c\u2003",
+                "arguments": "{\"\\udb86\\udfb5\": \"\\u0085-y`H\\ud873\\ude33\"}",
+                "thought_signature": "y\ua65e\u202f\ue7b4\ud867\ude19\u744b*\ucbc94"
+              }
+            },
+            {
+              "id": "call_0c\udbfe\udd29\udbff\udfff",
+              "type": "function",
+              "function": {
+                "name": "\u825a#",
+                "arguments": "{\"#>\\udb86\\udec7\\ud83d\\ude00\\u2029\": -3369508948270180}"
+              }
+            }
+          ],
+          "tool_call_id": "call_p\u5e2c\udbef\ude99H\u5ad0\u001f)7"
+        },
+        {
+          "role": "assistant"
+        }
+      ],
+      "llen": 7
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "malformed :messages entries are skipped; LLEN still counts them"
+  },
+  {
+    "id": "session.provider-malformed.0057",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "entries": [
+        "5",
+        "{\"message\": {\"role\": \"tool\", \"content\": null}, \"timestamp\": \"2097-11-10T23:22:27.723725+00:30\"}",
+        "{\"message\": {\"role\": \"assistant\", \"content\": null}, \"timestamp\": \"2220-05-03T12:25:52.814751+01:00\"}",
+        "{\"message\": {\"role\": \"function\", \"content\": null}}"
+      ],
+      "limit": -1
+    },
+    "expected": {
+      "messages": [
+        {
+          "role": "tool"
+        },
+        {
+          "role": "assistant"
+        }
+      ],
+      "llen": 4
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "malformed :messages entries are skipped; LLEN still counts them"
+  },
+  {
+    "id": "session.provider-malformed.0058",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "entries": [
+        "{\"message\": {\"role\": \"system\", \"content\": null}, \"timestamp\": \"1971-02-22T00:23:09+00:00\"}",
+        "{\"message\": {\"role\": \"tool\", \"content\": null}, \"timestamp\": 1700000000}",
+        "{\"message\": {\"role\": \"assistant\", \"content\": null, \"tool_calls\": []}, \"timestamp\": \"2209-05-11T18:40:13.529270-12:00\", \"metadata\": {\"\": \"\\u2005\\udb88\\udf82u\\u1697\"}}"
+      ],
+      "limit": -1
+    },
+    "expected": {
+      "messages": [
+        {
+          "role": "system"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": []
+        }
+      ],
+      "llen": 3
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "malformed :messages entries are skipped; LLEN still counts them"
+  },
+  {
+    "id": "session.provider-malformed.0059",
+    "area": "session",
+    "kind": "roundtrip",
+    "compare": "json",
+    "input": {
+      "entries": [
+        "{\"message\": {\"role\": \"assistant\", \"name\": \"\", \"tool_calls\": [{\"id\": \"call_\", \"type\": \"function\", \"function\": {\"name\": \"T\\u48b9l\", \"arguments\": \"{\\\"hm]\\\\u7ebd#\\\": -35010.875}\", \"thought_signature\": \" yz\"}}, {\"id\": \"call_'\\u9017I\\u30d3\\u2009\\ud322\\uffff\\u0007\", \"type\": \"function\", \"function\": {\"name\": \"o\", \"arguments\": \"{\\\"\\\": [-8992844570731286, null]}\"}}, {\"id\": \"call_jcJ\\u94c0\\u00adM\", \"type\": \"function\", \"function\": {\"name\": \"\\u3e1aKp\", \"arguments\": \"{\\\"VN-\\\\ud856\\\\udc9aJ{\\\": {\\\"I+\\\\ue000\\\\u73b4\\\\u2029\\\": \\\"\\\\u6ef1\\\\u8e91\\\\udbad\\\\ude16\\\\u826f\\\\u3be1\\\\u2008\\\\\\\\6l\\\", \\\"c8x\\\\u2028\\\": -8753358670472721}}\"}}]}, \"timestamp\": \"2008-07-20T04:13:18+14:00\", \"metadata\": {\"\": {}}}",
+        "{\"message\": {\"role\": \"function\", \"content\": \"0jb\"}, \"timestamp\": \"1998-04-03T21:07:42.272336+10:00\"}",
+        "{\"message\": \"hello\", \"timestamp\": \"1981-07-15T08:01:50.131194+00:00\"}",
+        "{\"message\": {\"role\": \"system\", \"tool_calls\": [{\"id\": \"call_0\\ue7a9\\n<R\", \"type\": \"function\", \"function\": {\"name\": \"\\ua0cc\\uab70z\\u178a\\u2009\\u00e9\", \"arguments\": \"{\\\"\\\\t\\\\u202f\\\\u87b6\\\\u666fq\\\": [\\\"\\\\u1e27\\\\u200a%\\\", \\\"\\\\u62457\\\"]}\"}}, {\"id\": \"call_(\\u200a\", \"type\": \"function\", \"function\": {\"name\": \"eQ\\ua04a\\u6388\", \"arguments\": \"{\\\"\\\\uffff +u\\\\ud842\\\\ude1d\\\\u6ca2\\\": [null, -226, false]}\"}}, {\"id\": \"call_\\u200a\\u72ecM\\ue000\\ufeff\\ub5e2;\\u2029\", \"type\": \"function\", \"function\": {\"name\": \"\\u200a\\u205f\\ub855\\u2028\\ud887\\uddd3'\\u7c75\", \"arguments\": \"{\\\"\\\": [90.61223170308475]}\", \"thought_signature\": \"\\u2006p\\u94a5Fd\"}}]}, \"timestamp\": \"2135-08-24T12:05:59.680850\", \"metadata\": {\"\\u001f\\u202fK~.\": 6611487048933207}}",
+        "{\"message\": {\"role\": \"system\", \"content\": \"\\u00e9j\\u5780\\ub85f\\ud864\\udf64\\u12e2Z\\u782f\\ud83c\\udcb7\\u2008\\u200a\\ud865\\udc1a\\uac50\", \"tool_calls\": []}, \"timestamp\": \"2108-12-25T12:22:44.111513\"}"
+      ],
+      "limit": null
+    },
+    "expected": {
+      "messages": [
+        {
+          "role": "assistant",
+          "name": "",
+          "tool_calls": [
+            {
+              "id": "call_",
+              "type": "function",
+              "function": {
+                "name": "T\u48b9l",
+                "arguments": "{\"hm]\\u7ebd#\": -35010.875}",
+                "thought_signature": " yz"
+              }
+            },
+            {
+              "id": "call_'\u9017I\u30d3\u2009\ud322\uffff\u0007",
+              "type": "function",
+              "function": {
+                "name": "o",
+                "arguments": "{\"\": [-8992844570731286, null]}"
+              }
+            },
+            {
+              "id": "call_jcJ\u94c0\u00adM",
+              "type": "function",
+              "function": {
+                "name": "\u3e1aKp",
+                "arguments": "{\"VN-\\ud856\\udc9aJ{\": {\"I+\\ue000\\u73b4\\u2029\": \"\\u6ef1\\u8e91\\udbad\\ude16\\u826f\\u3be1\\u2008\\\\6l\", \"c8x\\u2028\": -8753358670472721}}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "function",
+          "content": "0jb"
+        },
+        {
+          "role": "system",
+          "tool_calls": [
+            {
+              "id": "call_0\ue7a9\n<R",
+              "type": "function",
+              "function": {
+                "name": "\ua0cc\uab70z\u178a\u2009\u00e9",
+                "arguments": "{\"\\t\\u202f\\u87b6\\u666fq\": [\"\\u1e27\\u200a%\", \"\\u62457\"]}"
+              }
+            },
+            {
+              "id": "call_(\u200a",
+              "type": "function",
+              "function": {
+                "name": "eQ\ua04a\u6388",
+                "arguments": "{\"\\uffff +u\\ud842\\ude1d\\u6ca2\": [null, -226, false]}"
+              }
+            },
+            {
+              "id": "call_\u200a\u72ecM\ue000\ufeff\ub5e2;\u2029",
+              "type": "function",
+              "function": {
+                "name": "\u200a\u205f\ub855\u2028\ud887\uddd3'\u7c75",
+                "arguments": "{\"\": [90.61223170308475]}",
+                "thought_signature": "\u2006p\u94a5Fd"
+              }
+            }
+          ]
+        },
+        {
+          "role": "system",
+          "content": "\u00e9j\u5780\ub85f\ud864\udf64\u12e2Z\u782f\ud83c\udcb7\u2008\u200a\ud865\udc1a\uac50",
+          "tool_calls": []
+        }
+      ],
+      "llen": 5
+    },
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "malformed :messages entries are skipped; LLEN still counts them"
+  }
+]

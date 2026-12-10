@@ -1,0 +1,190 @@
+{
+  "schema": "continuum-cassette/1",
+  "recorded_with": {
+    "sdk": "python",
+    "version": "2.1.0",
+    "at": "2026-12-10T18:57:42.037369+00:00",
+    "synthetic": true,
+    "note": "synthetic, re-record in nightly"
+  },
+  "interactions": [
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "system",
+              "content": "gamma 42"
+            },
+            {
+              "role": "user",
+              "content": "gamma q\"uote 42 café menu"
+            }
+          ],
+          "temperature": 0.7
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wfac0e54da",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "café 42 42 back\\slash back\\slash hello x",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 15,
+            "completion_tokens": 5,
+            "total_tokens": 20
+          }
+        },
+        "sse": null
+      }
+    },
+    {
+      "provider": "openai",
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "model": "gpt-4o-mini",
+          "messages": [
+            {
+              "role": "user",
+              "content": "The request:\ngamma q\"uote 42 café menu"
+            },
+            {
+              "role": "user",
+              "content": "café 42 42 back\\slash back\\slash hello x"
+            },
+            {
+              "role": "user",
+              "content": "Review the response above. Reply ONLY 'PASS' if it fully answers the request, or 'NEEDS IMPROVEMENT: <reason>' if not."
+            }
+          ],
+          "max_tokens": 4096,
+          "temperature": 0.7
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "chatcmpl-wf2f9acb02",
+          "object": "chat.completion",
+          "created": 1765000000,
+          "model": "gpt-4o-mini",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "PASS",
+                "refusal": null
+              },
+              "logprobs": null,
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 14,
+            "completion_tokens": 5,
+            "total_tokens": 19
+          }
+        },
+        "sse": null
+      }
+    }
+  ],
+  "call": {
+    "name": "reflection-00",
+    "pattern": "reflection",
+    "base": "reflection",
+    "input": "gamma q\"uote 42 café menu",
+    "agents": [
+      {
+        "name": "w0-c",
+        "instructions": "gamma 42"
+      },
+      {
+        "name": "w1-a",
+        "instructions": "beta beta 日本 alpha x"
+      },
+      {
+        "name": "w2-c",
+        "instructions": "42"
+      },
+      {
+        "name": "w3-b",
+        "instructions": "beta 🙂"
+      }
+    ],
+    "merge": "structured",
+    "pass_full_history": false,
+    "max_iterations": 3,
+    "max_reflections": 1,
+    "summarise": true,
+    "truncate_chars": 2000,
+    "replanning": false,
+    "max_steps": 2,
+    "fork_pick": 0.26414749982212404,
+    "fork_edit": "hello",
+    "seed": "20261211:reflection:0",
+    "expected": {
+      "response": {
+        "content": "café 42 42 back\\slash back\\slash hello x",
+        "status": "success",
+        "error": null,
+        "turn_count": 1,
+        "agent_name": "wf-reflection",
+        "agents_used": [],
+        "usage": [
+          29,
+          10,
+          39
+        ],
+        "trace": "{\"completed_at\": \"<ts>\", \"created_at\": \"<ts>\", \"edit\": null, \"final_response\": \"café 42 42 back\\\\slash back\\\\slash hello x\", \"forked_from_step\": null, \"handoff_chain\": [], \"metrics\": {\"agents\": [\"w0-c\", \"wf-reflection\"], \"error_count\": 0, \"step_count\": 2, \"total_latency_ms\": 0, \"total_tokens\": 20, \"turn_count\": 1}, \"parent_run_id\": null, \"root_agent\": \"wf-reflection\", \"run_id\": \"<id>\", \"schema_version\": 2, \"status\": \"success\", \"steps\": [{\"agent_name\": \"wf-reflection\", \"agent_stack\": [\"wf-reflection\"], \"completion_tokens\": 0, \"data_labels\": [], \"decision\": {\"label\": \"w0-c\", \"stage\": 0}, \"error\": null, \"input\": null, \"kind\": \"workflow_step\", \"latency_ms\": 0, \"messages_snapshot\": null, \"output\": null, \"parent_id\": null, \"prompt_tokens\": 0, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s1\", \"total_tokens\": 0, \"turn\": 0}, {\"agent_name\": \"w0-c\", \"agent_stack\": [\"w0-c\"], \"completion_tokens\": 5, \"data_labels\": [], \"decision\": \"final_answer\", \"error\": null, \"input\": null, \"kind\": \"llm_call\", \"latency_ms\": 0, \"messages_snapshot\": [{\"content\": \"gamma 42\", \"role\": \"system\"}, {\"content\": \"gamma q\\\"uote 42 café menu\", \"role\": \"user\"}], \"output\": \"café 42 42 back\\\\slash back\\\\slash hello x\", \"parent_id\": null, \"prompt_tokens\": 15, \"rationale\": null, \"span_id\": null, \"started_at\": \"<ts>\", \"status\": \"ok\", \"step_id\": \"s2\", \"total_tokens\": 20, \"turn\": 1}], \"user_query\": \"gamma q\\\"uote 42 café menu\"}"
+      }
+    }
+  }
+}

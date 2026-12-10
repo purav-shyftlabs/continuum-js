@@ -1,0 +1,20 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "isolatedDeclarations": true,
+    "composite": false,
+    "declaration": true,
+    "declarationMap": false,
+    "noEmit": true,
+    "types": ["node"],
+    // src, as the vitest alias: no builds needed and one module identity
+    "paths": {
+      "@continuum/connectors/vector-store": ["../connectors/src/vector-store.ts"],
+      "@continuum/core": ["../core/src/index.ts"],
+      "@continuum/llm": ["../llm/src/index.ts"],
+      "@continuum/memory": ["../memory/src/index.ts"],
+      "@continuum/observability": ["../observability/src/index.ts"]
+    }
+  },
+  "include": ["src", "test"]
+}

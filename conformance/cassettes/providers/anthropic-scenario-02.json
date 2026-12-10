@@ -1,0 +1,104 @@
+{
+  "schema": "continuum-cassette/1",
+  "recorded_with": {
+    "sdk": "python",
+    "version": "2.1.0",
+    "at": "2026-12-10T07:27:50.178894+00:00",
+    "synthetic": true,
+    "note": "synthetic, re-record in nightly"
+  },
+  "interactions": [
+    {
+      "provider": "anthropic",
+      "request": {
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "max_tokens": 256,
+          "messages": [
+            {
+              "role": "user",
+              "content": "café ☕ naïve"
+            }
+          ],
+          "model": "claude-haiku-4-5",
+          "stop_sequences": [
+            "END",
+            "STOP"
+          ]
+        }
+      },
+      "match": {
+        "on": [
+          "method",
+          "url",
+          "body"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "msg_9d22ed5b6fb9d38c",
+          "type": "message",
+          "role": "assistant",
+          "model": "claude-haiku-4-5",
+          "content": [
+            {
+              "type": "text",
+              "text": "x gamma 4 ok gamma x"
+            }
+          ],
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "usage": {
+            "input_tokens": 757,
+            "output_tokens": 116
+          }
+        },
+        "sse": null
+      }
+    }
+  ],
+  "call": {
+    "provider": "anthropic",
+    "provider_options": {},
+    "kind": "acomplete",
+    "messages": [
+      {
+        "role": "user",
+        "content": "café ☕ naïve"
+      }
+    ],
+    "config": {
+      "model": "anthropic/claude-haiku-4-5",
+      "temperature": null,
+      "max_tokens": 256,
+      "stop": [
+        "END",
+        "STOP"
+      ]
+    },
+    "tools": null,
+    "tool_choice": null,
+    "expected": {
+      "id": "msg_9d22ed5b6fb9d38c",
+      "model": "anthropic/claude-haiku-4-5",
+      "content": "x gamma 4 ok gamma x",
+      "role": "assistant",
+      "tool_calls": null,
+      "function_call": null,
+      "usage": {
+        "prompt_tokens": 757,
+        "completion_tokens": 116,
+        "total_tokens": 873
+      },
+      "finish_reason": "stop"
+    }
+  }
+}

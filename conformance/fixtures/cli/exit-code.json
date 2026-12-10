@@ -1,0 +1,1199 @@
+[
+  {
+    "id": "cli.exit-code.0000",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "argv": [
+        "mcp",
+        "diff",
+        "--record",
+        "-v"
+      ]
+    },
+    "expected": 2,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "\"ok\" when the argv parses, else the exit code (help 0, usage error 2)"
+  },
+  {
+    "id": "cli.exit-code.0001",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "argv": [
+        "mcp",
+        "minimal",
+        "--pins",
+        "inspect"
+      ]
+    },
+    "expected": 2,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "\"ok\" when the argv parses, else the exit code (help 0, usage error 2)"
+  },
+  {
+    "id": "cli.exit-code.0002",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "argv": [
+        "mcp",
+        "inspect",
+        "--volumes",
+        "--follow",
+        "bogus"
+      ]
+    },
+    "expected": 2,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "\"ok\" when the argv parses, else the exit code (help 0, usage error 2)"
+  },
+  {
+    "id": "cli.exit-code.0003",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "argv": [
+        "mcp",
+        "inspect",
+        "--help"
+      ]
+    },
+    "expected": 0,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "\"ok\" when the argv parses, else the exit code (help 0, usage error 2)"
+  },
+  {
+    "id": "cli.exit-code.0004",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "argv": [
+        "mcp",
+        "inspect",
+        "--follow",
+        "inspect"
+      ]
+    },
+    "expected": 2,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "\"ok\" when the argv parses, else the exit code (help 0, usage error 2)"
+  },
+  {
+    "id": "cli.exit-code.0005",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "argv": [
+        "mcp",
+        "inspect",
+        "-f"
+      ]
+    },
+    "expected": 2,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "\"ok\" when the argv parses, else the exit code (help 0, usage error 2)"
+  },
+  {
+    "id": "cli.exit-code.0006",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "argv": [
+        "mcp",
+        "standard",
+        "bogus",
+        "--tool"
+      ]
+    },
+    "expected": 2,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "\"ok\" when the argv parses, else the exit code (help 0, usage error 2)"
+  },
+  {
+    "id": "cli.exit-code.0007",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "argv": [
+        "status",
+        "--record"
+      ]
+    },
+    "expected": 2,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "\"ok\" when the argv parses, else the exit code (help 0, usage error 2)"
+  },
+  {
+    "id": "cli.exit-code.0008",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "argv": [
+        "mcp",
+        "rename",
+        "minimal",
+        "mcp",
+        "p.json"
+      ]
+    },
+    "expected": 2,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "\"ok\" when the argv parses, else the exit code (help 0, usage error 2)"
+  },
+  {
+    "id": "cli.exit-code.0009",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "argv": [
+        "mcp",
+        "--nope",
+        "--help",
+        "--help"
+      ]
+    },
+    "expected": 0,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "\"ok\" when the argv parses, else the exit code (help 0, usage error 2)"
+  },
+  {
+    "id": "cli.exit-code.0010",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "argv": [
+        "down",
+        "--name",
+        "--help"
+      ]
+    },
+    "expected": 0,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "\"ok\" when the argv parses, else the exit code (help 0, usage error 2)"
+  },
+  {
+    "id": "cli.exit-code.0011",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "argv": [
+        "mcp",
+        "diff"
+      ]
+    },
+    "expected": 2,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "\"ok\" when the argv parses, else the exit code (help 0, usage error 2)"
+  },
+  {
+    "id": "cli.exit-code.0012",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "argv": [
+        "mcp",
+        "diff",
+        "bogus"
+      ]
+    },
+    "expected": "ok",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "\"ok\" when the argv parses, else the exit code (help 0, usage error 2)"
+  },
+  {
+    "id": "cli.exit-code.0013",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "argv": [
+        "full",
+        "--nope",
+        "--pins"
+      ]
+    },
+    "expected": 2,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "\"ok\" when the argv parses, else the exit code (help 0, usage error 2)"
+  },
+  {
+    "id": "cli.exit-code.0014",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "argv": [
+        "up",
+        "full",
+        "--write-pins",
+        "--tool"
+      ]
+    },
+    "expected": 2,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "\"ok\" when the argv parses, else the exit code (help 0, usage error 2)"
+  },
+  {
+    "id": "cli.exit-code.0015",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "argv": [
+        "bogus",
+        "status",
+        "--all"
+      ]
+    },
+    "expected": 2,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "\"ok\" when the argv parses, else the exit code (help 0, usage error 2)"
+  },
+  {
+    "id": "cli.exit-code.0016",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "argv": [
+        "mcp",
+        "rename",
+        "--all",
+        "config-path"
+      ]
+    },
+    "expected": 2,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "\"ok\" when the argv parses, else the exit code (help 0, usage error 2)"
+  },
+  {
+    "id": "cli.exit-code.0017",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "argv": [
+        "mcp",
+        "rename",
+        "-f",
+        "--name",
+        "rename"
+      ]
+    },
+    "expected": 2,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "\"ok\" when the argv parses, else the exit code (help 0, usage error 2)"
+  },
+  {
+    "id": "cli.exit-code.0018",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "argv": [
+        "config-path",
+        "down",
+        "inspect"
+      ]
+    },
+    "expected": 2,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "\"ok\" when the argv parses, else the exit code (help 0, usage error 2)"
+  },
+  {
+    "id": "cli.exit-code.0019",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "argv": [
+        "mcp",
+        "rename",
+        "redis-sdk"
+      ]
+    },
+    "expected": 2,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "\"ok\" when the argv parses, else the exit code (help 0, usage error 2)"
+  },
+  {
+    "id": "cli.exit-code.0020",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "argv": [
+        "logs",
+        "--pins",
+        "-v",
+        "-h"
+      ]
+    },
+    "expected": 0,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "\"ok\" when the argv parses, else the exit code (help 0, usage error 2)"
+  },
+  {
+    "id": "cli.exit-code.0021",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "argv": [
+        "mcp",
+        "rename"
+      ]
+    },
+    "expected": 2,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "\"ok\" when the argv parses, else the exit code (help 0, usage error 2)"
+  },
+  {
+    "id": "cli.exit-code.0022",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "argv": [
+        "logs",
+        "--help",
+        "--volumes"
+      ]
+    },
+    "expected": 0,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "\"ok\" when the argv parses, else the exit code (help 0, usage error 2)"
+  },
+  {
+    "id": "cli.exit-code.0023",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "argv": [
+        "--help",
+        "redis-sdk",
+        "full"
+      ]
+    },
+    "expected": 0,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "\"ok\" when the argv parses, else the exit code (help 0, usage error 2)"
+  },
+  {
+    "id": "cli.exit-code.0024",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "argv": [
+        "mcp",
+        "inspect",
+        "--all",
+        "--tool",
+        "--record"
+      ]
+    },
+    "expected": 2,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "\"ok\" when the argv parses, else the exit code (help 0, usage error 2)"
+  },
+  {
+    "id": "cli.exit-code.0025",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "argv": [
+        "status",
+        "config-path",
+        "standard",
+        "--name"
+      ]
+    },
+    "expected": 2,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "\"ok\" when the argv parses, else the exit code (help 0, usage error 2)"
+  },
+  {
+    "id": "cli.exit-code.0026",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "argv": [
+        "mcp",
+        "redis-sdk",
+        "--name"
+      ]
+    },
+    "expected": 2,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "\"ok\" when the argv parses, else the exit code (help 0, usage error 2)"
+  },
+  {
+    "id": "cli.exit-code.0027",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "argv": [
+        "mcp",
+        "inspect",
+        "p.json",
+        "down",
+        "--name"
+      ]
+    },
+    "expected": 2,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "\"ok\" when the argv parses, else the exit code (help 0, usage error 2)"
+  },
+  {
+    "id": "cli.exit-code.0028",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "argv": [
+        "status"
+      ]
+    },
+    "expected": "ok",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "\"ok\" when the argv parses, else the exit code (help 0, usage error 2)"
+  },
+  {
+    "id": "cli.exit-code.0029",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "argv": [
+        "up"
+      ]
+    },
+    "expected": "ok",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "\"ok\" when the argv parses, else the exit code (help 0, usage error 2)"
+  },
+  {
+    "id": "cli.exit-code.0030",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "argv": [
+        "logs",
+        "--help",
+        "rename",
+        "inspect"
+      ]
+    },
+    "expected": 0,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "\"ok\" when the argv parses, else the exit code (help 0, usage error 2)"
+  },
+  {
+    "id": "cli.exit-code.0031",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "argv": [
+        "logs",
+        "--all",
+        "full"
+      ]
+    },
+    "expected": 2,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "\"ok\" when the argv parses, else the exit code (help 0, usage error 2)"
+  },
+  {
+    "id": "cli.exit-code.0032",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "argv": [
+        "mcp"
+      ]
+    },
+    "expected": 2,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "\"ok\" when the argv parses, else the exit code (help 0, usage error 2)"
+  },
+  {
+    "id": "cli.exit-code.0033",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "argv": [
+        "mcp",
+        "--volumes",
+        "redis-sdk"
+      ]
+    },
+    "expected": 2,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "\"ok\" when the argv parses, else the exit code (help 0, usage error 2)"
+  },
+  {
+    "id": "cli.exit-code.0034",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "argv": [
+        "minimal",
+        "approve",
+        "down"
+      ]
+    },
+    "expected": 2,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "\"ok\" when the argv parses, else the exit code (help 0, usage error 2)"
+  },
+  {
+    "id": "cli.exit-code.0035",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "argv": [
+        "mcp"
+      ]
+    },
+    "expected": 2,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "\"ok\" when the argv parses, else the exit code (help 0, usage error 2)"
+  },
+  {
+    "id": "cli.exit-code.0036",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "argv": [
+        "up",
+        "rename"
+      ]
+    },
+    "expected": 2,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "\"ok\" when the argv parses, else the exit code (help 0, usage error 2)"
+  },
+  {
+    "id": "cli.exit-code.0037",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "argv": [
+        "logs"
+      ]
+    },
+    "expected": "ok",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "\"ok\" when the argv parses, else the exit code (help 0, usage error 2)"
+  },
+  {
+    "id": "cli.exit-code.0038",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "argv": [
+        "mcp",
+        "rename"
+      ]
+    },
+    "expected": 2,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "\"ok\" when the argv parses, else the exit code (help 0, usage error 2)"
+  },
+  {
+    "id": "cli.exit-code.0039",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "argv": [
+        "mcp",
+        "approve"
+      ]
+    },
+    "expected": 2,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "\"ok\" when the argv parses, else the exit code (help 0, usage error 2)"
+  },
+  {
+    "id": "cli.exit-code.0040",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "argv": [
+        "mcp",
+        "diff",
+        "full",
+        "p.json",
+        "down"
+      ]
+    },
+    "expected": 2,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "\"ok\" when the argv parses, else the exit code (help 0, usage error 2)"
+  },
+  {
+    "id": "cli.exit-code.0041",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "argv": [
+        "mcp",
+        "standard",
+        "up"
+      ]
+    },
+    "expected": 2,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "\"ok\" when the argv parses, else the exit code (help 0, usage error 2)"
+  },
+  {
+    "id": "cli.exit-code.0042",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "argv": [
+        "down",
+        "diff",
+        "config-path",
+        "--pins"
+      ]
+    },
+    "expected": 2,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "\"ok\" when the argv parses, else the exit code (help 0, usage error 2)"
+  },
+  {
+    "id": "cli.exit-code.0043",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "argv": [
+        "mcp",
+        "approve",
+        "bogus"
+      ]
+    },
+    "expected": "ok",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "\"ok\" when the argv parses, else the exit code (help 0, usage error 2)"
+  },
+  {
+    "id": "cli.exit-code.0044",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "argv": [
+        "logs"
+      ]
+    },
+    "expected": "ok",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "\"ok\" when the argv parses, else the exit code (help 0, usage error 2)"
+  },
+  {
+    "id": "cli.exit-code.0045",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "argv": [
+        "up",
+        "up"
+      ]
+    },
+    "expected": 2,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "\"ok\" when the argv parses, else the exit code (help 0, usage error 2)"
+  },
+  {
+    "id": "cli.exit-code.0046",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "argv": [
+        "mcp",
+        "redis-sdk",
+        "mcp",
+        "rename"
+      ]
+    },
+    "expected": 2,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "\"ok\" when the argv parses, else the exit code (help 0, usage error 2)"
+  },
+  {
+    "id": "cli.exit-code.0047",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "argv": [
+        "config-path"
+      ]
+    },
+    "expected": "ok",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "\"ok\" when the argv parses, else the exit code (help 0, usage error 2)"
+  },
+  {
+    "id": "cli.exit-code.0048",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "argv": [
+        "p.json",
+        "status"
+      ]
+    },
+    "expected": 2,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "\"ok\" when the argv parses, else the exit code (help 0, usage error 2)"
+  },
+  {
+    "id": "cli.exit-code.0049",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "argv": [
+        "mcp"
+      ]
+    },
+    "expected": 2,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "\"ok\" when the argv parses, else the exit code (help 0, usage error 2)"
+  },
+  {
+    "id": "cli.exit-code.0050",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "argv": [
+        "logs"
+      ]
+    },
+    "expected": "ok",
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "\"ok\" when the argv parses, else the exit code (help 0, usage error 2)"
+  },
+  {
+    "id": "cli.exit-code.0051",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "argv": [
+        "logs",
+        "logs",
+        "--tool"
+      ]
+    },
+    "expected": 2,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "\"ok\" when the argv parses, else the exit code (help 0, usage error 2)"
+  },
+  {
+    "id": "cli.exit-code.0052",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "argv": [
+        "mcp",
+        "inspect",
+        "rename",
+        "logs"
+      ]
+    },
+    "expected": 2,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "\"ok\" when the argv parses, else the exit code (help 0, usage error 2)"
+  },
+  {
+    "id": "cli.exit-code.0053",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "argv": [
+        "mcp",
+        "approve",
+        "diff",
+        "--nope"
+      ]
+    },
+    "expected": 2,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "\"ok\" when the argv parses, else the exit code (help 0, usage error 2)"
+  },
+  {
+    "id": "cli.exit-code.0054",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "argv": [
+        "mcp",
+        "rename"
+      ]
+    },
+    "expected": 2,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "\"ok\" when the argv parses, else the exit code (help 0, usage error 2)"
+  },
+  {
+    "id": "cli.exit-code.0055",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "argv": [
+        "mcp",
+        "approve",
+        "--follow"
+      ]
+    },
+    "expected": 2,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "\"ok\" when the argv parses, else the exit code (help 0, usage error 2)"
+  },
+  {
+    "id": "cli.exit-code.0056",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "argv": [
+        "standard"
+      ]
+    },
+    "expected": 2,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "\"ok\" when the argv parses, else the exit code (help 0, usage error 2)"
+  },
+  {
+    "id": "cli.exit-code.0057",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "argv": [
+        "status",
+        "--all",
+        "--record"
+      ]
+    },
+    "expected": 2,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "\"ok\" when the argv parses, else the exit code (help 0, usage error 2)"
+  },
+  {
+    "id": "cli.exit-code.0058",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "argv": [
+        "mcp",
+        "rename",
+        "--name"
+      ]
+    },
+    "expected": 2,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "\"ok\" when the argv parses, else the exit code (help 0, usage error 2)"
+  },
+  {
+    "id": "cli.exit-code.0059",
+    "area": "cli",
+    "kind": "evaluate",
+    "compare": "json",
+    "input": {
+      "argv": [
+        "mcp",
+        "rename",
+        "-v"
+      ]
+    },
+    "expected": 2,
+    "generated_by": {
+      "sdk": "python",
+      "version": "2.1.0",
+      "sha": "fa2f7de"
+    },
+    "notes": "\"ok\" when the argv parses, else the exit code (help 0, usage error 2)"
+  }
+]

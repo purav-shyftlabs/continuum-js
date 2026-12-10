@@ -1,0 +1,31 @@
+{
+  "name": "@continuum/conformance",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Cross-language conformance cases, generators and runners shared by the Python and TypeScript SDKs.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "cd .. && vitest run --project conformance",
+    "drift": "../scripts/conformance/drift.sh"
+  },
+  "devDependencies": {
+    "@continuum/core": "workspace:*",
+    "@continuum/headroom": "workspace:*",
+    "@continuum/llm": "workspace:*",
+    "@continuum/llm-anthropic": "workspace:*",
+    "@continuum/llm-openai": "workspace:*",
+    "@continuum/observability": "workspace:*",
+    "@continuum/session": "workspace:*",
+    "@continuum/session-redis": "workspace:*",
+    "@continuum/tools": "workspace:*",
+    "@continuum/trace": "workspace:*",
+    "@types/node": "22.20.7",
+    "ajv": "8.20.0",
+    "fast-check": "4.11.0",
+    "ioredis": "5.11.1",
+    "vitest": "5.1.2",
+    "zod": "3.23.8"
+  }
+}
