@@ -71,7 +71,8 @@ describe("parser", () => {
   });
 
   it("up refuses with Python's message and exit 1 when docker is not on PATH", () => {
-    vi.stubEnv("PATH", "");
+    // An empty directory, not "": Bun's spawn falls back to a default PATH when PATH is empty.
+    vi.stubEnv("PATH", mkdtempSync(join(tmpdir(), "no-docker-")));
     const err = vi.spyOn(console, "error").mockImplementation(() => {});
     expect(_cmdUp(parseArgs(["up"]))).toBe(1);
     expect(err).toHaveBeenCalledWith(

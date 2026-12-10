@@ -790,9 +790,13 @@ def _observability_metrics():
         return mock.patch.object(M, "datetime", Frozen)
 
     def statsd(i):
-        with mock.patch("socket.socket") as sock:
-            asyncio.run(M.StatsD_Exporter(prefix=i["prefix"]).export(collector(i["ops"]).get_summary()))
-        return sock.return_value.sendto.call_args.args[0].decode()
+        # Patch inside the running loop: the loop's own self-pipe needs the real socket.socket.
+        async def export():
+            with mock.patch("socket.socket") as sock:
+                await M.StatsD_Exporter(prefix=i["prefix"]).export(collector(i["ops"]).get_summary())
+            return sock.return_value.sendto.call_args.args[0].decode()
+
+        return asyncio.run(export())
 
     def json_file(i):
         with tempfile.TemporaryDirectory() as d:
@@ -1127,4 +1131,3 @@ def test_case(area: str, name: str, case: dict) -> None:
             return
         raise
     assert _same(case["compare"], actual, case["expected"]), case["id"]
-

@@ -49,6 +49,8 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      # Some workspace imports resolve through the dependency's dist/ types (package exports).
+      - run: pnpm build
       - run: pnpm typecheck
 
   test-node:
@@ -93,6 +95,8 @@ jobs:
         with:
           bun-version: 1.4.5
       - run: pnpm install --frozen-lockfile
+      # version.test.ts loads dist/; building in the tests races across packages.
+      - run: pnpm build
       - run: bunx --bun vitest run --project unit
       - name: Runtime smoke
         if: hashFiles('tests/runtime-smoke/run.ts') != ''
@@ -115,6 +119,8 @@ jobs:
           deno-version: 2.9.8
       # Deno 2 runs vitest from the pnpm-installed node_modules (npm compat).
       - run: pnpm install --frozen-lockfile
+      # version.test.ts loads dist/; building in the tests races across packages.
+      - run: pnpm build
       - run: deno run -A --env-file npm:vitest run --project unit
       - name: Runtime smoke
         if: hashFiles('tests/runtime-smoke/run.ts') != ''
@@ -152,8 +158,12 @@ jobs:
           done
       - name: ESM and CJS smoke (installed from the tarballs)
         run: |
+          # The provider packages import their vendor SDK eagerly (as Python's providers do), and
+          # npm skips optional peers: install them at the versions the repo tests against.
+          dev() { node -p 'require("./packages/" + process.argv[1] + "/package.json").devDependencies[process.argv[2]]' "$1" "$2"; }
+          sdks="@anthropic-ai/sdk@$(dev llm-anthropic @anthropic-ai/sdk) openai@$(dev llm-openai openai)"
           cd "$RUNNER_TEMP" && mkdir smoke && cd smoke && npm init -y >/dev/null
-          npm install --no-audit --no-fund "$RUNNER_TEMP"/pack/*.tgz
+          npm install --no-audit --no-fund "$RUNNER_TEMP"/pack/*.tgz $sdks
           for t in "$RUNNER_TEMP"/pack/*.tgz; do
             name="$(tar -xOzf "$t" package/package.json | node -p 'JSON.parse(require("fs").readFileSync(0)).name')"
             node -e 'const m = require(process.argv[1]); if (!m.VERSION) process.exit(1)' "$name"
@@ -219,6 +229,8 @@ jobs:
       - run: |
           uv venv .cache/py --python 3.13
           uv pip install --python .cache/py/bin/python -r reference/continuum-python/pyproject.toml --extra dev
+          # generate_temporal.py imports temporalio (the `temporal` extra), at the version the fixtures were recorded with.
+          uv pip install --python .cache/py/bin/python temporalio==1.38.0
       - name: Regenerate fixtures from Python and diff
         run: scripts/conformance/drift.sh
 
@@ -265,6 +277,8 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      # The interop scripts import the built packages (dist/).
+      - run: pnpm build
       - id: py
         run: echo "ref=$(sed -n 2p conformance/parity/PYTHON_VERSION)" >> "$GITHUB_OUTPUT" # line 1: version, line 2: commit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -314,6 +328,11 @@ jobs:
         if: hashFiles('packages/cli/assets/docker-compose.yml') != ''
         run: |
           bash "$CERTS"
+          # Compose requires a strong MINIO_ROOT_PASSWORD (continuum up generates one); `down` reads it too.
+          minio="$(openssl rand -hex 32)"
+          echo "::add-mask::$minio"
+          echo "MINIO_ROOT_PASSWORD=$minio" >> "$GITHUB_ENV"
+          export MINIO_ROOT_PASSWORD="$minio"
           docker compose -f "$COMPOSE" --profile minimal --profile tls-test up -d --wait
       # Python 2.1.0 for the cross-runtime suites (05-WP8): session-redis and memory-mem0
       # cross-runtime.test.ts drive conformance/interop/py-session.py and py-mem0.py.
@@ -364,6 +383,8 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      # typedoc type-checks through the workspace packages' dist/ types.
+      - run: pnpm build
       - run: pnpm docs:check
       - name: API reference (typedoc)
         # typedoc needs docs/README.md (08-WP7); skipped until the docs tree exists.

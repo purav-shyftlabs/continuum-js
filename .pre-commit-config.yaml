@@ -14,8 +14,12 @@ repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v5.0.0
     hooks:
+      # Byte copies of the Python SDK (scripts/sync-infra.ts, spec 08 §5.9) keep Python's whitespace;
+      # ContinuumDocs.tsx is generated (pnpm docs:framer) and stamped with its source hash.
       - id: trailing-whitespace
+        exclude: ^(\.env\.template|packages/cli/assets/.*|docs/framer/ContinuumDocs\.tsx)$
       - id: end-of-file-fixer
+        exclude: ^(\.env\.template|packages/cli/assets/.*)$
       - id: check-yaml
       - id: check-toml
       - id: check-json
