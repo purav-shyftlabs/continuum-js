@@ -9,14 +9,14 @@
 // older ones, translated to JS: `\s` is Rust's Unicode White_Space (JS `\s` misses U+0085 and adds
 // U+FEFF), `(?i:...)` is spelled out with Rust's simple case folding (s also matches U+017F), and
 // the possessive quantifiers are dropped (no alternative here can backtrack differently).
-import { Tiktoken, type TiktokenBPE } from "js-tiktoken/lite";
-import cl100kBase from "js-tiktoken/ranks/cl100k_base";
-import gpt2 from "js-tiktoken/ranks/gpt2";
-import o200kBase from "js-tiktoken/ranks/o200k_base";
-import p50kBase from "js-tiktoken/ranks/p50k_base";
-import p50kEdit from "js-tiktoken/ranks/p50k_edit";
-import r50kBase from "js-tiktoken/ranks/r50k_base";
+//
+// Memory (TS-only, same counts): the six rank tables (about 10 MB of heap as module strings) load only
+// when their encoding is first used, and are released once parsed; each encoding keeps its ranks in
+// a compact BpeTable (bpe-table.ts) instead of js-tiktoken's two Maps.
+import type { Tiktoken } from "js-tiktoken/lite";
+import { BpeTable, LeanTiktoken } from "./bpe-table.js";
 import { type EncoderForModel, setTokenizer } from "./context-window.js";
+import { loadRanks } from "./tokenizer-ranks.js";
 
 const S = "\\p{White_Space}";
 const NS = "\\P{White_Space}";
@@ -37,14 +37,15 @@ const O200K_PAT = [
   `${S}+`,
 ].join("|");
 
-const RANKS: Record<string, [TiktokenBPE, string]> = {
-  gpt2: [gpt2, R50K_PAT],
-  r50k_base: [r50kBase, R50K_PAT],
-  p50k_base: [p50kBase, R50K_PAT],
-  p50k_edit: [p50kEdit, R50K_PAT],
-  cl100k_base: [cl100kBase, CL100K_PAT],
-  o200k_base: [o200kBase, O200K_PAT],
-  o200k_harmony: [o200kBase, O200K_PAT],
+/** Encoding name -> [js-tiktoken rank file, split pattern]. */
+const RANKS: Record<string, [string, string]> = {
+  gpt2: ["gpt2", R50K_PAT],
+  r50k_base: ["r50k_base", R50K_PAT],
+  p50k_base: ["p50k_base", R50K_PAT],
+  p50k_edit: ["p50k_edit", R50K_PAT],
+  cl100k_base: ["cl100k_base", CL100K_PAT],
+  o200k_base: ["o200k_base", O200K_PAT],
+  o200k_harmony: ["o200k_base", O200K_PAT],
 };
 
 const MODEL_PREFIX_TO_ENCODING: ReadonlyArray<readonly [string, string]> = [
@@ -154,27 +155,28 @@ function harmonySpecials(): Record<string, number> {
 
 const encodings = new Map<string, Tiktoken>();
 
-/** The parsed rank maps js-tiktoken keeps on each Tiktoken (internal, not in its .d.ts). */
-interface TiktokenMaps {
-  rankMap: Map<string, number>;
-  textMap: Map<number, Uint8Array>;
-}
-
 /** The encoding by tiktoken name, built once (rank parsing is costly). */
 export function encodingByName(name: string): Tiktoken {
   let enc = encodings.get(name);
   if (!enc) {
     const entry = Object.hasOwn(RANKS, name) ? RANKS[name] : undefined;
     if (!entry) throw new Error(`Unknown encoding ${name}`);
-    const [ranks, patStr] = entry;
+    const [file, patStr] = entry;
     if (name === "o200k_harmony") {
       // Parsing the o200k rank table takes seconds (over 30 s on a loaded Deno), so harmony reuses
-      // o200k_base's parsed maps (js-tiktoken 1.0.21 internals) and adds only its special tokens.
-      const base = encodingByName("o200k_base") as unknown as TiktokenMaps;
-      enc = new Tiktoken({ ...ranks, bpe_ranks: "", pat_str: patStr }, harmonySpecials());
-      Object.assign(enc, { rankMap: base.rankMap, textMap: base.textMap });
+      // o200k_base's rank table and adds only its special tokens.
+      const base = encodingByName("o200k_base") as LeanTiktoken;
+      const specials = (base as unknown as { specialTokens: Record<string, number> }).specialTokens;
+      enc = new LeanTiktoken(
+        { special_tokens: specials, pat_str: patStr },
+        base.table,
+        harmonySpecials(),
+      );
     } else {
-      enc = new Tiktoken({ ...ranks, pat_str: patStr });
+      // Only this rank table is loaded, and nothing keeps its text once it is parsed.
+      const ranks = loadRanks(file);
+      const table = new BpeTable(ranks.bpe_ranks);
+      enc = new LeanTiktoken({ special_tokens: ranks.special_tokens, pat_str: patStr }, table);
     }
     encodings.set(name, enc);
   }
