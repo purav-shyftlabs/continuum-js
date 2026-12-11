@@ -81,17 +81,29 @@ export class TokenUsageMetric {
 
   /** Estimate cost based on model using hardcoded pricing table. Pricing is per token in USD. */
   get costEstimate(): number | null {
-    if (!this.model) return null;
-    try {
-      const modelLower = this.model.toLowerCase().split("/").at(-1) as string;
-      const pricing = PRICING.find(([k]) => modelLower.includes(k));
-      if (!pricing) return null;
-      const total = this.prompt_tokens * pricing[1] + this.completion_tokens * pricing[2];
-      return total > 0 ? total : null;
-    } catch (e) {
-      logger.warning("Could not calculate cost for model %s: %s", this.model, e);
-      return null;
-    }
+    return estimateTokenCost(this.model, this.prompt_tokens, this.completion_tokens);
+  }
+}
+
+/**
+ * {@link TokenUsageMetric.costEstimate} for the given fields (shared with the collector's compact
+ * history, which keeps the fields without the object).
+ */
+export function estimateTokenCost(
+  model: string | null,
+  promptTokens: number,
+  completionTokens: number,
+): number | null {
+  if (!model) return null;
+  try {
+    const modelLower = model.toLowerCase().split("/").at(-1) as string;
+    const pricing = PRICING.find(([k]) => modelLower.includes(k));
+    if (!pricing) return null;
+    const total = promptTokens * pricing[1] + completionTokens * pricing[2];
+    return total > 0 ? total : null;
+  } catch (e) {
+    logger.warning("Could not calculate cost for model %s: %s", model, e);
+    return null;
   }
 }
 

@@ -124,7 +124,7 @@ export class RunFinalizer {
       run_id: context.runId,
     });
     if (response.usage) {
-      metrics.trackTokens("agent_run", {
+      metrics._addTokenUsage("agent_run", {
         prompt_tokens: response.usage.promptTokens || 0,
         completion_tokens: response.usage.completionTokens || 0,
         model: agent.model,

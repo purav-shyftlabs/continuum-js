@@ -2,88 +2,33 @@
 // (spec 06 §3.7). Stats dicts keep the Python snake_case keys; option keys keep the keyword names.
 import { getLogger, pyIsoNow, pyRound, pyStr } from "@shyftlabs/continuum-core";
 import * as providerManager from "../provider-manager.js";
+import type {
+  CustomMetricSummary,
+  ErrorStats,
+  LatencyStats,
+  MetricsSummary,
+  MetricsTrace,
+  ModelUsage,
+  ReportToTraceOptions,
+  TokenStats,
+  TrackTokensOptions,
+} from "./collector-types.js";
+import { append, LatencyHistory, METRICS_HISTORY_LIMIT, TokenHistory } from "./history.js";
 import { ErrorMetric, LatencyMetric, perfCounter, TokenUsageMetric } from "./types.js";
 
+export type {
+  CustomMetricSummary,
+  ErrorStats,
+  LatencyStats,
+  MetricsSummary,
+  MetricsTrace,
+  ModelUsage,
+  ReportToTraceOptions,
+  TokenStats,
+  TrackTokensOptions,
+} from "./collector-types.js";
+
 const logger = getLogger("continuum.observability.metrics");
-
-/** `get_latency_stats()` result: only `count` when no latency has a duration. */
-export interface LatencyStats {
-  count: number;
-  mean_ms?: number;
-  min_ms?: number;
-  max_ms?: number;
-  p50_ms?: number;
-  p95_ms?: number;
-  p99_ms?: number;
-}
-
-/** Per-model entry of {@link TokenStats.by_model}. */
-export interface ModelUsage {
-  prompt_tokens: number;
-  completion_tokens: number;
-  total_tokens: number;
-  cost_usd: number;
-  call_count: number;
-}
-
-/** `get_token_stats()` result; the cost and model keys are absent when nothing was tracked. */
-export interface TokenStats {
-  total_prompt_tokens: number;
-  total_completion_tokens: number;
-  total_tokens: number;
-  estimated_cost_usd?: number;
-  by_model?: Record<string, ModelUsage>;
-  model_count?: number;
-}
-
-/** `get_error_stats()` result. */
-export interface ErrorStats {
-  total_errors: number;
-  by_type?: Record<string, number>;
-  by_operation?: Record<string, number>;
-}
-
-/** Summary of one custom metric. */
-export interface CustomMetricSummary {
-  count: number;
-  sum: number;
-  mean: number;
-}
-
-/** `get_summary()` result, the input of every exporter. */
-export interface MetricsSummary {
-  latency: LatencyStats;
-  tokens: TokenStats;
-  errors: ErrorStats;
-  custom: Record<string, CustomMetricSummary>;
-}
-
-/** Keyword options of {@link MetricsCollector.trackTokens}. */
-export interface TrackTokensOptions {
-  prompt_tokens?: number;
-  completion_tokens?: number;
-  /** Calculated as prompt + completion if not provided. */
-  total_tokens?: number | null;
-  model?: string | null;
-}
-
-/** Keyword options of {@link MetricsCollector.reportToTrace} (all default true). */
-export interface ReportToTraceOptions {
-  include_latency?: boolean;
-  include_tokens?: boolean;
-  include_errors?: boolean;
-  include_custom?: boolean;
-}
-
-/** The trace surface metrics are reported to (a `Trace` satisfies it). */
-export interface MetricsTrace {
-  update(options: { metadata?: Record<string, unknown>; tags?: string[] }): unknown;
-  score(name: string, value: number, options?: { comment?: string | null }): unknown;
-  event(
-    name: string,
-    options?: { input?: unknown; output?: unknown; metadata?: Record<string, unknown> },
-  ): unknown;
-}
 
 // Python indexes these with [], so a stats dict without the key raises KeyError('<key>').
 function need(stats: LatencyStats, key: "mean_ms" | "p95_ms" | "p99_ms"): number {
@@ -92,18 +37,7 @@ function need(stats: LatencyStats, key: "mean_ms" | "p95_ms" | "p99_ms"): number
   return v;
 }
 
-/**
- * Most entries kept per list (latencies, token usage, errors, each custom metric); older ones are
- * dropped. Deviation from Python, whose lists grow without bound: the runner records into the
- * global collector on every run and nothing resets it, so a long-lived process leaked about
- * 330 bytes per run. Stats and reports cover the most recent entries.
- */
-export const METRICS_HISTORY_LIMIT = 1000;
-
-/** Append `item`, dropping the oldest entries past {@link METRICS_HISTORY_LIMIT}. */
-function append<T>(list: T[], item: T): void {
-  if (list.push(item) > METRICS_HISTORY_LIMIT) list.splice(0, list.length - METRICS_HISTORY_LIMIT);
-}
+export { METRICS_HISTORY_LIMIT };
 
 const sum = (values: number[]): number => values.reduce((a, b) => a + b, 0);
 
@@ -130,15 +64,33 @@ function floatSum(values: number[]): number {
  * are sent to Langfuse as scores on the associated trace.
  */
 export class MetricsCollector {
-  _latencies: LatencyMetric[] = [];
-  _token_usage: TokenUsageMetric[] = [];
+  private readonly latencyHistory = new LatencyHistory();
+  private readonly tokenHistory = new TokenHistory();
   _errors: ErrorMetric[] = [];
   _custom_metrics: Record<string, number[]> = {};
 
+  /** The latency records (Python `_latencies`), oldest first. */
+  get _latencies(): LatencyMetric[] {
+    return this.latencyHistory.list();
+  }
+
+  set _latencies(list: LatencyMetric[]) {
+    this.latencyHistory.replace(list);
+  }
+
+  /** The token usage records (Python `_token_usage`), oldest first. */
+  get _token_usage(): TokenUsageMetric[] {
+    return this.tokenHistory.list();
+  }
+
+  set _token_usage(list: TokenUsageMetric[]) {
+    this.tokenHistory.replace(list);
+  }
+
   /** Clear all collected metrics. */
   reset(): void {
-    this._latencies.length = 0;
-    this._token_usage.length = 0;
+    this.latencyHistory.items.length = 0;
+    this.tokenHistory.items.length = 0;
     this._errors.length = 0;
     this._custom_metrics = {};
   }
@@ -150,7 +102,7 @@ export class MetricsCollector {
 
   /** Append a latency measurement (a stopped {@link startLatency} metric). */
   addLatency(metric: LatencyMetric): void {
-    append(this._latencies, metric);
+    append(this.latencyHistory.items, metric);
   }
 
   /**
@@ -165,7 +117,7 @@ export class MetricsCollector {
     const metric = this.startLatency(name, metadata);
     const done = (): void => {
       metric.stop();
-      append(this._latencies, metric);
+      append(this.latencyHistory.items, metric);
     };
     let result: T;
     try {
@@ -190,13 +142,13 @@ export class MetricsCollector {
       return await fn(metric);
     } finally {
       metric.stop();
-      append(this._latencies, metric);
+      append(this.latencyHistory.items, metric);
     }
   }
 
   /** Record a latency measurement directly. */
   recordLatency(name: string, durationMs: number, metadata?: Record<string, unknown> | null): void {
-    append(this._latencies, new LatencyMetric(name, 0, 0, durationMs, metadata || {}));
+    this.latencyHistory.addCompact(name, durationMs, metadata || {});
   }
 
   /** Track token usage for an LLM call. */
@@ -209,8 +161,29 @@ export class MetricsCollector {
       total_tokens: options.total_tokens ?? prompt + completion,
       model: options.model ?? null,
     });
-    append(this._token_usage, metric);
+    append(this.tokenHistory.items, metric);
     return metric;
+  }
+
+  /**
+   * @internal {@link trackTokens} for callers that drop the returned record (the agent runner): the
+   * same entry, kept compactly until the list is read. TS-only.
+   */
+  _addTokenUsage(name: string, options: TrackTokensOptions = {}): void {
+    // A subclass that overrides trackTokens still sees every call, as before.
+    if (this.trackTokens !== MetricsCollector.prototype.trackTokens) {
+      this.trackTokens(name, options);
+      return;
+    }
+    const prompt = options.prompt_tokens ?? 0;
+    const completion = options.completion_tokens ?? 0;
+    this.tokenHistory.addCompact(
+      name,
+      prompt,
+      completion,
+      options.total_tokens ?? prompt + completion,
+      options.model ?? null,
+    );
   }
 
   /** Track an error occurrence; the type is the error's (Python) class name. */
@@ -235,9 +208,13 @@ export class MetricsCollector {
 
   /** Latency statistics, filtered by operation name when one is given. */
   getLatencyStats(name?: string | null): LatencyStats {
-    const latencies = name ? this._latencies.filter((l) => l.name === name) : this._latencies;
+    const h = this.latencyHistory;
+    const latencies = name ? h.items.filter((l) => h.nameOf(l) === name) : h.items;
     if (latencies.length === 0) return { count: 0 };
-    const durations = latencies.flatMap((l) => (l.duration_ms == null ? [] : [l.duration_ms]));
+    const durations = latencies.flatMap((l) => {
+      const d = h.durationOf(l);
+      return d == null ? [] : [d];
+    });
     if (durations.length === 0) return { count: latencies.length };
     const s = [...durations].sort((a, b) => a - b);
     const n = s.length;
@@ -255,19 +232,20 @@ export class MetricsCollector {
 
   /** Token usage statistics: totals, costs, and per-model breakdown. */
   getTokenStats(): TokenStats {
-    const usage = this._token_usage;
+    const h = this.tokenHistory;
+    const usage = h.items;
     if (usage.length === 0) {
       return { total_prompt_tokens: 0, total_completion_tokens: 0, total_tokens: 0 };
     }
     let totalCost = 0.0;
-    for (const t of usage) totalCost += t.costEstimate || 0;
+    for (const t of usage) totalCost += h.costOf(t) || 0;
     const byModel: Record<string, ModelUsage> = {};
     for (const t of usage) {
-      const model = t.model;
+      const model = h.modelOf(t);
       if (!model) {
         logger.warning(
           "Token usage metric missing model name: %s. Model must be provided for proper tracking.",
-          t.name,
+          h.nameOf(t),
         );
         continue;
       }
@@ -279,17 +257,17 @@ export class MetricsCollector {
         call_count: 0,
       };
       const m = byModel[model];
-      m.prompt_tokens += t.prompt_tokens;
-      m.completion_tokens += t.completion_tokens;
-      m.total_tokens += t.total_tokens;
+      m.prompt_tokens += h.promptOf(t);
+      m.completion_tokens += h.completionOf(t);
+      m.total_tokens += h.totalOf(t);
       m.call_count += 1;
-      const cost = t.costEstimate;
+      const cost = h.costOf(t);
       if (cost) m.cost_usd += cost;
     }
     return {
-      total_prompt_tokens: sum(usage.map((t) => t.prompt_tokens)),
-      total_completion_tokens: sum(usage.map((t) => t.completion_tokens)),
-      total_tokens: sum(usage.map((t) => t.total_tokens)),
+      total_prompt_tokens: sum(usage.map((t) => h.promptOf(t))),
+      total_completion_tokens: sum(usage.map((t) => h.completionOf(t))),
+      total_tokens: sum(usage.map((t) => h.totalOf(t))),
       estimated_cost_usd: pyRound(totalCost, 6),
       by_model: byModel,
       model_count: Object.keys(byModel).length,

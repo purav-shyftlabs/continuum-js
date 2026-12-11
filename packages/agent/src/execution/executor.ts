@@ -229,7 +229,7 @@ export class Executor implements IExecutor {
         completion: u.completion_tokens,
         total: u.total_tokens,
       });
-      getMetricsCollector().trackTokens(`turn_${st.turn}_llm`, {
+      getMetricsCollector()._addTokenUsage(`turn_${st.turn}_llm`, {
         prompt_tokens: u.prompt_tokens || 0,
         completion_tokens: u.completion_tokens || 0,
         model: agent.model,
