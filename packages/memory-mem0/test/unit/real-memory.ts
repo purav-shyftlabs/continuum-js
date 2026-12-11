@@ -2,7 +2,9 @@
 // the in-process vector store and an in-memory history (no network). Node only: it needs
 // better-sqlite3's native addon.
 import { createRequire } from "node:module";
-import { activePreStoreFilter, buildFilteredMemoryClass, Memory } from "../../src/index.js";
+import { activePreStoreFilter, buildFilteredMemoryClass, loadMem0Memory } from "../../src/index.js";
+
+const Memory = loadMem0Memory();
 
 export interface Embedder {
   embed(text: string, action?: string): Promise<number[]>;

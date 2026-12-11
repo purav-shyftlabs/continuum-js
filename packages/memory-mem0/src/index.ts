@@ -26,6 +26,11 @@ export {
   usePreStoreFilter,
 } from "./filtered-memory.js";
 export { toMem0TsConfig } from "./mem0-config.js";
-export { MEM0_AVAILABLE, type Mem0Memory, type Mem0MemoryClass, Memory } from "./mem0-module.js";
+export {
+  loadMem0Memory,
+  MEM0_AVAILABLE,
+  type Mem0Memory,
+  type Mem0MemoryClass,
+} from "./mem0-module.js";
 export { _loggableConfig, Mem0Provider, type Mem0ProviderOptions } from "./mem0-provider.js";
 export { VERSION } from "./version.js";

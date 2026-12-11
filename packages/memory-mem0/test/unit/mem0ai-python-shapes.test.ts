@@ -5,10 +5,12 @@
 import { MemoryClient } from "@shyftlabs/continuum-memory";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
-import { type Mem0Provider, Memory } from "../../src/index.js";
+import { loadMem0Memory, type Mem0Provider } from "../../src/index.js";
 import { normalizeTimestampPayloads } from "../../src/timestamp-payload.js";
 import { makeProvider } from "./fakes.js";
 import { realConfig, realMemory, sqliteLoads } from "./real-memory.js";
+
+const Memory = loadMem0Memory();
 
 const withHistory = { ...realConfig, disableHistory: false, historyDbPath: ":memory:" };
 

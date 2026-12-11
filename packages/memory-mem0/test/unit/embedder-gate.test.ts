@@ -5,8 +5,10 @@
 // stubbed out: no network).
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
-import { filteredMemory, Memory, usePreStoreFilter } from "../../src/index.js";
+import { filteredMemory, loadMem0Memory, usePreStoreFilter } from "../../src/index.js";
 import { type Embedder, realMemory, sqliteLoads } from "./real-memory.js";
+
+const Memory = loadMem0Memory();
 
 const fact = fc.string({ minLength: 1, maxLength: 20 });
 const unitEmbedder = (): Embedder => ({

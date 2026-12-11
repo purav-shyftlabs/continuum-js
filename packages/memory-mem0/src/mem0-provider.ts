@@ -22,7 +22,7 @@ import { type ObserveOptions, observe, reportError } from "@shyftlabs/continuum-
 import { assertMem0Credentials } from "./credentials.js";
 import { buildFilteredMemoryClass, usePreStoreFilter } from "./filtered-memory.js";
 import { toMem0TsConfig } from "./mem0-config.js";
-import { type Mem0Memory, type Mem0MemoryClass, Memory } from "./mem0-module.js";
+import { loadMem0Memory, type Mem0Memory, type Mem0MemoryClass } from "./mem0-module.js";
 import { normalizeTimestampPayloads, replacingPayload } from "./timestamp-payload.js";
 
 const logger = getLogger("continuum.memory.providers.mem0");
@@ -124,7 +124,7 @@ export class Mem0Provider extends BaseMemoryProvider {
   /** @throws Error (Python ImportError) when mem0ai is not installed and no class is given. */
   constructor(config: MemoryConfig, options: Mem0ProviderOptions = {}) {
     super();
-    const memoryClass = options.memoryClass ?? Memory;
+    const memoryClass = options.memoryClass ?? loadMem0Memory();
     if (!memoryClass) {
       throw Object.assign(new Error("mem0ai package not installed. Run: npm install mem0ai"), {
         name: "ImportError",

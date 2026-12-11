@@ -1,6 +1,10 @@
-// Loads the optional `mem0ai` peer synchronously, as Python's `try: from mem0 import Memory` does, so
-// the package imports (and reports MEM0_AVAILABLE = false) when mem0ai is not installed.
+// The optional `mem0ai` peer, as Python's `try: from mem0 import Memory`: the package imports (and
+// reports MEM0_AVAILABLE = false) when mem0ai is not installed. TS difference: importing this module
+// only resolves mem0ai; loading it (about 250 ms, with its native better-sqlite3) waits for the first
+// Mem0Provider, so `import "shyftlabs-continuum"` stays fast when memory is off or not used yet.
 import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
 
 /** The mem0ai/oss `Memory` calls the provider makes (mem0ai 3.3.1 shapes, spike §e). */
 export interface Mem0Memory {
@@ -18,17 +22,31 @@ export interface Mem0Memory {
 /** A mem0 `Memory` class: built from a mem0ai/oss (camelCase) config. */
 export type Mem0MemoryClass = new (config: Record<string, unknown>) => Mem0Memory;
 
-function load(): Mem0MemoryClass | null {
+let loaded: Mem0MemoryClass | null | undefined;
+
+/**
+ * mem0ai/oss's `Memory`, loaded on the first call, or null when mem0ai (or a native peer it imports)
+ * cannot load.
+ */
+export function loadMem0Memory(): Mem0MemoryClass | null {
+  if (loaded === undefined) {
+    try {
+      loaded = (require("mem0ai/oss") as { Memory?: Mem0MemoryClass }).Memory ?? null;
+    } catch {
+      loaded = null;
+    }
+  }
+  return loaded;
+}
+
+function installed(): boolean {
   try {
-    const mod = createRequire(import.meta.url)("mem0ai/oss") as { Memory?: Mem0MemoryClass };
-    return mod.Memory ?? null;
+    require.resolve("mem0ai/oss");
+    return true;
   } catch {
-    return null;
+    return false;
   }
 }
 
-/** mem0ai/oss's `Memory`, or null when mem0ai (or a native peer it imports) cannot load. */
-export const Memory: Mem0MemoryClass | null = load();
-
-/** Whether mem0ai/oss loaded (Python `MEM0_AVAILABLE`). */
-export const MEM0_AVAILABLE: boolean = Memory !== null;
+/** Whether mem0ai/oss is installed (Python `MEM0_AVAILABLE`); it is loaded by the first provider. */
+export const MEM0_AVAILABLE: boolean = installed();

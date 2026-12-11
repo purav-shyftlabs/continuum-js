@@ -10,11 +10,13 @@ import {
   assertMem0SeamIntact,
   buildFilteredMemoryClass,
   filteredMemory,
+  loadMem0Memory,
   Mem0SeamError,
-  Memory,
   type PreStoreFilter,
   usePreStoreFilter,
 } from "../../src/index.js";
+
+const Memory = loadMem0Memory();
 
 const runs = { numRuns: 25 };
 const fact = fc.string({ minLength: 1, maxLength: 30 });
