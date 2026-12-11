@@ -16,6 +16,25 @@ import {
 } from "@continuum/llm";
 import OpenAI from "openai";
 
+/**
+ * The HTTP(S) agent every OpenAI SDK client in the process shares (providers are built per call).
+ * Two fixes over the SDK default on Node: idle sockets stay open until the server closes them (the
+ * default drops them after 4 s, so every chat after a pause paid a new TCP + TLS handshake), and
+ * happy eyeballs waits 1 s per address instead of 250 ms (with a 280 ms round trip every attempt was
+ * cut short, so a connect took about 3 x 250 ms). Undefined where `node:https` is unavailable.
+ */
+export const sharedHttpAgent: unknown = makeHttpAgent();
+
+function makeHttpAgent(): unknown {
+  const proc = (globalThis as { process?: { getBuiltinModule?: (id: string) => unknown } }).process;
+  const https = proc?.getBuiltinModule?.("node:https") as typeof import("node:https") | undefined;
+  if (!https) return undefined;
+  return new https.Agent({
+    keepAlive: true,
+    autoSelectFamilyAttemptTimeout: 1000,
+  } as import("node:https").AgentOptions);
+}
+
 /** A `fetch` the SDK can be handed (08-WP5 cassettes replay through it). */
 export type FetchLike = (input: string | URL | Request, init?: RequestInit) => Promise<Response>;
 

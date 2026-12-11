@@ -15,7 +15,13 @@ import {
   type StreamChunk,
 } from "@continuum/llm";
 import OpenAI from "openai";
-import { type FetchLike, mapOpenAIError, streamChunks, toSdkCall } from "./openai-common.js";
+import {
+  type FetchLike,
+  mapOpenAIError,
+  sharedHttpAgent,
+  streamChunks,
+  toSdkCall,
+} from "./openai-common.js";
 import { removePrefix } from "./openai-provider.js";
 
 /** The OpenAI-compatible Gemini endpoint. */
@@ -46,6 +52,7 @@ export class GeminiProvider extends BaseProvider {
     };
     if (options.maxRetries != null) opts.maxRetries = options.maxRetries;
     if (options.fetch) opts.fetch = options.fetch as never;
+    if (sharedHttpAgent) opts.httpAgent = sharedHttpAgent as never;
     this.client = new OpenAI(opts);
   }
 

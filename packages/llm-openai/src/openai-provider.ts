@@ -20,6 +20,7 @@ import {
   type FetchLike,
   mapOpenAIError,
   rejectedParam,
+  sharedHttpAgent,
   streamChunks,
   toSdkCall,
 } from "./openai-common.js";
@@ -104,6 +105,7 @@ export class OpenAIProvider extends BaseProvider {
     // Client-side latency probe: null unless CONTINUUM_TIMING_LOG is set.
     const fetch = buildProbeFetch(options.fetch) ?? options.fetch;
     if (fetch) opts.fetch = fetch as never;
+    if (sharedHttpAgent) opts.httpAgent = sharedHttpAgent as never;
     this.client = new OpenAI(opts);
   }
 
