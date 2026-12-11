@@ -17,6 +17,7 @@ import {
   initializeGlobalSessionClient,
 } from "@shyftlabs/continuum-session";
 import { getContainer } from "./container.js";
+import { importSibling } from "./import-sibling.js";
 
 const logger: OrchestratorLogger = getLogger("continuum.core.lifecycle");
 
@@ -35,7 +36,7 @@ export interface TemporalModuleLike {
 
 /** Test seams (the Python tests monkeypatch the lazy imports). */
 export const lifecycleInternals: { importTemporal: () => Promise<TemporalModuleLike> } = {
-  importTemporal: () => import(TEMPORAL) as Promise<TemporalModuleLike>,
+  importTemporal: () => importSibling<TemporalModuleLike>(TEMPORAL),
 };
 
 /** The temporal module, or null when it cannot be loaded (Python's ImportError branches). */

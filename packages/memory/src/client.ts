@@ -29,6 +29,7 @@ import type {
 import { MemoryAccessDeniedError } from "./client-errors.js";
 import { MemoryConfig } from "./config.js";
 import { MemoryIdentifierError, MemoryNotEnabledError, MemoryNotFoundError } from "./exceptions.js";
+import { importSibling } from "./import-sibling.js";
 import { createProvider, isMem0Available, listProviders } from "./providers/index.js";
 import { MemoryScope } from "./scopes.js";
 import { truthy } from "./truthy.js";
@@ -143,7 +144,7 @@ export class MemoryClient {
   static async create(options: MemoryClientOptions = {}): Promise<MemoryClient> {
     if (!options.provider && !isMem0Available()) {
       try {
-        await import(MEM0_PACKAGE);
+        await importSibling(MEM0_PACKAGE);
       } catch {
         // not installed: the registry fallback below logs what is available
       }

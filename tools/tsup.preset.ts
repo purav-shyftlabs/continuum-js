@@ -36,6 +36,11 @@ export function definePackageConfig(overrides: Options = {}): Options {
     treeshake: true,
     external: [...Object.keys(pkg.dependencies ?? {}), ...Object.keys(pkg.peerDependencies ?? {})],
     define: { __CONTINUUM_VERSION__: JSON.stringify(pkg.version) },
+    // __CONTINUUM_CJS__: true in the CommonJS build, so it loads sibling packages with `require` (one
+    // module instance per process; `import()` from CJS would load their ESM build as a second copy).
+    esbuildOptions(options, context) {
+      options.define = { ...options.define, __CONTINUUM_CJS__: String(context.format === "cjs") };
+    },
     ...overrides,
   };
 }

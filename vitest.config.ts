@@ -12,7 +12,7 @@ const { version } = JSON.parse(readFileSync("packages/core/package.json", "utf8"
 const loadEnv = "packages/test-utils/src/setup/load-env.ts";
 
 export default defineConfig({
-  define: { __CONTINUUM_VERSION__: JSON.stringify(version) },
+  define: { __CONTINUUM_VERSION__: JSON.stringify(version), __CONTINUUM_CJS__: "false" },
   // One module identity: every @shyftlabs/continuum-<pkg> import resolves to its src (exports point at dist),
   // so the settings singleton and logger registry are shared by all packages and test-utils.
   resolve: {

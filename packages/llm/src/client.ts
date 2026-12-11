@@ -35,6 +35,7 @@ import { LLMConfig } from "./config.js";
 import { getProgressiveContextManager } from "./context-management.js";
 import { getContextWindowManager } from "./context-window.js";
 import { type PriorityDispatcher, TwoLevelDispatcher } from "./dispatcher.js";
+import { importSibling } from "./import-sibling.js";
 import type { ProviderLike } from "./providers/base.js";
 import { getProvider } from "./providers/registry.js";
 import { looksLikeJson, schemaFromResponseFormat } from "./structured-output.js";
@@ -66,9 +67,9 @@ export const internals: {
 } = {
   getProvider: (config) => getProvider(config),
   getHeadroomCompressor: async () => {
-    const mod = (await import(/* @vite-ignore */ HEADROOM_PACKAGE)) as {
-      getHeadroomCompressor(): HeadroomCompressorLike;
-    };
+    const mod = await importSibling<{ getHeadroomCompressor(): HeadroomCompressorLike }>(
+      HEADROOM_PACKAGE,
+    );
     return mod.getHeadroomCompressor();
   },
   getProgressiveContextManager: (config) => getProgressiveContextManager(config),
