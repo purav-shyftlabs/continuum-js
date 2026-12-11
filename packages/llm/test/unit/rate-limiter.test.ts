@@ -1,6 +1,6 @@
 // TS-only: properties of LLMRateLimiter (spec 03 §3.8) on a manual clock, checked against a direct
 // transcription of Python's _LLMRateLimiter.acquire.
-import { captureLogs } from "@continuum/test-utils";
+import { captureLogs } from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { LLMRateLimiter, type RateLimiterClock } from "../../src/client-support.js";

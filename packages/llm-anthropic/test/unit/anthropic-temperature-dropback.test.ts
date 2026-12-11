@@ -6,7 +6,7 @@
 // dropped in TS (spec 03 section 4.2), so those cases run through `acomplete`/`astream`.
 
 import Anthropic from "@anthropic-ai/sdk";
-import { LLMConfig, LLMContextLengthError, type StreamChunk } from "@continuum/llm";
+import { LLMConfig, LLMContextLengthError, type StreamChunk } from "@shyftlabs/continuum-llm";
 import fc from "fast-check";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { AnthropicProvider } from "../../src/index.js";

@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { ILLMClient } from "@continuum/core";
+import type { ILLMClient } from "@shyftlabs/continuum-core";
 import type { Redis } from "ioredis";
 import { test as base, type TestAPI } from "vitest";
 import { type Container, getContainer, resetContainer } from "./pending.js";
@@ -34,10 +34,10 @@ export function llmKeyEnvFor(model: string): string {
 
 // Non-literal specifiers: test-utils takes no type dependency on the llm packages (they depend on
 // test-utils for their own tests); the vitest alias resolves them to src.
-const LLM = "@continuum/llm";
+const LLM = "@shyftlabs/continuum-llm";
 const PROVIDER_REGISTRATIONS = [
-  "@continuum/llm-openai/register",
-  "@continuum/llm-anthropic/register",
+  "@shyftlabs/continuum-llm-openai/register",
+  "@shyftlabs/continuum-llm-anthropic/register",
 ];
 
 async function makeRealLlmClient(model: string): Promise<ILLMClient> {

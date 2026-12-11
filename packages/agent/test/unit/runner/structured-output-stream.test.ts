@@ -2,8 +2,8 @@
 // runStream structured output, in parity with the non-streaming path: correct streamed JSON puts
 // structured_output on RUN_END, a wrong-shaped stream is fixed by a blocking formatting call, and
 // without an output schema nothing happens. Review values are generated.
-import { pyDeepEqual } from "@continuum/core";
-import { defineOutputSchema } from "@continuum/llm";
+import { pyDeepEqual } from "@shyftlabs/continuum-core";
+import { defineOutputSchema } from "@shyftlabs/continuum-llm";
 import fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";
 import { z } from "zod";

@@ -10,8 +10,8 @@ import {
   MemoryConfig,
   type MemoryConfigInit,
   MemoryIdentifierError,
-} from "@continuum/memory";
-import { canImport, test } from "@continuum/test-utils";
+} from "@shyftlabs/continuum-memory";
+import { canImport, test } from "@shyftlabs/continuum-test-utils";
 import { describe, expect } from "vitest";
 import { MEM0_AVAILABLE } from "../../src/index.js";
 import { liveMemoryClient, text, uid } from "./live-memory.js";

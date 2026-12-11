@@ -5,8 +5,8 @@
 // with TLS + API key). `@temporalio/client` is an optional peer, imported inside connect(), so
 // mode / describe / config work without it. Python's pydantic data converter maps to the default
 // TS JSON payload converter (spec 04 §4).
-import { getLogger, maskValue, pyStr } from "@continuum/core";
-import { TemporalConfig, TemporalConnectionError } from "@continuum/temporal/types";
+import { getLogger, maskValue, pyStr } from "@shyftlabs/continuum-core";
+import { TemporalConfig, TemporalConnectionError } from "@shyftlabs/continuum-temporal/types";
 import type { Client } from "@temporalio/client";
 import { BaseConnector, ConnectionMode, type ConnectorDescription } from "./base.js";
 

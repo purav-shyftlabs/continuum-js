@@ -1,5 +1,5 @@
 // The TaxPilot RAG API client shared by both dataset scripts (call_rag_api, _citations_to_context).
-import { isPlainObject, pySlice, pyStr, pyStrip } from "@continuum/core";
+import { isPlainObject, pySlice, pyStr, pyStrip } from "@shyftlabs/continuum-core";
 import { pyTruthy } from "../py.js";
 
 const env: Record<string, string | undefined> = globalThis.process?.env ?? {};

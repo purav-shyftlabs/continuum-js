@@ -1,7 +1,7 @@
 // Ported from tests/unit/test_log_canary.py @ continuum 2.1.0 (fa2f7de)
 //
 // The startup configuration-validation canary: messages name the field, never its value.
-import { overrideSettings } from "@continuum/test-utils";
+import { overrideSettings } from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { validateConfiguration } from "../../src/index.js";

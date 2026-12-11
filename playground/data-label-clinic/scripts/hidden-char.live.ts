@@ -15,8 +15,8 @@
 import "../../_shared/providers.ts";
 import { randomUUID } from "node:crypto";
 import { fileURLToPath } from "node:url";
-import { stripHiddenChars } from "@continuum/llm";
-import { type MemoryAddOptions, MemoryClient } from "@continuum/memory";
+import { stripHiddenChars } from "@shyftlabs/continuum-llm";
+import { type MemoryAddOptions, MemoryClient } from "@shyftlabs/continuum-memory";
 
 const VISIBLE = "I prefer morning appointments";
 const TAIL = " and email reminders.";

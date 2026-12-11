@@ -1,7 +1,7 @@
 // Ported from playground/gateway-multi-agent-shop/server.py: the pet shop behind the MCP server
 // (same products as multi-agent-shop) and its tools, including the large-payload tools Headroom
 // compresses (fetch_inventory, read/write of a big config, fetch_order_logs).
-import { pyFloatRepr, pyReprStr, pyRound } from "@continuum/core";
+import { pyFloatRepr, pyReprStr, pyRound } from "@shyftlabs/continuum-core";
 
 export interface Product {
   id: string;

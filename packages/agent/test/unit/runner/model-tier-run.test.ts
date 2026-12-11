@@ -2,10 +2,10 @@
 // routing_strategy "model_tier"): the routed answer comes back with its routing artifact, the run
 // priority follows the tier, and the completion config carries the Smart Gateway metadata only when
 // SMART_GATEWAY_URL is set. Answers and gateway URLs are generated.
-import { pyStrip, settings } from "@continuum/core";
-import { ContextWindowManager } from "@continuum/llm";
-import { clearTraceContext } from "@continuum/observability";
-import { overrideSettings } from "@continuum/test-utils";
+import { pyStrip, settings } from "@shyftlabs/continuum-core";
+import { ContextWindowManager } from "@shyftlabs/continuum-llm";
+import { clearTraceContext } from "@shyftlabs/continuum-observability";
+import { overrideSettings } from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import {

@@ -2,41 +2,50 @@
 import { existsSync, readFileSync } from "node:fs";
 import { defineConfig } from "vitest/config";
 
-// Every @continuum/* package shares one version (changesets "fixed" group), so the build-time
+// Every @shyftlabs/continuum-* package shares one version (changesets "fixed" group), so the build-time
 // define can be taken from core when tests import a package's src directly.
 const { version } = JSON.parse(readFileSync("packages/core/package.json", "utf8")) as {
   version: string;
 };
 
-// Loads the repo .env; added by @continuum/test-utils (08-WP2), skipped until it exists.
+// Loads the repo .env; added by @shyftlabs/continuum-test-utils (08-WP2), skipped until it exists.
 const loadEnv = "packages/test-utils/src/setup/load-env.ts";
 
 export default defineConfig({
   define: { __CONTINUUM_VERSION__: JSON.stringify(version) },
-  // One module identity: every @continuum/<pkg> import resolves to its src (exports point at dist),
+  // One module identity: every @shyftlabs/continuum-<pkg> import resolves to its src (exports point at dist),
   // so the settings singleton and logger registry are shared by all packages and test-utils.
   resolve: {
     alias: [
       {
-        find: /^@continuum\/([a-z0-9-]+)$/,
+        // The unscoped umbrella package (packages/continuum) and its ./temporal subpath.
+        find: /^shyftlabs-continuum$/,
+        replacement: `${import.meta.dirname}/packages/continuum/src/index.ts`,
+      },
+      {
+        find: /^shyftlabs-continuum\/temporal$/,
+        replacement: `${import.meta.dirname}/packages/continuum/src/temporal.ts`,
+      },
+      {
+        find: /^@shyftlabs\/continuum-([a-z0-9-]+)$/,
         replacement: `${import.meta.dirname}/packages/$1/src/index.ts`,
       },
       {
         // A subpath whose entry is a directory index (tools/attention).
-        find: /^@continuum\/tools\/attention$/,
+        find: /^@shyftlabs\/continuum-tools\/attention$/,
         replacement: `${import.meta.dirname}/packages/tools/src/attention/index.ts`,
       },
       {
         // The agent subpaths whose entry is a directory index (docs/agent.md imports them).
-        find: /^@continuum\/agent\/(workflow|handoff|persistence|smart-layer)$/,
+        find: /^@shyftlabs\/continuum-agent\/(workflow|handoff|persistence|smart-layer)$/,
         replacement: `${import.meta.dirname}/packages/agent/src/$1/index.ts`,
       },
       {
-        find: /^@continuum\/temporal\/types$/,
+        find: /^@shyftlabs\/continuum-temporal\/types$/,
         replacement: `${import.meta.dirname}/packages/temporal/src/types/index.ts`,
       },
       {
-        find: /^@continuum\/([a-z0-9-]+)\/([a-z0-9-]+)$/,
+        find: /^@shyftlabs\/continuum-([a-z0-9-]+)\/([a-z0-9-]+)$/,
         replacement: `${import.meta.dirname}/packages/$1/src/$2.ts`,
       },
     ],

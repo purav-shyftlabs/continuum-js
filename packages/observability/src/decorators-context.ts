@@ -1,5 +1,5 @@
 // Port of ObservationContext from continuum/observability/decorators.py (spec 06 §3.6).
-import { pyStr } from "@continuum/core";
+import { pyStr } from "@shyftlabs/continuum-core";
 import { errorTypeName } from "./decorators.js";
 import type { Span } from "./tracing.js";
 import { SpanLevel } from "./tracing-data.js";

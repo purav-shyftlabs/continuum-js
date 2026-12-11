@@ -1,4 +1,4 @@
-# @continuum/memory-mem0
+# @shyftlabs/continuum-memory-mem0
 
 The mem0 memory provider for Continuum (port of `continuum.memory.providers.mem0` and
 `filtered_memory`), backed by the `mem0ai` npm package (`mem0ai/oss`, pinned to 3.3.1) over Qdrant or
@@ -6,12 +6,12 @@ Milvus. Importing the package registers the `"mem0"` provider when `mem0ai` is i
 `await MemoryClient.create()` imports it for you.
 
 ```sh
-npm install @continuum/memory @continuum/memory-mem0 mem0ai@3.3.1 better-sqlite3
+npm install @shyftlabs/continuum-memory @shyftlabs/continuum-memory-mem0 mem0ai@3.3.1 better-sqlite3
 ```
 
 ```ts
-import "@continuum/memory-mem0"; // registers the "mem0" provider
-import { MemoryClient } from "@continuum/memory";
+import "@shyftlabs/continuum-memory-mem0"; // registers the "mem0" provider
+import { MemoryClient } from "@shyftlabs/continuum-memory";
 
 const memory = new MemoryClient();
 await memory.add("Prefers window seats", { userId: "user-123" });

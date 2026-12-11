@@ -2,7 +2,7 @@
 // Tool attention is wired into the non-streaming executor: the filtered tools the message builder
 // left in context.metadata reach the LLM, all tools otherwise; the promoted set is replaced each
 // turn; AgentConfig.toDict() carries tool_attention. runStream reads the same filtered tools.
-import { ToolAttentionConfig, ToolAttentionRouter } from "@continuum/tools/attention";
+import { ToolAttentionConfig, ToolAttentionRouter } from "@shyftlabs/continuum-tools/attention";
 import fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";
 import {

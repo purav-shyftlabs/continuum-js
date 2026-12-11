@@ -1,8 +1,8 @@
 // SessionClient._store_in_memory (continuum/session/client.py): the best-effort long-term memory
 // write for one message, with the pre_store_filter delete-after-write fallback and on_stored.
 
-import { logContent, logId, logOpts, pyRepr, pySlice, pyStr } from "@continuum/core";
-import { ChatMessage } from "@continuum/llm";
+import { logContent, logId, logOpts, pyRepr, pySlice, pyStr } from "@shyftlabs/continuum-core";
+import { ChatMessage } from "@shyftlabs/continuum-llm";
 import {
   type FactFilter,
   internals,

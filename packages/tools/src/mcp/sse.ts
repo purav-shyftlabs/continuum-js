@@ -1,5 +1,5 @@
 // Port of continuum/tools/mcp.py L1417-1551: the legacy HTTP+SSE transport.
-import { getLogger } from "@continuum/core";
+import { getLogger } from "@shyftlabs/continuum-core";
 import {
   MCPServerWithClientSession,
   type MCPServerWithClientSessionOptions,

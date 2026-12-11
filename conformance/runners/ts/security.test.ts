@@ -1,4 +1,4 @@
-// security conformance: the cases in fixtures/security against @continuum/core's security module.
+// security conformance: the cases in fixtures/security against @shyftlabs/continuum-core's security module.
 import {
   AccessPolicy,
   ALLOW_INSECURE_ENV,
@@ -9,7 +9,7 @@ import {
   isWeakSecret,
   PolicyStore,
   printf,
-} from "@continuum/core";
+} from "@shyftlabs/continuum-core";
 import { vi } from "vitest";
 import { defineArea } from "./cases.js";
 

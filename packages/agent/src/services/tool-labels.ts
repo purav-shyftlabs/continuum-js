@@ -1,7 +1,7 @@
 // Tool data-label resolution of continuum/agent/services/tool_service.py (resolve_tool_data_labels,
 // _matching_registry_keys, ToolService._warn_on_unresolvable_data_labels). Logs as tool_service.
-import { compareCodePoints, getLogger } from "@continuum/core";
-import { NAMESPACE_SEPARATOR } from "@continuum/tools";
+import { compareCodePoints, getLogger } from "@shyftlabs/continuum-core";
+import { NAMESPACE_SEPARATOR } from "@shyftlabs/continuum-tools";
 import type { BaseAgent } from "../base.js";
 
 const logger = getLogger("continuum.agent.services.tool_service");

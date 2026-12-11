@@ -1,6 +1,6 @@
-// tool-attention conformance (spec 04 section 3 item 10) against @continuum/tools' attention (04-WP5):
+// tool-attention conformance (spec 04 section 3 item 10) against @shyftlabs/continuum-tools' attention (04-WP5):
 // the Milvus summary text, the Phase 1 summary message, the user-query pick and the routing rules.
-import { compareCodePoints } from "@continuum/core";
+import { compareCodePoints } from "@shyftlabs/continuum-core";
 import {
   buildSummaryText,
   extractUserQuery,

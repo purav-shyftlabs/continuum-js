@@ -1,8 +1,8 @@
 // Ported from tests/unit/agent/trace/test_trace_planner_serialization.py @ continuum 2.1.0 (fa2f7de)
 // The plan embedded in the planner's stage-0 marker survives the Redis store's JSON round trip
 // (`json.dumps(trace.to_dict())` -> `DecisionTrace.from_dict(json.loads(...))`). Plans are generated.
-import { pyJsonDumps } from "@continuum/core";
-import { DecisionTrace, StepKind, TraceRecorder } from "@continuum/trace";
+import { pyJsonDumps } from "@shyftlabs/continuum-core";
+import { DecisionTrace, StepKind, TraceRecorder } from "@shyftlabs/continuum-trace";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { BaseAgent, createRunContext } from "../../../src/index.js";

@@ -14,8 +14,8 @@ import {
   pyStrip,
   resolveActivePolicy,
   settings,
-} from "@continuum/core";
-import { getCurrentSessionId, observe } from "@continuum/observability";
+} from "@shyftlabs/continuum-core";
+import { getCurrentSessionId, observe } from "@shyftlabs/continuum-observability";
 import { getLangfuseMetadata, setupLangfuse } from "./callbacks.js";
 import {
   type ChatOptions,
@@ -46,14 +46,14 @@ import "./tokenizer.js";
 
 const logger = getLogger("continuum.llm.client");
 
-/** The Headroom compressor as the client uses it (`@continuum/headroom`, loaded on demand). */
+/** The Headroom compressor as the client uses it (`@shyftlabs/continuum-headroom`, loaded on demand). */
 export interface HeadroomCompressorLike {
   apply(messages: Dict[], model: string): Promise<Dict[]>;
 }
 
-// The optional package is imported by a non-literal name so @continuum/llm needs no type dependency
+// The optional package is imported by a non-literal name so @shyftlabs/continuum-llm needs no type dependency
 // on it (Python imports it lazily, only when headroom_enabled).
-const HEADROOM_PACKAGE = "@continuum/headroom";
+const HEADROOM_PACKAGE = "@shyftlabs/continuum-headroom";
 
 /** Seams the tests replace (Python tests patch these module attributes). */
 export const internals: {
@@ -73,7 +73,7 @@ export const internals: {
   },
   getProgressiveContextManager: (config) => getProgressiveContextManager(config),
   // The runtime Container (registered with core's locator) narrowed to ISessionClient: llm
-  // cannot import @continuum/runtime, which depends on it.
+  // cannot import @shyftlabs/continuum-runtime, which depends on it.
   getSessionClient: () => locateContainer().sessionClient as ISessionClient,
   setupLangfuse: () => setupLangfuse(),
   getLangfuseMetadata: (options) => getLangfuseMetadata(options),

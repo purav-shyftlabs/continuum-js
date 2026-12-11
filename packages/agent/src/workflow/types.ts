@@ -1,7 +1,7 @@
 // The AgentRunner surface workflow orchestrators drive (spec 02 §1.3): Python duck-types the runner,
 // so this interface lets tests pass a fake. AgentRunner satisfies it structurally; workflow modules
 // import it (and the runner) as types only, which keeps the runner -> workflow ESM graph acyclic.
-import type { DecisionTrace } from "@continuum/trace";
+import type { DecisionTrace } from "@shyftlabs/continuum-trace";
 import type { BaseAgent } from "../base.js";
 import type { SmartLayerLlmClient } from "../smart-layer/classifier.js";
 import type { AgentResponse } from "../types/response.js";

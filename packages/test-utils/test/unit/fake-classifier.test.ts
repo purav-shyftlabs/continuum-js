@@ -1,4 +1,4 @@
-import { BinaryQuestion, ChoiceQuestion, ScoreQuestion } from "@continuum/system-one";
+import { BinaryQuestion, ChoiceQuestion, ScoreQuestion } from "@shyftlabs/continuum-system-one";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import {

@@ -1,4 +1,4 @@
-// cli conformance (spec 08 section 4.3.11) against @continuum/cli (04-WP7): the managed `.env`
+// cli conformance (spec 08 section 4.3.11) against @shyftlabs/continuum-cli (04-WP7): the managed `.env`
 // block, the managed-env writer, the docker compose argv and the MinIO secret bootstrap.
 import { chmodSync, existsSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";

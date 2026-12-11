@@ -1,7 +1,7 @@
 // TS-only: the Milvus / transformers.js wiring of the tool-attention registry (spec 04 section 3
 // item 11: the shared tool_attention_summaries collection) against fakes of both optional peers.
 
-import { getSettings } from "@continuum/core";
+import { getSettings } from "@shyftlabs/continuum-core";
 import fc from "fast-check";
 import { describe, expect, it, onTestFinished, vi } from "vitest";
 import {

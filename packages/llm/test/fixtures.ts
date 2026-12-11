@@ -1,13 +1,13 @@
 // Port of tests/integration/test_llm/conftest.py: live LLMClient fixtures (vitest `test.extend`).
 // The client is built from TEST_OPENAI_MODEL (default gpt-4o-mini) and DEFAULT_LLM_MAX_TOKENS
 // (default 100); a test that uses one is skipped when OPENAI_API_KEY is not set.
-import { settings } from "@continuum/core";
+import { settings } from "@shyftlabs/continuum-core";
 import { test as base, type TestAPI } from "vitest";
 import { LLMClient } from "../src/client.js";
 import { LLMConfig } from "../src/config.js";
 // Route models to the real providers, as Python's LLMClient does out of the box.
-import "@continuum/llm-openai/register";
-import "@continuum/llm-anthropic/register";
+import "@shyftlabs/continuum-llm-openai/register";
+import "@shyftlabs/continuum-llm-anthropic/register";
 
 export interface LlmFixtures {
   testModel: string;

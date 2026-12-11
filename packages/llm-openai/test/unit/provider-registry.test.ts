@@ -4,7 +4,7 @@
 // short-circuit), the built-in factories and the extension API. The Anthropic halves
 // (test_anthropic_client_receives_max_retries, the AnthropicProvider binding) port with 03-WP5.
 // Routing cases from Python are kept; generated model names check the invariants on top.
-import type { Settings } from "@continuum/core";
+import type { Settings } from "@shyftlabs/continuum-core";
 import {
   BaseProvider,
   getProvider,
@@ -16,8 +16,8 @@ import {
   registerProvider,
   __registryForTests as registry,
   type StreamChunk,
-} from "@continuum/llm";
-import { captureLogs, overrideSettings } from "@continuum/test-utils";
+} from "@shyftlabs/continuum-llm";
+import { captureLogs, overrideSettings } from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import OpenAI from "openai";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
@@ -221,7 +221,7 @@ describe("TestGatewayModelFidelity", () => {
 
 describe("TestBuiltinFactoryBindings", () => {
   it("test_builtin_prefixes_registered", () => {
-    // The claude/, anthropic/ and claude- prefixes come from @continuum/llm-anthropic (03-WP5).
+    // The claude/, anthropic/ and claude- prefixes come from @shyftlabs/continuum-llm-anthropic (03-WP5).
     for (const prefix of ["gemini/", "google/"]) {
       expect(registry.providers.has(prefix)).toBe(true);
       expect(registry.builtinPrefixes.has(prefix)).toBe(true);

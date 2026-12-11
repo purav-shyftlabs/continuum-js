@@ -2,9 +2,14 @@
 // The executor and tool-call canaries: a structured-output validation error (which quotes the
 // model's answer) and tool arguments/results never reach a log line; plus the canary's own control.
 // The text around the canary is generated. The other classes port with their owning packages.
-import { getLogger, logContent } from "@continuum/core";
-import { defineOutputSchema } from "@continuum/llm";
-import { assertClean, CANARY, captureLogs, overrideSettings } from "@continuum/test-utils";
+import { getLogger, logContent } from "@shyftlabs/continuum-core";
+import { defineOutputSchema } from "@shyftlabs/continuum-llm";
+import {
+  assertClean,
+  CANARY,
+  captureLogs,
+  overrideSettings,
+} from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { z } from "zod";

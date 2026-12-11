@@ -1,8 +1,8 @@
 // Ported from playground/decision-trace-timetravel/agents.py (helpers and shared close stages): the
 // prompts every decider shares, bare-name tool selection and the full and compact close pipelines.
-import { AgentConfig, AgentMemoryConfig, BaseAgent } from "@continuum/agent";
-import type { ToolDefinition } from "@continuum/llm";
-import type { ToolExecutor } from "@continuum/tools";
+import { AgentConfig, AgentMemoryConfig, BaseAgent } from "@shyftlabs/continuum-agent";
+import type { ToolDefinition } from "@shyftlabs/continuum-llm";
+import type { ToolExecutor } from "@shyftlabs/continuum-tools";
 
 export type Tools = ToolDefinition[];
 

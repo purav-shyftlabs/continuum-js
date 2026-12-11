@@ -20,7 +20,7 @@ import {
   MemoryReviewRequiredError,
   RunContext,
   RunnerConfig,
-} from "@continuum/agent";
+} from "@shyftlabs/continuum-agent";
 import {
   getLogger,
   Handler,
@@ -29,9 +29,9 @@ import {
   pyRepr,
   pyStr,
   pyStrip,
-} from "@continuum/core";
-import { MemoryAccessDeniedError } from "@continuum/memory";
-import { type Container, getContainer, getLifecycleManager } from "@continuum/runtime";
+} from "@shyftlabs/continuum-core";
+import { MemoryAccessDeniedError } from "@shyftlabs/continuum-memory";
+import { type Container, getContainer, getLifecycleManager } from "@shyftlabs/continuum-runtime";
 import {
   type MCPServer,
   MCPServerSse,
@@ -39,7 +39,7 @@ import {
   MCPServerStreamableHttp,
   ToolExecutor,
   ToolTrustConfig,
-} from "@continuum/tools";
+} from "@shyftlabs/continuum-tools";
 import { type ChatStreamEvent, chatStream } from "./agent-stream.ts";
 import {
   approvalTimeout,

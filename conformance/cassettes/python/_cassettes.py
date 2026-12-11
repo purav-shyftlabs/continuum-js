@@ -1,7 +1,7 @@
 """Shared LLM cassettes for the test suite (``continuum-cassette/1``).
 
 Proposed upstream as ``tests/_cassettes.py`` (``tests-_cassettes.patch`` next to this file adds it).
-The TypeScript port's ``@continuum/test-utils`` ``cassette()`` reads and writes the same files.
+The TypeScript port's ``@shyftlabs/continuum-test-utils`` ``cassette()`` reads and writes the same files.
 
 Modes come from ``CONTINUUM_CASSETTES=replay|record|off`` (default ``off``: live, nothing saved):
 

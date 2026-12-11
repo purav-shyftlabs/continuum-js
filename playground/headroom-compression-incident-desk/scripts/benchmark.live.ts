@@ -11,7 +11,11 @@
 // Prints a per-scenario table + aggregate and writes benchmark_results.md. Live: needs the sidecar.
 import { writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { HeadroomClient, type HeadroomMessage, newRunCompressor } from "@continuum/headroom";
+import {
+  HeadroomClient,
+  type HeadroomMessage,
+  newRunCompressor,
+} from "@shyftlabs/continuum-headroom";
 import { SIDECAR_BASE, sidecarHealth } from "../src/config.ts";
 import {
   s1Db,

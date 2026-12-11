@@ -50,7 +50,7 @@ With that, a conversation started by a Python service continues in a TS service:
 same history window, same ownership checks.
 
 ```ts
-import { computeSessionId } from "@continuum/session";
+import { computeSessionId } from "@shyftlabs/continuum-session";
 
 // Python: compute_session_id(None, "user-42", "conv-7", secret=...)
 const sessionId = computeSessionId(null, "user-42", "conv-7", {
@@ -87,7 +87,7 @@ workflow task replayed on the other language's worker fails its determinism chec
 language its own queue and route by `taskQueue`:
 
 ```ts
-import { getTemporalClient, WorkflowInput } from "@continuum/continuum/temporal";
+import { getTemporalClient, WorkflowInput } from "shyftlabs-continuum/temporal";
 
 const client = getTemporalClient();
 await client.connect();

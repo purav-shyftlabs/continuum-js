@@ -1,6 +1,6 @@
 // Port of MetricsCollector and the global accessors in continuum/observability/metrics.py
 // (spec 06 §3.7). Stats dicts keep the Python snake_case keys; option keys keep the keyword names.
-import { getLogger, pyIsoNow, pyRound, pyStr } from "@continuum/core";
+import { getLogger, pyIsoNow, pyRound, pyStr } from "@shyftlabs/continuum-core";
 import * as providerManager from "../provider-manager.js";
 import { ErrorMetric, LatencyMetric, perfCounter, TokenUsageMetric } from "./types.js";
 

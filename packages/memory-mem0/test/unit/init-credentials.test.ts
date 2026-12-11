@@ -4,8 +4,8 @@
 // combination come from the real Python (conformance/fixtures/memory/provider/init-credentials.json,
 // generate_memory.py); fast-check draws the combinations and adds settings that must not matter.
 import { readFileSync } from "node:fs";
-import { MemoryClient, MemoryConfig, registerProvider } from "@continuum/memory";
-import { captureLogs, overrideSettings } from "@continuum/test-utils";
+import { MemoryClient, MemoryConfig, registerProvider } from "@shyftlabs/continuum-memory";
+import { captureLogs, overrideSettings } from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Mem0Provider, OPENAI_MISSING_CREDENTIALS } from "../../src/index.js";

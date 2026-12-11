@@ -1,7 +1,7 @@
 // Ported from tests/unit/test_mcp_client_integration.py @ continuum 2.1.0 (fa2f7de)
 // TestMcpServersDeadField: the runner rejects an agent with mcp_servers but no tool_executor. The
 // other classes are ported in packages/tools/test/unit/tool-executor-client-integration.test.ts.
-import { functionTool, MCPServerFunction, ToolExecutor } from "@continuum/tools";
+import { functionTool, MCPServerFunction, ToolExecutor } from "@shyftlabs/continuum-tools";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { AgentConfigurationError, BaseAgent } from "../../../src/index.js";

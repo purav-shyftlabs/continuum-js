@@ -1,19 +1,20 @@
 // Ported from tests/unit/test_docs_agent_imports.py @ continuum 2.1.0 (fa2f7de)
 //
 // Every import docs/agent.md shows must work. The Python test regex-parses `from continuum… import …`;
-// this one parses `import {…} from "@continuum/…"` and checks each value name exists in the module
+// this one parses `import {…} from "@shyftlabs/continuum-…"` and checks each value name exists in the module
 // namespace (type-only names are checked by the compiler in snippets.test.ts). Skipped until the
 // page exists.
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import * as agent from "@continuum/agent";
+import * as agent from "@shyftlabs/continuum-agent";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { ROOT } from "./snippet-check.ts";
 
 const DOC = join(ROOT, "docs", "agent.md");
 
-const IMPORT = /^\s*import\s+(type\s+)?\{([^}]*)\}\s*from\s*["'](@continuum\/[^"']+)["']/gm;
+const IMPORT =
+  /^\s*import\s+(type\s+)?\{([^}]*)\}\s*from\s*["'](@shyftlabs\/continuum-[^"']+)["']/gm;
 
 /** `[module, name]` for every value name a ts import in the page brings in. */
 function documentedImports(text: string): [string, string][] {
@@ -35,10 +36,14 @@ function documentedImports(text: string): [string, string][] {
 }
 
 describe("documentedImports", () => {
-  it("returns the value names of every @continuum import, not type-only ones", () => {
+  it("returns the value names of every Continuum package import, not type-only ones", () => {
     const ident = fc.stringMatching(/^[A-Za-z][A-Za-z0-9]{0,10}$/);
     const imp = fc.record({
-      mod: fc.constantFrom("@continuum/agent", "@continuum/session", "@continuum/agent/workflow"),
+      mod: fc.constantFrom(
+        "@shyftlabs/continuum-agent",
+        "@shyftlabs/continuum-session",
+        "@shyftlabs/continuum-agent/workflow",
+      ),
       names: fc.array(fc.record({ n: ident, type: fc.boolean(), alias: fc.boolean() }), {
         minLength: 1,
         maxLength: 4,

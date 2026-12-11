@@ -10,7 +10,7 @@ import {
   type PolicyStore,
   redactDict,
   resolveActivePolicy,
-} from "@continuum/core";
+} from "@shyftlabs/continuum-core";
 
 /** Options for {@link redactForTelemetry} (Python keyword-only arguments). */
 export interface RedactForTelemetryOptions {

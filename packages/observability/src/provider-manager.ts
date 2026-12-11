@@ -2,7 +2,7 @@
 // (spec 06 §2). Options keep the Python keyword names (snake_case) so call sites port mechanically.
 // trace/span/generation/event/score stay sync like the providers; flush, shutdown and the prompt and
 // dataset methods are async because the provider methods are (spec 06 §4.2).
-import { getLogger, logOpts } from "@continuum/core";
+import { getLogger, logOpts } from "@shyftlabs/continuum-core";
 import {
   type CreateDatasetItemOptions,
   type CreateDatasetOptions,

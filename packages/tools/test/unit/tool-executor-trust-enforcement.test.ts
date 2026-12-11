@@ -184,6 +184,6 @@ describe("TestTheReadStepIsActionable", () => {
     serve(b, [tool("a", "A.")]);
     const e = await rejection(build([a, b]));
     expect(e).toBeInstanceOf(MCPServerUnreviewedError);
-    expect(String(e)).toContain('import { reviewServer } from "@continuum/tools"');
+    expect(String(e)).toContain('import { reviewServer } from "@shyftlabs/continuum-tools"');
   });
 });

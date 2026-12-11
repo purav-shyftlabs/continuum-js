@@ -16,7 +16,7 @@
 // `submit_approval` signal; the request id is printed.
 //
 // The mode must be set BEFORE the agent is built, so this module sets CLINIC_APPROVAL first.
-import "@continuum/llm-openai/register";
+import "@shyftlabs/continuum-llm-openai/register";
 import "../../_shared/providers.ts";
 import { randomUUID } from "node:crypto";
 import { fileURLToPath } from "node:url";
@@ -28,7 +28,7 @@ import {
   getWorkerManager,
   WorkflowInput,
   type WorkflowResult,
-} from "@continuum/temporal";
+} from "@shyftlabs/continuum-temporal";
 import { ClinicAgent } from "./agent.ts";
 import { APPROVAL_TOOL, ClinicConfig } from "./config.ts";
 

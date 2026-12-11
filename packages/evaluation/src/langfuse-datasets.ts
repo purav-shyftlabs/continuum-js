@@ -1,7 +1,7 @@
 // Port of continuum/evaluation/langfuse_datasets.py: Langfuse dataset and score management through
 // the observability LangfuseClient wrapper. Python's v2 SDK is sync; every method here is async
 // (spec 07 §4 decision 18), the behaviour is otherwise identical.
-import { getLogger, isPlainObject, locateContainer, pyStr } from "@continuum/core";
+import { getLogger, isPlainObject, locateContainer, pyStr } from "@shyftlabs/continuum-core";
 import { pyGet } from "./py.js";
 import { EvalCase, type EvalResult } from "./types.js";
 

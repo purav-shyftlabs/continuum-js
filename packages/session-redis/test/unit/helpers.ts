@@ -1,7 +1,7 @@
 // Test helpers: isolated ioredis-mock stores, providers bound to them, and an Upstash REST
 // endpoint emulated over ioredis-mock (the real @upstash/redis client talks to it through fetch).
 import { randomUUID } from "node:crypto";
-import { SessionConfig, type SessionConfigInit } from "@continuum/session";
+import { SessionConfig, type SessionConfigInit } from "@shyftlabs/continuum-session";
 import { Redis as UpstashRedis } from "@upstash/redis";
 import type { Redis } from "ioredis";
 import RedisMock from "ioredis-mock";

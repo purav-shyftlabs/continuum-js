@@ -1,4 +1,4 @@
-// @continuum/observability (port of continuum.observability): the 55 `__all__` names in camelCase
+// @shyftlabs/continuum-observability (port of continuum.observability): the 55 `__all__` names in camelCase
 // plus the subpath extras of spec 06 §1.2. Snake_case aliases are in compat.ts.
 // Types that public signatures reference are exported too, so typedoc's notExported check passes.
 export {

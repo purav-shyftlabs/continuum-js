@@ -12,17 +12,17 @@ import {
   pySlice,
   pyStrip,
   settings,
-} from "@continuum/core";
-import { LLMConfig } from "@continuum/llm";
-import { SpanScope } from "@continuum/observability";
+} from "@shyftlabs/continuum-core";
+import { LLMConfig } from "@shyftlabs/continuum-llm";
+import { SpanScope } from "@shyftlabs/continuum-observability";
 import {
   ChoiceQuestion,
   classify,
   requireBackend,
   SystemOneError,
   systemOneDisabled,
-} from "@continuum/system-one";
-import { StepKind, type TraceRecorder } from "@continuum/trace";
+} from "@shyftlabs/continuum-system-one";
+import { StepKind, type TraceRecorder } from "@shyftlabs/continuum-trace";
 import { BaseAgent } from "../base.js";
 import type { BaseAgentInit } from "../base-types.js";
 import { RouterConfig, type RoutingStrategy } from "../config-workflow.js";

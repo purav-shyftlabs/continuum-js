@@ -1,5 +1,12 @@
 // Port of continuum/tools/types.py: artifacts, context variables/state, trust config/events, filters.
-import { getSettings, maskValue, PyDateTime, pyLen, pySlice, pyStr } from "@continuum/core";
+import {
+  getSettings,
+  maskValue,
+  PyDateTime,
+  pyLen,
+  pySlice,
+  pyStr,
+} from "@shyftlabs/continuum-core";
 
 /**
  * The MCP tool shape this package reads (`mcp.types.Tool`). Structural, because

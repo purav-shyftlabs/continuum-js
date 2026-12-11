@@ -1,5 +1,5 @@
-// Public barrel of @continuum/session (continuum/session/__init__.py). The Redis providers are in
-// @continuum/session-redis (importing it registers "redis").
+// Public barrel of @shyftlabs/continuum-session (continuum/session/__init__.py). The Redis providers are in
+// @shyftlabs/continuum-session-redis (importing it registers "redis").
 export { BaseSessionProvider, sessionMessagesKey, sessionMetadataKey } from "./base.js";
 export { SessionClient, type SessionClientOptions } from "./client.js";
 export {

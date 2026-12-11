@@ -3,7 +3,7 @@
 // Workflow decision traces with a real LLM and Redis: a SequentialAgent owns one trace spanning its
 // sub-agents and resumes from a stage on fork; a RouterAgent records its routing decision and a
 // fork with override {route} re-routes.
-import { getTraceStore } from "@continuum/trace";
+import { getTraceStore } from "@shyftlabs/continuum-trace";
 import { describe, expect, it } from "vitest";
 import {
   AgentRunner,

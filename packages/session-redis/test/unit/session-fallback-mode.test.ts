@@ -2,13 +2,13 @@
 //
 // SESSION_FALLBACK_MODE: "degrade" (default) keeps the in-memory fallback, "fail" raises instead.
 // persistenceDegraded is set only when the client actually fell back from Redis.
-import { InsecureConfigurationError, SETTINGS_FIELDS, settings } from "@continuum/core";
+import { InsecureConfigurationError, SETTINGS_FIELDS, settings } from "@shyftlabs/continuum-core";
 import {
   MemorySessionProvider,
   SessionClient,
   SessionConfig,
   SessionConnectionError,
-} from "@continuum/session";
+} from "@shyftlabs/continuum-session";
 import { describe, expect, it, vi } from "vitest";
 import { RedisSessionProvider } from "../../src/index.js";
 import { redisConfig, stubPing } from "./session-client-helpers.js";

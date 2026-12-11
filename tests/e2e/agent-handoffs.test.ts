@@ -3,9 +3,9 @@
 // Agent-to-agent handoffs through real LLM calls: routing to a specialist, history transfer, and
 // agents_used tracking. Live LLM from settings, as in Python; every test skips without an LLM key
 // (`skip_if_no_api_key`) or on a credential error (`@skip_on_api_error`).
-import "@continuum/runtime"; // the global container
-import "@continuum/llm-openai/register";
-import "@continuum/llm-anthropic/register";
+import "@shyftlabs/continuum-runtime"; // the global container
+import "@shyftlabs/continuum-llm-openai/register";
+import "@shyftlabs/continuum-llm-anthropic/register";
 import {
   AgentConfig,
   AgentMemoryConfig,
@@ -13,8 +13,8 @@ import {
   BaseAgent,
   createRunContext,
   Handoff,
-} from "@continuum/agent";
-import { hasLlmKey, skipOnApiError } from "@continuum/test-utils";
+} from "@shyftlabs/continuum-agent";
+import { hasLlmKey, skipOnApiError } from "@shyftlabs/continuum-test-utils";
 import { describe, expect, it, type TestContext } from "vitest";
 
 const live = (skip: TestContext["skip"], fn: () => Promise<void>) => {

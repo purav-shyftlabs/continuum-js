@@ -1,8 +1,8 @@
 // Ported from tests/unit/memory/test_intelligence_importance_tokens.py @ continuum 2.1.0 (fa2f7de)
 // The three intelligence LLM calls are not starved of tokens: each cap defaults to null, which means
 // the normal LLM default (settings.defaultLlmMaxTokens), and can still be set.
-import { settings } from "@continuum/core";
-import type { LLMConfig } from "@continuum/llm";
+import { settings } from "@shyftlabs/continuum-core";
+import type { LLMConfig } from "@shyftlabs/continuum-llm";
 import fc from "fast-check";
 import { describe, expect, it, onTestFinished, vi } from "vitest";
 import { IntelligenceConfig, type IntelligenceConfigFields } from "../../../src/index.js";

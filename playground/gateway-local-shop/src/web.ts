@@ -3,10 +3,10 @@
 // The gateway URL is read from SMART_GATEWAY_URL in the root .env (omit for a direct provider).
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { LogLevel, pyJsonDumps, setupLogging } from "@continuum/core";
-import { PROVENANCE_LABELS_KEY, REVIEWED_KEY } from "@continuum/memory";
-import { bindPrincipal } from "@continuum/session";
 import { zValidator } from "@hono/zod-validator";
+import { LogLevel, pyJsonDumps, setupLogging } from "@shyftlabs/continuum-core";
+import { PROVENANCE_LABELS_KEY, REVIEWED_KEY } from "@shyftlabs/continuum-memory";
+import { bindPrincipal } from "@shyftlabs/continuum-session";
 import { Hono, type ValidationTargets } from "hono";
 import { z } from "zod";
 import { fastapiDetail } from "../../_shared/fastapi-422.ts";

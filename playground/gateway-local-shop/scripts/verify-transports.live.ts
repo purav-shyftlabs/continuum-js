@@ -4,7 +4,7 @@
 // server is spawned as `node src/server-stdio.ts`; the Function server is in-process.
 // Run: node scripts/verify-transports.live.ts
 import { fileURLToPath } from "node:url";
-import { pyRound } from "@continuum/core";
+import { pyRound } from "@shyftlabs/continuum-core";
 import {
   buildNamespacedToolName,
   functionTool,
@@ -14,7 +14,7 @@ import {
   MCPServerStdio,
   MCPServerStreamableHttp,
   ToolExecutor,
-} from "@continuum/tools";
+} from "@shyftlabs/continuum-tools";
 import { PRODUCTS, toolListing } from "../src/shop.ts";
 
 const EXPECTED_TOOLS = ["search_products", "get_product", "add_to_cart", "view_cart", "checkout"];

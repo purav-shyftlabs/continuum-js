@@ -3,7 +3,7 @@
 // call, the formatting retry, soft and strict failure, the separate formatting call of a tool agent
 // (with the full retry budget), and an agent without output_schema staying inert. Reviews are
 // generated.
-import { defineOutputSchema } from "@continuum/llm";
+import { defineOutputSchema } from "@shyftlabs/continuum-llm";
 import fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";
 import { z } from "zod";

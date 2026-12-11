@@ -8,7 +8,7 @@ import {
   defineOutputSchema,
   LLMConfig,
   toOpenaiResponseFormat,
-} from "@continuum/llm";
+} from "@shyftlabs/continuum-llm";
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
 import { GeminiProvider, OpenAIProvider } from "../../src/index.js";

@@ -1,8 +1,8 @@
 // Ported from tests/unit/llm/test_headroom_local_client.py @ continuum 2.1.0 (fa2f7de)
 // Only the cases that hold without the Python library are ported (spec 03 section 5.2); the rest
 // are dropped in conformance/parity/parity-exceptions.yaml.
-import { SETTINGS_FIELDS } from "@continuum/core";
-import { overrideSettings } from "@continuum/test-utils";
+import { SETTINGS_FIELDS } from "@shyftlabs/continuum-core";
+import { overrideSettings } from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {

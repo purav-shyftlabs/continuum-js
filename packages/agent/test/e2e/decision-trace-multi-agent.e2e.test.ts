@@ -3,7 +3,7 @@
 // Multi-agent decision trace with a real LLM and Redis: a handoff run records one trace spanning
 // every agent, and forking a handed-off (non-root) agent's step resumes that agent only.
 // Terminal handoffs (return_to_parent=False) only, matching current fork support.
-import { getTraceStore } from "@continuum/trace";
+import { getTraceStore } from "@shyftlabs/continuum-trace";
 import { describe, expect, it } from "vitest";
 import { AgentRunner, BaseAgent, createRunContext, Handoff } from "../../src/index.js";
 import { live, noMemory, noSession, traceCheckpointEnabled } from "./live.js";

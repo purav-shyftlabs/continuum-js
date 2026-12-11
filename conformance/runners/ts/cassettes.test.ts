@@ -5,8 +5,8 @@
 // Python's LLMResponse / StreamChunk sequence.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
-import { LLMConfig, type LLMConfigInit, type ProviderLike } from "@continuum/llm";
-import { GatewayProvider, GeminiProvider, OpenAIProvider } from "@continuum/llm-openai";
+import { LLMConfig, type LLMConfigInit, type ProviderLike } from "@shyftlabs/continuum-llm";
+import { GatewayProvider, GeminiProvider, OpenAIProvider } from "@shyftlabs/continuum-llm-openai";
 import { describe, expect, it } from "vitest";
 import {
   CASSETTE_DIR,
@@ -45,7 +45,7 @@ async function makeProvider(call: Call, fetch: FetchLike): Promise<ProviderLike>
         fetch,
       });
     case "anthropic": {
-      // 03-WP5 owns @continuum/llm-anthropic; imported by path until it is a conformance dependency.
+      // 03-WP5 owns @shyftlabs/continuum-llm-anthropic; imported by path until it is a conformance dependency.
       const mod = await import(/* @vite-ignore */ pathToFileURL(ANTHROPIC_SRC.pathname).href);
       return new mod.AnthropicProvider({ apiKey: KEY, maxRetries: 0, fetch }) as ProviderLike;
     }

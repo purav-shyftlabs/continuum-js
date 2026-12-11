@@ -3,8 +3,8 @@
 // `continuum.__all__` at 2.1.0); when reference/ is checked out, the fixture is checked against it.
 import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { MemoryScope as AgentMemoryScopeSource } from "@continuum/agent";
-import { MemoryScope as MemoryScopeSource } from "@continuum/memory";
+import { MemoryScope as AgentMemoryScopeSource } from "@shyftlabs/continuum-agent";
+import { MemoryScope as MemoryScopeSource } from "@shyftlabs/continuum-memory";
 import { afterEach, beforeAll, describe, expect, expectTypeOf, it, vi } from "vitest";
 import type {
   MCPServerSseParams,
@@ -43,7 +43,7 @@ const TYPE_ONLY: ReadonlySet<string> = new Set([
 ]);
 
 // Python's optional Temporal block: these need the @temporalio/* peers, so they live only in
-// `@continuum/continuum/temporal` (spec 07 §4 decision 23).
+// `shyftlabs-continuum/temporal` (spec 07 §4 decision 23).
 const TEMPORAL_RUNTIME: ReadonlySet<string> = new Set([
   "TemporalClient",
   "WorkerManager",
@@ -54,7 +54,7 @@ const TEMPORAL_RUNTIME: ReadonlySet<string> = new Set([
   "getWorkerManager",
 ]);
 
-// The rest of the Python Temporal block: pure (zod only), from `@continuum/temporal/types`.
+// The rest of the Python Temporal block: pure (zod only), from `@shyftlabs/continuum-temporal/types`.
 const TEMPORAL_PURE = [
   "TemporalConfig",
   "AgentRegistry",

@@ -4,9 +4,9 @@
 // critic and the loop check see the original request; an empty routing reply is no route and a
 // route is selected only by its whole name; the loop reads COMPLETE from the reply's opening word.
 // Caps, requests and drafts are generated alongside the Python examples.
-import { settings } from "@continuum/core";
-import { SystemOneError } from "@continuum/system-one";
-import { overrideSettings } from "@continuum/test-utils";
+import { settings } from "@shyftlabs/continuum-core";
+import { SystemOneError } from "@shyftlabs/continuum-system-one";
+import { overrideSettings } from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";
 import {

@@ -2,7 +2,7 @@
 //
 // The mem0 cases of TestCredentialsNeverReachTheLog: mem0's config embeds live provider API keys, so
 // the provider masks it before logging. Keys and configs are generated.
-import { overrideSettings } from "@continuum/test-utils";
+import { overrideSettings } from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { _loggableConfig } from "../../src/index.js";

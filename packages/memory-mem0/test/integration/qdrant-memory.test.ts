@@ -1,7 +1,7 @@
 // Ported from tests/integration/test_qdrant_memory.py @ continuum 2.1.0 (fa2f7de)
 // Real Qdrant on QDRANT_HOST:QDRANT_PORT (default localhost:6333); skipped when it is not reachable
 // or @qdrant/js-client-rest is not installed. Vectors are generated.
-import { test } from "@continuum/test-utils";
+import { test } from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { describe, expect } from "vitest";
 

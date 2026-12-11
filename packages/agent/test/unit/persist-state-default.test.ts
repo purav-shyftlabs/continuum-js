@@ -3,7 +3,7 @@
 // explicit value wins; ContextService writes run state only when it is on, and with the default
 // config never builds the global state manager (no Redis connection, no warning). The Settings
 // cases are in packages/core. Run ids, user ids and turn limits are generated.
-import { captureLogs, overrideSettings } from "@continuum/test-utils";
+import { captureLogs, overrideSettings } from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";
 import { ContextService, RunContext, RunnerConfig } from "../../src/index.js";

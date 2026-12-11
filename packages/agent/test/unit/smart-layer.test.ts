@@ -1,9 +1,9 @@
 // Ported from tests/unit/agent/test_smart_layer.py @ continuum 2.1.0 (fa2f7de)
 // Smart-layer (model_tier) helpers: parsing, heuristics, model resolution and the classifier modes.
 // Inputs are generated (fast-check); expectations follow the Python rules in spec 02 §3.4.
-import { pyStrip } from "@continuum/core";
-import { LLMResponse } from "@continuum/llm";
-import { overrideSettings } from "@continuum/test-utils";
+import { pyStrip } from "@shyftlabs/continuum-core";
+import { LLMResponse } from "@shyftlabs/continuum-llm";
+import { overrideSettings } from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { RouterConfig } from "../../src/config-workflow.js";

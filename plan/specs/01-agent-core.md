@@ -1,7 +1,7 @@
 # 01 — Agent Core (`continuum.agent` core: base, config, types, runner, execution, services, interfaces, utils)
 
 Source: `shyftlabs/continuum` v2.1.0, `src/continuum/agent/` (core subset). 31 Python files, 11,559 lines, every file read in full.
-Target: `packages/agent/src/` (npm package `@continuum/agent`; if the master plan names the package differently, keep the relative paths below and change only the package root).
+Target: `packages/agent/src/` (npm package `@shyftlabs/continuum-agent`; if the master plan names the package differently, keep the relative paths below and change only the package root).
 
 TS conventions used in this file (apply unless the master plan overrides them):
 - TS members are camelCase; **every wire/storage key stays snake_case** and is produced only by explicit `toDict()` / `fromDict()` methods (never by `JSON.stringify(instance)`).
@@ -430,7 +430,7 @@ Each gets a parity test asserting current behaviour plus a `// PARITY(py-2.1.0):
 
 Fixtures/fakes used across these tests: `pytest-asyncio` (`asyncio_mode = "auto"`, session-scoped event loop), `unittest.mock.MagicMock/AsyncMock` (63+ files; fake LLM clients returning `LLMResponse`, fake tool executors, fake session clients), `unittest.mock.patch("continuum.agent.runner.get_container")`, `monkeypatch.setattr(settings, ...)` (env overrides, persist flag), `caplog` (warning text assertions), `inspect.signature` (contract test). No `respx`; `fakeredis` only in a non-core test. Live services: real Redis on 6380 (`integration/test_session_preflight_redis.py`, skip if unavailable), real LLM API keys (all `tests/e2e/*`, skipped without keys via `e2e/conftest.py::skip_if_no_api_key` / `skip_on_api_error`).
 
-Vitest equivalents: `vi.fn()` / hand-written fakes for LLM/tool/session clients (prefer small typed fakes in `packages/agent/test/fakes/` over deep auto-mocks: `FakeLLMClient` scripted responses + stream chunks, `FakeToolExecutor`, `FakeSessionClient`, `FakeMemoryClient`, `FakePolicyStore`, `FakeRecorder`); `get_container` patch → pass `container`/clients to `new AgentRunner({...})` or `vi.mock('@continuum/core/container')`; `monkeypatch settings` → settings test helper `withSettings({...}, fn)` from the config group; `caplog` → logger test sink from the logging group (`captureLogs()`); `inspect` contract → `expectTypeOf`; real Redis → `@testcontainers/redis` (or `REDIS_URL` + skip); e2e → `describe.skipIf(!process.env.OPENAI_API_KEY)`. Fake timers (`vi.useFakeTimers`) for approval timeout and circuit-breaker cooldown (inject clock).
+Vitest equivalents: `vi.fn()` / hand-written fakes for LLM/tool/session clients (prefer small typed fakes in `packages/agent/test/fakes/` over deep auto-mocks: `FakeLLMClient` scripted responses + stream chunks, `FakeToolExecutor`, `FakeSessionClient`, `FakeMemoryClient`, `FakePolicyStore`, `FakeRecorder`); `get_container` patch → pass `container`/clients to `new AgentRunner({...})` or `vi.mock('@shyftlabs/continuum-core/container')`; `monkeypatch settings` → settings test helper `withSettings({...}, fn)` from the config group; `caplog` → logger test sink from the logging group (`captureLogs()`); `inspect` contract → `expectTypeOf`; real Redis → `@testcontainers/redis` (or `REDIS_URL` + skip); e2e → `describe.skipIf(!process.env.OPENAI_API_KEY)`. Fake timers (`vi.useFakeTimers`) for approval timeout and circuit-breaker cooldown (inject clock).
 
 ### 5.1 Primary tests (this group is the subject) — 61 unit files, 922 tests
 

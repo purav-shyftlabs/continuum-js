@@ -3,8 +3,8 @@
 // SessionClient.addMessage memory-write routing (sync vs background, Temporal forcing, registry
 // fallback) and the pre_store_filter delete-after-write path, which fails CLOSED. Facts, ids and
 // filter decisions are generated. All collaborators are fakes: no Redis, no mem0.
-import { BackgroundTaskRegistry, SETTINGS_FIELDS, settings } from "@continuum/core";
-import { MemoryAccessDeniedError } from "@continuum/memory";
+import { BackgroundTaskRegistry, SETTINGS_FIELDS, settings } from "@shyftlabs/continuum-core";
+import { MemoryAccessDeniedError } from "@shyftlabs/continuum-memory";
 import fc from "fast-check";
 import { describe, expect, it, type Mock, vi } from "vitest";
 import { logger } from "../../src/client-support.js";

@@ -2,13 +2,13 @@
 // configuration. Workflow and router configs are in config-workflow.ts. Plain classes, as Python's
 // dataclasses: no type validation beyond what Python checks. Wire keys stay snake_case (toDict).
 
-import { compareCodePoints, pyFloatRepr, pyRepr, settings } from "@continuum/core";
-import type { ContextManagementConfig } from "@continuum/llm";
-import type { ToolApprovalHandler } from "@continuum/tools";
+import { compareCodePoints, pyFloatRepr, pyRepr, settings } from "@shyftlabs/continuum-core";
+import type { ContextManagementConfig } from "@shyftlabs/continuum-llm";
+import type { ToolApprovalHandler } from "@shyftlabs/continuum-tools";
 import { HistorySummarizationMode, MemoryScope } from "./types/enums.js";
 import { orDefault, pyEnum, pyError, pyGet } from "./utils/py-compat.js";
 
-export type { ToolApprovalHandler } from "@continuum/tools";
+export type { ToolApprovalHandler } from "@shyftlabs/continuum-tools";
 
 /** Given the facts mem0 extracted (offered one at a time), returns the ones allowed to be stored. */
 export type MemoryPreStoreFilter = (facts: string[]) => string[];
@@ -23,7 +23,7 @@ export type OutputScanner = (prompt: string, output: string) => [string, boolean
 
 /**
  * The tool-attention settings `AgentConfig` carries (`ToolAttentionConfig` of
- * `@continuum/tools`' tool attention; typed structurally so the agent does not load it).
+ * `@shyftlabs/continuum-tools`' tool attention; typed structurally so the agent does not load it).
  */
 export interface ToolAttentionConfigLike {
   k: number;

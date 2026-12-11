@@ -3,7 +3,7 @@
 // The provider-accumulator half (the types half is in packages/llm). OpenAI and Gemini share one
 // accumulator (Python duplicates it per provider); both tests drive it through the provider's
 // stream, so the extras must survive delta merging. Signatures, names and split points are generated.
-import { LLMConfig, type StreamChunk } from "@continuum/llm";
+import { LLMConfig, type StreamChunk } from "@shyftlabs/continuum-llm";
 import fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";
 import {

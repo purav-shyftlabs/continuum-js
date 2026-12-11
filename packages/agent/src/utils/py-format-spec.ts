@@ -2,7 +2,7 @@
 // [[fill]align][sign][0][width][.precision][type], types s d e E f F g G % (and none).
 // Python raises on a spec it cannot apply; so does this. Specs Python accepts but this subset does
 // not ('#', 'z', ',', '_', x o b c n) throw too, so the caller keeps the unrendered instructions.
-import { pyFixed, pyFloatRepr, pyStr } from "@continuum/core";
+import { pyFixed, pyFloatRepr, pyStr } from "@shyftlabs/continuum-core";
 import { pyError } from "./py-compat.js";
 
 interface Spec {

@@ -1,9 +1,17 @@
 // Value types of continuum/llm/context_management.py: CompressionStrategy, ContextManagementConfig,
 // CompressionResult (snake_case `toDict()`), SummaryCache and the tool-I/O cut guard.
 
-import { getLogger, logId, pyFixed, pyRepr, pySlice, pyStr, settings } from "@continuum/core";
 import { sha256 } from "@noble/hashes/sha256";
 import { bytesToHex, utf8ToBytes } from "@noble/hashes/utils";
+import {
+  getLogger,
+  logId,
+  pyFixed,
+  pyRepr,
+  pySlice,
+  pyStr,
+  settings,
+} from "@shyftlabs/continuum-core";
 
 const logger = getLogger("continuum.llm.context_management");
 

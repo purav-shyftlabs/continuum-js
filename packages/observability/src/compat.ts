@@ -1,4 +1,4 @@
-// `@continuum/observability/compat`: snake_case aliases of the camelCase API (spec 06 §1.2), so
+// `@shyftlabs/continuum-observability/compat`: snake_case aliases of the camelCase API (spec 06 §1.2), so
 // mechanically ported call sites in other groups work. Classes keep their Python names and are
 // imported from the main entry.
 

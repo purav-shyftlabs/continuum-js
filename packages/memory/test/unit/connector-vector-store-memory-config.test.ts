@@ -4,7 +4,7 @@
 
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { VectorStoreConnector } from "@continuum/connectors/vector-store";
+import { VectorStoreConnector } from "@shyftlabs/continuum-connectors/vector-store";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { MemoryConfig } from "../../src/index.js";

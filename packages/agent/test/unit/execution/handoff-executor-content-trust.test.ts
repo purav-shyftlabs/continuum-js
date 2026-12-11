@@ -2,7 +2,7 @@
 // Handoff content trust (F4), HandoffExecutor half: the target's input scanners run on the handoff
 // payload, and the source agent's policy gates `handoff:<target>` on the run's data labels. The
 // summarizer half is in ../handoff-content-trust.test.ts. Injected payloads are generated.
-import { AccessPolicy, PolicyStore } from "@continuum/core";
+import { AccessPolicy, PolicyStore } from "@shyftlabs/continuum-core";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import type { InputScanner } from "../../../src/config.js";

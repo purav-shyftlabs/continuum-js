@@ -1,6 +1,6 @@
 // The SQL-injection guard of the dataset scripts (build_golden_dataset.py, generate_eval_dataset.py).
 // Both Python modules carry the same seven-type allowlist; here they share one implementation.
-import { pyRepr } from "@continuum/core";
+import { pyRepr } from "@shyftlabs/continuum-core";
 import { pyError } from "../py.js";
 
 /** Sampling targets per source type (build-golden-dataset): about 408 cases in total. */

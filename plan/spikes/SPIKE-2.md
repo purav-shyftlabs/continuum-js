@@ -1,4 +1,4 @@
-# SPIKE-2: DeepEval TS for `@continuum/evaluation`
+# SPIKE-2: DeepEval TS for `@shyftlabs/continuum-evaluation`
 
 Date: 2026-12-10. Question: does the TypeScript `deepeval` npm package cover what Continuum's
 `evaluation/` module uses from Python deepeval (and ragas), and do the dataset builders need the Synthesizer?
@@ -95,7 +95,7 @@ Neither imports `deepeval.synthesizer` or `deepeval.dataset`; deepeval appears o
   `exports` map; works from ESM via named imports (checked on Node 24). `engines.node >= 22`. Node only:
   depends on OpenTelemetry, posthog-node, ora, axios, so it stays an optional peer and is never imported by
   the package root (spec 07 already does this via the `./deepeval` and `./ragas` subpaths).
-- Peer range for `@continuum/evaluation`: `"deepeval": ">=0.9.26 <0.10"` (0.x minors may break).
+- Peer range for `@shyftlabs/continuum-evaluation`: `"deepeval": ">=0.9.26 <0.10"` (0.x minors may break).
 - Installed size 3.8 MB with `auto-install-peers=false` (provider SDKs such as `@anthropic-ai/sdk`,
   `ollama`, `ai`, `@langchain/core` are its optional peers; OpenAI is a direct dependency).
 

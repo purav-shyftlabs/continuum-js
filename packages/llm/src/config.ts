@@ -1,5 +1,5 @@
 // Port of continuum/llm/config.py: per-request LLM configuration (camelCase API object).
-import { isPlainObject, settings } from "@continuum/core";
+import { isPlainObject, settings } from "@shyftlabs/continuum-core";
 import { isOutputSchema, type OutputSchema, toOpenaiResponseFormat } from "./structured-output.js";
 
 /** Every LLMConfig field; `null` means "omit" where Python's None does. */

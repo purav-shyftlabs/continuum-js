@@ -1,7 +1,7 @@
 // Tier classification: fixed slots, host JSON classifier, remote Qwen, or local Qwen
 // (continuum.agent.smart_layer.classifier).
-import { pyStrip, settings } from "@continuum/core";
-import { type LLMClient, LLMConfig } from "@continuum/llm";
+import { pyStrip, settings } from "@shyftlabs/continuum-core";
+import { type LLMClient, LLMConfig } from "@shyftlabs/continuum-llm";
 import type { RouterConfig } from "../config-workflow.js";
 import { CLASSIFIER_SYSTEM_PROMPT } from "./defaults.js";
 import { TierClassifierError } from "./errors.js";

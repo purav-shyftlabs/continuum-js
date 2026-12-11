@@ -1,4 +1,4 @@
-// Public barrel of @continuum/memory (continuum/memory/__init__.py). Python silences mem0's
+// Public barrel of @shyftlabs/continuum-memory (continuum/memory/__init__.py). Python silences mem0's
 // spaCy/fastembed loggers here; mem0-TS prints no such warnings, so there is nothing to silence.
 export {
   BaseMemoryProvider,

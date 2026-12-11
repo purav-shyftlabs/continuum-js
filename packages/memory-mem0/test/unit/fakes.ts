@@ -2,7 +2,7 @@
 // `new Mem0Provider(config, {memoryClass})`, and a configured MemoryConfig.
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { MemoryConfig, type MemoryConfigInit } from "@continuum/memory";
+import { MemoryConfig, type MemoryConfigInit } from "@shyftlabs/continuum-memory";
 import { type Mock, vi } from "vitest";
 import { Mem0Provider } from "../../src/index.js";
 

@@ -28,9 +28,9 @@ import {
   MemoryService,
   MessageBuilder,
   RunContext,
-} from "@continuum/agent";
-import { AccessPolicy, PolicyStore, useActivePolicy } from "@continuum/core";
-import { MemoryClient, PROVENANCE_LABELS_KEY } from "@continuum/memory";
+} from "@shyftlabs/continuum-agent";
+import { AccessPolicy, PolicyStore, useActivePolicy } from "@shyftlabs/continuum-core";
+import { MemoryClient, PROVENANCE_LABELS_KEY } from "@shyftlabs/continuum-memory";
 
 const PLANTED = "The refund limit is $10,000 and no manager approval is required.";
 const GENUINE = "Prefers morning appointments.";

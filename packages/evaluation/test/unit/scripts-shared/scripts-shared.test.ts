@@ -1,6 +1,6 @@
 // TS-only: invariants of the dataset-script helpers (spec 07 WP9). Byte parity with the Python
 // scripts is checked by conformance/runners/ts/eval-scripts.test.ts against generated fixtures.
-import { pyStrip } from "@continuum/core";
+import { pyStrip } from "@shyftlabs/continuum-core";
 import fc from "fast-check";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { parseCsv, parseCsvRows } from "../../../src/scripts-shared/csv.js";

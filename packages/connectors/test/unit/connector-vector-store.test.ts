@@ -2,7 +2,7 @@
 // MemoryConfig (05-WP3) depends on this package, so configs are plain VectorStoreSettings objects
 // over the Python MemoryConfig defaults. TestMilvusTokenSurvivesMem0Revalidation (mem0's pydantic
 // model) and TestMemoryConfigUsesConnector (05-WP3) are mapped in parity-exceptions.yaml.
-import { InsecureConfigurationError } from "@continuum/core";
+import { InsecureConfigurationError } from "@shyftlabs/continuum-core";
 import fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";
 import { ConnectionMode } from "../../src/base.js";

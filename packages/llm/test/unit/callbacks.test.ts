@@ -1,13 +1,13 @@
 // TS-only: llm/callbacks.py has no Python tests. Langfuse metadata key order (part of the trace
 // format, spec 03 §3.4), the trace-context helpers and LangfuseTraceContext against a fake client.
-import { getLogContext, LogContext, settings, VERSION } from "@continuum/core";
+import { getLogContext, LogContext, settings, VERSION } from "@shyftlabs/continuum-core";
 import {
   getCurrentTraceId,
   getProviderRegistry,
   type ObservabilityProvider,
   TraceScope,
-} from "@continuum/observability";
-import { overrideSettings } from "@continuum/test-utils";
+} from "@shyftlabs/continuum-observability";
+import { overrideSettings } from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { describe, expect, it, onTestFinished, vi } from "vitest";
 import {

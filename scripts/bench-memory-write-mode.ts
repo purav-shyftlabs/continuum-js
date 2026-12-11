@@ -3,14 +3,19 @@
 //   node scripts/bench-memory-write-mode.ts [--iterations 50] [--mem-latency-ms 250]
 // 'sync' per-call time should track --mem-latency-ms; 'background' should be near zero.
 import { parseArgs } from "node:util";
-import { BackgroundTaskRegistry, PyDateTime, pyFixed, pyFloatRepr } from "@continuum/core";
+import {
+  BackgroundTaskRegistry,
+  PyDateTime,
+  pyFixed,
+  pyFloatRepr,
+} from "@shyftlabs/continuum-core";
 import {
   type BaseSessionProvider,
   type MemoryClientLike,
   SessionClient,
   SessionConfig,
   SessionMetadata,
-} from "@continuum/session";
+} from "@shyftlabs/continuum-session";
 import { isMain, runMain } from "./_lib/load-env.ts";
 
 type Mode = "sync" | "background";

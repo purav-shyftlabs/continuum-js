@@ -13,7 +13,7 @@
 // loops started by start(). Differences from Python: stop() cannot cancel a call already running,
 // so that call still settles its caller's promise; items still queued at stop() stay pending (as in
 // Python) until the dispatcher is started again.
-import { getLogger, pyFixed } from "@continuum/core";
+import { getLogger, pyFixed } from "@shyftlabs/continuum-core";
 
 const logger = getLogger("continuum.llm.dispatcher");
 

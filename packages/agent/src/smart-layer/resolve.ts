@@ -1,6 +1,6 @@
 // Resolve the concrete model id per tier from RouterConfig + settings
 // (continuum.agent.smart_layer.resolve).
-import { pyStrip } from "@continuum/core";
+import { pyStrip } from "@shyftlabs/continuum-core";
 import type { RouterConfig } from "../config-workflow.js";
 import { defaultModelForTier } from "./defaults.js";
 import type { ProductTier } from "./types.js";

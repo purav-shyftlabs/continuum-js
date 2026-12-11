@@ -2,7 +2,7 @@
 // Option objects keep the Python keyword names (snake_case) so call sites port mechanically.
 // trace/span/generation/event/score stay sync; flush/shutdown and the prompt and dataset methods are
 // async because the JS SDK is (spec 06 §4.2, §4.3).
-import { getLogger } from "@continuum/core";
+import { getLogger } from "@shyftlabs/continuum-core";
 
 const logger = getLogger("continuum.observability.providers.base");
 

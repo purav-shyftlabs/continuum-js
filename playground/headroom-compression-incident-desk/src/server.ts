@@ -16,7 +16,6 @@
 // descriptions, schemas) is byte-identical to the Python FastMCP server, so it is declared as
 // JSON rather than derived from zod.
 import { fileURLToPath } from "node:url";
-import { pyReprStr } from "@continuum/core";
 import { serve } from "@hono/node-server";
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
@@ -26,6 +25,7 @@ import {
   ListToolsRequestSchema,
   type Tool,
 } from "@modelcontextprotocol/sdk/types.js";
+import { pyReprStr } from "@shyftlabs/continuum-core";
 import { Hono } from "hono";
 import {
   formatRunbookResults,

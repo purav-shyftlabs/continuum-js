@@ -12,7 +12,7 @@ import { renderRelease, SECTIONS } from "../aggregate-changelog.ts";
 const repo = fileURLToPath(new URL("../../../", import.meta.url));
 const script = join(repo, "scripts/release/aggregate-changelog.ts");
 const changesetBin = join(repo, "node_modules/@changesets/cli/bin.js");
-const PKGS = ["@continuum/a", "@continuum/b", "@continuum/c"];
+const PKGS = ["@shyftlabs/continuum-a", "@shyftlabs/continuum-b", "@shyftlabs/continuum-c"];
 const HEAD = "# Changelog\n\nIntro.\n\n## [Unreleased]\n\n### Added\n- pending work\n";
 const PREV = "## [1.0.0] — 2026-01-01\n\n### Fixed\n- old fix\n";
 
@@ -36,7 +36,7 @@ function workspace(): string {
     JSON.stringify({
       changelog: "@changesets/cli/changelog",
       commit: false,
-      fixed: [["@continuum/*"]],
+      fixed: [["@shyftlabs/continuum-*"]],
       access: "public",
       baseBranch: "dev",
       updateInternalDependencies: "patch",
@@ -51,7 +51,7 @@ function workspace(): string {
   mkdirSync(join(dir, "packages/private"));
   writeFileSync(
     join(dir, "packages/private/package.json"),
-    '{"name":"@continuum/test-utils","version":"0.0.0","private":true}',
+    '{"name":"@shyftlabs/continuum-test-utils","version":"0.0.0","private":true}',
   );
   writeFileSync(join(dir, "CHANGELOG.md"), `${HEAD}\n${PREV}`);
   return dir;
@@ -78,7 +78,7 @@ describe("aggregate-changelog", () => {
           });
           execFileSync("node", [changesetBin, "version"], { cwd: dir, stdio: "ignore" });
           const version = JSON.parse(
-            readFileSync(join(dir, "packages/a/package.json"), "utf8"),
+            readFileSync(join(dir, "packages/continuum-a/package.json"), "utf8"),
           ).version;
 
           expect(aggregate(dir).status).toBe(0);

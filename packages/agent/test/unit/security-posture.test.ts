@@ -2,8 +2,8 @@
 // An agent with side-effectful tools and no policy_store surfaces it at construction: a warning by
 // default, a hard error under strict_security. Benign-only agents and authorized agents stay
 // silent. Tool names are generated around the sensitive/benign vocabulary.
-import { PolicyStore } from "@continuum/core";
-import { captureLogs } from "@continuum/test-utils";
+import { PolicyStore } from "@shyftlabs/continuum-core";
+import { captureLogs } from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { AgentConfig, AgentConfigurationError, BaseAgent } from "../../src/index.js";

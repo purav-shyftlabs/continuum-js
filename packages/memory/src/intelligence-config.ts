@@ -1,7 +1,7 @@
 // IntelligentMemoryClient configuration, its LLM surface and the three prompts, which must stay
 // byte-identical to continuum/memory/intelligence.py (conformance/fixtures/memory/intelligence).
-import { pySlice } from "@continuum/core";
-import type { LLMConfig } from "@continuum/llm";
+import { pySlice } from "@shyftlabs/continuum-core";
+import type { LLMConfig } from "@shyftlabs/continuum-llm";
 
 // The profile keys the extraction prompt asks for, and the only ones the stored summary renders --
 // which is what pre_store_filter is shown.

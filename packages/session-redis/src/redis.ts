@@ -1,7 +1,7 @@
 // RedisSessionProvider: the Redis session provider over ioredis (Node). The client is built by
-// @continuum/connectors' RedisConnector, the single place Redis connections are constructed.
-import { ensureIoredisLoaded, RedisConnector } from "@continuum/connectors/redis";
-import type { SessionConfig } from "@continuum/session";
+// @shyftlabs/continuum-connectors' RedisConnector, the single place Redis connections are constructed.
+import { ensureIoredisLoaded, RedisConnector } from "@shyftlabs/continuum-connectors/redis";
+import type { SessionConfig } from "@shyftlabs/continuum-session";
 import { RedisLikeSessionProvider } from "./base-provider.js";
 import type { RedisLikeProviderOptions } from "./connection.js";
 import { fromIoredis, type RedisLike } from "./redis-like.js";

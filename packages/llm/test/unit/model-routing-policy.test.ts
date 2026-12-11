@@ -9,7 +9,7 @@ import {
   PolicyDecision,
   type PolicyStore,
   useActivePolicy,
-} from "@continuum/core";
+} from "@shyftlabs/continuum-core";
 import fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";
 import { LLMClient } from "../../src/client.js";

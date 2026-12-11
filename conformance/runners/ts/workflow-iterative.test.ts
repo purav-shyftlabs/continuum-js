@@ -1,15 +1,15 @@
 // workflow-iterative conformance (02-WP6): fixtures/workflow-iterative against LoopAgent,
 // ReflectionAgent and SupervisedSequentialAgent. The scripted runner, LLM and container mirror
 // generate_workflow_iterative.py (IterRunner, SeqLlm, Env) exactly.
-import { type IContainer, pyStr, setContainerLocator, settings } from "@continuum/core";
+import { type IContainer, pyStr, setContainerLocator, settings } from "@shyftlabs/continuum-core";
 import {
   clearClassifierCache,
   SystemOneBackendError,
   SystemOneCapabilities,
   type SystemOneClassifier,
   SystemOneRawResult,
-} from "@continuum/system-one";
-import { TraceRecorder } from "@continuum/trace";
+} from "@shyftlabs/continuum-system-one";
+import { TraceRecorder } from "@shyftlabs/continuum-trace";
 import {
   AgentResponse,
   BaseAgent,

@@ -2,7 +2,7 @@
 //
 // Streaming runs capture the decision trace with a real LLM and Redis: the same steps as a
 // non-streamed run, live DECISION_STEP events, and a forkable streamed run.
-import { getTraceStore, StepKind } from "@continuum/trace";
+import { getTraceStore, StepKind } from "@shyftlabs/continuum-trace";
 import { describe, expect, it } from "vitest";
 import { AgentRunner, BaseAgent, EventType } from "../../src/index.js";
 import { live, noMemory, noSession, traceCheckpointEnabled } from "./live.js";

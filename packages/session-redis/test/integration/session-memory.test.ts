@@ -3,8 +3,8 @@
 // SessionClient over a real Redis: CRUD, chronological order, turn-based limits, isolation and
 // message content. Skips when Redis is not reachable (see live.ts).
 
-import { type ChatMessage, SessionClient } from "@continuum/session";
-import { test as it } from "@continuum/test-utils";
+import { type ChatMessage, SessionClient } from "@shyftlabs/continuum-session";
+import { test as it } from "@shyftlabs/continuum-test-utils";
 import { describe, expect, onTestFinished } from "vitest";
 import { liveProvider, makeConfig } from "./live.js";
 

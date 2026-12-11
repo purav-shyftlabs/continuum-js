@@ -4,7 +4,7 @@
 // objects with snake_case keys. Each type has a same-named companion value holding its zod schema
 // (Python model validation), `parse` and, where Python has `to_dict()`, `toDict`. `toDict` omits
 // keys that are null or undefined exactly where Python omits None.
-import { pyJsonDumps } from "@continuum/core";
+import { pyJsonDumps } from "@shyftlabs/continuum-core";
 import { z } from "zod";
 
 /** A tool call as a raw dictionary. */

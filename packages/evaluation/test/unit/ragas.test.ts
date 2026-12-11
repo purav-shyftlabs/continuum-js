@@ -1,5 +1,5 @@
 // TS-only: RagasEvaluator on the deepeval metrics, over a fake deepeval module (spec 07 §3.7, WP8).
-import { captureLogs } from "@continuum/test-utils";
+import { captureLogs } from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { _ALL_METRIC_NAMES, RagasEvaluator } from "../../src/ragas.js";

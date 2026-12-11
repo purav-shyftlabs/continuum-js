@@ -1,7 +1,11 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { createClassifier, registerBackend, resolveClassifier } from "@continuum/system-one";
+import {
+  createClassifier,
+  registerBackend,
+  resolveClassifier,
+} from "@shyftlabs/continuum-system-one";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { getContainer, settings } from "../../src/pending.js";

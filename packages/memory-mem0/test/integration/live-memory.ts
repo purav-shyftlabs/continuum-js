@@ -2,9 +2,18 @@
 // _leak): a real MemoryClient from settings (mem0 + Qdrant + the configured LLM/embedder key),
 // skipped when it is not enabled, wrapped so every userId / agentId it sees is deleted afterwards.
 import { randomUUID } from "node:crypto";
-import { VectorStoreConnector } from "@continuum/connectors/vector-store";
-import { MemoryClient, type MemoryEntry, type MemorySearchResult } from "@continuum/memory";
-import { type Fixtures, type Tracked, test, trackedMemoryClient } from "@continuum/test-utils";
+import { VectorStoreConnector } from "@shyftlabs/continuum-connectors/vector-store";
+import {
+  MemoryClient,
+  type MemoryEntry,
+  type MemorySearchResult,
+} from "@shyftlabs/continuum-memory";
+import {
+  type Fixtures,
+  type Tracked,
+  test,
+  trackedMemoryClient,
+} from "@shyftlabs/continuum-test-utils";
 import type { TestAPI } from "vitest";
 import "../../src/index.js"; // registers the "mem0" provider
 

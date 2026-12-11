@@ -1,9 +1,10 @@
 // Port of continuum/tools/mcp.py L65-137: tool-catalogue hardening (security finding F3).
 // Split out of mcp so pinning and the MCP servers share it without an import cycle.
-import { isPlainObject, pyDeepEqual, pyJsonDumps } from "@continuum/core";
-import { stripHiddenChars } from "@continuum/llm";
+
 import { sha256 } from "@noble/hashes/sha256";
 import { bytesToHex, utf8ToBytes } from "@noble/hashes/utils";
+import { isPlainObject, pyDeepEqual, pyJsonDumps } from "@shyftlabs/continuum-core";
+import { stripHiddenChars } from "@shyftlabs/continuum-llm";
 import type { MCPTool } from "./types.js";
 
 /**

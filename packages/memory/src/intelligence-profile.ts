@@ -1,6 +1,6 @@
 // The user-profile merge and the summary text IntelligentMemoryClient stores (and pre_store_filter
 // is shown), as continuum/memory/intelligence.py builds them.
-import { pyStr } from "@continuum/core";
+import { pyStr } from "@shyftlabs/continuum-core";
 import { pyIter, setKey } from "./intelligence-py.js";
 import { truthy } from "./truthy.js";
 

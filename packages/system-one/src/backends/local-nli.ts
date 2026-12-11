@@ -16,7 +16,7 @@
 //
 // Needs the optional peer `@huggingface/transformers` (ONNX weights; spec 07 section 4 item 11).
 // The model is loaded on first use, once; constructing the backend loads nothing.
-import { getLogger, pyJsonDumps, pyRepr, pyStrip } from "@continuum/core";
+import { getLogger, pyJsonDumps, pyRepr, pyStrip } from "@shyftlabs/continuum-core";
 import {
   SystemOneBackendError,
   SystemOneCapabilityError,

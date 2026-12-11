@@ -2,7 +2,7 @@
 // the fake pet shop, its tools and resources, served by the low-level MCP `Server`. The low-level
 // API is used instead of `McpServer` so tools/list carries FastMCP's exact schemas (titles,
 // defaults, `<tool>Arguments`), which tool digests and pins depend on.
-import { pyJsonDumps, pyReprStr, pyRound } from "@continuum/core";
+
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import {
   CallToolRequestSchema,
@@ -11,6 +11,7 @@ import {
   ListToolsRequestSchema,
   ReadResourceRequestSchema,
 } from "@modelcontextprotocol/sdk/types.js";
+import { pyJsonDumps, pyReprStr, pyRound } from "@shyftlabs/continuum-core";
 
 export interface Product {
   id: string;

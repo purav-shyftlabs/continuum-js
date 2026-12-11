@@ -1,6 +1,6 @@
 // TS-only: tool-call arguments keep integers beyond 2**53 exactly on their way to the MCP server
 // (Python's json.loads keeps them; a plain JSON.parse would round them to another number).
-import { pyJsonDumps } from "@continuum/core";
+import { pyJsonDumps } from "@shyftlabs/continuum-core";
 import fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";
 import { ToolExecutor, ToolExecutorConfig } from "../../src/index.js";

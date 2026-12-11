@@ -2,7 +2,7 @@
 //
 // The SessionClient half: the filter reaches the memory client, and on_stored matches what is in
 // the store (a fact the gate suppressed is neither deleted nor reported). The provider and
-// MemoryClient halves are in @continuum/memory-mem0 and @continuum/memory.
+// MemoryClient halves are in @shyftlabs/continuum-memory-mem0 and @shyftlabs/continuum-memory.
 import { describe, expect, it, vi } from "vitest";
 import { type FactFilter, SessionClient, SessionConfig } from "../../src/index.js";
 import { fakeMemory, metadata, msg } from "./client-helpers.js";

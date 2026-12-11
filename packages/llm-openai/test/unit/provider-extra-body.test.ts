@@ -2,7 +2,7 @@
 //
 // `extra_body` must reach every provider that can carry it, as a deep copy (one LLMConfig serves
 // many calls). Asserted on the kwargs handed to the SDK. Extra-body dicts are generated.
-import { LLMConfig, type LLMConfigInit } from "@continuum/llm";
+import { LLMConfig, type LLMConfigInit } from "@shyftlabs/continuum-llm";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { GeminiProvider, OpenAIProvider } from "../../src/index.js";

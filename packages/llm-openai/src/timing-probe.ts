@@ -19,7 +19,7 @@ import {
   pyLen,
   pyRound,
   pyStrip,
-} from "@continuum/core";
+} from "@shyftlabs/continuum-core";
 import type { FetchLike } from "./openai-common.js";
 
 const logger = getLogger("continuum.llm.timing_probe");

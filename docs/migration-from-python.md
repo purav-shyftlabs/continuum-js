@@ -11,12 +11,12 @@ by side. This page has no Python counterpart.
 
 | Python | TypeScript |
 |---|---|
-| `pip install shyftlabs-continuum` | `pnpm add @continuum/continuum` plus the provider peers you use (`openai`, `@anthropic-ai/sdk`, ...) |
+| `pip install shyftlabs-continuum` | `pnpm add shyftlabs-continuum` (brings the providers and their SDKs, as the Python base install does) |
 | `pip install "shyftlabs-continuum[temporal]"` | `pnpm add @temporalio/client @temporalio/worker @temporalio/workflow @temporalio/activity` |
-| `from continuum import X` / `from continuum.agent import X` | `import { X } from "@continuum/continuum"` (or the owning package, e.g. `@continuum/agent`) |
-| `from continuum.temporal import TemporalClient` | `import { TemporalClient } from "@continuum/continuum/temporal"` |
+| `from continuum import X` / `from continuum.agent import X` | `import { X } from "shyftlabs-continuum"` (or the owning package, e.g. `@shyftlabs/continuum-agent`) |
+| `from continuum.temporal import TemporalClient` | `import { TemporalClient } from "shyftlabs-continuum/temporal"` |
 | `continuum.__version__` | `VERSION` (every package exports it) |
-| `continuum up` | `npx continuum up` (`@continuum/cli`, same commands and compose file) |
+| `continuum up` | `npx continuum up` (`@shyftlabs/continuum-cli`, same commands and compose file) |
 
 The umbrella re-exports the public API of every package. Smaller installs import the subpackages
 directly; [`runtime-support.md`](runtime-support.md) lists them with their optional peers.
@@ -61,8 +61,8 @@ positional.
 | `model.model_dump()` | the parsed value is already a plain object |
 
 ```ts
-import { AgentRunner, BaseAgent } from "@continuum/continuum";
-import { defineOutputSchema } from "@continuum/llm";
+import { AgentRunner, BaseAgent } from "shyftlabs-continuum";
+import { defineOutputSchema } from "@shyftlabs/continuum-llm";
 import { z } from "zod";
 
 const Sentiment = defineOutputSchema(
@@ -93,8 +93,8 @@ Python decorators become higher-order functions that take the function and retur
 | `@activity.defn` | a plain async function passed to `worker.registerActivity(name, fn)` |
 
 ```ts
-import { observe } from "@continuum/continuum";
-import { functionTool, MCPServerFunction } from "@continuum/tools";
+import { observe } from "shyftlabs-continuum";
+import { functionTool, MCPServerFunction } from "@shyftlabs/continuum-tools";
 import { z } from "zod";
 
 async function lookupOrderImpl(orderId: string): Promise<string> {
@@ -140,7 +140,7 @@ Error classes keep their Python names and hierarchy: `OrchestratorError`, `Confi
 values, so logs and dashboards keyed on them keep working.
 
 ```ts
-import { AgentRunner, BaseAgent, MaxTurnsExceededError, OrchestratorError } from "@continuum/continuum";
+import { AgentRunner, BaseAgent, MaxTurnsExceededError, OrchestratorError } from "shyftlabs-continuum";
 
 try {
   await new AgentRunner().run(new BaseAgent({ name: "a", instructions: "…" }), "hi");

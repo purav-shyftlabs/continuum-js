@@ -1,7 +1,7 @@
 // Port of continuum/evaluation/types.py: EvalCase, CriterionScore, EvalResult, EvalStatus.
 // Fields keep their snake_case names: these objects are written to Langfuse and JSON files that
 // Python also reads (spec 07 §3.7).
-import { pyIsoformat, pyRepr } from "@continuum/core";
+import { pyIsoformat, pyRepr } from "@shyftlabs/continuum-core";
 import { asDict, hex12, pyError, pyFsum, pyGet, pyTypeName } from "./py.js";
 
 /** Outcome of an evaluation. */

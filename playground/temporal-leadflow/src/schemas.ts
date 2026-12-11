@@ -1,6 +1,6 @@
 // Port of playground/temporal-leadflow/schemas.py: pydantic models as zod schemas.
-import { isPlainObject, pyRound } from "@continuum/core";
-import { defineOutputSchema, type OutputSchema } from "@continuum/llm";
+import { isPlainObject, pyRound } from "@shyftlabs/continuum-core";
+import { defineOutputSchema, type OutputSchema } from "@shyftlabs/continuum-llm";
 import { z } from "zod";
 
 const optStr = z.string().nullable().default("");

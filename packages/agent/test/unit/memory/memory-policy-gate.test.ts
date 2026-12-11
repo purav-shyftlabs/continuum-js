@@ -3,7 +3,7 @@
 // (`memory:read:<scope>` plus the legacy `memory:<scope>`), a write-only rule leaves reads alone,
 // and a denial is reported at INFO, not as an error. The MemoryClient-only cases are in
 // packages/memory. Labels, user ids and policy names are generated.
-import { AccessPolicy, PolicyStore, useActivePolicy } from "@continuum/core";
+import { AccessPolicy, PolicyStore, useActivePolicy } from "@shyftlabs/continuum-core";
 import {
   type BaseMemoryProvider,
   MemoryAddResult,
@@ -11,8 +11,8 @@ import {
   MemoryConfig,
   MemoryEntry,
   MemorySearchResult,
-} from "@continuum/memory";
-import { captureLogs } from "@continuum/test-utils";
+} from "@shyftlabs/continuum-memory";
+import { captureLogs } from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";
 import { createRunContext, MemoryService, type RunContext } from "../../../src/index.js";

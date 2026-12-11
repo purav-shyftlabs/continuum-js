@@ -10,12 +10,12 @@
 // An unreachable workflow degrades to DEFERRED, never approved and never denied: the action did
 // not happen and can be asked again. There is no timeout here: the gate's `approval_timeout`
 // aborts the signal and denies, and a second clock would be a second answer to the same question.
-import { compareCodePoints, getLogger, pyJsonDumps, pyStr } from "@continuum/core";
+import { compareCodePoints, getLogger, pyJsonDumps, pyStr } from "@shyftlabs/continuum-core";
 import {
   ToolApprovalDecision,
   type ToolApprovalHandler,
   type ToolApprovalRequest,
-} from "@continuum/tools";
+} from "@shyftlabs/continuum-tools";
 import { Context } from "@temporalio/activity";
 import { getTemporalClient } from "./client.js";
 

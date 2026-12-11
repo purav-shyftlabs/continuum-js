@@ -1,7 +1,7 @@
-// `@continuum/session-redis`: Redis session providers (port of continuum/session/providers/redis.py).
-// Importing this entry registers the "redis" provider; `@continuum/session-redis/upstash` adds
+// `@shyftlabs/continuum-session-redis`: Redis session providers (port of continuum/session/providers/redis.py).
+// Importing this entry registers the "redis" provider; `@shyftlabs/continuum-session-redis/upstash` adds
 // "upstash" (Upstash REST, for edge runtimes).
-import { registerProvider } from "@continuum/session";
+import { registerProvider } from "@shyftlabs/continuum-session";
 import { RedisSessionProvider } from "./redis.js";
 
 registerProvider("redis", RedisSessionProvider);

@@ -1,4 +1,4 @@
-// Shared tsup preset for every published @continuum/* package (spec 08 §5.3).
+// Shared tsup preset for every published @shyftlabs/continuum-* package (spec 08 §5.3).
 // Run from the package directory: tsup reads ./package.json and ./tsup.config.ts.
 import { readFileSync } from "node:fs";
 import type { Options } from "tsup";

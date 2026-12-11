@@ -2,7 +2,7 @@
 // mem0-TS's Memory is natively async, so Python's `asyncio.to_thread` hops become plain awaits, and
 // the nine `*_sync` methods are dropped (spec 05 §4.1). Every method except `update` swallows mem0
 // errors and returns a neutral value; `update` throws MemoryUpdateError.
-import { getLogger, logContent, logId, logOpts, redactDict } from "@continuum/core";
+import { getLogger, logContent, logId, logOpts, redactDict } from "@shyftlabs/continuum-core";
 import {
   BaseMemoryProvider,
   type MemoryAddOptions,
@@ -17,8 +17,8 @@ import {
   MemorySearchResult,
   MemoryUpdateError,
   type MemoryUpdateOptions,
-} from "@continuum/memory";
-import { type ObserveOptions, observe, reportError } from "@continuum/observability";
+} from "@shyftlabs/continuum-memory";
+import { type ObserveOptions, observe, reportError } from "@shyftlabs/continuum-observability";
 import { assertMem0Credentials } from "./credentials.js";
 import { buildFilteredMemoryClass, usePreStoreFilter } from "./filtered-memory.js";
 import { toMem0TsConfig } from "./mem0-config.js";

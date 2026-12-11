@@ -1,9 +1,9 @@
 // TS twin of conformance/e2e/workflow_e2e.py (Phase 4 gate): the same workflow for each scenario,
 // run through the real AgentRunner with the real OpenAIProvider replaying the Python-recorded
 // cassette (agent-e2e-harness routes "gpt-" models to the active cassette fetch).
-import { type IContainer, pyJsonDumps, setContainerLocator } from "@continuum/core";
-import { LLMClient } from "@continuum/llm";
-import { getTraceStore } from "@continuum/trace";
+import { type IContainer, pyJsonDumps, setContainerLocator } from "@shyftlabs/continuum-core";
+import { LLMClient } from "@shyftlabs/continuum-llm";
+import { getTraceStore } from "@shyftlabs/continuum-trace";
 import * as agentPkg from "../../../packages/agent/src/index.js"; // from src: exports point at dist
 import * as wfPkg from "../../../packages/agent/src/workflow/index.js";
 

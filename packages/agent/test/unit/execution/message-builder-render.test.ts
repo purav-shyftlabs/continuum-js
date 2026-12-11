@@ -1,7 +1,7 @@
 // Ported from tests/unit/test_message_builder_refactor.py @ continuum 2.1.0 (fa2f7de)
 // Memory rendering (finding F6): only rows provenance marks untrusted are fenced; clean rows render
 // exactly as before under the user-profile header. Row texts and labels are generated.
-import { MEMORY_INSTRUCTION } from "@continuum/llm";
+import { MEMORY_INSTRUCTION } from "@shyftlabs/continuum-llm";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { renderMemoryContext } from "../../../src/execution/message-builder.js";

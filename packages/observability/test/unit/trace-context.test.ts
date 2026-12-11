@@ -1,6 +1,6 @@
 // TS-only: trace context semantics (spec 06 §3.1, §3.6, §5.3); the Python suite has no direct tests.
 // Context values, payloads and errors are generated; every case runs in a fresh forked context.
-import { ModelAccessDeniedError } from "@continuum/core";
+import { ModelAccessDeniedError } from "@shyftlabs/continuum-core";
 import fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";
 import type { ProviderManager } from "../../src/provider-manager.js";

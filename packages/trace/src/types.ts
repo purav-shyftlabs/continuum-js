@@ -1,6 +1,6 @@
 // Decision-trace data model (continuum.agent.trace.types). A run is an ordered list of DecisionStep
 // records forming a tree via `parent_id`; everything round-trips through JSON (schema v2, §3.3).
-import { compareCodePoints, isPlainObject, PyDateTime, pyReprStr } from "@continuum/core";
+import { compareCodePoints, isPlainObject, PyDateTime, pyReprStr } from "@shyftlabs/continuum-core";
 
 export const SCHEMA_VERSION = 2;
 

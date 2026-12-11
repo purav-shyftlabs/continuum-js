@@ -1,7 +1,7 @@
 // TS-only: buildApprovalSettings and warnIfTaintRuleUnfed (spec 01 §3.3), which test_tool_approval.py
 // reaches only through the executor wiring (01-WP3). Every unwired or malformed path must still
 // produce a gate that denies, never silently drop it.
-import { captureLogs } from "@continuum/test-utils";
+import { captureLogs } from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { afterEach, describe, expect, it } from "vitest";
 import {

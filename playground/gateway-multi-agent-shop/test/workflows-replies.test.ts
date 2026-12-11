@@ -2,7 +2,7 @@
 // The reply notes: the workflows log each System One decision, and a System One mode appends the
 // ones made for this message to its reply. The lines are the SDK's own log formats
 // (reflection.ts, supervised.ts, quality-gate.ts, loop.ts); scores and probabilities are generated.
-import { getLogger } from "@continuum/core";
+import { getLogger } from "@shyftlabs/continuum-core";
 import fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";
 import { BaseWorkflow } from "../src/workflows/index.ts";

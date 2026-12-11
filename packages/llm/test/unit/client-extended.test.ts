@@ -1,7 +1,7 @@
 // Ported from tests/unit/llm/test_client_extended.py @ continuum 2.1.0 (fa2f7de)
 //
 // chat_stream_sync is dropped (spec 03 §4.2); its test drives the deprecated stream() alias.
-import { captureLogs, LEVELS } from "@continuum/test-utils";
+import { captureLogs, LEVELS } from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { z } from "zod";

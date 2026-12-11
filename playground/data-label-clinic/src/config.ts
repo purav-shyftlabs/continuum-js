@@ -10,18 +10,23 @@
 // "gpt-4o-mini" (stands in for an on-prem, PHI-approved model). The deny rule targets
 // `llm:gpt-4o` EXACTLY (no glob), so it denies the cloud model without catching gpt-4o-mini.
 //
-// The repo-root .env is loaded before any @continuum/* module by `--import ../_shared/load-env.ts`.
+// The repo-root .env is loaded before any @shyftlabs/continuum-* module by `--import ../_shared/load-env.ts`.
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   ToolApprovalDecision,
   type ToolApprovalHandler,
   type ToolApprovalRequest,
-} from "@continuum/agent";
-import { systemOneApprovalHandler } from "@continuum/agent/system-one-approval";
-import { AccessPolicy, PolicyStore, redactSensitiveValues, settings } from "@continuum/core";
-import { egressResource, resolveClassifier, SystemOneError } from "@continuum/system-one";
-import { temporalToolApproval } from "@continuum/temporal";
+} from "@shyftlabs/continuum-agent";
+import { systemOneApprovalHandler } from "@shyftlabs/continuum-agent/system-one-approval";
+import {
+  AccessPolicy,
+  PolicyStore,
+  redactSensitiveValues,
+  settings,
+} from "@shyftlabs/continuum-core";
+import { egressResource, resolveClassifier, SystemOneError } from "@shyftlabs/continuum-system-one";
+import { temporalToolApproval } from "@shyftlabs/continuum-temporal";
 import { queueApprovalHandler, uiApprovalHandler } from "./approval-ui.ts";
 
 const CLINIC_DIR = dirname(dirname(fileURLToPath(import.meta.url)));

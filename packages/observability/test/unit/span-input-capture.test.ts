@@ -2,7 +2,7 @@
 // TestTruncateDataReturnsWhatItMeasured (06-WP4) and TestGetFunctionInputDropsSelf (06-WP5; JS has
 // no inspect.signature, so parameter names come from `argNames`, spec 06 §4.4). Each example becomes a property over generated payloads; JS has no tuple
 // keys, so the unencodable case uses a circular reference (spec 06 §3.2).
-import { pyDeepEqual, pyJsonDumps } from "@continuum/core";
+import { pyDeepEqual, pyJsonDumps } from "@shyftlabs/continuum-core";
 import fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";
 import { _getFunctionInput, internals, observe } from "../../src/decorators.js";

@@ -1,6 +1,6 @@
 // Port of continuum/observability/initialization.py: builds and registers providers from config and
 // wires the exceptions error-reporter hook.
-import { getLogger, logOpts, pyRepr, setErrorReporter } from "@continuum/core";
+import { getLogger, logOpts, pyRepr, setErrorReporter } from "@shyftlabs/continuum-core";
 import { ObservabilityConfig } from "./config.js";
 import { reportError } from "./error-reporter.js";
 import { getProviderManager, type ProviderManager } from "./provider-manager.js";

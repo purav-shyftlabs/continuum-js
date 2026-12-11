@@ -1,8 +1,8 @@
 // Ported from tests/unit/agent/trace/test_trace_fork_data_labels.py @ continuum 2.1.0 (fa2f7de)
 // Fork preserves data-label taint: DecisionStep round-trips its labels (old traces default to
 // none), the recorder stores them sorted, and runner.fork seeds the resumed context with them.
-import { compareCodePoints } from "@continuum/core";
-import { overrideSettings } from "@continuum/test-utils";
+import { compareCodePoints } from "@shyftlabs/continuum-core";
+import { overrideSettings } from "@shyftlabs/continuum-test-utils";
 import {
   DecisionStep,
   DecisionTrace,
@@ -10,7 +10,7 @@ import {
   SCHEMA_VERSION,
   StepKind,
   TraceRecorder,
-} from "@continuum/trace";
+} from "@shyftlabs/continuum-trace";
 import fc from "fast-check";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { AgentResponse, BaseAgent, ResponseStatus } from "../../../src/index.js";

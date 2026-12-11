@@ -13,8 +13,8 @@ import {
   pyStr,
   pyStrip,
   settings,
-} from "@continuum/core";
-import { LLMConfig } from "@continuum/llm";
+} from "@shyftlabs/continuum-core";
+import { LLMConfig } from "@shyftlabs/continuum-llm";
 import type { MemoryMessages, PreStoreFilter } from "./base.js";
 import {
   MemoryClient,

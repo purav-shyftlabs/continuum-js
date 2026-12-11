@@ -1,7 +1,7 @@
 // Ported from tests/unit/test_connector_temporal.py @ continuum 2.1.0 (fa2f7de)
 // `Client.connect(host, **kw)` maps to `Connection.connect({address, tls, apiKey})` + `new Client`.
 // TestTemporalClientDelegates (TemporalClient uses the connector) ports with 07-WP6.
-import { TemporalConfig, TemporalConnectionError } from "@continuum/temporal";
+import { TemporalConfig, TemporalConnectionError } from "@shyftlabs/continuum-temporal";
 import fc from "fast-check";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ConnectionMode } from "../../src/base.js";

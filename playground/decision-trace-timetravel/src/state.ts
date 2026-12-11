@@ -5,11 +5,15 @@ import {
   type AgentRunnerOptions,
   type BaseAgent,
   RunnerConfig,
-} from "@continuum/agent";
-import { getLogger, settings } from "@continuum/core";
-import { getContainer, getLifecycleManager, type OrchestratorLifecycle } from "@continuum/runtime";
-import { MCPServerStreamableHttp, MCPUtil, ToolExecutor } from "@continuum/tools";
-import { getTraceStore, TraceDetail } from "@continuum/trace";
+} from "@shyftlabs/continuum-agent";
+import { getLogger, settings } from "@shyftlabs/continuum-core";
+import {
+  getContainer,
+  getLifecycleManager,
+  type OrchestratorLifecycle,
+} from "@shyftlabs/continuum-runtime";
+import { MCPServerStreamableHttp, MCPUtil, ToolExecutor } from "@shyftlabs/continuum-tools";
+import { getTraceStore, TraceDetail } from "@shyftlabs/continuum-trace";
 import { BUILDERS } from "./agents.ts";
 import { defaultConfig } from "./config.ts";
 

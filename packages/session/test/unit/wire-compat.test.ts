@@ -1,7 +1,7 @@
 // TS-only: the types round-trip part of spec 05 section 5.3 wire-compat. Python-written Redis values
 // (conformance/fixtures/session) read and re-emit byte for byte; TS-written values read back to the
 // same bytes. Live cross-runtime Redis runs with 05-WP8.
-import { PyDateTime, pyJsonDumps } from "@continuum/core";
+import { PyDateTime, pyJsonDumps } from "@shyftlabs/continuum-core";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { Session, SessionMessage, SessionMetadata } from "../../src/index.js";

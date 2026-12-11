@@ -3,13 +3,16 @@
 // complete?" as a probability and the loop stops at a configurable threshold. Off unless a loop
 // opts in; a missing backend is a construction error; the kill switch and a failing classifier fall
 // back to the LLM check. Probabilities, thresholds, tasks and outputs are generated.
-import { SystemOneNotConfiguredError, SystemOneTimeoutError } from "@continuum/system-one";
+import {
+  SystemOneNotConfiguredError,
+  SystemOneTimeoutError,
+} from "@shyftlabs/continuum-system-one";
 import {
   captureLogs,
   FakeClassifier,
   overrideSettings,
   useCleanSystemOneState,
-} from "@continuum/test-utils";
+} from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import {

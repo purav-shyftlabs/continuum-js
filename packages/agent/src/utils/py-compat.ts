@@ -1,6 +1,6 @@
-// Python dict/enum semantics the agent wire types need on top of @continuum/core compat
+// Python dict/enum semantics the agent wire types need on top of @shyftlabs/continuum-core compat
 // (pyRepr, pyStr, pyRound, PyDateTime, pyJsonDumps live there).
-import { pyRepr } from "@continuum/core";
+import { pyRepr } from "@shyftlabs/continuum-core";
 
 /** An `Error` whose `name` is a Python builtin exception class (`ValueError`, `KeyError`, ...). */
 export function pyError(name: string, message: string): Error {

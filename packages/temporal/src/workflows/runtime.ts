@@ -1,7 +1,7 @@
 // The Temporal calls the workflows make, behind one interface. The pure state classes take a
 // WorkflowRuntime, so unit tests drive the whole workflow logic without a Temporal server; the
 // workflow functions pass `temporalRuntime()`. Bundle-safe: @temporalio/workflow and core compat only.
-import { printf } from "@continuum/core";
+import { printf } from "@shyftlabs/continuum-core";
 import {
   type ActivityOptions,
   isCancellation,

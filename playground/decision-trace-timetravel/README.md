@@ -24,15 +24,15 @@ Start Redis and the other services first (`continuum up`). You need `OPENAI_API_
 repo-root `.env`; the model is `openai/gpt-4o`.
 
 ```bash
-pnpm build                                                      # once: apps import @continuum/* from dist
-pnpm --filter @continuum/playground-decision-trace-timetravel server   # terminal 1: MCP tools on :8896
-pnpm --filter @continuum/playground-decision-trace-timetravel web      # terminal 2: UI on http://localhost:8087
+pnpm build                                                      # once: apps import @shyftlabs/continuum-* from dist
+pnpm --filter @shyftlabs/continuum-playground-decision-trace-timetravel server   # terminal 1: MCP tools on :8896
+pnpm --filter @shyftlabs/continuum-playground-decision-trace-timetravel web      # terminal 2: UI on http://localhost:8087
 ```
 
 ## Test
 
 ```bash
-pnpm --filter @continuum/playground-decision-trace-timetravel test
+pnpm --filter @shyftlabs/continuum-playground-decision-trace-timetravel test
 ```
 
 The tests use a scripted LLM, the in-process MCP server and the in-memory trace store, so they need

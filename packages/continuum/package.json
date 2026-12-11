@@ -1,7 +1,7 @@
 {
-  "name": "@continuum/continuum",
+  "name": "shyftlabs-continuum",
   "version": "0.0.0",
-  "description": "Continuum umbrella package: the public API of every @continuum/* package in one import (port of the `continuum` root). Temporal runtime names live in ./temporal.",
+  "description": "Continuum agent framework for TypeScript in one install (the npm twin of PyPI shyftlabs-continuum): the whole public API, the runtime container and the OpenAI, Gemini, Smart Gateway and Anthropic providers, registered on import. Temporal runtime names live in ./temporal.",
   "type": "module",
   "license": "Apache-2.0",
   "repository": {
@@ -9,7 +9,10 @@
     "url": "git+https://github.com/shyftlabs/continuum-ts.git",
     "directory": "packages/continuum"
   },
-  "sideEffects": false,
+  "sideEffects": [
+    "./dist/index.js",
+    "./dist/index.cjs"
+  ],
   "engines": {
     "node": ">=22.12"
   },
@@ -59,16 +62,27 @@
     "test": "vitest run --project unit --dir test"
   },
   "dependencies": {
-    "@continuum/agent": "workspace:*",
-    "@continuum/core": "workspace:*",
-    "@continuum/evaluation": "workspace:*",
-    "@continuum/llm": "workspace:*",
-    "@continuum/memory": "workspace:*",
-    "@continuum/observability": "workspace:*",
-    "@continuum/runtime": "workspace:*",
-    "@continuum/session": "workspace:*",
-    "@continuum/temporal": "workspace:*",
-    "@continuum/tools": "workspace:*"
+    "@anthropic-ai/sdk": "^0.40.1",
+    "@modelcontextprotocol/sdk": ">=1.32.2 <2",
+    "@qdrant/js-client-rest": ">=1.18.0 <2",
+    "@shyftlabs/continuum-agent": "workspace:*",
+    "@shyftlabs/continuum-core": "workspace:*",
+    "@shyftlabs/continuum-evaluation": "workspace:*",
+    "@shyftlabs/continuum-llm": "workspace:*",
+    "@shyftlabs/continuum-llm-anthropic": "workspace:*",
+    "@shyftlabs/continuum-llm-openai": "workspace:*",
+    "@shyftlabs/continuum-memory": "workspace:*",
+    "@shyftlabs/continuum-memory-mem0": "workspace:*",
+    "@shyftlabs/continuum-observability": "workspace:*",
+    "@shyftlabs/continuum-runtime": "workspace:*",
+    "@shyftlabs/continuum-session": "workspace:*",
+    "@shyftlabs/continuum-session-redis": "workspace:*",
+    "@shyftlabs/continuum-temporal": "workspace:*",
+    "@shyftlabs/continuum-tools": "workspace:*",
+    "ioredis": ">=5.11.1 <6",
+    "langfuse": ">=3.39.2 <4",
+    "mem0ai": "3.3.1",
+    "openai": ">=4.77.4 <5"
   },
   "peerDependencies": {
     "@temporalio/activity": ">=1.27.0 <2",
@@ -89,6 +103,9 @@
     "@temporalio/workflow": {
       "optional": true
     }
+  },
+  "devDependencies": {
+    "fast-check": "4.11.0"
   },
   "publishConfig": {
     "access": "public",

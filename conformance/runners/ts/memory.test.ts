@@ -1,7 +1,7 @@
-// memory conformance: fixtures/memory/scopes against @continuum/memory's scope registry (05-WP2),
+// memory conformance: fixtures/memory/scopes against @shyftlabs/continuum-memory's scope registry (05-WP2),
 // fixtures/memory/config against MemoryConfig.to_mem0_config() (05-WP3), fixtures/memory/provider
 // against Mem0Provider's init (the credentials Python mem0's clients require).
-import { getLogger, Handler, type LogRecord, settings } from "@continuum/core";
+import { getLogger, Handler, type LogRecord, settings } from "@shyftlabs/continuum-core";
 import {
   getScopeDefinition,
   isScopeRegistered,

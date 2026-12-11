@@ -1,5 +1,5 @@
 // Ported from tests/unit/llm/test_headroom_compressor.py @ continuum 2.1.0 (fa2f7de)
-import { getLogger } from "@continuum/core";
+import { getLogger } from "@shyftlabs/continuum-core";
 import fc from "fast-check";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import {

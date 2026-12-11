@@ -1,14 +1,14 @@
 // Ported from tests/unit/agent/trace/test_trace_fork_workflow.py @ continuum 2.1.0 (fa2f7de)
 // runner.fork delegates to a Forkable orchestrator's resumeFrom, and refuses (with a clear error)
 // to fork a step inside a return-to-parent handoff. Step ids, overrides and agents are generated.
-import { overrideSettings } from "@continuum/test-utils";
+import { overrideSettings } from "@shyftlabs/continuum-test-utils";
 import {
   DecisionStep,
   DecisionTrace,
   getTraceStore,
   StepKind,
   TraceRecorder,
-} from "@continuum/trace";
+} from "@shyftlabs/continuum-trace";
 import fc from "fast-check";
 import { afterEach, describe, expect, it } from "vitest";
 import {

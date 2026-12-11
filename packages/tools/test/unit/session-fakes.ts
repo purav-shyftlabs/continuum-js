@@ -1,8 +1,9 @@
 // Shared doubles for the session-server tests (04-WP3): the Python `_attach_session` AsyncMock
 // session, the `_tool` factory and the `_captured_logs` collector.
-import { getLogger, Handler, type LogRecord } from "@continuum/core";
+
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { getLogger, Handler, type LogRecord } from "@shyftlabs/continuum-core";
 import { type Mock, onTestFinished, vi } from "vitest";
 import type {
   CallToolResult,

@@ -82,14 +82,14 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   <div class="tbl"><table>
     <thead><tr><th>Python area</th><th class="num">Lines</th><th>Main dependencies</th><th>Spec</th><th>TS package(s)</th></tr></thead>
     <tbody>
-      <tr><td>agent core: runner, executor, services, types, config, approval</td><td class="num">≈ 10,000</td><td>pydantic, redis</td><td><a href="specs/01-agent-core.md">01</a></td><td><code>@continuum/agent</code></td></tr>
-      <tr><td>agent orchestration: workflow (13 patterns), smart_layer, handoff, trace, persistence</td><td class="num">≈ 10,000</td><td>redis</td><td><a href="specs/02-agent-orchestration.md">02</a></td><td><code>@continuum/agent</code>, <code>@continuum/trace</code></td></tr>
-      <tr><td>llm (providers, context window, headroom), security, utils, exceptions, config, logging, protocols</td><td class="num">10,128</td><td>openai, anthropic, google-genai, tiktoken, pydantic-settings</td><td><a href="specs/03-llm-foundation.md">03</a></td><td><code>@continuum/core</code>, <code>@continuum/llm</code>, <code>@continuum/headroom</code></td></tr>
-      <tr><td>tools (MCP 2.1k, executor, pinning, tool attention), connectors, CLI, infra</td><td class="num">≈ 8,000</td><td>mcp, anyio, pymilvus, sentence-transformers</td><td><a href="specs/04-tools-connectors-cli.md">04</a></td><td><code>@continuum/tools</code>, <code>@continuum/tool-attention</code>, <code>@continuum/connectors</code>, <code>@continuum/cli</code></td></tr>
-      <tr><td>session (Redis), memory (mem0, scopes, intelligence)</td><td class="num">≈ 8,900</td><td>redis, mem0ai, qdrant, milvus</td><td><a href="specs/05-session-memory.md">05</a></td><td><code>@continuum/session-redis</code>, <code>@continuum/memory</code>, <code>@continuum/memory-mem0</code></td></tr>
-      <tr><td>observability (tracing, metrics, Langfuse), core (container, lifecycle, health)</td><td class="num">9,321</td><td>langfuse, aiohttp</td><td><a href="specs/06-observability-core.md">06</a></td><td><code>@continuum/observability</code>, <code>@continuum/runtime</code></td></tr>
-      <tr><td>temporal, system_one (Jev, Laya, local NLI), evaluation, package root</td><td class="num">≈ 7,200</td><td>temporalio, deepeval, ragas, sentence-transformers, laya</td><td><a href="specs/07-temporal-systemone-eval-root.md">07</a></td><td><code>@continuum/temporal</code>, <code>@continuum/system-one</code>, <code>@continuum/laya-onnx</code>, <code>@continuum/evaluation</code>, <code>@continuum/continuum</code></td></tr>
-      <tr><td>tests, conformance, repo tooling, CI, docs, 7 playground apps, scripts</td><td class="num">58,449 tests + 17,819 playground</td><td>pytest, fakeredis, respx, docker-compose</td><td><a href="specs/08-tests-tooling-docs-playground.md">08</a></td><td><code>@continuum/test-utils</code>, <code>conformance/</code>, <code>docs/</code>, <code>playground/</code></td></tr>
+      <tr><td>agent core: runner, executor, services, types, config, approval</td><td class="num">≈ 10,000</td><td>pydantic, redis</td><td><a href="specs/01-agent-core.md">01</a></td><td><code>@shyftlabs/continuum-agent</code></td></tr>
+      <tr><td>agent orchestration: workflow (13 patterns), smart_layer, handoff, trace, persistence</td><td class="num">≈ 10,000</td><td>redis</td><td><a href="specs/02-agent-orchestration.md">02</a></td><td><code>@shyftlabs/continuum-agent</code>, <code>@shyftlabs/continuum-trace</code></td></tr>
+      <tr><td>llm (providers, context window, headroom), security, utils, exceptions, config, logging, protocols</td><td class="num">10,128</td><td>openai, anthropic, google-genai, tiktoken, pydantic-settings</td><td><a href="specs/03-llm-foundation.md">03</a></td><td><code>@shyftlabs/continuum-core</code>, <code>@shyftlabs/continuum-llm</code>, <code>@shyftlabs/continuum-headroom</code></td></tr>
+      <tr><td>tools (MCP 2.1k, executor, pinning, tool attention), connectors, CLI, infra</td><td class="num">≈ 8,000</td><td>mcp, anyio, pymilvus, sentence-transformers</td><td><a href="specs/04-tools-connectors-cli.md">04</a></td><td><code>@shyftlabs/continuum-tools</code>, <code>@shyftlabs/continuum-tool-attention</code>, <code>@shyftlabs/continuum-connectors</code>, <code>@shyftlabs/continuum-cli</code></td></tr>
+      <tr><td>session (Redis), memory (mem0, scopes, intelligence)</td><td class="num">≈ 8,900</td><td>redis, mem0ai, qdrant, milvus</td><td><a href="specs/05-session-memory.md">05</a></td><td><code>@shyftlabs/continuum-session-redis</code>, <code>@shyftlabs/continuum-memory</code>, <code>@shyftlabs/continuum-memory-mem0</code></td></tr>
+      <tr><td>observability (tracing, metrics, Langfuse), core (container, lifecycle, health)</td><td class="num">9,321</td><td>langfuse, aiohttp</td><td><a href="specs/06-observability-core.md">06</a></td><td><code>@shyftlabs/continuum-observability</code>, <code>@shyftlabs/continuum-runtime</code></td></tr>
+      <tr><td>temporal, system_one (Jev, Laya, local NLI), evaluation, package root</td><td class="num">≈ 7,200</td><td>temporalio, deepeval, ragas, sentence-transformers, laya</td><td><a href="specs/07-temporal-systemone-eval-root.md">07</a></td><td><code>@shyftlabs/continuum-temporal</code>, <code>@shyftlabs/continuum-system-one</code>, <code>@shyftlabs/continuum-laya-onnx</code>, <code>@shyftlabs/continuum-evaluation</code>, <code>shyftlabs-continuum</code></td></tr>
+      <tr><td>tests, conformance, repo tooling, CI, docs, 7 playground apps, scripts</td><td class="num">58,449 tests + 17,819 playground</td><td>pytest, fakeredis, respx, docker-compose</td><td><a href="specs/08-tests-tooling-docs-playground.md">08</a></td><td><code>@shyftlabs/continuum-test-utils</code>, <code>conformance/</code>, <code>docs/</code>, <code>playground/</code></td></tr>
     </tbody>
   </table></div>
   <p class="note">Coverage check run against the inventories: every source file and every test file is named in at least one spec. Raw inventories: <a href="src_inventory.json">src_inventory.json</a>, <a href="tests_inventory.json">tests_inventory.json</a>.</p>
@@ -113,7 +113,7 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
       <tr><td>deepeval</td><td><code>deepeval</code> npm (TS beta 0.9.x: 47 of 49 metrics; no Synthesizer)</td><td><span class="chip warn">beta</span></td></tr>
       <tr><td>ragas</td><td>Rebuilt on deepeval TS metrics (faithfulness, answer relevancy, context precision/recall)</td><td><span class="chip warn">rebuilt</span></td></tr>
       <tr><td>headroom-ai</td><td>Sidecar HTTP mode only (in-process mode is a Python library)</td><td><span class="chip warn">sidecar</span></td></tr>
-      <tr><td>laya</td><td>ONNX via onnxruntime-node (<code>@continuum/laya-onnx</code>); 4 h spike first</td><td><span class="chip warn">spike</span></td></tr>
+      <tr><td>laya</td><td>ONNX via onnxruntime-node (<code>@shyftlabs/continuum-laya-onnx</code>); 4 h spike first</td><td><span class="chip warn">spike</span></td></tr>
       <tr><td>laya-mlx</td><td>Not ported (Apple MLX has no JS runtime); the same model runs through Laya ONNX</td><td><span class="chip bad">dropped</span></td></tr>
       <tr><td>contextvars, asyncio, threads</td><td>AsyncLocalStorage, Promise/AbortController, worker_threads</td><td><span class="chip">pattern</span></td></tr>
     </tbody>
@@ -128,7 +128,7 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     <div class="card"><h3>Parity map for every test</h3><p>Each of the 3,006 Python tests maps to a TS test or a written exception. <code>pnpm parity:check</code> fails on an unmapped test. LLM calls replay from shared cassettes, offline, in both languages.</p></div>
     <div class="card"><h3>Python quirks kept on purpose</h3><p>A <code>pycompat</code> module reproduces Python's isoformat timestamps, float repr, <code>json.dumps</code> spacing, <code>str.splitlines</code> and regex dialect, so output matches exactly. fnmatch for tool approval is hand-ported (a security boundary), not picomatch.</p></div>
     <div class="card"><h3>Repo conventions</h3><p>Follow the Python repo's AGENTS.md and CONTRIBUTING.md (agent instructions in AGENTS.md only). pnpm workspaces, tsup ESM + CJS, strict tsc, Biome, vitest, changesets, typedoc. Node 22 and 24, Bun and Deno in CI.</p></div>
-    <div class="card"><h3>Small packages, optional peers</h3><p>Providers, Redis, mem0, Temporal, Laya, deepeval and transformers.js are optional peer dependencies, so <code>@continuum/core</code> installs light and runs on edge runtimes.</p></div>
+    <div class="card"><h3>Small packages, optional peers</h3><p>Providers, Redis, mem0, Temporal, Laya, deepeval and transformers.js are optional peer dependencies, so <code>@shyftlabs/continuum-core</code> installs light and runs on edge runtimes.</p></div>
   </div>
 </section>
 
@@ -168,7 +168,7 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
       <thead><tr><th>ID</th><th>Scope</th><th>Depends on</th><th class="num">Hours</th></tr></thead>
       <tbody>
         <tr><td class="id">08-WP1</td><td>Monorepo skeleton: pnpm workspace, tsconfig, Biome, tsup preset, vitest workspace, changesets, typedoc, package template</td><td>—</td><td class="num">12</td></tr>
-        <tr><td class="id">08-WP2</td><td><code>@continuum/test-utils</code>: every fixture and fake (fakeredis → ioredis-mock, respx → MockAgent/msw, monkeypatch → vi.mock) with self-tests</td><td>08-WP1</td><td class="num">16</td></tr>
+        <tr><td class="id">08-WP2</td><td><code>@shyftlabs/continuum-test-utils</code>: every fixture and fake (fakeredis → ioredis-mock, respx → MockAgent/msw, monkeypatch → vi.mock) with self-tests</td><td>08-WP1</td><td class="num">16</td></tr>
         <tr><td class="id">08-WP3</td><td>Parity tooling: <code>pnpm parity:check</code> over 3,006 + 196 playground test nodes</td><td>08-WP1</td><td class="num">8</td></tr>
         <tr><td class="id">08-WP4</td><td>Conformance framework: case schema, Python generators, TS + Python runners, drift and interop jobs</td><td>08-WP1, 08-WP2</td><td class="num">24</td></tr>
         <tr><td class="id">08-WP6</td><td>CI and release: ci, nightly, release (npm provenance), security scan, docs workflows</td><td>08-WP1, 08-WP4</td><td class="num">12</td></tr>
@@ -178,7 +178,7 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
         <tr><td class="id">SPIKE-2</td><td>DeepEval TS: confirm metric parity for the 8 metrics used, and whether dataset builders need the Synthesizer</td><td>—</td><td class="num">3</td></tr>
       </tbody>
     </table></div>
-    <div class="gate">Gate: empty <code>@continuum/core</code> builds ESM + CJS and passes publint/attw; CI green on Node 22/24, Bun, Deno; conformance drift job runs; both spikes have a written result.</div>
+    <div class="gate">Gate: empty <code>@shyftlabs/continuum-core</code> builds ESM + CJS and passes publint/attw; CI green on Node 22/24, Bun, Deno; conformance drift job runs; both spikes have a written result.</div>
   </div>
 
   <div class="phase">
@@ -220,7 +220,7 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
         <tr><td class="id">04-WP4</td><td>MCPUtil and <code>ToolExecutor</code> (approval gate sits here)</td><td>04-WP3, llm types, agent approval types</td><td class="num">16</td></tr>
         <tr><td class="id">04-WP6</td><td>Connectors: Redis, Langfuse, Temporal, vector store, registry</td><td>core helpers</td><td class="num">9</td></tr>
         <tr><td class="id">05-WP3</td><td>Memory config, client, barrel (1,645 lines)</td><td>05-WP2, security, llm</td><td class="num" rowspan="2">≈ 25</td></tr>
-        <tr><td class="id">05-WP6</td><td>Session providers: in-memory (core), Redis and Upstash (<code>@continuum/session-redis</code>)</td><td>05-WP1, Redis connector</td></tr>
+        <tr><td class="id">05-WP6</td><td>Session providers: in-memory (core), Redis and Upstash (<code>@shyftlabs/continuum-session-redis</code>)</td><td>05-WP1, Redis connector</td></tr>
         <tr><td class="id">07-WP2</td><td>Typed wire, Jev/OpenRouter backends, System One contract suite</td><td>07-WP1</td><td class="num" rowspan="3">≈ 22</td></tr>
         <tr><td class="id">07-WP3</td><td>Local NLI (transformers.js) and Laya (ONNX)</td><td>07-WP2, SPIKE-1</td></tr>
         <tr><td class="id">07-WP5</td><td>Temporal workflows: agent, sequential, parallel, loop</td><td>07-WP4</td></tr>
@@ -247,7 +247,7 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
         <tr><td class="id">02-WP3</td><td>Handoff and System One approval handler</td><td>02-WP1, llm untrusted content, System One</td><td class="num">8</td></tr>
         <tr><td class="id">04-WP5</td><td>Tool attention (Milvus + transformers.js embeddings)</td><td>04-WP4</td><td class="num">7</td></tr>
         <tr><td class="id">04-WP7</td><td>CLI and bundled infra (commander)</td><td>04-WP2, 04-WP3</td><td class="num">7</td></tr>
-        <tr><td class="id">05-WP4</td><td>mem0 provider and pre-write gate (<code>@continuum/memory-mem0</code>)</td><td>05-WP3</td><td class="num" rowspan="3">≈ 34</td></tr>
+        <tr><td class="id">05-WP4</td><td>mem0 provider and pre-write gate (<code>@shyftlabs/continuum-memory-mem0</code>)</td><td>05-WP3</td><td class="num" rowspan="3">≈ 34</td></tr>
         <tr><td class="id">05-WP5</td><td><code>IntelligentMemoryClient</code></td><td>05-WP3, <code>LLMClient</code></td></tr>
         <tr><td class="id">05-WP7</td><td><code>SessionClient</code> and barrel (1,422 lines)</td><td>05-WP1, 05-WP6, 05-WP3</td></tr>
       </tbody>
@@ -284,7 +284,7 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     <div class="tbl"><table>
       <thead><tr><th>ID</th><th>Scope</th><th>Depends on</th><th class="num">Hours</th></tr></thead>
       <tbody>
-        <tr><td class="id">07-WP10</td><td>Umbrella <code>@continuum/continuum</code>: root exports, version generation</td><td>every group's public API</td><td class="num">≈ 4</td></tr>
+        <tr><td class="id">07-WP10</td><td>Umbrella <code>shyftlabs-continuum</code>: root exports, version generation</td><td>every group's public API</td><td class="num">≈ 4</td></tr>
         <tr><td class="id">08-WP9</td><td>Scripts (health check, memory bench, structured-output check) and CLI parity fixtures</td><td>04-WP7, health, session</td><td class="num">12</td></tr>
         <tr><td class="id">08-WP7</td><td>Docs: every Python doc page → TS page, typedoc, AGENTS.md; all code blocks compile (runs through every phase)</td><td>each group's API being final</td><td class="num">80</td></tr>
         <tr><td class="id">REL</td><td><code>2.1.0-alpha.0</code> → beta (external testers) → <code>2.1.0</code>; parity map at 100% mapped</td><td>all of the above</td><td class="num">≈ 12</td></tr>
@@ -381,7 +381,7 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   <div class="tbl"><table>
     <thead><tr><th>#</th><th>Decision</th><th>Default the plan uses</th></tr></thead>
     <tbody>
-      <tr><td class="num">1</td><td>npm scope and package names</td><td><code>@continuum/*</code> as in the specs. The scope is not registered on npm under any package yet, but ownership could not be checked; <code>@shyftlabs/*</code> is the fallback.</td></tr>
+      <tr><td class="num">1</td><td>npm scope and package names</td><td><code>@shyftlabs/continuum-*</code> as in the specs. The scope is not registered on npm under any package yet, but ownership could not be checked; <code>@shyftlabs/*</code> is the fallback.</td></tr>
       <tr><td class="num">2</td><td>Repo: new <code>shyftlabs/continuum-ts</code> or a folder in the Python repo</td><td>New repo <code>continuum-ts</code></td></tr>
       <tr><td class="num">3</td><td>Where the conformance suite lives</td><td><code>conformance/</code> in the TS repo; Python CI checks it out</td></tr>
       <tr><td class="num">4</td><td>Playground frontends</td><td>Move commerce-chat as is; drop assortment</td></tr>

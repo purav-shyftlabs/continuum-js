@@ -1,13 +1,13 @@
 // Port of continuum/llm/context_management.py: progressive context compression (summarise older
 // messages, fall back to truncation) with an LRU summary cache, spans and metrics. Value types are
 // in context-management-types.ts.
-import { getLogger, pyFixed, pyStr, settings } from "@continuum/core";
+import { getLogger, pyFixed, pyStr, settings } from "@shyftlabs/continuum-core";
 import {
   getMetricsCollector,
   type MetricsCollector,
   SpanScope,
   truncateData,
-} from "@continuum/observability";
+} from "@shyftlabs/continuum-observability";
 // Circular with client.ts (Python's `from continuum.llm import LLMClient`): only used at call time.
 import { LLMClient } from "./client.js";
 import { LLMConfig } from "./config.js";

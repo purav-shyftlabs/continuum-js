@@ -5,7 +5,7 @@ import {
   captureLogs,
   mockFetch,
   overrideSettings,
-} from "@continuum/test-utils";
+} from "@shyftlabs/continuum-test-utils";
 import { describe, it } from "vitest";
 import { HeadroomClient } from "../../src/index.js";
 

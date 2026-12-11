@@ -2,7 +2,7 @@
 // DebateAgent ordered capture + Forkable: pro (stage 0), con (stage 1) and judge (stage 2) land as
 // contiguous stage-indexed segments; a debater fork re-runs the round, a judge fork re-runs only the
 // judge with cached arguments; lineage is stamped. Topics and overrides are generated.
-import { type DecisionTrace, StepKind, TraceRecorder } from "@continuum/trace";
+import { type DecisionTrace, StepKind, TraceRecorder } from "@shyftlabs/continuum-trace";
 import fc from "fast-check";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {

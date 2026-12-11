@@ -6,7 +6,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
-import { ChatMessage } from "@continuum/llm";
+import { ChatMessage } from "@shyftlabs/continuum-llm";
 import { MANIFEST, type Manifest, sessionProvider, traceStore } from "./_shared.ts";
 
 // JSON round trip: Python's to_dict() and the TS dicts compare as plain JSON (undefined dropped).

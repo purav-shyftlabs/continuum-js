@@ -1,6 +1,6 @@
 // Deterministic pre-classifier before optional LLM tier classification
 // (continuum.agent.smart_layer.heuristics).
-import { PY_WHITESPACE_CLASS, pyLen, pyStrip } from "@continuum/core";
+import { PY_WHITESPACE_CLASS, pyLen, pyStrip } from "@shyftlabs/continuum-core";
 import type { ProductTier } from "./types.js";
 
 /** Frontier-style cues (hardest reasoning / proofs / deep theory). */

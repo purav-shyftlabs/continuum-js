@@ -1,5 +1,5 @@
 // The PolicyDenied brand (Python's PolicyDeniedError marker mixin) and ModelAccessDeniedError,
-// moved here from agent/exceptions.py so @continuum/llm can raise it without depending on the
+// moved here from agent/exceptions.py so @shyftlabs/continuum-llm can raise it without depending on the
 // agent package (spec 03 section 1.5); the agent group re-exports both classes.
 import { OrchestratorError } from "./index.js";
 

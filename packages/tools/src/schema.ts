@@ -1,5 +1,5 @@
 // Port of continuum/tools/schema.py: LLM-compatible schema normalisation and argument validation (F5).
-import { compareCodePoints, getLogger, isPlainObject, pyRepr } from "@continuum/core";
+import { compareCodePoints, getLogger, isPlainObject, pyRepr } from "@shyftlabs/continuum-core";
 import { ToolArgumentError } from "./exceptions.js";
 
 const logger = getLogger("continuum.tools.schema");

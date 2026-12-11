@@ -8,10 +8,14 @@ import {
   createRunContext,
   ResponseStatus,
   type RunContext,
-} from "@continuum/agent";
-import type { ParallelAgent, ScatterAgent, WorkflowRunner } from "@continuum/agent/workflow";
-import { getLogger, locateContainer, settings } from "@continuum/core";
-import { LLMConfig } from "@continuum/llm";
+} from "@shyftlabs/continuum-agent";
+import type {
+  ParallelAgent,
+  ScatterAgent,
+  WorkflowRunner,
+} from "@shyftlabs/continuum-agent/workflow";
+import { getLogger, locateContainer, settings } from "@shyftlabs/continuum-core";
+import { LLMConfig } from "@shyftlabs/continuum-llm";
 
 const logger = getLogger("workflows");
 

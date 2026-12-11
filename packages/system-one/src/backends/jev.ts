@@ -6,7 +6,13 @@
 // never sleeping past the call's timeout; a timeout is not retried (the budget is spent). Every
 // failure is a SystemOneError, and none carries the response body: a 4xx body can echo the request,
 // which is the very state being classified.
-import { isPlainObject, pyFloatRepr, pyReprStr, pyStrip, settings } from "@continuum/core";
+import {
+  isPlainObject,
+  pyFloatRepr,
+  pyReprStr,
+  pyStrip,
+  settings,
+} from "@shyftlabs/continuum-core";
 import {
   SystemOneBackendError,
   SystemOneNotConfiguredError,

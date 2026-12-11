@@ -3,9 +3,9 @@
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { pyJsonDumps, pyStrip } from "@continuum/core";
-import { LLMConfig } from "@continuum/llm";
-import { mockFetch } from "@continuum/test-utils";
+import { pyJsonDumps, pyStrip } from "@shyftlabs/continuum-core";
+import { LLMConfig } from "@shyftlabs/continuum-llm";
+import { mockFetch } from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { OpenAIProvider, timingProbe } from "../../src/index.js";

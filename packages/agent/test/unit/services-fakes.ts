@@ -2,9 +2,9 @@
 // SessionService): a scripted tool executor, a memory client over real MemoryEntry rows, a session
 // client, and identifier/label generators.
 
-import type { ToolCall } from "@continuum/llm";
-import { MemoryEntry, MemorySearchResult } from "@continuum/memory";
-import { captureLogs } from "@continuum/test-utils";
+import type { ToolCall } from "@shyftlabs/continuum-llm";
+import { MemoryEntry, MemorySearchResult } from "@shyftlabs/continuum-memory";
+import { captureLogs } from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { type Mock, vi } from "vitest";
 import {

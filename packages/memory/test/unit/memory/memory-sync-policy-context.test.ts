@@ -3,7 +3,12 @@
 // F12 (a worker thread starting with an empty context and skipping the gate) cannot happen. The
 // intent is kept: a synchronous tool wrapper that returns the client's promise still runs under the
 // run's ambient policy (AsyncLocalStorage), and nothing set inside a call leaks back out.
-import { getActivePolicy, PolicyStore, setActivePolicy, useActivePolicy } from "@continuum/core";
+import {
+  getActivePolicy,
+  PolicyStore,
+  setActivePolicy,
+  useActivePolicy,
+} from "@shyftlabs/continuum-core";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { MemoryAccessDeniedError, type MemoryClient } from "../../../src/index.js";

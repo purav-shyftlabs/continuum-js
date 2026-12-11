@@ -1,5 +1,5 @@
 // Policy fixtures shared by the memory policy-gate tests (Python `_deny`, `create_run_context`).
-import { AccessPolicy, type PolicyRunContext, PolicyStore } from "@continuum/core";
+import { AccessPolicy, type PolicyRunContext, PolicyStore } from "@shyftlabs/continuum-core";
 import fc from "fast-check";
 
 /** A store with one deny policy for `labels` on `resources`. */

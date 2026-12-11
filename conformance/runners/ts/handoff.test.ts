@@ -1,13 +1,13 @@
-// handoff conformance (02-WP3): fixtures/handoff against @continuum/agent's handoff history and
+// handoff conformance (02-WP3): fixtures/handoff against @shyftlabs/continuum-agent's handoff history and
 // manager, and the System One approval handler (byte-exact text, spec 02 sections 3.5 and 3.6).
-import { type IContainer, setContainerLocator, settings } from "@continuum/core";
+import { type IContainer, setContainerLocator, settings } from "@shyftlabs/continuum-core";
 import {
   clearClassifierCache,
   SystemOneBackendError,
   SystemOneCapabilities,
   type SystemOneClassifier,
   SystemOneRawResult,
-} from "@continuum/system-one";
+} from "@shyftlabs/continuum-system-one";
 import { ToolApprovalRequest } from "../../../packages/agent/src/approval.js";
 import {
   extractNestedHistory,

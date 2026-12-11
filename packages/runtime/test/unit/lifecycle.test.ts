@@ -1,7 +1,7 @@
 // TS-only: OrchestratorLifecycle (spec 06 §3.10, §4.7) over generated configurations: the
 // validate_configuration matrix, the state machine, component tracking, shutdown callbacks and order,
 // signal-handler registration per runtime, async dispose and the global manager.
-import { captureLogs, overrideSettings } from "@continuum/test-utils";
+import { captureLogs, overrideSettings } from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
@@ -31,7 +31,7 @@ const fake = vi.hoisted(() => ({
   memEnabled: true,
 }));
 
-vi.mock("@continuum/memory", async (orig) => ({
+vi.mock("@shyftlabs/continuum-memory", async (orig) => ({
   ...(await orig<object>()),
   initializeGlobalMemory: () => fake.memInit,
   getGlobalMemoryClient: () => ({
@@ -41,11 +41,11 @@ vi.mock("@continuum/memory", async (orig) => ({
   }),
   resetGlobalMemory: () => void fake.calls.push("memory.reset"),
 }));
-vi.mock("@continuum/session", async (orig) => ({
+vi.mock("@shyftlabs/continuum-session", async (orig) => ({
   ...(await orig<object>()),
   initializeGlobalSessionClient: () => fake.sessionInit,
 }));
-vi.mock("@continuum/observability", async (orig) => {
+vi.mock("@shyftlabs/continuum-observability", async (orig) => {
   const manager = {
     get isEnabled() {
       return fake.obsEnabled;

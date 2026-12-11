@@ -1,4 +1,4 @@
-# @continuum/tools
+# @shyftlabs/continuum-tools
 
 The tool layer of Continuum (port of `continuum.tools`): the MCP servers (`MCPServerStdio`,
 `MCPServerSse`, `MCPServerStreamableHttp`, and the in-process `MCPServerFunction` with `functionTool` /
@@ -13,11 +13,11 @@ pinning (`snapshotToolDigests`, `diffCatalogs`, `loadPins`, `savePins`, `approve
 `renameServer`, `reviewServer`).
 
 ```bash
-npm install @continuum/tools @modelcontextprotocol/sdk zod
+npm install @shyftlabs/continuum-tools @modelcontextprotocol/sdk zod
 ```
 
 ```ts
-import { functionTool, MCPServerFunction, MCPServerStdio } from "@continuum/tools";
+import { functionTool, MCPServerFunction, MCPServerStdio } from "@shyftlabs/continuum-tools";
 import { z } from "zod";
 
 const add = functionTool((args) => Number(args.a) + Number(args.b), {
@@ -30,7 +30,7 @@ const files = new MCPServerStdio({ command: "npx", args: ["-y", "@modelcontextpr
 await files.connect(); // then: new BaseAgent({ mcpServers: [math, files], ... })
 ```
 
-Subpath exports: `@continuum/tools/exceptions`, `/types`, `/schema`, `/naming`, `/hardening`,
+Subpath exports: `@shyftlabs/continuum-tools/exceptions`, `/types`, `/schema`, `/naming`, `/hardening`,
 `/pinning` (pure review helpers, edge-safe) and `/pinning-fs` (pin-file I/O, Node/Bun/Deno).
 
 Differences from Python:

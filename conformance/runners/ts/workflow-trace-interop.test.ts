@@ -7,8 +7,8 @@
 // CONTINUUM_PY) with the SDK at reference/continuum-python/src (or CONTINUUM_PY_SRC).
 import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { setContainerLocator } from "@continuum/core";
-import { getTraceStore, type RedisTraceStore } from "@continuum/trace";
+import { setContainerLocator } from "@shyftlabs/continuum-core";
+import { getTraceStore, type RedisTraceStore } from "@shyftlabs/continuum-trace";
 import { afterEach, describe, expect, it } from "vitest";
 import { CASSETTE_DIR, cassette } from "../../../packages/test-utils/src/cassette.ts";
 import { overrideSettings } from "../../../packages/test-utils/src/settings.ts";

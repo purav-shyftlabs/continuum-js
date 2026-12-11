@@ -55,9 +55,9 @@ export class AgentRegistry {
   getRunner(): AgentRunner {
     if (this._runner !== null) return this._runner;
     if (this._runnerFactory === null) {
-      // Python falls back to `AgentRunner()` here; that default lands with @continuum/agent (01-WP6).
+      // Python falls back to `AgentRunner()` here; that default lands with @shyftlabs/continuum-agent (01-WP6).
       throw new Error(
-        "No runner factory set: the default AgentRunner needs @continuum/agent (01-WP6); call setRunnerFactory() first",
+        "No runner factory set: the default AgentRunner needs @shyftlabs/continuum-agent (01-WP6); call setRunnerFactory() first",
       );
     }
     this._runner = this._runnerFactory();

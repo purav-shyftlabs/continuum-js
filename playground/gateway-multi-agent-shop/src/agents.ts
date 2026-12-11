@@ -1,8 +1,13 @@
 // Ported from playground/gateway-multi-agent-shop/agents.py: reusable sub-agent definitions.
 // All agents accept gatewayMode so the Smart Gateway can route each agent independently using its
 // own tier (strict / modest / quality).
-import { AgentConfig, AgentMemoryConfig, type AgentTool, BaseAgent } from "@continuum/agent";
-import type { ToolExecutor } from "@continuum/tools";
+import {
+  AgentConfig,
+  AgentMemoryConfig,
+  type AgentTool,
+  BaseAgent,
+} from "@shyftlabs/continuum-agent";
+import type { ToolExecutor } from "@shyftlabs/continuum-tools";
 
 const noMemory = (): AgentMemoryConfig =>
   new AgentMemoryConfig({ searchMemories: false, storeMemories: false });

@@ -2,7 +2,7 @@
 // publishActivePolicy publishes the workflow agent's policy context for an execute() call, with the
 // RunContext positional or in an options object, and is a no-op without one. Labels and names are
 // generated. TestAllWorkflowExecutesDecorated checks every orchestrator's execute() carries the marker.
-import { getActivePolicy, PolicyStore } from "@continuum/core";
+import { getActivePolicy, PolicyStore } from "@shyftlabs/continuum-core";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import {

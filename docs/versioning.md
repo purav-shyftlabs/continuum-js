@@ -4,11 +4,11 @@ How Continuum for TypeScript's version number is defined, exposed at runtime, an
 
 ## TL;DR
 
-- **One version for every package:** all published `@continuum/*` packages carry the same version (a
+- **One version for every package:** all published `@shyftlabs/continuum-*` packages carry the same version (a
   changesets `fixed` group), mirroring Python's single version.
 - **One source of truth per package:** the `version` field of its `package.json`, written by
   `changeset version`. Nobody edits it by hand.
-- **Runtime access:** `VERSION` (and `__version__` from `@continuum/continuum`) is injected from
+- **Runtime access:** `VERSION` (and `__version__` from `shyftlabs-continuum`) is injected from
   `package.json` at build time; it is **not** a second hardcoded copy.
 - **Scheme:** [Semantic Versioning](https://semver.org/spec/v2.0.0.html), `MAJOR.MINOR.PATCH`, with
   pre-releases `2.1.0-alpha.N` while the port is incomplete.
@@ -23,14 +23,14 @@ Each package's version lives in its `package.json`:
 
 ```json
 {
-  "name": "@continuum/agent",
+  "name": "@shyftlabs/continuum-agent",
   "version": "2.1.0-alpha.0"
 }
 ```
 
-`.changeset/config.json` puts every package in one fixed group (`"fixed": [["@continuum/*"]]`), so
-`changeset version` bumps them all to the same number. Private packages (`@continuum/test-utils`, the
-conformance suite, the playground apps) are ignored. `npm view @continuum/agent version` and the npm
+`.changeset/config.json` puts every package in one fixed group (`"fixed": [["shyftlabs-continuum", "@shyftlabs/continuum-*"]]`), so
+`changeset version` bumps them all to the same number. Private packages (`@shyftlabs/continuum-test-utils`, the
+conformance suite, the playground apps) are ignored. `npm view @shyftlabs/continuum-agent version` and the npm
 package page always reflect that field.
 
 ## How `VERSION` works
@@ -50,7 +50,7 @@ The shared tsup preset (`tools/tsup.preset.ts`) replaces `__CONTINUUM_VERSION__`
 carry the version they were built from, and they cannot drift from what npm reports.
 
 ```ts
-import { __version__, VERSION } from "@continuum/continuum";
+import { __version__, VERSION } from "shyftlabs-continuum";
 
 console.log(VERSION === __version__); // true: the umbrella's version, as Python's continuum.__version__
 ```
@@ -140,9 +140,9 @@ If you publish by hand instead of via the workflow:
    ```
 6. **Verify** (bypass the npm cache, which can serve older metadata briefly after a publish):
    ```bash
-   npm view @continuum/continuum@x.y.z version --prefer-online
-   npm install --prefer-online "@continuum/continuum@x.y.z"
-   node -e 'import("@continuum/continuum").then((m) => console.log(m.VERSION))'   # -> x.y.z
+   npm view shyftlabs-continuum@x.y.z version --prefer-online
+   npm install --prefer-online "shyftlabs-continuum@x.y.z"
+   node -e 'import("shyftlabs-continuum").then((m) => console.log(m.VERSION))'   # -> x.y.z
    ```
 7. **Tag it:** `git tag vx.y.z && git push origin vx.y.z`.
 
@@ -158,7 +158,7 @@ A manual publish has no provenance attestation; prefer the workflow.
   within 72 hours and never lets the number be reused): ship the next patch version, and
   `npm deprecate` the broken one.
 - **dist-tags:** publishing a pre-release without `--tag` moves `latest` to it. The workflow always
-  passes the tag; do the same by hand. `npm dist-tag ls @continuum/continuum` shows where each tag points.
+  passes the tag; do the same by hand. `npm dist-tag ls shyftlabs-continuum` shows where each tag points.
 - **One version, all packages:** a fix in one package still releases every package at the new number.
   That is intended: users pin one version for the whole SDK.
 

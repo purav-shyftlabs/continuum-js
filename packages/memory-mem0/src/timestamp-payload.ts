@@ -3,7 +3,7 @@
 // stores `createdAt`/`updatedAt`. The wrapper writes the Python spelling and hands mem0ai its own
 // spelling on every read, so a row keeps its timestamps whichever runtime wrote or reads it.
 
-import { ContextVar } from "@continuum/core";
+import { ContextVar } from "@shyftlabs/continuum-core";
 
 type Payload = Record<string, unknown>;
 type Hit = { payload?: Payload } | null | undefined;

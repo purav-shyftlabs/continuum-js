@@ -1,6 +1,6 @@
 // Port of continuum/agent/utils/context_utils.py.
-import { type PolicyStore, useActivePolicy } from "@continuum/core";
-import type { ToolContextState } from "@continuum/tools";
+import { type PolicyStore, useActivePolicy } from "@shyftlabs/continuum-core";
+import type { ToolContextState } from "@shyftlabs/continuum-tools";
 import { generateRunId } from "../types/enums.js";
 import { RunContext } from "../types/run-context.js";
 

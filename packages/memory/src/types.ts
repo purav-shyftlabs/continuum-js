@@ -1,6 +1,6 @@
 // Port of continuum/memory/types.py: memory data models and the provenance metadata keys.
 // Fields are camelCase; toDict() and the mem0 converters keep Python's snake_case wire keys.
-import { isPlainObject, pyIsoformat } from "@continuum/core";
+import { isPlainObject, pyIsoformat } from "@shyftlabs/continuum-core";
 import { truthy } from "./truthy.js";
 
 /**

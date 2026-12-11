@@ -1,6 +1,6 @@
 // Port of continuum/agent/utils/circuit_breaker.py: protects against cascading failures.
 // JS is single-threaded, so the Python lock is not needed.
-import { pyFixed } from "@continuum/core";
+import { pyFixed } from "@shyftlabs/continuum-core";
 
 /** Circuit breaker states. */
 export const CircuitState = {

@@ -9,8 +9,8 @@ import {
   redactDict,
   redactSensitiveValues,
   setErrorReporter,
-} from "@continuum/core";
-import { overrideSettings } from "@continuum/test-utils";
+} from "@shyftlabs/continuum-core";
+import { overrideSettings } from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {

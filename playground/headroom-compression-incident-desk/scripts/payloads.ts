@@ -1,8 +1,8 @@
 // Ported from the scenario payload builders of playground/headroom-compression-incident-desk/
 // benchmark.py (s11 is shared with e2e_test.py's s11_file_read_stale). Each builder returns the
 // message list one scenario sends to the sidecar's /v1/compress.
-import { pyJsonDumps } from "@continuum/core";
-import type { HeadroomMessage } from "@continuum/headroom";
+import { pyJsonDumps } from "@shyftlabs/continuum-core";
+import type { HeadroomMessage } from "@shyftlabs/continuum-headroom";
 import {
   formatRunbookResults,
   generateFailedOrders,

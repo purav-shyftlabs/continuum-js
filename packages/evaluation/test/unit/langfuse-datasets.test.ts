@@ -1,5 +1,5 @@
 // TS-only: LangfuseDatasetClient against a fake observability wrapper (spec 07 §2, §3.7).
-import { type IContainer, setContainerLocator } from "@continuum/core";
+import { type IContainer, setContainerLocator } from "@shyftlabs/continuum-core";
 import fc from "fast-check";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {

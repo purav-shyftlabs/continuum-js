@@ -1,4 +1,4 @@
-# @continuum/headroom
+# @shyftlabs/continuum-headroom
 
 Headroom prompt compression for Continuum (port of `continuum.llm.headroom`): `HeadroomClient` (the
 `headroom proxy` sidecar's HTTP API), `HeadroomCompressor` (fail-open/fail-closed policy, per-run
@@ -7,7 +7,7 @@ anti-forgery set of issued CCR hashes, retrieve-result protection), the reserved
 (`useRunCompressorIfEnabled`, `getHeadroomCompressor`, ...).
 
 ```bash
-npm install @continuum/headroom
+npm install @shyftlabs/continuum-headroom
 # .env: run the `headroom proxy` sidecar and point Continuum at it
 HEADROOM_ENABLED=true
 HEADROOM_MODE=endpoint

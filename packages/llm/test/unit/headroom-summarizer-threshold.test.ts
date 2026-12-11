@@ -2,7 +2,7 @@
 //
 // With Headroom on, the summarizer's trigger is raised to max(compression_threshold,
 // headroom_context_threshold): a user's higher threshold wins, a lower bump never lowers it.
-import { overrideSettings } from "@continuum/test-utils";
+import { overrideSettings } from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";
 import { ProgressiveContextManager } from "../../src/context-management.js";

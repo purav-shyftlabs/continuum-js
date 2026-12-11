@@ -1,8 +1,8 @@
-// Same fix as @continuum/llm-openai openai-common.ts (the SDKs share the Stainless core and its bugs).
+// Same fix as @shyftlabs/continuum-llm-openai openai-common.ts (the SDKs share the Stainless core and its bugs).
 import Anthropic from "@anthropic-ai/sdk";
-import { flushSseEvents, patchSdkTransport } from "@continuum/llm";
+import { flushSseEvents, patchSdkTransport } from "@shyftlabs/continuum-llm";
 
-/** Re-exported for the SSE tests; the fix lives in `@continuum/llm`. */
+/** Re-exported for the SSE tests; the fix lives in `@shyftlabs/continuum-llm`. */
 export { flushSseEvents };
 
 /**

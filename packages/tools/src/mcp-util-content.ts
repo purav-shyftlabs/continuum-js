@@ -1,6 +1,6 @@
 // Port of continuum/tools/util.py `MCPUtil._extract_mcp_content` and the pydantic
 // `model_dump(mode="json")` of MCP content items (spec 04 section 3, items 5 and 7).
-import { getLogger, isPlainObject, pyJsonDumps, pyStr } from "@continuum/core";
+import { getLogger, isPlainObject, pyJsonDumps, pyStr } from "@shyftlabs/continuum-core";
 
 const logger = getLogger("continuum.tools.util");
 

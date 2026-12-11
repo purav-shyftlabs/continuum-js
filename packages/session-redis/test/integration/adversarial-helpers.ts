@@ -1,6 +1,6 @@
 // Helpers shared by the two halves of the ported test_session_adversarial.py suite.
-import { getLogger, type OrchestratorLogger } from "@continuum/core";
-import type { ChatMessage } from "@continuum/session";
+import { getLogger, type OrchestratorLogger } from "@shyftlabs/continuum-core";
+import type { ChatMessage } from "@shyftlabs/continuum-session";
 import type { Redis } from "ioredis";
 import type { RedisSessionProvider } from "../../src/index.js";
 import { makeConfig, provider } from "./live.js";

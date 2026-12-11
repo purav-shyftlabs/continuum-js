@@ -1,7 +1,7 @@
 // TS-only: lifecycle client steps against the real optional imports (spec 06 §4.2, §4.7): the
-// @continuum/temporal peer resolves, observability waits for the langfuse loader, a missing
+// @shyftlabs/continuum-temporal peer resolves, observability waits for the langfuse loader, a missing
 // @temporalio/* peer takes the "not installed" branch, and signal listeners are registered once.
-import { captureLogs, overrideSettings } from "@continuum/test-utils";
+import { captureLogs, overrideSettings } from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { OrchestratorLifecycle } from "../../src/index.js";
@@ -9,7 +9,7 @@ import { initializeClients, lifecycleInternals } from "../../src/lifecycle-clien
 
 const loader = vi.hoisted(() => ({ done: false, release: () => {} }));
 
-vi.mock("@continuum/observability", async (orig) => {
+vi.mock("@shyftlabs/continuum-observability", async (orig) => {
   const manager = { isEnabled: true };
   return {
     ...(await orig<object>()),
@@ -34,7 +34,7 @@ afterEach(() => {
 });
 
 describe("lifecycle clients", () => {
-  it("resolves the real @continuum/temporal module", async () => {
+  it("resolves the real @shyftlabs/continuum-temporal module", async () => {
     const temporal = await lifecycleInternals.importTemporal();
     expect(typeof temporal.getTemporalClient).toBe("function");
     expect(typeof temporal.getWorkerManager).toBe("function");

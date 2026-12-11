@@ -4,7 +4,7 @@
 // repair. Counts use the registered js-tiktoken tokenizer, as Python uses tiktoken; exact counts
 // over generated messages are pinned by conformance/fixtures/context-window. The properties at the
 // end check the truncation invariants over generated histories.
-import { settings } from "@continuum/core";
+import { settings } from "@shyftlabs/continuum-core";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import {

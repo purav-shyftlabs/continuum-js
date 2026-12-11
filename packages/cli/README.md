@@ -1,11 +1,11 @@
-# @continuum/cli
+# @shyftlabs/continuum-cli
 
 The `continuum` command (port of `continuum.cli`): one command to bring up the bundled
 docker-compose infra stack, and offline review of MCP tool catalogues.
 
 ```bash
-npm install -D @continuum/cli     # or run it with npx @continuum/cli
-npx @continuum/cli up [minimal|standard|full]   # default: minimal
+npm install -D @shyftlabs/continuum-cli     # or run it with npx @shyftlabs/continuum-cli
+npx @shyftlabs/continuum-cli up [minimal|standard|full]   # default: minimal
 continuum down [-v]
 continuum status
 continuum logs [SERVICE] [-f]

@@ -1,9 +1,9 @@
-// `@continuum/session-redis/upstash`: the Redis session provider over Upstash's REST API, for edge
+// `@shyftlabs/continuum-session-redis/upstash`: the Redis session provider over Upstash's REST API, for edge
 // runtimes without TCP (spec 05 §4.7, a TS-only extension). Same keys, JSON and command order as
 // the ioredis provider, so Python, Node and edge processes share one session store. Importing this
 // entry registers the "upstash" provider.
 
-import { registerProvider, type SessionConfig } from "@continuum/session";
+import { registerProvider, type SessionConfig } from "@shyftlabs/continuum-session";
 import { Redis } from "@upstash/redis";
 import { RedisLikeSessionProvider } from "./base-provider.js";
 import type { RedisLikeProviderOptions } from "./connection.js";

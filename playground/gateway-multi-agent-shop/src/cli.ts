@@ -7,8 +7,8 @@ import { randomUUID } from "node:crypto";
 import { createInterface } from "node:readline/promises";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { LogLevel, setupLogging } from "@continuum/core";
-import { bindPrincipal } from "@continuum/session";
+import { LogLevel, setupLogging } from "@shyftlabs/continuum-core";
+import { bindPrincipal } from "@shyftlabs/continuum-session";
 import { defaultConfig } from "./config.ts";
 import {
   createWorkflow,
@@ -173,8 +173,8 @@ async function main(): Promise<void> {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  await import("@continuum/runtime");
-  await import("@continuum/llm-openai/register");
+  await import("@shyftlabs/continuum-runtime");
+  await import("@shyftlabs/continuum-llm-openai/register");
   await import("../../_shared/providers.ts");
   await main();
 }

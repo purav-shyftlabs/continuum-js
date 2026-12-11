@@ -1,7 +1,7 @@
 // TS-only: shared fakes for the ported AgentRunner tests: a runner wired with null services, scripted
 // LLM clients, a fake session client, a stub workflow agent and identifier generators.
-import { type IContainer, PyDateTime } from "@continuum/core";
-import { SessionMetadata } from "@continuum/session";
+import { type IContainer, PyDateTime } from "@shyftlabs/continuum-core";
+import { SessionMetadata } from "@shyftlabs/continuum-session";
 import fc from "fast-check";
 import { type Mock, vi } from "vitest";
 import {

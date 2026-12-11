@@ -6,7 +6,7 @@
 // AgentRunner replays the same cassette (the whole request body must match, in any order) and must
 // return the same response and the byte-identical serialized decision trace.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { setContainerLocator } from "@continuum/core";
+import { setContainerLocator } from "@shyftlabs/continuum-core";
 import { afterEach, describe, expect, it } from "vitest";
 import { CASSETTE_DIR, cassette } from "../../../packages/test-utils/src/cassette.ts";
 import { overrideSettings } from "../../../packages/test-utils/src/settings.ts";

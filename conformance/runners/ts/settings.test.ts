@@ -1,5 +1,5 @@
-// settings conformance: the cases in fixtures/settings against @continuum/core's Settings.
-import { getLogger, resolveMilvusUri, SETTINGS_FIELDS, Settings } from "@continuum/core";
+// settings conformance: the cases in fixtures/settings against @shyftlabs/continuum-core's Settings.
+import { getLogger, resolveMilvusUri, SETTINGS_FIELDS, Settings } from "@shyftlabs/continuum-core";
 import { defineArea } from "./cases.js";
 
 const camel = (s: string): string => s.replace(/_([a-z])/g, (_m, c: string) => c.toUpperCase());

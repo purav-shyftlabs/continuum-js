@@ -1,7 +1,12 @@
 // Ported from tests/unit/test_log_canary.py @ continuum 2.1.0 (fa2f7de)
 // The workflow merge canaries: a merge prompt carries every branch's full output and the original
 // request, logged at INFO, so it must go through logContent. Surrounding text is generated.
-import { assertClean, CANARY, captureLogs, overrideSettings } from "@continuum/test-utils";
+import {
+  assertClean,
+  CANARY,
+  captureLogs,
+  overrideSettings,
+} from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { describe, it } from "vitest";
 import {

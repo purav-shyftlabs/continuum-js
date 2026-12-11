@@ -2,7 +2,7 @@
 //
 // Real LLM API calls through the realLlmClient fixture (DEFAULT_LLM_MODEL, temperature 0, 256
 // tokens); every test skips when the model's provider key is not set.
-import { test as base, skipOnApiError } from "@continuum/test-utils";
+import { test as base, skipOnApiError } from "@shyftlabs/continuum-test-utils";
 import { describe, expect, type TestContext } from "vitest";
 import type { LLMClient } from "../../src/client.js";
 

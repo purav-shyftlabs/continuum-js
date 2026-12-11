@@ -1,7 +1,7 @@
 # Temporal — Docker Compose Setup
 
 The `continuum` CLI ships the same `docker-compose.yml` as the Python package (a byte copy, in
-`@continuum/cli`). Temporal services belong to its `full` profile, so they don't run by default.
+`@shyftlabs/continuum-cli`). Temporal services belong to its `full` profile, so they don't run by default.
 
 ```bash
 # Start everything (Redis + Milvus + Langfuse + Temporal)
@@ -95,7 +95,7 @@ use it.
 ## Health check
 
 ```ts
-import { checkAllHealth } from "@continuum/continuum";
+import { checkAllHealth } from "shyftlabs-continuum";
 
 const result = await checkAllHealth();
 console.log(result.checks.find((c) => c.name === "temporal")?.toDict());

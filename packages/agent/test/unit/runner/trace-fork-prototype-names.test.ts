@@ -1,8 +1,8 @@
 // TS-only regression (no Python counterpart): fork resolves agent names from a stored trace as own
 // registry keys, so a valid name that is also an Object.prototype member ("toString", "constructor",
 // "__proto__", ...) is "not in registry" (Python's dict.get), never a built-in registered as an agent.
-import { overrideSettings } from "@continuum/test-utils";
-import { DecisionStep, DecisionTrace, getTraceStore, StepKind } from "@continuum/trace";
+import { overrideSettings } from "@shyftlabs/continuum-test-utils";
+import { DecisionStep, DecisionTrace, getTraceStore, StepKind } from "@shyftlabs/continuum-trace";
 import fc from "fast-check";
 import { afterEach, describe, expect, it } from "vitest";
 import { makeRunner, runs } from "./runner-fakes.js";

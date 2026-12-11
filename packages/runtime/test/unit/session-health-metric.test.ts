@@ -2,7 +2,7 @@
 //
 // The `session_persistence` health check (TestHealthCheck). The gauge half (TestMetric) is ported in
 // packages/session-redis/test/unit/session-health-metric.test.ts.
-import { overrideSettings } from "@continuum/test-utils";
+import { overrideSettings } from "@shyftlabs/continuum-test-utils";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { getContainer, HealthCheck, HealthStatus, resetContainer } from "../../src/index.js";
 

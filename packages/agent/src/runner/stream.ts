@@ -1,14 +1,14 @@
 // Port of continuum/agent/runner.py run_stream (01-WP7): the workflow fallback, the prepare-failure
 // events, the model_tier router path and the error contract. The turn loop is in stream-loop.ts;
 // the producer/channel design (spec 01 §4.1) is in stream-channel.ts.
-import { type PolicyStore, pyStr, useActivePolicy } from "@continuum/core";
-import { useRunCompressorIfEnabled } from "@continuum/headroom";
+import { type PolicyStore, pyStr, useActivePolicy } from "@shyftlabs/continuum-core";
+import { useRunCompressorIfEnabled } from "@shyftlabs/continuum-headroom";
 import {
   forkTraceContext,
   isObservabilityDeferred,
   observabilityReady,
-} from "@continuum/observability";
-import { StepKind, type TraceRecorder } from "@continuum/trace";
+} from "@shyftlabs/continuum-observability";
+import { StepKind, type TraceRecorder } from "@shyftlabs/continuum-trace";
 import type { BaseAgent } from "../base.js";
 import { pyTruthy } from "../execution/format.js";
 import { bindTraceContext } from "../execution/run-lifecycle.js";

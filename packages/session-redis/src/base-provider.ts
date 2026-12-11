@@ -9,8 +9,8 @@ import {
   PyDateTime,
   pyJsonDumps,
   pyJsonLoads,
-} from "@continuum/core";
-import { type ObserveOptions, observe } from "@continuum/observability";
+} from "@shyftlabs/continuum-core";
+import { type ObserveOptions, observe } from "@shyftlabs/continuum-observability";
 import {
   type ChatMessage,
   computeSessionId,
@@ -23,7 +23,7 @@ import {
   SessionNotFoundError,
   sessionMessagesKey,
   sessionMetadataKey,
-} from "@continuum/session";
+} from "@shyftlabs/continuum-session";
 import { RedisLikeConnection } from "./connection.js";
 import { errorMessage, isCorrupt, parseMetadata } from "./parse.js";
 import type { RedisLike } from "./redis-like.js";

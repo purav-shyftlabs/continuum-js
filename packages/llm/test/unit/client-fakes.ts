@@ -1,5 +1,5 @@
 // TS-only helpers for the LLMClient tests: a fake provider and the seams Python tests patch.
-import type { ISessionClient } from "@continuum/core";
+import type { ISessionClient } from "@shyftlabs/continuum-core";
 import { type MockInstance, vi } from "vitest";
 import { internals } from "../../src/client.js";
 import type { ProviderLike } from "../../src/providers/base.js";

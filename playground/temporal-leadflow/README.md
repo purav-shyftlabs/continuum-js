@@ -15,7 +15,7 @@ handoff history when the target agent has no tools.
 ## Run
 
 ```bash
-pnpm build                      # once: @continuum/* resolve to dist at runtime
+pnpm build                      # once: @shyftlabs/continuum-* resolve to dist at runtime
 continuum up full               # Temporal on localhost:7233
 cd playground/temporal-leadflow
 pnpm web                        # UI on http://localhost:8085
@@ -39,7 +39,7 @@ Routes (same as the Python app): `GET /health`, `POST /campaign`, `GET /campaign
 ## Tests
 
 ```bash
-pnpm --filter @continuum/playground-temporal-leadflow test
+pnpm --filter @shyftlabs/continuum-playground-temporal-leadflow test
 ```
 
 The Python app has no tests. `test/parity.test.ts` compares the mock Twilio server, the schema

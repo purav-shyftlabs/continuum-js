@@ -1,7 +1,7 @@
 // Ported from tests/unit/llm/test_prepare_run_gate.py @ continuum 2.1.0 (fa2f7de)
 // Message preparation (which can compress context with its own llm call) runs under the ambient
 // policy, so that call is model-routing gated too. Agent names and labels are generated.
-import { getActivePolicy, PolicyStore } from "@continuum/core";
+import { getActivePolicy, PolicyStore } from "@shyftlabs/continuum-core";
 import fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";
 import {

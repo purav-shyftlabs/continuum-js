@@ -5,7 +5,11 @@
 // for life. Python's integration file uses only mocks, so it runs as a unit test here against a
 // stand-in container registered through the core locator. TestContainerWiring, TestShutdownDrain and
 // the container-singleton repro are in packages/runtime/test/unit/memory-background-write.test.ts.
-import { BackgroundTaskRegistry, type IContainer, setContainerLocator } from "@continuum/core";
+import {
+  BackgroundTaskRegistry,
+  type IContainer,
+  setContainerLocator,
+} from "@shyftlabs/continuum-core";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { SessionClient, SessionConfig } from "../../src/index.js";
 import { type FakeMemory, fakeMemory, fakeProvider, msg } from "./client-helpers.js";

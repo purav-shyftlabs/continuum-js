@@ -1,7 +1,7 @@
 // Ported from tests/unit/agent/trace/test_sequential_segmentation.py @ continuum 2.1.0 (fa2f7de)
 // SequentialAgent.segmentStages: WORKFLOW_STEP markers keep adjacent stages that reuse an agent
 // apart; traces without markers segment by agent-name transitions. Pipelines are generated.
-import { TraceRecorder } from "@continuum/trace";
+import { TraceRecorder } from "@shyftlabs/continuum-trace";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { SequentialAgent } from "../../../src/workflow/index.js";

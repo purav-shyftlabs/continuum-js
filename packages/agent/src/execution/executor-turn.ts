@@ -1,8 +1,14 @@
 // Tool-call handling of one executor turn (continuum/agent/execution/executor.py): think calls,
 // Headroom retrieve calls, regular tools, then handoffs (sequentially, with the loop guard).
 // Tool result order within a turn: think, retrieve, regular tools, handoffs.
-import { getLogger, isPlainObject, logContent, pyJsonLoads, pyStr } from "@continuum/core";
-import { getHeadroomCompressor, RETRIEVE_TOOL_NAME } from "@continuum/headroom";
+import {
+  getLogger,
+  isPlainObject,
+  logContent,
+  pyJsonLoads,
+  pyStr,
+} from "@shyftlabs/continuum-core";
+import { getHeadroomCompressor, RETRIEVE_TOOL_NAME } from "@shyftlabs/continuum-headroom";
 import type { BaseAgent } from "../base.js";
 import { HandoffLoopError } from "../exceptions.js";
 import { ResponseStatus } from "../types/enums.js";

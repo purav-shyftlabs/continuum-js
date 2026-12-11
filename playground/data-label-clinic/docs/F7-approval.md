@@ -446,7 +446,7 @@ will see it come back as `decision: … approved by <name>`. For a refusal, chan
 
 ```ts
 // node --input-type=module -e '...' from this directory, after `pnpm build`
-import { ApprovalDecision, getTemporalClient } from "@continuum/temporal";
+import { ApprovalDecision, getTemporalClient } from "@shyftlabs/continuum-temporal";
 
 const c = getTemporalClient();
 await c.connect("localhost:7233");

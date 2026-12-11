@@ -11,7 +11,7 @@ import {
   redactDict,
   redactSensitiveValues,
   settings,
-} from "@continuum/core";
+} from "@shyftlabs/continuum-core";
 import * as providerManager from "./provider-manager.js";
 
 /** Keyword options of {@link reportError} and {@link ErrorReporter.report}. */

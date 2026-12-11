@@ -1,6 +1,13 @@
 // truncate_data from continuum/observability/trace_context.py (spec 06 §3.2): the 10 KB cap that
 // measures `json.dumps(data, default=str)` and returns that round trip, never the original.
-import { isPlainObject, pyJsonDumps, pyLen, pyRepr, pySlice, pyStr } from "@continuum/core";
+import {
+  isPlainObject,
+  pyJsonDumps,
+  pyLen,
+  pyRepr,
+  pySlice,
+  pyStr,
+} from "@shyftlabs/continuum-core";
 
 /** Maximum size for trace data (bytes). */
 export const MAX_TRACE_DATA_SIZE: number = 10 * 1024;

@@ -19,7 +19,7 @@ import {
   pyFixed,
   pyFloatRepr,
   pyRepr,
-} from "@continuum/core";
+} from "@shyftlabs/continuum-core";
 import {
   BinaryQuestion,
   classify,
@@ -28,7 +28,7 @@ import {
   SystemOneError,
   systemOneDisabled,
   ValueError,
-} from "@continuum/system-one";
+} from "@shyftlabs/continuum-system-one";
 import {
   ToolApprovalDecision,
   type ToolApprovalHandler,

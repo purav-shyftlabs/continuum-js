@@ -7,10 +7,15 @@ import {
   PyDateTime,
   pyStr,
   resolveActivePolicy,
-} from "@continuum/core";
-import { getMetricsCollector } from "@continuum/observability";
-import type { ToolContextState } from "@continuum/tools";
-import { type DecisionTrace, getTraceStore, TraceDetail, traceDetail } from "@continuum/trace";
+} from "@shyftlabs/continuum-core";
+import { getMetricsCollector } from "@shyftlabs/continuum-observability";
+import type { ToolContextState } from "@shyftlabs/continuum-tools";
+import {
+  type DecisionTrace,
+  getTraceStore,
+  TraceDetail,
+  traceDetail,
+} from "@shyftlabs/continuum-trace";
 import type { BaseAgent } from "../base.js";
 import type { ContextService } from "../services/context-service.js";
 import type { SessionService } from "../services/session-service.js";

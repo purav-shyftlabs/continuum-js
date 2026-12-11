@@ -1,6 +1,6 @@
 // Trace feature configuration (continuum.agent.trace.config): reads the DECISION_TRACE_* settings
 // live on every call and builds the configured store once.
-import { settings } from "@continuum/core";
+import { settings } from "@shyftlabs/continuum-core";
 import { InMemoryTraceStore, NullTraceStore, RedisTraceStore, type TraceStore } from "./store.js";
 import { parseTraceDetail, type TraceDetail } from "./types.js";
 

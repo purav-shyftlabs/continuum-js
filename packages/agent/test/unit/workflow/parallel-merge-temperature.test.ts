@@ -2,7 +2,7 @@
 // ParallelAgent's LLM merge reads its configurable temperature (no hardcoded literal) and passes it
 // through to the merge call, including null, which LLMConfig must keep as "omit". Temperatures
 // and branch outputs are generated.
-import type { LLMConfig } from "@continuum/llm";
+import type { LLMConfig } from "@shyftlabs/continuum-llm";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import {

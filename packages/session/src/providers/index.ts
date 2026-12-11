@@ -1,6 +1,6 @@
 // Port of continuum/session/providers/__init__.py: the session provider registry.
 //
-// "memory" is always registered. The Redis providers live in @continuum/session-redis, which
+// "memory" is always registered. The Redis providers live in @shyftlabs/continuum-session-redis, which
 // registers "redis" (and "upstash" from its `/upstash` entry) when it is imported, the way Python
 // registers RedisSessionProvider only when the redis package imports.
 import type { BaseSessionProvider } from "../base.js";
@@ -44,7 +44,7 @@ export function listProviders(): string[] {
   return [...PROVIDER_REGISTRY.keys()];
 }
 
-/** Whether the Redis provider is available (`@continuum/session-redis` has been imported). */
+/** Whether the Redis provider is available (`@shyftlabs/continuum-session-redis` has been imported). */
 export function isRedisAvailable(): boolean {
   return PROVIDER_REGISTRY.has("redis");
 }

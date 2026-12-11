@@ -10,7 +10,7 @@ import {
   pyJsonDumps,
   pyJsonLoads,
   pyRepr,
-} from "@continuum/core";
+} from "@shyftlabs/continuum-core";
 import {
   formatToolCatalog,
   PIN_FORMAT_VERSION,

@@ -14,7 +14,7 @@
 // Output must be byte-identical to Python (prompt cache, shared sessions, golden vectors in
 // conformance/fixtures/untrusted-content). Copy-not-mutate, deterministic, and deliberately no
 // "already wrapped?" short-circuit (it would be forgeable).
-import { isPlainObject, PY_WHITESPACE_CLASS, pyJsonDumps, pyStr } from "@continuum/core";
+import { isPlainObject, PY_WHITESPACE_CLASS, pyJsonDumps, pyStr } from "@shyftlabs/continuum-core";
 
 /** The envelope opening tag (Python `_ENVELOPE_OPEN`). */
 export const ENVELOPE_OPEN = '<tool_result untrusted="true">';

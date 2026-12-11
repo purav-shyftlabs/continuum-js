@@ -1,10 +1,10 @@
 // Ported from tests/unit/llm/test_headroom_phase2.py @ continuum 2.1.0 (fa2f7de)
 // TestStartupRegistration's BaseAgent cases: the retrieve tool is registered at startup, only for
 // agents with regular tools, and tool attention always promotes it. The other classes are in
-// @continuum/headroom.
-import { RETRIEVE_TOOL_NAME } from "@continuum/headroom";
-import { overrideSettings } from "@continuum/test-utils";
-import { _BUILTIN_ALWAYS_PROMOTE } from "@continuum/tools/attention";
+// @shyftlabs/continuum-headroom.
+import { RETRIEVE_TOOL_NAME } from "@shyftlabs/continuum-headroom";
+import { overrideSettings } from "@shyftlabs/continuum-test-utils";
+import { _BUILTIN_ALWAYS_PROMOTE } from "@shyftlabs/continuum-tools/attention";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { BaseAgent } from "../../src/index.js";

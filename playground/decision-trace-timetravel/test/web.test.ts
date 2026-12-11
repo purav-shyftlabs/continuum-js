@@ -4,10 +4,10 @@
 // and diff work over the trace store, and every response's key set matches the Python app's
 // (fixtures/web-keys.json, generated from the real web.py by fixtures/gen_web.py).
 import { readFileSync } from "node:fs";
-import type { IContainer } from "@continuum/core";
-import { settings } from "@continuum/core";
-import { stub } from "@continuum/test-utils";
-import { getTraceStore } from "@continuum/trace";
+import type { IContainer } from "@shyftlabs/continuum-core";
+import { settings } from "@shyftlabs/continuum-core";
+import { stub } from "@shyftlabs/continuum-test-utils";
+import { getTraceStore } from "@shyftlabs/continuum-trace";
 import fc from "fast-check";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createMcpApp } from "../src/server.ts";

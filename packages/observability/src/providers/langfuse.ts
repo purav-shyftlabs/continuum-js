@@ -1,5 +1,5 @@
 // Port of continuum/observability/providers/langfuse.py: ObservabilityProvider over LangfuseClient.
-import { getLogger } from "@continuum/core";
+import { getLogger } from "@shyftlabs/continuum-core";
 import { ObservabilityConfig, type ObservabilityConfigInput } from "../config.js";
 import {
   type CreateDatasetItemOptions,

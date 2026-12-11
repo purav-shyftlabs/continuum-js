@@ -6,8 +6,8 @@ import {
   getProvider,
   observabilityReady,
   resetInitialization,
-} from "@continuum/observability";
-import { captureStdio } from "@continuum/test-utils";
+} from "@shyftlabs/continuum-observability";
+import { captureStdio } from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { afterEach, describe, expect, it } from "vitest";
 // Test hook, not in the barrel; the same module instance the barrel re-exports from.

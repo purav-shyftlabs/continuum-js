@@ -1,7 +1,7 @@
 // Ported from tests/unit/tools/test_tool_attention.py @ continuum 2.1.0 (fa2f7de)
-// The cases that need BaseAgent / Handoff; the tool attention itself lives in @continuum/tools
+// The cases that need BaseAgent / Handoff; the tool attention itself lives in @shyftlabs/continuum-tools
 // (04-WP5, packages/tools/test/unit/tool-attention.test.ts), which cannot depend on this package.
-import { overrideSettings } from "@continuum/test-utils";
+import { overrideSettings } from "@shyftlabs/continuum-test-utils";
 import { describe, expect, it, vi } from "vitest";
 import {
   _BUILTIN_ALWAYS_PROMOTE,

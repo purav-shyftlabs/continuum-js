@@ -2,7 +2,7 @@
 // Entry-point plugins become loadSystemOnePlugins() over CONTINUUM_SYSTEM_ONE_PLUGINS; the root
 // conftest `container` fixture is the System One part of the container (helpers/container.ts).
 import { fileURLToPath } from "node:url";
-import { ConfigurationError, pyRepr, settings } from "@continuum/core";
+import { ConfigurationError, pyRepr, settings } from "@shyftlabs/continuum-core";
 import fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";
 import {

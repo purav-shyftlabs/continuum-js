@@ -6,7 +6,7 @@
 // `anthropic/claude-opus-4-8`, `openai/gpt-4o`) pass through verbatim. Only bare single-segment
 // names are replaced with `auto/<tier>`, and that substitution is logged as a WARNING.
 // `gatewayRouterMode` only picks the tier; no x-portkey-router-mode header is sent (as in Python).
-import { getLogger } from "@continuum/core";
+import { getLogger } from "@shyftlabs/continuum-core";
 import {
   type LLMConfig,
   openaiSchemaTool,
@@ -14,7 +14,7 @@ import {
   type ProviderToolChoice,
   schemaFromResponseFormat,
   tierForMode,
-} from "@continuum/llm";
+} from "@shyftlabs/continuum-llm";
 import type { FetchLike } from "./openai-common.js";
 import { type OpenAIKwargs, OpenAIProvider } from "./openai-provider.js";
 

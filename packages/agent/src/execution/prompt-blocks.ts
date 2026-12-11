@@ -1,8 +1,8 @@
 // The message builder's fixed prompt blocks (continuum/agent/execution/message_builder.py): the
 // memory rendering with provenance fencing, the ReAct scaffold and the cache breakpoint key.
-import { isPlainObject, pyStr } from "@continuum/core";
-import { fenceUntrusted, MEMORY_INSTRUCTION, MEMORY_TAG } from "@continuum/llm";
-import { PROVENANCE_LABELS_KEY } from "@continuum/memory";
+import { isPlainObject, pyStr } from "@shyftlabs/continuum-core";
+import { fenceUntrusted, MEMORY_INSTRUCTION, MEMORY_TAG } from "@shyftlabs/continuum-llm";
+import { PROVENANCE_LABELS_KEY } from "@shyftlabs/continuum-memory";
 
 /** Header of the clean (untainted) retrieved-memory block. */
 export const MEMORY_HEADER = "User profile (long-term preferences and context):";

@@ -4,11 +4,11 @@
 // user isolation, both combined, contradicting memories, a tool-using agent and an LLM judge.
 // Live LLM, memory and session services from settings, as in Python; every test skips without an
 // LLM key (`skip_if_no_api_key`) or on a credential error (`@skip_on_api_error`).
-import "@continuum/runtime"; // the global container
-import "@continuum/llm-openai/register";
-import "@continuum/llm-anthropic/register";
-import "@continuum/memory-mem0"; // registers the "mem0" memory provider
-import "@continuum/session-redis"; // registers the "redis" session provider
+import "@shyftlabs/continuum-runtime"; // the global container
+import "@shyftlabs/continuum-llm-openai/register";
+import "@shyftlabs/continuum-llm-anthropic/register";
+import "@shyftlabs/continuum-memory-mem0"; // registers the "mem0" memory provider
+import "@shyftlabs/continuum-session-redis"; // registers the "redis" session provider
 import { randomUUID } from "node:crypto";
 import { setTimeout as sleep } from "node:timers/promises";
 import {
@@ -17,12 +17,12 @@ import {
   AgentRunner,
   BaseAgent,
   AgentMemoryScope as MemoryScope,
-} from "@continuum/agent";
-import { EvalCase, EvaluatorAgent } from "@continuum/evaluation";
-import { MemoryClient } from "@continuum/memory";
-import { bindPrincipal, SessionClient } from "@continuum/session";
-import { fakeMcpServer, hasLlmKey, skipOnApiError, test } from "@continuum/test-utils";
-import { MCPUtil, ToolExecutor } from "@continuum/tools";
+} from "@shyftlabs/continuum-agent";
+import { EvalCase, EvaluatorAgent } from "@shyftlabs/continuum-evaluation";
+import { MemoryClient } from "@shyftlabs/continuum-memory";
+import { bindPrincipal, SessionClient } from "@shyftlabs/continuum-session";
+import { fakeMcpServer, hasLlmKey, skipOnApiError, test } from "@shyftlabs/continuum-test-utils";
+import { MCPUtil, ToolExecutor } from "@shyftlabs/continuum-tools";
 import { describe, expect, type TestContext } from "vitest";
 
 const hex = (n: number): string => randomUUID().replaceAll("-", "").slice(0, n);

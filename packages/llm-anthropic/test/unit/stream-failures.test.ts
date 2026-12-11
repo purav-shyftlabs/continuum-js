@@ -3,7 +3,7 @@
 // for the request timeout is APITimeoutError ("Request timed out.") -> LLMTimeoutError.
 import http from "node:http";
 import type { AddressInfo } from "node:net";
-import { LLMConfig, LLMServiceUnavailableError, LLMTimeoutError } from "@continuum/llm";
+import { LLMConfig, LLMServiceUnavailableError, LLMTimeoutError } from "@shyftlabs/continuum-llm";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { AnthropicProvider } from "../../src/anthropic-provider.js";

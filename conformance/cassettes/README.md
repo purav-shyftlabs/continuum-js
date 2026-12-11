@@ -15,7 +15,7 @@ suite records; auth headers are stripped and keys redacted at record time, and
 | `python/record_providers.py` | Records the provider cassettes (`--verify` replays them in Python). |
 | `python/stub.py` | The local recording stub used when no API key is set. |
 
-TS side: `cassette(name, { mode })` from `@continuum/test-utils` returns a `fetch` for the provider
+TS side: `cassette(name, { mode })` from `@shyftlabs/continuum-test-utils` returns a `fetch` for the provider
 `fetch` option. Re-record everything with `scripts/conformance/record-cassettes.sh` (nightly).
 
 **Synthetic cassettes.** A provider without an API key in the environment is recorded against

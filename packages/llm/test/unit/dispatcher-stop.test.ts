@@ -1,7 +1,7 @@
 // TS-only: spec 03 section 5.3 `dispatcher-stop.test.ts`. Documents stop(): calls still queued when
 // the workers stop stay pending (as in Python) and run once the dispatcher is started again; the
 // call a worker is already running still settles its caller (JS cannot cancel it).
-import { getLogger } from "@continuum/core";
+import { getLogger } from "@shyftlabs/continuum-core";
 import fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";
 import { PriorityDispatcher, TwoLevelDispatcher } from "../../src/dispatcher.js";

@@ -9,7 +9,7 @@ import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { getLogger, pyStr } from "@continuum/core";
+import { getLogger, pyStr } from "@shyftlabs/continuum-core";
 import type { Connection } from "@temporalio/client";
 import type { NativeConnection, Worker } from "@temporalio/worker";
 import { run_agent_activity, send_notification_activity } from "./activities.js";

@@ -2,7 +2,12 @@
 //
 // The handoff canary: the handoff tool's "reason" argument is written by the model about the user's
 // request -- free text, despite a key name that reads like a label -- so it never reaches a log line.
-import { assertClean, CANARY, captureLogs, overrideSettings } from "@continuum/test-utils";
+import {
+  assertClean,
+  CANARY,
+  captureLogs,
+  overrideSettings,
+} from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { describe, it } from "vitest";
 import { BaseAgent } from "../../src/base.js";

@@ -1,5 +1,5 @@
 // RunState of continuum/agent/types.py: the Redis-stored state of an agent run.
-import { PyDateTime } from "@continuum/core";
+import { PyDateTime } from "@shyftlabs/continuum-core";
 import { orDefault, pyEnum, pyGet, pyItem } from "../utils/py-compat.js";
 import { RunStatus } from "./enums.js";
 import { HandoffData } from "./handoff.js";

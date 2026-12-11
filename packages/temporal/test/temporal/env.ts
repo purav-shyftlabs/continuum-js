@@ -10,7 +10,7 @@ import {
 } from "@temporalio/worker";
 import type { AgentActivityResult } from "../../src/index.js";
 
-/** The worker bundle entry (07-WP5); @continuum/core resolves to its built dist. */
+/** The worker bundle entry (07-WP5); @shyftlabs/continuum-core resolves to its built dist. */
 export const WORKFLOWS_PATH: string = new URL("../../src/workflows/index.ts", import.meta.url)
   .pathname;
 

@@ -1,5 +1,5 @@
 // Trace diff (continuum.agent.trace.diff): align two runs by position and surface what changed.
-import { pyDeepEqual } from "@continuum/core";
+import { pyDeepEqual } from "@shyftlabs/continuum-core";
 import type { DecisionStep, DecisionTrace, TraceMetrics } from "./types.js";
 
 /** One step as shown in a diff. */

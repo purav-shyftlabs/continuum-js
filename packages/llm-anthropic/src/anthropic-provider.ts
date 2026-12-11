@@ -3,7 +3,7 @@
 // format. The sync `complete`/`stream` pair is dropped (spec 03 section 4.2).
 
 import Anthropic from "@anthropic-ai/sdk";
-import { getLogger, pyStrip } from "@continuum/core";
+import { getLogger, pyStrip } from "@shyftlabs/continuum-core";
 import {
   BaseProvider,
   forcesStructuredTool,
@@ -26,7 +26,7 @@ import {
   StreamChunk,
   schemaFromResponseFormat,
   unwrapStructuredToolCall,
-} from "@continuum/llm";
+} from "@shyftlabs/continuum-llm";
 import { flushSseOn } from "./sse-flush.js";
 
 const logger = getLogger("continuum.llm.providers.anthropic_provider");

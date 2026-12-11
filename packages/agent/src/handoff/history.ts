@@ -12,8 +12,13 @@ import {
   pySlice,
   pyStr,
   pyStrip,
-} from "@continuum/core";
-import { type ChatMessage, fenceUntrusted, LLMConfig, stripHiddenChars } from "@continuum/llm";
+} from "@shyftlabs/continuum-core";
+import {
+  type ChatMessage,
+  fenceUntrusted,
+  LLMConfig,
+  stripHiddenChars,
+} from "@shyftlabs/continuum-llm";
 import { HistorySummarizationMode } from "../types/enums.js";
 
 const logger = getLogger("continuum.agent.handoff.history");

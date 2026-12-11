@@ -1,8 +1,8 @@
 // TS-only: every playground entry point loads _shared/providers.ts so the redis session and mem0
 // memory providers are registered (Python registers its built-in providers on import).
 import { readFileSync } from "node:fs";
-import { listProviders as memoryProviders } from "@continuum/memory";
-import { listProviders as sessionProviders } from "@continuum/session";
+import { listProviders as memoryProviders } from "@shyftlabs/continuum-memory";
+import { listProviders as sessionProviders } from "@shyftlabs/continuum-session";
 import { describe, expect, it } from "vitest";
 import "../providers.ts";
 
@@ -30,7 +30,8 @@ describe("playground provider registration", () => {
   it.each(entries)("%s loads the providers", (entry) => {
     const src = readFileSync(new URL(`../../${entry}`, import.meta.url), "utf8");
     const direct =
-      src.includes('"@continuum/session-redis"') && src.includes('"@continuum/memory-mem0"');
+      src.includes('"@shyftlabs/continuum-session-redis"') &&
+      src.includes('"@shyftlabs/continuum-memory-mem0"');
     expect(direct || src.includes('"../../_shared/providers.ts"')).toBe(true);
   });
 });

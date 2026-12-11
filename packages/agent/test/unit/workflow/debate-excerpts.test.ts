@@ -2,8 +2,8 @@
 // The judge must not silently receive half the debate: a truncation is logged at INFO with lengths
 // only (never the arguments), and the excerpts are exactly `content[:limit] + "…"`. Lengths and
 // limits are generated; the side text includes astral characters (lengths count code points).
-import { LEVELS } from "@continuum/core";
-import { captureLogs } from "@continuum/test-utils";
+import { LEVELS } from "@shyftlabs/continuum-core";
+import { captureLogs } from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { BaseAgent } from "../../../src/index.js";

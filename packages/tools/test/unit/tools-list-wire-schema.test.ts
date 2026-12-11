@@ -1,7 +1,8 @@
 // TS-only: Regression tests (live verification): tools/list schemas keep the server's key order, and a tool
 // whose inputSchema has no "type" is listed (Python's Tool.inputSchema is a plain dict).
-import { pyJsonDumps } from "@continuum/core";
+
 import { ListToolsResultSchema } from "@modelcontextprotocol/sdk/types.js";
+import { pyJsonDumps } from "@shyftlabs/continuum-core";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { ExactSchemaTap, MCPServerStdio, type MCPTool, MCPUtil } from "../../src/index.js";

@@ -1,6 +1,12 @@
 // Port of continuum/tools/mcp.py L266-1280: _MCPServerWithClientSession, the base of the stdio,
 // SSE and streamable-HTTP servers. The F3 tripwire and gate live in catalogue-trust.ts.
-import { getLogger, isPlainObject, logOpts, pyStr, ValidationError } from "@continuum/core";
+import {
+  getLogger,
+  isPlainObject,
+  logOpts,
+  pyStr,
+  ValidationError,
+} from "@shyftlabs/continuum-core";
 import { MCPConnectionError, MCPError, MCPServerUnreviewedError } from "../exceptions.js";
 import { cleanTool } from "../hardening.js";
 import {

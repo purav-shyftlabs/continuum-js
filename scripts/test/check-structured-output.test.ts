@@ -1,6 +1,6 @@
 // TS-only: check-structured-output.ts: setupEnv must drop stale gateway exports before the settings the SDK
-// reads see them (ESM hoists the @continuum/* imports above setupEnv, Python runs it first).
-import { resetSettings, settings } from "@continuum/core";
+// reads see them (ESM hoists the @shyftlabs/continuum-* imports above setupEnv, Python runs it first).
+import { resetSettings, settings } from "@shyftlabs/continuum-core";
 import fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";
 import { setupEnv } from "../check-structured-output.ts";

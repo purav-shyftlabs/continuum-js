@@ -61,7 +61,7 @@ Targets are measured from the moment severity is confirmed, not from initial sub
 
 In-scope:
 
-- Code in this repository under `packages/`, `scripts/`, `playground/`, and the published npm packages under `@continuum/*`.
+- Code in this repository under `packages/`, `scripts/`, `playground/`, and the published npm packages under `@shyftlabs/continuum-*`.
 - Default configurations shipped in `.env.template`, `docker-compose.yml`, and each `package.json`.
 - Documentation under `docs/` that recommends an insecure pattern or configuration.
 
@@ -85,7 +85,7 @@ Out of scope (please do **not** report):
 
 If you are running Continuum in production, please also:
 
-- Pin your Continuum version (exact `@continuum/*` versions in `package.json` plus a lockfile) and review the `CHANGELOG.md` and Security Advisories before upgrading.
+- Pin your Continuum version (exact `@shyftlabs/continuum-*` versions in `package.json` plus a lockfile) and review the `CHANGELOG.md` and Security Advisories before upgrading.
 - Subscribe to repository Security Advisories (Watch → Custom → Security alerts).
 - Run the agent process with the minimum privileges it needs — never as root, never with broader cloud-IAM scopes than the deployed agents require.
 - Treat LLM outputs as untrusted input when feeding them into tools, shells, or database queries.

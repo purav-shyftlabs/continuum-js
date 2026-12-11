@@ -1,8 +1,8 @@
 // Ported from tests/unit/test_log_identity.py @ continuum 2.1.0 (fa2f7de)
 // The MemoryClient.search case only (the rest is in packages/core and packages/observability): the
 // search line names the user by the same pseudonym every other line uses. Ids and secrets are generated.
-import { logId } from "@continuum/core";
-import { captureLogs, overrideSettings } from "@continuum/test-utils";
+import { logId } from "@shyftlabs/continuum-core";
+import { captureLogs, overrideSettings } from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { MemoryClient, MemoryConfig, MemorySearchResult } from "../../src/index.js";

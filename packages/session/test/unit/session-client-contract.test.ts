@@ -1,7 +1,7 @@
 // TS-only: the frozen SessionClientLike / MemoryClientLike contract, the barrel's public names, the
 // global client, and the memoised (once, retry-on-failure) provider resolution.
-import { BackgroundTaskRegistry } from "@continuum/core";
-import type { MemoryClient } from "@continuum/memory";
+import { BackgroundTaskRegistry } from "@shyftlabs/continuum-core";
+import type { MemoryClient } from "@shyftlabs/continuum-memory";
 import fc from "fast-check";
 import { describe, expect, expectTypeOf, it, vi } from "vitest";
 import * as session from "../../src/index.js";

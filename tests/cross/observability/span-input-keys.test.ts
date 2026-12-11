@@ -2,12 +2,12 @@
 // and defaults in span-input-keys.json come from the real Python 2.1.0 `_get_function_input`
 // (generate_span_input_keys.py). Keyword parameters the TS port takes in one options object are
 // read from it by their camelCase key; absent ones fall back to Python's default.
-import { HandoffExecutor, MemoryService, SessionService } from "@continuum/agent";
-import { Mem0Provider } from "@continuum/memory-mem0";
-import { forkTraceContext, setTraceContext } from "@continuum/observability";
-import { SessionClient } from "@continuum/session";
-import { RedisLikeSessionProvider } from "@continuum/session-redis";
-import { ToolExecutor } from "@continuum/tools";
+import { HandoffExecutor, MemoryService, SessionService } from "@shyftlabs/continuum-agent";
+import { Mem0Provider } from "@shyftlabs/continuum-memory-mem0";
+import { forkTraceContext, setTraceContext } from "@shyftlabs/continuum-observability";
+import { SessionClient } from "@shyftlabs/continuum-session";
+import { RedisLikeSessionProvider } from "@shyftlabs/continuum-session-redis";
+import { ToolExecutor } from "@shyftlabs/continuum-tools";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import golden from "./span-input-keys.json" with { type: "json" };

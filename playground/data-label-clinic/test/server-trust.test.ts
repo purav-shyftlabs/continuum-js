@@ -6,8 +6,8 @@
 // fresh `import()` after vi.resetModules (helpers.ts).
 import { existsSync, readdirSync } from "node:fs";
 import { dirname, join, sep } from "node:path";
-import { parseArgs as cliParseArgs } from "@continuum/cli";
-import { formatToolCatalog, toolDigest } from "@continuum/tools";
+import { parseArgs as cliParseArgs } from "@shyftlabs/continuum-cli";
+import { formatToolCatalog, toolDigest } from "@shyftlabs/continuum-tools";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { buildMcpServers, buildTrustConfig, ClinicAgent } from "../src/agent.ts";

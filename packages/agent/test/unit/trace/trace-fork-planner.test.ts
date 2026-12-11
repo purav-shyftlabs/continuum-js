@@ -2,7 +2,7 @@
 // PlannerAgent is Forkable: stage 0 is the plan, stage k the k-th executed step. A mid-plan fork
 // re-uses the plan embedded in the parent's stage-0 marker; forking the plan re-plans via execute().
 // Plan lengths, fork points and overrides are generated.
-import { type DecisionTrace, StepKind, TraceRecorder } from "@continuum/trace";
+import { type DecisionTrace, StepKind, TraceRecorder } from "@shyftlabs/continuum-trace";
 import fc from "fast-check";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {

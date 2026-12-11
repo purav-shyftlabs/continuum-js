@@ -1,5 +1,5 @@
 // Port of continuum/agent/execution/tool_handler.py: a thin delegate to ToolService.
-import type { ToolCallInput } from "@continuum/llm";
+import type { ToolCallInput } from "@shyftlabs/continuum-llm";
 import type { BaseAgent } from "../base.js";
 import type { IToolHandler } from "../interfaces/handler-interface.js";
 import type { ToolService } from "../services/tool-service.js";

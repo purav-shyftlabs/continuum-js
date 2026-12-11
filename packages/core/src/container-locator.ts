@@ -1,4 +1,4 @@
-// Container locator (spec 06 section 1.3): the DI container lives in @continuum/runtime, which
+// Container locator (spec 06 section 1.3): the DI container lives in @shyftlabs/continuum-runtime, which
 // imports the leaf packages, so leaf packages reach it through this hook instead of importing it.
 import type { BackgroundTaskRegistry } from "./background-tasks.js";
 
@@ -29,7 +29,7 @@ export function setContainerLocator(fn: (() => IContainer) | null): void {
 /** The global container; throws when no runtime has registered a locator. */
 export function locateContainer(): IContainer {
   if (!locator) {
-    throw new Error("No container locator registered: import @continuum/runtime first");
+    throw new Error("No container locator registered: import @shyftlabs/continuum-runtime first");
   }
   return locator();
 }

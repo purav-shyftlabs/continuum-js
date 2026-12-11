@@ -1,5 +1,5 @@
-// @continuum/runtime (port of continuum.core container and health). Importing this package registers
-// the global container with @continuum/core's locator, so leaf packages reach it. Also the SDK
+// @shyftlabs/continuum-runtime (port of continuum.core container and health). Importing this package registers
+// the global container with @shyftlabs/continuum-core's locator, so leaf packages reach it. Also the SDK
 // lifecycle (06-WP8); `./core` mirrors continuum.core and `./compat` has the snake_case aliases.
 export {
   Container,

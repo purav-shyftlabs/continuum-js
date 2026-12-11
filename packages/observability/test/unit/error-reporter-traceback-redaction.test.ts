@@ -1,6 +1,6 @@
 // New tests (redaction audit): ErrorReporter's traceback field never carries an OrchestratorError's raw
 // message; Python's _build_error_data never sends it un-redacted either.
-import { ConfigurationError, OrchestratorError } from "@continuum/core";
+import { ConfigurationError, OrchestratorError } from "@shyftlabs/continuum-core";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { ErrorReporter } from "../../src/error-reporter.js";

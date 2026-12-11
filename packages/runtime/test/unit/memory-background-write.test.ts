@@ -5,7 +5,7 @@
 // TestMemoryClientLiveResolution tests run against a stand-in container in
 // packages/session/test/unit/memory-background-write.test.ts. Python's file uses only mocks, so it
 // runs as a unit test here.
-import { SessionClient, SessionConfig } from "@continuum/session";
+import { SessionClient, SessionConfig } from "@shyftlabs/continuum-session";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { fakeMemory, fakeProvider, gate, msg } from "../../../session/test/unit/client-helpers.js";
 import { Container, ContainerConfig, getContainer, resetContainer } from "../../src/index.js";

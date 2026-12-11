@@ -2,8 +2,8 @@
 //   node scripts/health-check.ts [-s SERVICE] [-t TIMEOUT] [-j] [-v] [-q]
 // Exit 0 when healthy or degraded, 1 when unhealthy, timed out or failed, 2 on a usage error.
 import { parseArgs } from "node:util";
-import { pyFixed, pyFloatRepr, pyJsonDumps, pyStr } from "@continuum/core";
-import { getHealthChecker, TimeoutError, withTimeout } from "@continuum/runtime";
+import { pyFixed, pyFloatRepr, pyJsonDumps, pyStr } from "@shyftlabs/continuum-core";
+import { getHealthChecker, TimeoutError, withTimeout } from "@shyftlabs/continuum-runtime";
 import { isMain, loadEnv, runMain } from "./_lib/load-env.ts";
 
 type Check = {

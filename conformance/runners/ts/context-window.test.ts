@@ -1,6 +1,6 @@
-// context-window conformance: the cases in fixtures/context-window against @continuum/llm's
+// context-window conformance: the cases in fixtures/context-window against @shyftlabs/continuum-llm's
 // ContextWindowManager, with the js-tiktoken tokenizer registered (counts equal Python tiktoken).
-import { ContextWindowManager, type TruncationStrategy } from "@continuum/llm";
+import { ContextWindowManager, type TruncationStrategy } from "@shyftlabs/continuum-llm";
 import "../../../packages/llm/src/tokenizer.ts";
 import { defineArea } from "./cases.js";
 

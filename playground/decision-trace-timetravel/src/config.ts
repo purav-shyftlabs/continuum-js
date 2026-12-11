@@ -1,6 +1,6 @@
 // Ported from playground/decision-trace-timetravel/config.py: the app settings (financial-close
 // domain). The `.env` loading and DECISION_TRACE_* defaults live in load-env.ts, which `--import`
-// runs before any @continuum/* module reads settings.
+// runs before any @shyftlabs/continuum-* module reads settings.
 
 /** Decision-Trace TimeTravel configuration. */
 export interface TimetravelConfig {

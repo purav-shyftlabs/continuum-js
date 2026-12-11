@@ -2,7 +2,7 @@
 // A max-turns stop: run() still raises MaxTurnsExceededError, now carrying a MAX_TURNS_REACHED
 // partial response; the run is finalized (not handle_error), on_end fires, the circuit breaker is
 // not penalised, and the finalizer skips the session save. Turn counts are generated.
-import { PyDateTime } from "@continuum/core";
+import { PyDateTime } from "@shyftlabs/continuum-core";
 import fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";
 import { RunFinalizer } from "../../../src/execution/run-finalizer.js";

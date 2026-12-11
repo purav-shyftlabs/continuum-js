@@ -2,8 +2,8 @@
 // A scanner that crashes must not become a scanner that approves (F11): prepareMessages throws
 // InputBlockedError, and HandoffExecutor._scanHandoffPayload returns a reason (never throws).
 // Inputs, failure messages and refusal reasons are generated.
-import { InputBlockedError } from "@continuum/core";
-import { ContextWindowManager } from "@continuum/llm";
+import { InputBlockedError } from "@shyftlabs/continuum-core";
+import { ContextWindowManager } from "@shyftlabs/continuum-llm";
 import fc from "fast-check";
 import { beforeAll, describe, expect, it } from "vitest";
 import type { InputScanner } from "../../../src/config.js";

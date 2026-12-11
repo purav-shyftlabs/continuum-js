@@ -8,8 +8,8 @@ import {
   SessionError,
   SessionMessageLimitError,
   SessionNotFoundError,
-} from "@continuum/session";
-import { test as it } from "@continuum/test-utils";
+} from "@shyftlabs/continuum-session";
+import { test as it } from "@shyftlabs/continuum-test-utils";
 import { describe, expect } from "vitest";
 import type { RedisSessionProvider } from "../../src/index.js";
 import { BAD_PORT, badPortProvider, KEY, msg, raw, sleep } from "./adversarial-helpers.js";

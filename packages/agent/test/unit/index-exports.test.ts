@@ -1,4 +1,4 @@
-// TS-only: the export surface of @continuum/agent against continuum/agent/__init__.py `__all__`
+// TS-only: the export surface of @shyftlabs/continuum-agent against continuum/agent/__init__.py `__all__`
 // (104 names, snake_case functions in camelCase; the I* interfaces are type-only exports, checked
 // at compile time) plus the root-package alias AgentMemoryScope, and the workflow barrel against
 // continuum/agent/workflow/__init__.py `__all__`.
@@ -64,7 +64,7 @@ const camel = (name: string): string =>
   name.replace(/_([a-z])/g, (_, c: string) => c.toUpperCase());
 const exported = new Set(Object.keys(agent));
 
-describe("@continuum/agent export surface (TS-only)", () => {
+describe("@shyftlabs/continuum-agent export surface (TS-only)", () => {
   it("exports every runtime name of __all__ (camelCase)", () => {
     expect(PY_ALL).toHaveLength(104);
     const runtime = PY_ALL.filter((n) => !/^I[A-Z]/.test(n)).map(camel);

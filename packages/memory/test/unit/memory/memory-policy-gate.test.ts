@@ -1,7 +1,7 @@
 // Ported from tests/unit/memory/test_memory_policy_gate.py @ continuum 2.1.0 (fa2f7de)
 // The MemoryClient cases (05-WP3). The cases that drive MemoryService.retrieve_memories port with
 // the agent group (01-WP3, see parity-exceptions.yaml). Labels and ids are generated.
-import { PolicyStore, useActivePolicy } from "@continuum/core";
+import { PolicyStore, useActivePolicy } from "@shyftlabs/continuum-core";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { MemoryAccessDeniedError } from "../../../src/index.js";

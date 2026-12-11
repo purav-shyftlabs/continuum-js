@@ -4,9 +4,9 @@
 // drove through the Python app) takes one campaign down the approve path and one down the reject
 // path. Every response's key structure must equal the Python app's.
 import { readFileSync } from "node:fs";
-import { ContainerConfig, getContainer, resetContainer } from "@continuum/runtime";
-import { TemporalClient, type WorkflowResult } from "@continuum/temporal";
-import { fakeToolCall } from "@continuum/test-utils";
+import { ContainerConfig, getContainer, resetContainer } from "@shyftlabs/continuum-runtime";
+import { TemporalClient, type WorkflowResult } from "@shyftlabs/continuum-temporal";
+import { fakeToolCall } from "@shyftlabs/continuum-test-utils";
 import { TestWorkflowEnvironment } from "@temporalio/testing";
 import { DefaultLogger, Runtime } from "@temporalio/worker";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
@@ -123,7 +123,7 @@ describe("LeadFlow web app on Temporal", () => {
     };
 
     // vitest restoreMocks resets spies per test, so they and the app start here.
-    // shortcut: TemporalClient.connect() goes through @continuum/connectors, whose workspace devDep
+    // shortcut: TemporalClient.connect() goes through @shyftlabs/continuum-connectors, whose workspace devDep
     // @temporalio/client 1.26.0 loads a second @temporalio/proto next to the worker's 1.27.0 and
     // protobufjs rejects the duplicate ('ActivityHeartbeat'). Hand the client the test server's
     // instead, as packages/temporal's own worker test does; drop this once connectors is on 1.27.

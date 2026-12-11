@@ -4,16 +4,16 @@
 //                    them in the AgentRegistry and sets a runner factory with all agents pre-loaded
 //                    so crm_lookup is available for voice-agent handoffs.
 // startWorker()   -- starts the Temporal worker on the configured task queue. The worker serves
-//                    @continuum/temporal's prebuilt workflow bundle; agents run only in activities.
+//                    @shyftlabs/continuum-temporal's prebuilt workflow bundle; agents run only in activities.
 // stopWorker()    -- graceful shutdown.
-import { AgentRunner, type BaseAgent, RunnerConfig } from "@continuum/agent";
+import { AgentRunner, type BaseAgent, RunnerConfig } from "@shyftlabs/continuum-agent";
 import {
   type AgentRegistry,
   getAgentRegistry,
   type TemporalClient,
   WorkerManager,
-} from "@continuum/temporal";
-import { MCPUtil, ToolExecutor } from "@continuum/tools";
+} from "@shyftlabs/continuum-temporal";
+import { MCPUtil, ToolExecutor } from "@shyftlabs/continuum-tools";
 import { makeScoringAgent } from "../agents/scoring.ts";
 import { makeGoogleMapsAgent, makeLinkedinAgent, makeWebAgent } from "../agents/scrapers.ts";
 import { makeCrmLookupAgent, makeVoiceAgent } from "../agents/voice.ts";

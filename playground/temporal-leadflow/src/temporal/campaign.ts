@@ -6,7 +6,12 @@
 //   2. AgentStep     -- scoring-agent (outputSchema RankedLeadList)
 //   3. ApprovalStep  -- blocks until the UI sends /approve or /reject
 //   4. AgentStep     -- voice-agent (mock Twilio + crm_lookup handoff)
-import { AgentStep, ApprovalStep, ParallelStep, WorkflowInput } from "@continuum/temporal/types";
+import {
+  AgentStep,
+  ApprovalStep,
+  ParallelStep,
+  WorkflowInput,
+} from "@shyftlabs/continuum-temporal/types";
 import { defaultConfig, type LeadFlowConfig } from "../config.ts";
 
 export function buildWorkflowInput(

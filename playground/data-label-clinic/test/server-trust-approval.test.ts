@@ -5,7 +5,7 @@ import { execFileSync } from "node:child_process";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { ToolApprovalRequest } from "@continuum/agent";
+import { ToolApprovalRequest } from "@shyftlabs/continuum-agent";
 import fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";
 import {

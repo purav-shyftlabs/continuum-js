@@ -2,8 +2,8 @@
 // The executor and the runner publish the ambient policy context: executeLoop for its nested calls,
 // run() for the whole run (so smart-layer and workflow chat() calls are gated too). The LLMClient
 // gate classes are ported in packages/llm/test/unit/model-routing-policy.test.ts.
-import { getActivePolicy, PolicyStore, settings } from "@continuum/core";
-import { ContextWindowManager } from "@continuum/llm";
+import { getActivePolicy, PolicyStore, settings } from "@shyftlabs/continuum-core";
+import { ContextWindowManager } from "@shyftlabs/continuum-llm";
 import fc from "fast-check";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import {

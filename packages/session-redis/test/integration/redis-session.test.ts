@@ -2,7 +2,7 @@
 //
 // RedisSessionProvider against a real Redis: create, add/retrieve, metadata, malformed list entries
 // skipped, sliding window. Skips when Redis is not reachable (see live.ts).
-import { test as it } from "@continuum/test-utils";
+import { test as it } from "@shyftlabs/continuum-test-utils";
 import { describe, expect } from "vitest";
 import { liveProvider } from "./live.js";
 

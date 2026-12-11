@@ -1,5 +1,5 @@
 // Port of continuum/temporal/config.py. Field names stay snake_case, as in Python.
-import { getSettings } from "@continuum/core";
+import { getSettings } from "@shyftlabs/continuum-core";
 
 export interface TemporalConfigFields {
   enabled: boolean;

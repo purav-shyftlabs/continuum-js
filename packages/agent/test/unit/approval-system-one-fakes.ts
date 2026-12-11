@@ -1,12 +1,12 @@
 // TS-only: shared fakes for the ported test_approval_system_one.py suites (container, scripted
 // classifier, requests, human reviewers, generators).
-import { type IContainer, setContainerLocator } from "@continuum/core";
+import { type IContainer, setContainerLocator } from "@shyftlabs/continuum-core";
 import {
   clearClassifierCache,
   SystemOneBackendError,
   type SystemOneClassifier,
-} from "@continuum/system-one";
-import { FakeClassifier, overrideSettings } from "@continuum/test-utils";
+} from "@shyftlabs/continuum-system-one";
+import { FakeClassifier, overrideSettings } from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { afterEach, beforeEach, type Mock, vi } from "vitest";
 import {

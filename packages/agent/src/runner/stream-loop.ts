@@ -12,8 +12,8 @@ import {
   pyStr,
   pyStrip,
   settings,
-} from "@continuum/core";
-import { getHeadroomCompressor, RETRIEVE_TOOL_NAME } from "@continuum/headroom";
+} from "@shyftlabs/continuum-core";
+import { getHeadroomCompressor, RETRIEVE_TOOL_NAME } from "@shyftlabs/continuum-headroom";
 import {
   type ChatStreamOptions,
   coerceAndValidate,
@@ -22,10 +22,10 @@ import {
   looksLikeJson,
   schemaPrompt,
   toOpenaiResponseFormat,
-} from "@continuum/llm";
-import type { ToolContextState } from "@continuum/tools";
-import { toolName } from "@continuum/tools/attention";
-import type { TraceRecorder } from "@continuum/trace";
+} from "@shyftlabs/continuum-llm";
+import type { ToolContextState } from "@shyftlabs/continuum-tools";
+import { toolName } from "@shyftlabs/continuum-tools/attention";
+import type { TraceRecorder } from "@shyftlabs/continuum-trace";
 import type { BaseAgent } from "../base.js";
 import { StructuredOutputError } from "../exceptions.js";
 import {

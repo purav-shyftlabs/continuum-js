@@ -1,7 +1,7 @@
 // TS-only: the step order of LLMClient.chat() (spec 03 §3.2, 15 steps) and chatStream(), recorded
 // with spies on every seam, plus the session load/save contract of steps 2 and 15.
-import { PolicyDecision, type PolicyStore } from "@continuum/core";
-import { overrideSettings } from "@continuum/test-utils";
+import { PolicyDecision, type PolicyStore } from "@shyftlabs/continuum-core";
+import { overrideSettings } from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";
 import { internals, LLMClient } from "../../src/client.js";
@@ -204,7 +204,7 @@ describe("LLMClient.chat pipeline order", () => {
     expect(provider.acomplete).toHaveBeenCalledOnce();
   });
 
-  it("loads the real @continuum/headroom compressor on demand", async () => {
+  it("loads the real @shyftlabs/continuum-headroom compressor on demand", async () => {
     // Default HEADROOM_MODE=local has no JS backend: fail-open passes the messages through.
     overrideSettings({
       headroomEnabled: true,

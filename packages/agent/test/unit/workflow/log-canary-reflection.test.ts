@@ -2,7 +2,12 @@
 // The reflection canary: the critique prompt carries the model's own answer about the user, and the
 // critique that comes back is the model writing about it. Neither reaches a log line; the verdict
 // line still says PASS or NEEDS IMPROVEMENT (the SDK's own classification).
-import { assertClean, CANARY, captureLogs, overrideSettings } from "@continuum/test-utils";
+import {
+  assertClean,
+  CANARY,
+  captureLogs,
+  overrideSettings,
+} from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";
 import { BaseAgent } from "../../../src/index.js";

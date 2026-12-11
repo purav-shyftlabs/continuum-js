@@ -1,9 +1,9 @@
 // Ported from tests/unit/observability/test_telemetry_redaction.py @ continuum 2.1.0 (fa2f7de)
 // TestStartTraceRedaction: RunLifecycle.startTrace redacts the trace input before it reaches
 // Langfuse when the agent's policy denies `telemetry` for the run's labels. The tainted input is
-// generated. TestRedactForTelemetry and the SpanScope classes are ported in @continuum/observability.
-import { AccessPolicy, PolicyStore } from "@continuum/core";
-import { forkTraceContext, TracingManager } from "@continuum/observability";
+// generated. TestRedactForTelemetry and the SpanScope classes are ported in @shyftlabs/continuum-observability.
+import { AccessPolicy, PolicyStore } from "@shyftlabs/continuum-core";
+import { forkTraceContext, TracingManager } from "@shyftlabs/continuum-observability";
 import fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";
 import { RunLifecycle } from "../../../src/execution/run-lifecycle.js";

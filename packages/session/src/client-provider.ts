@@ -1,6 +1,6 @@
 // SessionClient provider selection (continuum/session/client.py): the lazy Redis-or-fallback
 // resolution, the degradation gauge, and the legacy synchronous registry path.
-import { InsecureConfigurationError, pyRepr, pyStr } from "@continuum/core";
+import { InsecureConfigurationError, pyRepr, pyStr } from "@shyftlabs/continuum-core";
 import type { BaseSessionProvider } from "./base.js";
 import { internals, logger } from "./client-support.js";
 import type { SessionConfig } from "./config.js";

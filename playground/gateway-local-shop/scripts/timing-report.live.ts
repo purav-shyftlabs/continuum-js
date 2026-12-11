@@ -1,5 +1,5 @@
 // Ported from playground/gateway-local-shop/timing_report.py: roll the per-call timing log up into
-// per-user-question totals. The probe (@continuum/llm-openai timing-probe) writes one JSON line per
+// per-user-question totals. The probe (@shyftlabs/continuum-llm-openai timing-probe) writes one JSON line per
 // LLM HTTP call with the same keys as Python's, so this reads either runtime's log.
 //
 //   CONTINUUM_TIMING_LOG=1 pnpm web          # collect
@@ -10,7 +10,7 @@
 // the gateway sent are summed, so a new gateway phase shows up without editing this file.
 import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { pyFixed, pyRepr, pyRound } from "@continuum/core";
+import { pyFixed, pyRepr, pyRound } from "@shyftlabs/continuum-core";
 
 export const DEFAULT_PATH = "continuum-timing.jsonl";
 

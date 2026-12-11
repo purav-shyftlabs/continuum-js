@@ -1,4 +1,4 @@
-// `@continuum/runtime/core`: port of continuum/core/__init__.py, exactly its 15 `__all__` names plus
+// `@shyftlabs/continuum-runtime/core`: port of continuum/core/__init__.py, exactly its 15 `__all__` names plus
 // `ConfigValidationIssue`, the clash-free alias of the `ConfigurationError` dataclass (spec 06 §1.2).
 export { Container, ContainerConfig, getContainer, resetContainer } from "../container.js";
 export { checkAllHealth, getHealthChecker, HealthCheck } from "../health.js";

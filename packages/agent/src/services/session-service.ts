@@ -1,15 +1,15 @@
 // Port of continuum/agent/services/session_service.py: session history, message persistence
 // (with the short-term data-label gate) and tool context state.
-import { compareCodePoints, getLogger, isPlainObject, logId } from "@continuum/core";
-import { ChatMessage } from "@continuum/llm";
-import { observe } from "@continuum/observability";
+import { compareCodePoints, getLogger, isPlainObject, logId } from "@shyftlabs/continuum-core";
+import { ChatMessage } from "@shyftlabs/continuum-llm";
+import { observe } from "@shyftlabs/continuum-observability";
 import {
   type SessionClientLike,
   type SessionMetadata,
   SessionNotFoundError,
   SessionOwnershipError,
-} from "@continuum/session";
-import { ToolContextState } from "@continuum/tools";
+} from "@shyftlabs/continuum-session";
+import { ToolContextState } from "@shyftlabs/continuum-tools";
 import type { BaseAgent } from "../base.js";
 import type { ISessionService, SaveMessagesBaseOptions } from "../interfaces/service-interface.js";
 import { messageToDict } from "../utils/message-utils.js";

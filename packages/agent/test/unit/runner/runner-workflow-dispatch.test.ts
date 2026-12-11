@@ -3,7 +3,7 @@
 // flattening them into the conversation loop; ids are validated and an open circuit short-circuits.
 // runStream runs a workflow agent to completion and surfaces it through the event contract.
 // A ReflectionAgent wrapping a workflow runs the inner workflow's execute() (not flattened).
-import { type IContainer, setContainerLocator } from "@continuum/core";
+import { type IContainer, setContainerLocator } from "@shyftlabs/continuum-core";
 import fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";
 import type { RunFinalizer } from "../../../src/execution/run-finalizer.js";

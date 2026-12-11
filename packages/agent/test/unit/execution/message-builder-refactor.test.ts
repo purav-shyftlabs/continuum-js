@@ -4,7 +4,7 @@
 // block's role and the cache breakpoint. Prompts, history and context are generated. The memory
 // rendering classes are in message-builder-render.test.ts; TestCatalogueInsertPosition (the
 // executor's `_catalogue_insert_index`) is in catalogue-insert-position.test.ts.
-import { ToolContextState } from "@continuum/tools";
+import { ToolContextState } from "@shyftlabs/continuum-tools";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { Handoff } from "../../../src/index.js";

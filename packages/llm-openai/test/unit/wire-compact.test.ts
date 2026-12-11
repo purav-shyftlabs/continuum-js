@@ -2,7 +2,7 @@
 // ensure_ascii=False). openai@4 alone indents them by 2 (18-40 % more bytes).
 import http from "node:http";
 import type { AddressInfo } from "node:net";
-import { LLMConfig } from "@continuum/llm";
+import { LLMConfig } from "@shyftlabs/continuum-llm";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { OpenAIProvider } from "../../src/index.js";

@@ -1,6 +1,6 @@
 // TS-only: the spec 03 section 3.3 defaults table for the LLM errors and their context folding
 // (no Python test covers llm/exceptions.py directly).
-import { ErrorCategory, type ErrorSeverity, OrchestratorError } from "@continuum/core";
+import { ErrorCategory, type ErrorSeverity, OrchestratorError } from "@shyftlabs/continuum-core";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import {

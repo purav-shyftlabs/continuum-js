@@ -1,4 +1,4 @@
-// pycompat conformance: the cases in fixtures/pycompat against @continuum/core's compat helpers.
+// pycompat conformance: the cases in fixtures/pycompat against @shyftlabs/continuum-core's compat helpers.
 import {
   fnmatch,
   fnmatchTranslate,
@@ -14,7 +14,7 @@ import {
   pyRound,
   pySlice,
   pyStrip,
-} from "@continuum/core";
+} from "@shyftlabs/continuum-core";
 import { defineArea } from "./cases.js";
 
 /** Float inputs JSON cannot carry are written as Python's repr. */

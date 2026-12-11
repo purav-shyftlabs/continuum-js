@@ -5,11 +5,11 @@
 // label) and only a call scored below P(risky) 0.1 is auto-approved; the rest go to the person
 // CLINIC_APPROVAL names. Module state is read at call time, so no reload is needed (Python's
 // `_load` only avoided bare-name collisions).
-import { ToolApprovalDecision, ToolApprovalRequest } from "@continuum/agent";
-import { settings } from "@continuum/core";
-import { getContainer, resetContainer } from "@continuum/runtime";
-import { clearClassifierCache, SystemOneNotConfiguredError } from "@continuum/system-one";
-import { FakeClassifier, overrideSettings } from "@continuum/test-utils";
+import { ToolApprovalDecision, ToolApprovalRequest } from "@shyftlabs/continuum-agent";
+import { settings } from "@shyftlabs/continuum-core";
+import { getContainer, resetContainer } from "@shyftlabs/continuum-runtime";
+import { clearClassifierCache, SystemOneNotConfiguredError } from "@shyftlabs/continuum-system-one";
+import { FakeClassifier, overrideSettings } from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ClinicAgent } from "../src/agent.ts";

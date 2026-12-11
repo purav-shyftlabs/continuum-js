@@ -1,4 +1,4 @@
-// `@continuum/observability/metrics` (port of continuum.observability.metrics, spec 06 §1.2).
+// `@shyftlabs/continuum-observability/metrics` (port of continuum.observability.metrics, spec 06 §1.2).
 export {
   type CustomMetricSummary,
   type ErrorStats,

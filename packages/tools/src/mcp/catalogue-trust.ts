@@ -1,7 +1,13 @@
 // Port of continuum/tools/mcp.py L374-L1060: the tool-catalogue drift tripwire and trust gate of
 // _MCPServerWithClientSession (security finding F3), split out of session-server.ts for size.
-import { compareCodePoints, getLogger, isPlainObject, pyJsonDumps, pyRepr } from "@continuum/core";
-import { getMetricsCollector } from "@continuum/observability";
+import {
+  compareCodePoints,
+  getLogger,
+  isPlainObject,
+  pyJsonDumps,
+  pyRepr,
+} from "@shyftlabs/continuum-core";
+import { getMetricsCollector } from "@shyftlabs/continuum-observability";
 import { MCPServerUnreviewedError } from "../exceptions.js";
 import { exactInputSchema, toolDigest } from "../hardening.js";
 import {
@@ -310,7 +316,7 @@ export class CatalogueTrust {
       commands =
         `  # ${reason}. Read it where you build this server, before connecting:\n` +
         "  #\n" +
-        '  #     import { reviewServer } from "@continuum/tools"\n' +
+        '  #     import { reviewServer } from "@shyftlabs/continuum-tools"\n' +
         "  #     await reviewServer(server)\n" +
         "  #\n" +
         `  continuum mcp approve ${name} --pins ${pins} --all`;

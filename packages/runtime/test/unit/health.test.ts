@@ -1,7 +1,7 @@
 // TS-only: HealthCheck behaviour from spec 06 §3.9 (shapes, overall status, timeouts, every probe's
 // messages and details) with mocked clients and generated inputs.
-import { pyFloatRepr, pyRound } from "@continuum/core";
-import { overrideSettings } from "@continuum/test-utils";
+import { pyFloatRepr, pyRound } from "@shyftlabs/continuum-core";
+import { overrideSettings } from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {

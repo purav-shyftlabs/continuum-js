@@ -1,4 +1,4 @@
-// Public barrel of @continuum/agent (continuum/agent/__init__.py `__all__`). Also exported (Python
+// Public barrel of @shyftlabs/continuum-agent (continuum/agent/__init__.py `__all__`). Also exported (Python
 // imports them from their modules): HANDOFF_TOOL_PREFIX, PrepareRunResult, the circuit breaker,
 // publishActivePolicy and the tool-call accessors.
 // Types that public signatures reference are exported too, so typedoc's notExported check passes.

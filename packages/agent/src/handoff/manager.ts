@@ -7,9 +7,9 @@ import {
   PY_WHITESPACE_CLASS,
   pyIsoNow,
   pyStr,
-} from "@continuum/core";
-import { fenceUntrusted } from "@continuum/llm";
-import { getCurrentTraceId, getProviderManager } from "@continuum/observability";
+} from "@shyftlabs/continuum-core";
+import { fenceUntrusted } from "@shyftlabs/continuum-llm";
+import { getCurrentTraceId, getProviderManager } from "@shyftlabs/continuum-observability";
 import type { BaseAgent } from "../base.js";
 import {
   HandoffCycleDetectedError,

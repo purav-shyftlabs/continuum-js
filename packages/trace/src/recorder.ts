@@ -1,6 +1,6 @@
 // Decision-trace recorder (continuum.agent.trace.recorder). Lives on the RunContext; the executor and
 // workflows call record* where spans open. Appending never does I/O and never throws into the run.
-import { compareCodePoints, type PyDateTime } from "@continuum/core";
+import { compareCodePoints, type PyDateTime } from "@shyftlabs/continuum-core";
 import { getCurrentSpanId } from "./span-context.js";
 import { DecisionStep, DecisionTrace, StepKind } from "./types.js";
 

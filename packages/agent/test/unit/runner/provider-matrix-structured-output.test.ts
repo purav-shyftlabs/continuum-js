@@ -2,7 +2,7 @@
 // Layer 2: each provider's characteristic structured-output shape recovers end to end through the
 // real Executor, with no retry for a no-tool agent. Layer 1 (pure parse) is ported in
 // packages/llm/test/unit. Layer 3: the same shapes streamed through runStream reach RUN_END.
-import { defineOutputSchema } from "@continuum/llm";
+import { defineOutputSchema } from "@shyftlabs/continuum-llm";
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
 import {

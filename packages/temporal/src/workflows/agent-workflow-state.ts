@@ -1,7 +1,7 @@
 // Port of continuum/temporal/workflows/agent_workflow.py: all AgentWorkflow logic (signals, queries,
 // run and the step handlers) in a pure class. `agent-workflow.ts` binds it to Temporal; unit tests
 // drive it directly with a fake runtime (Python's tests used `AgentWorkflow.__new__`).
-import { pyJsonDumps, pyRepr, pyStr, pyStrip } from "@continuum/core";
+import { pyJsonDumps, pyRepr, pyStr, pyStrip } from "@shyftlabs/continuum-core";
 import type { ActivityOptions } from "@temporalio/workflow";
 import {
   AgentActivityParams,

@@ -2,7 +2,7 @@
 // message with JSON.parse, which reads `1.0` as `1` and rounds ints beyond 2**53; Python keeps both,
 // so the digests (and pin files) would differ. This taps the wire text each transport receives,
 // re-reads tools/list inputSchemas exactly and records them for `toolDigest`.
-import { isPlainObject, pyDeepEqual, pyJsonLoads } from "@continuum/core";
+import { isPlainObject, pyDeepEqual, pyJsonLoads } from "@shyftlabs/continuum-core";
 import { setExactInputSchema } from "../hardening.js";
 import type { MCPTool } from "../types.js";
 

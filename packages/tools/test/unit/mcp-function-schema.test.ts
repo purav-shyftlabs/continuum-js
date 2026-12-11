@@ -3,7 +3,7 @@
 // Python generated schemas from type hints; the TS port declares them with zod (spec 04 section 4),
 // so the schema-generation classes are rewritten against zod inputs with the same expected schemas.
 // `fn(**kwargs)` becomes `fn(args)`.
-import { getLogger } from "@continuum/core";
+import { getLogger } from "@shyftlabs/continuum-core";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 import {

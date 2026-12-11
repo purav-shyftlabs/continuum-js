@@ -5,15 +5,15 @@
 // Python's sync `complete`/`stream` tests run through `acomplete`/`astream` (sync APIs are dropped,
 // spec 03 section 4.2). The SDK's `chat.completions.create` is stubbed; 400s are real
 // `OpenAI.BadRequestError`s shaped like the live error body.
-import { LEVELS } from "@continuum/core";
+import { LEVELS } from "@shyftlabs/continuum-core";
 import {
   LLMConfig,
   type LLMConfigInit,
   LLMContextLengthError,
   LLMInvalidRequestError,
   type LLMResponse,
-} from "@continuum/llm";
-import { captureLogs } from "@continuum/test-utils";
+} from "@shyftlabs/continuum-llm";
+import { captureLogs } from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import OpenAI from "openai";
 import { beforeEach, describe, expect, it, type MockInstance, vi } from "vitest";

@@ -3,8 +3,8 @@
 // and an LLM step, each with a checkpoint (forkable), streamed live as DECISION_STEP events and
 // persisted. Python stubs stream_model_tier_turn; here the real facade runs on a fake LLM client
 // (classifier answer and streamed answer generated).
-import { overrideSettings } from "@continuum/test-utils";
-import { getTraceStore, StepKind } from "@continuum/trace";
+import { overrideSettings } from "@shyftlabs/continuum-test-utils";
+import { getTraceStore, StepKind } from "@shyftlabs/continuum-trace";
 import fc from "fast-check";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {

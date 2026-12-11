@@ -7,7 +7,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { VERSION } from "@continuum/core";
+import { VERSION } from "@shyftlabs/continuum-core";
 import { scrubHeaders, scrubValue } from "./cassette-scrubber.js";
 
 /** The cassette format tag. */

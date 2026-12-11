@@ -5,8 +5,8 @@
 import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { InsecureConfigurationError } from "@continuum/core";
-import { SessionConfig, type SessionConfigInit } from "@continuum/session";
+import { InsecureConfigurationError } from "@shyftlabs/continuum-core";
+import { SessionConfig, type SessionConfigInit } from "@shyftlabs/continuum-session";
 import fc from "fast-check";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { ConnectionMode } from "../../src/base.js";

@@ -12,7 +12,7 @@ import {
   MemorySessionProvider,
   SessionClient,
   SessionConfig,
-} from "@continuum/session";
+} from "@shyftlabs/continuum-session";
 import ts from "typescript";
 import { describe, expect, it } from "vitest";
 import { ROOT } from "./snippet-check.ts";
@@ -92,7 +92,8 @@ function htmlText(html: string): string {
     .replace(/&amp;/g, "&");
 }
 
-const SESSIONS_IMPORT = 'import { SessionClient, bindPrincipal } from "@continuum/session";';
+const SESSIONS_IMPORT =
+  'import { SessionClient, bindPrincipal } from "@shyftlabs/continuum-session";';
 
 /** The landing page's Sessions sample (the block that starts with the SessionClient import). */
 function indexSessionSample(): string {

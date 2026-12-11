@@ -1,7 +1,7 @@
-// Port of continuum/evaluation/ragas_eval.py: RagasEvaluator (subpath @continuum/evaluation/ragas).
+// Port of continuum/evaluation/ragas_eval.py: RagasEvaluator (subpath @shyftlabs/continuum-evaluation/ragas).
 // RAGAS has no JS port, so the four RAGAS metrics are reimplemented on the deepeval TS metrics
 // (spec 07 §4 item 16); scores differ numerically from Python RAGAS.
-import { getLogger } from "@continuum/core";
+import { getLogger } from "@shyftlabs/continuum-core";
 import { _loadDeepeval, type DeepEvalMetric, type DeepevalModule, errorText } from "./deepeval.js";
 import { CriterionScore, type EvalCase, EvalResult, EvalStatus } from "./types.js";
 

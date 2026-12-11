@@ -1,13 +1,13 @@
 // Port of continuum/memory/config.py: memory settings and the mem0 config builder.
 // Field names stay snake_case so env and admin config map one to one with Python, and
-// to_mem0_config() returns the Python-shaped (snake_case) dict; @continuum/memory-mem0 (05-WP4)
+// to_mem0_config() returns the Python-shaped (snake_case) dict; @shyftlabs/continuum-memory-mem0 (05-WP4)
 // translates it for the mem0ai npm package. Defaults are read from settings at construction time,
 // as pydantic's default_factory does.
 import { lstatSync, mkdirSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import { VectorStoreConnector } from "@continuum/connectors/vector-store";
-import { env, settings, ValidationError } from "@continuum/core";
+import { VectorStoreConnector } from "@shyftlabs/continuum-connectors/vector-store";
+import { env, settings, ValidationError } from "@shyftlabs/continuum-core";
 import { MemoryConfigurationError } from "./exceptions.js";
 
 // OpenAI-family model-name prefixes. mem0's gateway fact-extraction call must pin to one of these:

@@ -1,4 +1,4 @@
-# @continuum/llm
+# @shyftlabs/continuum-llm
 
 The LLM layer of Continuum (port of `continuum.llm`): `LLMClient` (chat, streaming, structured output,
 fallback models, session-aware history), `LLMConfig`, provider routing by model prefix
@@ -6,15 +6,15 @@ fallback models, session-aware history), `LLMConfig`, provider routing by model 
 `LLMResponse`, `StreamChunk`, `Usage`, `ToolDefinition`) with snake_case keys, the LLM error taxonomy,
 structured-output helpers, untrusted-content fencing, the priority dispatchers, `ContextWindowManager`
 and the progressive context manager (compression strategies). Providers ship separately:
-`@continuum/llm-openai` (OpenAI, Gemini, Smart Gateway) and `@continuum/llm-anthropic`.
+`@shyftlabs/continuum-llm-openai` (OpenAI, Gemini, Smart Gateway) and `@shyftlabs/continuum-llm-anthropic`.
 
 ```bash
-npm install @continuum/llm @continuum/llm-openai openai zod
+npm install @shyftlabs/continuum-llm @shyftlabs/continuum-llm-openai openai zod
 ```
 
 ```ts
-import "@continuum/llm-openai/register";
-import { defineOutputSchema, LLMClient, LLMConfig } from "@continuum/llm";
+import "@shyftlabs/continuum-llm-openai/register";
+import { defineOutputSchema, LLMClient, LLMConfig } from "@shyftlabs/continuum-llm";
 import { z } from "zod";
 
 const Capital = defineOutputSchema("Capital", z.object({ city: z.string() }));
@@ -30,7 +30,7 @@ Differences from Python: an output schema is a zod object wrapped by
 returns a `[value, error]` tuple. JSON parse error texts come from `JSON.parse`, so they differ from
 Python's after the `"response is not valid JSON: "` prefix.
 
-Token counting: import the side-effect entry `@continuum/llm/tokenizer` (js-tiktoken with Python
+Token counting: import the side-effect entry `@shyftlabs/continuum-llm/tokenizer` (js-tiktoken with Python
 tiktoken's model table and split patterns, several MB of rank tables) to get counts equal to
 Python's. Without it, `countTokens` uses the chars // 4 estimate Python falls back to when tiktoken
 is missing. `getModelLimits` never calls the Gemini model-info API; `getModelLimitsAsync` does, with

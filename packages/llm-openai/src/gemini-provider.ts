@@ -2,7 +2,7 @@
 // endpoint (https://generativelanguage.googleapis.com/v1beta/openai/), reusing the openai SDK.
 // Unlike OpenAIProvider: no parameter adaptation, no forced tool, no timing probe and no budget
 // warning, and seed/user/frequency_penalty/presence_penalty are not forwarded (preserved asymmetry).
-import { isPlainObject } from "@continuum/core";
+import { isPlainObject } from "@shyftlabs/continuum-core";
 import {
   BaseProvider,
   type LLMConfig,
@@ -13,7 +13,7 @@ import {
   type ProviderTool,
   type ProviderToolChoice,
   type StreamChunk,
-} from "@continuum/llm";
+} from "@shyftlabs/continuum-llm";
 import OpenAI from "openai";
 import {
   type FetchLike,

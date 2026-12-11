@@ -1,8 +1,8 @@
 // Port of continuum/agent/workflow/dag.py: DAGAgent, a dependency-aware parallel workflow. Stages
 // without dependencies start at once; a stage starts when its last dependency finishes, so
 // independent branches run concurrently.
-import { getLogger, pyJsonDumps, pySlice, pyStr } from "@continuum/core";
-import { SpanScope } from "@continuum/observability";
+import { getLogger, pyJsonDumps, pySlice, pyStr } from "@shyftlabs/continuum-core";
+import { SpanScope } from "@shyftlabs/continuum-observability";
 import { BaseAgent } from "../base.js";
 import type { BaseAgentInit } from "../base-types.js";
 import {

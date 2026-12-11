@@ -4,10 +4,10 @@
 // run_id and a stateful one its session_id as the gateway session key.
 // Requires a running Smart Gateway. Run: node --import ./src/env.ts scripts/gateway-check.live.ts
 import "../src/register.ts";
-import { AgentRunner, BaseAgent, RunnerConfig } from "@continuum/agent";
-import { getLogger, LogLevel, logId, settings, setupLogging } from "@continuum/core";
-import { getContainer, getLifecycleManager } from "@continuum/runtime";
-import { bindPrincipal } from "@continuum/session";
+import { AgentRunner, BaseAgent, RunnerConfig } from "@shyftlabs/continuum-agent";
+import { getLogger, LogLevel, logId, settings, setupLogging } from "@shyftlabs/continuum-core";
+import { getContainer, getLifecycleManager } from "@shyftlabs/continuum-runtime";
+import { bindPrincipal } from "@shyftlabs/continuum-session";
 
 const logger = getLogger("gateway-check");
 const DIVIDER = "─".repeat(60);

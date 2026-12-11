@@ -1,6 +1,6 @@
 // Shared fakes for the MemoryClient tests: Python's `_mock_provider()` (a MagicMock spec'd on
 // BaseMemoryProvider with AsyncMock methods) and `_make_client()`.
-import { captureLogs } from "@continuum/test-utils";
+import { captureLogs } from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { type Mock, vi } from "vitest";
 import {

@@ -22,26 +22,26 @@ What this module gives you:
 Install:
 
 ```bash
-pnpm add @continuum/llm @continuum/llm-openai openai          # OpenAI and Gemini
-pnpm add @continuum/llm-anthropic @anthropic-ai/sdk           # Anthropic, if you use it
+pnpm add @shyftlabs/continuum-llm @shyftlabs/continuum-llm-openai openai          # OpenAI and Gemini
+pnpm add @shyftlabs/continuum-llm-anthropic @anthropic-ai/sdk           # Anthropic, if you use it
 ```
 
 > **TS difference:** the providers live in their own packages, so
-> `@continuum/llm` stays free of SDK dependencies. A provider is routable once
+> `@shyftlabs/continuum-llm` stays free of SDK dependencies. A provider is routable once
 > its `register` entry has been imported (once per process, usually in your
-> entry file). The umbrella `@continuum/continuum` re-exports `LLMClient`,
+> entry file). The umbrella `shyftlabs-continuum` re-exports `LLMClient`,
 > `LLMConfig` and the context-management names.
 
 ```ts
-import "@continuum/llm-openai/register";      // gpt-*, openai/, azure/, gemini/, google/, Smart Gateway
-import "@continuum/llm-anthropic/register";   // claude/, anthropic/, claude-*
+import "@shyftlabs/continuum-llm-openai/register";      // gpt-*, openai/, azure/, gemini/, google/, Smart Gateway
+import "@shyftlabs/continuum-llm-anthropic/register";   // claude/, anthropic/, claude-*
 ```
 
 ---
 
 ## 1 · Provider routing
 
-`import { getProvider, registerProvider } from "@continuum/llm"`
+`import { getProvider, registerProvider } from "@shyftlabs/continuum-llm"`
 
 The router picks a provider purely from the **model string prefix**, in
 this order:
@@ -53,7 +53,7 @@ this order:
 | anything else (`gpt-*`, `azure/...`, `openai/...`, …) | `OpenAIProvider` | OpenAI SDK |
 
 Each provider implements the `ProviderLike` interface (exported from
-`@continuum/llm`):
+`@shyftlabs/continuum-llm`):
 
 ```ts nocheck
 interface ProviderLike {
@@ -69,7 +69,7 @@ interface ProviderLike {
 Register your own backend for a prefix (the longest matching prefix wins):
 
 ```ts
-import { type ProviderLike, registerProvider } from "@continuum/llm";
+import { type ProviderLike, registerProvider } from "@shyftlabs/continuum-llm";
 
 declare function makeMyProvider(model: string): ProviderLike;
 
@@ -93,8 +93,8 @@ own provider ids**, not Continuum's routing prefixes:
   placeholder and replaced with `auto/<tier>` (tier from the router mode); the
   substitution is logged as a `WARNING` so it is never silent.
 
-The gateway provider lives in `@continuum/llm-openai`; importing
-`@continuum/llm-openai/register` installs it.
+The gateway provider lives in `@shyftlabs/continuum-llm-openai`; importing
+`@shyftlabs/continuum-llm-openai/register` installs it.
 
 To disable the gateway (direct provider calls), set `SMART_GATEWAY_URL=`
 (empty) in your environment: an empty value is falsy, so routing falls back
@@ -115,10 +115,10 @@ not enough if it's still exported elsewhere; prefer the empty value.
 
 ## 2 · `LLMClient`
 
-`import { LLMClient } from "@continuum/llm"`
+`import { LLMClient } from "@shyftlabs/continuum-llm"`
 
 ```ts
-import { LLMClient, LLMConfig } from "@continuum/llm";
+import { LLMClient, LLMConfig } from "@shyftlabs/continuum-llm";
 
 const client = new LLMClient({
   config: new LLMConfig(),   // default LLMConfig() if omitted
@@ -129,7 +129,7 @@ const client = new LLMClient({
 ### Async API (primary)
 
 ```ts
-import { type ChatMessage, LLMClient, type LLMResponse } from "@continuum/llm";
+import { type ChatMessage, LLMClient, type LLMResponse } from "@shyftlabs/continuum-llm";
 
 const client = new LLMClient();
 const messages: ChatMessage[] = [{ role: "user", content: "Hello" }];
@@ -185,7 +185,7 @@ Set `autoSession: false` to opt out of this for a specific call.
 
 ## 3 · `LLMConfig`
 
-`import { LLMConfig } from "@continuum/llm"`
+`import { LLMConfig } from "@shyftlabs/continuum-llm"`
 
 A class with full provider-agnostic settings. Unset fields take their defaults
 from `settings` (the same env vars as Python).
@@ -224,7 +224,7 @@ from `settings` (the same env vars as Python).
 ### Rate limiting
 
 ```ts
-import { LLMConfig } from "@continuum/llm";
+import { LLMConfig } from "@shyftlabs/continuum-llm";
 
 new LLMConfig({ model: "gpt-4o-mini", rateLimitRpm: 60 }); // ≤ 60 RPM
 ```
@@ -237,7 +237,7 @@ respecting tier limits without trial-and-error 429s.
 
 ## 4 · Types
 
-`import type { ChatMessage, FunctionCall, FunctionDefinition, LLMResponse, StreamChunk, ToolCall, ToolDefinition, Usage } from "@continuum/llm"`
+`import type { ChatMessage, FunctionCall, FunctionDefinition, LLMResponse, StreamChunk, ToolCall, ToolDefinition, Usage } from "@shyftlabs/continuum-llm"`
 
 Each type is an interface plus a same-named value with a zod `schema` and
 `parse()`. Fields are the wire (snake_case) keys, so the objects serialise
@@ -271,7 +271,7 @@ interface ChatMessage {
 
 ### `ToolDefinition`
 ```ts
-import type { ToolDefinition } from "@continuum/llm";
+import type { ToolDefinition } from "@shyftlabs/continuum-llm";
 
 const tool: ToolDefinition = {
   type: "function",
@@ -290,7 +290,7 @@ Three ways to ask for structured output, in increasing strictness:
 
 ### 5.1 Plain JSON mode
 ```ts
-import { type ChatMessage, LLMClient, LLMConfig } from "@continuum/llm";
+import { type ChatMessage, LLMClient, LLMConfig } from "@shyftlabs/continuum-llm";
 
 const client = new LLMClient();
 const messages: ChatMessage[] = [{ role: "user", content: "Reply in JSON." }];
@@ -302,7 +302,7 @@ const resp = await client.chat(messages, { config });
 
 ### 5.2 JSON Schema (object)
 ```ts
-import { type ChatMessage, LLMClient, LLMConfig } from "@continuum/llm";
+import { type ChatMessage, LLMClient, LLMConfig } from "@shyftlabs/continuum-llm";
 
 const client = new LLMClient();
 const messages: ChatMessage[] = [{ role: "user", content: "Answer briefly." }];
@@ -323,7 +323,7 @@ import {
   defineOutputSchema,
   LLMClient,
   LLMConfig,
-} from "@continuum/llm";
+} from "@shyftlabs/continuum-llm";
 import { z } from "zod";
 
 const client = new LLMClient();
@@ -382,7 +382,7 @@ is built, so the target provider is unknowable in advance.
 ### Capability checks
 
 ```ts
-import { supportsToolsWithJsonMode } from "@continuum/llm";
+import { supportsToolsWithJsonMode } from "@shyftlabs/continuum-llm";
 
 supportsToolsWithJsonMode("gemini/gemini-2.5-flash"); // false
 ```
@@ -394,14 +394,14 @@ supportsToolsWithJsonMode("gemini/gemini-2.5-flash"); // false
 
 ## 6 · Context window management
 
-`import { ContextWindowManager, getContextWindowManager, ModelLimits, TruncationStrategy } from "@continuum/llm"`
+`import { ContextWindowManager, getContextWindowManager, ModelLimits, TruncationStrategy } from "@shyftlabs/continuum-llm"`
 
 ### `ContextWindowManager`
 
 Hardcoded limits per model. Usage:
 
 ```ts
-import { getContextWindowManager, TruncationStrategy } from "@continuum/llm";
+import { getContextWindowManager, TruncationStrategy } from "@shyftlabs/continuum-llm";
 
 const messages = [{ role: "user", content: "Hello" }];
 const mgr = getContextWindowManager();
@@ -420,14 +420,14 @@ Gemini 2.5 family (1M), older Gemini Pro (32K), GPT-3.5 (16K), GPT-4
 
 > **TS difference:** token counts come from `js-tiktoken` with tiktoken's own
 > split patterns, so they match Python's counts. The rank tables are several MB
-> and live in the separate entry `@continuum/llm/tokenizer`, which `LLMClient`
+> and live in the separate entry `@shyftlabs/continuum-llm/tokenizer`, which `LLMClient`
 > loads for you. Using `ContextWindowManager` without `LLMClient`? Add
-> `import "@continuum/llm/tokenizer"`, or counts fall back to a `chars / 4`
+> `import "@shyftlabs/continuum-llm/tokenizer"`, or counts fall back to a `chars / 4`
 > estimate.
 
 ### Proactive compression: `ProgressiveContextManager`
 
-`import { CompressionResult, CompressionStrategy, ContextManagementConfig, getProgressiveContextManager, ProgressiveContextManager } from "@continuum/llm"`
+`import { CompressionResult, CompressionStrategy, ContextManagementConfig, getProgressiveContextManager, ProgressiveContextManager } from "@shyftlabs/continuum-llm"`
 
 The agent runner automatically calls `compressIfNeeded()` before each
 LLM call when context approaches the threshold.
@@ -437,7 +437,7 @@ import {
   CompressionStrategy,
   ContextManagementConfig,
   getProgressiveContextManager,
-} from "@continuum/llm";
+} from "@shyftlabs/continuum-llm";
 
 const cfg = new ContextManagementConfig({
   enabled: true,
@@ -486,7 +486,7 @@ Two modes via `HEADROOM_MODE`:
 - **`endpoint`**: HTTP to a `headroom proxy` sidecar (one engine serves
   many workers); set `HEADROOM_MODE=endpoint` + `HEADROOM_API_BASE`.
 
-Enable with `HEADROOM_ENABLED=true` and `pnpm add @continuum/headroom`
+Enable with `HEADROOM_ENABLED=true` and `pnpm add @shyftlabs/continuum-headroom`
 (`LLMClient` loads it on demand). See [`installation.md`](installation.md) for the full
 `HEADROOM_*` env-var reference, and `docs/index.html` (Run Agents → Headroom
 Compression) for the sidecar walkthrough and the transform reference.
@@ -500,14 +500,14 @@ Compression) for the sidecar walkthrough and the transform reference.
 
 ## 7 · Tracing & callbacks
 
-`import { clearTraceContext, flushLangfuse, getLangfuseCallback, getLangfuseMetadata, getTraceContext, LangfuseTraceContext, setTraceContext, setupLangfuse, shutdownLangfuse, withTraceContext } from "@continuum/llm"`
+`import { clearTraceContext, flushLangfuse, getLangfuseCallback, getLangfuseMetadata, getTraceContext, LangfuseTraceContext, setTraceContext, setupLangfuse, shutdownLangfuse, withTraceContext } from "@shyftlabs/continuum-llm"`
 
 Every LLM call is wrapped in an `observe({ name: "llm_chat" })` span and
 automatically nests under any active span. To explicitly scope a series
 of calls to a single trace:
 
 ```ts
-import { type ChatMessage, LLMClient, withTraceContext } from "@continuum/llm";
+import { type ChatMessage, LLMClient, withTraceContext } from "@shyftlabs/continuum-llm";
 
 const client = new LLMClient();
 const messagesA: ChatMessage[] = [{ role: "user", content: "First" }];
@@ -522,7 +522,7 @@ await withTraceContext({ traceId: "my-trace-id" }, async () => {
 `LangfuseTraceContext` wraps a higher-level Langfuse trace:
 
 ```ts
-import { LangfuseTraceContext } from "@continuum/llm";
+import { LangfuseTraceContext } from "@shyftlabs/continuum-llm";
 
 const ctx = new LangfuseTraceContext("customer-support-flow", {
   userId: "u1",
@@ -551,14 +551,14 @@ manage observability outside the lifecycle manager.
 
 ## 8 · Exception hierarchy
 
-`import { LLMAuthenticationError, LLMContentFilterError, LLMContextLengthError, LLMError, LLMFallbackExhaustedError, LLMInvalidRequestError, LLMRateLimitError, LLMServiceUnavailableError, LLMStreamingError, LLMTimeoutError, LLMToolCallError } from "@continuum/llm"`
+`import { LLMAuthenticationError, LLMContentFilterError, LLMContextLengthError, LLMError, LLMFallbackExhaustedError, LLMInvalidRequestError, LLMRateLimitError, LLMServiceUnavailableError, LLMStreamingError, LLMTimeoutError, LLMToolCallError } from "@shyftlabs/continuum-llm"`
 
 Each provider maps native SDK exceptions into this hierarchy, so your
 error-handling code is provider-agnostic. Error codes and messages are the
 same strings as in Python.
 
 ```ts
-import { type ChatMessage, LLMClient, LLMRateLimitError } from "@continuum/llm";
+import { type ChatMessage, LLMClient, LLMRateLimitError } from "@shyftlabs/continuum-llm";
 
 const client = new LLMClient();
 const messages: ChatMessage[] = [{ role: "user", content: "Hello" }];
@@ -581,8 +581,8 @@ try {
 ### 9.1 Direct chat (no agent)
 
 ```ts
-import "@continuum/llm-openai/register";
-import { LLMClient, LLMConfig } from "@continuum/llm";
+import "@shyftlabs/continuum-llm-openai/register";
+import { LLMClient, LLMConfig } from "@shyftlabs/continuum-llm";
 
 const client = new LLMClient();
 const resp = await client.chat([{ role: "user", content: "Capital of France?" }], {
@@ -594,7 +594,7 @@ console.log(resp.content, "-", resp.usage?.total_tokens, "tokens");
 ### 9.2 Tool calling
 
 ```ts
-import { type ChatMessage, LLMClient, type ToolDefinition } from "@continuum/llm";
+import { type ChatMessage, LLMClient, type ToolDefinition } from "@shyftlabs/continuum-llm";
 
 const client = new LLMClient();
 const messages: ChatMessage[] = [{ role: "user", content: "Weather in Paris?" }];
@@ -623,7 +623,7 @@ for (const tc of resp.tool_calls ?? []) {
 ### 9.3 Streaming
 
 ```ts
-import { type ChatMessage, LLMClient } from "@continuum/llm";
+import { type ChatMessage, LLMClient } from "@shyftlabs/continuum-llm";
 
 const client = new LLMClient();
 const messages: ChatMessage[] = [{ role: "user", content: "Tell me a story." }];
@@ -637,7 +637,7 @@ for await (const chunk of client.chatStream(messages)) {
 ### 9.4 Per-call rate limit
 
 ```ts
-import { LLMClient, LLMConfig } from "@continuum/llm";
+import { LLMClient, LLMConfig } from "@shyftlabs/continuum-llm";
 
 const client = new LLMClient();
 const bigBatch = ["one", "two", "three"];
@@ -652,8 +652,8 @@ for (const prompt of bigBatch) {
 
 ## 10 · Gotchas
 
-- **No provider registered, no call.** `@continuum/llm` ships no provider.
-  Import `@continuum/llm-openai/register` (and `@continuum/llm-anthropic/register`
+- **No provider registered, no call.** `@shyftlabs/continuum-llm` ships no provider.
+  Import `@shyftlabs/continuum-llm-openai/register` (and `@shyftlabs/continuum-llm-anthropic/register`
   for Claude) once at startup, and install the matching SDK peer (`openai`,
   `@anthropic-ai/sdk`). This replaces Python's "no LiteLLM imports anywhere":
   use `LLMClient`, or call the provider SDKs directly if you must.

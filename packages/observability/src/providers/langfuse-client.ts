@@ -4,7 +4,7 @@
 // peer. It is imported asynchronously once (`ensureLangfuseLoaded`, started when this module loads);
 // `initialize()` stays sync and reads the loaded module (spec 06 §4.2). snake_case options are
 // renamed to the SDK's camelCase only here, at the boundary.
-import { getLogger, logOpts } from "@continuum/core";
+import { getLogger, logOpts } from "@shyftlabs/continuum-core";
 import { ObservabilityConfig } from "../config.js";
 import type {
   CreateDatasetItemOptions,

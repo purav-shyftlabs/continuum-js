@@ -1,8 +1,8 @@
 // TS-only: spec 04 §3.1 item 14 health-report key order per connector, the camelCase mem0 JS block
 // (spec 04 §4) and the ioredis TLS options, over generated configs.
-import { ObservabilityConfig } from "@continuum/observability";
-import { SessionConfig } from "@continuum/session";
-import { TemporalConfig } from "@continuum/temporal";
+import { ObservabilityConfig } from "@shyftlabs/continuum-observability";
+import { SessionConfig } from "@shyftlabs/continuum-session";
+import { TemporalConfig } from "@shyftlabs/continuum-temporal";
 import fc from "fast-check";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { BaseConnector } from "../../src/base.js";

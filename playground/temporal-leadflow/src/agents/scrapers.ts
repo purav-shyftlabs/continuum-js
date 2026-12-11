@@ -3,7 +3,7 @@
 // Each agent receives the same niche+location prompt and produces leads from a different source
 // perspective. The MCP tool_executor slot is wired but empty -- swap in a real Playwright MCP URL
 // to enable actual browser scraping with no code changes.
-import { AgentConfig, AgentMemoryConfig, BaseAgent } from "@continuum/agent";
+import { AgentConfig, AgentMemoryConfig, BaseAgent } from "@shyftlabs/continuum-agent";
 
 const NO_MEMORY = new AgentMemoryConfig({ searchMemories: false, storeMemories: false });
 

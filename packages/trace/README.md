@@ -1,17 +1,17 @@
-# @continuum/trace
+# @shyftlabs/continuum-trace
 
 Decision trace for Continuum agents (port of `continuum.agent.trace`): `DecisionStep` /
 `DecisionTrace` (JSON schema v2, byte-compatible with Python), `TraceRecorder`, the `TraceStore`
 backends (`NullTraceStore`, `InMemoryTraceStore`, `RedisTraceStore`), `applyOverride` (fork edits),
-`diffTraces` and the `DECISION_TRACE_*` config helpers. Subpaths: `@continuum/trace/recorder`,
+`diffTraces` and the `DECISION_TRACE_*` config helpers. Subpaths: `@shyftlabs/continuum-trace/recorder`,
 `/store`, `/config`.
 
 ```bash
-npm install @continuum/trace ioredis
+npm install @shyftlabs/continuum-trace ioredis
 ```
 
 ```ts
-import { diffTraces, getTraceStore } from "@continuum/trace";
+import { diffTraces, getTraceStore } from "@shyftlabs/continuum-trace";
 
 const store = getTraceStore(); // DECISION_TRACE_* settings pick the backend
 const [a, b] = await Promise.all([store.get("run-1"), store.get("run-2")]);

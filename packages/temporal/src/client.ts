@@ -1,20 +1,20 @@
 // Port of continuum/temporal/client.py: a thin wrapper over the @temporalio/client Client.
 import { createRequire } from "node:module";
 import { pathToFileURL } from "node:url";
-import { getLogger, pyStr } from "@continuum/core";
+import { getLogger, pyStr } from "@shyftlabs/continuum-core";
 import type { Client, WorkflowHandle, WorkflowStartOptions } from "@temporalio/client";
 import { TemporalConfig, TemporalConnectionError } from "./types/index.js";
 
 const logger = getLogger("continuum.temporal.client");
 
-// @continuum/connectors depends on this package, so it is loaded by name at call time (Python's lazy
+// @shyftlabs/continuum-connectors depends on this package, so it is loaded by name at call time (Python's lazy
 // import); a literal specifier would make the two packages' type builds depend on each other.
 // shortcut: not declared as a peer (pnpm would link a build cycle); it resolves when installed beside
 // this package (the `continuum` umbrella depends on both). Declare it if a standalone install needs it.
-const CONNECTORS = "@continuum/connectors/temporal";
+const CONNECTORS = "@shyftlabs/continuum-connectors/temporal";
 
 /**
- * Load `@continuum/connectors/temporal`: by name first, then from the application (`cwd`). A linked
+ * Load `@shyftlabs/continuum-connectors/temporal`: by name first, then from the application (`cwd`). A linked
  * or workspace install resolves bare names from this package's real path, which never sees the app's
  * node_modules. Exported for tests.
  */

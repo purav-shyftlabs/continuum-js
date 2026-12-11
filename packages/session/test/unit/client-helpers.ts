@@ -1,5 +1,5 @@
 // Fakes for the SessionClient tests (Python MagicMock/AsyncMock collaborators).
-import { PyDateTime } from "@continuum/core";
+import { PyDateTime } from "@shyftlabs/continuum-core";
 import { type Mock, vi } from "vitest";
 import {
   type BaseSessionProvider,

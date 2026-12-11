@@ -5,8 +5,8 @@
 // event follows and the turn re-streams on the on-prem model. The closing `done` event carries the
 // same glassbox payload as chat(). Scanner ON: sanitized per-turn `message` events (no token
 // typing); OFF: live `token` deltas (visible typing, unredacted).
-import { EventType } from "@continuum/agent";
-import { ModelAccessDeniedError } from "@continuum/core";
+import { EventType } from "@shyftlabs/continuum-agent";
+import { ModelAccessDeniedError } from "@shyftlabs/continuum-core";
 import type { ClinicAgent } from "./agent.ts";
 import { head, MEMORY_BLOCKED, rerouteEvent, SSN_MASKED, s1Capture } from "./agent.ts";
 import { PHI } from "./config.ts";

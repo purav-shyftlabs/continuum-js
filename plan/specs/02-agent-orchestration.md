@@ -44,7 +44,7 @@ Source: `shyftlabs/continuum` v2.1.0, `src/continuum/agent/{workflow,smart_layer
 `DAGAgent, DAGStage, create_dag_agent, RouterAgent, SequentialAgent, create_sequential_agent, ParallelAgent, LoopAgent, ReflectionAgent, create_reflection_agent, generate_critique_prompt, PlannerAgent, create_planner_agent, SupervisedSequentialAgent, create_supervised_agent, ScatterAgent, create_scatter_agent, DebateAgent, create_debate_agent`
 In TS, public functions are camelCase (`createDagAgent`, `generateCritiquePrompt`, …). The plan-wide naming rule: TS identifiers are camelCase, wire keys keep snake_case. Classes keep their names.
 
-Public names reachable only through module paths, not in `__all__`. Each must be exported from its own TS module file, re-exported through the package subpath `@continuum/agent/workflow/<module>`, and also reached by the `continuum.agent` barrel where noted:
+Public names reachable only through module paths, not in `__all__`. Each must be exported from its own TS module file, re-exported through the package subpath `@shyftlabs/continuum-agent/workflow/<module>`, and also reached by the `continuum.agent` barrel where noted:
 - `workflow/dag.py`: `DAGError`, `DAGCycleError`, `DAGStageError`
 - `workflow/scatter.py`: `ScatterConfig`
 - `workflow/supervised.py`: `SupervisedConfig`
@@ -52,7 +52,7 @@ Public names reachable only through module paths, not in `__all__`. Each must be
 - `workflow/reflection.py`: `is_pass_verdict`
 - `workflow/_quality_gate.py`: `VerdictMode` (type), `VERDICT_MODES`, `QUALITY_QUESTION`, `validate_gate_settings`, `system_one_approves`. `agent/config.py` (group 01) imports `validate_gate_settings`.
 - `workflow/_forkable.py`: `segment_by_markers`, `resumed_input`, `link_lineage`, `branch_recorder_context`, `branch_outputs_from_trace`. These are internal but used across modules and tests.
-- factories that are not in `__all__` but are exported by `continuum.agent`: `create_loop_agent` (loop.py), `create_parallel_agent` (parallel.py), `create_router_agent` (router.py). `create_sequential_agent` is in both. `tests/unit/test_docs_agent_imports.py::test_every_workflow_factory_is_exported_beside_its_siblings` checks this, so the `@continuum/agent` barrel must export every `create_*` factory.
+- factories that are not in `__all__` but are exported by `continuum.agent`: `create_loop_agent` (loop.py), `create_parallel_agent` (parallel.py), `create_router_agent` (router.py). `create_sequential_agent` is in both. `tests/unit/test_docs_agent_imports.py::test_every_workflow_factory_is_exported_beside_its_siblings` checks this, so the `@shyftlabs/continuum-agent` barrel must export every `create_*` factory.
 
 `continuum.agent.smart_layer.__all__` → `packages/agent/src/smart-layer/index.ts`:
 `CLASSIFIER_SYSTEM_PROMPT, MODEL_TIER_DEFAULT_INSTRUCTIONS, ClassifyOutcome, ModelTierResult, ProductTier, StreamYield, parse_product_tier, tier_dispatch_priority, classify_product_tier, effective_completion_model, extract_last_user_text, heuristic_tier, TierClassifierError, parse_classifier_json, parse_classifier_tier_strict, resolve_model_for_tier, run_model_tier_turn, stream_model_tier_turn`
@@ -104,12 +104,12 @@ Names from this group that the `continuum.agent` barrel re-exports (group 01 own
 - `agent/services/context_service.py` (01): `RunStateManager`, `get_global_state_manager`.
 - `agent/config.py` (01): `validate_gate_settings`.
 - `agent/__init__.py` (01): the re-exports in §1.2.
-- Group 02 is therefore a **hard prerequisite** for porting `runner.ts`, `handoff-executor.ts`, `run-finalizer.ts`, `context-service.ts` and `config.ts`. Ship `@continuum/trace` (WP1), then `smart-layer`, `persistence` and `handoff` (WP2–3), before group 01's runner WPs. Ship the workflow WPs (WP4–7) after the runner exists. They can be unit-tested sooner against the `WorkflowRunner` fake interface.
+- Group 02 is therefore a **hard prerequisite** for porting `runner.ts`, `handoff-executor.ts`, `run-finalizer.ts`, `context-service.ts` and `config.ts`. Ship `@shyftlabs/continuum-trace` (WP1), then `smart-layer`, `persistence` and `handoff` (WP2–3), before group 01's runner WPs. Ship the workflow WPs (WP4–7) after the runner exists. They can be unit-tested sooner against the `WorkflowRunner` fake interface.
 
 ### 1.5 Package placement decision
 
-- `packages/trace/` → npm `@continuum/trace`. Pure core plus an optional Redis store. Edge-safe: `ioredis` is an optional peer dependency loaded by dynamic `import()` only inside `RedisTraceStore`. It also accepts any client that matches `RedisLike {setex, get, del}`, so Upstash HTTP or `ioredis-mock` work too.
-- Everything else goes in `packages/agent/src/{workflow,smart-layer,handoff,persistence}/` and `packages/agent/src/system-one-approval.ts` (npm `@continuum/agent`, with subpath exports `./workflow`, `./smart-layer`, `./handoff`, `./persistence`). Workflow agents extend `BaseAgent`, and the runner references `RouterAgent` and the smart layer. Putting them in separate npm packages would create a package cycle.
+- `packages/trace/` → npm `@shyftlabs/continuum-trace`. Pure core plus an optional Redis store. Edge-safe: `ioredis` is an optional peer dependency loaded by dynamic `import()` only inside `RedisTraceStore`. It also accepts any client that matches `RedisLike {setex, get, del}`, so Upstash HTTP or `ioredis-mock` work too.
+- Everything else goes in `packages/agent/src/{workflow,smart-layer,handoff,persistence}/` and `packages/agent/src/system-one-approval.ts` (npm `@shyftlabs/continuum-agent`, with subpath exports `./workflow`, `./smart-layer`, `./handoff`, `./persistence`). Workflow agents extend `BaseAgent`, and the runner references `RouterAgent` and the smart layer. Putting them in separate npm packages would create a package cycle.
 
 ---
 
@@ -119,7 +119,7 @@ Legend for difficulty: S under 2h, M half a day, L about a day, XL more than a d
 
 | # | Python path | Lines | Purpose | Target TS path | Key classes / functions | Python constructs → TS translation | External deps → JS | Diff. | Notes / risks |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | `agent/workflow/__init__.py` | 53 | Re-export workflow agents | `packages/agent/src/workflow/index.ts` | `__all__` (19 names) | module re-export → `export { … } from` | – | S | Must not import `runner`. Add `create*` factories not in `__all__` only in the `@continuum/agent` barrel. |
+| 1 | `agent/workflow/__init__.py` | 53 | Re-export workflow agents | `packages/agent/src/workflow/index.ts` | `__all__` (19 names) | module re-export → `export { … } from` | – | S | Must not import `runner`. Add `create*` factories not in `__all__` only in the `@shyftlabs/continuum-agent` barrel. |
 | 2 | `agent/workflow/_forkable.py` | 133 | Shared fork / ordered-capture helpers | `packages/agent/src/workflow/forkable.ts` | `segment_by_markers`, `resumed_input`, `link_lineage`, `branch_recorder_context`, `branch_outputs_from_trace` | function-local imports → top-level imports; `dict[int,…]` → `Map<number,…>`; `dict.setdefault` → `if(!m.has(k)) m.set(k,v)`; `getattr(x,"messages_snapshot",None) or []` → `x?.messagesSnapshot ?? []` (also treat `[]` as empty) | – | M | `stage` taken from `decision["stage"]` must be used as-is (no type coercion). Output truthiness `if s.output:` → `pyTruthy(output)`. `str(s.output)` → `pyStr`. |
 | 3 | `agent/workflow/_quality_gate.py` | 93 | System One "may only approve" gate | `packages/agent/src/workflow/quality-gate.ts` | `VerdictMode`, `VERDICT_MODES`, `QUALITY_QUESTION`, `validate_gate_settings`, `system_one_approves` | `Literal` → string union; `frozenset` → `ReadonlySet`; `sorted(VERDICT_MODES)` repr inside the error → `pyRepr([...].sort())` | system_one (internal) | S | Error text must match exactly (§3.6). Threshold range is `(0,1]`, unlike the approval handler's `(0,1)`. |
 | 4 | `agent/workflow/dag.py` | 460 | Dependency-aware parallel DAG | `packages/agent/src/workflow/dag.ts` | `DAGError`, `DAGCycleError`, `DAGStageError`, `DAGStage`, `DAGAgent`(`add_stage`, `execute`, `_run_dag`, `_merge`, `_validate_no_cycles`, `to_dict`), `_wait_any`, `create_dag_agent` | `@dataclass` + `field(init=False)` → class with private `#stages = new Map()`; `asyncio.Event` → `Deferred` ({promise, resolve, isSet}); `_wait_any` → `Promise.race`; `asyncio.gather` → `Promise.all` (stage fns never reject); recursive DFS → same; `json.dumps(indent=2)` → `pyJsonDumps(obj,{indent:2})` | – | L | `results` must be a `Map` keyed in **completion order** (decides which error FAIL_FAST raises). Abort does not cancel running stages. No `ensure_recorder`, no `run_id` on the result. One shared context for all concurrent stages, no `branch_copy`. Keep as is. |
@@ -145,7 +145,7 @@ Legend for difficulty: S under 2h, M half a day, L about a day, XL more than a d
 | 24 | `agent/handoff/__init__.py` | 25 | Re-exports | `packages/agent/src/handoff/index.ts` | `__all__` | re-export | – | S | |
 | 25 | `agent/handoff/history.py` | 498 | Summarise history, nested markers | `packages/agent/src/handoff/history.ts` | module globals `_history_start/_history_end`, `_TOOL_TAG`, `_SUMMARY_TAG`, `_SUMMARIZER_SYSTEM_INSTRUCTION`, `_fence_summary`, `_format_and_fence`, `set_history_markers`, `reset_history_markers`, `get_history_markers`, `_find_turn_boundary`, `HistorySummarizer`(`summarize`, `_create_summary`, `_text_summary`, `_build_summary_prompt`), `format_message_for_summary`, `_stringify_content`, `default_history_mapper`, `summarize_conversation`, `extract_nested_history`, `_parse_summary_line`, `_split_role_and_name`, `flatten_nested_history` | `global` → module `let`; `deepcopy` → `structuredClone`; `enumerate(…, 1)`; `str.partition` → `indexOf`; `str.isdigit` → `pyIsDigit`; `str.splitlines` → `pySplitlines`; `json.dumps(ensure_ascii=False, default=str)` → `pyJsonDumps(c,{ensureAscii:false, default: pyStr})` | – | M | Truncation (`max_length-3` + `"..."`) happens **before** fencing and uses code points. The negative-index edge `user_indices[-n]` uses guards. `_text_summary` is reached from 3 places. |
 | 26 | `agent/handoff/manager.py` | 520 | Validate, prepare, build and trace handoffs | `packages/agent/src/handoff/manager.ts` | `_HANDOFF_CONTEXT_TAG`, `HandoffManager`(`validate_handoff`, `detect_cycle`, `prepare_handoff`, `build_handoff_messages`, `create_handoff_event`, `should_return_to_parent`, `trace_handoff`) | `set.issubset` → `[...called].every(n => target.has(n))`; `{**first, "content": …}` → spread; `datetime.now(UTC).isoformat()` → `pyIsoformat(new Date())`; lazy imports of observability inside try → static import, with the whole body in try/catch | observability | M | `{tc.get("function",{}).get("name")}` may contain `undefined`/`None`. In Python `None` is in the set and `None in target_tool_names` holds only if some target tool lacks a name. Mirror this with `undefined` in both sets. |
-| 27 | `agent/trace/__init__.py` | 35 | Re-exports (pure core) | `packages/trace/src/index.ts` | `__all__` | re-export; must not import store/recorder eagerly (Python note: importing stays cheap). In TS, tree-shakable ESM meets this | – | S | Also export `TraceRecorder`, the stores and config from subpaths `@continuum/trace/recorder`, `/store`, `/config`. |
+| 27 | `agent/trace/__init__.py` | 35 | Re-exports (pure core) | `packages/trace/src/index.ts` | `__all__` | re-export; must not import store/recorder eagerly (Python note: importing stays cheap). In TS, tree-shakable ESM meets this | – | S | Also export `TraceRecorder`, the stores and config from subpaths `@shyftlabs/continuum-trace/recorder`, `/store`, `/config`. |
 | 28 | `agent/trace/config.py` | 56 | Settings helpers, cached store | `packages/trace/src/config.ts` | `is_trace_enabled`, `trace_detail`, `checkpoint_enabled`, `get_trace_store` (`@lru_cache(maxsize=1)`) | `lru_cache` → module memo + `getTraceStore.cacheClear()`; `TraceDetail(value)` raising `ValueError` on bad input → `parseTraceDetail` throwing `ValueError`-named error | – | S | Settings are read **live** on every call (tests monkeypatch them). Falls back to Null if building the Redis store throws. |
 | 29 | `agent/trace/diff.py` | 57 | Structured trace diff | `packages/trace/src/diff.ts` | `_step_view`, `diff_traces` | `!=` on `Any` (dict/list deep equality) → `pyDeepEqual` | – | S | Python `!=` is a deep compare for dicts/lists and `1 == 1.0` is true. Use a deep-equal that treats numbers numerically. |
 | 30 | `agent/trace/fork.py` | 55 | `apply_override` pure edit | `packages/trace/src/fork.ts` | `apply_override` | `copy.deepcopy` → `structuredClone`; `"system" in override` → `Object.hasOwn`; `if not override` (empty dict falsy) → `!override \|\| Object.keys(override).length===0` | – | S | Order of edits: system, then set_tool_result, then replace_last_user, then append. Never mutates the input. |
@@ -164,7 +164,7 @@ Legend for difficulty: S under 2h, M half a day, L about a day, XL more than a d
 
 ### 3.1 Cross-cutting Python-semantics rules
 
-These apply to every file in the group. Use shared helpers from `@continuum/core/pycompat`. If the core group's plan does not deliver them, WP1 creates them in `packages/core/src/pycompat.ts`. Every helper gets its own unit tests with the edge cases below.
+These apply to every file in the group. Use shared helpers from `@shyftlabs/continuum-core/pycompat`. If the core group's plan does not deliver them, WP1 creates them in `packages/core/src/pycompat.ts`. Every helper gets its own unit tests with the edge cases below.
 
 1. **Truthiness** (`pyTruthy`). Python treats `""`, `[]`, `{}`, `set()`, `0`, `0.0` and `None` as false. JS treats `[]` and `{}` as **truthy**. Places in this group where an empty container decides control flow:
    - `if not self.agents` (all `__post_init__`)
@@ -997,7 +997,7 @@ All settings must be read **at call time**, not cached at import, because tests 
 ### 4.4 `fnmatch` vs picomatch
 
 - The plan-wide mapping says fnmatch → picomatch. In this group that is **wrong**: picomatch `*` does not cross `/` and skips dotfiles by default, while Python `fnmatch` `*` matches everything. Tool names and data labels may contain `/` or `.`.
-- **Decision:** port `fnmatch.translate` exactly in `@continuum/core/pycompat/fnmatch.ts`:
+- **Decision:** port `fnmatch.translate` exactly in `@shyftlabs/continuum-core/pycompat/fnmatch.ts`:
   - `*` → `.*`, `?` → `.`
   - `[seq]`, `[!seq]`, with an unclosed `[` taken literally
   - backslash has no special meaning
@@ -1069,7 +1069,7 @@ Python `%s` lazy formatting with `extra={}` maps to the core logger's equivalent
 
 ### 4.14 Edge / browser support
 
-- `@continuum/trace` core (types, diff, fork, recorder, Null and InMemory stores) is fully edge-safe. `RedisTraceStore` accepts an injected `RedisLike` (Upstash REST client works: `setex/get/del` names match).
+- `@shyftlabs/continuum-trace` core (types, diff, fork, recorder, Null and InMemory stores) is fully edge-safe. `RedisTraceStore` accepts an injected `RedisLike` (Upstash REST client works: `setex/get/del` names match).
 - `RunStateManager` is Node/Bun/Deno only (TCP Redis). Edge users can pass an injected client with an equivalent `RedisLike` extended with `sadd/expire/smembers/keys`. Upstash supports these, except that `KEYS` should be avoided. Note this.
 - Workflow agents are edge-safe provided the LLM client and observability are.
 
@@ -1085,7 +1085,7 @@ Counts are from `tests_inventory.json` (test functions; parametrised cases expan
 |---|---|---|---|---|---|---|
 | `tests/unit/agent/trace/test_trace_types.py` | unit | 131 | 9 | trace/types round-trip, metrics, schema, kind value, TraceDetail | none | plain vitest |
 | `tests/unit/agent/trace/test_trace_store.py` | unit | 56 | 3 | store protocol, InMemory round-trip/delete, Null | `InMemoryTraceStore` | plain |
-| `tests/unit/agent/trace/test_trace_recorder.py` | unit | 100 | 6 | recorder vocabulary, handoff chain, span id stamp, error step, last_step_id, new kinds | monkeypatch `get_current_span_id` | `vi.mock('@continuum/observability/context')` |
+| `tests/unit/agent/trace/test_trace_recorder.py` | unit | 100 | 6 | recorder vocabulary, handoff chain, span id stamp, error step, last_step_id, new kinds | monkeypatch `get_current_span_id` | `vi.mock('@shyftlabs/continuum-observability/context')` |
 | `tests/unit/agent/trace/test_trace_fork_diff.py` | unit | 126 | 11 | `apply_override`, `diff_traces` | none | plain |
 | `tests/unit/agent/trace/test_trace_finalizer.py` | unit | 98 | 5 | `get_trace_store`/`trace_detail` with run_finalizer (group 01) | `InMemoryTraceStore`, MagicMock, monkeypatch settings | `vi.fn`, settings override helper, `getTraceStore.cacheClear()` |
 | `tests/unit/test_decision_trace_data_label_gate.py` | unit | 164 | 7 | `redacted_copy`, `redaction_marker` (+ finalizer gate) | none | plain |
@@ -1232,7 +1232,7 @@ WPs are ordered. Sizes are Python lines ported. "Effort" assumes one coding agen
 - **Effort**: about 1.25 agent-days.
 
 ### 02-agent-orchestration-WP7: Debate, Planner, workflow barrel and end-to-end
-- **Files**: `workflow/debate.py` (765), `workflow/planner.py` (888), `workflow/__init__.py` (53) = **1,706 lines**. Also wire the `@continuum/agent` barrel re-exports in §1.2 (coordinated with group 01).
+- **Files**: `workflow/debate.py` (765), `workflow/planner.py` (888), `workflow/__init__.py` (53) = **1,706 lines**. Also wire the `@shyftlabs/continuum-agent` barrel re-exports in §1.2 (coordinated with group 01).
 - **Depends on**: WP4–WP6, the group 01 runner (`ensureRecorder`, `persistDecisionTrace`, `fork`), core container.
 - **Acceptance**:
   - ported `test_debate_excerpts.py` (7), `test_trace_fork_debate.py` (5), `test_trace_fork_planner.py` (5), `test_trace_planner_serialization.py` (1)

@@ -2,7 +2,7 @@
 //
 // When the Redis probe fails, the SessionClient reports the cause the provider recorded in
 // lastProbeError (auth, TLS, config), not a blanket "Redis is unreachable". Reasons are generated.
-import { SessionClient, SessionConnectionError } from "@continuum/session";
+import { SessionClient, SessionConnectionError } from "@shyftlabs/continuum-session";
 import fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";
 import { RedisSessionProvider } from "../../src/index.js";

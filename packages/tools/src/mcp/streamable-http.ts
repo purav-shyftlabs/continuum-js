@@ -1,5 +1,5 @@
 // Port of continuum/tools/mcp.py L1553-1721: the streamable HTTP transport (edge-capable).
-import { getLogger } from "@continuum/core";
+import { getLogger } from "@shyftlabs/continuum-core";
 import {
   MCPServerWithClientSession,
   type MCPServerWithClientSessionOptions,

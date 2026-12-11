@@ -2,8 +2,13 @@
 // The prompt-assembly canaries: the user's input, a retrieved memory, the system instructions and
 // an input scanner's reason (which may quote the input) never reach a log line. The text around the
 // canary is generated.
-import { InputBlockedError } from "@continuum/core";
-import { assertClean, CANARY, captureLogs, overrideSettings } from "@continuum/test-utils";
+import { InputBlockedError } from "@shyftlabs/continuum-core";
+import {
+  assertClean,
+  CANARY,
+  captureLogs,
+  overrideSettings,
+} from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { MessageBuilder } from "../../../src/execution/message-builder.js";

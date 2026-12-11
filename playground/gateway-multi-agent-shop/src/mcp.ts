@@ -2,9 +2,10 @@
 // (`gateway-workflow-shop`). The low-level MCP `Server` is used instead of `McpServer` so tools/list
 // carries FastMCP's exact schemas (titles, defaults, `<tool>Arguments`, output schemas), which tool
 // digests and pins depend on.
-import { pyJsonDumps } from "@continuum/core";
+
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { CallToolRequestSchema, ListToolsRequestSchema } from "@modelcontextprotocol/sdk/types.js";
+import { pyJsonDumps } from "@shyftlabs/continuum-core";
 import {
   addToCart,
   checkout,

@@ -16,7 +16,7 @@ The rig only **consumes** shipped SDK API: nothing in `packages/` changes.
 cd extensions/headroom && HEADROOM_CCR_BACKEND=memory HEADROOM_OFFLINE=1 \
   HF_HUB_OFFLINE=1 uv run headroom proxy --port 8787
 
-pnpm build                     # once: @continuum/* resolve to dist at runtime
+pnpm build                     # once: @shyftlabs/continuum-* resolve to dist at runtime
 cd playground/headroom-compression-incident-desk
 
 # needs OPENAI_API_KEY, HEADROOM_ENABLED=true and HEADROOM_MODE=endpoint in the repo-root .env
@@ -106,7 +106,7 @@ owner's live pass.
 ## Tests
 
 ```bash
-pnpm --filter @continuum/playground-headroom-compression-incident-desk test
+pnpm --filter @shyftlabs/continuum-playground-headroom-compression-incident-desk test
 ```
 
 The Python rig has no pytest file. The vitest suite checks `data.ts` with property tests

@@ -4,8 +4,8 @@
 // hygiene, latency, retries, logs and identifier sanitization. redis-py's connection pool maps to
 // ioredis' single multiplexed connection, so the pool-leak checks assert an empty command queue.
 // The three strict xfails (SESS-101, SESS-104, SESS-105) are `it.fails`.
-import { SessionConnectionError, SessionError } from "@continuum/session";
-import { test as it, overrideSettings } from "@continuum/test-utils";
+import { SessionConnectionError, SessionError } from "@shyftlabs/continuum-session";
+import { test as it, overrideSettings } from "@shyftlabs/continuum-test-utils";
 import { describe, expect, vi } from "vitest";
 import type { RedisSessionProvider } from "../../src/index.js";
 import {

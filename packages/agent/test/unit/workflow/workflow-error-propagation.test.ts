@@ -2,7 +2,7 @@
 // Workflow drivers must not launder a returned ERROR (e.g. an open circuit breaker) into SUCCESS:
 // it is a failed step, never relabeled SUCCESS and never written to memory. The Supervised, Loop
 // Reflection and Planner classes. Error prose is generated.
-import { type IContainer, setContainerLocator } from "@continuum/core";
+import { type IContainer, setContainerLocator } from "@shyftlabs/continuum-core";
 import fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";
 import {

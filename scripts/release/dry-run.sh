@@ -35,7 +35,7 @@ for (const d of fs.readdirSync("packages")) {
 }'
 cat > .changeset/dry-run-first-alpha.md <<'EOF'
 ---
-"@continuum/core": minor
+"@shyftlabs/continuum-core": minor
 ---
 
 [Added] TypeScript port of Continuum 2.1.0 (release dry run entry).

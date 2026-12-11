@@ -11,7 +11,7 @@ import {
   SessionClient,
   SessionConfig,
   SessionNotEnabledError,
-} from "@continuum/session";
+} from "@shyftlabs/continuum-session";
 import fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";
 import { RedisSessionProvider } from "../../src/index.js";

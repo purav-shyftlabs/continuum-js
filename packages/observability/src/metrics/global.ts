@@ -1,5 +1,5 @@
 // The global MetricsCollector accessors of continuum/observability/metrics.py (spec 06 §3.7).
-import { getLogger } from "@continuum/core";
+import { getLogger } from "@shyftlabs/continuum-core";
 import { MetricsCollector, type MetricsSummary } from "./collector.js";
 
 const logger = getLogger("continuum.observability.metrics");

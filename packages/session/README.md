@@ -1,17 +1,17 @@
-# @continuum/session
+# @shyftlabs/continuum-session
 
 Short-term session memory for Continuum agents (port of `continuum.session`): session data models and
 their Redis wire format, session-id derivation (plaintext or HMAC), the ownership decision, the
 context-bound principal, the provider contract, the provider registry, the in-memory provider,
-`SessionConfig` and `SessionClient`. The Redis and Upstash providers ship in `@continuum/session-redis`.
+`SessionConfig` and `SessionClient`. The Redis and Upstash providers ship in `@shyftlabs/continuum-session-redis`.
 
 ```bash
-npm install @continuum/session @continuum/session-redis ioredis
+npm install @shyftlabs/continuum-session @shyftlabs/continuum-session-redis ioredis
 ```
 
 ```ts
-import "@continuum/session-redis"; // registers "redis"; without it the in-memory provider is used
-import { bindPrincipal, SessionClient } from "@continuum/session";
+import "@shyftlabs/continuum-session-redis"; // registers "redis"; without it the in-memory provider is used
+import { bindPrincipal, SessionClient } from "@shyftlabs/continuum-session";
 
 const sessions = new SessionClient();
 await bindPrincipal("user-123", async () => {

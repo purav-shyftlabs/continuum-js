@@ -1,6 +1,6 @@
 // Ported from tests/unit/tools/test_data_label_policy.py @ continuum 2.1.0 (fa2f7de)
-import { AccessPolicy, PolicyDecision, PolicyStore } from "@continuum/core";
-import type { ToolCall } from "@continuum/llm";
+import { AccessPolicy, PolicyDecision, PolicyStore } from "@shyftlabs/continuum-core";
+import type { ToolCall } from "@shyftlabs/continuum-llm";
 import { describe, expect, it, vi } from "vitest";
 import {
   type MCPServer,

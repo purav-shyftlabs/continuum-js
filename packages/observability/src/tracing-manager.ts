@@ -1,7 +1,7 @@
 // TracingManager from continuum/observability/tracing.py (spec 06 §3.6). Python's
 // `with manager.trace()/span()` become `traceScope`/`spanScope` (a sync or async callback) plus the
 // imperative `enterTrace/exitTrace` and `enterSpan/exitSpan` pairs.
-import { getLogger, pyStr } from "@continuum/core";
+import { getLogger, pyStr } from "@shyftlabs/continuum-core";
 import type { ProviderManager } from "./provider-manager.js";
 import {
   forkTraceContext,

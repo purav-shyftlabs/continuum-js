@@ -1,6 +1,6 @@
 // TS-only: getModelLimitsAsync, the async Gemini model-info lookup that replaces Python's blocking
 // urllib call inside get_model_limits (spec 03 section 4.5). The key travels in a header, never the URL.
-import { settings } from "@continuum/core";
+import { settings } from "@shyftlabs/continuum-core";
 import fc from "fast-check";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { ContextWindowManager } from "../../src/context-window.js";

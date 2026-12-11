@@ -2,11 +2,11 @@
 // (security finding F7). Every failure path denies: a handler that throws, one that never
 // answers, and one that returns anything but a ToolApprovalDecision.
 //
-// The request/decision/settings types, needsApproval and requestApproval live in @continuum/tools
-// (the ToolExecutor runs the gate and @continuum/agent depends on @continuum/tools, not the reverse);
+// The request/decision/settings types, needsApproval and requestApproval live in @shyftlabs/continuum-tools
+// (the ToolExecutor runs the gate and @shyftlabs/continuum-agent depends on @shyftlabs/continuum-tools, not the reverse);
 // they are re-exported here so there is one implementation and one approval lock.
-import { compareCodePoints, getLogger } from "@continuum/core";
-import { type ToolApprovalHandler, ToolApprovalSettings } from "@continuum/tools";
+import { compareCodePoints, getLogger } from "@shyftlabs/continuum-core";
+import { type ToolApprovalHandler, ToolApprovalSettings } from "@shyftlabs/continuum-tools";
 
 export {
   needsApproval,
@@ -15,7 +15,7 @@ export {
   type ToolApprovalHandler,
   ToolApprovalRequest,
   ToolApprovalSettings,
-} from "@continuum/tools";
+} from "@shyftlabs/continuum-tools";
 
 const logger = getLogger("continuum.agent.approval");
 

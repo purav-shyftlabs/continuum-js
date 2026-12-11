@@ -13,7 +13,7 @@
 // then run `continuum mcp approve clinic|pharmacy --pins tool-trust/tool-pins.json --all`.
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { reviewServer } from "@continuum/tools";
+import { reviewServer } from "@shyftlabs/continuum-tools";
 // The SAME factory the agent uses, not a copy: a header omitted or a URL retyped here and you
 // review one server while the agent runs another.
 import { buildMcpServers, serverAddress } from "./agent.ts";

@@ -1,6 +1,6 @@
 // ToolExecutionSummary of continuum/agent/types.py: persisted in session message metadata
 // (`tool_execution_summary`) and read by Python and JS.
-import { pyLen, pyRound, pySlice } from "@continuum/core";
+import { pyLen, pyRound, pySlice } from "@shyftlabs/continuum-core";
 import { orDefault, pyGet } from "../utils/py-compat.js";
 
 /** Constructor fields of {@link ToolExecutionSummary}. */

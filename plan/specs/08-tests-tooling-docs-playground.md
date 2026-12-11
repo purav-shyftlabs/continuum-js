@@ -23,7 +23,7 @@ Source: `shyftlabs/continuum` v2.1.0 (clone at `reference/continuum-python`). I 
 - Every `docs/` file. Large files (`index.html`, the `.md` pages) were read by heading and section map.
 - `docs/framer/*`, every `playground/` app (docstrings, routes, ports, modes, imports), and `src/continuum/cli.py` (commands).
 
-Target: a pnpm monorepo for the TS port. Package names follow the sibling plans 01–07 (`packages/<name>` → npm `@continuum/<name>`). If the master plan renames a package, keep the relative paths below and change only the package root.
+Target: a pnpm monorepo for the TS port. Package names follow the sibling plans 01–07 (`packages/<name>` → npm `@shyftlabs/continuum-<name>`). If the master plan renames a package, keep the relative paths below and change only the package root.
 
 ---
 
@@ -167,13 +167,13 @@ Unit tests that need something beyond `.[dev]`:
 
 ## 2. Fixture and fake catalogue → exact vitest equivalents
 
-All shared helpers live in a private workspace package, **`packages/test-utils`** (`@continuum/test-utils`, `"private": true`). The only exception is the contract kit, which ships publicly (last row). Each runtime package lists test-utils as a devDependency.
+All shared helpers live in a private workspace package, **`packages/test-utils`** (`@shyftlabs/continuum-test-utils`, `"private": true`). The only exception is the contract kit, which ships publicly (last row). Each runtime package lists test-utils as a devDependency.
 
 | Python fixture / helper (location) | Scope / semantics | vitest equivalent (file in `packages/test-utils/src/`) |
 |---|---|---|
 | `event_loop` (root conftest; again in `test_llm/conftest`) | one session-wide asyncio loop | **Not ported.** vitest awaits async tests natively. Config `pool: "forks"` keeps global singletons (container, settings) per file, matching pytest's per-process state. Use `poolOptions.forks.singleFork: true` for the `integration` and `e2e` projects only, because their real-service fixtures share ports and prefixes. |
 | `sys.path` guard + `load_dotenv(.env)` (root conftest) | load the repo `.env` before imports | `setup/load-env.ts`, listed in every project's `setupFiles`: `try { process.loadEnvFile(new URL("../../../.env", import.meta.url)) } catch {}`. Node ≥22 has `loadEnvFile`. Bun auto-loads `.env`. Under Deno, `--env-file` is passed by the CI script. No `dotenv` dependency. |
-| `test_id` | `f"test-{uuid4().hex[:12]}"` | `fixtures.ts`: `test.extend({ testId: async ({}, use) => use(\`test-${randomUUID().replaceAll("-","").slice(0,12)}\`) })`. Export it as `test` (an extended `it`). Ported files `import { test } from "@continuum/test-utils"`. |
+| `test_id` | `f"test-{uuid4().hex[:12]}"` | `fixtures.ts`: `test.extend({ testId: async ({}, use) => use(\`test-${randomUUID().replaceAll("-","").slice(0,12)}\`) })`. Export it as `test` (an extended `it`). Ported files `import { test } from "@shyftlabs/continuum-test-utils"`. |
 | `session_id`, `user_id` | `sess-{test_id}`, `user-{test_id}` | the same `test.extend`, derived from `testId` |
 | `real_redis` | async Redis on `SESSION_REDIS_HOST/PORT/PASSWORD` (localhost/6380/`sdk123456789`), `decode_responses=True`; skip if ping fails; `aclose` | `services.ts` `realRedis` fixture: `new Redis({host, port, password: pw \|\| undefined, lazyConnect: true, maxRetriesPerRequest: 0})`, then `await r.connect(); await r.ping()`. On error, call `ctx.skip("Redis not available on port 6380")`. After the test, `quit()`. ioredis returns strings by default, which matches `decode_responses`. |
 | `real_qdrant` | `QdrantClient(host, port)` with `get_collections()`; skip | `realQdrant`: `new QdrantClient({ host, port })` from `@qdrant/js-client-rest`, `await getCollections()`, skip on error |
@@ -191,7 +191,7 @@ All shared helpers live in a private workspace package, **`packages/test-utils`*
 | `MagicMock()` / `AsyncMock()` | auto-attribute mocks | `vi.fn()` / `vi.fn().mockResolvedValue()`. **No auto-attribute mocks**: build explicit typed stubs with `stub<T>(partial: Partial<T>): T` (`stub.ts`, three lines, an `as unknown as T` cast). This removes the "MagicMock auto-creates `gateway_mode`" class of bugs documented in `test_streaming_handoffs.py`. |
 | `MagicMock(spec=MemoryService)` | spec-checked mock | `stub<MemoryService>({ searchMemories: vi.fn(async () => [...]) })`. Type-checking takes the place of `spec`. |
 | `patch("continuum.llm.client.setup_langfuse")` (35) | silence Langfuse setup | prefer the DI seam `new LLMClient({ enableLangfuse: false })`. Where the module function is called unconditionally, use `vi.mock("../src/langfuse-setup.js", () => ({ setupLangfuse: vi.fn() }))`. **Rule:** each `patch()` target in Python becomes a `vi.mock` of the TS module that owns the symbol (the file maps in plans 01–07). Hoisted `vi.mock` is file-wide, so `with patch(...)` blocks that patch only part of a file become `vi.spyOn` on the module namespace object. That needs live ESM bindings, which vitest provides for `vi.mock` factories. |
-| `patch("continuum.llm.client.get_provider")` (24) | fake provider | `vi.mock("@continuum/llm/providers", ...)`, or better, pass `provider` through the LLMClient option that plan 03 exposes for tests |
+| `patch("continuum.llm.client.get_provider")` (24) | fake provider | `vi.mock("@shyftlabs/continuum-llm/providers", ...)`, or better, pass `provider` through the LLMClient option that plan 03 exposes for tests |
 | `patch("continuum.agent.runner.get_container")` (7) | inject container | `new AgentRunner({ container })` (constructor DI already exists in Python too) |
 | `patch("...logger")` (`session.providers.redis.logger`, etc.) | assert log calls | `captureLogs()` (next row) instead of patching loggers |
 | `caplog` (18) and the ~20 hand-rolled `Collector(logging.Handler)` classes | capture records (message plus `extra`) | `logs.ts` `captureLogs({ level: "debug", logger: "continuum" })`: attaches a handler to the TS logging facade from plan 06. It returns `{ records, text(): string[] }`, where `text()` gives the rendered message plus `extra[key]=…`, identical to `test_log_canary`'s Collector. Restored in `onTestFinished`. `assertClean(rendered, path)` and the canary constant are exported for the canary suite. |
@@ -205,9 +205,9 @@ All shared helpers live in a private workspace package, **`packages/test-utils`*
 | `pytestmark = pytest.mark.skipif(not COMPONENT.exists(), ...)` | file-level skip | `describe.skipIf(!existsSync(path))` |
 | Class grouping `class TestX:` | — | `describe("TestX", () => {...})` |
 | Class-scoped "module singleton" (`_local_backend` in `test_system_one_live`) | load one model per module | module-level `let` plus `beforeAll` |
-| `SystemOneContract` (shipped, `continuum/system_one/testing.py`) | a base class whose `test_*` methods run against `make_classifier()` / `make_failing_classifier()`, plus a `latency_budget_ms` attribute. Meta-tests call single checks and expect an `AssertionError`. | **Ships publicly** as `@continuum/system-one/testing`. It exports (a) `systemOneContractChecks`, a record of named async check functions `(ctx: { makeClassifier, makeFailingClassifier, latencyBudgetMs }) => Promise<void>` that throw `AssertionError` (from `node:assert`, which works on Bun and Deno), and (b) `defineSystemOneContract(name, ctx)`, which registers one `it` per check through a runner-agnostic `{ describe, it }` passed by the caller, so it works with vitest, `bun:test` and `node:test`. The meta-tests ("suite catches a broken backend") call `await expect(systemOneContractChecks.answerKeysMatchQuestionIds({ ...ctx, makeClassifier: () => new Dropping() })).rejects.toThrow(AssertionError)`. |
+| `SystemOneContract` (shipped, `continuum/system_one/testing.py`) | a base class whose `test_*` methods run against `make_classifier()` / `make_failing_classifier()`, plus a `latency_budget_ms` attribute. Meta-tests call single checks and expect an `AssertionError`. | **Ships publicly** as `@shyftlabs/continuum-system-one/testing`. It exports (a) `systemOneContractChecks`, a record of named async check functions `(ctx: { makeClassifier, makeFailingClassifier, latencyBudgetMs }) => Promise<void>` that throw `AssertionError` (from `node:assert`, which works on Bun and Deno), and (b) `defineSystemOneContract(name, ctx)`, which registers one `it` per check through a runner-agnostic `{ describe, it }` passed by the caller, so it works with vitest, `bun:test` and `node:test`. The meta-tests ("suite catches a broken backend") call `await expect(systemOneContractChecks.answerKeysMatchQuestionIds({ ...ctx, makeClassifier: () => new Dropping() })).rejects.toThrow(AssertionError)`. |
 | `FakeRunner` (8 copies in `unit/agent/trace/test_trace_fork_*`) | records one LLM step into the context's recorder; `ensure_recorder`, `persist_decision_trace`, `save_turn` | `fakes/fake-runner.ts`, consolidated once. Per-file variants (loop, reflection and supervised have two each) become constructor options (`responses`, `failOnStage`). |
-| `_FakeFn` / `_FakeToolCall` / `_StubHandoff` (4 files) | tool-call shapes | `fakes/tool-calls.ts`: `fakeToolCall(name, args, id?)` builds a real `ToolCall` / `FunctionCall` from `@continuum/llm` types (no fake class needed in TS); `stubHandoff(target)` |
+| `_FakeFn` / `_FakeToolCall` / `_StubHandoff` (4 files) | tool-call shapes | `fakes/tool-calls.ts`: `fakeToolCall(name, args, id?)` builds a real `ToolCall` / `FunctionCall` from `@shyftlabs/continuum-llm` types (no fake class needed in TS); `stubHandoff(target)` |
 | `TrackedClient` / `TrackedSession` (4+1 integration files) | wrap `MemoryClient`/`SessionClient` and record created ids for cleanup | `fakes/tracked.ts`: `trackedMemoryClient(inner)` / `trackedSessionClient(inner)` return a Proxy that records `userId` / `agentId` / `sessionId` arguments. The fixture's teardown calls `deleteAll` for each id. |
 | e2e fake MCP servers (`CalculatorMCPServer` etc. in `test_agent_tools.py`, `test_agent_edge_cases.py`) | duck-typed MCP server: `name`, `context_config`, `connect`, `cleanup`, `list_tools(metadata)`, `call_tool(name, args)` returning `CallToolResult`, plus `call_log` | `fakes/fake-mcp-server.ts`: `fakeMcpServer({ name, tools: Tool[], call: (name, args) => CallToolResult })` implements the `MCPServer` interface from plan 04, using `@modelcontextprotocol/sdk/types.js` types |
 | `FakeLangfuse`, `FakeMilvusClient`, `FakeCrossEncoder`, `FakeLayaAgent`, `_StubKompress`, `StubManager`, `FakeChunk`/`FakeDelta`/`FakeChoice`, `FakeResponse`/`FakeUsage`, `MockProvider`, `_DummyConnector`, `FakeTrace`/`FakeTracingManager`/`FakeParent`, `_FakeSession`, `_FakeStreamCM`, `_FakeLLM`, `_FakeAgent`/`_FakeCtx`, `StubWorkflowAgent`, `_FakeForkable`, `FakeWorkflow` | single-file fakes | Stay local to the ported test file, written as typed object literals. Provider stream shapes (`FakeChunk`…) use the real SDK types (`openai` `ChatCompletionChunk`, `@anthropic-ai/sdk` stream events), so a provider SDK type change breaks compilation instead of silently passing. |
@@ -219,7 +219,7 @@ Vitest config defaults (root `vitest.workspace.ts`, or `vitest.config.ts` with `
 ```ts
 // shared test options
 { restoreMocks: true, unstubEnvs: true, unstubGlobals: true, testTimeout: 10_000,
-  setupFiles: ["@continuum/test-utils/setup/load-env"], pool: "forks" }
+  setupFiles: ["@shyftlabs/continuum-test-utils/setup/load-env"], pool: "forks" }
 // projects
 unit:        include ["packages/*/test/unit/**/*.test.ts", "tests/cross/**/*.test.ts", "tests/docs/**/*.test.ts"]
 integration: include ["packages/*/test/integration/**/*.test.ts"], singleFork, testTimeout 60_000
@@ -236,13 +236,13 @@ Coverage: `@vitest/coverage-v8`, `include: ["packages/*/src/**"]`, `exclude` tes
 
 ### 3.1 Where each Python test goes
 
-Rule: a test lives in the package that owns the code it mainly exercises, using the group ownership from plans 01–07. Tests that span three or more packages live in the private workspace package `tests/cross` (`@continuum/tests-cross`). E2E lives in `tests/e2e` (`@continuum/tests-e2e`). Doc-checking tests live in `tests/docs`.
+Rule: a test lives in the package that owns the code it mainly exercises, using the group ownership from plans 01–07. Tests that span three or more packages live in the private workspace package `tests/cross` (`@shyftlabs/continuum-tests-cross`). E2E lives in `tests/e2e` (`@shyftlabs/continuum-tests-e2e`). Doc-checking tests live in `tests/docs`.
 
 | Python path | TS path |
 |---|---|
 | `tests/unit/agent/**` (workflows, approval, routing, executor) | `packages/agent/test/unit/**`, or wherever plan 02 puts workflows if it splits them out |
 | `tests/unit/agent/trace/**` | `packages/trace/test/unit/**` |
-| `tests/unit/llm/**` | `packages/llm/test/unit/**`. Headroom files go to `@continuum/headroom` if plan 03 splits it out. |
+| `tests/unit/llm/**` | `packages/llm/test/unit/**`. Headroom files go to `@shyftlabs/continuum-headroom` if plan 03 splits it out. |
 | `tests/unit/memory/**` | `packages/memory/test/unit/**`; mem0-specific files go to `packages/memory-mem0/test/unit/**` |
 | `tests/unit/observability/**` | `packages/observability/test/unit/**` |
 | `tests/unit/security/**` | `packages/core/test/unit/security/**` (plan 03 owns security in core) |
@@ -354,7 +354,7 @@ The Python suite has none today, so this is new and shared.
   ```
 - **Matching:** requests are matched on canonicalised JSON. Volatile fields are removed: `metadata.session_id`, `metadata.run_id`, `user`, `stream_options`, `x-request-id`, ids generated by the SDK. Matching is order-insensitive within one cassette, and each interaction is used once.
 - **Python side:** new `tests/_cassettes.py` (Python repo; proposed upstream), using `respx`, which is already a dev dependency and unused, or `httpx.MockTransport` when the OpenAI/Anthropic SDK clients are built with an injected `http_client`. Gemini uses the OpenAI-compat endpoint (AGENTS.md), so one mechanism covers all three. Modes come from `CONTINUUM_CASSETTES=replay|record|off`: default `off` locally, `replay` in CI.
-- **TS side:** `@continuum/test-utils` `cassette(name)` returns a `fetch` implementation handed to provider SDK constructors (`new OpenAI({ fetch })`, `new Anthropic({ fetch })`), which plan 03 exposes as `LLMConfig.fetch` / a provider option. Record mode wraps the real `fetch`.
+- **TS side:** `@shyftlabs/continuum-test-utils` `cassette(name)` returns a `fetch` implementation handed to provider SDK constructors (`new OpenAI({ fetch })`, `new Anthropic({ fetch })`), which plan 03 exposes as `LLMConfig.fetch` / a provider option. Record mode wraps the real `fetch`.
 - **Who records:** the Python suite is the reference recorder. A cassette is valid for TS only when the TS request canonicalises to the same body. Plan 03's provider translation must produce identical request JSON, so a replay mismatch in TS is a real translation bug and the test fails with a body diff.
 - **Scope:**
   - All 60 e2e tests and `integration/test_llm_client.py` get cassettes. They run in `replay` on every PR in both languages, and `record`/live nightly with secrets.
@@ -369,7 +369,7 @@ The Python suite has none today, so this is new and shared.
 
 Python and TS deployments must share state: the Redis sessions and traces that the same users touch, Temporal payloads when workers mix languages, tool pin files, Langfuse traces in one project, and System One answers. Plans 01–07 already list golden vectors per group, under `packages/*/test/golden` and `packages/core/test/fixtures/pycompat.json`. This suite is the **single shared home and runner** for every vector that both languages must agree on.
 
-- Location: `conformance/` at the TS monorepo root (a private workspace package, `@continuum/conformance`).
+- Location: `conformance/` at the TS monorepo root (a private workspace package, `@shyftlabs/continuum-conformance`).
 - The Python repo consumes it through a CI job that sparse-checks out `conformance/` at the tag in `tests/conformance/CONFORMANCE_REF`, and adds a small runner `tests/conformance/test_conformance.py` (proposed upstream PR).
 - Per-group golden directories from plans 01–07 become **symlinks or re-exports** into `conformance/fixtures/<area>/`, so there is one copy.
 
@@ -503,8 +503,8 @@ The `compare` modes:
 | Python repo convention (where found) | TS monorepo equivalent |
 |---|---|
 | Python 3.13 only (`requires-python>=3.13`, AGENTS.md) | Node ≥22 (`engines.node: ">=22.12"`; native `require(esm)` and type stripping from 22.18 are used by scripts), plus Bun ≥1.2 and Deno ≥2.1 tested in CI |
-| one distribution `shyftlabs-continuum`, import `continuum` | npm scope `@continuum/*` (per siblings), plus the umbrella `@continuum/continuum` (`packages/continuum`), which re-exports what `continuum/__init__.py` re-exports, including the alias `AgentMemoryScope` |
-| extras `[temporal]`, `[eval]`, `[embeddings]`, `[laya]`, `[laya-mlx]`, `[headroom-local]`, `[headroom-local-ml]`, `[cohere]` | optional **peer dependencies** (`peerDependenciesMeta.optional`) on the owning package, or separate packages (`@continuum/temporal`, `@continuum/evaluation`, `@continuum/laya-onnx`…), as decided by plans 03–07. Same names in docs, e.g. "install the temporal extra" becomes `pnpm add @continuum/temporal @temporalio/client @temporalio/worker`. |
+| one distribution `shyftlabs-continuum`, import `continuum` | npm scope `@shyftlabs/continuum-*` (per siblings), plus the umbrella `shyftlabs-continuum` (`packages/continuum`), which re-exports what `continuum/__init__.py` re-exports, including the alias `AgentMemoryScope` |
+| extras `[temporal]`, `[eval]`, `[embeddings]`, `[laya]`, `[laya-mlx]`, `[headroom-local]`, `[headroom-local-ml]`, `[cohere]` | optional **peer dependencies** (`peerDependenciesMeta.optional`) on the owning package, or separate packages (`@shyftlabs/continuum-temporal`, `@shyftlabs/continuum-evaluation`, `@shyftlabs/continuum-laya-onnx`…), as decided by plans 03–07. Same names in docs, e.g. "install the temporal extra" becomes `pnpm add @shyftlabs/continuum-temporal @temporalio/client @temporalio/worker`. |
 | `src/` layout, `py.typed` | `packages/<p>/src/**` → `dist/**` with `.d.ts` |
 | `ruff` lint+format, line length 100, rules E,W,F,I,B,C4,UP,G004; per-file ignores | **Biome 2** (one tool for lint and format, as ruff is): `lineWidth: 100`, `indentStyle: space`, `indentWidth: 2`, `quoteStyle: double`, organise imports on (the ruff `I` equivalent), the `recommended` rules plus `noFloatingPromises` (nursery or the matching Biome rule), `noExplicitAny: warn`, `useImportType`. The G004 equivalent ("no f-string in logging") is a Biome GritQL plugin, `tools/biome/no-template-in-log.grit`, that matches `$logger.$level(\`…${…}…\`)` on the continuum logger facade. Fallback if the plugin API is unstable at the pinned Biome version: the AST scan test `tests/lint/logging-calls.test.ts` using the TS compiler API, the same idea as Python's "no logger argument may be sliced (tested)". Overrides: `playground/**` allows template-literal logs (mirrors `"playground/**" = ["E402","G004"]`); `**/test/**` relaxes `noNonNullAssertion`. |
 | `mypy src/continuum` (`warn_return_any`, `disallow_untyped_defs=false`) | `tsc -b` with `strict: true`, `noUncheckedIndexedAccess: true`, `exactOptionalPropertyTypes: false` (Python Optional semantics are kept by explicit `\| undefined`), `verbatimModuleSyntax: true`, `isolatedDeclarations: true` on library packages (fast dts; forces explicit public types, i.e. "typed interfaces for all public APIs" from CLAUDE.md), `module/moduleResolution: "NodeNext"`, `target: "ES2023"`, `lib: ["ES2023"]` (no DOM in library packages; edge-safe). |
@@ -560,12 +560,12 @@ The per-package `package.json` template:
 
 ```jsonc
 {
-  "name": "@continuum/<p>", "version": "0.0.0", "type": "module", "license": "Apache-2.0",
+  "name": "@shyftlabs/continuum-<p>", "version": "0.0.0", "type": "module", "license": "Apache-2.0",
   "sideEffects": false, "engines": { "node": ">=22.12" },
   "exports": {
     ".": { "import": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
            "require": { "types": "./dist/index.d.cts", "default": "./dist/index.cjs" } },
-    "./<subpath>": { ... same shape ... },          // e.g. @continuum/system-one/testing, @continuum/llm/tokenizer
+    "./<subpath>": { ... same shape ... },          // e.g. @shyftlabs/continuum-system-one/testing, @shyftlabs/continuum-llm/tokenizer
     "./package.json": "./package.json"
   },
   "main": "./dist/index.cjs", "module": "./dist/index.js", "types": "./dist/index.d.ts",
@@ -603,7 +603,7 @@ The per-package `package.json` template:
 
 ### 5.6 Versioning (changesets)
 
-- `.changeset/config.json`: `"fixed": [["@continuum/*"]]` so every published package carries **one version**, mirroring Python's single version. Also `"access": "public"`, `"baseBranch": "dev"`, `"ignore": ["@continuum/test-utils", "@continuum/tests-*", "@continuum/conformance", "@continuum/playground-*", "@continuum/docs"]`, `"updateInternalDependencies": "patch"`.
+- `.changeset/config.json`: `"fixed": [["@shyftlabs/continuum-*"]]` so every published package carries **one version**, mirroring Python's single version. Also `"access": "public"`, `"baseBranch": "dev"`, `"ignore": ["@shyftlabs/continuum-test-utils", "@shyftlabs/continuum-tests-*", "@shyftlabs/continuum-conformance", "@shyftlabs/continuum-playground-*", "@shyftlabs/continuum-docs"]`, `"updateInternalDependencies": "patch"`.
 - Version line:
   - TS starts in changesets **pre mode** (`pnpm changeset pre enter alpha`) at `2.1.0-alpha.N` while the port is incomplete;
   - it exits pre mode at `2.1.0` when parity with Python 2.1.0 is reached (the parity check is green and the conformance drift job is green);
@@ -698,7 +698,7 @@ Triggers: push to `main`/`dev`; PRs to `main`/`dev`. Concurrency `ci-${{ github.
 - Carry-over rules:
   - Python names → TS names using the snake→camel map from plans 01–07. Wire keys stay snake_case.
   - `asyncio.run(main())` → top-level `await` in ESM examples.
-  - `pip install -e ".[x]"` → `pnpm add @continuum/... <peer deps>`.
+  - `pip install -e ".[x]"` → `pnpm add @shyftlabs/continuum-... <peer deps>`.
   - pydantic → zod (`output_schema=MyModel` becomes `outputSchema: MySchema`).
   - `contextvars` → AsyncLocalStorage, explained once in core.md.
   - Python-only APIs (`*_sync` mirrors, dataclass `replace`, `@observe` decorator syntax) carry a "TS difference" callout naming the replacement chosen by the owning plan.
@@ -712,16 +712,16 @@ Triggers: push to `main`/`dev`; PRs to `main`/`dev`. Concurrency `ci-${{ github.
 | `README.md` (root) | Features, quick start, configuring, components, docs links, examples, contributing, license; logo `<picture>` with GitHub raw URLs | `README.md` (root), plus a short `README.md` per package (install + 10-line example + link) | npm/pnpm/bun/deno install lines; runtime support matrix; a "wire-compatible with Python continuum x.y" badge line; same logo URLs | M |
 | `docs/README.md` (120) | Doc index, reading order, module index, conventions, runnable apps table, AI-assistant files, stale-reference list | `docs/README.md` | Module table → packages. Conventions: async-first (Promises), direct provider SDKs (`openai`, `@anthropic-ai/sdk`, Gemini via the OpenAI compat endpoint), prefix routing unchanged, the three ids. **Fix the stale playground table**: it lists `sdk_feature_test`, `memory-modes-demo`, `commerce-chat`, `fetch-agent`, `assortment`, which do not exist. Replace it with the 7 real apps from §7. Keep the stale-API list and translate it. | S |
 | `docs/GUIDE.md` (279) | Developer guide: BaseAgent defaults, `session_history_turns`, must create a session before `run()` (bind identity), how `session_id` is computed, `conversation_id`, workflow session saving and final response, built-ins vs build-your-own, mem0 store control and management | `docs/GUIDE.md` | Session-id derivation text must match conformance `session/identity`. Code examples are type-checked. | M |
-| `docs/agent.md` (974) | Quick start, BaseAgent, AgentRunner, config dataclasses, security posture, types, 9 workflow agents, handoffs, state persistence, exception hierarchy, hooks, patterns, gotchas | `docs/agent.md` | Largest page. Every import shown is checked by `tests/docs/agent-imports.test.ts` (port of `test_docs_agent_imports.py`, which regex-parses `from continuum… import …`; TS parses `import {…} from "@continuum/…"`, requires >10 matches, and checks each name exists in the module namespace). The workflow factories must be exported from `@continuum/agent` (the 2.1.0 fix). | L |
+| `docs/agent.md` (974) | Quick start, BaseAgent, AgentRunner, config dataclasses, security posture, types, 9 workflow agents, handoffs, state persistence, exception hierarchy, hooks, patterns, gotchas | `docs/agent.md` | Largest page. Every import shown is checked by `tests/docs/agent-imports.test.ts` (port of `test_docs_agent_imports.py`, which regex-parses `from continuum… import …`; TS parses `import {…} from "@shyftlabs/continuum-…"`, requires >10 matches, and checks each name exists in the module namespace). The workflow factories must be exported from `@shyftlabs/continuum-agent` (the 2.1.0 fix). | L |
 | `docs/connectors.md` (303) | BaseConnector, connection modes (local-docker/cloud/custom/disabled), built-ins (redis, vector store, temporal, langfuse), registry, adding a service, gotchas | `docs/connectors.md` | Redis section: ioredis options instead of redis-py pool kwargs (SSLConnection → `tls: {}`) | M |
 | `docs/core.md` (382) | Container DI, OrchestratorLifecycle, health checks, execution context, protocols, Settings and env, exception model, patterns, gotchas | `docs/core.md` | Protocols → TS interfaces. Settings: the zod schema and the same env names. "pydantic-settings reads on import; restart the shell" becomes the plan-06 load semantics. | M |
 | `docs/features.md` (246) | Complete feature reference by area plus a source map | `docs/features.md` | The source map points at `packages/*/src` paths. Add a "Runtime support" column (Node/Bun/Deno/edge) per feature. | M |
 | `docs/installation.md` (479) | Prerequisites (Python 3.13), install paths, the package, env vars, verifying, troubleshooting | `docs/installation.md` | Prerequisites: Node ≥22 / Bun / Deno, Docker. Install paths: npm, pnpm, bun, deno `npm:`. The env var table is identical (same `.env.template`). Verifying: `continuum status` and `pnpm health` (§8). Troubleshooting adds ESM/CJS, Deno permissions and edge runtimes. | L |
-| `docs/llm.md` (542) | Provider routing, LLMClient, LLMConfig, types, structured outputs, context window, tracing and callbacks, exceptions, examples, gotchas | `docs/llm.md` | Structured outputs with zod. Tokenizer: `js-tiktoken`, lazy entry `@continuum/llm/tokenizer`. Provider quirks table (Anthropic max_tokens 4096, Gemini tools vs JSON mode) carried over. | L |
+| `docs/llm.md` (542) | Provider routing, LLMClient, LLMConfig, types, structured outputs, context window, tracing and callbacks, exceptions, examples, gotchas | `docs/llm.md` | Structured outputs with zod. Tokenizer: `js-tiktoken`, lazy entry `@shyftlabs/continuum-llm/tokenizer`. Provider quirks table (Anthropic max_tokens 4096, Gemini tools vs JSON mode) carried over. | L |
 | `docs/memory.md` (461) | MemoryClient, MemoryConfig, scopes, types, intelligent memory, providers, exceptions, patterns, gotchas | `docs/memory.md` | The mem0 path as decided by plan 05 (TS mem0 or a sidecar); state the OpenAI-key-by-default gotcha unchanged | L |
 | `docs/observability.md` (439) | ObservabilityConfig, TracingManager/Trace/Span/GenerationSpan, decorators, async-safe trace context, metrics, health, error reporting, providers, patterns, gotchas | `docs/observability.md` | Decorators → higher-order wrappers (plan 06); contextvars → AsyncLocalStorage | L |
 | `docs/session.md` (515) | SessionClient, SessionConfig, types, long-term memory cascade, providers, exceptions, patterns, gotchas, lazy init and in-memory fallback, session ownership | `docs/session.md` | Examples are verified by `tests/docs/session-examples.test.ts` (port of `test_docs_session_examples.py`, 17 tests: run the doc's examples against `ioredis-mock`). Add an "Interop with Python" box: same keys, same JSON, the same `SESSION_ID_SECRET` makes the same ids. | L |
-| `docs/system-one.md` (762) | Getting started, backends (jev, openrouter, laya, laya-mlx, local), `classify()`, answers and confidence, the 4 seams, security, settings, examples, adding a backend (entry points, SystemOneContract) | `docs/system-one.md` | Backend availability per runtime (plan 07: Laya via ONNX, MLX not available in TS); "adding a backend" uses registration plus `@continuum/system-one/testing` instead of entry points | L |
+| `docs/system-one.md` (762) | Getting started, backends (jev, openrouter, laya, laya-mlx, local), `classify()`, answers and confidence, the 4 seams, security, settings, examples, adding a backend (entry points, SystemOneContract) | `docs/system-one.md` | Backend availability per runtime (plan 07: Laya via ONNX, MLX not available in TS); "adding a backend" uses registration plus `@shyftlabs/continuum-system-one/testing` instead of entry points | L |
 | `docs/tools.md` (1303) | MCP server classes, ToolExecutor, tool context capture and inject, filtering, run artifacts, server trust (6.4), namespacing (6.5), tool approval (6.6), MCPUtil, exceptions, patterns, gotchas | `docs/tools.md` | `@modelcontextprotocol/sdk` transports; the `function_tool` decorator → `functionTool({ name, description, schema: z.object(...) }, fn)` (plan 04). Pin-file and digest byte compatibility called out. | XL |
 | `docs/versioning.md` (147) | Single source of truth, `__version__` from metadata, automated and manual release, gotchas (pip cache, CDN lag, immutability), scheme | `docs/versioning.md` | Rewritten for §5.6–5.7: fixed changesets, the generated `VERSION`, npm trusted publishing, the manual fallback (`pnpm -r publish`), gotchas (npm CDN lag, `npm view` cache, immutability, dist-tags `alpha`/`latest`) | M |
 | `docs/temporal/getting-started.md` (205) | Install the extra, start services, configure, mental model, hello workflow, WorkflowInput anatomy, production outline | `docs/temporal/getting-started.md` | TS SDK specifics: workflows are bundled separately (`workflowsPath`), deterministic sandbox, worker vs client packages | M |
@@ -759,7 +759,7 @@ New TS-only pages:
 - `docs/runtime-support.md`: Node/Bun/Deno/edge matrix per package, optional peers, known gaps (MLX, local NLI).
 - `docs/migration-from-python.md`: a name map (snake→camel), pydantic→zod, decorators→wrappers, sync mirrors, error class names.
 - `docs/interop.md`: running Python and TS against the same Redis, Temporal and Langfuse; conformance guarantees; `SESSION_ID_SECRET` sharing.
-- `docs/testing.md`: the public testing story for users, i.e. the user-facing parts of §2: container injection, `@continuum/system-one/testing`, cassettes.
+- `docs/testing.md`: the public testing story for users, i.e. the user-facing parts of §2: container injection, `@shyftlabs/continuum-system-one/testing`, cassettes.
 
 ### 6.3 Docs checks
 
@@ -784,11 +784,11 @@ New TS-only pages:
 | Inline HTML string returned by `GET /` (all 6 web apps carry their UI inside `web.py`) | Extract each page **verbatim** to `playground/<app>/public/index.html`, served by `GET /`. The page JS calls the same endpoints, so no frontend rewrite is needed. |
 | `StreamingResponse` / SSE (`/chat/stream`, `/chat-stream`) | Hono `streamSSE` with the same event payloads |
 | FastMCP servers (streamable HTTP, SSE, stdio) | `@modelcontextprotocol/sdk`: `McpServer` + `StreamableHTTPServerTransport` (stateless mode, as FastMCP uses), `SSEServerTransport`, `StdioServerTransport`. Resources (`shop://catalogue`, `shop://products/{product_id}`) use `ResourceTemplate`. Same tool names, descriptions (byte-identical, since tool digests and pins depend on them) and schemas. |
-| `config.py` with `load_dotenv(override=True)` plus clearing stale gateway exports | `src/config.ts`: a tiny loader that parses the repo-root `.env` (with `node:util` `parseEnv`, Node ≥22) and **assigns over** `process.env` (override semantics), then deletes the gateway vars (`SMART_GATEWAY_URL`, `SMART_GATEWAY_API_KEY`, `SMART_GATEWAY_DEFAULT_MODE`, `EMBEDDER_API_BASE`, `EMBEDDER_API_KEY`) when they are absent from the file. It must run before any `@continuum/*` import, which in ESM means `node --import ./src/config.ts src/web.ts`. Shared as `playground/_shared/load-env.ts`, not copied 7 times. |
+| `config.py` with `load_dotenv(override=True)` plus clearing stale gateway exports | `src/config.ts`: a tiny loader that parses the repo-root `.env` (with `node:util` `parseEnv`, Node ≥22) and **assigns over** `process.env` (override semantics), then deletes the gateway vars (`SMART_GATEWAY_URL`, `SMART_GATEWAY_API_KEY`, `SMART_GATEWAY_DEFAULT_MODE`, `EMBEDDER_API_BASE`, `EMBEDDER_API_KEY`) when they are absent from the file. It must run before any `@shyftlabs/continuum-*` import, which in ESM means `node --import ./src/config.ts src/web.ts`. Shared as `playground/_shared/load-env.ts`, not copied 7 times. |
 | `argparse` CLIs | `node:util` `parseArgs` |
-| Playground pytest files (`test_*.py`) | vitest under `playground/<app>/test/*.test.ts`, run with `pnpm --filter @continuum/playground-<app> test`. They stay out of the default `pnpm test`, as in Python (not collected). The parity map includes them. |
+| Playground pytest files (`test_*.py`) | vitest under `playground/<app>/test/*.test.ts`, run with `pnpm --filter @shyftlabs/continuum-playground-<app> test`. They stay out of the default `pnpm test`, as in Python (not collected). The parity map includes them. |
 | Live demo scripts named `*_test.py` (they need live servers) | `scripts/*.live.ts`, not vitest. Keeps the documented naming split ("`*_test.py` = runnable demo, `test_*.py` = pytest") in a clearer form. |
-| Each app is a private workspace package `@continuum/playground-<app>` with `"scripts": { "server", "web", "cli", "test" }` | `node --import ../_shared/load-env.ts src/<x>.ts` (Node type stripping; the app code uses erasable syntax only) |
+| Each app is a private workspace package `@shyftlabs/continuum-playground-<app>` with `"scripts": { "server", "web", "cli", "test" }` | `node --import ../_shared/load-env.ts src/<x>.ts` (Node type stripping; the app code uses erasable syntax only) |
 
 ### 7.1 `playground/data-label-clinic/`
 
@@ -917,7 +917,7 @@ AI lead discovery and outreach on Temporal: 3 parallel scraper agents → scorin
 - **Frontend:** inline HTML.
 - **TS port:**
   - `src/agents/{scoring,scrapers,voice}.ts`, `src/schemas.ts` (zod `RankedLeadList`, enum as a `z.enum`), `src/temporal/{campaign,worker}.ts`, `src/tools/mock-twilio.ts` (`McpServer` over `InMemoryTransport`, or `MCPServerFunction` from plan 04), `src/web.ts`, `public/index.html`.
-  - TS Temporal specifics: the worker uses `@continuum/temporal`'s prebuilt workflow bundle (plan 07), and agents run only in activities.
+  - TS Temporal specifics: the worker uses `@shyftlabs/continuum-temporal`'s prebuilt workflow bundle (plan 07), and agents run only in activities.
   - The voice-agent note ("requires OpenAI-compatible models; Gemini rejects function_response…") is kept.
 - **Effort:** L, about 3 days.
 
@@ -926,7 +926,7 @@ AI lead discovery and outreach on Temporal: 3 parallel scraper agents → scorin
 Vite 7 + React 19 + Tailwind v4 + shadcn chat UI for a "Petco agent". It renders OpenAI Apps-SDK-style widgets from `run_artifacts` (`meta['openai/outputTemplate']` → `src/widgets/<name>`, data via `window.openai.toolOutput`). There are 12 widget folders: appointment-list, book-appointment, cart, category-list, pizzaz-order, product-info, product-list, products, store-search, plus helper hooks.
 
 - **Backend:** `VITE_API_URL` (default :8088), endpoints `/chat`, `/chat/stream`, `/info` (and `/memory/info`), `/session/new`, `/session` (clear), from `public/agents.json`. **The backend it was written for (`playground/commerce-chat/`) no longer exists in the Python repo**, so the frontend is orphaned.
-- **Port:** already TS/JSX. Move it as-is into the pnpm workspace (`@continuum/playground-commerce-chat`, keeping its own `package.json`, but use the workspace lockfile instead of its `package-lock.json`).
+- **Port:** already TS/JSX. Move it as-is into the pnpm workspace (`@shyftlabs/continuum-playground-commerce-chat`, keeping its own `package.json`, but use the workspace lockfile instead of its `package-lock.json`).
 - Optionally, point `agents.json` at the gateway-local-shop TS web app by adding the 3 missing aliases there (`/info`, `/session/new`, `DELETE /session`) and returning `run_artifacts`. Only do this if the frontend is kept (§9).
 - **Effort:** S (move), plus M if it is re-wired to a backend.
 
@@ -986,7 +986,7 @@ Behaviour each port must keep:
 
 Python commands (`src/continuum/cli.py`, console script `continuum = continuum.cli:main`):
 
-| Command | Args | TS (`@continuum/cli`, bin `continuum`) |
+| Command | Args | TS (`@shyftlabs/continuum-cli`, bin `continuum`) |
 |---|---|---|
 | `continuum up [minimal\|standard\|full]` | default `minimal`; writes the managed `.env` block (`# >>> continuum managed >>>` … `# <<< continuum managed <<<`) with `VECTOR_STORE_PROVIDER`, `LANGFUSE_ENABLED`, `TEMPORAL_ENABLED` per profile; ensures a strong `MINIO_ROOT_PASSWORD` | same |
 | `continuum down [-v]` | all profiles activated (`_LIFECYCLE_ALL_PROFILES = {down, ps, logs}`) | same |
@@ -1005,7 +1005,7 @@ Parity checks this plan adds:
 3. Conformance `cli/*` fixtures: the managed block text, the compose argv per command and profile, and the MinIO messages, all `bytes`.
 4. Exit codes: usage error 2, help 0, `docker` missing → the same message and code as `_docker_available()`. Help **text** is not compared, because argparse and commander format differently; the option names, choices and defaults are compared through a `--json-spec` hidden flag that dumps the parser definition. That flag is checked against a fixture produced from Python's `build_parser()` by `conformance/generators/python/generate_cli.py`.
 5. Distribution:
-   - `npx @continuum/cli up`, `pnpm dlx`, `bunx @continuum/cli`, `deno run -A npm:@continuum/cli`.
+   - `npx @shyftlabs/continuum-cli up`, `pnpm dlx`, `bunx @shyftlabs/continuum-cli`, `deno run -A npm:@shyftlabs/continuum-cli`.
    - **Bin-name clash:** a machine with both the Python and the npm package installed has two `continuum` binaries, and the first on PATH wins. They are functionally equivalent, because the compose file, project name and `.env` block are identical. This is documented in installation.md. No alias is added.
 
 ### 8.3 Root `package.json` scripts (the task runner; Python equivalent in brackets)
@@ -1061,7 +1061,7 @@ Parity checks this plan adds:
 
 | WP | Scope | Output | Depends on | Acceptance | Effort |
 |---|---|---|---|---|---|
-| **08-WP1** Monorepo skeleton | §5.1–5.5, 5.10 configs | `package.json`, `pnpm-workspace.yaml`, `tsconfig.base.json`/`tsconfig.json`, `biome.json` (+ grit plugin), `tools/tsup.preset.ts`, `vitest.workspace.ts`, `.pre-commit-config.yaml`, `.editorconfig`, `.changeset/`, `typedoc.json`, the package template, root md files copied (§6.2 XS rows) | master plan package list | an empty `@continuum/core` builds ESM+CJS; publint and attw pass; `pnpm lint`, `typecheck`, `test` green on Node 22/24 | 1.5 d |
+| **08-WP1** Monorepo skeleton | §5.1–5.5, 5.10 configs | `package.json`, `pnpm-workspace.yaml`, `tsconfig.base.json`/`tsconfig.json`, `biome.json` (+ grit plugin), `tools/tsup.preset.ts`, `vitest.workspace.ts`, `.pre-commit-config.yaml`, `.editorconfig`, `.changeset/`, `typedoc.json`, the package template, root md files copied (§6.2 XS rows) | master plan package list | an empty `@shyftlabs/continuum-core` builds ESM+CJS; publint and attw pass; `pnpm lint`, `typecheck`, `test` green on Node 22/24 | 1.5 d |
 | **08-WP2** test-utils | all of §2 | `packages/test-utils/src/**` with a self-test per helper | WP1; container/settings/logging interfaces from plans 03/06 (stubbed until they land) | helpers used by the first ported group; Bun and Deno run the test-utils self-tests | 2 d |
 | **08-WP3** Parity tooling | §3.4 | `scripts/parity/*`, `conformance/parity/*` (python-nodes.json for 3,006 + 196 playground nodes) | WP1, a Python checkout in CI | `pnpm parity:check` prints a per-package table; a fake unmapped node fails it | 1 d |
 | **08-WP4** Conformance framework | §4 | `conformance/` tree, `case.schema.json`, Python generators for pycompat, session, trace and cli, TS runners, Python runner, drift and interop jobs | WP1, WP2; fixtures are filled in by each group's WP | drift job green; the interop round trip for sessions and traces passes on Node 22 with Redis | 3 d (+ per-group fixtures inside their WPs) |

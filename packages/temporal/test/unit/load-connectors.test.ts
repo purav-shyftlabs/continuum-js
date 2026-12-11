@@ -1,4 +1,4 @@
-// TS-only: TemporalClient.connect() must find @continuum/connectors from the application when a
+// TS-only: TemporalClient.connect() must find @shyftlabs/continuum-connectors from the application when a
 // linked or workspace install cannot resolve it from this package's real path (no Python analogue:
 // Python imports resolve from sys.path, not from the importing file).
 import { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
@@ -12,17 +12,17 @@ import { loadConnectors } from "../../src/client.js";
 const notFound = (): Error =>
   Object.assign(new Error("Cannot find package"), { code: "ERR_MODULE_NOT_FOUND" });
 
-/** An app directory whose node_modules holds a fake @continuum/connectors with tsup's dual entries. */
+/** An app directory whose node_modules holds a fake @shyftlabs/continuum-connectors with tsup's dual entries. */
 function makeApp(dirName: string): string {
   const root = mkdtempSync(join(tmpdir(), "chk-temporal-conn-"));
   const app = join(root, dirName);
-  const pkg = join(app, "node_modules", "@continuum", "connectors");
+  const pkg = join(app, "node_modules", "@shyftlabs", "continuum-connectors");
   mkdirSync(join(pkg, "dist"), { recursive: true });
   const entry = (file: string) => ({ types: "./dist/temporal.d.ts", default: `./dist/${file}` });
   writeFileSync(
     join(pkg, "package.json"),
     JSON.stringify({
-      name: "@continuum/connectors",
+      name: "@shyftlabs/continuum-connectors",
       type: "module",
       exports: { "./temporal": { import: entry("temporal.js"), require: entry("temporal.cjs") } },
     }),
@@ -43,7 +43,7 @@ describe("loadConnectors", () => {
       return mod;
     }, "/nonexistent");
     expect(out).toBe(mod);
-    expect(seen).toEqual(["@continuum/connectors/temporal"]);
+    expect(seen).toEqual(["@shyftlabs/continuum-connectors/temporal"]);
   });
 
   it("falls back to the app's ESM entry when the bare import is not found", async () => {

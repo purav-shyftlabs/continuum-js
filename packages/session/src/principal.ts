@@ -4,7 +4,7 @@
 // (AgentRunner.run, LLMClient.achat), so the application binds it once at its trust boundary and
 // every layer below inherits it. It is a separate variable from the telemetry user id
 // (`_userIdVar`), which is filled from caller-supplied arguments and must never grant access.
-import { ContextVar, type Token } from "@continuum/core";
+import { ContextVar, type Token } from "@shyftlabs/continuum-core";
 
 const principalVar = new ContextVar<string | null>("continuum_session_principal", {
   default: null,

@@ -8,7 +8,7 @@ import {
   ToolContextConfig,
   ToolContextState,
   ToolExecutor,
-} from "@continuum/tools";
+} from "@shyftlabs/continuum-tools";
 import { describe, expect, it, vi } from "vitest";
 import {
   AgentConfig,

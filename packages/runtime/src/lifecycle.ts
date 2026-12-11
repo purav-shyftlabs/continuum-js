@@ -7,7 +7,7 @@ import {
   pyFloatRepr,
   pyRepr,
   pyStr,
-} from "@continuum/core";
+} from "@shyftlabs/continuum-core";
 import { getHealthChecker, type HealthCheck } from "./health.js";
 import { HealthStatus, type OverallHealthResult } from "./health-types.js";
 import {

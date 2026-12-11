@@ -2,8 +2,8 @@
 // full shopping flow against the running MCP server (`pnpm server` on :8888), asserting the agent
 // invoked tools and produced sensible output. Needs a model key. Run: node --import ./src/env.ts scripts/e2e.live.ts
 import "../src/register.ts";
-import { LogLevel, setupLogging } from "@continuum/core";
-import { bindPrincipal } from "@continuum/session";
+import { LogLevel, setupLogging } from "@shyftlabs/continuum-core";
+import { bindPrincipal } from "@shyftlabs/continuum-session";
 import { LocalShopAgent } from "../src/agent.ts";
 
 const USER = "e2e-user";

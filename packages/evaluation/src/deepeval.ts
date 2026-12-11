@@ -1,6 +1,6 @@
 // Port of continuum/evaluation/deepeval_eval.py: DeepEvalEvaluator (subpath
-// @continuum/evaluation/deepeval). deepeval is an optional peer loaded on first use.
-import { getLogger } from "@continuum/core";
+// @shyftlabs/continuum-evaluation/deepeval). deepeval is an optional peer loaded on first use.
+import { getLogger } from "@shyftlabs/continuum-core";
 import { pyError } from "./py.js";
 import { CriterionScore, type EvalCase, EvalResult, EvalStatus } from "./types.js";
 

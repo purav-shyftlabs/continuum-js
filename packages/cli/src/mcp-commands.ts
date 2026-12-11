@@ -1,6 +1,6 @@
 // Port of the `continuum mcp inspect|diff|approve|rename` handlers of continuum/cli.py.
 
-import { pyRepr } from "@continuum/core";
+import { pyRepr } from "@shyftlabs/continuum-core";
 import {
   approveTools,
   diffCatalogs,
@@ -14,7 +14,7 @@ import {
   savePins,
   snapshotToolDigests,
   ToolTrustConfig,
-} from "@continuum/tools";
+} from "@shyftlabs/continuum-tools";
 
 /** Parsed arguments of one `continuum` command (argparse's Namespace). */
 export type CliArgs = Record<string, unknown>;

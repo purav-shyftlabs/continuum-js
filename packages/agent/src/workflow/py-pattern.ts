@@ -1,7 +1,7 @@
 // Python `re` / `str` semantics the iterative orchestrators need (spec 02 §3.11, §4.7): the verdict
 // regexes of loop.py / reflection.py / supervised.py, `str.splitlines()`, and compilePyRegex for the
 // user-written `TerminationConfig.pattern` (Python regex syntax).
-import { PY_WHITESPACE_CLASS as WS } from "@continuum/core";
+import { PY_WHITESPACE_CLASS as WS } from "@shyftlabs/continuum-core";
 import { pyError } from "../utils/py-compat.js";
 
 /** Python `\w` (str patterns): letters, numbers and underscore. */

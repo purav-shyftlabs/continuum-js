@@ -11,7 +11,7 @@ import {
   ResponseStatus,
   type RunContext,
   TokenUsage,
-} from "@continuum/agent";
+} from "@shyftlabs/continuum-agent";
 import {
   getLogger,
   isPlainObject,
@@ -23,8 +23,8 @@ import {
   pyStr,
   pyStrip,
   settings,
-} from "@continuum/core";
-import { LLMConfig } from "@continuum/llm";
+} from "@shyftlabs/continuum-core";
+import { LLMConfig } from "@shyftlabs/continuum-llm";
 import { asDict, pyFloat, pyGet, pyTruthy, pyTypeName } from "./py.js";
 import { CriterionScore, EvalCase, EvalResult, EvalStatus } from "./types.js";
 

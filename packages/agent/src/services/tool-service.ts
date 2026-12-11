@@ -9,10 +9,10 @@ import {
   pyRound,
   pySlice,
   pyStr,
-} from "@continuum/core";
-import type { ToolCall, ToolCallInput } from "@continuum/llm";
-import { getMetricsCollector, SpanScope, truncateData } from "@continuum/observability";
-import { AgentToolError, type ToolExecutor } from "@continuum/tools";
+} from "@shyftlabs/continuum-core";
+import type { ToolCall, ToolCallInput } from "@shyftlabs/continuum-llm";
+import { getMetricsCollector, SpanScope, truncateData } from "@shyftlabs/continuum-observability";
+import { AgentToolError, type ToolExecutor } from "@shyftlabs/continuum-tools";
 import { buildApprovalSettings } from "../approval.js";
 import type { BaseAgent } from "../base.js";
 import type { RunnerConfig } from "../config.js";

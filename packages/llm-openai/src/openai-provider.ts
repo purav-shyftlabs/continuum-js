@@ -1,7 +1,7 @@
 // Port of continuum/llm/providers/openai_provider.py: OpenAI (and Azure OpenAI) via the openai SDK.
 // Handles gpt-4o, gpt-4o-mini, gpt-3.5-turbo, gpt-4o-turbo, the GPT-5 family, the o-series
 // reasoning models, and Azure OpenAI.
-import { getLogger } from "@continuum/core";
+import { getLogger } from "@shyftlabs/continuum-core";
 import {
   BaseProvider,
   forcesStructuredTool,
@@ -14,7 +14,7 @@ import {
   type ProviderToolChoice,
   type StreamChunk,
   unwrapStructuredToolCall,
-} from "@continuum/llm";
+} from "@shyftlabs/continuum-llm";
 import OpenAI from "openai";
 import {
   type FetchLike,

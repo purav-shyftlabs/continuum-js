@@ -10,8 +10,8 @@
 // The pending map is process-local and deliberately not persisted: a restart loses in-flight
 // prompts, which is correct for a demo and exactly what a durable implementation would have to fix.
 import { randomUUID } from "node:crypto";
-import { pyJsonDumps } from "@continuum/core";
-import { ToolApprovalDecision, type ToolApprovalRequest } from "@continuum/tools";
+import { pyJsonDumps } from "@shyftlabs/continuum-core";
+import { ToolApprovalDecision, type ToolApprovalRequest } from "@shyftlabs/continuum-tools";
 
 interface Pending {
   request: ToolApprovalRequest;

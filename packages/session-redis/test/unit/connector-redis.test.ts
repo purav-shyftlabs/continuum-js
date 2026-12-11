@@ -2,8 +2,8 @@
 //
 // The session-provider classes of the connector suite: aping() records why it failed
 // (lastProbeError) without ever throwing, and the provider's client is the one RedisConnector
-// built. Failure messages are generated. The connector classes are ported in @continuum/connectors.
-import { ensureIoredisLoaded, RedisConnector } from "@continuum/connectors/redis";
+// built. Failure messages are generated. The connector classes are ported in @shyftlabs/continuum-connectors.
+import { ensureIoredisLoaded, RedisConnector } from "@shyftlabs/continuum-connectors/redis";
 import fc from "fast-check";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { type RedisLike, RedisSessionProvider } from "../../src/index.js";

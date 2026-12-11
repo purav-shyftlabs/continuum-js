@@ -1,7 +1,10 @@
 // Ported from tests/unit/test_connector_langfuse.py @ continuum 2.1.0 (fa2f7de)
 // auth_check is a direct `GET {host}/api/public/projects` (spec 04 §2), so the fake `langfuse`
 // module becomes a fake fetch: auth success = 2xx with projects, failure = 401, unreachable = throws.
-import { ObservabilityConfig, type ObservabilityConfigInput } from "@continuum/observability";
+import {
+  ObservabilityConfig,
+  type ObservabilityConfigInput,
+} from "@shyftlabs/continuum-observability";
 import fc from "fast-check";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ConnectionMode } from "../../src/base.js";

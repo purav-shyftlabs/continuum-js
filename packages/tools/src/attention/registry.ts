@@ -1,6 +1,6 @@
 // Ported from continuum/tools/tool_attention/registry.py @ continuum 2.1.0.
 // Milvus-backed registry of tool summary embeddings for semantic routing.
-import { getLogger, getSettings, pyStr, resolveMilvusUri } from "@continuum/core";
+import { getLogger, getSettings, pyStr, resolveMilvusUri } from "@shyftlabs/continuum-core";
 import type { ToolAttentionConfig } from "./config.js";
 
 const logger = getLogger("continuum.tools.tool_attention.registry");

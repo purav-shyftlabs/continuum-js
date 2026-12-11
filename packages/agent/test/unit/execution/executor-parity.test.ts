@@ -2,8 +2,8 @@
 // `continue` semantics, known Python quirks kept for parity (PARITY(py-2.1.0)), the NEED_TOOL
 // fallback, think/retrieve interception, the reasoning pass, gateway metadata, the ambient policy
 // and the ReAct parser. Inputs are generated.
-import { getActivePolicy, PolicyStore } from "@continuum/core";
-import { overrideSettings } from "@continuum/test-utils";
+import { getActivePolicy, PolicyStore } from "@shyftlabs/continuum-core";
+import { overrideSettings } from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";
 import {

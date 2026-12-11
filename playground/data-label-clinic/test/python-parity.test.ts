@@ -4,11 +4,11 @@
 // chat/chat_stream glassbox output for generated scenarios (stubbed runs, real glassbox logic).
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { AgentEvent, EventType, MemoryReviewRequiredError } from "@continuum/agent";
-import { getLogger, ModelAccessDeniedError } from "@continuum/core";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import type { Server } from "@modelcontextprotocol/sdk/server/index.js";
+import { AgentEvent, EventType, MemoryReviewRequiredError } from "@shyftlabs/continuum-agent";
+import { getLogger, ModelAccessDeniedError } from "@shyftlabs/continuum-core";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { ClinicAgent } from "../src/agent.ts";
 import { buildPolicyStore, ClinicConfig, defaultConfig } from "../src/config.ts";

@@ -8,7 +8,7 @@
 //   no principal, one required   -> problem
 //   principal != stored owner    -> problem
 // Only `enforce` refuses; `open` and `audit` differ in how loudly the client reports.
-import { pyReprStr } from "@continuum/core";
+import { pyReprStr } from "@shyftlabs/continuum-core";
 
 export type OwnershipMode = "open" | "audit" | "enforce";
 

@@ -2,16 +2,16 @@
 // How this demo's workflows are configured: the debate judge's input, the plain modes versus their
 // System One variants, what happens without a backend (or without its key), the web page and the
 // CLI examples. The reply-note tests are in workflows-replies.test.ts.
-import { AgentResponse, TerminationType } from "@continuum/agent";
+import { AgentResponse, TerminationType } from "@shyftlabs/continuum-agent";
 import type {
   DebateAgent,
   LoopAgent,
   ReflectionAgent,
   RouterAgent,
   SupervisedSequentialAgent,
-} from "@continuum/agent/workflow";
-import { getContainer } from "@continuum/runtime";
-import { SystemOneNotConfiguredError } from "@continuum/system-one";
+} from "@shyftlabs/continuum-agent/workflow";
+import { getContainer } from "@shyftlabs/continuum-runtime";
+import { SystemOneNotConfiguredError } from "@shyftlabs/continuum-system-one";
 import { describe, expect, it, vi } from "vitest";
 import { EXAMPLES } from "../src/cli.ts";
 import { defaultConfig } from "../src/config.ts";

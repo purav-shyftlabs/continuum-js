@@ -1,7 +1,7 @@
 # Core Module
 
-The "plumbing" layer. In TypeScript it is split in two packages: `@continuum/runtime` (Python
-`continuum.core`: container, lifecycle, health) and the platform-neutral `@continuum/core` (settings,
+The "plumbing" layer. In TypeScript it is split in two packages: `@shyftlabs/continuum-runtime` (Python
+`continuum.core`: container, lifecycle, health) and the platform-neutral `@shyftlabs/continuum-core` (settings,
 logging, exceptions, protocols, async context). The core module owns:
 
 - **`Container`**: the dependency-injection container that lazily creates and shares `LLMClient`,
@@ -30,22 +30,22 @@ import {
   resetContainer,
   shutdownOrchestrator,
   validateConfiguration,
-} from "@continuum/runtime";
+} from "@shyftlabs/continuum-runtime";
 ```
 
-> **TS difference:** importing `@continuum/runtime` (or `@continuum/continuum`, which re-exports it)
-> registers the global container with `@continuum/core`'s container locator. The leaf packages (agent,
+> **TS difference:** importing `@shyftlabs/continuum-runtime` (or `shyftlabs-continuum`, which re-exports it)
+> registers the global container with `@shyftlabs/continuum-core`'s container locator. The leaf packages (agent,
 > session, memory, llm, system-one) find the container through that locator, so they do not depend on
 > the runtime package. Without the import, `new AgentRunner()` with no clients throws
-> `No container locator registered: import @continuum/runtime first`.
-> `@continuum/runtime/core` exports exactly Python `continuum.core.__all__`.
+> `No container locator registered: import @shyftlabs/continuum-runtime first`.
+> `@shyftlabs/continuum-runtime/core` exports exactly Python `continuum.core.__all__`.
 
 ---
 
 ## 1 · Quick start
 
 ```ts
-import { getLifecycleManager } from "@continuum/runtime";
+import { getLifecycleManager } from "@shyftlabs/continuum-runtime";
 
 const lifecycle = getLifecycleManager();
 const result = await lifecycle.initialize();
@@ -60,7 +60,7 @@ if (!result.success) {
 Or with explicit resource management (Python's `async with`):
 
 ```ts
-import { getLifecycleManager } from "@continuum/runtime";
+import { getLifecycleManager } from "@shyftlabs/continuum-runtime";
 
 await using lifecycle = await getLifecycleManager().enter();
 // … shut down automatically when the block ends
@@ -75,7 +75,7 @@ console.log(lifecycle.state);
 
 ## 2 · `Container` (Dependency Injection)
 
-`import { Container, ContainerConfig, getContainer, resetContainer } from "@continuum/runtime";`
+`import { Container, ContainerConfig, getContainer, resetContainer } from "@shyftlabs/continuum-runtime";`
 
 A **process-wide singleton** that lazily initializes every shared client on first access.
 `new AgentRunner()` reaches for it when no clients or container are passed explicitly.
@@ -132,7 +132,7 @@ satisfies the matching interface (`ILLMClient`, `IMemoryClient`, `ISessionClient
 ### Global access
 
 ```ts
-import { ContainerConfig, getContainer, resetContainer } from "@continuum/runtime";
+import { ContainerConfig, getContainer, resetContainer } from "@shyftlabs/continuum-runtime";
 
 let container = getContainer(); // default singleton
 container = getContainer(new ContainerConfig({ enableMemory: false })); // first call only
@@ -143,10 +143,10 @@ resetContainer(); // tests
 
 ## 3 · `OrchestratorLifecycle`
 
-`import { OrchestratorLifecycle, getLifecycleManager } from "@continuum/runtime";`
+`import { OrchestratorLifecycle, getLifecycleManager } from "@shyftlabs/continuum-runtime";`
 
 ```ts
-import { OrchestratorLifecycle } from "@continuum/runtime";
+import { OrchestratorLifecycle } from "@shyftlabs/continuum-runtime";
 
 const lifecycle = new OrchestratorLifecycle({
   shutdownTimeout: 10.0,
@@ -201,7 +201,7 @@ Signal handlers use `process.on` on Node and Bun, and `Deno.addSignalListener` o
 ### Convenience module-level functions
 
 ```ts
-import { initializeOrchestrator, shutdownOrchestrator, validateConfiguration } from "@continuum/runtime";
+import { initializeOrchestrator, shutdownOrchestrator, validateConfiguration } from "@shyftlabs/continuum-runtime";
 
 const result = await initializeOrchestrator({ failOnUnhealthy: false, verifyConnections: true });
 await shutdownOrchestrator();
@@ -214,14 +214,14 @@ console.log(result.success, errors.map(String), warnings.length);
 `ConfigurationError`, the same name as the *exception* in `continuum.exceptions`.
 
 > **TS difference:** to avoid the clash, the data class is exported as `ConfigValidationIssue`
-> everywhere (and also under its Python name from `@continuum/runtime/core` only). `ConfigurationError`
-> from `@continuum/core` and `@continuum/continuum` is always the exception.
+> everywhere (and also under its Python name from `@shyftlabs/continuum-runtime/core` only). `ConfigurationError`
+> from `@shyftlabs/continuum-core` and `shyftlabs-continuum` is always the exception.
 
 ---
 
 ## 4 · Health checks
 
-`import { HealthCheck, HealthCheckResult, HealthStatus, OverallHealthResult, getHealthChecker, checkAllHealth } from "@continuum/runtime";`
+`import { HealthCheck, HealthCheckResult, HealthStatus, OverallHealthResult, getHealthChecker, checkAllHealth } from "@shyftlabs/continuum-runtime";`
 
 ### `HealthStatus`
 
@@ -248,7 +248,7 @@ clients as optional peers (`ioredis`, `@qdrant/js-client-rest`, `@zilliz/milvus2
 `@temporalio/client`); a probe whose peer is not installed returns a result instead of throwing.
 
 ```ts
-import { getHealthChecker } from "@continuum/runtime";
+import { getHealthChecker } from "@shyftlabs/continuum-runtime";
 
 const checker = getHealthChecker();
 const result = await checker.checkAll(10.0);
@@ -258,7 +258,7 @@ console.log(result.status, result.checks.map((c) => c.name));
 ### Custom checks
 
 ```ts
-import { getHealthChecker, HealthCheckResult, HealthStatus } from "@continuum/runtime";
+import { getHealthChecker, HealthCheckResult, HealthStatus } from "@shyftlabs/continuum-runtime";
 
 async function checkMyApi(signal?: AbortSignal): Promise<HealthCheckResult> {
   const start = performance.now();
@@ -298,7 +298,7 @@ import {
   getSpanId,
   getTraceId,
   getUserId,
-} from "@continuum/core";
+} from "@shyftlabs/continuum-core";
 ```
 
 A thin wrapper around `AsyncLocalStorage`-backed context variables (the TS equivalent of Python
@@ -307,7 +307,7 @@ never leaks into concurrent requests. The agent runner manages this for you; rea
 when writing custom executors.
 
 ```ts
-import { getContextManager, getUserId } from "@continuum/core";
+import { getContextManager, getUserId } from "@shyftlabs/continuum-core";
 
 const mgr = getContextManager();
 
@@ -326,7 +326,7 @@ await mgr.context({ userId: "u2" }).runAsync(async () => {
 
 > **TS difference:** Python's `with mgr.context(...) as ctx:` becomes `scope.run(fn)` (sync) or
 > `scope.runAsync(fn)` (async); `enter()` / `exit()` exist for code that cannot wrap a callback.
-> `@continuum/core` takes `AsyncLocalStorage` from `node:async_hooks` where the runtime provides it
+> `@shyftlabs/continuum-core` takes `AsyncLocalStorage` from `node:async_hooks` where the runtime provides it
 > (Node, Bun, Deno, and edge runtimes with Node compatibility). Elsewhere (browsers) it falls back to a
 > synchronous stack that is not safe across concurrent awaits.
 
@@ -334,7 +334,7 @@ await mgr.context({ userId: "u2" }).runAsync(async () => {
 
 ## 6 · Protocols
 
-`import type { ILLMClient, IMemoryClient, ISessionClient, ISystemOneClassifier } from "@continuum/core";`
+`import type { ILLMClient, IMemoryClient, ISessionClient, ISystemOneClassifier } from "@shyftlabs/continuum-core";`
 
 Structural interfaces for swapping in mocks or custom clients without inheriting from the framework's
 classes. `isLLMClient(x)`, `isMemoryClient(x)`, `isSessionClient(x)` and `isSystemOneClassifier(x)`
@@ -352,7 +352,7 @@ checked).
 
 ## 7 · `Settings` & environment
 
-`import { settings, Settings, getSettings, resetSettings } from "@continuum/core";`
+`import { settings, Settings, getSettings, resetSettings } from "@shyftlabs/continuum-core";`
 
 A zod-validated settings object with the same 131 fields, env names and defaults as Python's
 pydantic-settings `Settings`. Field names are camelCase (`settings.sessionRedisPort` for
@@ -363,13 +363,13 @@ safe to log `settings`; `JSON.stringify(settings)` masks them too. `settings` is
 by `getSettings()`.
 
 ```ts
-import { settings } from "@continuum/core";
+import { settings } from "@shyftlabs/continuum-core";
 
 console.log(settings.defaultLlmModel, settings.sessionRedisPort);
 console.log(String(settings)); // Settings(openai_api_key='****abcd', …)
 ```
 
-> **TS difference (load semantics):** `.env` is read once, when `@continuum/core` is first imported,
+> **TS difference (load semantics):** `.env` is read once, when `@shyftlabs/continuum-core` is first imported,
 > with the runtime's `process.loadEnvFile`; it never overrides a variable already set and does no
 > `${VAR}` interpolation. Changing `process.env` later has no effect until `resetSettings()` re-reads it
 > into the same `settings` object (meant for tests). An invalid value throws `ConfigurationError` at
@@ -394,7 +394,7 @@ import {
   TracingError,
   ValidationError,
   wrapException,
-} from "@continuum/core";
+} from "@shyftlabs/continuum-core";
 ```
 
 Every typed exception in the SDK descends from `OrchestratorError` (itself an `Error`), which carries:
@@ -414,7 +414,7 @@ codes, so serialized errors match across languages.
 the original:
 
 ```ts
-import { NetworkError, wrapException } from "@continuum/core";
+import { NetworkError, wrapException } from "@shyftlabs/continuum-core";
 
 try {
   await fetch("http://localhost:1");
@@ -434,9 +434,9 @@ try {
 ### Test container
 
 ```ts
-import { AgentRunner } from "@continuum/agent";
-import type { ILLMClient } from "@continuum/core";
-import { Container, ContainerConfig } from "@continuum/runtime";
+import { AgentRunner } from "@shyftlabs/continuum-agent";
+import type { ILLMClient } from "@shyftlabs/continuum-core";
+import { Container, ContainerConfig } from "@shyftlabs/continuum-runtime";
 
 declare const mockLlm: ILLMClient; // e.g. a scripted fake from your tests
 
@@ -456,7 +456,7 @@ shut down when the server closes; let the framework or host own the signals:
 
 ```ts
 import { createServer } from "node:http";
-import { OrchestratorLifecycle } from "@continuum/runtime";
+import { OrchestratorLifecycle } from "@shyftlabs/continuum-runtime";
 
 const lc = new OrchestratorLifecycle({ enableSignalHandlers: false });
 await lc.initialize();
@@ -470,7 +470,7 @@ process.once("SIGTERM", () => server.close());
 ### Disable everything but the LLM
 
 ```ts
-import { Container, ContainerConfig } from "@continuum/runtime";
+import { Container, ContainerConfig } from "@shyftlabs/continuum-runtime";
 
 const container = new Container(
   new ContainerConfig({ enableMemory: false, enableSession: false, enableLangfuse: false }),
@@ -480,7 +480,7 @@ const container = new Container(
 ### Health-gated startup
 
 ```ts
-import { getLifecycleManager } from "@continuum/runtime";
+import { getLifecycleManager } from "@shyftlabs/continuum-runtime";
 
 const result = await getLifecycleManager({ failOnUnhealthy: true }).initialize();
 if (!result.success) {
@@ -500,13 +500,13 @@ if (!result.success) {
   `enableSignalHandlers: false` in HTTP frameworks, serverless handlers, test runners and REPLs.
 - **`sharedServicesEnabled: true`** (the default, `SHARED_SERVICES_ENABLED`) means `container.shutdown()`
   does *not* close Redis or flush Langfuse: set it to `false` if your app is the sole owner.
-- **Two "configuration errors".** The exception `ConfigurationError` (`@continuum/core`) and the
-  validation data class `ConfigValidationIssue` (`@continuum/runtime`; Python's `core.lifecycle`
+- **Two "configuration errors".** The exception `ConfigurationError` (`@shyftlabs/continuum-core`) and the
+  validation data class `ConfigValidationIssue` (`@shyftlabs/continuum-runtime`; Python's `core.lifecycle`
   dataclass of the same name as the exception).
 - **`autoInitialize: false`** containers won't connect to anything until you call `initializeAll()` or
   set every client by hand.
-- **Import `@continuum/runtime` once.** Leaf packages reach the container only through the locator it
-  registers; a script that imports only `@continuum/agent` and builds `new AgentRunner()` without clients
+- **Import `@shyftlabs/continuum-runtime` once.** Leaf packages reach the container only through the locator it
+  registers; a script that imports only `@shyftlabs/continuum-agent` and builds `new AgentRunner()` without clients
   throws until something imports the runtime.
 - **Settings are read once.** Editing `.env` or `process.env` after the first import changes nothing
   until the process restarts (or `resetSettings()` in tests).

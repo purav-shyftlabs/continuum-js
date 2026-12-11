@@ -19,17 +19,21 @@ import {
   BaseAgent,
   EventType,
   RunnerConfig,
-} from "@continuum/agent";
-import { getLogger, settings } from "@continuum/core";
+} from "@shyftlabs/continuum-agent";
+import { getLogger, settings } from "@shyftlabs/continuum-core";
 import {
   getHeadroomCompressor,
   type HeadroomMessage,
   RETRIEVE_TOOL_NAME,
   resetHeadroomCompressor,
-} from "@continuum/headroom";
-import type { ToolDefinition } from "@continuum/llm";
-import { getContainer, getLifecycleManager, type OrchestratorLifecycle } from "@continuum/runtime";
-import { MCPServerStreamableHttp, ToolExecutor } from "@continuum/tools";
+} from "@shyftlabs/continuum-headroom";
+import type { ToolDefinition } from "@shyftlabs/continuum-llm";
+import {
+  getContainer,
+  getLifecycleManager,
+  type OrchestratorLifecycle,
+} from "@shyftlabs/continuum-runtime";
+import { MCPServerStreamableHttp, ToolExecutor } from "@shyftlabs/continuum-tools";
 import { defaultConfig, type IncidentConfig, SIDECAR_BASE } from "./config.ts";
 
 const logger = getLogger("incident_desk.agent");

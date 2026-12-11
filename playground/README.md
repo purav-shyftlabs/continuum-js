@@ -1,22 +1,22 @@
 # Playground
 
 End-to-end example apps, ported from `playground/` in Continuum for Python 2.1.0 with the same routes,
-ports and JSON keys. Each app is a private workspace package `@continuum/playground-<app>` and is never
+ports and JSON keys. Each app is a private workspace package `@shyftlabs/continuum-playground-<app>` and is never
 published. Conventions for app authors are in [`_shared/README.md`](_shared/README.md).
 
 ## Before you run an app
 
 ```bash
 pnpm install
-pnpm build            # apps import @continuum/* from dist at runtime
+pnpm build            # apps import @shyftlabs/continuum-* from dist at runtime
 continuum up          # Redis, Qdrant, Langfuse (`continuum up full` adds Temporal and Milvus)
 ```
 
 Settings come from the repo-root `.env` (same names as Python's `.env.template`). Each app loads it with
-`node --import` before any `@continuum/*` module, and the file wins over shell exports, as Python's
+`node --import` before any `@shyftlabs/continuum-*` module, and the file wins over shell exports, as Python's
 `load_dotenv(override=True)` does. The apps run on Node 22.18+ type stripping, so there is no build step
 for app code. Start each process in its own terminal from the app's folder, or from the repo root with
-`pnpm --filter @continuum/playground-<app> <script>`.
+`pnpm --filter @shyftlabs/continuum-playground-<app> <script>`.
 
 ## Apps
 
@@ -35,7 +35,7 @@ its environment variables and walkthroughs.
 
 ### Tests and live scripts
 
-- `pnpm test:playground` runs every app's vitest files; `pnpm --filter @continuum/playground-<app> test`
+- `pnpm test:playground` runs every app's vitest files; `pnpm --filter @shyftlabs/continuum-playground-<app> test`
   runs one app. The default `pnpm test` does not run them, as in Python.
 - `scripts/*.live.ts` in an app need running servers and real provider keys (Python named these
   `*_test.py`). Run them with `node --import ../_shared/load-env.ts scripts/<name>.live.ts`.
@@ -44,7 +44,7 @@ its environment variables and walkthroughs.
 
 `frontend/commerce-chat/` is moved from the Python repo as it was, apart from what the workspace needs:
 
-- Package name `@continuum/playground-commerce-chat`, exact dependency pins taken from the Python
+- Package name `@shyftlabs/continuum-playground-commerce-chat`, exact dependency pins taken from the Python
   `package-lock.json`, and the workspace `pnpm-lock.yaml` in place of its own `package-lock.json`.
 - `framer-motion` is pinned to 12.43.0 instead of 12.23.26: under the pins of its open ranges,
   12.23.26 resolves a newer `motion-dom` that no longer exports what it imports, and `vite build` fails.

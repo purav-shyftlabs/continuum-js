@@ -1,6 +1,6 @@
 // Port of the metric dataclasses in continuum/observability/metrics.py (spec 06 §3.7). Fields keep the
 // Python (snake_case) names, as the tracing data classes do.
-import { getLogger } from "@continuum/core";
+import { getLogger } from "@shyftlabs/continuum-core";
 
 const logger = getLogger("continuum.observability.metrics");
 

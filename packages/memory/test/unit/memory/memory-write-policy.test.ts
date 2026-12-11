@@ -6,7 +6,7 @@ import {
   type PolicyStore,
   resolveActivePolicy,
   useActivePolicy,
-} from "@continuum/core";
+} from "@shyftlabs/continuum-core";
 import fc from "fast-check";
 import { describe, expect, it, type Mock, vi } from "vitest";
 import { MemoryAccessDeniedError } from "../../../src/index.js";

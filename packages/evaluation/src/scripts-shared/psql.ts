@@ -1,6 +1,6 @@
 // `docker exec taxpilot_postgres psql ...` for the dataset scripts (no shell; argv only).
 import { spawnSync } from "node:child_process";
-import { pyStrip } from "@continuum/core";
+import { pyStrip } from "@shyftlabs/continuum-core";
 
 /**
  * Run SQL through psql in the taxpilot_postgres container with extra output flags and return

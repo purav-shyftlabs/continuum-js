@@ -1,5 +1,5 @@
 // Product tiers and smart-layer result types (continuum.agent.smart_layer.types).
-import { pyStrip } from "@continuum/core";
+import { pyStrip } from "@shyftlabs/continuum-core";
 
 export type { TierClassifierMode } from "../config-workflow.js";
 

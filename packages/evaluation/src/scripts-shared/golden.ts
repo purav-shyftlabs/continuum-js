@@ -1,5 +1,5 @@
 // Document-context building of build_golden_dataset.py.
-import { pyLen, pyStrip } from "@continuum/core";
+import { pyLen, pyStrip } from "@shyftlabs/continuum-core";
 import { sample } from "./random.js";
 
 /** Max total chars of document context sent for Q&A generation (caps very long documents). */

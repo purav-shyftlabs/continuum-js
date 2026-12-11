@@ -3,7 +3,7 @@
 //
 //   OPENAI_API_KEY=... GEMINI_API_KEY=... ANTHROPIC_API_KEY=... \
 //     pnpm exec vitest run --project integration packages/llm
-import { skipOnApiError } from "@continuum/test-utils";
+import { skipOnApiError } from "@shyftlabs/continuum-test-utils";
 import { describe, expect, it, type TestContext } from "vitest";
 import { LLMClient } from "../../src/client.js";
 import { LLMConfig } from "../../src/config.js";

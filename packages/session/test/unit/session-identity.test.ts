@@ -5,14 +5,14 @@
 // classes (TestProvidersHonourTheConfig, TestRedisProviderMigration) port with 05-WP6.
 import { readFileSync } from "node:fs";
 import { parseEnv } from "node:util";
+import { sha256 } from "@noble/hashes/sha256";
+import { bytesToHex } from "@noble/hashes/utils";
 import {
   ALLOW_INSECURE_ENV,
   InsecureConfigurationError,
   InvalidIdentifierError,
   SETTINGS_FIELDS,
-} from "@continuum/core";
-import { sha256 } from "@noble/hashes/sha256";
-import { bytesToHex } from "@noble/hashes/utils";
+} from "@shyftlabs/continuum-core";
 import fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";
 import {

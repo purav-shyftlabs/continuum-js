@@ -2,8 +2,8 @@
 // SESSION_REDIS_HOST / SESSION_REDIS_PORT / SESSION_REDIS_PASSWORD point them elsewhere; a test
 // skips when that Redis does not answer. Clients are disconnected when the test finishes, since
 // close() keeps a shared-service connection open (SHARED_SERVICES_ENABLED).
-import { ensureIoredisLoaded } from "@continuum/connectors/redis";
-import { SessionConfig, type SessionConfigInit } from "@continuum/session";
+import { ensureIoredisLoaded } from "@shyftlabs/continuum-connectors/redis";
+import { SessionConfig, type SessionConfigInit } from "@shyftlabs/continuum-session";
 import { onTestFinished } from "vitest";
 import { RedisSessionProvider } from "../../src/index.js";
 

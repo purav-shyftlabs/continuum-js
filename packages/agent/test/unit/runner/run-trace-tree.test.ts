@@ -3,7 +3,7 @@
 // a Python coroutine), so every span after prepare_messages (turn.N, llm_chat, report_metrics,
 // trace_run_end) was dropped. Metrics also reached the raw client positionally, which Langfuse
 // rejected (scores) or stored as an unnamed EVENT. Expected tree: Python 2.1.0's live trace.
-import { forkTraceContext, observe, TracingManager } from "@continuum/observability";
+import { forkTraceContext, observe, TracingManager } from "@shyftlabs/continuum-observability";
 import fc from "fast-check";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { agentName, llmResponse, makeAgent, makeRunner, runs, words } from "./runner-fakes.js";

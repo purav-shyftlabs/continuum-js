@@ -1,14 +1,14 @@
 // Port of continuum/llm/providers/__init__.py: the provider registry and router.
 //
 // Routing is an open registry: built-in providers register their model-name prefixes when their
-// package's `register` module is imported (`@continuum/llm-openai/register`,
-// `@continuum/llm-anthropic/register`), and third parties add their own backend the same way:
+// package's `register` module is imported (`@shyftlabs/continuum-llm-openai/register`,
+// `@shyftlabs/continuum-llm-anthropic/register`), and third parties add their own backend the same way:
 //
 //   registerProvider("myco/", (config, settings) => new MyProvider(...));
 //
 // Resolution order in getProvider():
 //   1. Smart Gateway short-circuit: if SMART_GATEWAY_URL is set, ALL models go through the gateway
-//      provider (registry bypassed by design). The gateway class lives in @continuum/llm-openai and
+//      provider (registry bypassed by design). The gateway class lives in @shyftlabs/continuum-llm-openai and
 //      is reached through the slot set by registerGatewayFactory().
 //   2. The longest registered prefix that matches the lowercased model name.
 //   3. The default factory (OpenAI): gpt-*, azure/, openai/, ...
@@ -19,7 +19,7 @@ import {
   pyRepr,
   type Settings,
   settings,
-} from "@continuum/core";
+} from "@shyftlabs/continuum-core";
 import type { LLMConfig } from "../config.js";
 import type { ProviderLike } from "./base.js";
 
@@ -36,7 +36,7 @@ export interface GatewayFactoryOptions {
   maxRetries: number | null;
 }
 
-/** Builds the Smart Gateway provider (set by `@continuum/llm-openai/register`). */
+/** Builds the Smart Gateway provider (set by `@shyftlabs/continuum-llm-openai/register`). */
 export type GatewayFactory = (options: GatewayFactoryOptions) => ProviderLike;
 
 /** Continuum mode to gateway tier (encoded in the model field, e.g. "auto/mid"). */
@@ -81,7 +81,7 @@ export function markBuiltinPrefix(prefix: string): void {
   builtinPrefixes.add(prefix.toLowerCase());
 }
 
-/** @internal Set the Smart Gateway provider factory (called by `@continuum/llm-openai/register`). */
+/** @internal Set the Smart Gateway provider factory (called by `@shyftlabs/continuum-llm-openai/register`). */
 export function registerGatewayFactory(factory: GatewayFactory | null): void {
   gatewayFactory = factory;
 }
@@ -105,7 +105,7 @@ function gatewayProvider(config: LLMConfig, gatewayUrl: string): ProviderLike {
   log.info("🔀 Smart Gateway routing: model=%s mode=%s url=%s", routedModel, mode, gatewayUrl);
   if (!gatewayFactory) {
     throw new ConfigurationError(
-      "SMART_GATEWAY_URL is set but no gateway provider is registered; import '@continuum/llm-openai/register'.",
+      "SMART_GATEWAY_URL is set but no gateway provider is registered; import '@shyftlabs/continuum-llm-openai/register'.",
       { configKey: "SMART_GATEWAY_URL" },
     );
   }
@@ -136,7 +136,7 @@ export function getProvider(config: LLMConfig): ProviderLike {
   }
   if (match !== null) return (providers.get(match) as ProviderFactory)(config, settings);
   if (defaultFactory) return defaultFactory(config, settings);
-  // Python registers the OpenAI default at import; here it comes from @continuum/llm-openai/register.
+  // Python registers the OpenAI default at import; here it comes from @shyftlabs/continuum-llm-openai/register.
   throw new Error(`No provider registered for model '${config.model}' and no default set.`);
 }
 

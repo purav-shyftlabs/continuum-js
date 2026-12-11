@@ -1,8 +1,8 @@
 // The dependency probes of continuum/core/health.py (spec 06 §3.9 messages, §4.11 clients). The
 // optional client packages load through `healthInternals.importModule`, which tests replace.
-import { pyStr, resolveMilvusUri, settings } from "@continuum/core";
-import { getContextWindowManager } from "@continuum/llm";
-import { langfuseAuthCheck } from "@continuum/observability";
+import { pyStr, resolveMilvusUri, settings } from "@shyftlabs/continuum-core";
+import { getContextWindowManager } from "@shyftlabs/continuum-llm";
+import { langfuseAuthCheck } from "@shyftlabs/continuum-observability";
 import * as containerModule from "./container.js";
 import { HealthCheckResult, HealthStatus } from "./health-types.js";
 

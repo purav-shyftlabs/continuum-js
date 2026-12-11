@@ -9,7 +9,7 @@ import {
   BaseAgent,
   EventType,
   RunnerConfig,
-} from "@continuum/agent";
+} from "@shyftlabs/continuum-agent";
 import {
   getLogger,
   InsecureConfigurationError,
@@ -18,15 +18,15 @@ import {
   pyJsonDumps,
   validateConversationId,
   validateUserId,
-} from "@continuum/core";
-import type { ToolDefinition } from "@continuum/llm";
-import { timingTurn } from "@continuum/llm-openai";
+} from "@shyftlabs/continuum-core";
+import type { ToolDefinition } from "@shyftlabs/continuum-llm";
+import { timingTurn } from "@shyftlabs/continuum-llm-openai";
 import {
   type Container,
   getContainer,
   getLifecycleManager,
   type OrchestratorLifecycle,
-} from "@continuum/runtime";
+} from "@shyftlabs/continuum-runtime";
 import {
   MCPServerStreamableHttp,
   type MCPToolArtifact,
@@ -34,8 +34,8 @@ import {
   ToolContextConfig,
   ToolContextVariable,
   ToolExecutor,
-} from "@continuum/tools";
-import { ToolAttentionConfig } from "@continuum/tools/attention";
+} from "@shyftlabs/continuum-tools";
+import { ToolAttentionConfig } from "@shyftlabs/continuum-tools/attention";
 import { defaultConfig, type ShopConfig } from "./config.ts";
 
 const logger = getLogger("agent");

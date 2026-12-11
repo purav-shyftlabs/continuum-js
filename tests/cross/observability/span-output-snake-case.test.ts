@@ -2,11 +2,11 @@
 // memory_search) reach the span with Python's snake_case keys: `_serializeOutput` prefers the
 // model's `toDict()` over its camelCase fields, and MemorySearchResult has a `toDict()` shaped like
 // Python's `model_dump()`.
-import { HandoffResult } from "@continuum/agent";
-import { PyDateTime } from "@continuum/core";
-import { MemoryEntry, MemorySearchResult } from "@continuum/memory";
-import { truncateData } from "@continuum/observability";
-import { SessionMetadata } from "@continuum/session";
+import { HandoffResult } from "@shyftlabs/continuum-agent";
+import { PyDateTime } from "@shyftlabs/continuum-core";
+import { MemoryEntry, MemorySearchResult } from "@shyftlabs/continuum-memory";
+import { truncateData } from "@shyftlabs/continuum-observability";
+import { SessionMetadata } from "@shyftlabs/continuum-session";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 // Not in the barrel; the same module the barrel's observe() uses.

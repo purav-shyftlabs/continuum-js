@@ -2,7 +2,7 @@
 // `X.parse(data)` is pydantic's `X.model_validate(data)`; the output always has every field (nulls
 // included), so payloads match pydantic_data_converter's `json/plain` output key for key.
 // Wire fields keep their snake_case names. Unknown keys are dropped (pydantic extra="ignore").
-import { pyIsoNow, pyStr } from "@continuum/core";
+import { pyIsoNow, pyStr } from "@shyftlabs/continuum-core";
 import { z } from "zod";
 import type { AgentResponseLike } from "./agent.js";
 

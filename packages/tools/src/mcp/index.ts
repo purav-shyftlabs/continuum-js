@@ -1,4 +1,4 @@
-// The MCP servers of @continuum/tools (continuum/tools/mcp.py).
+// The MCP servers of @shyftlabs/continuum-tools (continuum/tools/mcp.py).
 export * from "./base.js";
 export * from "./exact-schemas.js";
 export * from "./function.js";

@@ -1,11 +1,16 @@
 // Connection lifecycle of the Redis-backed session providers (continuum/session/providers/redis.py:
 // initialize, aping, _ensure_enabled, close).
-import { getLogger, InsecureConfigurationError, logOpts, settings } from "@continuum/core";
+import {
+  getLogger,
+  InsecureConfigurationError,
+  logOpts,
+  settings,
+} from "@shyftlabs/continuum-core";
 import {
   BaseSessionProvider,
   type SessionConfig,
   SessionNotEnabledError,
-} from "@continuum/session";
+} from "@shyftlabs/continuum-session";
 import { errorMessage } from "./parse.js";
 import type { RedisLike } from "./redis-like.js";
 

@@ -35,25 +35,25 @@ importers:
       '@changesets/cli':
         specifier: 3.0.3
         version: 3.0.3
-      '@continuum/agent':
+      '@shyftlabs/continuum-agent':
         specifier: workspace:*
         version: link:packages/agent
-      '@continuum/core':
+      '@shyftlabs/continuum-core':
         specifier: workspace:*
         version: link:packages/core
-      '@continuum/llm':
+      '@shyftlabs/continuum-llm':
         specifier: workspace:*
         version: link:packages/llm
-      '@continuum/llm-anthropic':
+      '@shyftlabs/continuum-llm-anthropic':
         specifier: workspace:*
         version: link:packages/llm-anthropic
-      '@continuum/llm-openai':
+      '@shyftlabs/continuum-llm-openai':
         specifier: workspace:*
         version: link:packages/llm-openai
-      '@continuum/runtime':
+      '@shyftlabs/continuum-runtime':
         specifier: workspace:*
         version: link:packages/runtime
-      '@continuum/session':
+      '@shyftlabs/continuum-session':
         specifier: workspace:*
         version: link:packages/session
       '@types/node':
@@ -95,34 +95,34 @@ importers:
 
   conformance:
     devDependencies:
-      '@continuum/core':
+      '@shyftlabs/continuum-core':
         specifier: workspace:*
         version: link:../packages/core
-      '@continuum/headroom':
+      '@shyftlabs/continuum-headroom':
         specifier: workspace:*
         version: link:../packages/headroom
-      '@continuum/llm':
+      '@shyftlabs/continuum-llm':
         specifier: workspace:*
         version: link:../packages/llm
-      '@continuum/llm-anthropic':
+      '@shyftlabs/continuum-llm-anthropic':
         specifier: workspace:*
         version: link:../packages/llm-anthropic
-      '@continuum/llm-openai':
+      '@shyftlabs/continuum-llm-openai':
         specifier: workspace:*
         version: link:../packages/llm-openai
-      '@continuum/observability':
+      '@shyftlabs/continuum-observability':
         specifier: workspace:*
         version: link:../packages/observability
-      '@continuum/session':
+      '@shyftlabs/continuum-session':
         specifier: workspace:*
         version: link:../packages/session
-      '@continuum/session-redis':
+      '@shyftlabs/continuum-session-redis':
         specifier: workspace:*
         version: link:../packages/session-redis
-      '@continuum/tools':
+      '@shyftlabs/continuum-tools':
         specifier: workspace:*
         version: link:../packages/tools
-      '@continuum/trace':
+      '@shyftlabs/continuum-trace':
         specifier: workspace:*
         version: link:../packages/trace
       '@types/node':
@@ -146,44 +146,44 @@ importers:
 
   packages/agent:
     dependencies:
-      '@continuum/core':
+      '@shyftlabs/continuum-core':
         specifier: workspace:*
         version: link:../core
-      '@continuum/headroom':
+      '@shyftlabs/continuum-headroom':
         specifier: workspace:*
         version: link:../headroom
-      '@continuum/llm':
+      '@shyftlabs/continuum-llm':
         specifier: workspace:*
         version: link:../llm
-      '@continuum/memory':
+      '@shyftlabs/continuum-memory':
         specifier: workspace:*
         version: link:../memory
-      '@continuum/observability':
+      '@shyftlabs/continuum-observability':
         specifier: workspace:*
         version: link:../observability
-      '@continuum/session':
+      '@shyftlabs/continuum-session':
         specifier: workspace:*
         version: link:../session
-      '@continuum/system-one':
+      '@shyftlabs/continuum-system-one':
         specifier: workspace:*
         version: link:../system-one
-      '@continuum/tools':
+      '@shyftlabs/continuum-tools':
         specifier: workspace:*
         version: link:../tools
-      '@continuum/trace':
+      '@shyftlabs/continuum-trace':
         specifier: workspace:*
         version: link:../trace
     devDependencies:
-      '@continuum/connectors':
+      '@shyftlabs/continuum-connectors':
         specifier: workspace:*
         version: link:../connectors
-      '@continuum/llm-anthropic':
+      '@shyftlabs/continuum-llm-anthropic':
         specifier: workspace:*
         version: link:../llm-anthropic
-      '@continuum/session-redis':
+      '@shyftlabs/continuum-session-redis':
         specifier: workspace:*
         version: link:../session-redis
-      '@continuum/test-utils':
+      '@shyftlabs/continuum-test-utils':
         specifier: workspace:*
         version: link:../test-utils
       '@types/ioredis-mock':
@@ -201,15 +201,15 @@ importers:
 
   packages/cli:
     dependencies:
-      '@continuum/core':
-        specifier: workspace:*
-        version: link:../core
-      '@continuum/tools':
-        specifier: workspace:*
-        version: link:../tools
       '@modelcontextprotocol/sdk':
         specifier: '>=1.20.0 <2'
         version: 1.32.2(zod@4.6.7)
+      '@shyftlabs/continuum-core':
+        specifier: workspace:*
+        version: link:../core
+      '@shyftlabs/continuum-tools':
+        specifier: workspace:*
+        version: link:../tools
       commander:
         specifier: 12.1.0
         version: 12.1.0
@@ -220,16 +220,16 @@ importers:
 
   packages/connectors:
     dependencies:
-      '@continuum/core':
+      '@shyftlabs/continuum-core':
         specifier: workspace:*
         version: link:../core
-      '@continuum/observability':
+      '@shyftlabs/continuum-observability':
         specifier: workspace:*
         version: link:../observability
-      '@continuum/session':
+      '@shyftlabs/continuum-session':
         specifier: workspace:*
         version: link:../session
-      '@continuum/temporal':
+      '@shyftlabs/continuum-temporal':
         specifier: workspace:*
         version: link:../temporal
     devDependencies:
@@ -251,34 +251,55 @@ importers:
 
   packages/continuum:
     dependencies:
-      '@continuum/agent':
+      '@anthropic-ai/sdk':
+        specifier: ^0.40.1
+        version: 0.40.1
+      '@modelcontextprotocol/sdk':
+        specifier: '>=1.32.2 <2'
+        version: 1.32.2(zod@4.6.7)
+      '@qdrant/js-client-rest':
+        specifier: '>=1.18.0 <2'
+        version: 1.20.0(typescript@6.0.3)
+      '@shyftlabs/continuum-agent':
         specifier: workspace:*
         version: link:../agent
-      '@continuum/core':
+      '@shyftlabs/continuum-core':
         specifier: workspace:*
         version: link:../core
-      '@continuum/evaluation':
+      '@shyftlabs/continuum-evaluation':
         specifier: workspace:*
         version: link:../evaluation
-      '@continuum/llm':
+      '@shyftlabs/continuum-llm':
         specifier: workspace:*
         version: link:../llm
-      '@continuum/memory':
+      '@shyftlabs/continuum-llm-anthropic':
+        specifier: workspace:*
+        version: link:../llm-anthropic
+      '@shyftlabs/continuum-llm-openai':
+        specifier: workspace:*
+        version: link:../llm-openai
+      '@shyftlabs/continuum-memory':
         specifier: workspace:*
         version: link:../memory
-      '@continuum/observability':
+      '@shyftlabs/continuum-memory-mem0':
+        specifier: workspace:*
+        version: link:../memory-mem0
+      '@shyftlabs/continuum-observability':
         specifier: workspace:*
         version: link:../observability
-      '@continuum/runtime':
+      '@shyftlabs/continuum-runtime':
         specifier: workspace:*
         version: link:../runtime
-      '@continuum/session':
+      '@shyftlabs/continuum-session':
         specifier: workspace:*
         version: link:../session
-      '@continuum/temporal':
+      '@shyftlabs/continuum-session-redis':
+        specifier: workspace:*
+        version: link:../session-redis
+      '@shyftlabs/continuum-temporal':
         specifier: workspace:*
         version: link:../temporal
-      '@continuum/tools':
+      '@shyftlabs/continuum-tools':
         specifier: workspace:*
         version: link:../tools
       '@temporalio/activity':
@@ -293,6 +314,22 @@ importers:
       '@temporalio/workflow':
         specifier: '>=1.27.0 <2'
         version: 1.27.0(long@5.3.2)(protobufjs@8.8.1)
+      ioredis:
+        specifier: '>=5.11.1 <6'
+        version: 5.11.1
+      langfuse:
+        specifier: '>=3.39.2 <4'
+        version: 3.39.2
+      mem0ai:
+        specifier: 3.3.1
+        version: 3.3.1(@anthropic-ai/sdk@0.40.1)(@cloudflare/workers-types@4.20260702.1)(@huggingface/transformers@4.3.2(@types/node@22.20.7))(@qdrant/js-client-rest@1.20.0(typescript@6.0.3))(better-sqlite3@12.11.1)(compromise@14.21.0)(ws@8.23.2)
+      openai:
+        specifier: '>=4.77.4 <5'
+        version: 4.77.4(zod@4.6.7)
+    devDependencies:
+      fast-check:
+        specifier: 4.11.0
+        version: 4.11.0
 
   packages/core:
     dependencies:
@@ -306,17 +343,17 @@ importers:
 
   packages/evaluation:
     dependencies:
-      '@continuum/agent':
+      '@shyftlabs/continuum-agent':
         specifier: workspace:*
         version: link:../agent
-      '@continuum/core':
+      '@shyftlabs/continuum-core':
         specifier: workspace:*
         version: link:../core
-      '@continuum/llm':
+      '@shyftlabs/continuum-llm':
         specifier: workspace:*
         version: link:../llm
     devDependencies:
-      '@continuum/test-utils':
+      '@shyftlabs/continuum-test-utils':
         specifier: workspace:*
         version: link:../test-utils
       deepeval:
@@ -331,14 +368,14 @@ importers:
 
   packages/headroom:
     dependencies:
-      '@continuum/core':
+      '@shyftlabs/continuum-core':
         specifier: workspace:*
         version: link:../core
       js-tiktoken:
         specifier: 1.0.21
         version: 1.0.21
     devDependencies:
-      '@continuum/test-utils':
+      '@shyftlabs/continuum-test-utils':
         specifier: workspace:*
         version: link:../test-utils
       fast-check:
@@ -347,15 +384,15 @@ importers:
 
   packages/llm:
     dependencies:
-      '@continuum/core':
-        specifier: workspace:*
-        version: link:../core
-      '@continuum/observability':
-        specifier: workspace:*
-        version: link:../observability
       '@noble/hashes':
         specifier: 1.4.0
         version: 1.4.0
+      '@shyftlabs/continuum-core':
+        specifier: workspace:*
+        version: link:../core
+      '@shyftlabs/continuum-observability':
+        specifier: workspace:*
+        version: link:../observability
       js-tiktoken:
         specifier: 1.0.21
         version: 1.0.21
@@ -363,10 +400,10 @@ importers:
         specifier: ~3.23.5
         version: 3.23.5(zod@3.23.8)
     devDependencies:
-      '@continuum/headroom':
+      '@shyftlabs/continuum-headroom':
         specifier: workspace:*
         version: link:../headroom
-      '@continuum/test-utils':
+      '@shyftlabs/continuum-test-utils':
         specifier: workspace:*
         version: link:../test-utils
       fast-check:
@@ -378,17 +415,17 @@ importers:
 
   packages/llm-anthropic:
     dependencies:
-      '@continuum/core':
+      '@shyftlabs/continuum-core':
         specifier: workspace:*
         version: link:../core
-      '@continuum/llm':
+      '@shyftlabs/continuum-llm':
         specifier: workspace:*
         version: link:../llm
     devDependencies:
       '@anthropic-ai/sdk':
         specifier: 0.36.3
         version: 0.36.3
-      '@continuum/test-utils':
+      '@shyftlabs/continuum-test-utils':
         specifier: workspace:*
         version: link:../test-utils
       fast-check:
@@ -400,14 +437,14 @@ importers:
 
   packages/llm-openai:
     dependencies:
-      '@continuum/core':
+      '@shyftlabs/continuum-core':
         specifier: workspace:*
         version: link:../core
-      '@continuum/llm':
+      '@shyftlabs/continuum-llm':
         specifier: workspace:*
         version: link:../llm
     devDependencies:
-      '@continuum/test-utils':
+      '@shyftlabs/continuum-test-utils':
         specifier: workspace:*
         version: link:../test-utils
       fast-check:
@@ -422,38 +459,38 @@ importers:
 
   packages/memory:
     dependencies:
-      '@continuum/connectors':
+      '@shyftlabs/continuum-connectors':
         specifier: workspace:*
         version: link:../connectors
-      '@continuum/core':
+      '@shyftlabs/continuum-core':
         specifier: workspace:*
         version: link:../core
-      '@continuum/llm':
+      '@shyftlabs/continuum-llm':
         specifier: workspace:*
         version: link:../llm
     devDependencies:
-      '@continuum/test-utils':
+      '@shyftlabs/continuum-test-utils':
         specifier: workspace:*
         version: link:../test-utils
 
   packages/memory-mem0:
     dependencies:
-      '@continuum/core':
+      '@shyftlabs/continuum-core':
         specifier: workspace:*
         version: link:../core
-      '@continuum/memory':
+      '@shyftlabs/continuum-memory':
         specifier: workspace:*
         version: link:../memory
-      '@continuum/observability':
+      '@shyftlabs/continuum-observability':
         specifier: workspace:*
         version: link:../observability
     devDependencies:
-      '@continuum/test-utils':
-        specifier: workspace:*
-        version: link:../test-utils
       '@qdrant/js-client-rest':
         specifier: 1.18.0
         version: 1.18.0(typescript@6.0.3)
+      '@shyftlabs/continuum-test-utils':
+        specifier: workspace:*
+        version: link:../test-utils
       better-sqlite3:
         specifier: 12.11.1
         version: 12.11.1
@@ -462,15 +499,15 @@ importers:
         version: 4.11.0
       mem0ai:
         specifier: 3.3.1
-        version: 3.3.1(@cloudflare/workers-types@4.20260702.1)(@huggingface/transformers@4.3.2(@types/node@22.20.7))(@qdrant/js-client-rest@1.18.0(typescript@6.0.3))(better-sqlite3@12.11.1)(compromise@14.21.0)(ws@8.23.2)
+        version: 3.3.1(@anthropic-ai/sdk@0.40.1)(@cloudflare/workers-types@4.20260702.1)(@huggingface/transformers@4.3.2(@types/node@22.20.7))(@qdrant/js-client-rest@1.18.0(typescript@6.0.3))(better-sqlite3@12.11.1)(compromise@14.21.0)(ws@8.23.2)
 
   packages/observability:
     dependencies:
-      '@continuum/core':
+      '@shyftlabs/continuum-core':
         specifier: workspace:*
         version: link:../core
     devDependencies:
-      '@continuum/test-utils':
+      '@shyftlabs/continuum-test-utils':
         specifier: workspace:*
         version: link:../test-utils
       fast-check:
@@ -485,33 +522,33 @@ importers:
 
   packages/runtime:
     dependencies:
-      '@continuum/connectors':
-        specifier: workspace:*
-        version: link:../connectors
-      '@continuum/core':
-        specifier: workspace:*
-        version: link:../core
-      '@continuum/llm':
-        specifier: workspace:*
-        version: link:../llm
-      '@continuum/memory':
-        specifier: workspace:*
-        version: link:../memory
-      '@continuum/observability':
-        specifier: workspace:*
-        version: link:../observability
-      '@continuum/session':
-        specifier: workspace:*
-        version: link:../session
-      '@continuum/system-one':
-        specifier: workspace:*
-        version: link:../system-one
-      '@continuum/tools':
-        specifier: workspace:*
-        version: link:../tools
       '@qdrant/js-client-rest':
         specifier: '>=1.9.0'
         version: 1.20.0(typescript@6.0.3)
+      '@shyftlabs/continuum-connectors':
+        specifier: workspace:*
+        version: link:../connectors
+      '@shyftlabs/continuum-core':
+        specifier: workspace:*
+        version: link:../core
+      '@shyftlabs/continuum-llm':
+        specifier: workspace:*
+        version: link:../llm
+      '@shyftlabs/continuum-memory':
+        specifier: workspace:*
+        version: link:../memory
+      '@shyftlabs/continuum-observability':
+        specifier: workspace:*
+        version: link:../observability
+      '@shyftlabs/continuum-session':
+        specifier: workspace:*
+        version: link:../session
+      '@shyftlabs/continuum-system-one':
+        specifier: workspace:*
+        version: link:../system-one
+      '@shyftlabs/continuum-tools':
+        specifier: workspace:*
+        version: link:../tools
       '@temporalio/client':
         specifier: '>=1.11.0'
         version: 1.27.0(long@5.3.2)(protobufjs@8.8.1)
@@ -519,10 +556,10 @@ importers:
         specifier: '>=5.0.0'
         version: 5.11.1
     devDependencies:
-      '@continuum/temporal':
+      '@shyftlabs/continuum-temporal':
         specifier: workspace:*
         version: link:../temporal
-      '@continuum/test-utils':
+      '@shyftlabs/continuum-test-utils':
         specifier: workspace:*
         version: link:../test-utils
       fast-check:
@@ -531,23 +568,23 @@ importers:
 
   packages/session:
     dependencies:
-      '@continuum/core':
-        specifier: workspace:*
-        version: link:../core
-      '@continuum/llm':
-        specifier: workspace:*
-        version: link:../llm
-      '@continuum/observability':
-        specifier: workspace:*
-        version: link:../observability
       '@noble/hashes':
         specifier: ~1.4.0
         version: 1.4.0
+      '@shyftlabs/continuum-core':
+        specifier: workspace:*
+        version: link:../core
+      '@shyftlabs/continuum-llm':
+        specifier: workspace:*
+        version: link:../llm
+      '@shyftlabs/continuum-observability':
+        specifier: workspace:*
+        version: link:../observability
       '@temporalio/activity':
         specifier: '>=1.27.0 <2'
         version: 1.27.0(long@5.3.2)(protobufjs@8.8.1)
     devDependencies:
-      '@continuum/memory':
+      '@shyftlabs/continuum-memory':
         specifier: workspace:*
         version: link:../memory
       zod:
@@ -556,23 +593,23 @@ importers:
 
   packages/session-redis:
     dependencies:
-      '@continuum/connectors':
+      '@shyftlabs/continuum-connectors':
         specifier: workspace:*
         version: link:../connectors
-      '@continuum/core':
+      '@shyftlabs/continuum-core':
         specifier: workspace:*
         version: link:../core
-      '@continuum/observability':
+      '@shyftlabs/continuum-observability':
         specifier: workspace:*
         version: link:../observability
-      '@continuum/session':
+      '@shyftlabs/continuum-session':
         specifier: workspace:*
         version: link:../session
     devDependencies:
-      '@continuum/llm':
+      '@shyftlabs/continuum-llm':
         specifier: workspace:*
         version: link:../llm
-      '@continuum/test-utils':
+      '@shyftlabs/continuum-test-utils':
         specifier: workspace:*
         version: link:../test-utils
       '@types/ioredis-mock':
@@ -593,26 +630,26 @@ importers:
 
   packages/system-one:
     dependencies:
-      '@continuum/core':
-        specifier: workspace:*
-        version: link:../core
       '@huggingface/transformers':
         specifier: 4.3.2
         version: 4.3.2(@types/node@22.20.7)
+      '@shyftlabs/continuum-core':
+        specifier: workspace:*
+        version: link:../core
       vitest:
         specifier: '>=5'
         version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@22.20.7)(@vitest/coverage-v8@5.1.2)(vite@8.4.2(@types/node@22.20.7)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))
     devDependencies:
-      '@continuum/test-utils':
+      '@shyftlabs/continuum-test-utils':
         specifier: workspace:*
         version: link:../test-utils
 
   packages/temporal:
     dependencies:
-      '@continuum/core':
+      '@shyftlabs/continuum-core':
         specifier: workspace:*
         version: link:../core
-      '@continuum/tools':
+      '@shyftlabs/continuum-tools':
         specifier: workspace:*
         version: link:../tools
     devDependencies:
@@ -640,15 +677,15 @@ importers:
 
   packages/test-utils:
     dependencies:
-      '@continuum/core':
-        specifier: workspace:*
-        version: link:../core
-      '@continuum/system-one':
-        specifier: workspace:*
-        version: link:../system-one
       '@qdrant/js-client-rest':
         specifier: 1.18.0
         version: 1.18.0(typescript@6.0.3)
+      '@shyftlabs/continuum-core':
+        specifier: workspace:*
+        version: link:../core
+      '@shyftlabs/continuum-system-one':
+        specifier: workspace:*
+        version: link:../system-one
       ioredis:
         specifier: 5.11.1
         version: 5.11.1
@@ -665,18 +702,18 @@ importers:
 
   packages/tools:
     dependencies:
-      '@continuum/core':
-        specifier: workspace:*
-        version: link:../core
-      '@continuum/llm':
-        specifier: workspace:*
-        version: link:../llm
-      '@continuum/observability':
-        specifier: workspace:*
-        version: link:../observability
       '@noble/hashes':
         specifier: ~1.4.0
         version: 1.4.0
+      '@shyftlabs/continuum-core':
+        specifier: workspace:*
+        version: link:../core
+      '@shyftlabs/continuum-llm':
+        specifier: workspace:*
+        version: link:../llm
+      '@shyftlabs/continuum-observability':
+        specifier: workspace:*
+        version: link:../observability
     devDependencies:
       '@modelcontextprotocol/sdk':
         specifier: 1.32.2
@@ -687,10 +724,10 @@ importers:
 
   packages/trace:
     dependencies:
-      '@continuum/core':
+      '@shyftlabs/continuum-core':
         specifier: workspace:*
         version: link:../core
-      '@continuum/observability':
+      '@shyftlabs/continuum-observability':
         specifier: workspace:*
         version: link:../observability
     devDependencies:
@@ -706,18 +743,6 @@ importers:
 
   playground/_shared:
     dependencies:
-      '@continuum/memory':
-        specifier: workspace:*
-        version: link:../../packages/memory
-      '@continuum/memory-mem0':
-        specifier: workspace:*
-        version: link:../../packages/memory-mem0
-      '@continuum/session':
-        specifier: workspace:*
-        version: link:../../packages/session
-      '@continuum/session-redis':
-        specifier: workspace:*
-        version: link:../../packages/session-redis
       '@hono/node-server':
         specifier: catalog:playground
         version: 2.1.11(hono@4.13.22)
@@ -727,6 +752,18 @@ importers:
       '@modelcontextprotocol/sdk':
         specifier: catalog:playground
         version: 1.32.2(zod@3.25.76)
+      '@shyftlabs/continuum-memory':
+        specifier: workspace:*
+        version: link:../../packages/memory
+      '@shyftlabs/continuum-memory-mem0':
+        specifier: workspace:*
+        version: link:../../packages/memory-mem0
+      '@shyftlabs/continuum-session':
+        specifier: workspace:*
+        version: link:../../packages/session
+      '@shyftlabs/continuum-session-redis':
+        specifier: workspace:*
+        version: link:../../packages/session-redis
       hono:
         specifier: catalog:playground
         version: 4.13.22
@@ -735,7 +772,7 @@ importers:
         version: 5.11.1
       mem0ai:
         specifier: 3.3.1
-        version: 3.3.1(@anthropic-ai/sdk@0.36.3)(@cloudflare/workers-types@4.20260702.1)(@huggingface/transformers@4.3.2(@types/node@22.20.7))(@qdrant/js-client-rest@1.20.0(typescript@6.0.3))(better-sqlite3@12.11.1)(compromise@14.21.0)(ws@8.23.2)
+        version: 3.3.1(@anthropic-ai/sdk@0.40.1)(@cloudflare/workers-types@4.20260702.1)(@huggingface/transformers@4.3.2(@types/node@22.20.7))(@qdrant/js-client-rest@1.20.0(typescript@6.0.3))(better-sqlite3@12.11.1)(compromise@14.21.0)(ws@8.23.2)
       zod:
         specifier: catalog:playground
         version: 3.25.76
@@ -752,39 +789,6 @@ importers:
 
   playground/data-label-clinic:
     dependencies:
-      '@continuum/agent':
-        specifier: workspace:*
-        version: link:../../packages/agent
-      '@continuum/core':
-        specifier: workspace:*
-        version: link:../../packages/core
-      '@continuum/llm':
-        specifier: workspace:*
-        version: link:../../packages/llm
-      '@continuum/llm-openai':
-        specifier: workspace:*
-        version: link:../../packages/llm-openai
-      '@continuum/memory':
-        specifier: workspace:*
-        version: link:../../packages/memory
-      '@continuum/observability':
-        specifier: workspace:*
-        version: link:../../packages/observability
-      '@continuum/runtime':
-        specifier: workspace:*
-        version: link:../../packages/runtime
-      '@continuum/session':
-        specifier: workspace:*
-        version: link:../../packages/session
-      '@continuum/system-one':
-        specifier: workspace:*
-        version: link:../../packages/system-one
-      '@continuum/temporal':
-        specifier: workspace:*
-        version: link:../../packages/temporal
-      '@continuum/tools':
-        specifier: workspace:*
-        version: link:../../packages/tools
       '@hono/node-server':
         specifier: catalog:playground
         version: 2.1.11(hono@4.13.22)
@@ -794,6 +798,39 @@ importers:
       '@modelcontextprotocol/sdk':
         specifier: catalog:playground
         version: 1.32.2(zod@3.25.76)
+      '@shyftlabs/continuum-agent':
+        specifier: workspace:*
+        version: link:../../packages/agent
+      '@shyftlabs/continuum-core':
+        specifier: workspace:*
+        version: link:../../packages/core
+      '@shyftlabs/continuum-llm':
+        specifier: workspace:*
+        version: link:../../packages/llm
+      '@shyftlabs/continuum-llm-openai':
+        specifier: workspace:*
+        version: link:../../packages/llm-openai
+      '@shyftlabs/continuum-memory':
+        specifier: workspace:*
+        version: link:../../packages/memory
+      '@shyftlabs/continuum-observability':
+        specifier: workspace:*
+        version: link:../../packages/observability
+      '@shyftlabs/continuum-runtime':
+        specifier: workspace:*
+        version: link:../../packages/runtime
+      '@shyftlabs/continuum-session':
+        specifier: workspace:*
+        version: link:../../packages/session
+      '@shyftlabs/continuum-system-one':
+        specifier: workspace:*
+        version: link:../../packages/system-one
+      '@shyftlabs/continuum-temporal':
+        specifier: workspace:*
+        version: link:../../packages/temporal
+      '@shyftlabs/continuum-tools':
+        specifier: workspace:*
+        version: link:../../packages/tools
       '@temporalio/activity':
         specifier: 1.27.0
         version: 1.27.0(long@5.3.2)(protobufjs@8.8.1)
@@ -813,10 +850,10 @@ importers:
         specifier: catalog:playground
         version: 3.25.76
     devDependencies:
-      '@continuum/cli':
+      '@shyftlabs/continuum-cli':
         specifier: workspace:*
         version: link:../../packages/cli
-      '@continuum/test-utils':
+      '@shyftlabs/continuum-test-utils':
         specifier: workspace:*
         version: link:../../packages/test-utils
       '@types/node':
@@ -828,27 +865,6 @@ importers:
 
   playground/decision-trace-timetravel:
     dependencies:
-      '@continuum/agent':
-        specifier: workspace:*
-        version: link:../../packages/agent
-      '@continuum/core':
-        specifier: workspace:*
-        version: link:../../packages/core
-      '@continuum/llm':
-        specifier: workspace:*
-        version: link:../../packages/llm
-      '@continuum/llm-openai':
-        specifier: workspace:*
-        version: link:../../packages/llm-openai
-      '@continuum/runtime':
-        specifier: workspace:*
-        version: link:../../packages/runtime
-      '@continuum/tools':
-        specifier: workspace:*
-        version: link:../../packages/tools
-      '@continuum/trace':
-        specifier: workspace:*
-        version: link:../../packages/trace
       '@hono/node-server':
         specifier: catalog:playground
         version: 2.1.11(hono@4.13.22)
@@ -858,6 +874,27 @@ importers:
       '@modelcontextprotocol/sdk':
         specifier: catalog:playground
         version: 1.32.2(zod@3.25.76)
+      '@shyftlabs/continuum-agent':
+        specifier: workspace:*
+        version: link:../../packages/agent
+      '@shyftlabs/continuum-core':
+        specifier: workspace:*
+        version: link:../../packages/core
+      '@shyftlabs/continuum-llm':
+        specifier: workspace:*
+        version: link:../../packages/llm
+      '@shyftlabs/continuum-llm-openai':
+        specifier: workspace:*
+        version: link:../../packages/llm-openai
+      '@shyftlabs/continuum-runtime':
+        specifier: workspace:*
+        version: link:../../packages/runtime
+      '@shyftlabs/continuum-tools':
+        specifier: workspace:*
+        version: link:../../packages/tools
+      '@shyftlabs/continuum-trace':
+        specifier: workspace:*
+        version: link:../../packages/trace
       hono:
         specifier: catalog:playground
         version: 4.13.22
@@ -871,7 +908,7 @@ importers:
         specifier: catalog:playground
         version: 3.25.76
     devDependencies:
-      '@continuum/test-utils':
+      '@shyftlabs/continuum-test-utils':
         specifier: workspace:*
         version: link:../../packages/test-utils
       '@types/node':
@@ -986,45 +1023,6 @@ importers:
       '@anthropic-ai/sdk':
         specifier: 0.36.3
         version: 0.36.3
-      '@continuum/agent':
-        specifier: workspace:*
-        version: link:../../packages/agent
-      '@continuum/connectors':
-        specifier: workspace:*
-        version: link:../../packages/connectors
-      '@continuum/core':
-        specifier: workspace:*
-        version: link:../../packages/core
-      '@continuum/llm':
-        specifier: workspace:*
-        version: link:../../packages/llm
-      '@continuum/llm-anthropic':
-        specifier: workspace:*
-        version: link:../../packages/llm-anthropic
-      '@continuum/llm-openai':
-        specifier: workspace:*
-        version: link:../../packages/llm-openai
-      '@continuum/memory':
-        specifier: workspace:*
-        version: link:../../packages/memory
-      '@continuum/memory-mem0':
-        specifier: workspace:*
-        version: link:../../packages/memory-mem0
-      '@continuum/observability':
-        specifier: workspace:*
-        version: link:../../packages/observability
-      '@continuum/runtime':
-        specifier: workspace:*
-        version: link:../../packages/runtime
-      '@continuum/session':
-        specifier: workspace:*
-        version: link:../../packages/session
-      '@continuum/session-redis':
-        specifier: workspace:*
-        version: link:../../packages/session-redis
-      '@continuum/tools':
-        specifier: workspace:*
-        version: link:../../packages/tools
       '@hono/node-server':
         specifier: catalog:playground
         version: 2.1.11(hono@4.13.22)
@@ -1034,6 +1032,45 @@ importers:
       '@modelcontextprotocol/sdk':
         specifier: catalog:playground
         version: 1.32.2(zod@3.25.76)
+      '@shyftlabs/continuum-agent':
+        specifier: workspace:*
+        version: link:../../packages/agent
+      '@shyftlabs/continuum-connectors':
+        specifier: workspace:*
+        version: link:../../packages/connectors
+      '@shyftlabs/continuum-core':
+        specifier: workspace:*
+        version: link:../../packages/core
+      '@shyftlabs/continuum-llm':
+        specifier: workspace:*
+        version: link:../../packages/llm
+      '@shyftlabs/continuum-llm-anthropic':
+        specifier: workspace:*
+        version: link:../../packages/llm-anthropic
+      '@shyftlabs/continuum-llm-openai':
+        specifier: workspace:*
+        version: link:../../packages/llm-openai
+      '@shyftlabs/continuum-memory':
+        specifier: workspace:*
+        version: link:../../packages/memory
+      '@shyftlabs/continuum-memory-mem0':
+        specifier: workspace:*
+        version: link:../../packages/memory-mem0
+      '@shyftlabs/continuum-observability':
+        specifier: workspace:*
+        version: link:../../packages/observability
+      '@shyftlabs/continuum-runtime':
+        specifier: workspace:*
+        version: link:../../packages/runtime
+      '@shyftlabs/continuum-session':
+        specifier: workspace:*
+        version: link:../../packages/session
+      '@shyftlabs/continuum-session-redis':
+        specifier: workspace:*
+        version: link:../../packages/session-redis
+      '@shyftlabs/continuum-tools':
+        specifier: workspace:*
+        version: link:../../packages/tools
       hono:
         specifier: catalog:playground
         version: 4.13.22
@@ -1050,7 +1087,7 @@ importers:
         specifier: catalog:playground
         version: 3.25.76
     devDependencies:
-      '@continuum/test-utils':
+      '@shyftlabs/continuum-test-utils':
         specifier: workspace:*
         version: link:../../packages/test-utils
       '@types/node':
@@ -1065,33 +1102,6 @@ importers:
 
   playground/gateway-multi-agent-shop:
     dependencies:
-      '@continuum/agent':
-        specifier: workspace:*
-        version: link:../../packages/agent
-      '@continuum/core':
-        specifier: workspace:*
-        version: link:../../packages/core
-      '@continuum/headroom':
-        specifier: workspace:*
-        version: link:../../packages/headroom
-      '@continuum/llm':
-        specifier: workspace:*
-        version: link:../../packages/llm
-      '@continuum/llm-openai':
-        specifier: workspace:*
-        version: link:../../packages/llm-openai
-      '@continuum/runtime':
-        specifier: workspace:*
-        version: link:../../packages/runtime
-      '@continuum/session':
-        specifier: workspace:*
-        version: link:../../packages/session
-      '@continuum/system-one':
-        specifier: workspace:*
-        version: link:../../packages/system-one
-      '@continuum/tools':
-        specifier: workspace:*
-        version: link:../../packages/tools
       '@hono/node-server':
         specifier: catalog:playground
         version: 2.1.11(hono@4.13.22)
@@ -1101,6 +1111,33 @@ importers:
       '@modelcontextprotocol/sdk':
         specifier: catalog:playground
         version: 1.32.2(zod@3.25.76)
+      '@shyftlabs/continuum-agent':
+        specifier: workspace:*
+        version: link:../../packages/agent
+      '@shyftlabs/continuum-core':
+        specifier: workspace:*
+        version: link:../../packages/core
+      '@shyftlabs/continuum-headroom':
+        specifier: workspace:*
+        version: link:../../packages/headroom
+      '@shyftlabs/continuum-llm':
+        specifier: workspace:*
+        version: link:../../packages/llm
+      '@shyftlabs/continuum-llm-openai':
+        specifier: workspace:*
+        version: link:../../packages/llm-openai
+      '@shyftlabs/continuum-runtime':
+        specifier: workspace:*
+        version: link:../../packages/runtime
+      '@shyftlabs/continuum-session':
+        specifier: workspace:*
+        version: link:../../packages/session
+      '@shyftlabs/continuum-system-one':
+        specifier: workspace:*
+        version: link:../../packages/system-one
+      '@shyftlabs/continuum-tools':
+        specifier: workspace:*
+        version: link:../../packages/tools
       hono:
         specifier: catalog:playground
         version: 4.13.22
@@ -1108,7 +1145,7 @@ importers:
         specifier: catalog:playground
         version: 3.25.76
     devDependencies:
-      '@continuum/test-utils':
+      '@shyftlabs/continuum-test-utils':
         specifier: workspace:*
         version: link:../../packages/test-utils
       '@types/node':
@@ -1123,27 +1160,6 @@ importers:
 
   playground/headroom-compression-incident-desk:
     dependencies:
-      '@continuum/agent':
-        specifier: workspace:*
-        version: link:../../packages/agent
-      '@continuum/core':
-        specifier: workspace:*
-        version: link:../../packages/core
-      '@continuum/headroom':
-        specifier: workspace:*
-        version: link:../../packages/headroom
-      '@continuum/llm':
-        specifier: workspace:*
-        version: link:../../packages/llm
-      '@continuum/llm-openai':
-        specifier: workspace:*
-        version: link:../../packages/llm-openai
-      '@continuum/runtime':
-        specifier: workspace:*
-        version: link:../../packages/runtime
-      '@continuum/tools':
-        specifier: workspace:*
-        version: link:../../packages/tools
       '@hono/node-server':
         specifier: catalog:playground
         version: 2.1.11(hono@4.13.22)
@@ -1153,6 +1169,27 @@ importers:
       '@modelcontextprotocol/sdk':
         specifier: catalog:playground
         version: 1.32.2(zod@3.25.76)
+      '@shyftlabs/continuum-agent':
+        specifier: workspace:*
+        version: link:../../packages/agent
+      '@shyftlabs/continuum-core':
+        specifier: workspace:*
+        version: link:../../packages/core
+      '@shyftlabs/continuum-headroom':
+        specifier: workspace:*
+        version: link:../../packages/headroom
+      '@shyftlabs/continuum-llm':
+        specifier: workspace:*
+        version: link:../../packages/llm
+      '@shyftlabs/continuum-llm-openai':
+        specifier: workspace:*
+        version: link:../../packages/llm-openai
+      '@shyftlabs/continuum-runtime':
+        specifier: workspace:*
+        version: link:../../packages/runtime
+      '@shyftlabs/continuum-tools':
+        specifier: workspace:*
+        version: link:../../packages/tools
       hono:
         specifier: catalog:playground
         version: 4.13.22
@@ -1163,7 +1200,7 @@ importers:
         specifier: catalog:playground
         version: 3.25.76
     devDependencies:
-      '@continuum/test-utils':
+      '@shyftlabs/continuum-test-utils':
         specifier: workspace:*
         version: link:../../packages/test-utils
       '@types/node':
@@ -1178,36 +1215,36 @@ importers:
 
   playground/temporal-leadflow:
     dependencies:
-      '@continuum/agent':
-        specifier: workspace:*
-        version: link:../../packages/agent
-      '@continuum/connectors':
-        specifier: workspace:*
-        version: link:../../packages/connectors
-      '@continuum/core':
-        specifier: workspace:*
-        version: link:../../packages/core
-      '@continuum/llm':
-        specifier: workspace:*
-        version: link:../../packages/llm
-      '@continuum/llm-openai':
-        specifier: workspace:*
-        version: link:../../packages/llm-openai
-      '@continuum/runtime':
-        specifier: workspace:*
-        version: link:../../packages/runtime
-      '@continuum/temporal':
-        specifier: workspace:*
-        version: link:../../packages/temporal
-      '@continuum/tools':
-        specifier: workspace:*
-        version: link:../../packages/tools
       '@hono/node-server':
         specifier: catalog:playground
         version: 2.1.11(hono@4.13.22)
       '@hono/zod-validator':
         specifier: catalog:playground
         version: 0.9.1(hono@4.13.22)(zod@3.25.76)
+      '@shyftlabs/continuum-agent':
+        specifier: workspace:*
+        version: link:../../packages/agent
+      '@shyftlabs/continuum-connectors':
+        specifier: workspace:*
+        version: link:../../packages/connectors
+      '@shyftlabs/continuum-core':
+        specifier: workspace:*
+        version: link:../../packages/core
+      '@shyftlabs/continuum-llm':
+        specifier: workspace:*
+        version: link:../../packages/llm
+      '@shyftlabs/continuum-llm-openai':
+        specifier: workspace:*
+        version: link:../../packages/llm-openai
+      '@shyftlabs/continuum-runtime':
+        specifier: workspace:*
+        version: link:../../packages/runtime
+      '@shyftlabs/continuum-temporal':
+        specifier: workspace:*
+        version: link:../../packages/temporal
+      '@shyftlabs/continuum-tools':
+        specifier: workspace:*
+        version: link:../../packages/tools
       '@temporalio/activity':
         specifier: 1.27.0
         version: 1.27.0(long@5.3.2)(protobufjs@8.8.1)
@@ -1271,6 +1308,9 @@ packages:
 
   '@anthropic-ai/sdk@0.36.3':
     resolution: {integrity: sha512-+c0mMLxL/17yFZ4P5+U6bTWiCSFZUKJddrv01ud2aFBWnTPLdRncYV76D3q1tqfnL7aCnhRtykFnoCFzvr4U3Q==}
+
+  '@anthropic-ai/sdk@0.40.1':
+    resolution: {integrity: sha512-DJMWm8lTEM9Lk/MSFL+V+ugF7jKOn0M2Ujvb5fN8r2nY14aHbGPZ1k6sgjL+tpJ3VuOGJNG+4R83jEpOuYPv8w==}
 
   '@arethetypeswrong/cli@0.18.5':
     resolution: {integrity: sha512-gM+8vRsQOD/Uc7EnBedUhkG5OCsDWE4uoak5QvomGpMpaky0Eh41p04nIMgrWb8EOmqZUJGc6zz9hsP6E56R7g==}
@@ -7460,6 +7500,18 @@ snapshots:
     transitivePeerDependencies:
       - encoding
 
+  '@anthropic-ai/sdk@0.40.1':
+    dependencies:
+      '@types/node': 18.19.130
+      '@types/node-fetch': 2.6.13
+      abort-controller: 3.0.0
+      agentkeepalive: 4.6.0
+      form-data-encoder: 1.7.2
+      formdata-node: 4.4.1
+      node-fetch: 2.7.0
+    transitivePeerDependencies:
+      - encoding
+
   '@arethetypeswrong/cli@0.18.5':
     dependencies:
       '@arethetypeswrong/core': 0.18.5
@@ -11957,7 +12009,7 @@ snapshots:
       - supports-color
       - ws
 
-  mem0ai@3.3.1(@cloudflare/workers-types@4.20260702.1)(@huggingface/transformers@4.3.2(@types/node@22.20.7))(@qdrant/js-client-rest@1.18.0(typescript@6.0.3))(better-sqlite3@12.11.1)(compromise@14.21.0)(ws@8.23.2):
+  mem0ai@3.3.1(@anthropic-ai/sdk@0.40.1)(@cloudflare/workers-types@4.20260702.1)(@huggingface/transformers@4.3.2(@types/node@22.20.7))(@qdrant/js-client-rest@1.18.0(typescript@6.0.3))(better-sqlite3@12.11.1)(compromise@14.21.0)(ws@8.23.2):
     dependencies:
       '@cloudflare/workers-types': 4.20260702.1
       axios: 1.22.0
@@ -11967,8 +12019,28 @@ snapshots:
       uuid: 11.1.1
       zod: 3.25.76
     optionalDependencies:
+      '@anthropic-ai/sdk': 0.40.1
       '@huggingface/transformers': 4.3.2(@types/node@22.20.7)
       '@qdrant/js-client-rest': 1.18.0(typescript@6.0.3)
+    transitivePeerDependencies:
+      - debug
+      - encoding
+      - supports-color
+      - ws
+
+  mem0ai@3.3.1(@anthropic-ai/sdk@0.40.1)(@cloudflare/workers-types@4.20260702.1)(@huggingface/transformers@4.3.2(@types/node@22.20.7))(@qdrant/js-client-rest@1.20.0(typescript@6.0.3))(better-sqlite3@12.11.1)(compromise@14.21.0)(ws@8.23.2):
+    dependencies:
+      '@cloudflare/workers-types': 4.20260702.1
+      axios: 1.22.0
+      better-sqlite3: 12.11.1
+      compromise: 14.21.0
+      openai: 4.104.0(ws@8.23.2)(zod@3.25.76)
+      uuid: 11.1.1
+      zod: 3.25.76
+    optionalDependencies:
+      '@anthropic-ai/sdk': 0.40.1
+      '@huggingface/transformers': 4.3.2(@types/node@22.20.7)
+      '@qdrant/js-client-rest': 1.20.0(typescript@6.0.3)
     transitivePeerDependencies:
       - debug
       - encoding

@@ -1,7 +1,7 @@
 // Constructor and hook types of BaseAgent (continuum/agent/base.py dataclass fields).
-import type { PolicyStore } from "@continuum/core";
-import type { OutputSchema, ToolDefinition } from "@continuum/llm";
-import type { MCPServer, ToolExecutor } from "@continuum/tools";
+import type { PolicyStore } from "@shyftlabs/continuum-core";
+import type { OutputSchema, ToolDefinition } from "@shyftlabs/continuum-llm";
+import type { MCPServer, ToolExecutor } from "@shyftlabs/continuum-tools";
 import type { BaseAgent } from "./base.js";
 import type { AgentConfig, AgentMemoryConfig } from "./config.js";
 import type { MemoryScope } from "./types/enums.js";

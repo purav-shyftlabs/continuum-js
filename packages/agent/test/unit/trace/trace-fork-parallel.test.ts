@@ -2,7 +2,7 @@
 // ParallelAgent ordered capture + Forkable: concurrent branches land as deterministic, contiguous,
 // stage-indexed segments; a fork re-runs ONLY the forked branch, recovers the siblings' cached
 // outputs, applies the override and stamps lineage. Branch names and outputs are generated.
-import { type DecisionTrace, StepKind, TraceRecorder } from "@continuum/trace";
+import { type DecisionTrace, StepKind, TraceRecorder } from "@shyftlabs/continuum-trace";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import {

@@ -11,12 +11,12 @@ import {
   pyFixed,
   pyStr,
   sanitizeUserInput,
-} from "@continuum/core";
-import { ContextManagementConfig, getProgressiveContextManager } from "@continuum/llm";
-import { observe } from "@continuum/observability";
-import { SessionNotFoundError } from "@continuum/session";
-import type { ToolContextState, ToolExecutor } from "@continuum/tools";
-import { applyToolAttention, type ToolAttentionAgent } from "@continuum/tools/attention";
+} from "@shyftlabs/continuum-core";
+import { ContextManagementConfig, getProgressiveContextManager } from "@shyftlabs/continuum-llm";
+import { observe } from "@shyftlabs/continuum-observability";
+import { SessionNotFoundError } from "@shyftlabs/continuum-session";
+import type { ToolContextState, ToolExecutor } from "@shyftlabs/continuum-tools";
+import { applyToolAttention, type ToolAttentionAgent } from "@shyftlabs/continuum-tools/attention";
 import type { BaseAgent } from "../base.js";
 import { MemoryReviewRequiredError } from "../exceptions.js";
 import type { IMessageBuilder } from "../interfaces/handler-interface.js";

@@ -1,4 +1,4 @@
-# @continuum/llm-openai
+# @shyftlabs/continuum-llm-openai
 
 The OpenAI-family LLM providers of Continuum (port of `continuum.llm.providers.openai_provider`,
 `gateway_provider`, `gemini_provider` and `continuum.llm.timing_probe`):
@@ -11,15 +11,15 @@ The OpenAI-family LLM providers of Continuum (port of `continuum.llm.providers.o
 - `timingProbe`: the `CONTINUUM_TIMING_LOG` latency probe, as a wrapping `fetch`.
 
 `openai` (4.x) is a peer dependency. Import the side-effect module to route models through
-`getProvider` from `@continuum/llm`:
+`getProvider` from `@shyftlabs/continuum-llm`:
 
 ```bash
-npm install @continuum/llm @continuum/llm-openai openai
+npm install @shyftlabs/continuum-llm @shyftlabs/continuum-llm-openai openai
 ```
 
 ```ts
-import "@continuum/llm-openai/register"; // gemini/, google/, the OpenAI default, the gateway
-import { LLMClient, LLMConfig } from "@continuum/llm";
+import "@shyftlabs/continuum-llm-openai/register"; // gemini/, google/, the OpenAI default, the gateway
+import { LLMClient, LLMConfig } from "@shyftlabs/continuum-llm";
 
 const llm = new LLMClient({ config: new LLMConfig({ model: "gemini/gemini-2.5-flash" }) });
 const res = await llm.chat([{ role: "user", content: "Say hi" }]);

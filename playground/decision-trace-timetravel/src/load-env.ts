@@ -1,7 +1,7 @@
 // Ported from playground/decision-trace-timetravel/config.py (the module-level env block): load the
 // repo-root .env with override, clear stale gateway exports the file does not set (this app's list
 // has no SMART_GATEWAY_DEFAULT_MODE, as in Python) and turn the Decision Trace feature ON.
-// Used as `node --import ./src/load-env.ts`, before any @continuum/* import.
+// Used as `node --import ./src/load-env.ts`, before any @shyftlabs/continuum-* import.
 import { loadEnv } from "../../_shared/env.ts";
 
 loadEnv(undefined, [

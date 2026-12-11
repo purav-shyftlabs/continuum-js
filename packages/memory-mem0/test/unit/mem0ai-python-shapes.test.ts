@@ -2,7 +2,7 @@
 // callers can see it: update(metadata) replaces the payload (so markReviewed clears the taint),
 // history rows and add results carry Python's keys, the pre_store_filter sees only facts (never
 // mem0ai's entity names), and role/actor_id are not user metadata.
-import { MemoryClient } from "@continuum/memory";
+import { MemoryClient } from "@shyftlabs/continuum-memory";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { type Mem0Provider, Memory } from "../../src/index.js";

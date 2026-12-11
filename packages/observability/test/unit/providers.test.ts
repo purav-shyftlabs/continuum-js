@@ -1,6 +1,6 @@
 // TS-only: provider base, registry and LangfuseProvider (spec 06 §2; the Python suite has no direct tests).
-import { settings } from "@continuum/core";
-import { captureLogs, overrideSettings } from "@continuum/test-utils";
+import { settings } from "@shyftlabs/continuum-core";
+import { captureLogs, overrideSettings } from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { ObservabilityConfig } from "../../src/config.js";

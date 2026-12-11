@@ -2,7 +2,7 @@
 // Verdict parsing tolerates how models format answers: any case, markdown emphasis, a leading bullet
 // or quote, "=" for ":" and words after the value. The score is still read as 0.0-1.0 and clamped,
 // and only a score field with a number counts. Noise prefixes and scores are also generated.
-import { pyFloatRepr } from "@continuum/core";
+import { pyFloatRepr } from "@shyftlabs/continuum-core";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { AgentResponse, BaseAgent } from "../../../src/index.js";

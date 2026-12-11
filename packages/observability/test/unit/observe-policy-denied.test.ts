@@ -4,7 +4,7 @@
 // MemoryAccessDeniedError and ToolAccessDeniedError come with the agent group: until then the
 // denials are local stubs that carry the PolicyDenied brand, exactly as the core
 // ModelAccessDeniedError does.
-import { AgentError, ModelAccessDeniedError, POLICY_DENIED } from "@continuum/core";
+import { AgentError, ModelAccessDeniedError, POLICY_DENIED } from "@shyftlabs/continuum-core";
 import fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";
 import { observe } from "../../src/decorators.js";

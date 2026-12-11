@@ -1,6 +1,6 @@
 // Trace persistence (continuum.agent.trace.store). The runner depends only on the TraceStore
 // interface; RedisTraceStore keeps one JSON key per run with a TTL on the session Redis.
-import { getLogger, pyJsonDumps, pyJsonLoads, settings } from "@continuum/core";
+import { getLogger, pyJsonDumps, pyJsonLoads, settings } from "@shyftlabs/continuum-core";
 import { DecisionTrace } from "./types.js";
 
 const logger = getLogger("continuum.agent.trace.store");

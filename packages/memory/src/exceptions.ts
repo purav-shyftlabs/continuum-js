@@ -6,7 +6,7 @@ import {
   ErrorSeverity,
   OrchestratorError,
   type OrchestratorErrorOptions,
-} from "@continuum/core";
+} from "@shyftlabs/continuum-core";
 
 type Opts<K extends string> = OrchestratorErrorOptions & { [P in K]?: string | null };
 

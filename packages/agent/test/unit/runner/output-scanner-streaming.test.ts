@@ -3,7 +3,7 @@
 // CONTENT_DELTA events are suppressed and one redacted CONTENT_COMPLETE is emitted; without them
 // tokens stream as before. Also the shared applyOutputScanners (chaining, fail-open) and
 // lastUserPrompt (dict and ChatMessage shapes). Emails, prompts and texts are generated.
-import { ChatMessage } from "@continuum/llm";
+import { ChatMessage } from "@shyftlabs/continuum-llm";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import {

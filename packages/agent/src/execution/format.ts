@@ -1,6 +1,6 @@
 // Python formatting shared by the message builder and the handoff executor: truthiness, type
 // names, and the FINAL PROMPT / TOOLS log blocks.
-import { isPlainObject, pyStr } from "@continuum/core";
+import { isPlainObject, pyStr } from "@shyftlabs/continuum-core";
 
 type Dict = Record<string, unknown>;
 

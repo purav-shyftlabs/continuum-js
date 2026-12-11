@@ -7,7 +7,7 @@
 //
 // Real Twilio: replace this server with a real MCP server URL in temporal/worker.ts.
 import { createHash } from "node:crypto";
-import { pyJsonDumps, pyStr } from "@continuum/core";
+import { pyJsonDumps, pyStr } from "@shyftlabs/continuum-core";
 import {
   type CallToolResult,
   type GetPromptResult,
@@ -15,7 +15,7 @@ import {
   MCPServer,
   type MCPTool,
   type Resource,
-} from "@continuum/tools";
+} from "@shyftlabs/continuum-tools";
 
 const TOOLS: MCPTool[] = [
   {

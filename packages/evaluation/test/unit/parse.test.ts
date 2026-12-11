@@ -1,6 +1,6 @@
 // Ported from tests/unit/test_issue04_temporal_eval.py @ continuum 2.1.0 (fa2f7de)
 // The evaluation classes only (07-WP7): TestEvaluatorJsonParsing and TestEvalCaseContextValidation.
-// TestRagasThresholdConfigurable is 07-WP8; the other classes live in @continuum/temporal and core.
+// TestRagasThresholdConfigurable is 07-WP8; the other classes live in @shyftlabs/continuum-temporal and core.
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { _ParseError, _parseJsonResponse, EvalCase } from "../../src/index.js";

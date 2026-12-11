@@ -2,7 +2,7 @@
 //
 // Python's sync chat_sync is dropped (spec 03 §4.2); its tests drive the deprecated complete()
 // alias, which runs chat().
-import { captureLogs, LEVELS, overrideSettings } from "@continuum/test-utils";
+import { captureLogs, LEVELS, overrideSettings } from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";
 import { internals, LLMClient } from "../../src/client.js";

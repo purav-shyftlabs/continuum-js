@@ -1,15 +1,15 @@
-// workflow conformance (02-WP4): fixtures/workflow against @continuum/agent's workflow foundation
+// workflow conformance (02-WP4): fixtures/workflow against @shyftlabs/continuum-agent's workflow foundation
 // (forkable helpers, quality gate), SequentialAgent, RouterAgent and the smart-layer facade. The
 // scripted runner and LLM mirror generate_workflow.py's Runner and Llm exactly.
-import { type IContainer, pyStr, setContainerLocator, settings } from "@continuum/core";
+import { type IContainer, pyStr, setContainerLocator, settings } from "@shyftlabs/continuum-core";
 import {
   clearClassifierCache,
   SystemOneBackendError,
   SystemOneCapabilities,
   type SystemOneClassifier,
   SystemOneRawResult,
-} from "@continuum/system-one";
-import { DecisionTrace, TraceRecorder } from "@continuum/trace";
+} from "@shyftlabs/continuum-system-one";
+import { DecisionTrace, TraceRecorder } from "@shyftlabs/continuum-trace";
 import {
   AgentResponse,
   BaseAgent,

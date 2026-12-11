@@ -5,11 +5,11 @@ import "./register.ts";
 import { randomUUID } from "node:crypto";
 import { stdin, stdout } from "node:process";
 import { createInterface } from "node:readline/promises";
-import { healthCheckAll } from "@continuum/connectors";
-import { LogLevel, setupLogging } from "@continuum/core";
-import { getMetricsCollector } from "@continuum/observability";
-import { getContainer, HealthCheck } from "@continuum/runtime";
-import { bindPrincipal } from "@continuum/session";
+import { healthCheckAll } from "@shyftlabs/continuum-connectors";
+import { LogLevel, setupLogging } from "@shyftlabs/continuum-core";
+import { getMetricsCollector } from "@shyftlabs/continuum-observability";
+import { getContainer, HealthCheck } from "@shyftlabs/continuum-runtime";
+import { bindPrincipal } from "@shyftlabs/continuum-session";
 import { createShopAgent, type LocalShopAgent } from "./agent.ts";
 
 const hex8 = (): string => randomUUID().replaceAll("-", "").slice(0, 8);

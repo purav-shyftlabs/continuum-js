@@ -3,7 +3,7 @@
 // the input is untouched, and a provider mem0ai/oss lacks fails with MemoryConfigurationError.
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { MemoryConfig, MemoryConfigurationError } from "@continuum/memory";
+import { MemoryConfig, MemoryConfigurationError } from "@shyftlabs/continuum-memory";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { toMem0TsConfig } from "../../src/index.js";

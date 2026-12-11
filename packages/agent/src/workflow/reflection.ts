@@ -1,10 +1,17 @@
 // Port of continuum/agent/workflow/reflection.py: ReflectionAgent runs the inner agent, critiques
 // its output with an LLM call (optionally a System One classifier first), and retries with the
 // critique as feedback up to `maxReflections` times.
-import { getLogger, locateContainer, logContent, pyStr, pyStrip, settings } from "@continuum/core";
-import { LLMConfig } from "@continuum/llm";
-import { requireBackend } from "@continuum/system-one";
-import type { TraceRecorder } from "@continuum/trace";
+import {
+  getLogger,
+  locateContainer,
+  logContent,
+  pyStr,
+  pyStrip,
+  settings,
+} from "@shyftlabs/continuum-core";
+import { LLMConfig } from "@shyftlabs/continuum-llm";
+import { requireBackend } from "@shyftlabs/continuum-system-one";
+import type { TraceRecorder } from "@shyftlabs/continuum-trace";
 import { BaseAgent } from "../base.js";
 import type { BaseAgentInit } from "../base-types.js";
 import { DEFAULT_CRITIQUE_PROMPT, ReflectionConfig } from "../config.js";

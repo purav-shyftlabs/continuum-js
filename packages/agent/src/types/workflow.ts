@@ -1,5 +1,5 @@
 // TerminationConfig (loops) and Route (RouterAgent) of continuum/agent/types.py.
-import { pyFloatRepr } from "@continuum/core";
+import { pyFloatRepr } from "@shyftlabs/continuum-core";
 import { orDefault, pyError } from "../utils/py-compat.js";
 import { TerminationType } from "./enums.js";
 import type { Condition } from "./handoff.js";

@@ -1,6 +1,6 @@
 // AgentResponse, AgentEvent and StepResult of continuum/agent/types.py.
-import { PyDateTime, pyStr } from "@continuum/core";
-import type { ToolCallInput } from "@continuum/llm";
+import { PyDateTime, pyStr } from "@shyftlabs/continuum-core";
+import type { ToolCallInput } from "@shyftlabs/continuum-llm";
 import { orDefault } from "../utils/py-compat.js";
 import { tcToDict } from "../utils/tool-call.js";
 import { type EventType, ResponseStatus } from "./enums.js";

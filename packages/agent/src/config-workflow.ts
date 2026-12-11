@@ -1,6 +1,6 @@
 // Port of continuum/agent/config.py (part 2): workflow configs, RouterConfig and the LLM_ROUTE_*
 // env overrides. Wire keys stay snake_case (toDict).
-import { pyFloatRepr, pyStr, pyStrip, settings } from "@continuum/core";
+import { pyFloatRepr, pyStr, pyStrip, settings } from "@shyftlabs/continuum-core";
 import { FailStrategy, MergeStrategy } from "./types/enums.js";
 import { orDefault, pyError } from "./utils/py-compat.js";
 

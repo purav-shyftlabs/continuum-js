@@ -1,5 +1,5 @@
 // The built-in Anthropic factory of continuum/llm/providers/__init__.py (`_make_anthropic`).
-import type { ProviderFactory } from "@continuum/llm";
+import type { ProviderFactory } from "@shyftlabs/continuum-llm";
 import { AnthropicProvider } from "./anthropic-provider.js";
 
 /** `claude/`, `anthropic/` and `claude-` models. */

@@ -7,8 +7,8 @@ import {
   pySlice,
   pyStr,
   PY_WHITESPACE_CLASS as WS,
-} from "@continuum/core";
-import { LLMConfig } from "@continuum/llm";
+} from "@shyftlabs/continuum-core";
+import { LLMConfig } from "@shyftlabs/continuum-llm";
 import type { BaseAgent } from "../base.js";
 import type { PlanningConfig } from "../config-workflow.js";
 import { pyError, pyGet, pyItem } from "../utils/py-compat.js";

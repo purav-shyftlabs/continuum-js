@@ -20,13 +20,13 @@ The per-package matrix, optional peers and known gaps are in [`runtime-support.m
 
 | Feature | Description | Runtime |
 | --- | --- | --- |
-| Multi-provider support | Provider-agnostic by design. Ships three native-SDK providers (OpenAI, Anthropic, Google Gemini, not proxied) plus an optional Smart Gateway that routes many more models through one endpoint. Every backend implements one small interface (`BaseProvider`) and returns a normalized response, so adding another is a self-contained adapter registered with `registerProvider()`, not a framework change. Providers live in `@continuum/llm-openai` and `@continuum/llm-anthropic` and register on import. | All |
+| Multi-provider support | Provider-agnostic by design. Ships three native-SDK providers (OpenAI, Anthropic, Google Gemini, not proxied) plus an optional Smart Gateway that routes many more models through one endpoint. Every backend implements one small interface (`BaseProvider`) and returns a normalized response, so adding another is a self-contained adapter registered with `registerProvider()`, not a framework change. Providers live in `@shyftlabs/continuum-llm-openai` and `@shyftlabs/continuum-llm-anthropic` and register on import. | All |
 | Priority dispatcher | Queues external API calls by request priority (1–10) under load | All |
 | Two-level dispatcher | For self-hosted models (vLLM, SGLang): stage priority × request priority | All |
-| Smart layer / tier classifier | Routes to cheap vs. expensive models by query complexity; supports fixed rules, JSON classifier, remote Qwen, or local Qwen (`@continuum/agent/smart-layer`) | All |
+| Smart layer / tier classifier | Routes to cheap vs. expensive models by query complexity; supports fixed rules, JSON classifier, remote Qwen, or local Qwen (`@shyftlabs/continuum-agent/smart-layer`) | All |
 | Streaming | `runner.runStream()` yields real-time events: content delta, tool calls, handoffs, routing decisions, memory retrieval/storage; event types and `data` keys are byte-identical to Python | All |
 | Structured output | JSON mode, zod output schemas (`defineOutputSchema(name, schema)`, Python: Pydantic models), strict mode | All |
-| Token counting | `js-tiktoken` with Python tiktoken's model table, through the lazy entry `@continuum/llm/tokenizer`; a chars/4 estimate without it | All |
+| Token counting | `js-tiktoken` with Python tiktoken's model table, through the lazy entry `@shyftlabs/continuum-llm/tokenizer`; a chars/4 estimate without it | All |
 
 ---
 
@@ -48,7 +48,7 @@ The per-package matrix, optional peers and known gaps are in [`runtime-support.m
 | Agent cloning | `agent.clone(overrides)`: deep copy with field overrides | All |
 | Agent as tool | Wrap any agent as a callable tool for another agent (`agentAsTool`) | All |
 | Run state persistence | Full state (messages, handoff chain, turn count) stored in Redis per run, in Python's JSON format | N/B/D (`ioredis`) |
-| Decision trace | Per-run trace of every decision (schema v2), fork and diff (`@continuum/trace`); Redis store shared with Python | All (Redis store: N/B/D, or any client with `setex`/`get`/`del`) |
+| Decision trace | Per-run trace of every decision (schema v2), fork and diff (`@shyftlabs/continuum-trace`); Redis store shared with Python | All (Redis store: N/B/D, or any client with `setex`/`get`/`del`) |
 | Circuit breaker | Opens after N failures, cools down before retrying | All |
 | Retry logic | Configurable retry count on transient failures | All |
 
@@ -70,7 +70,7 @@ The per-package matrix, optional peers and known gaps are in [`runtime-support.m
 | `SupervisedSequentialAgent` | Sequential pipeline with an LLM quality gate after each step; retries below the score threshold | All |
 
 Each has a `create*Agent` factory (`createRouterAgent`, `createDagAgent`, …), exported from
-`@continuum/agent`.
+`@shyftlabs/continuum-agent`.
 
 ---
 
@@ -117,7 +117,7 @@ Each has a `create*Agent` factory (`createRouterAgent`, `createDagAgent`, …), 
 | strictSecurity | `new AgentConfig({ strictSecurity: true })` throws at construction if an agent has side-effectful tools but no `policyStore` (otherwise a warning is logged). Makes the fail-open default visible | All |
 | ToolAccessDeniedError | Policy denial surfaced to the LLM with a configurable message | All |
 | Tool approval | Human approval of tool calls by name pattern; every failure path denies | All |
-| System One approval | `systemOneApprovalHandler` (`@continuum/agent/system-one-approval`): a classifier auto-approves only clearly low-risk tool calls, behind a tool allow-list and a data-label rule; everything else goes to a person. Each System One call is checked against `system_one:<egress>:<backend>:<model>`. See [system-one.md](system-one.md) | All |
+| System One approval | `systemOneApprovalHandler` (`@shyftlabs/continuum-agent/system-one-approval`): a classifier auto-approves only clearly low-risk tool calls, behind a tool allow-list and a data-label rule; everything else goes to a person. Each System One call is checked against `system_one:<egress>:<backend>:<model>`. See [system-one.md](system-one.md) | All |
 | Data sensitivity labels | Taint labels (e.g. `pii`, `phi`) on `RunContext.dataLabels` propagate forward through a run and are matched as extra policy subjects by `PolicyStore`. They gate access only when you configure a policy: add a **deny** `AccessPolicy` for the label as subject; with no policy store configured they have no effect. Enforced **end-to-end** across six sinks: model routing (`llm:<model>`), tool calls (`tool:<name>`), long-term memory (`memory:<scope>`), telemetry, session persistence, and the decision trace. Labels come only from declared producers (`toolDataLabels`, memory `scopeDataLabels`, run-level `dataLabels`, or `ctx.taint()`); the SDK ships no PII detector. | All |
 | Input sanitization | Injection detection at the system boundary | All |
 | Secret utilities | Utilities for safe handling of secrets and credentials (`maskValue`, `redactDict`, secrets guard) | All |
@@ -128,7 +128,7 @@ Each has a `create*Agent` factory (`createRouterAgent`, `createDagAgent`, …), 
 
 | Feature | Description | Runtime |
 | --- | --- | --- |
-| Long-term memory | Semantic vector search backed by mem0 (`mem0ai` npm, `@continuum/memory-mem0`) + Qdrant or Milvus (configurable; default Milvus); one collection can be shared with Python | Node |
+| Long-term memory | Semantic vector search backed by mem0 (`mem0ai` npm, `@shyftlabs/continuum-memory-mem0`) + Qdrant or Milvus (configurable; default Milvus); one collection can be shared with Python | Node |
 | Memory scopes | `USER`, `AGENT`, `SHARED`, `CONVERSATION` | All |
 | Memory isolation levels | Configurable per deployment for multi-tenant safety | All |
 | Custom extraction prompt | Override mem0's fact extraction with a domain-specific prompt | Node |
@@ -139,7 +139,7 @@ Each has a `create*Agent` factory (`createRouterAgent`, `createDagAgent`, …), 
 | Time-weighted decay | Recent memories get a relevance boost; old, low-importance memories can be pruned | Node |
 | Entity memory | Named entity extraction and tagging (people, orgs, products) for accurate reference resolution | Node |
 | User knowledge profiles | Structured per-user profile (preferences, employer, expertise) built and updated across sessions | Node |
-| Short-term session memory | Conversation history per session stored in Redis, byte-compatible with Python (`@continuum/session-redis`; Upstash REST on edge) | ioredis: Node, Bun; Upstash: All |
+| Short-term session memory | Conversation history per session stored in Redis, byte-compatible with Python (`@shyftlabs/continuum-session-redis`; Upstash REST on edge) | ioredis: Node, Bun; Upstash: All |
 | Session history turns | Configurable number of turns to load from Redis into each run | All |
 | Tool context state | Per-MCP-server session variables (e.g. `session_id`) persisted across turns | All |
 
@@ -183,8 +183,8 @@ Each has a `create*Agent` factory (`createRouterAgent`, `createDagAgent`, …), 
 | --- | --- | --- |
 | EvaluatorAgent | LLM-as-judge with configurable criteria (correctness, conciseness, etc.) | All |
 | EvalCase / EvalResult | Structured types for test cases and results (snake_case fields, shared with Python and Langfuse) | All |
-| deepeval integration | `DeepEvalEvaluator` (`@continuum/evaluation/deepeval`): optional (`npm install deepeval`) | Node |
-| RAGAS integration | `RagasEvaluator` (`@continuum/evaluation/ragas`): RAG quality metrics rebuilt on the deepeval metrics (no JS RAGAS exists; scores differ from Python RAGAS) | Node |
+| deepeval integration | `DeepEvalEvaluator` (`@shyftlabs/continuum-evaluation/deepeval`): optional (`npm install deepeval`) | Node |
+| RAGAS integration | `RagasEvaluator` (`@shyftlabs/continuum-evaluation/ragas`): RAG quality metrics rebuilt on the deepeval metrics (no JS RAGAS exists; scores differ from Python RAGAS) | Node |
 | LangfuseDatasetClient | Manage golden datasets in Langfuse for regression testing | All |
 | Golden dataset builder | Tooling to build and export eval datasets from production traces | N/B/D |
 
@@ -198,8 +198,8 @@ Each has a `create*Agent` factory (`createRouterAgent`, `createDagAgent`, …), 
 | Health checks | Per-dependency health status: Redis, vector store, LLM, Langfuse, Temporal, session persistence | N/B/D |
 | Dependency injection container | `Container` wires all clients; every component overridable for testing | All |
 | Configuration validation | Checks required env vars at startup based on which features are enabled | All |
-| Connectors | One interface and registry for Redis, vector store, Temporal and Langfuse (`@continuum/connectors`) | N/B/D |
-| CLI | `continuum up/down/status/logs/config-path`, `continuum mcp …` (`@continuum/cli`); same Docker stack as Python | N/B/D |
+| Connectors | One interface and registry for Redis, vector store, Temporal and Langfuse (`@shyftlabs/continuum-connectors`) | N/B/D |
+| CLI | `continuum up/down/status/logs/config-path`, `continuum mcp …` (`@shyftlabs/continuum-cli`); same Docker stack as Python | N/B/D |
 | Circuit breaker | Opens after N failures, cools down before accepting new calls | All |
 | Retry logic | Configurable retry count on transient failures | All |
 
@@ -207,7 +207,7 @@ Each has a `create*Agent` factory (`createRouterAgent`, `createDagAgent`, …), 
 
 ## Durable Execution: Temporal (optional)
 
-Requires `@continuum/temporal` and the `@temporalio/*` peers. The payload models (`@continuum/temporal/types`)
+Requires `@shyftlabs/continuum-temporal` and the `@temporalio/*` peers. The payload models (`@shyftlabs/continuum-temporal/types`)
 are pure and run anywhere; workflows and workers are Node only.
 
 | Feature | Description | Runtime |
@@ -230,7 +230,7 @@ are pure and run anywhere; workflows and workers are Node only.
 | Jev / OpenRouter backends | `jev:` and `openrouter:` over `fetch` | All |
 | Local NLI backend | `local:` zero-shot NLI through `@huggingface/transformers` | N/B/D |
 | Laya backends | `laya:` / `laya-mlx:` are not part of the TypeScript port; the prefixes throw `SystemOneNotConfiguredError` | none |
-| Contract suite | `@continuum/system-one/testing` for backend authors | N/B/D |
+| Contract suite | `@shyftlabs/continuum-system-one/testing` for backend authors | N/B/D |
 
 ---
 

@@ -1,4 +1,4 @@
-// `@continuum/llm/tokenizer`: side-effect entry that registers js-tiktoken as the token counter of
+// `@shyftlabs/continuum-llm/tokenizer`: side-effect entry that registers js-tiktoken as the token counter of
 // ContextWindowManager.countTokens, so counts match Python's tiktoken. It is a separate entry because
 // the rank tables are large (several MB); without it, counting uses the chars // 4 estimate.
 //

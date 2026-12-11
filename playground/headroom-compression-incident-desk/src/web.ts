@@ -11,9 +11,16 @@
 // retrieve (scenario 6).
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { getLogger, LEVELS, LogLevel, pyJsonDumps, settings, setupLogging } from "@continuum/core";
-import { getHeadroomCompressor } from "@continuum/headroom";
 import { zValidator } from "@hono/zod-validator";
+import {
+  getLogger,
+  LEVELS,
+  LogLevel,
+  pyJsonDumps,
+  settings,
+  setupLogging,
+} from "@shyftlabs/continuum-core";
+import { getHeadroomCompressor } from "@shyftlabs/continuum-headroom";
 import { Hono } from "hono";
 import { stream } from "hono/streaming";
 import type { ValidationTargets } from "hono/types";

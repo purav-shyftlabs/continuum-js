@@ -4,7 +4,7 @@
 // MemoryService cases are in data-label-provenance-memory.test.ts; the MemoryClient write-stamping
 // and message-builder cases in execution/data-label-provenance-builder.test.ts. Labels and tool
 // names are generated.
-import { PolicyStore } from "@continuum/core";
+import { PolicyStore } from "@shyftlabs/continuum-core";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import {

@@ -3,7 +3,7 @@
 // There is deliberately no `llm:` prefix: with a seam's switch off, that seam already uses the LLM.
 // Python's entry points become loadSystemOnePlugins() (async); creation stays synchronous because
 // the container builds its classifier lazily from a sync getter.
-import { locateContainer, pyRepr, settings } from "@continuum/core";
+import { locateContainer, pyRepr, settings } from "@shyftlabs/continuum-core";
 import { JevClassifier, JevOpenRouterClassifier } from "./backends/jev.js";
 import { LocalNLIClassifier } from "./backends/local-nli.js";
 import { SystemOneNotConfiguredError } from "./exceptions.js";
@@ -103,7 +103,7 @@ function cached(spec: string): SystemOneClassifier {
   return instance;
 }
 
-/** The part of the container (06, @continuum/runtime) this module reads. */
+/** The part of the container (06, @shyftlabs/continuum-runtime) this module reads. */
 interface SystemOneContainer {
   readonly systemOneClassifier: SystemOneClassifier | null;
   // Optional: core's IContainer does not declare it yet (06).

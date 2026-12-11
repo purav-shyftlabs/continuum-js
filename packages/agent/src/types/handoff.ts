@@ -1,5 +1,5 @@
 // Handoff types of continuum/agent/types.py: Handoff, HandoffData, HandoffResult.
-import { getLogger, PyDateTime } from "@continuum/core";
+import { getLogger, PyDateTime } from "@shyftlabs/continuum-core";
 import { orDefault, pyGet, pyItem } from "../utils/py-compat.js";
 import { HistorySummarizationMode } from "./enums.js";
 import type { AgentResponse } from "./response.js";

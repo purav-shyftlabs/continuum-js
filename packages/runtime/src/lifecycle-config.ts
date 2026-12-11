@@ -1,11 +1,11 @@
 // Port of the data half of continuum/core/lifecycle.py: configuration validation, the lifecycle
 // state and the initialization result. The orchestration lives in lifecycle.ts.
-import { pyIsoformat, settings } from "@continuum/core";
+import { pyIsoformat, settings } from "@shyftlabs/continuum-core";
 import type { OverallHealthResult } from "./health-types.js";
 
 /**
  * A configuration validation error (Python's `core.lifecycle.ConfigurationError` dataclass, not the
- * exception of the same name). Exported from `@continuum/runtime/core` under its Python name and
+ * exception of the same name). Exported from `@shyftlabs/continuum-runtime/core` under its Python name and
  * everywhere as `ConfigValidationIssue`.
  */
 export class ConfigurationError {

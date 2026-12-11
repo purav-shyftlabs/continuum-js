@@ -1,6 +1,6 @@
 // STUB owned by 01-WP1 (agent/exceptions.py: AgentToolError, ToolAccessDeniedError,
 // ToolApprovalDeniedError) and 01-WP2 (agent/approval.py: ToolApprovalRequest/Decision/Settings,
-// needs_approval, request_approval). @continuum/agent depends on @continuum/tools, so the executor
+// needs_approval, request_approval). @shyftlabs/continuum-agent depends on @shyftlabs/continuum-tools, so the executor
 // cannot import it; when those WPs land they move these into core or re-export them from here, so
 // one implementation (and one approval lock) remains. Behaviour follows spec 01 sections 3.2-3.3.
 import {
@@ -11,7 +11,7 @@ import {
   POLICY_DENIED,
   pyFloatRepr,
   pyStr,
-} from "@continuum/core";
+} from "@shyftlabs/continuum-core";
 
 const logger = getLogger("continuum.agent.approval");
 

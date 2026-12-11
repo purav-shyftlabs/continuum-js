@@ -3,7 +3,7 @@
 import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { loadPins, type MCPTool, savePins, snapshotToolDigests } from "@continuum/tools";
+import { loadPins, type MCPTool, savePins, snapshotToolDigests } from "@shyftlabs/continuum-tools";
 import fc from "fast-check";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { _cmdMcpInspect, parseArgs } from "../../src/index.js";
@@ -11,7 +11,7 @@ import { _cmdMcpInspect, parseArgs } from "../../src/index.js";
 const served = vi.hoisted(() => ({ tools: [] as MCPTool[] }));
 
 // _fake_inspect: stand in for a live MCP server so the CLI can be driven end-to-end.
-vi.mock("@continuum/tools", async (importOriginal) => ({
+vi.mock("@shyftlabs/continuum-tools", async (importOriginal) => ({
   ...(await importOriginal<object>()),
   MCPServerStreamableHttp: class {
     readonly name: string;

@@ -1,5 +1,5 @@
 // Port of continuum/core/health.py: concurrent dependency health checks with timeouts.
-import { pyFloatRepr, pyStr, settings } from "@continuum/core";
+import { pyFloatRepr, pyStr, settings } from "@shyftlabs/continuum-core";
 import {
   checkLangfuse,
   checkLlm,

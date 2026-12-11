@@ -10,10 +10,10 @@ import {
   pyStr,
   pyStrip,
   settings,
-} from "@continuum/core";
-import { LLMConfig } from "@continuum/llm";
-import { SpanScope } from "@continuum/observability";
-import { StepKind, type TraceRecorder } from "@continuum/trace";
+} from "@shyftlabs/continuum-core";
+import { LLMConfig } from "@shyftlabs/continuum-llm";
+import { SpanScope } from "@shyftlabs/continuum-observability";
+import { StepKind, type TraceRecorder } from "@shyftlabs/continuum-trace";
 import { BaseAgent } from "../base.js";
 import type { BaseAgentInit } from "../base-types.js";
 import { AgentConfigurationError, ParallelWorkflowError } from "../exceptions.js";

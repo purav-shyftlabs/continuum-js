@@ -9,7 +9,7 @@ import {
   pyStr,
   setLogContext,
   settings,
-} from "@continuum/core";
+} from "@shyftlabs/continuum-core";
 import {
   clearTraceContext as clearObsTraceContext,
   forkTraceContext,
@@ -26,7 +26,7 @@ import {
   reportError,
   setTraceContext as setObsTraceContext,
   TraceScope,
-} from "@continuum/observability";
+} from "@shyftlabs/continuum-observability";
 import { VERSION } from "./version.js";
 
 const logger = getLogger("continuum.llm.callbacks");

@@ -2,7 +2,7 @@
 //
 // Record -> persist -> fork -> resume with a real LLM and Redis for one linear orchestrator
 // (LoopAgent) and one concurrent orchestrator (ParallelAgent, ordered capture).
-import { getTraceStore, StepKind } from "@continuum/trace";
+import { getTraceStore, StepKind } from "@shyftlabs/continuum-trace";
 import { describe, expect, it } from "vitest";
 import {
   AgentRunner,

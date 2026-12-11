@@ -3,18 +3,18 @@
 // Decision trace end to end: a real run attaches the trace to the response and persists it to the
 // real Redis trace store by run id. Live LLM and Redis from settings, as in Python; skips without an
 // LLM key (`skip_if_no_api_key`) or on a credential error (`@skip_on_api_error`).
-import "@continuum/runtime"; // the global container
-import "@continuum/llm-openai/register";
-import "@continuum/llm-anthropic/register";
+import "@shyftlabs/continuum-runtime"; // the global container
+import "@shyftlabs/continuum-llm-openai/register";
+import "@shyftlabs/continuum-llm-anthropic/register";
 import {
   AgentConfig,
   AgentMemoryConfig,
   AgentRunner,
   BaseAgent,
   createRunContext,
-} from "@continuum/agent";
-import { hasLlmKey, overrideSettings, skipOnApiError } from "@continuum/test-utils";
-import { getTraceStore } from "@continuum/trace";
+} from "@shyftlabs/continuum-agent";
+import { hasLlmKey, overrideSettings, skipOnApiError } from "@shyftlabs/continuum-test-utils";
+import { getTraceStore } from "@shyftlabs/continuum-trace";
 import { describe, expect, it, onTestFinished, type TestContext } from "vitest";
 
 const live = (skip: TestContext["skip"], fn: () => Promise<void>) => {

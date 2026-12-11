@@ -2,7 +2,7 @@
 // publishActivePolicy marker, AgentRunner is a WorkflowRunner, Sequential/Router count as workflow
 // agents (a model_tier router stays on the smart-layer path), the factories' defaults, toDict
 // keys, and the configuration errors. Byte-level behaviour is in conformance/fixtures/workflow.
-import { settings } from "@continuum/core";
+import { settings } from "@shyftlabs/continuum-core";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { validateGateSettings as configGate } from "../../../src/config.js";

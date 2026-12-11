@@ -3,7 +3,7 @@
 // The Anthropic parts: the output schema is enforced through forced tool use (a tool whose
 // input_schema is the schema, plus a forced tool_choice), real tool calling and streaming keep the
 // prompt floor, and the forced answer is unwrapped back into content. Python's sync `complete` runs
-// through `acomplete` here (spec 03 section 4.2). The OpenAI/Gemini parts are in @continuum/llm-openai;
+// through `acomplete` here (spec 03 section 4.2). The OpenAI/Gemini parts are in @shyftlabs/continuum-llm-openai;
 // the executor end-to-end class ports with 01-WP5.
 import {
   defineOutputSchema,
@@ -11,7 +11,7 @@ import {
   outputJsonSchema,
   STRUCTURED_OUTPUT_TOOL,
   toOpenaiResponseFormat,
-} from "@continuum/llm";
+} from "@shyftlabs/continuum-llm";
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
 import { AnthropicProvider } from "../../src/index.js";

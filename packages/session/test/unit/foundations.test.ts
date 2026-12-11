@@ -1,6 +1,6 @@
 // TS-only: spec 05 sections 3.1 and 3.5 rules with no direct Python test: the ownership rule order
 // over every input, the exact refusal texts, the error hierarchy and SessionConfig defaults.
-import { pyReprStr, settings } from "@continuum/core";
+import { pyReprStr, settings } from "@shyftlabs/continuum-core";
 import fc from "fast-check";
 import { expect, it, describe as suite } from "vitest";
 import {

@@ -1,8 +1,8 @@
 // TS-only: RateLimiter and Semaphore with fake timers, the timeout envelope (Python float `30.0s`),
 // error envelopes, and generated-input invariants of execute_tool_calls and the refusal wording
 // (spec 04 section 3, 04-WP4 acceptance).
-import { getLogger, PolicyDecision, pyFloatRepr, pyJsonDumps } from "@continuum/core";
-import type { ToolCall } from "@continuum/llm";
+import { getLogger, PolicyDecision, pyFloatRepr, pyJsonDumps } from "@shyftlabs/continuum-core";
+import type { ToolCall } from "@shyftlabs/continuum-llm";
 import fc from "fast-check";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {

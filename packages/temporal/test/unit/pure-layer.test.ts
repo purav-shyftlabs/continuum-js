@@ -1,7 +1,12 @@
 // TS-only: spec 07 §2/§3.6 behaviour of the pure Temporal layer (errors, config, registry, payload
 // models) that the Python suite covers only indirectly, plus the no-@temporalio rule for ./types.
 import { readdirSync, readFileSync } from "node:fs";
-import { ErrorCategory, ErrorSeverity, OrchestratorError, resetSettings } from "@continuum/core";
+import {
+  ErrorCategory,
+  ErrorSeverity,
+  OrchestratorError,
+  resetSettings,
+} from "@shyftlabs/continuum-core";
 import fc from "fast-check";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import * as types from "../../src/types/index.js";

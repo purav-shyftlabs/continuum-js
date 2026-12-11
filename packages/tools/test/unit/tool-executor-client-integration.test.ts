@@ -1,8 +1,8 @@
 // Ported from tests/unit/test_mcp_client_integration.py @ continuum 2.1.0 (fa2f7de)
 // The python functions' type hints become explicit JSON Schemas. TestMcpServersDeadField needs
 // BaseAgent and AgentRunner: it.todo until 01-WP6 lands.
-import { AccessPolicy, PolicyStore } from "@continuum/core";
-import type { ToolCall } from "@continuum/llm";
+import { AccessPolicy, PolicyStore } from "@shyftlabs/continuum-core";
+import type { ToolCall } from "@shyftlabs/continuum-llm";
 import { describe, expect, it } from "vitest";
 import {
   functionTool,

@@ -7,8 +7,8 @@
 // order, which `toString()` (Python `str(e)`) renders.
 //
 // Defined elsewhere and re-exported here, so there is one class (and `instanceof` works): AgentError
-// and ModelAccessDeniedError (@continuum/core, raised by the LLM client), the tool errors
-// (@continuum/tools, raised by ToolExecutor) and MemoryAccessDeniedError (@continuum/memory).
+// and ModelAccessDeniedError (@shyftlabs/continuum-core, raised by the LLM client), the tool errors
+// (@shyftlabs/continuum-tools, raised by ToolExecutor) and MemoryAccessDeniedError (@shyftlabs/continuum-memory).
 import {
   AgentError,
   type AgentErrorOptions,
@@ -17,7 +17,7 @@ import {
   pyLen,
   pyRepr,
   pySlice,
-} from "@continuum/core";
+} from "@shyftlabs/continuum-core";
 
 export {
   AgentError,
@@ -27,12 +27,16 @@ export {
   type ModelAccessDeniedErrorOptions,
   POLICY_DENIED,
   PolicyDeniedError,
-} from "@continuum/core";
+} from "@shyftlabs/continuum-core";
 export {
   MemoryAccessDeniedError,
   type MemoryAccessDeniedErrorOptions,
-} from "@continuum/memory";
-export { AgentToolError, ToolAccessDeniedError, ToolApprovalDeniedError } from "@continuum/tools";
+} from "@shyftlabs/continuum-memory";
+export {
+  AgentToolError,
+  ToolAccessDeniedError,
+  ToolApprovalDeniedError,
+} from "@shyftlabs/continuum-tools";
 
 const brandPolicyDenied = (cls: { prototype: object }): void => {
   Object.defineProperty(cls.prototype, POLICY_DENIED, { value: true });

@@ -1,8 +1,8 @@
-// session conformance (spec 08 section 4.3.1) against @continuum/session (05-WP1): id derivation,
+// session conformance (spec 08 section 4.3.1) against @shyftlabs/continuum-session (05-WP1): id derivation,
 // the HMAC, the Redis :metadata / :messages values and the key layout; and through the providers
 // (05-WP6): legacy migration, malformed list entries and the sliding window, with "redis" over one
 // shared ioredis-mock store (Python: fakeredis) and "memory" over one shared map.
-import { pyJsonDumps } from "@continuum/core";
+import { pyJsonDumps } from "@shyftlabs/continuum-core";
 import {
   type BaseSessionProvider,
   ChatMessage,

@@ -12,7 +12,7 @@ import {
   pySlice,
   pyStr,
   type Token,
-} from "@continuum/core";
+} from "@shyftlabs/continuum-core";
 import { redactForTelemetry } from "./data-redaction.js";
 import { getProviderManager } from "./provider-manager.js";
 import { pyArgsStr, truncateData } from "./trace-context-data.js";

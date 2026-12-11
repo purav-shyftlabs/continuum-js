@@ -11,7 +11,7 @@ import {
   maskValue,
   pyStr,
   resolveMilvusUri,
-} from "@continuum/core";
+} from "@shyftlabs/continuum-core";
 import { BaseConnector, ConnectionMode, type ConnectorDescription } from "./base.js";
 import { urlparseHostname } from "./py-urlparse.js";
 

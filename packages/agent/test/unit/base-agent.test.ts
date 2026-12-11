@@ -1,10 +1,10 @@
 // TS-only: BaseAgent behaviour spec 01 §3.4 pins that no single Python test covers (prompt layers,
 // tool list order, handoff helpers, toDict, factories). Golden format_map/name/posture/config
 // vectors from the real Python are in conformance/fixtures/agent.
-import { PY_WHITESPACE_CLASS } from "@continuum/core";
-import { RETRIEVE_TOOL } from "@continuum/headroom";
-import { defineOutputSchema } from "@continuum/llm";
-import { captureLogs, overrideSettings } from "@continuum/test-utils";
+import { PY_WHITESPACE_CLASS } from "@shyftlabs/continuum-core";
+import { RETRIEVE_TOOL } from "@shyftlabs/continuum-headroom";
+import { defineOutputSchema } from "@shyftlabs/continuum-llm";
+import { captureLogs, overrideSettings } from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { z } from "zod";

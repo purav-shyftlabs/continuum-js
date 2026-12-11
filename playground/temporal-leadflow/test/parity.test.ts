@@ -2,7 +2,7 @@
 // from the real Python app (fixtures/generate_python.py): FakeTwilioMCP tool listing and outputs,
 // the RankedLeadList schema prompt, the web app's lead parser and the campaign WorkflowInput.
 import { readFileSync } from "node:fs";
-import { schemaPrompt } from "@continuum/llm";
+import { schemaPrompt } from "@shyftlabs/continuum-llm";
 import { describe, expect, it } from "vitest";
 import { tryParseLeads } from "../src/app.ts";
 import { LeadFlowConfig } from "../src/config.ts";

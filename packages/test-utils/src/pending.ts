@@ -1,11 +1,11 @@
 // Stand-ins for SDK interfaces that later work packages own. Every helper reaches them only through
 // this file, so each block is replaced by a re-export once its owner lands:
 //   container (getContainer/resetContainer) -> 06 (core container)
-//   ToolCall, AgentResponse, TokenUsage -> 03-WP3 (@continuum/llm) / 01
-//   MCPServer, Tool, CallToolResult -> 04 (@continuum/tools, @modelcontextprotocol/sdk types)
+//   ToolCall, AgentResponse, TokenUsage -> 03-WP3 (@shyftlabs/continuum-llm) / 01
+//   MCPServer, Tool, CallToolResult -> 04 (@shyftlabs/continuum-tools, @modelcontextprotocol/sdk types)
 
-// ── settings, logging facade (03-WP2): landed in @continuum/core ────────────
-// vitest aliases @continuum/* to src (vitest.config.ts), so tests and helpers share one singleton.
+// ── settings, logging facade (03-WP2): landed in @shyftlabs/continuum-core ────────────
+// vitest aliases @shyftlabs/continuum-* to src (vitest.config.ts), so tests and helpers share one singleton.
 export {
   getLogger,
   LEVELS,
@@ -13,7 +13,7 @@ export {
   LogRecord,
   type SettingsValues,
   settings,
-} from "@continuum/core";
+} from "@shyftlabs/continuum-core";
 
 // ── container (06) ───────────────────────────────────────────────────────────
 export type Container = Record<string, unknown>;
@@ -26,7 +26,7 @@ export function resetContainer(): void {
   container = null;
 }
 
-// ── System One (07-WP1): landed in @continuum/system-one ─────────────────────
+// ── System One (07-WP1): landed in @shyftlabs/continuum-system-one ─────────────────────
 export {
   clearClassifierCache,
   type Question as SystemOneQuestion,
@@ -34,7 +34,7 @@ export {
   SystemOneCapabilities,
   SystemOneCapabilityError,
   SystemOneRawResult,
-} from "@continuum/system-one";
+} from "@shyftlabs/continuum-system-one";
 
 // ── LLM / agent data model (03-WP3, 01) ──────────────────────────────────────
 export interface FunctionCall {

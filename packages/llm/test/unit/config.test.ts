@@ -3,7 +3,7 @@
 // LLMConfig defaults, response_format normalisation and the legacy enableJsonMode / jsonSchema path.
 // Python's MagicMock agents are plain objects; `pytest.deprecated_call()` is a process.emitWarning
 // spy. Values are generated where the test is about passing them through.
-import { settings } from "@continuum/core";
+import { settings } from "@shyftlabs/continuum-core";
 import fc from "fast-check";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { z } from "zod";

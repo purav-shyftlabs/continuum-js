@@ -3,9 +3,9 @@
 // The real LLM judge (settings.defaultLlmModel through the realLlmClient fixture, installed as the
 // container's llmClient). Every test skips without the model's provider key (the fixture) or on a
 // credential error.
-import { type IContainer, setContainerLocator } from "@continuum/core";
-import { EvalCase, EvaluatorAgent } from "@continuum/evaluation";
-import { test as base, skipOnApiError } from "@continuum/test-utils";
+import { type IContainer, setContainerLocator } from "@shyftlabs/continuum-core";
+import { EvalCase, EvaluatorAgent } from "@shyftlabs/continuum-evaluation";
+import { test as base, skipOnApiError } from "@shyftlabs/continuum-test-utils";
 import { afterEach, describe, expect, type TestContext } from "vitest";
 
 const test = base.extend<{ judgeLlm: undefined }>({

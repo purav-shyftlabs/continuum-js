@@ -1,7 +1,7 @@
 // TS-only: MetricsCollector invariants over generated data (spec 06 §3.7): stats, pricing order,
 // latency tracking around sync/async/throwing work, report_to_providers, composite and export_metrics.
-import { pyRound } from "@continuum/core";
-import { captureLogs } from "@continuum/test-utils";
+import { pyRound } from "@shyftlabs/continuum-core";
+import { captureLogs } from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";
 import {

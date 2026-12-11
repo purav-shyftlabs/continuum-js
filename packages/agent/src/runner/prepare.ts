@@ -10,10 +10,14 @@ import {
   useActivePolicy,
   validateConversationId,
   validateUserId,
-} from "@continuum/core";
-import { SessionError, type SessionMetadata, SessionNotCreatedError } from "@continuum/session";
-import type { ToolContextState, ToolExecutor } from "@continuum/tools";
-import { checkpointEnabled, isTraceEnabled, TraceRecorder } from "@continuum/trace";
+} from "@shyftlabs/continuum-core";
+import {
+  SessionError,
+  type SessionMetadata,
+  SessionNotCreatedError,
+} from "@shyftlabs/continuum-session";
+import type { ToolContextState, ToolExecutor } from "@shyftlabs/continuum-tools";
+import { checkpointEnabled, isTraceEnabled, TraceRecorder } from "@shyftlabs/continuum-trace";
 import type { BaseAgent } from "../base.js";
 import { AgentConfigurationError } from "../exceptions.js";
 import type { MessageBuilder } from "../execution/message-builder.js";

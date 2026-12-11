@@ -1,4 +1,4 @@
-# @continuum/core
+# @shyftlabs/continuum-core
 
 Core primitives of [Continuum for TypeScript](https://github.com/shyftlabs/continuum-ts), the TypeScript
 port of [Continuum for Python](https://github.com/shyftlabs/continuum) v2.1.0: settings (the same env
@@ -9,11 +9,11 @@ secret-masking utilities, the DI protocols, and the Python-compatible helpers (`
 `pyRound`, `fnmatch`, `isoformat`, ...) that keep the wire format identical to Python's.
 
 ```bash
-npm install @continuum/core
+npm install @shyftlabs/continuum-core
 ```
 
 ```ts
-import { getLogger, logContent, PolicyStore, settings } from "@continuum/core";
+import { getLogger, logContent, PolicyStore, settings } from "@shyftlabs/continuum-core";
 
 const logger = getLogger("continuum.my_app");
 logger.info("model=%s prompt=%s", settings.defaultLlmModel, logContent("Hello"));
@@ -23,7 +23,7 @@ console.log(String(settings), policy);
 ```
 
 Platform-neutral: no Node-only API and no DOM, so it runs on Node 22+, Bun, Deno and edge runtimes.
-Ships ESM and CommonJS. Most applications install the higher-level `@continuum/*` packages, which
+Ships ESM and CommonJS. Most applications install the higher-level `@shyftlabs/continuum-*` packages, which
 depend on this one.
 
 Docs: [core.md](https://github.com/shyftlabs/continuum-ts/blob/main/docs/core.md) · [installation.md](https://github.com/shyftlabs/continuum-ts/blob/main/docs/installation.md). Licensed under the Apache License, Version 2.0.

@@ -1,9 +1,9 @@
-// tools conformance: the cases in fixtures/tools against @continuum/tools (04-WP1 foundations,
+// tools conformance: the cases in fixtures/tools against @shyftlabs/continuum-tools (04-WP1 foundations,
 // 04-WP2 pinning, 04-WP4 MCP content extraction).
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { getLogger, PyDateTime, pyStr } from "@continuum/core";
+import { getLogger, PyDateTime, pyStr } from "@shyftlabs/continuum-core";
 import {
   buildNamespacedToolName,
   cleanTool,
@@ -23,7 +23,7 @@ import {
   ToolContextState,
   toolDigest,
   validateArgumentsAgainstSchema,
-} from "@continuum/tools";
+} from "@shyftlabs/continuum-tools";
 import { vi } from "vitest";
 import { defineArea } from "./cases.js";
 

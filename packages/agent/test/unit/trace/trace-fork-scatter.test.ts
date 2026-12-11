@@ -2,7 +2,7 @@
 // ScatterAgent ordered capture + Forkable: one marker per branch plus the gather stage, contiguous
 // stage-indexed segments; resumeFrom re-runs ONLY the forked branch, recovers siblings from the
 // parent trace, applies the override and stamps lineage. Branch names and slices are generated.
-import { type DecisionTrace, StepKind, TraceRecorder } from "@continuum/trace";
+import { type DecisionTrace, StepKind, TraceRecorder } from "@shyftlabs/continuum-trace";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import {

@@ -2,8 +2,8 @@
 // RunFinalizer builds, persists and (per DECISION_TRACE_DETAIL) attaches the decision trace; a
 // suppressed sub-agent skips it and a store failure is swallowed. Outputs and token counts are
 // generated.
-import { overrideSettings } from "@continuum/test-utils";
-import { getTraceStore, type InMemoryTraceStore, TraceRecorder } from "@continuum/trace";
+import { overrideSettings } from "@shyftlabs/continuum-test-utils";
+import { getTraceStore, type InMemoryTraceStore, TraceRecorder } from "@shyftlabs/continuum-trace";
 import fc from "fast-check";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { RunFinalizer } from "../../../../src/execution/run-finalizer.js";

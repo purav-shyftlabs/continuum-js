@@ -172,6 +172,8 @@ jobs:
             node --input-type=module -e 'const m = await import(process.argv[1]); if (!m.VERSION) process.exit(1)' "$name"
             echo "$name: ESM and CJS load"
           done
+      - name: Umbrella install (shyftlabs-continuum alone, local LLM stub)
+        run: node scripts/release/check-umbrella-install.ts "$RUNNER_TEMP/pack"
 
   conformance:
     name: Conformance
@@ -324,7 +326,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - name: Start redis-sdk, qdrant and redis-sdk-tls
-        # The compose file arrives with @continuum/cli (04-WP7); until then there is nothing to start.
+        # The compose file arrives with @shyftlabs/continuum-cli (04-WP7); until then there is nothing to start.
         if: hashFiles('packages/cli/assets/docker-compose.yml') != ''
         run: |
           bash "$CERTS"

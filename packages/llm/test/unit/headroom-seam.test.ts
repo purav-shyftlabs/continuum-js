@@ -3,7 +3,7 @@
 // Headroom compression wired into LLMClient.chat()/chatStream(): off by default (the compressor is
 // never built), the provider receives the compressor's output, and Headroom runs before the
 // summarizer. `internals.getHeadroomCompressor` stands in for the patched get_headroom_compressor.
-import { overrideSettings } from "@continuum/test-utils";
+import { overrideSettings } from "@shyftlabs/continuum-test-utils";
 import { describe, expect, it, vi } from "vitest";
 import { type HeadroomCompressorLike, internals, LLMClient } from "../../src/client.js";
 import { CompressionResult, type ProgressiveContextManager } from "../../src/index.js";

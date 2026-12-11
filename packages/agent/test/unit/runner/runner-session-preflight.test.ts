@@ -2,8 +2,8 @@
 // The session guardrail in AgentRunner._prepareRun: stateless runs never look the session up; a
 // session_id naming a missing session warns (raises in strict mode, per call or per config); a
 // user_id mismatch on an existing session warns; degraded persistence never alarms.
-import { SessionNotCreatedError } from "@continuum/session";
-import { captureLogs } from "@continuum/test-utils";
+import { SessionNotCreatedError } from "@shyftlabs/continuum-session";
+import { captureLogs } from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import {

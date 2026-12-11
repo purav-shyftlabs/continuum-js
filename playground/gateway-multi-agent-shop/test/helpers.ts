@@ -1,8 +1,8 @@
 // TS-only: shared helpers for the ported test_workflows.py tests (its fixtures and helpers).
-import { getLogger } from "@continuum/core";
-import { resetContainer } from "@continuum/runtime";
-import { clearClassifierCache } from "@continuum/system-one";
-import { overrideSettings } from "@continuum/test-utils";
+import { getLogger } from "@shyftlabs/continuum-core";
+import { resetContainer } from "@shyftlabs/continuum-runtime";
+import { clearClassifierCache } from "@shyftlabs/continuum-system-one";
+import { overrideSettings } from "@shyftlabs/continuum-test-utils";
 import { afterEach, beforeEach, vi } from "vitest";
 import { defaultConfig } from "../src/config.ts";
 import { BaseWorkflow, MODES, RouterShop } from "../src/workflows/index.ts";

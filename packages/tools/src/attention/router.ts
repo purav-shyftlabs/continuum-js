@@ -1,13 +1,19 @@
 // Ported from continuum/tools/tool_attention/router.py @ continuum 2.1.0.
 // Tool-attention router: selects which tool schemas to expose each LLM turn.
-import { compareCodePoints, getLogger, logContent, pySlice, pyStr } from "@continuum/core";
+import {
+  compareCodePoints,
+  getLogger,
+  logContent,
+  pySlice,
+  pyStr,
+} from "@shyftlabs/continuum-core";
 import type { ToolAttentionConfig } from "./config.js";
 import { type ToolLike, ToolSummaryRegistry } from "./registry.js";
 
 const logger = getLogger("continuum.tools.tool_attention.router");
 
 /**
- * `HANDOFF_TOOL_PREFIX` of `@continuum/agent` (which depends on this package, so it cannot be
+ * `HANDOFF_TOOL_PREFIX` of `@shyftlabs/continuum-agent` (which depends on this package, so it cannot be
  * imported here); a test asserts the two stay equal.
  */
 export const HANDOFF_TOOL_PREFIX = "handoff_to_";
@@ -78,7 +84,7 @@ export function extractUserQuery(messages: Dict[]): string {
   return "";
 }
 
-/** The run-context slice the router uses (`RunContext` of `@continuum/agent`). */
+/** The run-context slice the router uses (`RunContext` of `@shyftlabs/continuum-agent`). */
 export interface ToolAttentionContext {
   metadata?: Dict | null;
 }
@@ -177,7 +183,7 @@ export class ToolAttentionRouter {
   }
 }
 
-/** The agent slice applyToolAttention uses (`BaseAgent` of `@continuum/agent`). */
+/** The agent slice applyToolAttention uses (`BaseAgent` of `@shyftlabs/continuum-agent`). */
 export interface ToolAttentionAgent {
   config?: { toolAttention?: ToolAttentionConfig | null } | null;
   metadata: Dict;

@@ -1,7 +1,7 @@
 // TS-only: the shared body of the Loop / Reflection / Supervised resumeFrom suites
 // (test_trace_fork_{loop,reflection,supervised}.py): a recorded parent trace, `drive` stubbed to
 // capture where the resume begins, the iteration mapping, the override and the lineage stamp.
-import { type DecisionTrace, TraceRecorder } from "@continuum/trace";
+import { type DecisionTrace, TraceRecorder } from "@shyftlabs/continuum-trace";
 import fc from "fast-check";
 import { expect, vi } from "vitest";
 import {

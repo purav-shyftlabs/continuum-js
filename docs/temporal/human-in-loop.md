@@ -8,7 +8,7 @@ Approval gates pause a workflow until a human submits an
 import {
   HumanInLoopManager, ApprovalNotificationConfig,
   ApprovalRequest, ApprovalDecision,
-} from "@continuum/continuum/temporal";
+} from "shyftlabs-continuum/temporal";
 ```
 
 The semantics are the same as Python's: the same signal and query names, the same payloads and the
@@ -43,7 +43,7 @@ The notification handler is responsible for **alerting a human** that
 an approval is pending. You set it on the agent registry **in the worker process**:
 
 ```ts
-import { getAgentRegistry, type NotificationParams } from "@continuum/continuum/temporal";
+import { getAgentRegistry, type NotificationParams } from "shyftlabs-continuum/temporal";
 
 declare const slack: { post(message: Record<string, unknown>): Promise<void> };
 
@@ -83,7 +83,7 @@ import {
   ApprovalNotificationConfig,
   getTemporalClient,
   HumanInLoopManager,
-} from "@continuum/continuum/temporal";
+} from "shyftlabs-continuum/temporal";
 
 declare function notifyOncall(request: ApprovalRequest): Promise<void>;
 
@@ -153,7 +153,7 @@ The workflow's `submit_approval(decision)` signal validates that
 ### A) The workflow steps
 
 ```ts
-import { getTemporalClient, WorkflowInput } from "@continuum/continuum/temporal";
+import { getTemporalClient, WorkflowInput } from "shyftlabs-continuum/temporal";
 
 const client = getTemporalClient();
 await client.connect();
@@ -172,7 +172,7 @@ const handle = await client.runAgentWorkflow(inputData, { id: "q4-001" });
 ### B) The notification handler
 
 ```ts
-import { getAgentRegistry, type NotificationParams } from "@continuum/continuum/temporal";
+import { getAgentRegistry, type NotificationParams } from "shyftlabs-continuum/temporal";
 
 declare function sendEmail(message: { to: string; subject: string; body: string }): Promise<void>;
 
@@ -199,7 +199,7 @@ getAgentRegistry().setNotificationHandler(handler);
 Any HTTP framework works; this uses the standard `Request` / `Response` types:
 
 ```ts
-import { getTemporalClient, HumanInLoopManager } from "@continuum/continuum/temporal";
+import { getTemporalClient, HumanInLoopManager } from "shyftlabs-continuum/temporal";
 
 const hlm = new HumanInLoopManager(getTemporalClient());
 
@@ -219,7 +219,7 @@ export async function rejectEndpoint(req: Request, workflowId: string, requestId
 ### D) Polling pending approvals (e.g. dashboard)
 
 ```ts
-import { getTemporalClient, HumanInLoopManager } from "@continuum/continuum/temporal";
+import { getTemporalClient, HumanInLoopManager } from "shyftlabs-continuum/temporal";
 
 const hlm = new HumanInLoopManager(getTemporalClient());
 
@@ -271,7 +271,7 @@ To approve some requests without a person, decide in your notification handler a
 `hlm.approve(...)` with a service identity listed in the step's `approvers`:
 
 ```ts
-import { getAgentRegistry, getTemporalClient, HumanInLoopManager } from "@continuum/continuum/temporal";
+import { getAgentRegistry, getTemporalClient, HumanInLoopManager } from "shyftlabs-continuum/temporal";
 
 const hlm = new HumanInLoopManager(getTemporalClient());
 
@@ -291,7 +291,7 @@ connected in the worker process for this to work (§9).
 ## 7 · Exceptions
 
 ```ts
-import { ApprovalTimeoutError, WorkflowCancelledError } from "@continuum/continuum/temporal";
+import { ApprovalTimeoutError, WorkflowCancelledError } from "shyftlabs-continuum/temporal";
 
 new ApprovalTimeoutError("approval timed out", { requestId: "r-1", timeoutSeconds: 86400 });
 new WorkflowCancelledError("workflow cancelled", { workflowId: "q4-001" });
@@ -324,8 +324,8 @@ see it before it happens. That one is not in the step list, because nothing knew
 it was coming.
 
 ```ts
-import { AgentConfig } from "@continuum/continuum";
-import { temporalToolApproval } from "@continuum/continuum/temporal";
+import { AgentConfig } from "shyftlabs-continuum";
+import { temporalToolApproval } from "shyftlabs-continuum/temporal";
 
 new AgentConfig({
   toolApproval: ["*transfer_funds"],         // which tools need a person
@@ -351,7 +351,7 @@ answer comes back through the **same `submit_approval` signal**, validated by th
 A tool approval is not a second, weaker door into the same workflow.
 
 ```ts
-import { getTemporalClient, HumanInLoopManager } from "@continuum/continuum/temporal";
+import { getTemporalClient, HumanInLoopManager } from "shyftlabs-continuum/temporal";
 
 declare const workflowId: string, requestId: string;
 const hlm = new HumanInLoopManager(getTemporalClient());
@@ -389,7 +389,7 @@ When the gate's `approvalTimeout` fires, the agent aborts the wait through the h
 > Temporal server"* until you call:
 >
 > ```ts
-> import { getTemporalClient } from "@continuum/continuum/temporal";
+> import { getTemporalClient } from "shyftlabs-continuum/temporal";
 >
 > await getTemporalClient().connect("localhost:7233");
 > ```

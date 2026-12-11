@@ -7,7 +7,7 @@ import {
   MemorySessionProvider,
   SessionMessageLimitError,
   SessionNotFoundError,
-} from "@continuum/session";
+} from "@shyftlabs/continuum-session";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { config, newMock, redisProvider, SECRET, upstashProvider } from "./helpers.js";

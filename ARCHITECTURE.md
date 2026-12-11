@@ -99,7 +99,7 @@ whose dependencies are not merged.
   `pnpm parity:check` fails on an unmapped test. LLM calls replay from shared cassettes, offline, in both suites.
 - **Tests check generic invariants with generated data**, never one fixed scenario.
 - **Small packages, optional peers**: providers, Redis, mem0, Temporal, Laya, deepeval and transformers.js
-  are optional peer dependencies, so `@continuum/core` stays light and runs on edge runtimes.
+  are optional peer dependencies, so `@shyftlabs/continuum-core` stays light and runs on edge runtimes.
 - **Tooling**: pnpm workspaces, tsup ESM + CJS, strict tsc, Biome, vitest, changesets, typedoc. CI on Node 22
   and 24, Bun and Deno. Mirror the Python repo's conventions (its AGENTS.md and CONTRIBUTING.md); agent
   instructions for the TS repo go in `AGENTS.md` only. Spec 08 mirrors the upstream layout, which has an
@@ -113,7 +113,7 @@ whose dependencies are not merged.
 - Model: every role (implementer, reviewer on every diff, mechanical work) runs on the same
   single model tier, per owner decision (2026-12-10); this replaced the earlier split by role.
 - Laya is out of scope (owner decision, 2026-12-10): SPIKE-1 is not run, no Laya checkpoint is downloaded, and
-  the Laya System One backend / `@continuum/laya-onnx` waits for the owner. Local NLI and Jev/OpenRouter stay.
+  the Laya System One backend / `@shyftlabs/continuum-laya-onnx` waits for the owner. Local NLI and Jev/OpenRouter stay.
 - No git repository yet (owner decision): `.gitignore` is ready; `git init` waits for the owner.
 - Dev/test environment: `docker/dev/Dockerfile` (`continuum-dev:local`) has Node 22 and 24, Bun, Deno, pnpm,
   Python 3.13 and uv; see CONTRIBUTING.md.
@@ -143,7 +143,7 @@ whose dependencies are not merged.
 | deepeval | deepeval npm (TS beta 0.9.x, Node >= 22, 47 of 49 metrics, runs locally with own judge key) | no Synthesizer yet |
 | ragas | rebuilt on deepeval TS metrics | no JS ragas exists |
 | headroom-ai | sidecar HTTP mode only | in-process mode is a Python library |
-| laya | ONNX via onnxruntime-node (`@continuum/laya-onnx`) | SPIKE-1 first |
+| laya | ONNX via onnxruntime-node (`@shyftlabs/continuum-laya-onnx`) | SPIKE-1 first |
 | laya-mlx | dropped | Apple MLX has no JS runtime; same model runs through Laya ONNX |
 | contextvars, asyncio, threads | AsyncLocalStorage, Promise/AbortController, worker_threads | |
 
@@ -158,15 +158,15 @@ whose dependencies are not merged.
   repair) as NAPI/WASM packages.
 - **Native library, not a JS wrapper over the Python package.** A wrapper needs Python installed beside npm,
   cannot run on edge/serverless/browser, sends every tool call across processes, and is seen as a "Python
-  wrapper" by JS developers. A thin `@continuum/client` over a Continuum server can still ship early as a bridge.
+  wrapper" by JS developers. A thin `@shyftlabs/continuum-client` over a Continuum server can still ship early as a bridge.
 - **Full parity, open source.** The goal is the whole framework for the JS community, not only the parts the
   Continuum Storefront project uses.
 - **Version** starts at 2.1.0 to match the Python release it ports.
 
 ## Decisions still open (defaults in brackets; plan/index.html §9)
 
-1. npm scope [`@continuum/*`; no package is published under it, but ownership could not be checked;
-   fallback `@shyftlabs/*`]
+1. npm names: decided 2026-12-11 (owner). The `@continuum` scope belongs to an unrelated org, so the
+   umbrella is the unscoped `shyftlabs-continuum` (as on PyPI) and the other packages are `@shyftlabs/continuum-<name>`
 2. Repo [this folder becomes `shyftlabs/continuum-ts` when pushed]
 3. Conformance suite home [`conformance/` here; Python CI checks it out]
 4. Playground frontends [move commerce-chat; drop assortment; default taken in 08-WP8g, owner may reverse]
@@ -308,3 +308,11 @@ whose dependencies are not merged.
   - GitHub CI: the first run on the pushed repo failed on clean-checkout issues (no `dist/` before typecheck,
     docs and interop; weak CI Redis password; Python deps for drift; a statsd mock); fixed in two `ci:` commits.
   - hygiene: **pass**. Not done (owner): live-key tests and cassette re-recording, human security review.
+- 2026-12-11: npm rename (owner decision; `@continuum` on npm belongs to an unrelated org). The umbrella
+  `@continuum/continuum` is now `shyftlabs-continuum` and every other `@continuum/<name>` is
+  `@shyftlabs/continuum-<name>` (names in older log lines above are the pre-rename ones). The umbrella is the
+  one-install package: it depends on the provider, Redis-session and mem0 packages and on the SDKs of
+  Python's base install (`openai`, `@anthropic-ai/sdk` ^0.40.1 shared with mem0ai, `ioredis`, `mem0ai`,
+  `@qdrant/js-client-rest`, `langfuse`, `@modelcontextprotocol/sdk`); Temporal, deepeval, Milvus, Upstash and
+  Hugging Face stay optional peers. Importing it registers the providers, "redis" and "mem0".
+  `scripts/release/check-umbrella-install.ts` packs, npm-installs and runs it against a local LLM stub.

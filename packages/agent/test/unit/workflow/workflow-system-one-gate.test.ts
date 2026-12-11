@@ -3,14 +3,18 @@
 // verdictMode "system_one_classifier" the classifier may only approve (P(pass) at or above
 // systemOnePassThreshold, default 0.9). Anything else -- a lower score, a backend error, the kill
 // switch -- goes to the LLM judge as before. Off by default. Probabilities and texts are generated.
-import { SpanScope } from "@continuum/observability";
+import { SpanScope } from "@shyftlabs/continuum-observability";
 import {
   registerBackend,
   SystemOneBackendError,
   type SystemOneClassifier,
   SystemOneNotConfiguredError,
-} from "@continuum/system-one";
-import { FakeClassifier, overrideSettings, useCleanSystemOneState } from "@continuum/test-utils";
+} from "@shyftlabs/continuum-system-one";
+import {
+  FakeClassifier,
+  overrideSettings,
+  useCleanSystemOneState,
+} from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";
 import { ReflectionConfig, type ReflectionConfigInit } from "../../../src/index.js";

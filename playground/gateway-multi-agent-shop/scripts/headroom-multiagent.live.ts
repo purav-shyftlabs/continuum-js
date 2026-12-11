@@ -27,8 +27,8 @@ import { fileURLToPath } from "node:url";
 
 process.env.HEADROOM_ENABLED = "true"; // the whole point of this rig; set before any SDK import
 
-const { ContextVar } = await import("@continuum/core");
-const hc = await import("@continuum/headroom");
+const { ContextVar } = await import("@shyftlabs/continuum-core");
+const hc = await import("@shyftlabs/continuum-headroom");
 type Compressor = InstanceType<typeof hc.HeadroomCompressor>;
 type Message = Parameters<Compressor["apply"]>[0][number];
 
@@ -275,11 +275,11 @@ async function startMcpServer(): Promise<ChildProcess | null> {
  * that compressed: parallel → one per branch; handoff → one shared.
  */
 async function t2RealWorkflows(): Promise<void> {
-  await import("@continuum/runtime");
-  await import("@continuum/llm-openai/register");
+  await import("@shyftlabs/continuum-runtime");
+  await import("@shyftlabs/continuum-llm-openai/register");
   await import("../../_shared/providers.ts");
   const { createWorkflow } = await import("../src/workflows/index.ts");
-  const { bindPrincipal } = await import("@continuum/session");
+  const { bindPrincipal } = await import("@shyftlabs/continuum-session");
 
   // shortcut: ESM exports cannot be patched like Python's hc.new_run_compressor, so this counts the
   // compressors that ran apply(); a branch that never compressed is not counted.

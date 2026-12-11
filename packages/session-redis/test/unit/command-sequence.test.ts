@@ -1,6 +1,6 @@
 // TS-only: the exact Redis command order and MULTI grouping of spec 05 §3.3, recorded through a
 // RedisLike wrapper over ioredis-mock, for generated ids, limits and message counts.
-import { SessionConnectionError, SessionNotFoundError } from "@continuum/session";
+import { SessionConnectionError, SessionNotFoundError } from "@shyftlabs/continuum-session";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { fromIoredis, type RedisLike, RedisSessionProvider } from "../../src/index.js";

@@ -1,8 +1,8 @@
 // Shared setup for the TS interop scripts (spec 08 section 4.4): the same Redis config and
 // provider construction as _shared.py, through the built packages.
-import { SessionConfig } from "@continuum/session";
-import { RedisSessionProvider } from "@continuum/session-redis";
-import { RedisTraceStore } from "@continuum/trace";
+import { SessionConfig } from "@shyftlabs/continuum-session";
+import { RedisSessionProvider } from "@shyftlabs/continuum-session-redis";
+import { RedisTraceStore } from "@shyftlabs/continuum-trace";
 
 export const HOST = process.env.REDIS_HOST || "localhost";
 export const PORT = Number(process.env.REDIS_PORT || "6379");

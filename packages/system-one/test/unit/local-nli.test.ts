@@ -1,7 +1,7 @@
 // Ported from tests/unit/system_one/test_local_nli_backend.py @ continuum 2.1.0 (fa2f7de)
 // The FakeCrossEncoder is injected through `crossEncoder`; each Python example becomes a property
 // over generated states, hypotheses, scores and label orders. No model is downloaded here.
-import { pyJsonDumps } from "@continuum/core";
+import { pyJsonDumps } from "@shyftlabs/continuum-core";
 import fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";
 import {

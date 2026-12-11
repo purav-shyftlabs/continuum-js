@@ -6,9 +6,9 @@
 
 import { readFileSync } from "node:fs";
 import type { AddressInfo } from "node:net";
-import { getContainer, resetContainer } from "@continuum/runtime";
-import { clearClassifierCache } from "@continuum/system-one";
-import { overrideSettings } from "@continuum/test-utils";
+import { getContainer, resetContainer } from "@shyftlabs/continuum-runtime";
+import { clearClassifierCache } from "@shyftlabs/continuum-system-one";
+import { overrideSettings } from "@shyftlabs/continuum-test-utils";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { defaultConfig } from "../src/config.ts";
 import { createShopHttpServer } from "../src/server.ts";

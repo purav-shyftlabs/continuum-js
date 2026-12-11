@@ -1,7 +1,7 @@
 // Ported from tests/unit/agent/test_data_labels.py @ continuum 2.1.0 (fa2f7de)
 //
 // RunContext.dataLabels propagation through handoffs. Labels are generated.
-import { compareCodePoints } from "@continuum/core";
+import { compareCodePoints } from "@shyftlabs/continuum-core";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { RunContext } from "../../src/index.js";

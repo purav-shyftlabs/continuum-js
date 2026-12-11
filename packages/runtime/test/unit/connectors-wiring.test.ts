@@ -2,7 +2,7 @@
 //
 // TestContainerExposesConnectors needs the runtime container; the other classes are ported in
 // packages/connectors/test/unit/connectors-wiring.test.ts.
-import { BaseConnector } from "@continuum/connectors";
+import { BaseConnector } from "@shyftlabs/continuum-connectors";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { getContainer, resetContainer } from "../../src/index.js";
 

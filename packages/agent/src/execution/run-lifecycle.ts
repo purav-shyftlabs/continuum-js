@@ -1,6 +1,6 @@
 // Port of continuum/agent/execution/run_lifecycle.py: trace creation, ending, error reporting and
 // metrics for one run. Only the run that created the trace (owns it) updates and clears it.
-import { getLogger, pySlice, pyStr } from "@continuum/core";
+import { getLogger, pySlice, pyStr } from "@shyftlabs/continuum-core";
 import {
   clearTraceContext,
   getCurrentTraceClient,
@@ -17,7 +17,7 @@ import {
   TraceData,
   TracingManager,
   truncateData,
-} from "@continuum/observability";
+} from "@shyftlabs/continuum-observability";
 import type { BaseAgent } from "../base.js";
 import type { AgentResponse } from "../types/response.js";
 import type { RunContext } from "../types/run-context.js";

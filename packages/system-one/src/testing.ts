@@ -12,7 +12,7 @@
 // validates, and running the suite through it would hide exactly the adapter bugs it exists to find.
 // `latencyBudgetMs` makes "System One" a checked property rather than a label; remote backends need
 // slack for network time.
-import { compareCodePoints, pyFixed, pyFloatRepr, pyRepr, pyStr } from "@continuum/core";
+import { compareCodePoints, pyFixed, pyFloatRepr, pyRepr, pyStr } from "@shyftlabs/continuum-core";
 import { it as vitestIt } from "vitest";
 import { SystemOneCapabilityError, SystemOneError } from "./exceptions.js";
 import { pyInt } from "./layer.js";

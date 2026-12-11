@@ -1,12 +1,12 @@
-// llm-openai conformance: the cases in fixtures/llm-openai against @continuum/llm-openai's request
+// llm-openai conformance: the cases in fixtures/llm-openai against @shyftlabs/continuum-llm-openai's request
 // builders (OpenAI, Gemini, Smart Gateway) and timing-probe parsers.
-import { LLMConfig } from "@continuum/llm";
+import { LLMConfig } from "@shyftlabs/continuum-llm";
 import {
   GatewayProvider,
   GeminiProvider,
   OpenAIProvider,
   timingProbe,
-} from "@continuum/llm-openai";
+} from "@shyftlabs/continuum-llm-openai";
 import { defineArea } from "./cases.js";
 
 interface ConfigInput {

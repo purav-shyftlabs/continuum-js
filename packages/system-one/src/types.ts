@@ -1,7 +1,7 @@
 // Port of continuum/system_one/types.py: question, answer, capability and provenance types.
 // Frozen dataclasses become classes with readonly snake_case fields frozen at the end of the
 // constructor; ClassVar `kind` is both a static and an instance getter (the layer reads `q.kind`).
-import { type ISystemOneClassifier, pyReprStr, pyStrip } from "@continuum/core";
+import { type ISystemOneClassifier, pyReprStr, pyStrip } from "@shyftlabs/continuum-core";
 
 export type QuestionKind = "binary" | "choice" | "score";
 

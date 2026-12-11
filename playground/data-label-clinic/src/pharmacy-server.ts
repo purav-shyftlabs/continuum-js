@@ -11,9 +11,9 @@
 // so reviewing this server means `reviewServer(server)` with the configured object (review.ts).
 import type { Server as HttpServer, IncomingMessage } from "node:http";
 import { fileURLToPath } from "node:url";
-import { pyReprStr, pyStrip } from "@continuum/core";
 import type { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import { pyReprStr, pyStrip } from "@shyftlabs/continuum-core";
 import {
   argsSchema,
   createFastMcpServer,

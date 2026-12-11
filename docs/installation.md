@@ -1,8 +1,8 @@
 # Installation & Configuration
 
-Continuum for TypeScript is distributed as `@continuum/*` packages on npm that share one version.
-`@continuum/continuum` re-exports the whole public API (Python `import continuum`); the leaf packages
-(`@continuum/agent`, `@continuum/llm`, …) can be installed on their own. This doc covers both **library
+Continuum for TypeScript is distributed as `@shyftlabs/continuum-*` packages on npm that share one version.
+`shyftlabs-continuum` re-exports the whole public API (Python `import continuum`); the leaf packages
+(`@shyftlabs/continuum-agent`, `@shyftlabs/continuum-llm`, …) can be installed on their own. This doc covers both **library
 consumers** (who `npm install` the packages) and **framework contributors** (working in this repository).
 
 ---
@@ -29,21 +29,35 @@ consumers** (who `npm install` the packages) and **framework contributors** (wor
 ### As a library (consumer)
 
 ```bash
-npm install @continuum/continuum @continuum/llm-openai openai      # npm
-pnpm add @continuum/continuum @continuum/llm-openai openai         # pnpm
-bun add @continuum/continuum @continuum/llm-openai openai          # Bun
-deno add npm:@continuum/continuum npm:@continuum/llm-openai npm:openai   # Deno
+npm install shyftlabs-continuum           # npm
+pnpm add shyftlabs-continuum              # pnpm
+bun add shyftlabs-continuum               # Bun
+deno add npm:shyftlabs-continuum          # Deno
 
 # Optional parts (Python extras), add what you use:
-# npm install @continuum/llm-anthropic @anthropic-ai/sdk           # Claude
-# npm install @continuum/session-redis ioredis                     # Redis sessions
-# npm install @continuum/memory-mem0 mem0ai@3.3.1 better-sqlite3   # long-term memory
-# npm install @continuum/temporal @temporalio/client @temporalio/worker @temporalio/workflow @temporalio/activity
-# npm install @continuum/evaluation deepeval                       # evaluation
+# npm install @temporalio/client @temporalio/worker @temporalio/workflow @temporalio/activity  # shyftlabs-continuum/temporal
+# npm install deepeval                                                       # evaluation
 ```
 
+`shyftlabs-continuum` mirrors `pip install shyftlabs-continuum`: it depends on every runtime package
+and on the SDKs of Python's base install (`openai`, `@anthropic-ai/sdk`, `ioredis`, `mem0ai`,
+`@qdrant/js-client-rest`, `langfuse`, `@modelcontextprotocol/sdk`), and importing it registers the
+OpenAI/Gemini/Smart Gateway and Anthropic providers, the "redis" session provider and the "mem0"
+memory provider. No other import is needed:
+
+```ts
+import { AgentRunner, BaseAgent } from "shyftlabs-continuum";
+
+const response = await new AgentRunner().run(new BaseAgent({ name: "a", instructions: "hi" }), "hello");
+```
+
+The Python extras stay optional (the `@temporalio/*` peers, `deepeval`, Milvus, Upstash, local
+Hugging Face models). The install is about 150 MB of `node_modules` (`mem0ai` brings `better-sqlite3`,
+`@qdrant/js-client-rest` brings `typescript`). For a smaller install, use the scoped packages below
+and import each provider's `/register` entry yourself.
+
 While the port is in pre-release, `latest` may not exist yet: install the `alpha` dist-tag
-(`npm install @continuum/continuum@alpha`) or pin an exact `2.1.0-alpha.N`.
+(`npm install shyftlabs-continuum@alpha`) or pin an exact `2.1.0-alpha.N`.
 
 ### From source (contributor / development)
 
@@ -68,35 +82,36 @@ checks on every runtime; see [`CONTRIBUTING.md`](../CONTRIBUTING.md).
 ## 3 · The packages
 
 ```bash
-$ npm ls @continuum/continuum
-└── @continuum/continuum@2.1.0-alpha.0
+$ npm ls shyftlabs-continuum
+└── shyftlabs-continuum@2.1.0-alpha.0
 ```
 
-Importable as `@continuum/continuum`, or from the owning package:
+Importable as `shyftlabs-continuum`, or from the owning package:
 
 ```ts
-import { AgentRunner, BaseAgent } from "@continuum/continuum";
-// or: import { AgentRunner, BaseAgent } from "@continuum/agent";
+import { AgentRunner, BaseAgent } from "shyftlabs-continuum";
+// or: import { AgentRunner, BaseAgent } from "@shyftlabs/continuum-agent";
 ```
 
-Direct dependencies are kept small: `@noble/hashes` (HMAC session ids,
-digests), `js-tiktoken` (token counting), `zod-to-json-schema` and `commander` (CLI). `zod` 3 (settings and schemas) is a
-peer dependency, so the SDK and your own schemas share one copy. Everything that
-talks to a service is an **optional peer dependency**, installed only when you use it:
+The scoped packages keep their direct dependencies small: `@noble/hashes` (HMAC session ids,
+digests), `js-tiktoken` (token counting), `zod-to-json-schema` and `commander` (CLI). `zod` 3
+(settings and schemas) is a peer dependency, so the SDK and your own schemas share one copy. In them,
+everything that talks to a service is an **optional peer dependency**, installed only when you use it
+(`shyftlabs-continuum` installs the base-install ones for you):
 
 | Package | Optional peers | Python extra / dependency it replaces |
 |---|---|---|
-| `@continuum/llm-openai` | `openai` 4.x | `openai`, `google-genai` (Gemini goes through the OpenAI-compatible endpoint) |
-| `@continuum/llm-anthropic` | `@anthropic-ai/sdk` | `anthropic` |
-| `@continuum/llm` (`/tokenizer`) | none (`js-tiktoken` built in) | `tiktoken` |
-| `@continuum/tools`, `@continuum/cli` | `@modelcontextprotocol/sdk` ≥ 1.20 | `mcp` |
-| `@continuum/session-redis` | `ioredis` (Node/Bun) or `@upstash/redis` (edge) | `redis` |
-| `@continuum/memory-mem0` | `mem0ai` 3.3.1, `better-sqlite3`, `@qdrant/js-client-rest` 1.18.x | `mem0ai`, `qdrant-client`, `pymilvus` |
-| `@continuum/observability`, `@continuum/connectors` | `langfuse` 3.x | `langfuse` < 3 |
-| `@continuum/temporal` | `@temporalio/client`, `worker`, `workflow`, `activity` | `[temporal]` |
-| `@continuum/evaluation` | `deepeval` 0.9.x | `[eval]` (`deepeval`, `ragas`) |
-| `@continuum/system-one` | `@huggingface/transformers` (only for `local:`) | `[embeddings]` / local NLI |
-| `@continuum/headroom` | none (talks to the sidecar over `fetch`) | `[headroom-local]` (in-process mode not available) |
+| `@shyftlabs/continuum-llm-openai` | `openai` 4.x | `openai`, `google-genai` (Gemini goes through the OpenAI-compatible endpoint) |
+| `@shyftlabs/continuum-llm-anthropic` | `@anthropic-ai/sdk` | `anthropic` |
+| `@shyftlabs/continuum-llm` (`/tokenizer`) | none (`js-tiktoken` built in) | `tiktoken` |
+| `@shyftlabs/continuum-tools`, `@shyftlabs/continuum-cli` | `@modelcontextprotocol/sdk` ≥ 1.20 | `mcp` |
+| `@shyftlabs/continuum-session-redis` | `ioredis` (Node/Bun) or `@upstash/redis` (edge) | `redis` |
+| `@shyftlabs/continuum-memory-mem0` | `mem0ai` 3.3.1, `better-sqlite3`, `@qdrant/js-client-rest` 1.18.x | `mem0ai`, `qdrant-client`, `pymilvus` |
+| `@shyftlabs/continuum-observability`, `@shyftlabs/continuum-connectors` | `langfuse` 3.x | `langfuse` < 3 |
+| `@shyftlabs/continuum-temporal` | `@temporalio/client`, `worker`, `workflow`, `activity` | `[temporal]` |
+| `@shyftlabs/continuum-evaluation` | `deepeval` 0.9.x | `[eval]` (`deepeval`, `ragas`) |
+| `@shyftlabs/continuum-system-one` | `@huggingface/transformers` (only for `local:`) | `[embeddings]` / local NLI |
+| `@shyftlabs/continuum-headroom` | none (talks to the sidecar over `fetch`) | `[headroom-local]` (in-process mode not available) |
 
 Not available in TypeScript: Python's `[laya]` / `[laya-mlx]` System One backends (Laya is outside the
 scope of the TypeScript port; the `laya:` and `laya-mlx:` prefixes throw `SystemOneNotConfiguredError`)
@@ -106,15 +121,16 @@ in `mem0ai`.
 Install on demand:
 
 ```bash
-npm install @continuum/temporal @temporalio/client @temporalio/worker @temporalio/workflow @temporalio/activity
+npm install @shyftlabs/continuum-temporal @temporalio/client @temporalio/worker @temporalio/workflow @temporalio/activity
 ```
 
-Providers register themselves when imported. Do it once, at startup:
+With the scoped packages, providers register themselves when imported (`shyftlabs-continuum` does
+this for you). Do it once, at startup:
 
 ```ts
-import "@continuum/llm-openai/register"; // OpenAI default, gemini/, google/, the Smart Gateway
-import "@continuum/llm-anthropic/register"; // claude-, claude/, anthropic/
-import "@continuum/session-redis"; // the "redis" session provider
+import "@shyftlabs/continuum-llm-openai/register"; // OpenAI default, gemini/, google/, the Smart Gateway
+import "@shyftlabs/continuum-llm-anthropic/register"; // claude-, claude/, anthropic/
+import "@shyftlabs/continuum-session-redis"; // the "redis" session provider
 ```
 
 ---
@@ -123,7 +139,7 @@ import "@continuum/session-redis"; // the "redis" session provider
 
 The env var names, defaults and meanings are **identical to Python's** (the same
 [`.env.template`](../.env.template), byte for byte), so one `.env` serves both SDKs. `settings` (from
-`@continuum/core`) is a zod-validated object built once, on first import, from `process.env`. Before
+`@shyftlabs/continuum-core`) is a zod-validated object built once, on first import, from `process.env`. Before
 that, `.env` in the working directory is loaded with the runtime's built-in `process.loadEnvFile`.
 
 > **TS difference:** `.env` never overrides a variable already set in the environment (as Python's
@@ -198,7 +214,7 @@ that, `.env` in the working directory is loaded with the runtime's built-in `pro
 | `SESSION_MAX_MESSAGES` | `1000` | Sliding-window trim above this |
 | `SESSION_KEY_PREFIX` | `orchestrator:session` | |
 
-On edge runtimes, `@continuum/session-redis/upstash` reads `UPSTASH_REDIS_REST_URL` and
+On edge runtimes, `@shyftlabs/continuum-session-redis/upstash` reads `UPSTASH_REDIS_REST_URL` and
 `UPSTASH_REDIS_REST_TOKEN` (see [session.md](session.md)).
 
 ### Observability (Langfuse)
@@ -270,7 +286,7 @@ into. Setting a backend enables nothing by itself. See [system-one.md](system-on
 | `OPENROUTER_API_KEY` | unset | The `openrouter:` backend |
 | `OPENROUTER_BASE_URL` | `https://openrouter.ai/api` | |
 
-### Temporal *(optional, requires `@continuum/temporal` and the `@temporalio/*` peers)*
+### Temporal *(optional, requires `@shyftlabs/continuum-temporal` and the `@temporalio/*` peers)*
 
 | Variable | Default | Description |
 |---|---|---|
@@ -308,7 +324,7 @@ history, the RAG context and the user's input. That is the whole point when you 
 agent ignored a memory or a RAG chunk, and the reason to keep it off anywhere the logs are shipped off
 the machine.
 
-It is enforced by `PromptContentFilter` in `@continuum/core`, which sits on the handlers rather than in
+It is enforced by `PromptContentFilter` in `@shyftlabs/continuum-core`, which sits on the handlers rather than in
 the call sites, so one rule covers every `continuum.*` logger. The rule itself is narrow and worth
 knowing before you add a log line:
 
@@ -326,7 +342,7 @@ not. Length does not distinguish a medical note from a file path.
 Pass values as arguments, never as a template literal:
 
 ```ts
-import { getLogger, logContent } from "@continuum/core";
+import { getLogger, logContent } from "@shyftlabs/continuum-core";
 
 const logger = getLogger("continuum.my_module");
 const toolName = "lookup_order";
@@ -378,7 +394,7 @@ with no canary test has no net, so add one when you add a path.
 The user's *words* and the user's *identity* are different data and get different treatment:
 
 ```ts
-import { getLogger, logId } from "@continuum/core";
+import { getLogger, logId } from "@shyftlabs/continuum-core";
 
 const logger = getLogger("continuum.my_module");
 const sessionId = "c:conv-1:u:alice@clinic.example";
@@ -410,7 +426,7 @@ A mapping is pseudonymised value by value, and its keys are kept, because they n
 people:
 
 ```ts
-import { getLogger, logId } from "@continuum/core";
+import { getLogger, logId } from "@shyftlabs/continuum-core";
 
 const logger = getLogger("continuum.my_module");
 const userId = "alice@clinic.example";
@@ -458,16 +474,16 @@ Two limits, stated so they are not mistaken for solved:
 ## 5 · Verifying installation
 
 ```bash
-node -e 'import("@continuum/continuum").then((m) => console.log("continuum imports OK", m.VERSION))'
-node -e 'import("@continuum/agent").then(() => console.log("agent imports OK"))'
-node -e 'import("@continuum/llm-openai/register").then(() => console.log("providers OK"))'
+node -e 'import("shyftlabs-continuum").then((m) => console.log("continuum imports OK", m.VERSION))'
+node -e 'import("@shyftlabs/continuum-agent").then(() => console.log("agent imports OK"))'
+node -e 'import("@shyftlabs/continuum-llm-openai/register").then(() => console.log("providers OK"))'
 ```
 
 Smoke-test with infra:
 
 ```bash
-npx @continuum/cli up
-npx @continuum/cli status          # container state of the bundled stack
+npx @shyftlabs/continuum-cli up
+npx @shyftlabs/continuum-cli status          # container state of the bundled stack
 pnpm health                        # from a clone: every dependency through the health checker
 ```
 
@@ -483,18 +499,18 @@ process).
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
-| `Cannot find module '@continuum/…'` / `ERR_MODULE_NOT_FOUND` | Package not installed in this project | `npm install` it; with pnpm, install it in the workspace package that imports it |
-| `No container locator registered: import @continuum/runtime first` | A leaf package needs the global container | `import "@continuum/runtime"` (or import from `@continuum/continuum`, which does it) |
-| `No provider registered for model '…' and no default set.` | Provider not registered | `import "@continuum/llm-openai/register"` / `"@continuum/llm-anthropic/register"` at startup |
-| `No memory providers available` in the log | `@continuum/memory-mem0` not loaded | Install it with `mem0ai`, then `import "@continuum/memory-mem0"`, or use `await MemoryClient.create()` |
+| `Cannot find module '@shyftlabs/continuum-…'` / `ERR_MODULE_NOT_FOUND` | Package not installed in this project | `npm install` it; with pnpm, install it in the workspace package that imports it |
+| `No container locator registered: import @shyftlabs/continuum-runtime first` | A leaf package needs the global container | `import "@shyftlabs/continuum-runtime"` (or import from `shyftlabs-continuum`, which does it) |
+| `No provider registered for model '…' and no default set.` | Provider not registered | `import "@shyftlabs/continuum-llm-openai/register"` / `"@shyftlabs/continuum-llm-anthropic/register"` at startup (or import from `shyftlabs-continuum`, which does it) |
+| `No memory providers available` in the log | `@shyftlabs/continuum-memory-mem0` not loaded | Install it with `mem0ai`, then `import "@shyftlabs/continuum-memory-mem0"`, or use `await MemoryClient.create()` |
 | `Failed to initialize mem0: Missing credentials` | mem0's default embedder/LLM are OpenAI | set `OPENAI_API_KEY`, or use `EMBEDDER_PROVIDER` + Smart Gateway, or `MEMORY_ENABLED=false` |
-| `Session persistence falling back to non-durable in-memory store` | Redis not running, wrong port, or `@continuum/session-redis` not imported | `continuum status`; check `SESSION_REDIS_PORT=6380`; `import "@continuum/session-redis"` |
+| `Session persistence falling back to non-durable in-memory store` | Redis not running, wrong port, or `@shyftlabs/continuum-session-redis` not imported | `continuum status`; check `SESSION_REDIS_PORT=6380`; `import "@shyftlabs/continuum-session-redis"` |
 | Every Qdrant search fails after upgrading | `mem0ai` 3.3.1 calls `QdrantClient.search()`, removed in `@qdrant/js-client-rest` 1.19 | install `@qdrant/js-client-rest@1.18.x` |
 | Vector store collection not found | Stale volume after schema change | `continuum down -v && continuum up` |
 | `ERR_REQUIRE_ESM` / top-level `await` is a syntax error | Running examples as CommonJS | Use an ES module (`"type": "module"` or `.mjs`/`.mts`), or wrap the code in an `async` function |
 | Types resolve to `any` / "has no exported member" under `moduleResolution: node` | Old resolution ignores `exports` subpaths | Use `"moduleResolution": "nodenext"` or `"bundler"` |
 | Deno: `PermissionDenied: Requires env access` or `read access` | Deno sandbox | `deno run --allow-env --allow-read --allow-net …` (`-A` in development) |
-| Edge runtime: `node:fs` / `ioredis` / `better-sqlite3` cannot be bundled | A Node-only package on an edge runtime | Use the edge entry points: `@continuum/session-redis/upstash`, the Jev System One backends, `@continuum/core`; keep mem0 and Temporal on Node |
+| Edge runtime: `node:fs` / `ioredis` / `better-sqlite3` cannot be bundled | A Node-only package on an edge runtime | Use the edge entry points: `@shyftlabs/continuum-session-redis/upstash`, the Jev System One backends, `@shyftlabs/continuum-core`; keep mem0 and Temporal on Node |
 | Imports work but tools never fire | Forgot `await server.connect()` or `await executor.initialize()` | Add the missing `await` (TS `await using` does not connect on entry) |
 | `addMessage` type error on `role` | Old API | Pass a `ChatMessage` object (`{ role, content }`), see [`session.md`](session.md) |
 | `.env` value ignored | The variable is already set in the shell (`.env` never overrides) | `unset` it, or change it in the shell |

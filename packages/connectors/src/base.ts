@@ -5,7 +5,7 @@
 // probe it, and how to describe it (secrets masked). "We own the client" connectors (Redis, Temporal,
 // Langfuse) return the live client from connect(); "a library owns the client" connectors (the vector
 // store, whose client mem0 builds) return a probe-only client and expose a config producer.
-import { getLogger, pyStr } from "@continuum/core";
+import { getLogger, pyStr } from "@shyftlabs/continuum-core";
 
 const logger = getLogger("continuum.connectors.base");
 

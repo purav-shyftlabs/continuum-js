@@ -1,7 +1,7 @@
 // `template.format_map(_SafeFormatMap(vars))` (BaseAgent.resolve_system_prompt): Python's
 // str.format parser, where a missing key renders as the literal "{key}" (spec 01 §4.4). Throws
 // wherever Python raises, so the caller keeps the unrendered instructions as Python does.
-import { isPlainObject, pyRepr, pyStr } from "@continuum/core";
+import { isPlainObject, pyRepr, pyStr } from "@shyftlabs/continuum-core";
 import { pyError } from "./py-compat.js";
 import { pyFormatValue } from "./py-format-spec.js";
 

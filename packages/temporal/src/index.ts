@@ -1,4 +1,4 @@
-// `@continuum/temporal`: everything in `./types` plus the runtime (workflows,
+// `@shyftlabs/continuum-temporal`: everything in `./types` plus the runtime (workflows,
 // activities, client, worker, HITL, approval adapter), which needs the @temporalio/* peers.
 
 // 07-WP6: the runtime (Node only for the worker).

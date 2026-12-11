@@ -1,5 +1,5 @@
 // TS-only: self-test of the realLlmClient fixture (Python root conftest `real_llm_client`).
-import { isLLMClient } from "@continuum/core";
+import { isLLMClient } from "@shyftlabs/continuum-core";
 import fc from "fast-check";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { llmKeyEnvFor, test } from "../../src/fixtures.js";

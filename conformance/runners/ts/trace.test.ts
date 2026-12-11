@@ -1,5 +1,5 @@
-// trace conformance (spec 08 section 4.3.2): fixtures/trace against @continuum/trace (02-WP1).
-import { PyDateTime, pyJsonDumps } from "@continuum/core";
+// trace conformance (spec 08 section 4.3.2): fixtures/trace against @shyftlabs/continuum-trace (02-WP1).
+import { PyDateTime, pyJsonDumps } from "@shyftlabs/continuum-core";
 import {
   applyOverride,
   DecisionTrace,

@@ -2,7 +2,7 @@
 // runs before the import settles (static imports, then an LLMClient or runner right away) cannot
 // create the provider. It used to drop it for good, so every run in the process exported nothing.
 // The call is now deferred and observabilityReady() finishes it; a missing package stays missing.
-import { captureLogs, captureStdio } from "@continuum/test-utils";
+import { captureLogs, captureStdio } from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ObservabilityConfig } from "../../src/config.js";

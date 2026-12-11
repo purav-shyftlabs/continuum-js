@@ -1,6 +1,6 @@
-// TS-only: generated-data invariants for @continuum/trace (spec 02 §3.2-3.3); the byte-level parity
+// TS-only: generated-data invariants for @shyftlabs/continuum-trace (spec 02 §3.2-3.3); the byte-level parity
 // with Python is the conformance suite (conformance/fixtures/trace).
-import { getLogger, PyDateTime, pyJsonDumps } from "@continuum/core";
+import { getLogger, PyDateTime, pyJsonDumps } from "@shyftlabs/continuum-core";
 import fc from "fast-check";
 import RedisMock from "ioredis-mock";
 import { describe, expect, it, vi } from "vitest";

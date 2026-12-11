@@ -1,6 +1,6 @@
 // Port of continuum/temporal/activities.py: the two Temporal activities. The worker registers them by
 // object key, so the export names are also the activity type names Python workflows call.
-import { pyStr } from "@continuum/core";
+import { pyStr } from "@shyftlabs/continuum-core";
 import { Context } from "@temporalio/activity";
 import {
   type AgentActivityParams,

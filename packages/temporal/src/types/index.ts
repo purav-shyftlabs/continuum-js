@@ -1,4 +1,4 @@
-// `@continuum/temporal/types`: the pure part of continuum.temporal (payload models, isAuthorized,
+// `@shyftlabs/continuum-temporal/types`: the pure part of continuum.temporal (payload models, isAuthorized,
 // config, exceptions, registry). It imports no @temporalio package (enforced by ./biome.json), so it
 // works anywhere. It must NOT export temporalToolApproval/temporalApprovalHandler (runtime only).
 export type {

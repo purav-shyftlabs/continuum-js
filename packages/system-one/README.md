@@ -1,16 +1,16 @@
-# @continuum/system-one
+# @shyftlabs/continuum-system-one
 
 System One classifiers for Continuum (port of `continuum.system_one`): fast, typed judgements that
 are not LLMs. A *state* (text or JSON) plus named *questions* (`BinaryQuestion`, `ChoiceQuestion`,
 `ScoreQuestion`) produce one validated probability distribution per question.
 
 ```bash
-npm install @continuum/system-one
+npm install @shyftlabs/continuum-system-one
 ```
 
 
 ```ts
-import { BinaryQuestion, classify } from "@continuum/system-one";
+import { BinaryQuestion, classify } from "@shyftlabs/continuum-system-one";
 
 const resp = await classify(
   { tool: "transfer_funds", arguments: { amount: 5_000_000 } },
@@ -31,12 +31,12 @@ Backends are chosen by spec prefix (`jev:`, `openrouter:`, `local:`, `laya:`, `l
 of Python's `continuum.system_one` entry-point group).
 
 Backends live at subpaths, so the root never pulls in an optional dependency:
-`@continuum/system-one/backends/jev` (`JevClassifier`, `JevOpenRouterClassifier`; `fetch` only, so
+`@shyftlabs/continuum-system-one/backends/jev` (`JevClassifier`, `JevOpenRouterClassifier`; `fetch` only, so
 they run on edge runtimes). Adapter authors can run the shipped contract suite:
 
 ```ts
-import type { SystemOneClassifier } from "@continuum/system-one";
-import { defineSystemOneContract } from "@continuum/system-one/testing";
+import type { SystemOneClassifier } from "@shyftlabs/continuum-system-one";
+import { defineSystemOneContract } from "@shyftlabs/continuum-system-one/testing";
 import { describe } from "vitest";
 
 declare const MyBackend: new (options: { fetch: typeof fetch }) => SystemOneClassifier;
@@ -47,7 +47,7 @@ describe("MyBackend", () => {
 });
 ```
 
-The local NLI backend (`local:`, `@continuum/system-one/backends/local-nli`) runs zero-shot NLI
+The local NLI backend (`local:`, `@shyftlabs/continuum-system-one/backends/local-nli`) runs zero-shot NLI
 through the optional peer `@huggingface/transformers`. Laya is not part of the TypeScript port: the
 `laya:` and `laya-mlx:` prefixes throw `SystemOneNotConfiguredError`.
 

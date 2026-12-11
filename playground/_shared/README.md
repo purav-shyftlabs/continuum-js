@@ -1,7 +1,7 @@
 # playground/_shared
 
 Shared pieces for the playground apps (spec 08 §7.0). Private workspace package
-`@continuum/playground-shared`; never published.
+`@shyftlabs/continuum-playground-shared`; never published.
 
 - `env.ts`: `loadEnv(envPath = <repo>/.env, clear = STALE_VARS)`. It parses the repo-root `.env` with
   `node:util` `parseEnv` and assigns over `process.env`, so the file wins over shell exports (like
@@ -10,7 +10,7 @@ Shared pieces for the playground apps (spec 08 §7.0). Private workspace package
   `SMART_GATEWAY_URL`, `SMART_GATEWAY_API_KEY`, `SMART_GATEWAY_DEFAULT_MODE`, `EMBEDDER_API_BASE`
   and `EMBEDDER_API_KEY`. A missing `.env` is fine.
 - `load-env.ts`: the side-effect entry that calls `loadEnv()`. Load it with `node --import` so it runs
-  before any `@continuum/*` module reads settings.
+  before any `@shyftlabs/continuum-*` module reads settings.
 - `providers.ts`: the side-effect entry that registers the Redis session and mem0 memory providers
   (Python's `import continuum` does this implicitly). Import it from every runnable entry point (web,
   cli, live scripts), not from modules the tests load.
@@ -24,7 +24,7 @@ Shared pieces for the playground apps (spec 08 §7.0). Private workspace package
 
 ```json
 {
-  "name": "@continuum/playground-<app>",
+  "name": "@shyftlabs/continuum-playground-<app>",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -37,7 +37,7 @@ Shared pieces for the playground apps (spec 08 §7.0). Private workspace package
     "test": "cd ../.. && vitest run --project playground playground/<app>/"
   },
   "dependencies": {
-    "@continuum/agent": "workspace:*",
+    "@shyftlabs/continuum-agent": "workspace:*",
     "hono": "catalog:playground",
     "@hono/node-server": "catalog:playground",
     "@hono/zod-validator": "catalog:playground",
@@ -48,7 +48,7 @@ Shared pieces for the playground apps (spec 08 §7.0). Private workspace package
 }
 ```
 
-Keep only the scripts and dependencies the app uses. The `@continuum/playground-*` name keeps
+Keep only the scripts and dependencies the app uses. The `@shyftlabs/continuum-playground-*` name keeps
 it out of the release set (`.changeset/config.json` ignores it), and `private: true` blocks
 publishing.
 
@@ -65,8 +65,8 @@ Depend on these as `"catalog:playground"`; don't add a version of your own.
 **Code.** App code runs with Node type stripping (Node 22.18+), so use erasable syntax only: no
 enums, namespaces or parameter properties. `erasableSyntaxOnly` enforces this. Relative imports
 include the `.ts` extension. Import shared code by relative path (`../../_shared/env.ts`), not by
-package name, because the vitest alias maps every `@continuum/<name>` to `packages/<name>/src`. At
-runtime `@continuum/*` resolves to `dist`, so run `pnpm build` once before you start an app.
+package name, because the vitest alias maps every `@shyftlabs/continuum-<name>` to `packages/<name>/src`. At
+runtime `@shyftlabs/continuum-*` resolves to `dist`, so run `pnpm build` once before you start an app.
 
 **tsconfig.** `playground/<app>/tsconfig.json`:
 
@@ -74,7 +74,7 @@ runtime `@continuum/*` resolves to `dist`, so run `pnpm build` once before you s
 { "extends": "../_shared/tsconfig.playground.json", "include": ["src", "test", "scripts"] }
 ```
 
-The base maps every `@continuum/*` import (and each subpath export) to the package's `src`, so
+The base maps every `@shyftlabs/continuum-*` import (and each subpath export) to the package's `src`, so
 type-checking does not need a build. Add `{ "path": "playground/<app>" }` to the root `tsconfig.json`
 `references` (one additive line) so `pnpm typecheck` covers the app. Biome already lints
 `playground/**`.
@@ -84,7 +84,7 @@ type-checking does not need a build. Add `{ "path": "playground/<app>" }` to the
 does not run. Run them with:
 
 ```bash
-pnpm --filter @continuum/playground-<app> test   # one app
+pnpm --filter @shyftlabs/continuum-playground-<app> test   # one app
 pnpm test:playground                             # every app
 ```
 

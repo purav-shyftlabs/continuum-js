@@ -1,6 +1,6 @@
 // Python object behaviour the evaluation module relies on for JSON values: dict.get, type names,
 // truthiness and float().
-import { isPlainObject, pyRepr, pyStrip } from "@continuum/core";
+import { isPlainObject, pyRepr, pyStrip } from "@shyftlabs/continuum-core";
 
 /** An error carrying a Python exception class name. */
 export const pyError = (name: string, message: string): Error =>

@@ -9,9 +9,9 @@ import {
   observe,
   setTraceContext,
   TracingManager,
-} from "@continuum/observability";
-import { overrideSettings } from "@continuum/test-utils";
-import { DecisionStep, DecisionTrace, getTraceStore, StepKind } from "@continuum/trace";
+} from "@shyftlabs/continuum-observability";
+import { overrideSettings } from "@shyftlabs/continuum-test-utils";
+import { DecisionStep, DecisionTrace, getTraceStore, StepKind } from "@shyftlabs/continuum-trace";
 import fc from "fast-check";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { type AgentRunner, BaseAgent } from "../../../src/index.js";

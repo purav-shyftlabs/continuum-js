@@ -1,17 +1,17 @@
-# @continuum/runtime
+# @shyftlabs/continuum-runtime
 
 Runtime infrastructure for Continuum (port of `continuum.core`): the dependency injection `Container`
 (`getContainer()`, `resetContainer()`), the SDK lifecycle (`OrchestratorLifecycle`,
 `initializeOrchestrator`, `shutdownOrchestrator`, `validateConfiguration`) and dependency health checks
-(`HealthCheck`, `checkAllHealth()`). `@continuum/runtime/core` exports exactly Python's
+(`HealthCheck`, `checkAllHealth()`). `@shyftlabs/continuum-runtime/core` exports exactly Python's
 `continuum.core.__all__`.
 
 ```bash
-npm install @continuum/runtime
+npm install @shyftlabs/continuum-runtime
 ```
 
 ```ts
-import { getContainer, getLifecycleManager } from "@continuum/runtime";
+import { getContainer, getLifecycleManager } from "@shyftlabs/continuum-runtime";
 
 const lifecycle = getLifecycleManager({ enableSignalHandlers: false });
 const result = await lifecycle.initialize();
@@ -19,7 +19,7 @@ console.log(result.success, result.health?.status, getContainer().hasSessionClie
 await lifecycle.shutdown();
 ```
 
-Importing the package registers the global container with `@continuum/core`'s container locator, so
+Importing the package registers the global container with `@shyftlabs/continuum-core`'s container locator, so
 the agent, session, memory, llm and system-one packages use it.
 
 Health probes load their clients as optional peers: `ioredis`, `@qdrant/js-client-rest`,

@@ -18,7 +18,7 @@ import {
   SequentialConfig,
   TerminationConfig,
   TerminationType,
-} from "@continuum/agent";
+} from "@shyftlabs/continuum-agent";
 import {
   DebateAgent,
   DebateConfig,
@@ -32,8 +32,8 @@ import {
   SupervisedConfig,
   type SupervisedConfigInit,
   SupervisedSequentialAgent,
-} from "@continuum/agent/workflow";
-import { locateContainer } from "@continuum/core";
+} from "@shyftlabs/continuum-agent/workflow";
+import { locateContainer } from "@shyftlabs/continuum-core";
 import {
   makeAnalystAgent,
   makeCartAgent,

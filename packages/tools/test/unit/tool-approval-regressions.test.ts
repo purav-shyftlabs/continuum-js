@@ -1,7 +1,7 @@
 // TS-only regressions for the approval gate: a non-string pattern must fail closed (Python's
 // fnmatch raises TypeError before the tool runs), and a timeout past setTimeout's 2^31-1 ms limit
 // must wait the full time, as asyncio.wait_for does.
-import type { ToolCall } from "@continuum/llm";
+import type { ToolCall } from "@shyftlabs/continuum-llm";
 import fc from "fast-check";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {

@@ -1,6 +1,6 @@
 // run-state conformance (02-WP2): RunStateManager over a recording Redis double must send the
 // same commands, keys, TTLs and JSON bytes as Python, and read Python-written blobs.
-import { fnmatch } from "@continuum/core";
+import { fnmatch } from "@shyftlabs/continuum-core";
 // from src: the package exports point at dist
 import {
   RunStateManager,

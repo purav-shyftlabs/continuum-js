@@ -1,6 +1,6 @@
 // Ported from tests/unit/llm/test_headroom_phase2.py @ continuum 2.1.0 (fa2f7de)
-import { ContextVar, getLogger } from "@continuum/core";
-import { overrideSettings } from "@continuum/test-utils";
+import { ContextVar, getLogger } from "@shyftlabs/continuum-core";
+import { overrideSettings } from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import {

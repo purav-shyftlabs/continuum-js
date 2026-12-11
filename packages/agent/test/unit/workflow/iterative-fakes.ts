@@ -1,8 +1,8 @@
 // TS-only: shared fakes for the Loop / Reflection / Supervised suites (02-WP6): a container whose
 // LLM client and System One backend a test sets, a scripted LLM, a scripted runner and log capture.
-import { type IContainer, LEVELS, setContainerLocator } from "@continuum/core";
-import { clearClassifierCache, type SystemOneClassifier } from "@continuum/system-one";
-import { captureLogs, FakeClassifier, overrideSettings } from "@continuum/test-utils";
+import { type IContainer, LEVELS, setContainerLocator } from "@shyftlabs/continuum-core";
+import { clearClassifierCache, type SystemOneClassifier } from "@shyftlabs/continuum-system-one";
+import { captureLogs, FakeClassifier, overrideSettings } from "@shyftlabs/continuum-test-utils";
 import { afterEach, beforeEach, type Mock, vi } from "vitest";
 import {
   AgentConfig,

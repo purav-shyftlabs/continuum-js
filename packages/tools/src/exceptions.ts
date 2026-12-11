@@ -1,5 +1,5 @@
 // Port of continuum/tools/exceptions.py: error hierarchy for tools and MCP.
-import { OrchestratorError, type OrchestratorErrorOptions } from "@continuum/core";
+import { OrchestratorError, type OrchestratorErrorOptions } from "@shyftlabs/continuum-core";
 
 /** Base exception for tool-related errors. */
 export class ToolError extends OrchestratorError {

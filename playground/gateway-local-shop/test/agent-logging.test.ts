@@ -1,8 +1,8 @@
 // Ported from playground/gateway-local-shop/test_agent_logging.py @ continuum 2.1.0 (fa2f7de)
 // The demo's own session line must not print the session id, and the session-failure lines must
 // not print the user id. No servers and no model: chat() is driven over stubs.
-import { InsecureConfigurationError, logId } from "@continuum/core";
-import { captureLogs, overrideSettings } from "@continuum/test-utils";
+import { InsecureConfigurationError, logId } from "@shyftlabs/continuum-core";
+import { captureLogs, overrideSettings } from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { LocalShopAgent } from "../src/agent.ts";

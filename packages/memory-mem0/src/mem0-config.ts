@@ -1,8 +1,8 @@
 // Translates the Python-shaped mem0 dict from `MemoryConfig.to_mem0_config()` into the config
 // mem0ai/oss (TS) reads (spec 05 §4.6). The mapping was read from mem0ai 3.3.1's ConfigManager and
 // factories (plan/spikes/SPIKE-mem0.md §c).
-import { isPlainObject } from "@continuum/core";
-import { type Mem0Config, MemoryConfigurationError } from "@continuum/memory";
+import { isPlainObject } from "@shyftlabs/continuum-core";
+import { type Mem0Config, MemoryConfigurationError } from "@shyftlabs/continuum-memory";
 
 /** Providers mem0ai 3.3.1 can build for each block Continuum emits. */
 const SUPPORTED: Readonly<Record<string, readonly string[]>> = {

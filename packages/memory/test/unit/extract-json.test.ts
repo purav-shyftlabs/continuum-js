@@ -3,7 +3,7 @@
 // real _extract_json into conformance/fixtures/memory/intelligence/extract-json.json) gives the
 // same value or error, and generated JSON obeys the parser's invariants.
 import { readFileSync } from "node:fs";
-import { pyDeepEqual } from "@continuum/core";
+import { pyDeepEqual } from "@shyftlabs/continuum-core";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { IntelligentMemoryClient, JsonDecodeError } from "../../src/index.js";

@@ -1,7 +1,7 @@
 // Ported from tests/unit/test_memory_adversarial.py @ continuum 2.1.0 (fa2f7de)
 // TestReviewedRowIsRenderedAsClean: the read path keys off the provenance label only, so a row a
 // reviewer cleared renders in the plain profile block. Row text and reviewer are generated.
-import { REVIEWED_KEY } from "@continuum/memory";
+import { REVIEWED_KEY } from "@shyftlabs/continuum-memory";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { renderMemoryContext } from "../../../src/execution/message-builder.js";

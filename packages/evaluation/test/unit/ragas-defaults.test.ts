@@ -1,5 +1,5 @@
 // Ported from tests/unit/test_issue04_temporal_eval.py @ continuum 2.1.0 (fa2f7de)
-// TestRagasThresholdConfigurable only; the other classes are in parse.test.ts, @continuum/temporal
+// TestRagasThresholdConfigurable only; the other classes are in parse.test.ts, @shyftlabs/continuum-temporal
 // and core. deepeval is mocked: constructing the evaluator needs no API key.
 import fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";

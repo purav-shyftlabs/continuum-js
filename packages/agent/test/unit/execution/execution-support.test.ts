@@ -1,7 +1,11 @@
 // TS-only: trace capture, ToolHandler and RunLifecycle invariants not covered by a Python test
 // (spec 01 §3.13, trace_capture.py). Messages, tool calls and results are generated.
-import { forkTraceContext, getCurrentTraceId, setTraceContext } from "@continuum/observability";
-import { TraceRecorder } from "@continuum/trace";
+import {
+  forkTraceContext,
+  getCurrentTraceId,
+  setTraceContext,
+} from "@shyftlabs/continuum-observability";
+import { TraceRecorder } from "@shyftlabs/continuum-trace";
 import fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";
 import { RunLifecycle } from "../../../src/execution/run-lifecycle.js";

@@ -43,9 +43,9 @@ import {
   SequentialAgent,
   SequentialConfig,
   TerminationType,
-} from "@continuum/agent";
-import { DebateAgent } from "@continuum/agent/workflow";
-import type { ToolExecutor } from "@continuum/tools";
+} from "@shyftlabs/continuum-agent";
+import { DebateAgent } from "@shyftlabs/continuum-agent/workflow";
+import type { ToolExecutor } from "@shyftlabs/continuum-tools";
 import {
   agent,
   CFG,

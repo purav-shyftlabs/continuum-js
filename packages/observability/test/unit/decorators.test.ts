@@ -1,6 +1,6 @@
 // TS-only: observe / traceTool / ObservationContext semantics (spec 06 §3.6, §4.4, §5.3). The span
 // client is a recording fake set as the trace client; names, payloads and errors are generated.
-import { ModelAccessDeniedError, pyStr } from "@continuum/core";
+import { ModelAccessDeniedError, pyStr } from "@shyftlabs/continuum-core";
 import fc from "fast-check";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {

@@ -2,7 +2,7 @@
 // user_id / conversation_id validation at AgentRunner._prepareRun (the SDK boundary): blank and
 // invisible-only ids become null, invisible characters are stripped, clean ids pass unchanged and
 // anything else rejects the run (never coerced, so two tenants cannot share a scope key).
-import { ContextWindowManager } from "@continuum/llm";
+import { ContextWindowManager } from "@shyftlabs/continuum-llm";
 import fc from "fast-check";
 import { beforeAll, describe, expect, it } from "vitest";
 import { createRunContext, type PrepareRunResult, ResponseStatus } from "../../../src/index.js";

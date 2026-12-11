@@ -1,8 +1,8 @@
 # Continuum Documentation
 
 Reference documentation for **Continuum for TypeScript**, the native TypeScript port of the Continuum
-agentic framework (Python `shyftlabs-continuum` 2.1.0). It ships as `@continuum/*` npm packages that
-share one version; `@continuum/continuum` re-exports the whole public API.
+agentic framework (Python `shyftlabs-continuum` 2.1.0). It ships as `@shyftlabs/continuum-*` npm packages that
+share one version; `shyftlabs-continuum` re-exports the whole public API.
 
 > **Note**: every `ts` code block in these docs is type-checked against the real packages in CI
 > (`pnpm docs:check`). Imports, option names, defaults and signatures match the source under
@@ -37,26 +37,26 @@ Temporal and Langfuse).
 
 | Python module | Package | Doc | What it gives you |
 |---|---|---|---|
-| `continuum` | `@continuum/continuum` | this page | The whole public API in one import |
-| `continuum.agent` | `@continuum/agent` | [agent.md](agent.md) | `BaseAgent`, `AgentRunner`, 9 workflow patterns, handoffs |
-| `continuum.llm` | `@continuum/llm`, `@continuum/llm-openai`, `@continuum/llm-anthropic` | [llm.md](llm.md) | `LLMClient`, provider routing, structured outputs, compression |
-| `continuum.llm.headroom` | `@continuum/headroom` | [llm.md](llm.md) | Headroom compression through the sidecar |
-| `continuum.memory` | `@continuum/memory`, `@continuum/memory-mem0` | [memory.md](memory.md) | mem0 + Qdrant/Milvus long-term memory; `IntelligentMemoryClient` |
-| `continuum.session` | `@continuum/session`, `@continuum/session-redis` | [session.md](session.md) | Redis-backed conversation history (Upstash on edge) |
-| `continuum.tools` | `@continuum/tools` | [tools.md](tools.md) | MCP servers (Stdio/SSE/StreamableHTTP), `ToolExecutor`, artifacts |
-| `continuum.system_one` | `@continuum/system-one` | [system-one.md](system-one.md) | Typed-decision classifiers (Jev, OpenRouter, local NLI) that routing, loops, quality gates and tool approval can opt into |
-| `continuum.observability` | `@continuum/observability` | [observability.md](observability.md) | Langfuse tracing, metrics, error reporter |
-| `continuum.agent.trace` | `@continuum/trace` | [agent.md](agent.md) | Decision traces (schema v2), stores, fork and diff |
-| `continuum.core` | `@continuum/runtime` | [core.md](core.md) | `Container`, `OrchestratorLifecycle`, health checks |
-| `continuum.connectors` | `@continuum/connectors` | [connectors.md](connectors.md) | Redis, vector store, Temporal and Langfuse connectors |
-| `continuum.temporal` | `@continuum/temporal` | [temporal/](temporal/getting-started.md) | Durable workflows, approval gates |
-| `continuum.evaluation` | `@continuum/evaluation` | [features.md](features.md#evaluation) | `EvaluatorAgent`, datasets, DeepEval metrics |
-| `continuum.cli` | `@continuum/cli` | [installation.md](installation.md) | `continuum up/down/status/logs`, `continuum mcp …` |
-| `continuum.config`, `protocols`, `exceptions`, `logging` | `@continuum/core` | [core.md §5-§8](core.md) | Settings, protocols, exception hierarchy, logging, async context |
+| `continuum` | `shyftlabs-continuum` | this page | The whole public API in one import |
+| `continuum.agent` | `@shyftlabs/continuum-agent` | [agent.md](agent.md) | `BaseAgent`, `AgentRunner`, 9 workflow patterns, handoffs |
+| `continuum.llm` | `@shyftlabs/continuum-llm`, `@shyftlabs/continuum-llm-openai`, `@shyftlabs/continuum-llm-anthropic` | [llm.md](llm.md) | `LLMClient`, provider routing, structured outputs, compression |
+| `continuum.llm.headroom` | `@shyftlabs/continuum-headroom` | [llm.md](llm.md) | Headroom compression through the sidecar |
+| `continuum.memory` | `@shyftlabs/continuum-memory`, `@shyftlabs/continuum-memory-mem0` | [memory.md](memory.md) | mem0 + Qdrant/Milvus long-term memory; `IntelligentMemoryClient` |
+| `continuum.session` | `@shyftlabs/continuum-session`, `@shyftlabs/continuum-session-redis` | [session.md](session.md) | Redis-backed conversation history (Upstash on edge) |
+| `continuum.tools` | `@shyftlabs/continuum-tools` | [tools.md](tools.md) | MCP servers (Stdio/SSE/StreamableHTTP), `ToolExecutor`, artifacts |
+| `continuum.system_one` | `@shyftlabs/continuum-system-one` | [system-one.md](system-one.md) | Typed-decision classifiers (Jev, OpenRouter, local NLI) that routing, loops, quality gates and tool approval can opt into |
+| `continuum.observability` | `@shyftlabs/continuum-observability` | [observability.md](observability.md) | Langfuse tracing, metrics, error reporter |
+| `continuum.agent.trace` | `@shyftlabs/continuum-trace` | [agent.md](agent.md) | Decision traces (schema v2), stores, fork and diff |
+| `continuum.core` | `@shyftlabs/continuum-runtime` | [core.md](core.md) | `Container`, `OrchestratorLifecycle`, health checks |
+| `continuum.connectors` | `@shyftlabs/continuum-connectors` | [connectors.md](connectors.md) | Redis, vector store, Temporal and Langfuse connectors |
+| `continuum.temporal` | `@shyftlabs/continuum-temporal` | [temporal/](temporal/getting-started.md) | Durable workflows, approval gates |
+| `continuum.evaluation` | `@shyftlabs/continuum-evaluation` | [features.md](features.md#evaluation) | `EvaluatorAgent`, datasets, DeepEval metrics |
+| `continuum.cli` | `@shyftlabs/continuum-cli` | [installation.md](installation.md) | `continuum up/down/status/logs`, `continuum mcp …` |
+| `continuum.config`, `protocols`, `exceptions`, `logging` | `@shyftlabs/continuum-core` | [core.md §5-§8](core.md) | Settings, protocols, exception hierarchy, logging, async context |
 
 TS-only pages: [`runtime-support.md`](runtime-support.md) (Node/Bun/Deno/edge per package),
 [`migration-from-python.md`](migration-from-python.md), [`interop.md`](interop.md),
-[`testing.md`](testing.md) (container injection, `@continuum/system-one/testing`, cassettes), and
+[`testing.md`](testing.md) (container injection, `@shyftlabs/continuum-system-one/testing`, cassettes), and
 [`versioning.md`](versioning.md).
 
 ---
@@ -67,9 +67,10 @@ TS-only pages: [`runtime-support.md`](runtime-support.md) (Node/Bun/Deno/edge pe
   `await`. Python's few `*_sync` mirrors do not exist in TypeScript (JavaScript cannot block on a
   Promise); await the async method instead.
 - **Direct provider SDKs**: Continuum calls `openai`, `@anthropic-ai/sdk`, and Gemini through its
-  OpenAI-compatible endpoint (the `openai` SDK), as Python does. **No LiteLLM** anywhere. Providers are
-  optional peers, registered by importing `@continuum/llm-openai/register` and
-  `@continuum/llm-anthropic/register`.
+  OpenAI-compatible endpoint (the `openai` SDK), as Python does. **No LiteLLM** anywhere. Importing
+  `shyftlabs-continuum` registers every provider; with the scoped packages they are optional peers,
+  registered by importing `@shyftlabs/continuum-llm-openai/register` and
+  `@shyftlabs/continuum-llm-anthropic/register`.
 - **Provider routing by model prefix** (unchanged from Python): `gemini/...` → Gemini,
   `claude-…` / `anthropic/...` → Anthropic, everything else → OpenAI.
 - **MCP-native tooling**: every tool is exposed via the Model Context Protocol
@@ -91,7 +92,7 @@ TS-only pages: [`runtime-support.md`](runtime-support.md) (Node/Bun/Deno/edge pe
 ## Runnable example apps
 
 The `playground/` tree holds end-to-end example apps, ported from the Python repo with the same routes,
-ports and JSON keys (each is a private workspace package `@continuum/playground-<app>`):
+ports and JSON keys (each is a private workspace package `@shyftlabs/continuum-playground-<app>`):
 
 | Path | Demonstrates |
 |---|---|

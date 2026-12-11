@@ -1,4 +1,4 @@
-// Public barrel of @continuum/evaluation (continuum/evaluation/__init__.py `__all__`). The optional
+// Public barrel of @shyftlabs/continuum-evaluation (continuum/evaluation/__init__.py `__all__`). The optional
 // DeepEvalEvaluator and RagasEvaluator live on their own subpaths (07-WP8), so the root never
 // imports deepeval.
 export {

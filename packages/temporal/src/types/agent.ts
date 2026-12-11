@@ -1,5 +1,5 @@
 // Type-only structural stand-ins for the agent group's classes. Nothing here has behaviour.
-// Replace each with `import type { ... } from "@continuum/agent"` when its owner lands.
+// Replace each with `import type { ... } from "@shyftlabs/continuum-agent"` when its owner lands.
 
 /** Structural `BaseAgent` (owner: 01-WP2). The registry only needs the name. */
 export interface BaseAgent {

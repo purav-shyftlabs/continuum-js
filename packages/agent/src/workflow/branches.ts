@@ -2,7 +2,7 @@
 // `asyncio.create_task` + `asyncio.wait(timeout=..., return_when=ALL_COMPLETED)` + `task.cancel()`
 // (spec 02 §4.1). Promises cannot be cancelled, so a branch still running at the timeout gets its
 // AbortSignal fired and its recorder closed, and is never awaited again.
-import type { TraceRecorder } from "@continuum/trace";
+import type { TraceRecorder } from "@shyftlabs/continuum-trace";
 import type { AgentResponse } from "../types/response.js";
 import type { RunContext } from "../types/run-context.js";
 import { pyError } from "../utils/py-compat.js";

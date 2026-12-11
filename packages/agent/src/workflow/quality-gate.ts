@@ -6,8 +6,13 @@
 // above the threshold passes the draft with no judge call. Anything else (a lower P, a backend
 // error, the kill switch) returns null and the LLM judge decides exactly as without the classifier.
 // validateGateSettings and VERDICT_MODES live in config.ts (config must not import the workflow).
-import { getLogger, pyFloatRepr } from "@continuum/core";
-import { BinaryQuestion, classify, SystemOneError, systemOneDisabled } from "@continuum/system-one";
+import { getLogger, pyFloatRepr } from "@shyftlabs/continuum-core";
+import {
+  BinaryQuestion,
+  classify,
+  SystemOneError,
+  systemOneDisabled,
+} from "@shyftlabs/continuum-system-one";
 
 export { VERDICT_MODES, validateGateSettings } from "../config.js";
 

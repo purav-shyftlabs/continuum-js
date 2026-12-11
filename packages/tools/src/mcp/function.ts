@@ -1,7 +1,7 @@
 // Port of continuum/tools/mcp.py L1723-2115: in-process function tools and MCPServerFunction.
 // Python built schemas from type hints; JS has none, so a tool declares a zod object or a JSON
 // Schema explicitly (spec 04 section 4).
-import { getLogger, isPlainObject, pyJsonDumps, pyRepr, pyStr } from "@continuum/core";
+import { getLogger, isPlainObject, pyJsonDumps, pyRepr, pyStr } from "@shyftlabs/continuum-core";
 import { MCPError, ToolArgumentError } from "../exceptions.js";
 import { validateArgumentsAgainstSchema } from "../schema.js";
 import type { MCPTool, ToolContextConfig } from "../types.js";

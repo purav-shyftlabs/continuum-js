@@ -1,7 +1,7 @@
 // TS-only: generated-data invariants for the 04-WP1 foundations (spec 04 sections 3.1-3.3). Byte
 // parity with Python is checked by the golden cases in conformance/fixtures/tools.
-import { getLogger, maskValue, OrchestratorError, pyLen } from "@continuum/core";
-import { stripHiddenChars } from "@continuum/llm";
+import { getLogger, maskValue, OrchestratorError, pyLen } from "@shyftlabs/continuum-core";
+import { stripHiddenChars } from "@shyftlabs/continuum-llm";
 import fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";
 import {

@@ -1,13 +1,13 @@
-# @continuum/temporal
+# @shyftlabs/continuum-temporal
 
 Temporal integration for Continuum agents (port of `continuum.temporal`).
 
 ```bash
-npm install @continuum/temporal @temporalio/client @temporalio/worker @temporalio/workflow @temporalio/activity
+npm install @shyftlabs/continuum-temporal @temporalio/client @temporalio/worker @temporalio/workflow @temporalio/activity
 ```
 
 ```ts
-import { AgentStep, WorkflowInput } from "@continuum/temporal/types";
+import { AgentStep, WorkflowInput } from "@shyftlabs/continuum-temporal/types";
 
 const input = WorkflowInput.parse({
   steps: [AgentStep.parse({ agent_name: "researcher" }), AgentStep.parse({ agent_name: "writer" })],
@@ -20,11 +20,11 @@ console.log(JSON.stringify(input)); // the same payload JSON a Python worker acc
 ```
 
 
-- `@continuum/temporal/types` — pure, works anywhere: the workflow payload models (`AgentStep`,
+- `@shyftlabs/continuum-temporal/types` — pure, works anywhere: the workflow payload models (`AgentStep`,
   `ApprovalStep`, `WorkflowInput`, `WorkflowResult`, ...; `X.parse(data)` validates and fills
   defaults), `parseStep`, `isAuthorized`, `TemporalConfig`, the Temporal errors and the
   `AgentRegistry`. It imports no `@temporalio/*` package.
-- `@continuum/temporal` — everything above plus the runtime (workflows, activities, client, worker,
+- `@shyftlabs/continuum-temporal` — everything above plus the runtime (workflows, activities, client, worker,
   human-in-the-loop), which is Node only and needs the `@temporalio/*` peers.
 
 The agent registry is per module instance: each `worker_threads` thread has its own registry.

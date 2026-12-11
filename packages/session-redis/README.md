@@ -1,25 +1,25 @@
-# @continuum/session-redis
+# @shyftlabs/continuum-session-redis
 
-Redis session providers for `@continuum/session`, byte-compatible with the Python SDK
+Redis session providers for `@shyftlabs/continuum-session`, byte-compatible with the Python SDK
 (`continuum.session.providers.redis`): Python and TypeScript processes share one session store.
 
 ```bash
-npm install @continuum/session @continuum/session-redis ioredis     # or @upstash/redis on edge
+npm install @shyftlabs/continuum-session @shyftlabs/continuum-session-redis ioredis     # or @upstash/redis on edge
 ```
 
 
 | Entry | Provider | Name | Transport |
 |---|---|---|---|
-| `@continuum/session-redis` | `RedisSessionProvider` | `"redis"` | ioredis (Node, Bun), optional peer `ioredis` |
-| `@continuum/session-redis/upstash` | `UpstashRedisSessionProvider` | `"upstash"` | Upstash REST (edge), optional peer `@upstash/redis` |
+| `@shyftlabs/continuum-session-redis` | `RedisSessionProvider` | `"redis"` | ioredis (Node, Bun), optional peer `ioredis` |
+| `@shyftlabs/continuum-session-redis/upstash` | `UpstashRedisSessionProvider` | `"upstash"` | Upstash REST (edge), optional peer `@upstash/redis` |
 
 Importing an entry registers its provider name with `registerProvider`, the way Python registers
 `redis` when the `redis` package imports. The in-memory fallback (`MemorySessionProvider`, `"memory"`)
-lives in `@continuum/session`.
+lives in `@shyftlabs/continuum-session`.
 
 ```ts
-import { SessionConfig } from "@continuum/session";
-import { RedisSessionProvider } from "@continuum/session-redis";
+import { SessionConfig } from "@shyftlabs/continuum-session";
+import { RedisSessionProvider } from "@shyftlabs/continuum-session-redis";
 
 const provider = new RedisSessionProvider(new SessionConfig());
 if (await provider.aping()) {
@@ -34,8 +34,8 @@ byte-identical), or let the provider build one from `UPSTASH_REDIS_REST_URL` /
 
 ```ts
 import { Redis } from "@upstash/redis";
-import { SessionConfig } from "@continuum/session";
-import { UpstashRedisSessionProvider } from "@continuum/session-redis/upstash";
+import { SessionConfig } from "@shyftlabs/continuum-session";
+import { UpstashRedisSessionProvider } from "@shyftlabs/continuum-session-redis/upstash";
 
 const url = process.env.UPSTASH_REDIS_REST_URL ?? "";
 const token = process.env.UPSTASH_REDIS_REST_TOKEN ?? "";

@@ -17,7 +17,7 @@ alongside the built-ins.
 Workflow code runs inside Temporal's deterministic V8 sandbox. **No I/O
 allowed** — every side effect must go through an activity. Keep workflow modules free of Node
 built-ins and of SDK runtime code: import `@temporalio/workflow` and, for types only,
-`@continuum/temporal/types`.
+`@shyftlabs/continuum-temporal/types`.
 
 ```ts
 // translation-workflows.ts (a workflows module: bundled, deterministic)
@@ -26,7 +26,7 @@ import type {
   AgentActivityParams,
   AgentActivityResult,
   WorkflowResult,
-} from "@continuum/temporal/types";
+} from "@shyftlabs/continuum-temporal/types";
 
 type AgentActivities = {
   run_agent_activity(params: AgentActivityParams): Promise<AgentActivityResult>;
@@ -80,7 +80,7 @@ export async function TranslationFanoutWorkflow(inputText: string): Promise<Work
 
 ```ts
 import { fileURLToPath } from "node:url";
-import { getAgentRegistry, getTemporalClient, getWorkerManager } from "@continuum/continuum/temporal";
+import { getAgentRegistry, getTemporalClient, getWorkerManager } from "shyftlabs-continuum/temporal";
 
 const client = getTemporalClient();
 await client.connect();
@@ -97,7 +97,7 @@ absolute path; `.ts` and `.js` modules both bundle.
 ### Submit it
 
 ```ts
-import { getTemporalClient } from "@continuum/continuum/temporal";
+import { getTemporalClient } from "shyftlabs-continuum/temporal";
 
 const client = getTemporalClient();
 await client.connect();
@@ -128,7 +128,7 @@ export async function fetch_url_activity(url: string): Promise<string> {
 ### Register with the worker
 
 ```ts
-import { getWorkerManager } from "@continuum/continuum/temporal";
+import { getWorkerManager } from "shyftlabs-continuum/temporal";
 
 declare function fetch_url_activity(url: string): Promise<string>; // from ./activities.ts
 
@@ -140,7 +140,7 @@ getWorkerManager().registerActivity("fetch_url_activity", fetch_url_activity);
 ```ts
 // in a workflows module
 import { proxyActivities } from "@temporalio/workflow";
-import type { AgentActivityParams, AgentActivityResult, WorkflowResult } from "@continuum/temporal/types";
+import type { AgentActivityParams, AgentActivityResult, WorkflowResult } from "@shyftlabs/continuum-temporal/types";
 
 const { fetch_url_activity } = proxyActivities<{ fetch_url_activity(url: string): Promise<string> }>({
   startToCloseTimeout: "60s",
@@ -179,7 +179,7 @@ generator), and Node built-ins are not available at all.
   workflow's (replayed) time; use it as such, never as a timer
 - `setTimeout` / `setInterval` for waiting — use `sleep(...)` or `condition(...)`
 - `fetch`, `node:fs`, database clients, `process.env` reads — call activities instead
-- Import `@continuum/continuum`, `@continuum/core` logging or the agent registry in workflow code;
+- Import `shyftlabs-continuum`, `@shyftlabs/continuum-core` logging or the agent registry in workflow code;
   log with `log` from `@temporalio/workflow`
 - Module-level side effects (connections, timers) in a workflows module
 
@@ -221,7 +221,7 @@ export async function MyWorkflow(): Promise<string> {
 Signal from outside:
 
 ```ts
-import { getTemporalClient } from "@continuum/continuum/temporal";
+import { getTemporalClient } from "shyftlabs-continuum/temporal";
 
 await getTemporalClient().signalWorkflow("workflow-id", "inject_input", "hello");
 ```
@@ -229,7 +229,7 @@ await getTemporalClient().signalWorkflow("workflow-id", "inject_input", "hello")
 Query from outside:
 
 ```ts
-import { getTemporalClient } from "@continuum/continuum/temporal";
+import { getTemporalClient } from "shyftlabs-continuum/temporal";
 
 const status = await getTemporalClient().queryWorkflow("workflow-id", "get_status");
 ```
@@ -265,7 +265,7 @@ Set `heartbeatTimeout: "30s"` in the `proxyActivities` options of the calling wo
 
 ```ts
 import { proxyActivities } from "@temporalio/workflow";
-import type { AgentActivityParams, AgentActivityResult } from "@continuum/temporal/types";
+import type { AgentActivityParams, AgentActivityResult } from "@shyftlabs/continuum-temporal/types";
 
 const { run_agent_activity } = proxyActivities<{
   run_agent_activity(params: AgentActivityParams): Promise<AgentActivityResult>;

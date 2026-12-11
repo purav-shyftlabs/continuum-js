@@ -12,7 +12,7 @@ import {
   savePins,
   snapshotToolDigests,
   ToolTrustConfig,
-} from "@continuum/tools";
+} from "@shyftlabs/continuum-tools";
 import { describe, expect, it } from "vitest";
 import { serve, tool, withLogs } from "../../../tools/test/unit/session-fakes.js";
 import { parseArgs } from "../../src/index.js";

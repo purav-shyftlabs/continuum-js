@@ -1,4 +1,4 @@
-// @continuum/cli: port of continuum.cli (the `continuum` command) and the bundled infra assets.
+// @shyftlabs/continuum-cli: port of continuum.cli (the `continuum` command) and the bundled infra assets.
 export {
   buildComposeCommand,
   composeFilePath,

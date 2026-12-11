@@ -1,13 +1,13 @@
 // The extra LLM passes of continuum/agent/execution/executor.py: the reasoning pass, the text-mode
 // ReAct loop (unused in 2.1.0, kept for parity) and structured-output resolution.
-import { getLogger, logContent, pyJsonDumps, pySlice, pyStr } from "@continuum/core";
+import { getLogger, logContent, pyJsonDumps, pySlice, pyStr } from "@shyftlabs/continuum-core";
 import {
   coerceAndValidate,
   isOutputSchema,
   LLMConfig,
   schemaPrompt,
   toOpenaiResponseFormat,
-} from "@continuum/llm";
+} from "@shyftlabs/continuum-llm";
 import type { BaseAgent } from "../base.js";
 import { MaxTurnsExceededError } from "../exceptions.js";
 import { ResponseStatus } from "../types/enums.js";

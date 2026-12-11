@@ -1,7 +1,7 @@
-// Public barrel of @continuum/memory-mem0: the mem0 memory provider and its pre-write gate.
+// Public barrel of @shyftlabs/continuum-memory-mem0: the mem0 memory provider and its pre-write gate.
 // Importing it registers the "mem0" provider when mem0ai is installed, as Python's
 // continuum/memory/providers/__init__.py does when `mem0` imports.
-import { registerProvider } from "@continuum/memory";
+import { registerProvider } from "@shyftlabs/continuum-memory";
 import { MEM0_AVAILABLE } from "./mem0-module.js";
 import { Mem0Provider } from "./mem0-provider.js";
 

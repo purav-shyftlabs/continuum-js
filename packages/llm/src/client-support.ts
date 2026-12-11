@@ -1,6 +1,6 @@
 // LLMClient support (continuum/llm/client.py): the RPM rate limiter, the total-deadline runner, the
 // chat option types and the span-input mapper. Split from client.ts to keep files small.
-import { getLogger, type PolicyStore, pyFixed, pyStr } from "@continuum/core";
+import { getLogger, type PolicyStore, pyFixed, pyStr } from "@shyftlabs/continuum-core";
 import type { LLMConfig } from "./config.js";
 import type { PriorityDispatcher, TwoLevelDispatcher } from "./dispatcher.js";
 import { LLMTimeoutError } from "./exceptions.js";

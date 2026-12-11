@@ -1,6 +1,10 @@
-// observability conformance: the cases in fixtures/observability against @continuum/observability.
-import { AccessPolicy, PolicyStore, settings, useActivePolicy } from "@continuum/core";
-import { ObservabilityConfig, redactForTelemetry, toLangfuseUsage } from "@continuum/observability";
+// observability conformance: the cases in fixtures/observability against @shyftlabs/continuum-observability.
+import { AccessPolicy, PolicyStore, settings, useActivePolicy } from "@shyftlabs/continuum-core";
+import {
+  ObservabilityConfig,
+  redactForTelemetry,
+  toLangfuseUsage,
+} from "@shyftlabs/continuum-observability";
 import { defineArea } from "./cases.js";
 
 interface PolicyInput {

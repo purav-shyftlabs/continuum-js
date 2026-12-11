@@ -7,16 +7,16 @@
 // The UI is a glassbox: alongside the chat it shows, per turn, the run's data-label taint, which
 // model answered (and whether the cloud model was denied), and every gate decision. The page is
 // public/index.html, extracted verbatim from web.py's HTML_PAGE.
-import "@continuum/llm-openai/register";
+import "@shyftlabs/continuum-llm-openai/register";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { getLogger, logOpts, pyJsonDumps, pyStr, setupLogging } from "@continuum/core";
-import { PROVENANCE_LABELS_KEY, REVIEWED_KEY } from "@continuum/memory";
-import { redactForTelemetry } from "@continuum/observability";
-import { bindPrincipal } from "@continuum/session";
-import { MCPServerUnreviewedError } from "@continuum/tools";
 import { serve } from "@hono/node-server";
 import { zValidator } from "@hono/zod-validator";
+import { getLogger, logOpts, pyJsonDumps, pyStr, setupLogging } from "@shyftlabs/continuum-core";
+import { PROVENANCE_LABELS_KEY, REVIEWED_KEY } from "@shyftlabs/continuum-memory";
+import { redactForTelemetry } from "@shyftlabs/continuum-observability";
+import { bindPrincipal } from "@shyftlabs/continuum-session";
+import { MCPServerUnreviewedError } from "@shyftlabs/continuum-tools";
 import { type Context, Hono } from "hono";
 import { stream } from "hono/streaming";
 import { z } from "zod";

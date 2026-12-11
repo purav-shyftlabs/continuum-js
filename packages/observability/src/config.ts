@@ -1,5 +1,5 @@
 // Port of continuum/observability/config.py: observability settings (spec 06 §3.3).
-import { settings } from "@continuum/core";
+import { settings } from "@shyftlabs/continuum-core";
 import { z } from "zod";
 
 // Defaults are functions, so `settings` is read on every construction (pydantic default_factory).

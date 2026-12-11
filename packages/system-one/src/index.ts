@@ -1,7 +1,7 @@
 // Port of continuum/system_one/__init__.py: fast, typed judgements seams can opt into.
 // Nothing here is on by default; each seam opts in, and SYSTEM_ONE_DISABLED=1 sends every seam
 // back to its previous behaviour. Backends live at subpaths (07-WP2/WP3), never imported here.
-export type { ISystemOneClassifier } from "@continuum/core";
+export type { ISystemOneClassifier } from "@shyftlabs/continuum-core";
 export {
   SystemOneAccessDeniedError,
   SystemOneBackendError,

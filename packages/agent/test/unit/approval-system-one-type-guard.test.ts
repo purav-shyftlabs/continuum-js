@@ -1,6 +1,6 @@
 // TS-only regression: a non-string auto_approve_tools / no_auto_approve_with_labels pattern makes
 // the System One handler raise (Python fnmatch: TypeError), which request_approval turns into a denial.
-import { useCleanSystemOneState } from "@continuum/test-utils";
+import { useCleanSystemOneState } from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { requestApproval } from "../../src/index.js";

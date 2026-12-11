@@ -1,4 +1,4 @@
-// Core's copy of @continuum/test-utils overrideSettings: core's composite tsconfig cannot include
+// Core's copy of @shyftlabs/continuum-test-utils overrideSettings: core's composite tsconfig cannot include
 // test-utils sources. Patches the live settings singleton until the current test finishes.
 import { onTestFinished } from "vitest";
 import { type SettingsValues, settings } from "../../../src/index.js";

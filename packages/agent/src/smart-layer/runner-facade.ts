@@ -1,7 +1,7 @@
 // Port of continuum/agent/smart_layer/runner_facade.py: classify + complete for a model_tier
 // RouterAgent turn (golden cases in conformance/fixtures/workflow/model-tier.json).
-import { env, getLogger, pyRound, pyStrip, settings } from "@continuum/core";
-import { LLMConfig } from "@continuum/llm";
+import { env, getLogger, pyRound, pyStrip, settings } from "@shyftlabs/continuum-core";
+import { LLMConfig } from "@shyftlabs/continuum-llm";
 import type { RouterConfig } from "../config-workflow.js";
 import { enrichConfigForGateway } from "../execution/executor-helpers.js";
 import type { RunContext } from "../types/run-context.js";

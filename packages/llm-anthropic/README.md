@@ -1,4 +1,4 @@
-# @continuum/llm-anthropic
+# @shyftlabs/continuum-llm-anthropic
 
 The Anthropic LLM provider of Continuum (port of `continuum.llm.providers.anthropic_provider`):
 `AnthropicProvider` calls Claude through `@anthropic-ai/sdk`, converting Continuum's OpenAI-style
@@ -6,15 +6,15 @@ messages and tools to Anthropic's format, enforcing output schemas through force
 learning (once per process) which models reject an explicit `temperature`.
 
 `@anthropic-ai/sdk` is a peer dependency. Import the side-effect module to route `claude/`,
-`anthropic/` and `claude-` models through `getProvider` from `@continuum/llm`:
+`anthropic/` and `claude-` models through `getProvider` from `@shyftlabs/continuum-llm`:
 
 ```bash
-npm install @continuum/llm @continuum/llm-anthropic @anthropic-ai/sdk
+npm install @shyftlabs/continuum-llm @shyftlabs/continuum-llm-anthropic @anthropic-ai/sdk
 ```
 
 ```ts
-import "@continuum/llm-anthropic/register";
-import { LLMClient, LLMConfig } from "@continuum/llm";
+import "@shyftlabs/continuum-llm-anthropic/register";
+import { LLMClient, LLMConfig } from "@shyftlabs/continuum-llm";
 
 const llm = new LLMClient({ config: new LLMConfig({ model: "claude-haiku-4-5" }) });
 const res = await llm.chat([{ role: "user", content: "Say hi" }]);

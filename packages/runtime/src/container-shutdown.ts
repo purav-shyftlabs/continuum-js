@@ -1,8 +1,8 @@
 // Container.shutdown() (spec 06 §3.10): the ordered async shutdown, kept apart for file size.
 
-import { getLogger, type OrchestratorLogger, settings } from "@continuum/core";
-import type { LLMClient } from "@continuum/llm";
-import type { BaseSessionProvider } from "@continuum/session";
+import { getLogger, type OrchestratorLogger, settings } from "@shyftlabs/continuum-core";
+import type { LLMClient } from "@shyftlabs/continuum-llm";
+import type { BaseSessionProvider } from "@shyftlabs/continuum-session";
 import type { Container } from "./container.js";
 import { TimeoutError, withTimeout } from "./timeout.js";
 

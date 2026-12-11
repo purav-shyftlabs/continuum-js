@@ -16,7 +16,7 @@
 //   * service.yaml one page of config      → via the `read` tool: on Headroom's
 //                                            DEFAULT_EXCLUDE_TOOLS, never touched
 //   * postmortem   ~6,000 words of prose   → Kompress candidate (scenario 9)
-import { pyReprStr } from "@continuum/core";
+import { pyReprStr } from "@shyftlabs/continuum-core";
 
 /** Python's `random.Random(seed)` subset used here, on a seeded mulberry32. */
 export interface Rng {

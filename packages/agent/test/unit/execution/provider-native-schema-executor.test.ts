@@ -2,14 +2,14 @@
 // TestAnthropicStructuredOutputEndToEnd: the real Executor and the real LLMClient against a mocked
 // Anthropic SDK. The schema goes out as a forced tool and comes back as a validated object in
 // AgentResponse.structuredOutput, with the JSON in content too. Payloads are generated; the other
-// classes are in @continuum/llm-anthropic and @continuum/llm-openai.
+// classes are in @shyftlabs/continuum-llm-anthropic and @shyftlabs/continuum-llm-openai.
 import {
   __registryForTests,
   defineOutputSchema,
   LLMClient,
   STRUCTURED_OUTPUT_TOOL,
-} from "@continuum/llm";
-import { AnthropicProvider } from "@continuum/llm-anthropic";
+} from "@shyftlabs/continuum-llm";
+import { AnthropicProvider } from "@shyftlabs/continuum-llm-anthropic";
 import fc from "fast-check";
 import { afterEach, describe, expect, it } from "vitest";
 import { z } from "zod";

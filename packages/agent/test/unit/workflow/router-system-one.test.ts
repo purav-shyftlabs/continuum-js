@@ -3,20 +3,20 @@
 // "none". A missing backend is a construction error, the kill switch sends it back to the LLM route,
 // and a classifier that fails means "no route" (the fallback agent), never a guess. Distributions,
 // confidences and requests are generated.
-import { AccessPolicy, PolicyStore, useActivePolicy } from "@continuum/core";
-import { SpanScope } from "@continuum/observability";
+import { AccessPolicy, PolicyStore, useActivePolicy } from "@shyftlabs/continuum-core";
+import { SpanScope } from "@shyftlabs/continuum-observability";
 import {
   registerBackend,
   type SystemOneClassifier,
   SystemOneNotConfiguredError,
-} from "@continuum/system-one";
+} from "@shyftlabs/continuum-system-one";
 import {
   captureLogs,
   FakeClassifier,
   LEVELS,
   overrideSettings,
   useCleanSystemOneState,
-} from "@continuum/test-utils";
+} from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { describe, expect, it, type Mock, vi } from "vitest";
 import { AgentResponse, Route, RouterConfig } from "../../../src/index.js";

@@ -9,9 +9,9 @@ import {
   logOpts,
   pyFixed,
   pyStr,
-} from "@continuum/core";
-import { PROVENANCE_LABELS_KEY } from "@continuum/memory";
-import { observe } from "@continuum/observability";
+} from "@shyftlabs/continuum-core";
+import { PROVENANCE_LABELS_KEY } from "@shyftlabs/continuum-memory";
+import { observe } from "@shyftlabs/continuum-observability";
 import type { BaseAgent } from "../base.js";
 import { MemoryAccessDeniedError, MemoryReviewRequiredError } from "../exceptions.js";
 import type { IMemoryService } from "../interfaces/service-interface.js";

@@ -3,10 +3,10 @@
 // key computation strips whitespace ids to an anonymous UUID and rejects malformed ones, while the
 // layers below the boundary (RunContext, MemoryScope) stay unguarded pass-throughs. Checkpoint 1 and
 // the CLI/boundary cases are ported in packages/core/test/unit/whitespace-user-id-journey.test.ts.
-import { InvalidIdentifierError, pyStrip } from "@continuum/core";
-import { MemoryScope } from "@continuum/memory";
-import { SessionConfig } from "@continuum/session";
-import { RedisSessionProvider } from "@continuum/session-redis";
+import { InvalidIdentifierError, pyStrip } from "@shyftlabs/continuum-core";
+import { MemoryScope } from "@shyftlabs/continuum-memory";
+import { SessionConfig } from "@shyftlabs/continuum-session";
+import { RedisSessionProvider } from "@shyftlabs/continuum-session-redis";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { createRunContext, RunContext } from "../../../src/index.js";

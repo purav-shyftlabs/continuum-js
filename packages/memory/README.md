@@ -1,19 +1,19 @@
-# @continuum/memory
+# @shyftlabs/continuum-memory
 
 Long-term memory for Continuum agents (port of `continuum.memory`): `MemoryConfig`, `MemoryClient`
 (scoping, the `memory:<op>:<scope>` policy gate, provenance, hidden-character stripping) with the
 global-client helpers, memory scopes and the scope registry, memory data models, the memory error
 hierarchy, the `BaseMemoryProvider` contract and the provider registry. The mem0 provider ships in
-`@continuum/memory-mem0`; `await MemoryClient.create()` loads it when it is installed.
+`@shyftlabs/continuum-memory-mem0`; `await MemoryClient.create()` loads it when it is installed.
 
 ```bash
-npm install @continuum/memory @continuum/memory-mem0 mem0ai@3.3.1 better-sqlite3
+npm install @shyftlabs/continuum-memory @shyftlabs/continuum-memory-mem0 mem0ai@3.3.1 better-sqlite3
 ```
 
 ```ts
-import { MemoryClient } from "@continuum/memory";
+import { MemoryClient } from "@shyftlabs/continuum-memory";
 
-const memory = await MemoryClient.create(); // loads @continuum/memory-mem0 when installed
+const memory = await MemoryClient.create(); // loads @shyftlabs/continuum-memory-mem0 when installed
 await memory.add([{ role: "user", content: "I have a beagle named Max." }], { userId: "user-123" });
 const found = await memory.search("pets", { userId: "user-123" });
 for (const m of found.results) console.log(m.memory, m.score);

@@ -22,7 +22,7 @@ function pkgOf(l: { version: string; subpaths: string[]; dep: string; bin: boole
     require: { types: `./dist/${p}index.d.cts`, default: `./dist/${p}index.cjs` },
   });
   return {
-    name: "@continuum/x",
+    name: "@shyftlabs/continuum-x",
     version: l.version,
     exports: Object.fromEntries([
       [".", entry("")],
@@ -31,7 +31,7 @@ function pkgOf(l: { version: string; subpaths: string[]; dep: string; bin: boole
     main: "./dist/index.cjs",
     types: "./dist/index.d.ts",
     ...(l.bin ? { bin: { x: "dist/bin.js" } } : {}),
-    dependencies: { [`@continuum/${l.dep}`]: l.version },
+    dependencies: { [`@shyftlabs/continuum-${l.dep}`]: l.version },
   };
 }
 
@@ -65,7 +65,7 @@ describe("tarballProblems", () => {
           const dropped = files[1 + (i % (files.length - 1))] as string; // keep package.json
           const got = tarballProblems(
             [...files.filter((f) => f !== dropped), extra],
-            { ...pkg, dependencies: { [`@continuum/${l.dep}`]: "workspace:*" } },
+            { ...pkg, dependencies: { [`@shyftlabs/continuum-${l.dep}`]: "workspace:*" } },
             `${l.version}.1`,
           );
           expect(got).toContain(`missing ${dropped}`);

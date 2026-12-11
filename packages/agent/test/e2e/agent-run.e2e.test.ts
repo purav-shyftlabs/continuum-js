@@ -2,7 +2,7 @@
 //
 // Full agent execution with a real LLM: response, instructions, usage, clones and an LLM judge.
 // Skipped without an LLM key (`skip_if_no_api_key`) or on a credential error (`@skip_on_api_error`).
-import { EvalCase, EvaluatorAgent } from "@continuum/evaluation";
+import { EvalCase, EvaluatorAgent } from "@shyftlabs/continuum-evaluation";
 import { describe, expect, it } from "vitest";
 import { AgentConfig, AgentRunner, BaseAgent, createRunContext } from "../../src/index.js";
 import { live, noMemory } from "./live.js";

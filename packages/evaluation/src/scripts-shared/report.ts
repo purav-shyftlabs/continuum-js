@@ -1,7 +1,7 @@
 // Save and summary helpers shared by both dataset scripts (save_cases, save_results, print_summary).
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
-import { compareCodePoints, pyFixed, pyLen, pyStr } from "@continuum/core";
+import { compareCodePoints, pyFixed, pyLen, pyStr } from "@shyftlabs/continuum-core";
 import { pyFsum } from "../py.js";
 import type { EvalCase, EvalResult } from "../types.js";
 

@@ -1,8 +1,15 @@
 // Port of continuum/agent/workflow/planner.py: PlannerAgent decomposes a goal into a JSON plan with
 // one LLM call, then executes the steps (single-agent or agent-pool mode), optionally replanning.
-import { getLogger, locateContainer, logContent, pySlice, pyStr, pyStrip } from "@continuum/core";
-import { SpanScope } from "@continuum/observability";
-import { type DecisionTrace, StepKind, type TraceRecorder } from "@continuum/trace";
+import {
+  getLogger,
+  locateContainer,
+  logContent,
+  pySlice,
+  pyStr,
+  pyStrip,
+} from "@shyftlabs/continuum-core";
+import { SpanScope } from "@shyftlabs/continuum-observability";
+import { type DecisionTrace, StepKind, type TraceRecorder } from "@shyftlabs/continuum-trace";
 import { BaseAgent } from "../base.js";
 import type { BaseAgentInit } from "../base-types.js";
 import { PlanningConfig } from "../config-workflow.js";

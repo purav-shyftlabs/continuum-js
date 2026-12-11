@@ -91,7 +91,7 @@ export function documentedPages(root: string = ROOT): string[] {
   return pages;
 }
 
-/** `@continuum/<pkg>[/<sub>]` -> its source file, read from each package.json `exports`. */
+/** `@shyftlabs/continuum-<pkg>[/<sub>]` -> its source file, read from each package.json `exports`. */
 export function workspacePaths(root: string = ROOT): Record<string, string[]> {
   const paths: Record<string, string[]> = {};
   for (const dir of readdirSync(join(root, "packages"))) {
@@ -125,7 +125,7 @@ function entryOf(value: unknown): string | undefined {
 /**
  * Links the third-party packages the workspace packages depend on (zod, openai, ...) and
  * `@types/node` into `<workDir>/node_modules`, so snippets resolve them as a user's project would,
- * at the versions the SDK uses. `@continuum/*` resolves through `paths` instead.
+ * at the versions the SDK uses. `@shyftlabs/continuum-*` resolves through `paths` instead.
  */
 export function linkDependencies(workDir: string, root: string = ROOT): void {
   const nm = join(workDir, "node_modules");
@@ -138,7 +138,7 @@ export function linkDependencies(workDir: string, root: string = ROOT): void {
     const pkgNm = join(root, "packages", dir, "node_modules");
     if (!existsSync(pkgNm)) continue;
     for (const name of readdirSync(pkgNm)) {
-      if (name.startsWith(".") || name === "@continuum") continue;
+      if (name.startsWith(".") || name === "@shyftlabs") continue;
       if (!name.startsWith("@")) {
         link(join(pkgNm, name), name);
         continue;

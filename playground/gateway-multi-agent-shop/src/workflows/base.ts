@@ -1,16 +1,21 @@
 // Ported from playground/gateway-multi-agent-shop/workflows.py (_BaseWorkflow): the init and
 // teardown every mode shares. Identical logic to multi-agent-shop's workflows, with gatewayMode
 // passed to every agent so the Smart Gateway can route each independently.
-import { AgentRunner, type AgentTool, type BaseAgent, RunnerConfig } from "@continuum/agent";
-import { getLogger, type IContainer } from "@continuum/core";
-import { type Container, getContainer, getLifecycleManager } from "@continuum/runtime";
+import {
+  AgentRunner,
+  type AgentTool,
+  type BaseAgent,
+  RunnerConfig,
+} from "@shyftlabs/continuum-agent";
+import { getLogger, type IContainer } from "@shyftlabs/continuum-core";
+import { type Container, getContainer, getLifecycleManager } from "@shyftlabs/continuum-runtime";
 import {
   MCPServerStreamableHttp,
   MCPUtil,
   ToolContextConfig,
   ToolContextVariable,
   ToolExecutor,
-} from "@continuum/tools";
+} from "@shyftlabs/continuum-tools";
 import { defaultConfig, type WorkflowShopConfig } from "../config.ts";
 
 export const logger: ReturnType<typeof getLogger> = getLogger("workflows");

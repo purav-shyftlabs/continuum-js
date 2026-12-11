@@ -1,5 +1,5 @@
 // Port of continuum/tools/mcp.py L1282-1416: the stdio transport (Node/Bun/Deno only).
-import { ValidationError } from "@continuum/core";
+import { ValidationError } from "@shyftlabs/continuum-core";
 import {
   MCPServerWithClientSession,
   type MCPServerWithClientSessionOptions,

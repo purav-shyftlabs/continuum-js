@@ -163,7 +163,7 @@ describe("TestTheReadStepIsActionable", () => {
 
   it("test_the_single_server_refusal_shows_the_import", async () => {
     const message = await refusal(stdio());
-    expect(message).toContain('import { reviewServer } from "@continuum/tools"');
+    expect(message).toContain('import { reviewServer } from "@shyftlabs/continuum-tools"');
     expect(message).toContain("await reviewServer(server)");
   });
 

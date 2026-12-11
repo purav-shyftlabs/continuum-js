@@ -2,7 +2,7 @@
 // IntelligentMemoryClient is a drop-in MemoryClient, so the policy arguments must reach the base
 // call. TestSignatureCompatibility is py-only (inspect.signature): the TS compiler checks that the
 // overrides take MemoryClient's option types (parity-exceptions.yaml).
-import type { PolicyStore } from "@continuum/core";
+import type { PolicyStore } from "@shyftlabs/continuum-core";
 import fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";
 import { MemoryClient, MemorySearchResult } from "../../../src/index.js";

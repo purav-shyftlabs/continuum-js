@@ -7,8 +7,8 @@
 //
 // Note: requires OpenAI-compatible models. Gemini rejects function_response messages in handoff
 // history when the target agent has no tools defined.
-import { AgentConfig, AgentMemoryConfig, BaseAgent, Handoff } from "@continuum/agent";
-import type { ToolExecutor } from "@continuum/tools";
+import { AgentConfig, AgentMemoryConfig, BaseAgent, Handoff } from "@shyftlabs/continuum-agent";
+import type { ToolExecutor } from "@shyftlabs/continuum-tools";
 import { defaultConfig } from "../config.ts";
 
 const NO_MEMORY = new AgentMemoryConfig({ searchMemories: false, storeMemories: false });

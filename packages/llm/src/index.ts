@@ -1,4 +1,4 @@
-// Public barrel of @continuum/llm (continuum/llm/__init__.py): Python's 47 `__all__` names in
+// Public barrel of @shyftlabs/continuum-llm (continuum/llm/__init__.py): Python's 47 `__all__` names in
 // camelCase plus the module-level names other groups import.
 export {
   clearTraceContext,

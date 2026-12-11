@@ -3,8 +3,8 @@
 // load/update/delete/list semantics, disabled and failure paths, and the global helpers (spec 02
 // §3.10, §4.3). Run states are generated.
 import { randomUUID } from "node:crypto";
-import { pyJsonDumps } from "@continuum/core";
-import { captureLogs } from "@continuum/test-utils";
+import { pyJsonDumps } from "@shyftlabs/continuum-core";
+import { captureLogs } from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import type { Redis } from "ioredis";
 import RedisMock from "ioredis-mock";

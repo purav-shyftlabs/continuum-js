@@ -6,7 +6,7 @@
 // Identifier values are typed as strings, but like Python nothing checks that at runtime: a number
 // or a list passes through unchanged (tests/unit/test_memory_adversarial.py documents the gap).
 // Missing-value checks follow Python truthiness, so "" counts as missing.
-import { pyRepr } from "@continuum/core";
+import { pyRepr } from "@shyftlabs/continuum-core";
 import { truthy } from "./truthy.js";
 
 /** Definition of a memory scope type. */

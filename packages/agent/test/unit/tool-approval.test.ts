@@ -1,7 +1,7 @@
 // Ported from tests/unit/agent/test_tool_approval.py @ continuum 2.1.0 (fa2f7de)
 // A human-in-the-loop gate before a declared tool call (security finding F7). Fails closed: a
 // gate that cannot answer has not approved. Tool names, arguments and labels are generated.
-import { captureLogs } from "@continuum/test-utils";
+import { captureLogs } from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { afterEach, describe, expect, it } from "vitest";
 import {

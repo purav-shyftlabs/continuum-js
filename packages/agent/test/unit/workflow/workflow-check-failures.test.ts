@@ -3,8 +3,8 @@
 // does not answer, the draft is kept, reported as unchecked (a WARNING, `scored: false` on the step
 // span) and not retried. An empty agent output is a real verdict (0.0) and retries. Drafts,
 // feedback and error texts are generated.
-import { pyStrip } from "@continuum/core";
-import { SpanScope } from "@continuum/observability";
+import { pyStrip } from "@shyftlabs/continuum-core";
+import { SpanScope } from "@shyftlabs/continuum-observability";
 import fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";
 import type { AgentResponse } from "../../../src/index.js";

@@ -9,8 +9,8 @@
 // CONTINUUM_PY) with the SDK at reference/continuum-python/src (or CONTINUUM_PY_SRC).
 import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { pyJsonDumps, setContainerLocator } from "@continuum/core";
-import { diffTraces, getTraceStore, type RedisTraceStore } from "@continuum/trace";
+import { pyJsonDumps, setContainerLocator } from "@shyftlabs/continuum-core";
+import { diffTraces, getTraceStore, type RedisTraceStore } from "@shyftlabs/continuum-trace";
 import { Redis } from "ioredis";
 import { afterEach, describe, expect, it } from "vitest";
 import { CASSETTE_DIR, cassette } from "../../packages/test-utils/src/cassette.ts";

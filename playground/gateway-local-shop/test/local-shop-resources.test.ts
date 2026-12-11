@@ -2,9 +2,9 @@
 // Local-shop MCP resources, the agent's resource fetch, instruction building, MCP server naming
 // and CartDebugToolExecutor's cart-total logging.
 import type { AddressInfo } from "node:net";
-import { LEVELS } from "@continuum/core";
-import { captureLogs } from "@continuum/test-utils";
-import { buildNamespacedToolName, type MCPToolArtifact } from "@continuum/tools";
+import { LEVELS } from "@shyftlabs/continuum-core";
+import { captureLogs } from "@shyftlabs/continuum-test-utils";
+import { buildNamespacedToolName, type MCPToolArtifact } from "@shyftlabs/continuum-tools";
 import fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";
 import { CART_TOOLS, CartDebugToolExecutor, LocalShopAgent } from "../src/agent.ts";

@@ -10,7 +10,7 @@ import {
   outputJsonSchema,
   STRUCTURED_OUTPUT_TOOL,
   toOpenaiResponseFormat,
-} from "@continuum/llm";
+} from "@shyftlabs/continuum-llm";
 import fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";
 import { z } from "zod";

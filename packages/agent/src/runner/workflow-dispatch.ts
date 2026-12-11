@@ -1,6 +1,6 @@
 // AgentRunner._run_workflow_agent (continuum/agent/runner.py, 01-WP6): dispatch a workflow agent to
 // its execute() entry point. Moved out of runner/index.ts to keep that file under 500 lines.
-import { getLogger, InvalidIdentifierError, pySlice, pyStr } from "@continuum/core";
+import { getLogger, InvalidIdentifierError, pySlice, pyStr } from "@shyftlabs/continuum-core";
 import type { BaseAgent } from "../base.js";
 import { bindTraceContext } from "../execution/run-lifecycle.js";
 import { extractLastUserText } from "../smart-layer/runner-facade.js";

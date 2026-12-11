@@ -1,4 +1,4 @@
-# @continuum/agent
+# @shyftlabs/continuum-agent
 
 The agent core of [Continuum for TypeScript](https://github.com/shyftlabs/continuum-ts) (port of
 `continuum.agent`): `BaseAgent` and `AgentRunner` (`run`, `runStream`, `fork`, `saveTurn`), agent and
@@ -8,13 +8,13 @@ Loop, Reflection, Router, Planner, DAG, Debate, Scatter, SupervisedSequential) w
 factories. Run state, decision traces and streamed events are byte-compatible with Python continuum 2.1.0.
 
 ```bash
-npm install @continuum/agent @continuum/runtime @continuum/llm-openai openai
+npm install @shyftlabs/continuum-agent @shyftlabs/continuum-runtime @shyftlabs/continuum-llm-openai openai
 ```
 
 ```ts
-import "@continuum/runtime"; // the global container (LLM, memory, session clients)
-import "@continuum/llm-openai/register";
-import { AgentRunner, BaseAgent, EventType } from "@continuum/agent";
+import "@shyftlabs/continuum-runtime"; // the global container (LLM, memory, session clients)
+import "@shyftlabs/continuum-llm-openai/register";
+import { AgentRunner, BaseAgent, EventType } from "@shyftlabs/continuum-agent";
 
 const agent = new BaseAgent({ name: "hello-agent", instructions: "Be brief.", model: "gpt-4o-mini" });
 const runner = new AgentRunner();
@@ -24,7 +24,7 @@ for await (const event of runner.runStream(agent, "Hi!")) {
 }
 ```
 
-Subpaths: `@continuum/agent/workflow`, `/handoff`, `/persistence`, `/smart-layer`,
+Subpaths: `@shyftlabs/continuum-agent/workflow`, `/handoff`, `/persistence`, `/smart-layer`,
 `/system-one-approval`. Optional peer: `ioredis` (run-state persistence).
 
 Differences from Python:
@@ -34,7 +34,7 @@ Differences from Python:
 - Exceptions whose first Python parameter is a free `message` take `(message, options)`; the others
   take a single options object (`new HandoffLoopError({ fromAgent, toAgent, count })`).
 - `AgentError`, `ModelAccessDeniedError`, the tool errors and `MemoryAccessDeniedError` are defined in
-  `@continuum/core`, `@continuum/tools` and `@continuum/memory` and re-exported here, so there is one
+  `@shyftlabs/continuum-core`, `@shyftlabs/continuum-tools` and `@shyftlabs/continuum-memory` and re-exported here, so there is one
   class each. Python's `PolicyDeniedError` mixin is a brand: use `isPolicyDenied(e)` (or
   `e instanceof PolicyDeniedError`).
 - `error_type` of a non-SDK error is its JS name (`TypeError`), not a Python class name.

@@ -3,12 +3,12 @@
 // Usage:
 //   pnpm web
 //   pnpm web -- --host 0.0.0.0 --port 8085
-import "@continuum/runtime";
-import "@continuum/llm-openai/register";
+import "@shyftlabs/continuum-runtime";
+import "@shyftlabs/continuum-llm-openai/register";
 import "../../_shared/providers.ts";
 import { parseArgs } from "node:util";
-import { LogLevel, setupLogging } from "@continuum/core";
 import { serve } from "@hono/node-server";
+import { LogLevel, setupLogging } from "@shyftlabs/continuum-core";
 import { app, shutdown, startup } from "./app.ts";
 import { LeadFlowConfig } from "./config.ts";
 

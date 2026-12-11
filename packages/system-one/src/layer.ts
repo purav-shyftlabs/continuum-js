@@ -10,7 +10,7 @@ import {
   pyStr,
   resolveActivePolicy,
   settings,
-} from "@continuum/core";
+} from "@shyftlabs/continuum-core";
 import {
   SystemOneAccessDeniedError,
   SystemOneCapabilityError,

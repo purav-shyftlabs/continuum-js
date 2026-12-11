@@ -1,9 +1,16 @@
 // Port of continuum/agent/workflow/debate.py: DebateAgent runs a pro and a con agent concurrently
 // on the same input, then a judge synthesises both arguments.
-import { getLogger, locateContainer, pyLen, pySlice, pyStr, settings } from "@continuum/core";
-import { LLMConfig } from "@continuum/llm";
-import { SpanScope } from "@continuum/observability";
-import type { TraceRecorder } from "@continuum/trace";
+import {
+  getLogger,
+  locateContainer,
+  pyLen,
+  pySlice,
+  pyStr,
+  settings,
+} from "@shyftlabs/continuum-core";
+import { LLMConfig } from "@shyftlabs/continuum-llm";
+import { SpanScope } from "@shyftlabs/continuum-observability";
+import type { TraceRecorder } from "@shyftlabs/continuum-trace";
 import { BaseAgent } from "../base.js";
 import type { BaseAgentInit } from "../base-types.js";
 import { AgentConfig, AgentMemoryConfig } from "../config.js";

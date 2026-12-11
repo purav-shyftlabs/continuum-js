@@ -2,7 +2,7 @@
 // timers. A branch still pending at the timeout maps to TimeoutError("Task timed out") (Parallel)
 // or "Timed out" (Scatter), its AbortSignal fires, and steps it records later never reach the
 // parent trace. DAG FAIL_FAST abort stops stages still waiting on a dependency. Delays generated.
-import { StepKind, TraceRecorder } from "@continuum/trace";
+import { StepKind, TraceRecorder } from "@shyftlabs/continuum-trace";
 import fc from "fast-check";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {

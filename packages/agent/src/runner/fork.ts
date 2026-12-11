@@ -1,14 +1,14 @@
 // AgentRunner.fork (continuum/agent/runner.py): replay a past run from a step with an edit applied.
-import { getLogger, type PolicyStore, useActivePolicy } from "@continuum/core";
-import { useRunCompressorIfEnabled } from "@continuum/headroom";
-import { ValueError } from "@continuum/llm";
+import { getLogger, type PolicyStore, useActivePolicy } from "@shyftlabs/continuum-core";
+import { useRunCompressorIfEnabled } from "@shyftlabs/continuum-headroom";
+import { ValueError } from "@shyftlabs/continuum-llm";
 import {
   applyOverride,
   checkpointEnabled,
   getTraceStore,
   StepKind,
   TraceRecorder,
-} from "@continuum/trace";
+} from "@shyftlabs/continuum-trace";
 import type { BaseAgent } from "../base.js";
 import type { Executor } from "../execution/executor.js";
 import type { RunFinalizer } from "../execution/run-finalizer.js";

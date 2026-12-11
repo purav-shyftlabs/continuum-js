@@ -12,7 +12,7 @@ import {
   savePins,
   snapshotToolDigests,
   ToolTrustConfig,
-} from "@continuum/tools";
+} from "@shyftlabs/continuum-tools";
 import type { Command } from "commander";
 import { describe, expect, it, vi } from "vitest";
 import {

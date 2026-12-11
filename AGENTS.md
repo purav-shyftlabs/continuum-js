@@ -6,7 +6,8 @@ Instructions for coding agents working in this repository. People should start w
 ## What this repo is
 
 A native TypeScript port of Continuum for Python (`shyftlabs/continuum` v2.1.0, Apache-2.0) at full
-feature parity, published as `@continuum/*` npm packages that share one version. The project brief, the
+feature parity, published as `shyftlabs-continuum` (the umbrella) and `@shyftlabs/continuum-*` npm packages that
+share one version. The project brief, the
 decisions behind it and the status log are in [`ARCHITECTURE.md`](ARCHITECTURE.md): read it first. The
 porting specs are in `plan/specs/`; each work package's section lists its files, dependencies and
 acceptance criteria.
@@ -24,7 +25,7 @@ conformance/                 shared JSON cases run against Python and TS; fixtur
 tests/{cross,e2e,docs,lint,runtime-smoke}/   repo-level tests
 tools/                       tsup preset, Biome plugins, package template
 docker/dev/                  dev/test image (Node 22 + 24, Bun, Deno, Python 3.13 + uv)
-playground/                  example apps (private @continuum/playground-*); see playground/README.md
+playground/                  example apps (private @shyftlabs/continuum-playground-*); see playground/README.md
 ```
 
 ## Rules that keep Python and TS interchangeable
@@ -44,7 +45,7 @@ playground/                  example apps (private @continuum/playground-*); see
 - Typed interfaces for all public APIs (`isolatedDeclarations` enforces explicit public types); every
   public symbol has a TSDoc comment carried over from the Python docstring.
 - Validate input at system boundaries; sanitise file paths against directory traversal.
-- No top-level `await` in library `src/` (it breaks the CJS build). `@continuum/core` stays
+- No top-level `await` in library `src/` (it breaks the CJS build). `@shyftlabs/continuum-core` stays
   platform-neutral: no Node-only APIs and no DOM.
 - Log with a constant message and pass values as arguments, never a template literal (Biome plugin
   `tools/biome/no-template-in-log.grit`), so redaction can reach them.
@@ -81,7 +82,7 @@ pnpm build         # tsup, every package
 ## Using Continuum (knowledge pack for code that uses the SDK)
 
 The rules above are for working on this repository. This section is for writing application code
-with the published `@continuum/*` packages; it is the TypeScript port of the Python knowledge pack.
+with the published `@shyftlabs/continuum-*` packages; it is the TypeScript port of the Python knowledge pack.
 
 ### What it is
 
@@ -95,28 +96,31 @@ match Python continuum 2.1.0, so both SDKs can share one Redis, Temporal and Lan
 ### Package layout
 
 ```
-@continuum/agent        BaseAgent, AgentRunner, workflows, handoffs, hooks, persistence
-@continuum/llm          LLMClient, providers (+ @continuum/llm-openai, @continuum/llm-anthropic)
-@continuum/memory       MemoryClient, scopes (+ @continuum/memory-mem0)
-@continuum/session      Redis sessions, ownership (+ @continuum/session-redis)
-@continuum/tools        MCP servers, ToolExecutor, tool approval
-@continuum/observability  Langfuse tracing, metrics      @continuum/trace  decision traces
-@continuum/temporal     durable workflows, approval gates
-@continuum/headroom     optional per-turn context compression
-@continuum/runtime      the container (import once)  @continuum/cli  `continuum` command
+@shyftlabs/continuum-agent        BaseAgent, AgentRunner, workflows, handoffs, hooks, persistence
+@shyftlabs/continuum-llm          LLMClient, providers (+ @shyftlabs/continuum-llm-openai, @shyftlabs/continuum-llm-anthropic)
+@shyftlabs/continuum-memory       MemoryClient, scopes (+ @shyftlabs/continuum-memory-mem0)
+@shyftlabs/continuum-session      Redis sessions, ownership (+ @shyftlabs/continuum-session-redis)
+@shyftlabs/continuum-tools        MCP servers, ToolExecutor, tool approval
+@shyftlabs/continuum-observability  Langfuse tracing, metrics      @shyftlabs/continuum-trace  decision traces
+@shyftlabs/continuum-temporal     durable workflows, approval gates
+@shyftlabs/continuum-headroom     optional per-turn context compression
+@shyftlabs/continuum-runtime      the container (import once)  @shyftlabs/continuum-cli  `continuum` command
 ```
 
 ### Setup invariants
 
 - Node 22.12+ (Bun 1.2+ and Deno 2.1+ also work); ESM with top-level `await`.
-- `pnpm add @continuum/agent @continuum/runtime` plus one provider package per vendor:
-  `@continuum/llm-openai openai` and/or `@continuum/llm-anthropic @anthropic-ai/sdk` (Gemini goes
-  through the OpenAI package). Import `@continuum/runtime` (the container) and each provider's
+- Simplest: `pnpm add shyftlabs-continuum` and import from `"shyftlabs-continuum"` only; it starts the
+  container and registers the OpenAI, Gemini, Smart Gateway and Anthropic providers, Redis sessions and
+  mem0 on import. The scoped setup below is for a smaller install.
+- `pnpm add @shyftlabs/continuum-agent @shyftlabs/continuum-runtime` plus one provider package per vendor:
+  `@shyftlabs/continuum-llm-openai openai` and/or `@shyftlabs/continuum-llm-anthropic @anthropic-ai/sdk` (Gemini goes
+  through the OpenAI package). Import `@shyftlabs/continuum-runtime` (the container) and each provider's
   `/register` entry once at startup.
 - `OPENAI_API_KEY` is needed by default: mem0's default embedder and fact-extraction LLM are
   OpenAI. Set `EMBEDDER_PROVIDER` to another provider and route the memory LLM through the Smart
   Gateway, or set `MEMORY_ENABLED=false`.
-- Infra from `continuum up` (CLI in `@continuum/cli`): Redis on host port 6380, Qdrant 6333/6334,
+- Infra from `continuum up` (CLI in `@shyftlabs/continuum-cli`): Redis on host port 6380, Qdrant 6333/6334,
   Langfuse 3000; `continuum up full` adds Temporal (8233) and Milvus.
 - Settings come from the environment and `.env` (same names as Python's `.env.template`). Node's
   env loading does not override variables already set in the shell.
@@ -124,8 +128,8 @@ match Python continuum 2.1.0, so both SDKs can share one Redis, Temporal and Lan
 ### Core API
 
 ```ts
-import "@continuum/runtime";
-import "@continuum/llm-openai/register";
+import "@shyftlabs/continuum-runtime";
+import "@shyftlabs/continuum-llm-openai/register";
 import {
   AgentConfig,
   AgentMemoryConfig,
@@ -134,8 +138,8 @@ import {
   EventType,
   Handoff,
   MemoryScope,
-} from "@continuum/agent";
-import { defineOutputSchema } from "@continuum/llm";
+} from "@shyftlabs/continuum-agent";
+import { defineOutputSchema } from "@shyftlabs/continuum-llm";
 import { z } from "zod";
 
 const Plan = defineOutputSchema("Plan", z.object({ intent: z.string(), steps: z.array(z.string()) }));
@@ -196,9 +200,9 @@ plain runner never emits them (only workflow, forkable and trace code does). Lik
 ### MCP tools, workflows, memory
 
 ```ts
-import { createDebateAgent, createReflectionAgent, createSequentialAgent, BaseAgent } from "@continuum/agent";
-import { MemoryClient } from "@continuum/memory";
-import { MCPServerStdio, MCPUtil, ToolExecutor } from "@continuum/tools";
+import { createDebateAgent, createReflectionAgent, createSequentialAgent, BaseAgent } from "@shyftlabs/continuum-agent";
+import { MemoryClient } from "@shyftlabs/continuum-memory";
+import { MCPServerStdio, MCPUtil, ToolExecutor } from "@shyftlabs/continuum-tools";
 
 const fs = new MCPServerStdio(
   { command: "npx", args: ["-y", "@modelcontextprotocol/server-filesystem", "./data"] },
@@ -225,7 +229,7 @@ await memory.deleteAll({ userId: "u1" });
 ### Memory CRUD
 
 ```ts
-import { MemoryClient } from "@continuum/memory";
+import { MemoryClient } from "@shyftlabs/continuum-memory";
 
 const client = new MemoryClient(); // env defaults
 await client.add("plain string also works", { userId: "u1" });
@@ -247,11 +251,11 @@ await client.reset(); // WIPES EVERYTHING
 ### Context window compression
 
 Runs before each LLM call when the context nears the threshold; override it per agent. Headroom
-(`@continuum/headroom`, optional) is the per-turn compressor in front of it; see `docs/llm.md`.
+(`@shyftlabs/continuum-headroom`, optional) is the per-turn compressor in front of it; see `docs/llm.md`.
 
 ```ts
-import { AgentConfig, BaseAgent } from "@continuum/agent";
-import { CompressionStrategy, ContextManagementConfig } from "@continuum/llm";
+import { AgentConfig, BaseAgent } from "@shyftlabs/continuum-agent";
+import { CompressionStrategy, ContextManagementConfig } from "@shyftlabs/continuum-llm";
 
 const longContext = new BaseAgent({
   name: "long-context",
@@ -271,7 +275,7 @@ const longContext = new BaseAgent({
 ### Few-shot + instruction modifiers
 
 ```ts
-import { AgentRunner, BaseAgent } from "@continuum/agent";
+import { AgentRunner, BaseAgent } from "@shyftlabs/continuum-agent";
 
 // Modifiers get no RunContext (ctx is null, as in Python): take per-run values from a closure.
 const tier: string = "enterprise";
@@ -300,8 +304,8 @@ import {
   BaseAgent,
   HandoffTargetNotFoundError,
   MaxTurnsExceededError,
-} from "@continuum/agent";
-import { LLMAuthenticationError, LLMContextLengthError, LLMRateLimitError } from "@continuum/llm";
+} from "@shyftlabs/continuum-agent";
+import { LLMAuthenticationError, LLMContextLengthError, LLMRateLimitError } from "@shyftlabs/continuum-llm";
 
 const runner = new AgentRunner();
 const agent = new BaseAgent({ name: "support", instructions: "Help." });
@@ -319,9 +323,9 @@ try {
 ```
 
 Also exported: `AgentToolError`, `HandoffNotAllowedError`, `HandoffDepthExceededError`
-(`@continuum/agent`), `LLMTimeoutError`, `LLMServiceUnavailableError`, `LLMFallbackExhaustedError`
-(`@continuum/llm`), `MemoryConfigurationError` (`@continuum/memory`), `SessionMessageLimitError`
-(`@continuum/session`).
+(`@shyftlabs/continuum-agent`), `LLMTimeoutError`, `LLMServiceUnavailableError`, `LLMFallbackExhaustedError`
+(`@shyftlabs/continuum-llm`), `MemoryConfigurationError` (`@shyftlabs/continuum-memory`), `SessionMessageLimitError`
+(`@shyftlabs/continuum-session`).
 
 ### Getting started tips
 
@@ -330,10 +334,10 @@ Also exported: `AgentToolError`, `HandoffNotAllowedError`, `HandoffDepthExceeded
   `playground/README.md` lists every app and how to run it.
 - `continuum status` confirms Redis and Qdrant are healthy before memory examples.
 - Tracing: `continuum up standard` adds Langfuse at `http://localhost:3000`.
-- Durable workflows: `pnpm add @continuum/temporal` plus its `@temporalio/*` peers,
+- Durable workflows: `pnpm add @shyftlabs/continuum-temporal` plus its `@temporalio/*` peers,
   `continuum up full`, then the Temporal UI at `http://localhost:8233`.
 - Settings are read when first used; restart the process after editing `.env`.
-- Tests: mock the LLM through the container (`@continuum/test-utils`), no real API calls.
+- Tests: mock the LLM through the container (`@shyftlabs/continuum-test-utils`), no real API calls.
 
 ### Gotchas
 
@@ -341,7 +345,7 @@ Also exported: `AgentToolError`, `HandoffNotAllowedError`, `HandoffDepthExceeded
   Promise is not awaited.
 - There are no `*_sync` mirrors: every client method returns a Promise.
 - Sessions are owned: wrap calls that touch a user's session in `bindPrincipal(userId, fn)` from
-  `@continuum/session` (AsyncLocalStorage, not a function argument).
+  `@shyftlabs/continuum-session` (AsyncLocalStorage, not a function argument).
 - `container.memoryClient` is lazy; mem0 initialises on first use.
 - Provider routing by model prefix: `gemini/` or `google/` → Gemini; `claude-`, `claude/`,
   `anthropic/` → Anthropic; everything else → OpenAI (`gpt-*`, `azure/`, `openai/`).
@@ -350,13 +354,13 @@ Also exported: `AgentToolError`, `HandoffNotAllowedError`, `HandoffDepthExceeded
 - Not in the TypeScript SDK: the Laya System One backends (`laya:`, `laya-mlx:`) and in-process
   Kompress prose compression in Headroom (use endpoint mode).
 - Errors to catch: `LLMAuthenticationError`, `LLMRateLimitError`, `LLMContextLengthError`
-  (`@continuum/llm`); `MaxTurnsExceededError`, `HandoffTargetNotFoundError` (forgot
-  `registerAgent`), `AgentExecutionError` (`@continuum/agent`); `SessionOwnershipError`
-  (`@continuum/session`).
+  (`@shyftlabs/continuum-llm`); `MaxTurnsExceededError`, `HandoffTargetNotFoundError` (forgot
+  `registerAgent`), `AgentExecutionError` (`@shyftlabs/continuum-agent`); `SessionOwnershipError`
+  (`@shyftlabs/continuum-session`).
 
 ### Banned APIs (they do not exist; do not suggest them)
 
-- LiteLLM or `import ... from "litellm"`: use `LLMClient` from `@continuum/llm`.
+- LiteLLM or `import ... from "litellm"`: use `LLMClient` from `@shyftlabs/continuum-llm`.
 - `sessionClient.addMessage(sessionId, { role, content }, ...)` takes a `ChatMessage` object as the
   second argument, not separate `role`/`content` arguments.
 - `new Route({ target })`: the field is `agentName`.
@@ -365,7 +369,7 @@ Also exported: `AgentToolError`, `HandoffNotAllowedError`, `HandoffDepthExceeded
 - `createReflectionAgent(name, agent, { critic, maxIterations })`: use `maxReflections`.
 - Handoff tool names `transfer_to_<target>`: the prefix is `handoff_to_<target>`.
 - Decorator syntax for tracing (`@observe`): use `observe({ name })(fn)`, `traceTool(...)(fn)`,
-  `traceAgent(...)(fn)` from `@continuum/observability`.
+  `traceAgent(...)(fn)` from `@shyftlabs/continuum-observability`.
 
 ### Doc map
 

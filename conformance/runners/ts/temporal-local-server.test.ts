@@ -88,7 +88,7 @@ describe.skipIf(!ADDRESS)("AgentWorkflow on a local Temporal server", () => {
   beforeAll(async () => {
     resetTemporalClient();
     // The GLOBAL client: temporalToolApproval resolves its workflow handle through it.
-    // shortcut: TemporalClient.connect() goes through @continuum/connectors, whose dev copy of
+    // shortcut: TemporalClient.connect() goes through @shyftlabs/continuum-connectors, whose dev copy of
     // @temporalio/client (1.26.0) cannot share a process with the worker's 1.27.0 (both register the
     // same protobuf root). Connect with the temporal package's own SDK copy until the versions match.
     const sdk = createRequire(new URL("../../../packages/temporal/package.json", import.meta.url));

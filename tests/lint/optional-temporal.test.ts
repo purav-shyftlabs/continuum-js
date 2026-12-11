@@ -1,6 +1,6 @@
 // TS-only: Temporal is an optional integration (AGENTS.md). npm installs every non-optional peer, so a
-// required @temporalio/* peer anywhere in the graph (it was @continuum/temporal's, reached through
-// @continuum/connectors <- runtime/memory) put ~180 MB of Temporal SDK into every install.
+// required @temporalio/* peer anywhere in the graph (it was @shyftlabs/continuum-temporal's, reached through
+// @shyftlabs/continuum-connectors <- runtime/memory) put ~180 MB of Temporal SDK into every install.
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";

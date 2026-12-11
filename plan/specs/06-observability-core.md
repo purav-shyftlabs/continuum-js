@@ -6,9 +6,9 @@ Package assumptions (the orchestrator should line these up with the global packa
 
 | TS package | npm name (working) | Holds | Why |
 |---|---|---|---|
-| `packages/core` | `@continuum/core` | `async-context.ts` (new shared primitive), `context.ts`, `background-tasks.ts` | Leaf infra with no SDK deps beyond logging. Logging, security/policy_context and observability all need the ContextVar emulation. |
-| `packages/observability` | `@continuum/observability` | everything under `observability/` | Depends only on core, config, logging, exceptions, utils/secrets and security/policy_context. |
-| `packages/runtime` | `@continuum/runtime` (or the umbrella `continuum` package) | `container.ts`, `health.ts`, `lifecycle.ts`, `core/index.ts` | `container.py` lazily imports llm, memory, session, tools, connectors and system_one. `health.py` and `lifecycle.py` import memory, session, temporal and llm. Putting these three in `@continuum/core` would create package cycles, so they live in the top-of-graph package and import the others statically. |
+| `packages/core` | `@shyftlabs/continuum-core` | `async-context.ts` (new shared primitive), `context.ts`, `background-tasks.ts` | Leaf infra with no SDK deps beyond logging. Logging, security/policy_context and observability all need the ContextVar emulation. |
+| `packages/observability` | `@shyftlabs/continuum-observability` | everything under `observability/` | Depends only on core, config, logging, exceptions, utils/secrets and security/policy_context. |
+| `packages/runtime` | `@shyftlabs/continuum-runtime` (or the umbrella `continuum` package) | `container.ts`, `health.ts`, `lifecycle.ts`, `core/index.ts` | `container.py` lazily imports llm, memory, session, tools, connectors and system_one. `health.py` and `lifecycle.py` import memory, session, temporal and llm. Putting these three in `@shyftlabs/continuum-core` would create package cycles, so they live in the top-of-graph package and import the others statically. |
 
 ---
 
@@ -59,9 +59,9 @@ The root `continuum/__init__.py` re-exports from core: `Container`, `ContainerCo
 
 From observability it re-exports: `ErrorReporter`, `ErrorReportingContext`, `GenerationSpan`, `MetricsCollector`, `ObservabilityConfig`, `Span`, `SpanLevel`, `Trace`, `TracingManager`, `observe`, `report_error`, `report_exception`, `trace_agent`, `trace_tool`.
 
-**Name clash:** the root package exports `ConfigurationError` from `continuum.exceptions` (an exception class), not the `core.lifecycle.ConfigurationError` dataclass. TS rule: `@continuum/runtime` exports the dataclass as `ConfigurationError` from its `core` subpath and also as the alias `ConfigValidationIssue`. The root barrel keeps the exceptions class.
+**Name clash:** the root package exports `ConfigurationError` from `continuum.exceptions` (an exception class), not the `core.lifecycle.ConfigurationError` dataclass. TS rule: `@shyftlabs/continuum-runtime` exports the dataclass as `ConfigurationError` from its `core` subpath and also as the alias `ConfigValidationIssue`. The root barrel keeps the exceptions class.
 
-TS naming: export camelCase functions (`getCurrentTraceId`, `reportError`, `getContainer`, …), and **also** export the snake_case aliases listed above from a `compat` barrel (`@continuum/observability/compat`, `@continuum/runtime/compat`) so mechanically ported call sites in other groups work. Classes keep their Python names. Data-shape keys stay snake_case everywhere they reach a wire, dict or JSON (see §3).
+TS naming: export camelCase functions (`getCurrentTraceId`, `reportError`, `getContainer`, …), and **also** export the snake_case aliases listed above from a `compat` barrel (`@shyftlabs/continuum-observability/compat`, `@shyftlabs/continuum-runtime/compat`) so mechanically ported call sites in other groups work. Classes keep their Python names. Data-shape keys stay snake_case everywhere they reach a wire, dict or JSON (see §3).
 
 ### 1.3 Internal dependencies (this group needs these from other groups)
 
@@ -85,7 +85,7 @@ TS naming: export camelCase functions (`getCurrentTraceId`, `reportError`, `getC
 
 **Cycle warnings.**
 - `logging.py` imports `LangfuseClient` under TYPE_CHECKING. Use `import type` only.
-- `system_one/registry.py` and `agent/*` call `get_container()`, and container imports them back, which is why container lives in `@continuum/runtime`. Other packages that need the container (agent, system_one, session, tools, memory) must not import `@continuum/runtime` statically if runtime imports them. Decision: `@continuum/core` exposes a tiny **container locator** (`setContainerLocator(fn)` / `locateContainer()`). The runtime registers itself on import. Leaf packages call `locateContainer()`, typed against an `IContainer` interface declared in `@continuum/core`.
+- `system_one/registry.py` and `agent/*` call `get_container()`, and container imports them back, which is why container lives in `@shyftlabs/continuum-runtime`. Other packages that need the container (agent, system_one, session, tools, memory) must not import `@shyftlabs/continuum-runtime` statically if runtime imports them. Decision: `@shyftlabs/continuum-core` exposes a tiny **container locator** (`setContainerLocator(fn)` / `locateContainer()`). The runtime registers itself on import. Leaf packages call `locateContainer()`, typed against an `IContainer` interface declared in `@shyftlabs/continuum-core`.
 
 ### 1.4 Parts other groups depend on
 
@@ -623,7 +623,7 @@ Optional dependency: `langfuse` is listed in `optionalDependencies`/peer-optiona
 - **Input capture.** Option `argNames?: string[]` (with optional `defaults?: Record<string, unknown>` to emulate `apply_defaults`) builds `{name: value}`. Option `inputMapper?: (...args) => unknown` takes full control. Without either, the default is `{"args": args}`. Do **not** parse `fn.toString()`, because minifiers break it. Tests in `test_span_input_capture.py` are ported using `argNames`.
 - **Receiver.** For class-method decorators (`ClassMethodDecoratorContext`) the receiver is `this` and never in args. `_getFunctionInput(fn, args, kwargs, {argNames, isMethod})` keeps the Python rule for parity tests (a param 0 named `self`/`cls` is dropped only when isMethod).
 - **kwargs.** JS has no kwargs. `trace_agent`'s `kwargs.get("user_id")` maps to: the first argument, if it is a plain object with `user_id` or `userId`; otherwise `inputData?.user_id`. The same applies to `session_id`.
-- **Decorator-time patching.** Python tests patch `continuum.observability.decorators.observe` to an identity function before importing modules. In TS, use `vi.mock("@continuum/observability", …)` with an identity `observe`. As an alternative, export `setObserveEnabled(false)` (a module flag that makes new wrappers no-op pass-throughs). Add the flag; it costs one line.
+- **Decorator-time patching.** Python tests patch `continuum.observability.decorators.observe` to an identity function before importing modules. In TS, use `vi.mock("@shyftlabs/continuum-observability", …)` with an identity `observe`. As an alternative, export `setObserveEnabled(false)` (a module flag that makes new wrappers no-op pass-throughs). Add the flag; it costs one line.
 
 ### 4.5 Exceptions, tracebacks, KeyboardInterrupt
 
@@ -721,7 +721,7 @@ Runner mapping:
 | `tests/unit/agent/test_approval_system_one.py` (573/32), `test_router_system_one.py` (416/29), `test_runner_workflow_dispatch.py` (240/8), `test_workflow_system_one_gate.py` (451/30) | – | `continuum.core.container` / `get_container` patched; `set_system_one_classifier` |
 | `tests/unit/test_max_turns_partial_response.py` (324/10), `test_run_finalizer_refactor.py` (182/5), `tools/test_tool_change_reporting.py` (413/19) | – | patch `observability.metrics.get_metrics_collector` |
 | `tests/unit/tools/test_mcp_util.py` | 855/51 | patch `observability.provider_manager.get_provider_manager` |
-| `tests/unit/test_session_ownership.py` | 596/46 | `from continuum.core.context import _user_id; _user_id.set("victim")` must NOT grant a principal. Export `_userIdVar` from `@continuum/core/context`. |
+| `tests/unit/test_session_ownership.py` | 596/46 | `from continuum.core.context import _user_id; _user_id.set("victim")` must NOT grant a principal. Export `_userIdVar` from `@shyftlabs/continuum-core/context`. |
 | `tests/unit/test_session_client_background_memory.py` | 482/25 | `BackgroundTaskRegistry` (spawn, drain, pending_count), `patch("continuum.core.container.get_container")` |
 | `tests/integration/test_memory_background_write.py` | 447/13 | `Container`, `ContainerConfig`, `get_container`, `reset_container`; container `shutdown()` drains background tasks before closing memory |
 

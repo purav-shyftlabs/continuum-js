@@ -1,13 +1,13 @@
 // observability-metrics conformance: fixtures/observability-metrics against the metrics collector
-// and exporters of @continuum/observability (06-WP6).
-import { pyIsoNow } from "@continuum/core";
+// and exporters of @shyftlabs/continuum-observability (06-WP6).
+import { pyIsoNow } from "@shyftlabs/continuum-core";
 import {
   JSONFileExporter,
   LatencyMetric,
   MetricsCollector,
   PrometheusExporter,
   StatsD_Exporter,
-} from "@continuum/observability";
+} from "@shyftlabs/continuum-observability";
 import { vi } from "vitest";
 import { defineArea } from "./cases.js";
 

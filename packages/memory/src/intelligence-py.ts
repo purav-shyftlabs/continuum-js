@@ -1,6 +1,6 @@
 // Python object behaviour IntelligentMemoryClient relies on: the errors a JSON value raises where
 // the code assumes a dict or an iterable, `float()`, and set membership for list dedupe.
-import { compareCodePoints, isPlainObject, pyRepr, pyStrip } from "@continuum/core";
+import { compareCodePoints, isPlainObject, pyRepr, pyStrip } from "@shyftlabs/continuum-core";
 
 const pyError = (name: string, message: string): Error =>
   Object.assign(new Error(message), { name });

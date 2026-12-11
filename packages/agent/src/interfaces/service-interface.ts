@@ -1,6 +1,6 @@
 // Port of continuum/agent/interfaces/service_interface.py: contracts for the service layer.
-import type { ChatMessage, ToolCallInput } from "@continuum/llm";
-import type { ToolContextState } from "@continuum/tools";
+import type { ChatMessage, ToolCallInput } from "@shyftlabs/continuum-llm";
+import type { ToolContextState } from "@shyftlabs/continuum-tools";
 import type { BaseAgent } from "../base.js";
 import type { AgentEvent, AgentResponse } from "../types/response.js";
 import type { RunContext } from "../types/run-context.js";

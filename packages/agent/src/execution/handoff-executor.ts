@@ -9,8 +9,8 @@ import {
   logOpts,
   pyJsonLoads,
   pyStr,
-} from "@continuum/core";
-import { observe } from "@continuum/observability";
+} from "@shyftlabs/continuum-core";
+import { observe } from "@shyftlabs/continuum-observability";
 import type { BaseAgent } from "../base.js";
 import type { HandoffManager } from "../handoff/manager.js";
 import type { IExecutor } from "../interfaces/executor-interface.js";

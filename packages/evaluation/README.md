@@ -1,9 +1,9 @@
-# @continuum/evaluation
+# @shyftlabs/continuum-evaluation
 
 Evaluation for Continuum agents (port of `continuum.evaluation`).
 
 ```bash
-npm install @continuum/evaluation          # + deepeval for the optional metrics
+npm install @shyftlabs/continuum-evaluation          # + deepeval for the optional metrics
 ```
 
 
@@ -17,7 +17,7 @@ npm install @continuum/evaluation          # + deepeval for the optional metrics
   fetch, through the observability Langfuse client. All methods are async.
 
 ```ts
-import { EvalCase, EvaluatorAgent } from "@continuum/evaluation";
+import { EvalCase, EvaluatorAgent } from "@shyftlabs/continuum-evaluation";
 
 const judge = new EvaluatorAgent({ name: "judge", criteria: ["correctness", "conciseness"] });
 const result = await judge.evaluate(
@@ -32,15 +32,15 @@ writes `1.0`.
 
 ## Optional evaluators (`deepeval` peer)
 
-`DeepEvalEvaluator` (`@continuum/evaluation/deepeval`) and `RagasEvaluator`
-(`@continuum/evaluation/ragas`) need `npm install deepeval` (0.9.x). The package root never imports
+`DeepEvalEvaluator` (`@shyftlabs/continuum-evaluation/deepeval`) and `RagasEvaluator`
+(`@shyftlabs/continuum-evaluation/ragas`) need `npm install deepeval` (0.9.x). The package root never imports
 it. Set `DEEPEVAL_TELEMETRY_OPT_OUT=1` to turn off deepeval's telemetry.
 
 ```ts
 import { AnswerRelevancyMetric, GEval } from "deepeval/metrics";
 import { SingleTurnParams } from "deepeval/test-case";
-import { EvalCase } from "@continuum/evaluation";
-import { DeepEvalEvaluator } from "@continuum/evaluation/deepeval";
+import { EvalCase } from "@shyftlabs/continuum-evaluation";
+import { DeepEvalEvaluator } from "@shyftlabs/continuum-evaluation/deepeval";
 
 const evaluator = await DeepEvalEvaluator.create({
   metrics: [

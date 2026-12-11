@@ -1,11 +1,11 @@
-// headroom conformance: the cases in fixtures/headroom against @continuum/headroom (spec 03 WP6).
+// headroom conformance: the cases in fixtures/headroom against @shyftlabs/continuum-headroom (spec 03 WP6).
 import {
   _compactMessages,
   _scanMarkerHashes,
   _unissuedRetrieveText,
   HeadroomCompressor,
   RETRIEVE_TOOL,
-} from "@continuum/headroom";
+} from "@shyftlabs/continuum-headroom";
 import { defineArea } from "./cases.js";
 
 defineArea("headroom", {

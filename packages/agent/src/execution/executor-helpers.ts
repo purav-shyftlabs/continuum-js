@@ -10,8 +10,8 @@ import {
   pyStr,
   pyStrip,
   settings,
-} from "@continuum/core";
-import { isOutputSchema, type LLMConfig } from "@continuum/llm";
+} from "@shyftlabs/continuum-core";
+import { isOutputSchema, type LLMConfig } from "@shyftlabs/continuum-llm";
 import type { BaseAgent } from "../base.js";
 import type { RunContext } from "../types/run-context.js";
 import { ToolExecutionSummary } from "../types/tool-summary.js";

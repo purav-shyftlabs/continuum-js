@@ -1,5 +1,5 @@
 // Result types of continuum/core/health.py: HealthStatus, HealthCheckResult, OverallHealthResult.
-import { pyIsoformat, pyRound } from "@continuum/core";
+import { pyIsoformat, pyRound } from "@shyftlabs/continuum-core";
 
 /** Health check status (Python `str` Enum). */
 export const HealthStatus = {

@@ -9,13 +9,13 @@ import {
   RouterConfig,
   TerminationConfig,
   TerminationType,
-} from "@continuum/agent";
+} from "@shyftlabs/continuum-agent";
 import type {
   LoopAgent,
   RouterAgent,
   SupervisedConfig,
   SupervisedConfigInit,
-} from "@continuum/agent/workflow";
+} from "@shyftlabs/continuum-agent/workflow";
 import {
   ContextVar,
   getLogger,
@@ -24,8 +24,8 @@ import {
   type LogRecord,
   redactSensitiveValues,
   settings,
-} from "@continuum/core";
-import { resolveClassifier, SystemOneError } from "@continuum/system-one";
+} from "@shyftlabs/continuum-core";
+import { resolveClassifier, SystemOneError } from "@shyftlabs/continuum-system-one";
 import { makeClarifyAgent } from "../agents.ts";
 import { LoopShop, ReflectionShop, RouterShop, SupervisedShop } from "./modes.ts";
 

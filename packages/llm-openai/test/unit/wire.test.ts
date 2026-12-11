@@ -2,9 +2,9 @@
 // actually goes on the wire: the timeout in ms, the top-level extra_body merge, the api-version
 // header, max_completion_tokens, and SSE streaming back into StreamChunks.
 
-import { pyDeepEqual } from "@continuum/core";
-import { LLMConfig, LLMTimeoutError, type StreamChunk } from "@continuum/llm";
-import { mockFetch } from "@continuum/test-utils";
+import { pyDeepEqual } from "@shyftlabs/continuum-core";
+import { LLMConfig, LLMTimeoutError, type StreamChunk } from "@shyftlabs/continuum-llm";
+import { mockFetch } from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { GeminiProvider, OpenAIProvider } from "../../src/index.js";

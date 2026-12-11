@@ -6,15 +6,15 @@ import {
   ResponseStatus,
   RunContext,
   TokenUsage,
-} from "@continuum/agent";
+} from "@shyftlabs/continuum-agent";
 import {
   getLogger,
   Handler,
   type IContainer,
   setContainerLocator,
   settings,
-} from "@continuum/core";
-import { captureLogs } from "@continuum/test-utils";
+} from "@shyftlabs/continuum-core";
+import { captureLogs } from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
 import {

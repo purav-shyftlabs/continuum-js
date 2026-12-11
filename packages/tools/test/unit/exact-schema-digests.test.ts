@@ -4,7 +4,7 @@
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { pyFloatRepr, pyJsonDumps } from "@continuum/core";
+import { pyFloatRepr, pyJsonDumps } from "@shyftlabs/continuum-core";
 import fc from "fast-check";
 import { afterAll, describe, expect, it } from "vitest";
 import {

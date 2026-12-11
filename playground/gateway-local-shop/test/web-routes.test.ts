@@ -4,8 +4,8 @@
 // A second test runs a scripted shopping session end to end: real MCP server, real agent, LLM mocked.
 import { readFileSync } from "node:fs";
 import type { AddressInfo } from "node:net";
-import { AgentRunner, EventType, RunnerConfig } from "@continuum/agent";
-import { fakeToolCall } from "@continuum/test-utils";
+import { AgentRunner, EventType, RunnerConfig } from "@shyftlabs/continuum-agent";
+import { fakeToolCall } from "@shyftlabs/continuum-test-utils";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { LocalShopAgent } from "../src/agent.ts";
 import { shopConfig } from "../src/config.ts";

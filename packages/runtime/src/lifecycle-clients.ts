@@ -1,26 +1,29 @@
 // The client steps of OrchestratorLifecycle (continuum/core/lifecycle.py `_initialize_clients`,
 // `_log_service_configurations`, `_shutdown_clients`), kept apart to hold lifecycle.ts under 500 lines.
-import { getLogger, type OrchestratorLogger, settings } from "@continuum/core";
+import { getLogger, type OrchestratorLogger, settings } from "@shyftlabs/continuum-core";
 import {
   getGlobalMemoryClient,
   initializeGlobalMemory,
   resetGlobalMemory,
-} from "@continuum/memory";
+} from "@shyftlabs/continuum-memory";
 import {
   ensureLangfuseLoaded,
   getProviderManager,
   initializeObservability,
   ObservabilityConfig,
-} from "@continuum/observability";
-import { getGlobalSessionClient, initializeGlobalSessionClient } from "@continuum/session";
+} from "@shyftlabs/continuum-observability";
+import {
+  getGlobalSessionClient,
+  initializeGlobalSessionClient,
+} from "@shyftlabs/continuum-session";
 import { getContainer } from "./container.js";
 
 const logger: OrchestratorLogger = getLogger("continuum.core.lifecycle");
 
-// @continuum/temporal is an optional peer, loaded lazily as Python's `from continuum.temporal import`.
-const TEMPORAL = "@continuum/temporal";
+// @shyftlabs/continuum-temporal is an optional peer, loaded lazily as Python's `from continuum.temporal import`.
+const TEMPORAL = "@shyftlabs/continuum-temporal";
 
-/** The slice of `@continuum/temporal` the lifecycle uses. */
+/** The slice of `@shyftlabs/continuum-temporal` the lifecycle uses. */
 export interface TemporalModuleLike {
   getTemporalClient(): {
     connect(): Promise<void>;

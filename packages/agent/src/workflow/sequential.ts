@@ -1,8 +1,8 @@
 // Port of continuum/agent/workflow/sequential.py: SequentialAgent, a pipeline that runs agents in
 // order, passing each one the previous output (or the full history with passFullHistory).
-import { getLogger, logOpts, pySlice, pyStr } from "@continuum/core";
-import { SpanScope } from "@continuum/observability";
-import type { TraceRecorder } from "@continuum/trace";
+import { getLogger, logOpts, pySlice, pyStr } from "@shyftlabs/continuum-core";
+import { SpanScope } from "@shyftlabs/continuum-observability";
+import type { TraceRecorder } from "@shyftlabs/continuum-trace";
 import { BaseAgent } from "../base.js";
 import type { BaseAgentInit } from "../base-types.js";
 import { SequentialConfig } from "../config-workflow.js";

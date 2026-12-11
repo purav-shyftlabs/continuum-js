@@ -1,5 +1,5 @@
 // Fork edits (continuum.agent.trace.fork): a pure edit of the messages restored from a checkpoint.
-import { pyDeepEqual } from "@continuum/core";
+import { pyDeepEqual } from "@shyftlabs/continuum-core";
 import { deepCopy } from "./types.js";
 
 type Message = Record<string, unknown>;

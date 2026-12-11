@@ -2,8 +2,8 @@
 // The write half of memory provenance (MemoryClient.add stamps the run's live labels, sorted, on the
 // row, taking them from the ambient run policy when not passed) and the review demand surviving
 // prepareMessages' best-effort memory handler. Labels and caller metadata are generated.
-import { compareCodePoints, PolicyStore, useActivePolicy } from "@continuum/core";
-import { MemoryAddResult, MemoryClient, MemoryConfig } from "@continuum/memory";
+import { compareCodePoints, PolicyStore, useActivePolicy } from "@shyftlabs/continuum-core";
+import { MemoryAddResult, MemoryClient, MemoryConfig } from "@shyftlabs/continuum-memory";
 import fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";
 import { MessageBuilder } from "../../../src/execution/message-builder.js";

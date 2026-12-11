@@ -3,15 +3,15 @@
 // refused write looks exactly like a successful one. Infrastructure failures (connection errors,
 // a missing session) still degrade to a warning and an empty result. Session ids, namespaces and
 // values are generated.
-import { PyDateTime } from "@continuum/core";
-import { ChatMessage } from "@continuum/llm";
+import { PyDateTime } from "@shyftlabs/continuum-core";
+import { ChatMessage } from "@shyftlabs/continuum-llm";
 import {
   SessionConnectionError,
   SessionMetadata,
   SessionNotFoundError,
   SessionOwnershipError,
-} from "@continuum/session";
-import { ToolContextState } from "@continuum/tools";
+} from "@shyftlabs/continuum-session";
+import { ToolContextState } from "@shyftlabs/continuum-tools";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { type BaseAgent, SessionService } from "../../src/index.js";

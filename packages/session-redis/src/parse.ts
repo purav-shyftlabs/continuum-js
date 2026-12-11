@@ -1,6 +1,6 @@
 // Parsing of stored session values, with the error classes Python's handlers distinguish.
-import { pyJsonLoads, pyStr } from "@continuum/core";
-import { SessionMetadata } from "@continuum/session";
+import { pyJsonLoads, pyStr } from "@shyftlabs/continuum-core";
+import { SessionMetadata } from "@shyftlabs/continuum-session";
 
 export const named = (name: string, message: string): Error =>
   Object.assign(new Error(message), { name });

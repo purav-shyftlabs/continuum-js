@@ -1,6 +1,6 @@
 // Ported from playground/gateway-multi-agent-shop/config.py.
 // The repo-root .env is loaded by `node --import ../_shared/load-env.ts` (spec 08 §7.0), before any
-// @continuum/* module reads settings. Gateway mode is controlled entirely by that .env:
+// @shyftlabs/continuum-* module reads settings. Gateway mode is controlled entirely by that .env:
 //   Local gateway:  SMART_GATEWAY_URL=http://localhost:8787/v1 plus SMART_GATEWAY_API_KEY
 //   Hosted gateway: SMART_GATEWAY_URL=https://continuum.shyftops.io/v1 plus SMART_GATEWAY_API_KEY
 //   No gateway:     omit both vars, and the orchestrator routes directly to the provider

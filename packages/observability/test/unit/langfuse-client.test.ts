@@ -1,5 +1,5 @@
 // TS-only: LangfuseClient against a fake `langfuse` module (spec 06 §5.3, 06-WP2 acceptance).
-import { captureLogs } from "@continuum/test-utils";
+import { captureLogs } from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { ObservabilityConfig, type ObservabilityConfigInput } from "../../src/config.js";

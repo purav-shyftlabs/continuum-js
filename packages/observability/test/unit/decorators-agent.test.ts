@@ -1,8 +1,8 @@
 // TS-only: the traceAgent sync/async matrix (spec 06 §3.6, §5.3), including the preserved quirks:
 // the sync new-trace path sets the *existing* trace client and never restores, and the async path
 // creates a trace whenever there is no context. Names, ids and errors are generated.
-import { ModelAccessDeniedError, pyStr } from "@continuum/core";
-import { captureLogs } from "@continuum/test-utils";
+import { ModelAccessDeniedError, pyStr } from "@shyftlabs/continuum-core";
+import { captureLogs } from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";
 import { traceAgent } from "../../src/decorators-agent.js";

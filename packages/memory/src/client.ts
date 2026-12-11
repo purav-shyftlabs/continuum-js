@@ -16,8 +16,8 @@ import {
   pySlice,
   pyStr,
   resolveActivePolicy,
-} from "@continuum/core";
-import { stripHiddenChars } from "@continuum/llm";
+} from "@shyftlabs/continuum-core";
+import { stripHiddenChars } from "@shyftlabs/continuum-llm";
 import type {
   BaseMemoryProvider,
   MemoryAddOptions,
@@ -44,7 +44,7 @@ import {
 const logger = getLogger("continuum.memory.client");
 
 // Loaded by a non-literal specifier: the mem0 provider package (05-WP4) is optional.
-const MEM0_PACKAGE: string = "@continuum/memory-mem0";
+const MEM0_PACKAGE: string = "@shyftlabs/continuum-memory-mem0";
 
 /**
  * Remove invisible codepoints from anything on its way into long-term memory (a stored payload is
@@ -137,7 +137,7 @@ export class MemoryClient {
   }
 
   /**
-   * Like the constructor, but first loads `@continuum/memory-mem0` (which registers the "mem0"
+   * Like the constructor, but first loads `@shyftlabs/continuum-memory-mem0` (which registers the "mem0"
    * provider) when no provider is given and it is not registered yet.
    */
   static async create(options: MemoryClientOptions = {}): Promise<MemoryClient> {
@@ -167,7 +167,7 @@ export class MemoryClient {
       if (available.length === 0) {
         logger.error(
           "No memory providers available. Install a provider package " +
-            "(e.g., @continuum/memory-mem0 for the mem0 provider)",
+            "(e.g., @shyftlabs/continuum-memory-mem0 for the mem0 provider)",
         );
         return;
       }

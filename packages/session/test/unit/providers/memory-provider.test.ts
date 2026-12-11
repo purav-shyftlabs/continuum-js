@@ -3,7 +3,7 @@
 // The memory-provider half of TestProvidersHonourTheConfig: the in-process fallback derives ids
 // like the Redis provider (HMAC-keyed when configured) and moves a legacy plaintext session under
 // its hashed id on first touch. Identifiers and contents are generated. TestRedisProviderMigration
-// is in @continuum/session-redis.
+// is in @shyftlabs/continuum-session-redis.
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { MemorySessionProvider, SessionConfig } from "../../../src/index.js";

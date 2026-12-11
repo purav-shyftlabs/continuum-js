@@ -1,7 +1,13 @@
 // Port of continuum/session/client.py: the high-level session API. Lazy provider resolution with
 // the in-memory fallback, the ownership gate, and the long-term memory write. Globals are in client-global.ts.
-import { type BackgroundTaskRegistry, logId, logOpts, pySlice, pyStr } from "@continuum/core";
-import { type ObserveOptions, observe } from "@continuum/observability";
+import {
+  type BackgroundTaskRegistry,
+  logId,
+  logOpts,
+  pySlice,
+  pyStr,
+} from "@shyftlabs/continuum-core";
+import { type ObserveOptions, observe } from "@shyftlabs/continuum-observability";
 import type { BaseSessionProvider } from "./base.js";
 import { storeInMemory } from "./client-memory.js";
 import { requireOwnership } from "./client-ownership.js";

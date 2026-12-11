@@ -141,7 +141,7 @@ describe("transports", () => {
   });
 
   it("stdio as `node src/server-stdio.ts`", async () => {
-    // Node runs the .ts file with type stripping; @continuum/* resolves to the built dist.
+    // Node runs the .ts file with type stripping; @shyftlabs/continuum-* resolves to the built dist.
     const probe = spawn(process.execPath, [
       "-e",
       "process.exit(process.features.typescript ? 0 : 1)",

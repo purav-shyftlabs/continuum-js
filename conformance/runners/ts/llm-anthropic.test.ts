@@ -1,7 +1,7 @@
-// llm-anthropic conformance: the cases in fixtures/llm-anthropic against @continuum/llm-anthropic's
+// llm-anthropic conformance: the cases in fixtures/llm-anthropic against @shyftlabs/continuum-llm-anthropic's
 // message split and request builder (spec 03 section 3.7).
-import { LLMConfig } from "@continuum/llm";
-import { AnthropicProvider } from "@continuum/llm-anthropic";
+import { LLMConfig } from "@shyftlabs/continuum-llm";
+import { AnthropicProvider } from "@shyftlabs/continuum-llm-anthropic";
 import { defineArea } from "./cases.js";
 
 interface ConfigInput {

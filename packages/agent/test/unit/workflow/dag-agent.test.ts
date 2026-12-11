@@ -2,7 +2,7 @@
 // DAGAgent: build API, cycle detection, dependency gating, concurrency, predecessor-output merging,
 // FAIL_FAST / CONTINUE_ON_ERROR and memory_agent propagation. Stage graphs and outputs are generated;
 // ordering-sensitive cases use manual deferreds instead of sleeps.
-import { pyJsonDumps } from "@continuum/core";
+import { pyJsonDumps } from "@shyftlabs/continuum-core";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import {

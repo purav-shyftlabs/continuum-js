@@ -1,4 +1,4 @@
-// TS-only: the `@continuum/runtime/core` barrel exports exactly continuum.core.__all__ (15 names)
+// TS-only: the `@shyftlabs/continuum-runtime/core` barrel exports exactly continuum.core.__all__ (15 names)
 // plus the ConfigValidationIssue alias, and `./compat` the snake_case aliases (spec 06 §1.2).
 import { describe, expect, it } from "vitest";
 import * as compat from "../../src/compat.js";

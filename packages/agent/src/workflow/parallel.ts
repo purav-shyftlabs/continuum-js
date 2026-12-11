@@ -7,9 +7,9 @@ import {
   pyJsonDumps,
   pyRepr,
   pyStr,
-} from "@continuum/core";
-import { LLMConfig } from "@continuum/llm";
-import type { TraceRecorder } from "@continuum/trace";
+} from "@shyftlabs/continuum-core";
+import { LLMConfig } from "@shyftlabs/continuum-llm";
+import type { TraceRecorder } from "@shyftlabs/continuum-trace";
 import { BaseAgent } from "../base.js";
 import type { BaseAgentInit } from "../base-types.js";
 import { ParallelConfig } from "../config-workflow.js";

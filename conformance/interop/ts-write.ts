@@ -7,8 +7,8 @@
 import { randomBytes } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { ChatMessage } from "@continuum/llm";
-import { DecisionTrace } from "@continuum/trace";
+import { ChatMessage } from "@shyftlabs/continuum-llm";
+import { DecisionTrace } from "@shyftlabs/continuum-trace";
 import fc from "fast-check";
 import {
   MANIFEST,

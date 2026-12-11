@@ -1,5 +1,5 @@
 // Port of continuum/agent/utils/message_utils.py.
-import { isPlainObject, pyStr } from "@continuum/core";
+import { isPlainObject, pyStr } from "@shyftlabs/continuum-core";
 
 /**
  * Convert a message to dictionary format. A plain object is returned as the SAME reference

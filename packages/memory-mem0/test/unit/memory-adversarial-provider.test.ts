@@ -1,8 +1,8 @@
 // Ported from tests/unit/test_memory_adversarial.py @ continuum 2.1.0 (fa2f7de)
 // The Mem0Provider sections: conversation_id → run_id mapping and graceful degradation (every
-// operation swallows mem0 errors except update). The client sections are in @continuum/memory.
+// operation swallows mem0 errors except update). The client sections are in @shyftlabs/continuum-memory.
 // Identifiers and errors are generated.
-import { MemoryUpdateError } from "@continuum/memory";
+import { MemoryUpdateError } from "@shyftlabs/continuum-memory";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { makeProvider } from "./fakes.js";

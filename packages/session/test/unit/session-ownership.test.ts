@@ -5,7 +5,7 @@
 // (TestSessionClientGate, TestFailClosedWhenDegraded, TestLLMClientDoor, TestFixesCompose,
 // TestPermissiveDefaultLeavesTheOmissionPathOpen, TestSecureByDefaultBehaviour) port with 05-WP7.
 import { setTimeout as sleep } from "node:timers/promises";
-import { _userIdVar, SETTINGS_FIELDS } from "@continuum/core";
+import { _userIdVar, SETTINGS_FIELDS } from "@shyftlabs/continuum-core";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { bindPrincipal, evaluateOwnership, getPrincipal, SessionConfig } from "../../src/index.js";

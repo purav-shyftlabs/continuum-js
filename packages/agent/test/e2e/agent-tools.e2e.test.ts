@@ -2,7 +2,7 @@
 //
 // Agents calling tools on fake MCP servers through a real LLM: tool choice, chaining, multi-tool
 // queries, tool errors and multi-step lookups. Skipped without an LLM key or on a credential error.
-import { fakeMcpServer, type Tool } from "@continuum/test-utils";
+import { fakeMcpServer, type Tool } from "@shyftlabs/continuum-test-utils";
 import { describe, expect, it } from "vitest";
 import { createRunContext } from "../../src/index.js";
 import { live, makeAgentWithTools, text } from "./live.js";

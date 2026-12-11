@@ -9,7 +9,7 @@
 //
 // A Pydantic model class becomes an OutputSchema: a zod object plus the name Python took from
 // `__name__` (spec 03 section 4.4).
-import { isPlainObject, PY_WHITESPACE_CLASS, pyStrip } from "@continuum/core";
+import { isPlainObject, PY_WHITESPACE_CLASS, pyStrip } from "@shyftlabs/continuum-core";
 import type { z } from "zod";
 import { pydanticJsonSchema } from "./pydantic-schema.js";
 import type { LLMResponse } from "./types.js";

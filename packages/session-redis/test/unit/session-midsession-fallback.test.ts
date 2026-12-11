@@ -3,8 +3,8 @@
 // Redis fails AFTER the session resolved to it: the client degrades to in-memory on the
 // connection error (one warning, retry on memory, later ops served from memory) instead of an
 // error per request. Logical errors (SessionNotFoundError) never degrade.
-import { ensureIoredisLoaded } from "@continuum/connectors/redis";
-import { getLogger, PyDateTime } from "@continuum/core";
+import { ensureIoredisLoaded } from "@shyftlabs/continuum-connectors/redis";
+import { getLogger, PyDateTime } from "@shyftlabs/continuum-core";
 import {
   type BaseSessionProvider,
   bindPrincipal,
@@ -13,7 +13,7 @@ import {
   SessionConnectionError,
   SessionMetadata,
   SessionNotFoundError,
-} from "@continuum/session";
+} from "@shyftlabs/continuum-session";
 import fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";
 import { RedisSessionProvider } from "../../src/index.js";

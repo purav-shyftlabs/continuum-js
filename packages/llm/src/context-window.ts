@@ -1,12 +1,12 @@
 // Port of continuum/llm/context_window.py: per-model context window management (model limits table,
 // token counting, truncation with buffer reservation for the response).
 //
-// Token counting uses the tokenizer that `@continuum/llm/tokenizer` registers (js-tiktoken with
+// Token counting uses the tokenizer that `@shyftlabs/continuum-llm/tokenizer` registers (js-tiktoken with
 // Python tiktoken's model table). Without it, counting takes the same chars // 4 estimate Python
 // falls back to when tiktoken is missing. The Gemini model-info lookup is async in TS
 // (getModelLimitsAsync): the sync getModelLimits skips it and uses the family defaults (spec 03
 // section 4.5).
-import { getLogger, pyFloatRepr, pyLen, pyStr, settings } from "@continuum/core";
+import { getLogger, pyFloatRepr, pyLen, pyStr, settings } from "@shyftlabs/continuum-core";
 import {
   ModelLimits,
   TruncationResult,
@@ -65,7 +65,7 @@ export type EncoderForModel = (model: string) => TokenEncoder;
 
 let encoderForModel: EncoderForModel | null = null;
 
-/** Set the tokenizer used by `countTokens` (`@continuum/llm/tokenizer` registers js-tiktoken). */
+/** Set the tokenizer used by `countTokens` (`@shyftlabs/continuum-llm/tokenizer` registers js-tiktoken). */
 export function setTokenizer(fn: EncoderForModel | null): void {
   encoderForModel = fn;
 }

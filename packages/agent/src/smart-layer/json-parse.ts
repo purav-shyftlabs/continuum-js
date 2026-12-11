@@ -1,6 +1,6 @@
 // Parse classifier output: strict JSON, legacy complexity, regex salvage
 // (continuum.agent.smart_layer.json_parse).
-import { pyRegExp, pyRepr, pySlice, pyStrip } from "@continuum/core";
+import { pyRegExp, pyRepr, pySlice, pyStrip } from "@shyftlabs/continuum-core";
 import { TierClassifierError } from "./errors.js";
 import { PRODUCT_TIERS, type ProductTier, parseProductTier } from "./types.js";
 

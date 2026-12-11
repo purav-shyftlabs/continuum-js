@@ -1,9 +1,14 @@
-// agent-execution conformance (01-WP4): fixtures/agent-execution against @continuum/agent's
+// agent-execution conformance (01-WP4): fixtures/agent-execution against @shyftlabs/continuum-agent's
 // MessageBuilder.prepareMessages (block order) and HandoffExecutor.executeHandoff (check order and
 // strings), spec 01 sections 3.6 and 3.9.
-import { AccessPolicy, compareCodePoints, InputBlockedError, PolicyStore } from "@continuum/core";
-import { ContextManagementConfig } from "@continuum/llm";
-import { ToolContextState, type ToolExecutor } from "@continuum/tools";
+import {
+  AccessPolicy,
+  compareCodePoints,
+  InputBlockedError,
+  PolicyStore,
+} from "@shyftlabs/continuum-core";
+import { ContextManagementConfig } from "@shyftlabs/continuum-llm";
+import { ToolContextState, type ToolExecutor } from "@shyftlabs/continuum-tools";
 import { BaseAgent } from "../../../packages/agent/src/base.js";
 import { AgentConfig, AgentMemoryConfig } from "../../../packages/agent/src/config.js";
 import { MemoryReviewRequiredError } from "../../../packages/agent/src/exceptions.js";

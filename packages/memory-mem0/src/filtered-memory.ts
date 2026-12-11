@@ -9,8 +9,8 @@
 // Python kept the active filter on the Memory instance behind a lock, because mem0's thread pool drops
 // ContextVars. mem0-TS is plain async/await, so the scope is a ContextVar (AsyncLocalStorage): two
 // concurrent writes on one instance each see only their own filter, and no lock is needed.
-import { ContextVar, getLogger } from "@continuum/core";
-import type { PreStoreFilter } from "@continuum/memory";
+import { ContextVar, getLogger } from "@shyftlabs/continuum-core";
+import type { PreStoreFilter } from "@shyftlabs/continuum-memory";
 
 export type { PreStoreFilter };
 

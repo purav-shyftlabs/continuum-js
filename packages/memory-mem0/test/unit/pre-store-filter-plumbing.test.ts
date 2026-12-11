@@ -1,6 +1,6 @@
 // Ported from tests/unit/memory/test_pre_store_filter_plumbing.py @ continuum 2.1.0 (fa2f7de)
 // The Mem0Provider half: the provider puts the filter in scope around the call into mem0. The
-// MemoryClient half is in @continuum/memory (05-WP3), the SessionClient half ports with 05-WP7.
+// MemoryClient half is in @shyftlabs/continuum-memory (05-WP3), the SessionClient half ports with 05-WP7.
 // Facts and filters are generated; the fake mem0 writes through the real gate.
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";

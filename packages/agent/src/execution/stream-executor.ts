@@ -1,7 +1,7 @@
 // Port of continuum/agent/execution/stream_executor.py: the deprecated streaming executor. It does
 // not execute tools (placeholder events only) and is not used by the runner; kept for API parity.
-import { pyStr } from "@continuum/core";
-import { type ChatStreamOptions, LLMConfig } from "@continuum/llm";
+import { pyStr } from "@shyftlabs/continuum-core";
+import { type ChatStreamOptions, LLMConfig } from "@shyftlabs/continuum-llm";
 import type { BaseAgent } from "../base.js";
 import type { IStreamExecutor } from "../interfaces/executor-interface.js";
 import { EventType } from "../types/enums.js";

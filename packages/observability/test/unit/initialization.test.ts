@@ -4,8 +4,8 @@ import {
   getErrorReporter as getExceptionsHook,
   OrchestratorError,
   setErrorReporter,
-} from "@continuum/core";
-import { captureLogs, captureStdio } from "@continuum/test-utils";
+} from "@shyftlabs/continuum-core";
+import { captureLogs, captureStdio } from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { ObservabilityConfig } from "../../src/config.js";

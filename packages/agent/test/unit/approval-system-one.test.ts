@@ -3,20 +3,20 @@
 // threshold, sends everything else to a human (escalateTo), and refuses with no human. A classifier
 // that cannot answer and the kill switch both fail closed. Tool names, arguments, labels and
 // probabilities are generated.
-import { AccessPolicy, PolicyStore, pyFixed, useActivePolicy } from "@continuum/core";
+import { AccessPolicy, PolicyStore, pyFixed, useActivePolicy } from "@shyftlabs/continuum-core";
 import {
   type SystemOneClassifier,
   SystemOneNotConfiguredError,
   ValueError,
-} from "@continuum/system-one";
-import { overrideSettings, useCleanSystemOneState } from "@continuum/test-utils";
+} from "@shyftlabs/continuum-system-one";
+import { overrideSettings, useCleanSystemOneState } from "@shyftlabs/continuum-test-utils";
 import {
   type MCPServer,
   MCPToolArtifact,
   MCPUtil,
   ToolExecutor,
   ToolExecutorConfig,
-} from "@continuum/tools";
+} from "@shyftlabs/continuum-tools";
 import fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";
 import {

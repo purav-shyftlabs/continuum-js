@@ -1,6 +1,6 @@
 // TS-only: the role-effect INFO log of compressor.py (`_log_role_effect`), which no Python test covers.
-import { pyLen, pyStr } from "@continuum/core";
-import { captureLogs } from "@continuum/test-utils";
+import { pyLen, pyStr } from "@shyftlabs/continuum-core";
+import { captureLogs } from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { _logRoleEffect, type HeadroomMessage } from "../../src/index.js";

@@ -2,7 +2,7 @@
 //
 // The context-summarization call's max_tokens defaults to DEFAULT_LLM_MAX_TOKENS (a reasoning model
 // must not be starved by a small cap) and can still be set.
-import { settings } from "@continuum/core";
+import { settings } from "@shyftlabs/continuum-core";
 import fc from "fast-check";
 import { expect, it, vi } from "vitest";
 import type { LLMConfig } from "../../src/config.js";

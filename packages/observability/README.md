@@ -1,16 +1,16 @@
-# @continuum/observability
+# @shyftlabs/continuum-observability
 
 Observability for Continuum agents (port of `continuum.observability`): `ObservabilityConfig`
 (`LANGFUSE_*` / `ENVIRONMENT` settings), `redactForTelemetry` (data-label deny gate plus secret
 masking), the `ObservabilityProvider` interface, `ProviderRegistry` and the Langfuse provider.
-Subpaths: `@continuum/observability/providers`, `/data-redaction`.
+Subpaths: `@shyftlabs/continuum-observability/providers`, `/data-redaction`.
 
 ```bash
-npm install @continuum/observability langfuse
+npm install @shyftlabs/continuum-observability langfuse
 ```
 
 ```ts
-import { observe } from "@continuum/observability";
+import { observe } from "@shyftlabs/continuum-observability";
 
 const lookupOrder = observe({ name: "lookup_order" })(async (orderId: string) => {
   return { orderId, status: "shipped" };

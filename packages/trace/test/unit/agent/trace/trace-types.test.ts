@@ -1,6 +1,6 @@
 // Ported from tests/unit/agent/trace/test_trace_types.py @ continuum 2.1.0 (fa2f7de)
 /** Unit tests for the decision-trace data model (Slice 1). */
-import { pyJsonDumps } from "@continuum/core";
+import { pyJsonDumps } from "@shyftlabs/continuum-core";
 import { describe, expect, it } from "vitest";
 import {
   DecisionStep,

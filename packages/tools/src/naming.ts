@@ -1,7 +1,8 @@
 // Port of continuum/tools/util.py L1-91: provider-valid `<server>__<tool>` names.
-import { getLogger, pyLen, pySlice } from "@continuum/core";
+
 import { sha256 } from "@noble/hashes/sha256";
 import { bytesToHex, utf8ToBytes } from "@noble/hashes/utils";
+import { getLogger, pyLen, pySlice } from "@shyftlabs/continuum-core";
 
 const logger = getLogger("continuum.tools.util");
 

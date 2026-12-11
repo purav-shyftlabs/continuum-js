@@ -1,6 +1,13 @@
 // Port of continuum/agent/utils/validation_utils.py: input schema validation, output scanners,
 // last user prompt and the input-scanner failure text.
-import { getLogger, isPlainObject, logContent, logOpts, pyRepr, pyStr } from "@continuum/core";
+import {
+  getLogger,
+  isPlainObject,
+  logContent,
+  logOpts,
+  pyRepr,
+  pyStr,
+} from "@shyftlabs/continuum-core";
 import type { BaseAgent } from "../base.js";
 import { ResponseStatus } from "../types/enums.js";
 import { AgentResponse } from "../types/response.js";

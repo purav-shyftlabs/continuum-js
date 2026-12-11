@@ -3,11 +3,11 @@
 // schemas (titles, defaults, `<function>Arguments`): tool digests and pins depend on them, so a
 // Python-approved pin file must accept the TS server and the reverse.
 import { createServer, type Server as HttpServer, type IncomingMessage } from "node:http";
-import { pyJsonDumps, pyReprStr } from "@continuum/core";
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { SSEServerTransport } from "@modelcontextprotocol/sdk/server/sse.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { CallToolRequestSchema, ListToolsRequestSchema } from "@modelcontextprotocol/sdk/types.js";
+import { pyJsonDumps, pyReprStr } from "@shyftlabs/continuum-core";
 
 export type Dict = Record<string, unknown>;
 

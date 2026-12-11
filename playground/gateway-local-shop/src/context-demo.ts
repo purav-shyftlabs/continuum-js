@@ -3,9 +3,15 @@
 // Usage: terminal 1 `pnpm server` (MCP server on :8888), terminal 2 `pnpm context-demo`.
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { getLogger, Handler, LogLevel, type LogRecord, setupLogging } from "@continuum/core";
-import { CompressionStrategy, ContextManagementConfig } from "@continuum/llm";
-import { bindPrincipal } from "@continuum/session";
+import {
+  getLogger,
+  Handler,
+  LogLevel,
+  type LogRecord,
+  setupLogging,
+} from "@shyftlabs/continuum-core";
+import { CompressionStrategy, ContextManagementConfig } from "@shyftlabs/continuum-llm";
+import { bindPrincipal } from "@shyftlabs/continuum-session";
 import { Hono } from "hono";
 import { LocalShopAgent } from "./agent.ts";
 import { defaultConfig } from "./config.ts";

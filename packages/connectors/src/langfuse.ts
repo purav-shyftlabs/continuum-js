@@ -4,8 +4,8 @@
 // `langfuse` npm v3 peer), authenticated by the public/secret key pair. aping() checks the keys with
 // one `GET {host}/api/public/projects` (Python's auth_check), so it needs only fetch and runs on edge
 // runtimes. The LLM providers are intentionally not a connector: they are a per-request router.
-import { getLogger, maskValue, pyStr } from "@continuum/core";
-import { ObservabilityConfig } from "@continuum/observability";
+import { getLogger, maskValue, pyStr } from "@shyftlabs/continuum-core";
+import { ObservabilityConfig } from "@shyftlabs/continuum-observability";
 import type { Langfuse } from "langfuse";
 import { BaseConnector, ConnectionMode, type ConnectorDescription } from "./base.js";
 

@@ -6,7 +6,7 @@ import {
   ErrorSeverity,
   OrchestratorError,
   type OrchestratorErrorOptions,
-} from "@continuum/core";
+} from "@shyftlabs/continuum-core";
 
 /** Python `kwargs.pop("context", {}) or {}`: a non-empty caller dict is reused, an empty one is not. */
 const ctxOf = (o: OrchestratorErrorOptions): Record<string, unknown> =>

@@ -3,7 +3,7 @@
 // functions -> camelCase). The pairs are the Python test's parametrisation over docs/agent.md at
 // v2.1.0, in its order (pytest's duplicate-id suffixes kept); the TS docs port (08-WP7) re-checks
 // its own examples.
-import * as core from "@continuum/core";
+import * as core from "@shyftlabs/continuum-core";
 import { expect, it } from "vitest";
 import * as agentConfig from "../../src/config.js";
 import * as agent from "../../src/index.js";

@@ -10,7 +10,7 @@ import {
   pyJsonDumps,
   pyNumberRepr,
   pyStr,
-} from "@continuum/core";
+} from "@shyftlabs/continuum-core";
 import type {
   CustomMetricSummary,
   ErrorStats,

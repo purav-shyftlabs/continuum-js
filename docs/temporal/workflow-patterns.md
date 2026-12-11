@@ -15,7 +15,7 @@ import {
   ApprovalRequest, ApprovalDecision,
   StepType,
   SequentialWorkflowInput, ParallelWorkflowInput, LoopWorkflowInput,
-} from "@continuum/continuum/temporal";
+} from "shyftlabs-continuum/temporal";
 ```
 
 > **TS difference.** A TS workflow is an exported async function, not a class: the workflow type
@@ -124,7 +124,7 @@ WorkflowResult {
 ### Example
 
 ```ts
-import { getTemporalClient, WorkflowInput, WorkflowResult } from "@continuum/continuum/temporal";
+import { getTemporalClient, WorkflowInput, WorkflowResult } from "shyftlabs-continuum/temporal";
 
 const client = getTemporalClient();
 await client.connect();
@@ -192,7 +192,7 @@ Convenience workflow: run a list of agents in sequence, optionally with
 approval gates between steps.
 
 ```ts
-import { getTemporalClient, SequentialWorkflowInput } from "@continuum/continuum/temporal";
+import { getTemporalClient, SequentialWorkflowInput } from "shyftlabs-continuum/temporal";
 
 const client = getTemporalClient();
 await client.connect();
@@ -222,7 +222,7 @@ Signals: `submit_approval`, `cancel_workflow`. Queries: `get_status`,
 Run a list of agents concurrently against the same input.
 
 ```ts
-import { getTemporalClient, ParallelWorkflowInput } from "@continuum/continuum/temporal";
+import { getTemporalClient, ParallelWorkflowInput } from "shyftlabs-continuum/temporal";
 
 const client = getTemporalClient();
 await client.connect();
@@ -245,7 +245,7 @@ Signal: `cancel_workflow`. Query: `get_status`.
 Run one agent in a loop until it emits a termination phrase.
 
 ```ts
-import { getTemporalClient, LoopWorkflowInput } from "@continuum/continuum/temporal";
+import { getTemporalClient, LoopWorkflowInput } from "shyftlabs-continuum/temporal";
 
 const client = getTemporalClient();
 await client.connect();
@@ -314,7 +314,7 @@ NotificationParams {
 Register the handler on the registry:
 
 ```ts
-import { getAgentRegistry, type NotificationParams } from "@continuum/continuum/temporal";
+import { getAgentRegistry, type NotificationParams } from "shyftlabs-continuum/temporal";
 
 getAgentRegistry().setNotificationHandler(async (params: NotificationParams) => {
   console.log("notify", params.type, params.payload.request_id);

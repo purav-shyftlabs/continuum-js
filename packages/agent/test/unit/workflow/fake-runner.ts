@@ -1,7 +1,7 @@
 // TS-only: the shared fake WorkflowRunner for workflow tests (spec 02 §5.2): ensureRecorder installs a
 // real TraceRecorder, run() records one LLM step per sub-agent call and answers from a script,
 // saveTurn / persistDecisionTrace / run calls are kept for assertions.
-import { TraceRecorder } from "@continuum/trace";
+import { TraceRecorder } from "@shyftlabs/continuum-trace";
 import fc from "fast-check";
 import {
   AgentResponse,

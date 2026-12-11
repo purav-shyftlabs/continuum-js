@@ -1,7 +1,7 @@
 // TS-only: spec 03 section 3.4 wire rules with no direct Python test: optional-key omission, the
 // Anthropic constructors (last text block wins, json.dumps arguments, both finish maps) and the
 // streaming tool-call defaults.
-import { pyJsonDumps } from "@continuum/core";
+import { pyJsonDumps } from "@shyftlabs/continuum-core";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { ChatMessage, LLMResponse, StreamChunk } from "../../src/index.js";

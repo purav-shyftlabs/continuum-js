@@ -12,7 +12,7 @@ export interface IExecutor {
    * Contract: implementations should publish the agent's data-label policy for the duration of the
    * loop so per-agent gating is correct across handoffs (the run switches agents, and each agent
    * may have a different `policyStore`). The shipped `Executor` does this via
-   * `useActivePolicy(agent.policyStore, agent.name, context, () => ...)` from `@continuum/core`.
+   * `useActivePolicy(agent.policyStore, agent.name, context, () => ...)` from `@shyftlabs/continuum-core`.
    *
    * Omitting it is not a security hole — `AgentRunner.run`/`runStream` still publish the *entry*
    * agent's policy run-wide, so the gate still fires — but a handed-off agent's turns would then be

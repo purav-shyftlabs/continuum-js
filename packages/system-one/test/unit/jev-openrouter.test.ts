@@ -2,7 +2,7 @@
 // Jev through OpenRouter's Decisions API, against an injected `fetch` (helpers/jev-recorder.ts).
 // Replies follow OpenRouter's documented shape: a dated snapshot model and `usage.cost`.
 import { inspect } from "node:util";
-import { overrideSettings } from "@continuum/test-utils";
+import { overrideSettings } from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { type JevClassifierOptions, JevOpenRouterClassifier } from "../../src/backends/jev.js";

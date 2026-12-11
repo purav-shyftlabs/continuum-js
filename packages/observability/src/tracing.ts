@@ -2,7 +2,7 @@
 // clients, their data models, and TracingManager (spec 06 §3.6, §4.10). Methods keep the Python
 // keyword names as snake_case options; the Langfuse JS SDK receives camelCase bodies (spec 06 §4.2).
 // The data models live in tracing-data.ts, TracingManager in tracing-manager.ts.
-import { getLogger } from "@continuum/core";
+import { getLogger } from "@shyftlabs/continuum-core";
 import type { ObservationClient } from "./trace-context.js";
 import { GenerationData, SpanData, SpanLevel, type TraceData } from "./tracing-data.js";
 

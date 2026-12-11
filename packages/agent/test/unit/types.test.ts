@@ -1,6 +1,6 @@
 // TS-only: spec 01 sections 3.1, 3.14 and 3.17 invariants of the agent wire types over generated
 // data. Byte equality with Python runs in conformance/fixtures/agent.
-import { PyDateTime, pyLen, pySlice } from "@continuum/core";
+import { PyDateTime, pyLen, pySlice } from "@shyftlabs/continuum-core";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import {

@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import { DecisionTrace, StepKind, TraceRecorder } from "../../../../src/index.js";
 import * as spanContext from "../../../../src/span-context.js";
 
-// 06-WP4: mock @continuum/observability's getCurrentSpanId instead once it exists.
+// 06-WP4: mock @shyftlabs/continuum-observability's getCurrentSpanId instead once it exists.
 vi.mock("../../../../src/span-context.js", () => ({ getCurrentSpanId: vi.fn(() => null) }));
 
 describe("test_trace_recorder", () => {

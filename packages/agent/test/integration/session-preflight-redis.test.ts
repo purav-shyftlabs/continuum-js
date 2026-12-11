@@ -2,15 +2,15 @@
 // The runner session preflight over a real AgentRunner + SessionClient + Redis session provider
 // (only the LLM is faked). Needs Redis on SESSION_REDIS_HOST:SESSION_REDIS_PORT (default
 // localhost:6380, password sdk123456789, as in Python); each test skips when it does not answer.
-import { ensureIoredisLoaded } from "@continuum/connectors/redis";
+import { ensureIoredisLoaded } from "@shyftlabs/continuum-connectors/redis";
 import {
   SessionClient,
   SessionConfig,
   SessionNotCreatedError,
   SessionNotFoundError,
-} from "@continuum/session";
-import { RedisSessionProvider } from "@continuum/session-redis";
-import { captureLogs, test as it } from "@continuum/test-utils";
+} from "@shyftlabs/continuum-session";
+import { RedisSessionProvider } from "@shyftlabs/continuum-session-redis";
+import { captureLogs, test as it } from "@shyftlabs/continuum-test-utils";
 import { describe, expect, onTestFinished, vi } from "vitest";
 import { AgentRunner, BaseAgent, RunnerConfig } from "../../src/index.js";
 

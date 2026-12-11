@@ -1,7 +1,7 @@
 // TS-only: validation utils (spec 01 §3.17): lastUserPrompt, scannerFailureReason (text verbatim),
 // applyOutputScanners (chained, fail-open) and validateInput's error response. Messages, scanner
 // names, error texts and schema fields are generated.
-import { defineOutputSchema } from "@continuum/llm";
+import { defineOutputSchema } from "@shyftlabs/continuum-llm";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { z } from "zod";

@@ -1,18 +1,18 @@
 // Shared setup of the live e2e ports (tests/e2e/conftest.py and the per-file fixtures): the global
 // container with the real providers, the key gate, the trace_checkpoint_enabled fixture and the
 // fake-MCP-server agent factory. Live LLM, Redis and vector store come from settings, as in Python.
-import "@continuum/runtime"; // the global container
-import "@continuum/llm-openai/register";
-import "@continuum/llm-anthropic/register";
-import "@continuum/session-redis"; // registers the "redis" session provider
+import "@shyftlabs/continuum-runtime"; // the global container
+import "@shyftlabs/continuum-llm-openai/register";
+import "@shyftlabs/continuum-llm-anthropic/register";
+import "@shyftlabs/continuum-session-redis"; // registers the "redis" session provider
 import {
   type fakeMcpServer,
   hasLlmKey,
   overrideSettings,
   skipOnApiError,
-} from "@continuum/test-utils";
-import { MCPUtil, ToolContextConfig, ToolExecutor } from "@continuum/tools";
-import { getTraceStore } from "@continuum/trace";
+} from "@shyftlabs/continuum-test-utils";
+import { MCPUtil, ToolContextConfig, ToolExecutor } from "@shyftlabs/continuum-tools";
+import { getTraceStore } from "@shyftlabs/continuum-trace";
 import { onTestFinished, type TestContext } from "vitest";
 import { AgentConfig, AgentMemoryConfig, AgentRunner, BaseAgent } from "../../src/index.js";
 

@@ -1,8 +1,8 @@
 // workflow-concurrent conformance (02-WP5): fixtures/workflow-concurrent against ParallelAgent,
 // ScatterAgent and DAGAgent. The scripted runners and LLM mirror generate_workflow_concurrent.py
 // (and generate_workflow.Runner); a sleeping branch honours its AbortSignal on timeout.
-import { pyStr, settings } from "@continuum/core";
-import { TraceRecorder } from "@continuum/trace";
+import { pyStr, settings } from "@shyftlabs/continuum-core";
+import { TraceRecorder } from "@shyftlabs/continuum-trace";
 import {
   AgentResponse,
   BaseAgent,

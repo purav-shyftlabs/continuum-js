@@ -24,7 +24,7 @@ import "../src/register.ts";
 import { type ChildProcess, spawn } from "node:child_process";
 import { connect } from "node:net";
 import { fileURLToPath } from "node:url";
-import { HeadroomClient } from "@continuum/headroom";
+import { HeadroomClient } from "@shyftlabs/continuum-headroom";
 import { IncidentAgent } from "../src/agent.ts";
 import { SIDECAR_BASE, sidecarHealth } from "../src/config.ts";
 import { formatRunbookResults, GROUND_TRUTH, SERVICE_YAML } from "../src/data.ts";

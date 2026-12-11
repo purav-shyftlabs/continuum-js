@@ -1,6 +1,6 @@
 // A WorkflowRuntime without Temporal for driving the workflow state classes in unit tests: activities
 // are plain functions, the clock only moves through sleep() and advance(), log lines are captured.
-import { printf } from "@continuum/core";
+import { printf } from "@shyftlabs/continuum-core";
 import type { ActivityOptions } from "@temporalio/workflow";
 import type { WorkflowRuntime } from "../../../src/index.js";
 

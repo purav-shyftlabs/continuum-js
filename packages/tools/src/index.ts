@@ -1,4 +1,4 @@
-// Public barrel of @continuum/tools (continuum/tools/__init__.py). 04-WP2..4 add pinning, the MCP
+// Public barrel of @shyftlabs/continuum-tools (continuum/tools/__init__.py). 04-WP2..4 add pinning, the MCP
 // servers, function tools, MCPUtil and ToolExecutor.
 export * from "./exceptions.js";
 export { cleanSchema, cleanTool, toolDigest } from "./hardening.js";

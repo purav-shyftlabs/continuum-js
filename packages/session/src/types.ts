@@ -1,8 +1,8 @@
 // Port of continuum/session/types.py: session data models and their Redis serialization.
 // Fields are camelCase; toDict() / fromDict() keep Python's snake_case wire keys in Python's order.
 // Datetimes are PyDateTime so a Python-written timestamp (offset, naive, `Z`) re-emits byte for byte.
-import { PyDateTime, pyRepr } from "@continuum/core";
-import { ChatMessage } from "@continuum/llm";
+import { PyDateTime, pyRepr } from "@shyftlabs/continuum-core";
+import { ChatMessage } from "@shyftlabs/continuum-llm";
 import { z } from "zod";
 
 export { ChatMessage };

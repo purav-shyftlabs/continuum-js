@@ -1,9 +1,9 @@
 // TS twin of conformance/e2e/agent_e2e.py + agent_e2e_fakes.py (Phase 3 gate): the same agent
 // (in-process function tools, keyword long-term memory, sessions) through the real AgentRunner, with
 // the real OpenAIProvider replaying the Python-recorded cassette through its injectable fetch.
-import { pyJsonDumps } from "@continuum/core";
-import { ChatMessage, LLMClient, registerProvider } from "@continuum/llm";
-import { OpenAIProvider } from "@continuum/llm-openai";
+import { pyJsonDumps } from "@shyftlabs/continuum-core";
+import { ChatMessage, LLMClient, registerProvider } from "@shyftlabs/continuum-llm";
+import { OpenAIProvider } from "@shyftlabs/continuum-llm-openai";
 import {
   BaseMemoryProvider,
   type MemoryAddOptions,
@@ -14,15 +14,15 @@ import {
   type MemoryMessages,
   type MemorySearchOptions,
   MemorySearchResult,
-} from "@continuum/memory";
+} from "@shyftlabs/continuum-memory";
 import {
   type BaseSessionProvider,
   MemorySessionProvider,
   SessionClient,
   SessionConfig,
-} from "@continuum/session";
-import { RedisSessionProvider } from "@continuum/session-redis";
-import { FunctionTool, MCPServerFunction, MCPUtil, ToolExecutor } from "@continuum/tools";
+} from "@shyftlabs/continuum-session";
+import { RedisSessionProvider } from "@shyftlabs/continuum-session-redis";
+import { FunctionTool, MCPServerFunction, MCPUtil, ToolExecutor } from "@shyftlabs/continuum-tools";
 import { expect, vi } from "vitest";
 import * as agentPkg from "../../../packages/agent/src/index.js"; // from src: exports point at dist
 import { cassette, type FetchLike } from "../../../packages/test-utils/src/cassette.ts";

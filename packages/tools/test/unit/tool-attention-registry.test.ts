@@ -2,7 +2,7 @@
 // TestToolSummaryRegistry and TestToolSummaryRegistryPruning; the rest of the file is in
 // tool-attention.test.ts. The fake pymilvus / sentence_transformers modules become vi.mock of the
 // optional peers.
-import { getSettings } from "@continuum/core";
+import { getSettings } from "@shyftlabs/continuum-core";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   ToolAttentionConfig,

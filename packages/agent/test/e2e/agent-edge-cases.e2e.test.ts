@@ -4,9 +4,9 @@
 // input, template variables, hooks, unusual inputs, several agents on one runner and response
 // metadata. Skipped without an LLM key or on a credential error.
 import { randomUUID } from "node:crypto";
-import { defineOutputSchema } from "@continuum/llm";
-import { bindPrincipal, SessionClient } from "@continuum/session";
-import { fakeMcpServer } from "@continuum/test-utils";
+import { defineOutputSchema } from "@shyftlabs/continuum-llm";
+import { bindPrincipal, SessionClient } from "@shyftlabs/continuum-session";
+import { fakeMcpServer } from "@shyftlabs/continuum-test-utils";
 import { describe, expect, it, type TestContext } from "vitest";
 import { z } from "zod";
 import {

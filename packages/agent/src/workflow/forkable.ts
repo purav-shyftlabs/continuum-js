@@ -5,14 +5,14 @@
 // segmentByMarkers maps steps to stages, resumedInput recovers a resumed stage's input, linkLineage
 // stamps the forked run's parentage; branchRecorderContext / branchOutputsFromTrace serve the
 // concurrent orchestrators (Parallel/Scatter/Debate).
-import { pyStr } from "@continuum/core";
+import { pyStr } from "@shyftlabs/continuum-core";
 import {
   applyOverride,
   type DecisionStep,
   type DecisionTrace,
   StepKind,
   TraceRecorder,
-} from "@continuum/trace";
+} from "@shyftlabs/continuum-trace";
 import { pyTruthy } from "../execution/format.js";
 import type { RunContext } from "../types/run-context.js";
 

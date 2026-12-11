@@ -1,14 +1,22 @@
 // TS-only: Container behaviour from spec 06 §3.10 (lazy init, gating, shutdown order, timeouts,
 // reset, System One, global reset, locator), checked over generated configurations.
-import { locateContainer } from "@continuum/core";
-import { getGlobalMemoryClient, initializeGlobalMemory, MemoryConfig } from "@continuum/memory";
+import { locateContainer } from "@shyftlabs/continuum-core";
+import {
+  getGlobalMemoryClient,
+  initializeGlobalMemory,
+  MemoryConfig,
+} from "@shyftlabs/continuum-memory";
 import {
   getGlobalSessionClient,
   initializeGlobalSessionClient,
   SessionConfig,
-} from "@continuum/session";
-import { registerBackend } from "@continuum/system-one";
-import { captureLogs, overrideSettings, useCleanSystemOneState } from "@continuum/test-utils";
+} from "@shyftlabs/continuum-session";
+import { registerBackend } from "@shyftlabs/continuum-system-one";
+import {
+  captureLogs,
+  overrideSettings,
+  useCleanSystemOneState,
+} from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Container, ContainerConfig, getContainer, resetContainer } from "../../src/index.js";

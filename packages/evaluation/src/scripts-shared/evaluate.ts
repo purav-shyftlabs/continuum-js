@@ -1,7 +1,7 @@
 // RAGAS and DeepEval passes of the dataset scripts (run_ragas, run_deepeval). The two Python
 // scripts differ only in the progress line: build_golden_dataset.py tags the source type and
 // previews 55 characters, generate_eval_dataset.py previews 60.
-import { pySlice, pyStr } from "@continuum/core";
+import { pySlice, pyStr } from "@shyftlabs/continuum-core";
 import { _loadDeepeval, DeepEvalEvaluator, type DeepEvalMetric } from "../deepeval.js";
 import { pyTruthy } from "../py.js";
 import { RagasEvaluator } from "../ragas.js";

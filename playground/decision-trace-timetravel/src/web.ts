@@ -11,15 +11,15 @@
 //   GET  /diff   ?before&after            diffTraces
 //
 // Usage: terminal 1 `pnpm server` (MCP tools on :8896), terminal 2 `pnpm web` (UI on :8087).
-import "@continuum/runtime";
-import "@continuum/llm-openai/register";
+import "@shyftlabs/continuum-runtime";
+import "@shyftlabs/continuum-llm-openai/register";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { createRunContext } from "@continuum/agent";
-import { getLogger, LogLevel, setupLogging } from "@continuum/core";
-import { diffTraces, getTraceStore } from "@continuum/trace";
 import { serve } from "@hono/node-server";
 import { zValidator } from "@hono/zod-validator";
+import { createRunContext } from "@shyftlabs/continuum-agent";
+import { getLogger, LogLevel, setupLogging } from "@shyftlabs/continuum-core";
+import { diffTraces, getTraceStore } from "@shyftlabs/continuum-trace";
 import { type Context, Hono } from "hono";
 import { z } from "zod";
 import { defaultConfig } from "./config.ts";

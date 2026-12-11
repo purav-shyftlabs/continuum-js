@@ -1,4 +1,4 @@
-// `@continuum/runtime/compat`: snake_case aliases of the camelCase API (spec 06 §1.2), so mechanically
+// `@shyftlabs/continuum-runtime/compat`: snake_case aliases of the camelCase API (spec 06 §1.2), so mechanically
 // ported call sites work. Classes keep their Python names and come from the main entry.
 export { getContainer as get_container, resetContainer as reset_container } from "./container.js";
 export {

@@ -7,7 +7,7 @@ import {
   type MCPServerStdio,
   snapshotToolDigests,
   toolDigest,
-} from "@continuum/tools";
+} from "@shyftlabs/continuum-tools";
 import { describe, expect, it } from "vitest";
 import { load, servedTools } from "./helpers.ts";
 

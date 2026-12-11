@@ -5,7 +5,7 @@
 // resumed by replaying one loop. Each opts in by implementing Forkable: given the parent trace and
 // the step to resume from, it re-runs its own control flow forward from that point with the edit
 // applied. `runner.fork` detects a Forkable orchestrator and delegates to `resumeFrom`.
-import type { DecisionTrace } from "@continuum/trace";
+import type { DecisionTrace } from "@shyftlabs/continuum-trace";
 import type { AgentRunner } from "../runner/index.js";
 import type { AgentResponse } from "../types/response.js";
 import type { RunContext } from "../types/run-context.js";

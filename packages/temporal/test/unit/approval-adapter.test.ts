@@ -2,7 +2,7 @@
 // The handler that reaches a Temporal reviewer from inside a tool call (F7): it signals the workflow
 // to register the request, then polls a query until someone answers. Tool names, arguments, labels
 // and reviewers are generated.
-import { requestApproval, ToolApprovalRequest } from "@continuum/tools";
+import { requestApproval, ToolApprovalRequest } from "@shyftlabs/continuum-tools";
 import fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";
 import {

@@ -9,15 +9,15 @@
 //   7. Observability       (Langfuse traces tagged with campaign_id)
 import { randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { PY_WHITESPACE_CLASS, pyIsoNow, pyStrip } from "@continuum/core";
+import { zValidator } from "@hono/zod-validator";
+import { PY_WHITESPACE_CLASS, pyIsoNow, pyStrip } from "@shyftlabs/continuum-core";
 import {
   getPendingApprovalsQuery,
   getStatusQuery,
   HumanInLoopManager,
   TemporalClient,
   TemporalConfig,
-} from "@continuum/temporal";
-import { zValidator } from "@hono/zod-validator";
+} from "@shyftlabs/continuum-temporal";
 import { type Context, Hono } from "hono";
 import type { ContentfulStatusCode } from "hono/utils/http-status";
 import { z } from "zod";

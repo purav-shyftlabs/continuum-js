@@ -12,13 +12,13 @@ import {
   generateRunId,
   RunContext,
   RunnerConfig,
-} from "@continuum/agent";
-import { pyFloatRepr, pyRepr, pySlice, pyStr, resetSettings } from "@continuum/core";
-import { defineOutputSchema } from "@continuum/llm";
+} from "@shyftlabs/continuum-agent";
+import { pyFloatRepr, pyRepr, pySlice, pyStr, resetSettings } from "@shyftlabs/continuum-core";
+import { defineOutputSchema } from "@shyftlabs/continuum-llm";
 // Python's `import continuum` wires these up: the global container and the built-in providers.
-import "@continuum/llm-anthropic/register";
-import "@continuum/llm-openai/register";
-import "@continuum/runtime";
+import "@shyftlabs/continuum-llm-anthropic/register";
+import "@shyftlabs/continuum-llm-openai/register";
+import "@shyftlabs/continuum-runtime";
 import { z } from "zod";
 import { isMain, loadEnv, runMain } from "./_lib/load-env.ts";
 

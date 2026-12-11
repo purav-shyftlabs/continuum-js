@@ -2,8 +2,8 @@
 // when no credential resolves, so Python's Mem0Provider fails at init and the MemoryClient stays
 // disabled. mem0ai/oss defaults a missing OpenAI key to "" (which the JS SDK accepts), so without
 // this check the TS provider initialised and every call went out with an empty key (401).
-import { env } from "@continuum/core";
-import type { Mem0Config } from "@continuum/memory";
+import { env } from "@shyftlabs/continuum-core";
+import type { Mem0Config } from "@shyftlabs/continuum-memory";
 
 /** The openai-python error for an OpenAI client without a key (Python mem0's message). */
 export const OPENAI_MISSING_CREDENTIALS: string =

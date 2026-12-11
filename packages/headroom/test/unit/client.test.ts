@@ -1,5 +1,5 @@
 // Ported from tests/unit/llm/test_headroom_client.py @ continuum 2.1.0 (fa2f7de)
-import { mockFetch } from "@continuum/test-utils";
+import { mockFetch } from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { CompressionStats, HeadroomClient, HeadroomHTTPError } from "../../src/index.js";

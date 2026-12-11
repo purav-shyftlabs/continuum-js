@@ -2,7 +2,7 @@
 // is shared with Python users, so the text written here is byte-identical to Python's.
 import { randomBytes } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { PY_WHITESPACE_CLASS, pyRepr, pyStrip } from "@continuum/core";
+import { PY_WHITESPACE_CLASS, pyRepr, pyStrip } from "@shyftlabs/continuum-core";
 import { PROFILES, type ProfileSpec } from "./compose.js";
 
 /** First line of the managed `.env` block. */

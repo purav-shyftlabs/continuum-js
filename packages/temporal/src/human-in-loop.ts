@@ -1,6 +1,6 @@
 // Port of continuum/temporal/human_in_loop.py: approve / reject / escalate / query a workflow's
 // human-in-the-loop approvals through its submit_approval signal and query handlers.
-import { getLogger, pyIsoNow, pyRepr } from "@continuum/core";
+import { getLogger, pyIsoNow, pyRepr } from "@shyftlabs/continuum-core";
 import type { TemporalClient } from "./client.js";
 import { type ApprovalDecision, ApprovalRequest } from "./types/index.js";
 import {

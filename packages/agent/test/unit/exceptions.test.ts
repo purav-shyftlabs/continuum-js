@@ -1,8 +1,8 @@
 // TS-only: spec 01 section 3.2 exception invariants (names, policy-denied brand, context key order,
 // shared classes). Exact messages and str() against Python run in conformance/fixtures/agent.
-import { OrchestratorError, pyLen, pySlice } from "@continuum/core";
-import * as memory from "@continuum/memory";
-import * as tools from "@continuum/tools";
+import { OrchestratorError, pyLen, pySlice } from "@shyftlabs/continuum-core";
+import * as memory from "@shyftlabs/continuum-memory";
+import * as tools from "@shyftlabs/continuum-tools";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import * as agent from "../../src/exceptions.js";

@@ -3,16 +3,16 @@
 // server (in process), a scripted LLM provider and a stubbed Headroom sidecar. Key sets and the
 // not-connected payloads come from the real Python app (test/fixtures/python.json).
 import { createHash } from "node:crypto";
-import type { IContainer } from "@continuum/core";
-import { resetHeadroomCompressor } from "@continuum/headroom";
+import type { IContainer } from "@shyftlabs/continuum-core";
+import { resetHeadroomCompressor } from "@shyftlabs/continuum-headroom";
 import {
   LLMClient,
   LLMResponse,
   type ProviderLike,
   registerProvider,
   StreamChunk,
-} from "@continuum/llm";
-import { overrideSettings } from "@continuum/test-utils";
+} from "@shyftlabs/continuum-llm";
+import { overrideSettings } from "@shyftlabs/continuum-test-utils";
 import { Hono } from "hono";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { IncidentAgent } from "../src/agent.ts";

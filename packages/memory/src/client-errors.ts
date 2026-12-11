@@ -2,7 +2,7 @@
 // lazily from the agent package (a circular import); here it lives beside the client that raises
 // it, like ModelAccessDeniedError lives in core. Stub owned by 01-WP1: the agent package
 // re-exports this class rather than defining a second one, so `instanceof` keeps working.
-import { AgentError, type AgentErrorOptions, POLICY_DENIED } from "@continuum/core";
+import { AgentError, type AgentErrorOptions, POLICY_DENIED } from "@shyftlabs/continuum-core";
 
 /** Options for {@link MemoryAccessDeniedError}. */
 export interface MemoryAccessDeniedErrorOptions extends AgentErrorOptions {

@@ -2,7 +2,7 @@
 // a recovery parser for the JSON an LLM sends back, fenced, wrapped in prose or cut off.
 // Indexes are UTF-16 code units where Python counts code points; every index lands on an ASCII
 // bracket, comma or quote, so the slices are the same text.
-import { pyRegExp, pyStrip } from "@continuum/core";
+import { pyRegExp, pyStrip } from "@shyftlabs/continuum-core";
 
 /** Python's `json.JSONDecodeError`: `msg`, the document and the position, rendered as Python does. */
 export class JsonDecodeError extends SyntaxError {

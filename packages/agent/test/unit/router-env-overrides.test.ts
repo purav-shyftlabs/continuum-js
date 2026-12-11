@@ -1,8 +1,8 @@
 // Ported from tests/unit/agent/test_router_env_overrides.py @ continuum 2.1.0 (fa2f7de)
 // LLM_ROUTE_* settings applied to RouterConfig. Values are generated; whitespace around them is
 // trimmed the way Python's str.strip() does.
-import { PY_WHITESPACE_CLASS, pyStrip } from "@continuum/core";
-import { overrideSettings } from "@continuum/test-utils";
+import { PY_WHITESPACE_CLASS, pyStrip } from "@shyftlabs/continuum-core";
+import { overrideSettings } from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { beforeEach, describe, expect, it } from "vitest";
 import { applyLlmRouteEnvOverrides, RouterConfig } from "../../src/index.js";

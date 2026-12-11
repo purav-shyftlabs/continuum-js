@@ -1,6 +1,6 @@
 // Small AgentRunner helpers (continuum/agent/runner.py): agent-kind checks, the circuit-open
 // response, error wrapping and the max-turns partial response.
-import { AgentError, getLogger, pyStr, settings } from "@continuum/core";
+import { AgentError, getLogger, pyStr, settings } from "@shyftlabs/continuum-core";
 import type { BaseAgent } from "../base.js";
 import type { RouterConfig } from "../config-workflow.js";
 import { AgentExecutionError, type MaxTurnsExceededError } from "../exceptions.js";

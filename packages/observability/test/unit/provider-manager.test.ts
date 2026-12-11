@@ -1,6 +1,6 @@
 // TS-only: ProviderManager fan-out (spec 06 §2, §5.3; the Python suite has no direct tests).
 // Generated registries of providers with random capabilities, enabled flags and outcomes.
-import { captureLogs, captureStdio } from "@continuum/test-utils";
+import { captureLogs, captureStdio } from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { afterEach, describe, expect, it } from "vitest";
 import { __setForTests, getProviderManager, ProviderManager } from "../../src/provider-manager.js";

@@ -8,9 +8,9 @@ import {
   pyJsonDumps,
   pyJsonLoads,
   pyStr,
-} from "@continuum/core";
-import type { ChatMessage, ToolCall, ToolDefinition } from "@continuum/llm";
-import { traceTool } from "@continuum/observability";
+} from "@shyftlabs/continuum-core";
+import type { ChatMessage, ToolCall, ToolDefinition } from "@shyftlabs/continuum-llm";
+import { traceTool } from "@shyftlabs/continuum-observability";
 import { MCPError, MCPServerUnreviewedError, MCPToolError } from "./exceptions.js";
 import type { MCPServer } from "./mcp/base.js";
 import { MCPUtil } from "./mcp-util.js";

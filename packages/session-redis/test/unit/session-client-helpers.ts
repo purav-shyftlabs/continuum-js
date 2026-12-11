@@ -1,7 +1,11 @@
 // Helpers for the SessionClient tests that need the real RedisSessionProvider (05-WP7): spies on
 // the client's module logger and error reporter (Python monkeypatches both), and Redis configs.
-import { getLogger } from "@continuum/core";
-import { SessionConfig, type SessionConfigInit, sessionClientInternals } from "@continuum/session";
+import { getLogger } from "@shyftlabs/continuum-core";
+import {
+  SessionConfig,
+  type SessionConfigInit,
+  sessionClientInternals,
+} from "@shyftlabs/continuum-session";
 import { type MockInstance, vi } from "vitest";
 import { RedisSessionProvider } from "../../src/index.js";
 

@@ -3,7 +3,7 @@
 // messages and final assistant answers only, the tool summary on the assistant message, and a
 // placeholder instead of an answer the `session` policy denies. Messages, labels and ids are
 // generated.
-import { AccessPolicy, PolicyStore } from "@continuum/core";
+import { AccessPolicy, PolicyStore } from "@shyftlabs/continuum-core";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { AgentConfig, AgentMemoryConfig, BaseAgent, SessionService } from "../../src/index.js";

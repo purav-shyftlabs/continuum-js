@@ -1,6 +1,6 @@
 // The role-effect INFO log of continuum/llm/headroom/compressor.py (`_log_role_effect`), split out
 // to keep one concern per module. Logged under the compressor's logger, as in Python.
-import { getLogger, LEVELS, pyFixed, pyLen, pyStr } from "@continuum/core";
+import { getLogger, LEVELS, pyFixed, pyLen, pyStr } from "@shyftlabs/continuum-core";
 import type { HeadroomMessage } from "./client.js";
 
 const logger = getLogger("continuum.llm.headroom.compressor");

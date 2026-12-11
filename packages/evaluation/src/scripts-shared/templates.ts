@@ -1,5 +1,5 @@
 // Question templates and section-label parsing of generate_eval_dataset.py.
-import { pyRegExp, pyStrip } from "@continuum/core";
+import { pyRegExp, pyStrip } from "@shyftlabs/continuum-core";
 import { choice, mulberry32 } from "./random.js";
 
 /** Seed of every seeded selection in the dataset scripts. */

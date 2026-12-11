@@ -1,8 +1,14 @@
 // Port of continuum/tools/pinning.py (pure half): human review of MCP tool catalogues (security
 // finding F3). Edge-safe; the pin-file I/O (loadPins, savePins, approveTools, renameServer,
 // reviewServer) lives in pinning-fs.ts.
-import { compareCodePoints, pyDeepEqual, pyJsonDumps, pyLen, pyRepr } from "@continuum/core";
-import { stripHiddenChars } from "@continuum/llm";
+import {
+  compareCodePoints,
+  pyDeepEqual,
+  pyJsonDumps,
+  pyLen,
+  pyRepr,
+} from "@shyftlabs/continuum-core";
+import { stripHiddenChars } from "@shyftlabs/continuum-llm";
 import { cleanTool, exactInputSchema, toolDigest } from "./hardening.js";
 import { buildNamespacedToolName } from "./naming.js";
 import type { MCPTool } from "./types.js";

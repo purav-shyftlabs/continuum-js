@@ -8,9 +8,9 @@
 // The gateway URL is read from SMART_GATEWAY_URL in the root .env (omit it for a direct provider).
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { LogLevel, setupLogging } from "@continuum/core";
-import { bindPrincipal } from "@continuum/session";
 import { zValidator } from "@hono/zod-validator";
+import { LogLevel, setupLogging } from "@shyftlabs/continuum-core";
+import { bindPrincipal } from "@shyftlabs/continuum-session";
 import { Hono } from "hono";
 import { z } from "zod";
 import { defaultConfig } from "./config.ts";
@@ -179,8 +179,8 @@ export async function shutdown(): Promise<void> {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  await import("@continuum/runtime");
-  await import("@continuum/llm-openai/register");
+  await import("@shyftlabs/continuum-runtime");
+  await import("@shyftlabs/continuum-llm-openai/register");
   await import("../../_shared/providers.ts");
   const { serve } = await import("@hono/node-server");
   setupLogging({ level: LogLevel.INFO });

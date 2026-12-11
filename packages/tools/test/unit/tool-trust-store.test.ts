@@ -4,7 +4,7 @@
 import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { getLogger, resetSettings } from "@continuum/core";
+import { getLogger, resetSettings } from "@shyftlabs/continuum-core";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   loadPins,

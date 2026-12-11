@@ -5,7 +5,7 @@
 // workers, so this is a graceful-degradation path, not a production persistence backend. Semantics
 // mirror the Redis provider (deterministic ids, sliding window, metadata bookkeeping); operations
 // never raise connection errors. Python's threading.Lock is not needed: no section below awaits.
-import { getLogger, logId, PyDateTime } from "@continuum/core";
+import { getLogger, logId, PyDateTime } from "@shyftlabs/continuum-core";
 import { BaseSessionProvider } from "../base.js";
 import type { SessionConfig } from "../config.js";
 import { SessionMessageLimitError, SessionNotFoundError } from "../exceptions.js";

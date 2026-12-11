@@ -1,8 +1,8 @@
 // Shared pieces of the SessionClient (continuum/session/client.py): the module logger, the
 // patchable collaborators (`internals`), and the frozen interfaces other groups' fakes implement.
-import type { BackgroundTaskRegistry } from "@continuum/core";
-import { getLogger, locateContainer, type OrchestratorLogger } from "@continuum/core";
-import { getMetricsCollector, reportError } from "@continuum/observability";
+import type { BackgroundTaskRegistry } from "@shyftlabs/continuum-core";
+import { getLogger, locateContainer, type OrchestratorLogger } from "@shyftlabs/continuum-core";
+import { getMetricsCollector, reportError } from "@shyftlabs/continuum-observability";
 import type { BaseSessionProvider } from "./base.js";
 import type { ChatMessage, SessionMetadata } from "./types.js";
 

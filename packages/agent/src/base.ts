@@ -11,10 +11,10 @@ import {
   pyRepr,
   pyStr,
   settings,
-} from "@continuum/core";
-import { RETRIEVE_TOOL } from "@continuum/headroom";
-import { isOutputSchema, type OutputSchema } from "@continuum/llm";
-import type { MCPServer, ToolExecutor } from "@continuum/tools";
+} from "@shyftlabs/continuum-core";
+import { RETRIEVE_TOOL } from "@shyftlabs/continuum-headroom";
+import { isOutputSchema, type OutputSchema } from "@shyftlabs/continuum-llm";
+import type { MCPServer, ToolExecutor } from "@shyftlabs/continuum-tools";
 import type {
   AgentErrorHook,
   AgentHook,

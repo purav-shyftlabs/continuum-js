@@ -1,6 +1,6 @@
 // Single-turn chat completion helpers for model_tier (continuum.agent.smart_layer.completion).
-import { pyStrip } from "@continuum/core";
-import { LLMConfig } from "@continuum/llm";
+import { pyStrip } from "@shyftlabs/continuum-core";
+import { LLMConfig } from "@shyftlabs/continuum-llm";
 import type { SmartLayerLlmClient } from "./classifier.js";
 import { MODEL_TIER_DEFAULT_INSTRUCTIONS } from "./defaults.js";
 import type { ProductTier } from "./types.js";

@@ -15,7 +15,7 @@ const importers = {
   server: () => import("../src/server.ts"),
   pharmacy: () => import("../src/pharmacy-server.ts"),
   review: () => import("../src/review.ts"),
-  tools: () => import("@continuum/tools"),
+  tools: () => import("@shyftlabs/continuum-tools"),
 };
 type Importers = typeof importers;
 type Loaded<K extends keyof Importers> = Awaited<ReturnType<Importers[K]>>;
@@ -23,7 +23,7 @@ type Loaded<K extends keyof Importers> = Awaited<ReturnType<Importers[K]>>;
 /**
  * Python's `_load`: a FRESH import of clinic modules, after setting `env` (restored after the test
  * by vitest's unstubEnvs). Env-derived defaults are read at import, as in Python; `tools` is the
- * @continuum/tools instance the fresh modules use, for `instanceof` checks.
+ * @shyftlabs/continuum-tools instance the fresh modules use, for `instanceof` checks.
  */
 export async function load<K extends keyof Importers>(
   names: K[],

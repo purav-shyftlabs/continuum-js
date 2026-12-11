@@ -1,7 +1,7 @@
 // Port of continuum/observability/decorators.py: observe and traceTool as higher-order functions
 // that also work as TS 5 method decorators (spec 06 §3.6, §4.4). traceAgent and
 // ObservationContext live in decorators-agent.ts and decorators-context.ts.
-import { getLogger, isPolicyDenied, pySlice, pyStr } from "@continuum/core";
+import { getLogger, isPolicyDenied, pySlice, pyStr } from "@shyftlabs/continuum-core";
 import * as errorReporter from "./error-reporter.js";
 import {
   forkTraceContext,

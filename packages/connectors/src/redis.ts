@@ -6,8 +6,8 @@
 // `redis_max_connections` and the pool-slot wait timeout have no equivalent and are ignored.
 import { readFileSync } from "node:fs";
 import type { ConnectionOptions } from "node:tls";
-import { enforceCredential, getLogger, maskValue, pyStr } from "@continuum/core";
-import { SessionConfig } from "@continuum/session";
+import { enforceCredential, getLogger, maskValue, pyStr } from "@shyftlabs/continuum-core";
+import { SessionConfig } from "@shyftlabs/continuum-session";
 import type { Redis, RedisOptions } from "ioredis";
 import { BaseConnector, ConnectionMode, type ConnectorDescription } from "./base.js";
 

@@ -2,7 +2,7 @@
 //
 // The `session_persistence_degraded` gauge: 1.0 when the client falls back, 0.0 on a healthy
 // Redis resolution. TestHealthCheck is in packages/runtime/test/unit/session-health-metric.test.ts.
-import { SessionClient, sessionClientInternals } from "@continuum/session";
+import { SessionClient, sessionClientInternals } from "@shyftlabs/continuum-session";
 import { describe, expect, it, vi } from "vitest";
 import { RedisSessionProvider } from "../../src/index.js";
 import { redisConfig, stubPing } from "./session-client-helpers.js";

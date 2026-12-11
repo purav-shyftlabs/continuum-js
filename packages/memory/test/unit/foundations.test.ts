@@ -1,6 +1,6 @@
 // TS-only: spec 05 §3.7 error table, §4.6 camelCase mem0 rows, §4.8 capability flag, §4.9
 // MemoryNotFoundError, the datetime coercion and `await using` on providers.
-import { ErrorCategory, ErrorSeverity, OrchestratorError } from "@continuum/core";
+import { ErrorCategory, ErrorSeverity, OrchestratorError } from "@shyftlabs/continuum-core";
 import fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";
 import {

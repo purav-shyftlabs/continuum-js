@@ -2,7 +2,7 @@
 // Real Milvus at MILVUS_URI (default http://localhost:19530); skipped when it is not reachable or
 // @zilliz/milvus2-sdk-node is not installed (it is an optional peer and not a dev dependency here:
 // its transitive dependencies need Node >= 25). Vectors are generated.
-import { test } from "@continuum/test-utils";
+import { test } from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { describe, expect } from "vitest";
 

@@ -12,8 +12,8 @@
 // live entirely in the agent and policy (config.ts).
 import type { Server as HttpServer } from "node:http";
 import { fileURLToPath } from "node:url";
-import { pyReprStr, pyStrip } from "@continuum/core";
 import type { Server } from "@modelcontextprotocol/sdk/server/index.js";
+import { pyReprStr, pyStrip } from "@shyftlabs/continuum-core";
 import {
   argsSchema,
   createFastMcpServer,

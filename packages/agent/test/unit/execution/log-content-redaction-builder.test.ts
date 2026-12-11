@@ -2,9 +2,9 @@
 // The message-builder and handoff paths: the assembled prompt is withheld from the log by default
 // (FINAL PROMPT keeps its line, loses its content), while the TOOLS line -- each tool's name and
 // parameter schema, a system fact -- prints at INFO. The PHI and tool names are generated. The
-// filter's own contract is ported in @continuum/core.
-import { LEVELS } from "@continuum/core";
-import { captureLogs, overrideSettings } from "@continuum/test-utils";
+// filter's own contract is ported in @shyftlabs/continuum-core.
+import { LEVELS } from "@shyftlabs/continuum-core";
+import { captureLogs, overrideSettings } from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { MessageBuilder } from "../../../src/execution/message-builder.js";

@@ -1,4 +1,4 @@
-# @continuum/connectors
+# @shyftlabs/continuum-connectors
 
 Connectors for Continuum (port of `continuum.connectors`): one interface (`isEnabled`,
 `isConfigured()`, `mode`, `connect()`, `aping()`, `describe()`) and a registry (`registerConnector`,
@@ -6,11 +6,11 @@ Connectors for Continuum (port of `continuum.connectors`): one interface (`isEna
 The built-in connectors are in subpaths:
 
 ```bash
-npm install @continuum/connectors ioredis
+npm install @shyftlabs/continuum-connectors ioredis
 ```
 
 ```ts
-import { healthCheckAll, registerDefaultConnectors } from "@continuum/connectors";
+import { healthCheckAll, registerDefaultConnectors } from "@shyftlabs/continuum-connectors";
 
 registerDefaultConnectors();
 console.log(await healthCheckAll()); // same keys and order as Python, secrets masked
@@ -19,10 +19,10 @@ console.log(await healthCheckAll()); // same keys and order as Python, secrets m
 
 | Subpath | Class | Optional peer |
 |---|---|---|
-| `@continuum/connectors/redis` | `RedisConnector` | `ioredis` |
-| `@continuum/connectors/vector-store` | `VectorStoreConnector` | `@zilliz/milvus2-sdk-node` or `@qdrant/js-client-rest` |
-| `@continuum/connectors/temporal` | `TemporalConnector` | `@temporalio/client` |
-| `@continuum/connectors/langfuse` | `LangfuseConnector` | `langfuse` (v3) |
+| `@shyftlabs/continuum-connectors/redis` | `RedisConnector` | `ioredis` |
+| `@shyftlabs/continuum-connectors/vector-store` | `VectorStoreConnector` | `@zilliz/milvus2-sdk-node` or `@qdrant/js-client-rest` |
+| `@shyftlabs/continuum-connectors/temporal` | `TemporalConnector` | `@temporalio/client` |
+| `@shyftlabs/continuum-connectors/langfuse` | `LangfuseConnector` | `langfuse` (v3) |
 
 Each peer is loaded only when a connector connects, so mode, describe and config work without it.
 `describe()` and the `healthCheckAll()` report keep Python's keys and key order, with secrets

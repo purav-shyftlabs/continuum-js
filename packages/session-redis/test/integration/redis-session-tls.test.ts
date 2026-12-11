@@ -6,7 +6,7 @@
 // SESSION_REDIS_TLS_PORT (default 6381). Skips cleanly when either is absent.
 import { existsSync } from "node:fs";
 import { TLSSocket } from "node:tls";
-import { test as it } from "@continuum/test-utils";
+import { test as it } from "@shyftlabs/continuum-test-utils";
 import type { Redis } from "ioredis";
 import { describe, expect } from "vitest";
 import type { RedisSessionProvider } from "../../src/index.js";

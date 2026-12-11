@@ -7,9 +7,9 @@
 //   PYTHONDONTWRITEBYTECODE=1 .cache/py/bin/python conformance/interop/py-agent-interop.py \
 //     golden packages/agent/test/golden/session-save.json
 import { readFileSync } from "node:fs";
-import { PyDateTime, pyDeepEqual, pyJsonDumps } from "@continuum/core";
-import { ChatMessage } from "@continuum/llm";
-import { SessionMessage } from "@continuum/session";
+import { PyDateTime, pyDeepEqual, pyJsonDumps } from "@shyftlabs/continuum-core";
+import { ChatMessage } from "@shyftlabs/continuum-llm";
+import { SessionMessage } from "@shyftlabs/continuum-session";
 import { describe, expect, it } from "vitest";
 import { AgentMemoryConfig, BaseAgent, SessionService } from "../../src/index.js";
 import { sessionClient } from "./services-fakes.js";

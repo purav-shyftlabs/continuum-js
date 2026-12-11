@@ -12,7 +12,7 @@ it("canImport is true for installed modules and false for missing ones", {
   expect(await canImport("fast-check")).toBe(true);
   await fc.assert(
     fc.asyncProperty(fc.stringMatching(/^[a-z][a-z0-9-]{4,20}$/), async (name) => {
-      expect(await canImport(`@continuum-missing/${name}`)).toBe(false);
+      expect(await canImport(`@shyftlabs-missing/continuum-${name}`)).toBe(false);
     }),
     { numRuns: 5 },
   );

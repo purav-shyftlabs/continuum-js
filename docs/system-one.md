@@ -38,7 +38,7 @@ What this module gives you:
 Install:
 
 ```bash
-pnpm add @continuum/system-one
+pnpm add @shyftlabs/continuum-system-one
 pnpm add @huggingface/transformers   # only for the local: backend
 ```
 
@@ -95,9 +95,9 @@ import {
   TerminationConfig,
   TerminationType,
   type ToolApprovalHandler,
-} from "@continuum/agent";
-import { systemOneApprovalHandler } from "@continuum/agent/system-one-approval";
-import { SupervisedConfig } from "@continuum/agent/workflow";
+} from "@shyftlabs/continuum-agent";
+import { systemOneApprovalHandler } from "@shyftlabs/continuum-agent/system-one-approval";
+import { SupervisedConfig } from "@shyftlabs/continuum-agent/workflow";
 
 declare const writer: BaseAgent;
 declare const yourReviewer: ToolApprovalHandler;
@@ -203,7 +203,7 @@ One backend: with a seam's switch off, that seam already uses the LLM.
 Each seam takes its own spec (`systemOneBackend` / `backend`); `null`, the
 default, uses the container's backend, which is built from
 `SYSTEM_ONE_BACKEND` on first use. `getContainer().setSystemOneClassifier(obj)`
-(from `@continuum/runtime`) injects one directly.
+(from `@shyftlabs/continuum-runtime`) injects one directly.
 
 **A seam that opts in with no backend fails at construction**, not at its first
 decision: `SystemOneNotConfiguredError`. Otherwise you would believe the
@@ -220,7 +220,7 @@ anywhere a built-in one does. See §9.
 ## 3 · `classify()`
 
 ```ts
-import { BinaryQuestion, ChoiceQuestion, classify, ScoreQuestion } from "@continuum/system-one";
+import { BinaryQuestion, ChoiceQuestion, classify, ScoreQuestion } from "@shyftlabs/continuum-system-one";
 
 const resp = await classify(
   "I was charged twice for my subscription, please refund me.",
@@ -325,7 +325,7 @@ Every seam takes a backend spec of its own, logs each decision with
 ### 5.1 · `RouterAgent`
 
 ```ts
-import { RouterConfig } from "@continuum/agent";
+import { RouterConfig } from "@shyftlabs/continuum-agent";
 
 new RouterConfig({
   routingStrategy: "system_one_classifier",
@@ -355,7 +355,7 @@ request was, by definition, not clear.
 ### 5.2 · `LoopAgent`
 
 ```ts
-import { type BaseAgent, LoopAgent, TerminationConfig, TerminationType } from "@continuum/agent";
+import { type BaseAgent, LoopAgent, TerminationConfig, TerminationType } from "@shyftlabs/continuum-agent";
 
 declare const worker: BaseAgent;
 
@@ -378,8 +378,8 @@ check for that iteration.
 ### 5.3 · `ReflectionAgent` and `SupervisedSequentialAgent`
 
 ```ts
-import { ReflectionConfig } from "@continuum/agent";
-import { SupervisedConfig } from "@continuum/agent/workflow";
+import { ReflectionConfig } from "@shyftlabs/continuum-agent";
+import { SupervisedConfig } from "@shyftlabs/continuum-agent/workflow";
 
 new ReflectionConfig({ verdictMode: "system_one_classifier", systemOnePassThreshold: 0.9 });
 new SupervisedConfig({ verdictMode: "system_one_classifier", systemOnePassThreshold: 0.9 });
@@ -396,8 +396,8 @@ against.
 ### 5.4 · Tool approval: `systemOneApprovalHandler`
 
 ```ts
-import { AgentConfig, type ToolApprovalHandler } from "@continuum/agent";
-import { systemOneApprovalHandler } from "@continuum/agent/system-one-approval";
+import { AgentConfig, type ToolApprovalHandler } from "@shyftlabs/continuum-agent";
+import { systemOneApprovalHandler } from "@shyftlabs/continuum-agent/system-one-approval";
 
 declare const humanReviewer: ToolApprovalHandler;
 
@@ -464,7 +464,7 @@ or `local`, so a `phi`-labelled run can be denied every remote backend and
 still use a local one:
 
 ```ts
-import { AccessPolicy } from "@continuum/core";
+import { AccessPolicy } from "@shyftlabs/continuum-core";
 
 new AccessPolicy({
   name: "phi-no-remote-system-one",
@@ -567,7 +567,7 @@ import {
   SystemOneCapabilityError,
   type SystemOneClassifier,
   SystemOneRawResult,
-} from "@continuum/system-one";
+} from "@shyftlabs/continuum-system-one";
 
 export class CoinFlipClassifier implements SystemOneClassifier {
   readonly name = "coinflip"; // the spec prefix: coinflip:<model>
@@ -615,7 +615,7 @@ export const makeClassifier = (model: string): CoinFlipClassifier => new CoinFli
 At runtime, in an app or a test:
 
 ```ts
-import { registerBackend, type SystemOneClassifier } from "@continuum/system-one";
+import { registerBackend, type SystemOneClassifier } from "@shyftlabs/continuum-system-one";
 
 declare function makeClassifier(model: string): SystemOneClassifier; // from §9.1
 
@@ -653,8 +653,8 @@ A policy store that denies by default must allow the new resource,
 ### 9.3 · Test it with the contract suite
 
 ```ts
-import type { SystemOneClassifier } from "@continuum/system-one";
-import { defineSystemOneContract } from "@continuum/system-one/testing";
+import type { SystemOneClassifier } from "@shyftlabs/continuum-system-one";
+import { defineSystemOneContract } from "@shyftlabs/continuum-system-one/testing";
 import { describe } from "vitest";
 
 declare class CoinFlipClassifier implements SystemOneClassifier {
@@ -699,7 +699,7 @@ Everything above applies, plus what calling a service over the network needs:
 | **An injectable `fetch`** | So tests run against a fake service instead of the network: the latency test alone would make five paid calls per run. |
 
 ```ts
-import { settings } from "@continuum/core";
+import { settings } from "@shyftlabs/continuum-core";
 import {
   BinaryQuestion,
   type ChoiceQuestion,
@@ -714,7 +714,7 @@ import {
   SystemOneRawResult,
   SystemOneResponseError,
   SystemOneTimeoutError,
-} from "@continuum/system-one";
+} from "@shyftlabs/continuum-system-one";
 
 interface AcmeOptions {
   model?: string;
@@ -840,8 +840,8 @@ export const makeClassifier = (model: string): AcmeClassifier => new AcmeClassif
 Its contract test runs against a fake service, and against one that fails:
 
 ```ts
-import type { SystemOneClassifier } from "@continuum/system-one";
-import { defineSystemOneContract } from "@continuum/system-one/testing";
+import type { SystemOneClassifier } from "@shyftlabs/continuum-system-one";
+import { defineSystemOneContract } from "@shyftlabs/continuum-system-one/testing";
 import { describe } from "vitest";
 
 declare class AcmeClassifier implements SystemOneClassifier {
@@ -882,10 +882,10 @@ describe("Acme", () => {
 ```
 
 If the service speaks the same typed-decision format as Jev, the SDK's
-`JevOpenRouterClassifier` (`@continuum/system-one/backends/jev`) shows a backend
+`JevOpenRouterClassifier` (`@shyftlabs/continuum-system-one/backends/jev`) shows a backend
 that differs from Jev only in its name, key, base URL and path. Subclassing it
 relies on internal names (the key setting, the request path,
-`@continuum/system-one/backends/typed-wire`), though, so a package outside the
+`@shyftlabs/continuum-system-one/backends/typed-wire`), though, so a package outside the
 SDK is safer with its own class.
 
 ---

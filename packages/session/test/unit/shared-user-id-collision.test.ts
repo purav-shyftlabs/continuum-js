@@ -3,7 +3,7 @@
 // Two people typing the same user_id are the same bucket: same session key, same memory scope. The
 // session-key and playground classes; the MemoryClient classes (TestMemoryBucketCollision,
 // TestConversationIdAsPartialFix) port with 05-WP3. User ids are generated.
-import { MemoryScope } from "@continuum/memory";
+import { MemoryScope } from "@shyftlabs/continuum-memory";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { computeSessionId, generateSessionId } from "../../src/index.js";

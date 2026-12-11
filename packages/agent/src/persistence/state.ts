@@ -1,7 +1,7 @@
 // Run State Manager (continuum.agent.persistence.state): RunState in Redis for pause/resume and
 // recovery, on the same Redis as the session provider. Python's sync constructor connects; here the
 // constructor starts `ready` and every async method awaits it (spec 02 §4.3).
-import { getLogger, logOpts, pyJsonDumps, pyJsonLoads, settings } from "@continuum/core";
+import { getLogger, logOpts, pyJsonDumps, pyJsonLoads, settings } from "@shyftlabs/continuum-core";
 import { RunStateNotFoundError, RunStatePersistenceError } from "../exceptions.js";
 import { RunState, RunStatus } from "../types.js";
 

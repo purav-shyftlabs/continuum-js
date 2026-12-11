@@ -4,7 +4,7 @@
 // from, the error and prepare-failure events, tool events, and the no-pop streaming handoff.
 // Chunks, texts and names are generated.
 import { AsyncLocalStorage } from "node:async_hooks";
-import { getActivePolicy, type PolicyStore, pySlice } from "@continuum/core";
+import { getActivePolicy, type PolicyStore, pySlice } from "@shyftlabs/continuum-core";
 import fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";
 import {

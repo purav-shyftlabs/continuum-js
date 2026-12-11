@@ -1,7 +1,7 @@
 // SessionClient's ownership gate (continuum/session/client.py). A session id names storage; it does
 // not authorize. Every door (AgentRunner, LLMClient.achat) funnels through the SessionClient, so
 // the check lives there and covers whatever door is added next.
-import { logId, logOpts, pyRepr, pyStr } from "@continuum/core";
+import { logId, logOpts, pyRepr, pyStr } from "@shyftlabs/continuum-core";
 import { internals, logger } from "./client-support.js";
 import type { SessionConfig } from "./config.js";
 import { SessionOwnershipError } from "./exceptions.js";

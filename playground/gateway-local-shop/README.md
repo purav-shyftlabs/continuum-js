@@ -5,7 +5,7 @@ server, run through the Smart Gateway or straight to the provider. TypeScript po
 `playground/gateway-local-shop/` from Continuum for Python 2.1.0: same routes, ports, JSON keys, MCP
 tool names, descriptions and schemas.
 
-Run `pnpm install` and `pnpm build` once at the repo root (`@continuum/*` resolves to `dist` at
+Run `pnpm install` and `pnpm build` once at the repo root (`@shyftlabs/continuum-*` resolves to `dist` at
 runtime). Settings come from the repo-root `.env`, which wins over shell exports (`src/env.ts`).
 The default model is `openai/gpt-5-mini`, so `OPENAI_API_KEY` is needed unless the gateway is set.
 

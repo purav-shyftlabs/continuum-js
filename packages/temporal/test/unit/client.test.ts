@@ -16,7 +16,7 @@ const sdk = vi.hoisted(() => {
 });
 // The connector owns the Temporal connection (its own tests cover Client.connect); TemporalClient
 // must go through it.
-vi.mock("@continuum/connectors/temporal", () => ({
+vi.mock("@shyftlabs/continuum-connectors/temporal", () => ({
   TemporalConnector: class {
     constructor(config: unknown) {
       sdk.configs.push(config);

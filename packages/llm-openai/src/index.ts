@@ -1,5 +1,5 @@
-// Public barrel of @continuum/llm-openai: the OpenAI-family providers and the timing probe.
-// Import `@continuum/llm-openai/register` to route models to them through `getProvider`.
+// Public barrel of @shyftlabs/continuum-llm-openai: the OpenAI-family providers and the timing probe.
+// Import `@shyftlabs/continuum-llm-openai/register` to route models to them through `getProvider`.
 export { makeGateway, makeGemini, makeOpenai } from "./factories.js";
 export { GatewayProvider, type GatewayProviderOptions } from "./gateway-provider.js";
 export { GEMINI_BASE_URL, GeminiProvider, type GeminiProviderOptions } from "./gemini-provider.js";

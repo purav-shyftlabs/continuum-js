@@ -1,7 +1,7 @@
 // Port of continuum/tools/executor.py: configuration, rate limiter, context-variable names and the
 // aggregated unreviewed-server refusal. ToolExecutor itself is in tool-executor.ts.
-import { getLogger, logContent, logOpts, pyRepr, pyStr } from "@continuum/core";
-import type { ChatMessage } from "@continuum/llm";
+import { getLogger, logContent, logOpts, pyRepr, pyStr } from "@shyftlabs/continuum-core";
+import type { ChatMessage } from "@shyftlabs/continuum-llm";
 import { MCPServerUnreviewedError } from "./exceptions.js";
 import { ToolAccessDeniedError, ToolApprovalDeniedError } from "./tool-executor-approval.js";
 

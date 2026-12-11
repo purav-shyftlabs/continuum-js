@@ -15,7 +15,7 @@ Build, run, and deploy reliable AI agents at enterprise scale: multi-LLM routing
 
 [![Node 22+](https://img.shields.io/badge/node-22.12+-0a0a0a.svg?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 [![License](https://img.shields.io/badge/license-Apache_2.0-0a0a0a.svg?style=for-the-badge)](LICENSE)
-[![npm version](https://img.shields.io/npm/v/@continuum/continuum?style=for-the-badge&color=0a0a0a&label=npm)](https://www.npmjs.com/package/@continuum/continuum)
+[![npm version](https://img.shields.io/npm/v/shyftlabs-continuum?style=for-the-badge&color=0a0a0a&label=npm)](https://www.npmjs.com/package/shyftlabs-continuum)
 
 [![Wire-compatible with Python continuum 2.1](https://img.shields.io/badge/wire--compatible-python%20continuum%202.1-blue)](docs/versioning.md)
 [![CI](https://img.shields.io/github/actions/workflow/status/shyftlabs/continuum-ts/ci.yml?branch=main&label=CI&logo=github)](https://github.com/shyftlabs/continuum-ts/actions/workflows/ci.yml)
@@ -63,9 +63,9 @@ sessions, traces and one `.env`. A shared conformance suite (`conformance/`) run
 | Runtime | Support |
 |---|---|
 | Node.js 22.12+ | Full (CI on Node 22 and 24) |
-| Bun 1.2+ | All packages except the Node-only ones: the Temporal runtime and `@continuum/memory-mem0` |
+| Bun 1.2+ | All packages except the Node-only ones: the Temporal runtime and `@shyftlabs/continuum-memory-mem0` |
 | Deno 2.1+ | Through `npm:` specifiers; same as Bun |
-| Edge (Workers, Vercel Edge) | `@continuum/core`, the LLM layer over `fetch`, Upstash sessions, System One Jev backends, decision traces |
+| Edge (Workers, Vercel Edge) | `@shyftlabs/continuum-core`, the LLM layer over `fetch`, Upstash sessions, System One Jev backends, decision traces |
 
 Every package ships ESM and CommonJS builds with type declarations. Per-package detail is in
 [`docs/features.md`](docs/features.md).
@@ -75,16 +75,16 @@ Every package ships ESM and CommonJS builds with type declarations. Per-package 
 **Requirements:** Node.js 22.12+ (or Bun / Deno) and Docker (for Redis, Qdrant/Milvus, Langfuse).
 
 ```bash
-npm install @continuum/continuum @continuum/llm-openai openai
-# pnpm add @continuum/continuum @continuum/llm-openai openai
-# bun add @continuum/continuum @continuum/llm-openai openai
-# deno add npm:@continuum/continuum npm:@continuum/llm-openai npm:openai
+npm install shyftlabs-continuum
+# pnpm add shyftlabs-continuum
+# bun add shyftlabs-continuum
+# deno add npm:shyftlabs-continuum
 
-npx @continuum/cli up                  # start local infra (Redis + Qdrant); writes ./.env
+npx @shyftlabs/continuum-cli up                  # start local infra (Redis + Qdrant); writes ./.env
 echo "OPENAI_API_KEY=sk-…" >> .env     # add your provider key(s), see Configuration below
 ```
 
-`continuum up` ships with `@continuum/cli`: it locates the bundled Docker stack (the same files as the
+`continuum up` ships with `@shyftlabs/continuum-cli`: it locates the bundled Docker stack (the same files as the
 Python SDK) and starts it, so there is no compose file to find or copy. It defaults to the **minimal**
 profile (Redis + Qdrant); pick a bigger one with `continuum up standard` / `continuum up full`.
 
@@ -114,8 +114,7 @@ so the SDK only talks to services that are running. Other commands: `continuum d
 Your first agent (an ES module, so top-level `await` works):
 
 ```ts
-import "@continuum/llm-openai/register"; // routes gpt-*, gemini/* and the default prefix
-import { AgentRunner, BaseAgent } from "@continuum/continuum";
+import { AgentRunner, BaseAgent } from "shyftlabs-continuum";
 
 const agent = new BaseAgent({
   name: "hello-agent",
@@ -131,10 +130,14 @@ console.log(response.content);
 `runArtifacts`, `latencyMs` and the full `handoffChain`. See the [docs](docs/README.md) for streaming,
 tools/MCP, memory, handoffs and workflows.
 
-> **TS difference:** providers are separate packages. Import `@continuum/llm-openai/register` (OpenAI,
-> Gemini, Smart Gateway) and/or `@continuum/llm-anthropic/register` (Claude) once at startup. Long-term
-> memory needs `@continuum/memory-mem0` and Redis sessions need `@continuum/session-redis`; without them
-> memory stays disabled and sessions use the in-memory store.
+> `shyftlabs-continuum` is the whole SDK in one install, like `pip install shyftlabs-continuum`: importing
+> it starts the runtime container and registers the OpenAI (default, `gemini/`, `google/`, Smart Gateway)
+> and Anthropic providers, Redis sessions and mem0 memory. It brings the SDKs of Python's base install
+> (`openai`, `@anthropic-ai/sdk`, `ioredis`, `mem0ai`, `@qdrant/js-client-rest`, `langfuse`,
+> `@modelcontextprotocol/sdk`). Temporal (`shyftlabs-continuum/temporal` plus the `@temporalio/*` peers),
+> Milvus, Upstash, deepeval and local Hugging Face models stay optional installs, as Python's extras.
+> For a smaller install, use the scoped `@shyftlabs/continuum-*` packages and import each provider's
+> `/register` entry (`@shyftlabs/continuum-llm-openai/register`, `@shyftlabs/continuum-llm-anthropic/register`).
 
 ## Configuring Continuum
 
@@ -188,8 +191,8 @@ use. The most common settings:
 | `TEMPORAL_ENABLED` | Enable durable workflow orchestration | `false` |
 | `TEMPORAL_HOST` | Temporal frontend | `localhost:7233` |
 
-> Optional packages instead of Python extras: `@continuum/temporal` + `@temporalio/*` for Temporal,
-> `@continuum/evaluation` + `deepeval` for evaluation, `@continuum/memory-mem0` + `mem0ai` for long-term
+> Optional packages instead of Python extras: `@shyftlabs/continuum-temporal` + `@temporalio/*` for Temporal,
+> `@shyftlabs/continuum-evaluation` + `deepeval` for evaluation, `@shyftlabs/continuum-memory-mem0` + `mem0ai` for long-term
 > memory, and `@huggingface/transformers` for the `local:` System One backend. Headroom compression uses
 > the sidecar (`HEADROOM_MODE=endpoint`); its in-process mode is Python-only. The Laya System One backend
 > is not part of the TypeScript port. See [`installation.md`](docs/installation.md) and
@@ -199,21 +202,21 @@ use. The most common settings:
 
 | Component | Package | What it does |
 |---|---|---|
-| **Everything** | `@continuum/continuum` | The whole public API in one import (Python `continuum`) |
-| **Agents** | `@continuum/agent` | `BaseAgent` + `AgentRunner`: config, hooks, structured outputs, ReAct, handoffs |
-| **Workflows** | `@continuum/agent` | Nine multi-agent patterns plus DAG for chaining, branching, looping and self-improvement |
-| **Smart Inference** | `@continuum/agent/smart-layer`, `@continuum/llm-openai` | Request classifier + cost-aware model routing with fallback, Smart Gateway |
-| **LLM** | `@continuum/llm`, `@continuum/llm-openai`, `@continuum/llm-anthropic` | `LLMClient`, provider routing by prefix, structured outputs, context management |
-| **Memory** | `@continuum/memory`, `@continuum/memory-mem0` | mem0 + Qdrant/Milvus long-term memory, multi-tenant scopes |
-| **Sessions** | `@continuum/session`, `@continuum/session-redis` | Redis (or Upstash) conversation history, session ownership |
-| **Tools / MCP** | `@continuum/tools` | MCP servers over Stdio/SSE/StreamableHTTP, function tools, tool approval, artifacts |
-| **Temporal** | `@continuum/temporal` | Durable, restart-safe workflows with human-in-the-loop gates |
-| **Observability** | `@continuum/observability`, `@continuum/trace` | Langfuse traces, metrics, `observe()` wrappers, decision traces |
-| **System One** | `@continuum/system-one` | Typed-decision classifiers (Jev, OpenRouter, local NLI) |
-| **Evaluation** | `@continuum/evaluation` | Golden datasets + DeepEval metrics |
-| **Runtime** | `@continuum/runtime`, `@continuum/connectors` | DI container, lifecycle, health checks, service connectors |
-| **Primitives** | `@continuum/core`, `@continuum/headroom` | Settings, logging, errors, async context, Python-compatible helpers; Headroom compression |
-| **CLI** | `@continuum/cli` | `continuum up/down/status/logs`, MCP catalogue review |
+| **Everything** | `shyftlabs-continuum` | The whole public API in one import (Python `continuum`) |
+| **Agents** | `@shyftlabs/continuum-agent` | `BaseAgent` + `AgentRunner`: config, hooks, structured outputs, ReAct, handoffs |
+| **Workflows** | `@shyftlabs/continuum-agent` | Nine multi-agent patterns plus DAG for chaining, branching, looping and self-improvement |
+| **Smart Inference** | `@shyftlabs/continuum-agent/smart-layer`, `@shyftlabs/continuum-llm-openai` | Request classifier + cost-aware model routing with fallback, Smart Gateway |
+| **LLM** | `@shyftlabs/continuum-llm`, `@shyftlabs/continuum-llm-openai`, `@shyftlabs/continuum-llm-anthropic` | `LLMClient`, provider routing by prefix, structured outputs, context management |
+| **Memory** | `@shyftlabs/continuum-memory`, `@shyftlabs/continuum-memory-mem0` | mem0 + Qdrant/Milvus long-term memory, multi-tenant scopes |
+| **Sessions** | `@shyftlabs/continuum-session`, `@shyftlabs/continuum-session-redis` | Redis (or Upstash) conversation history, session ownership |
+| **Tools / MCP** | `@shyftlabs/continuum-tools` | MCP servers over Stdio/SSE/StreamableHTTP, function tools, tool approval, artifacts |
+| **Temporal** | `@shyftlabs/continuum-temporal` | Durable, restart-safe workflows with human-in-the-loop gates |
+| **Observability** | `@shyftlabs/continuum-observability`, `@shyftlabs/continuum-trace` | Langfuse traces, metrics, `observe()` wrappers, decision traces |
+| **System One** | `@shyftlabs/continuum-system-one` | Typed-decision classifiers (Jev, OpenRouter, local NLI) |
+| **Evaluation** | `@shyftlabs/continuum-evaluation` | Golden datasets + DeepEval metrics |
+| **Runtime** | `@shyftlabs/continuum-runtime`, `@shyftlabs/continuum-connectors` | DI container, lifecycle, health checks, service connectors |
+| **Primitives** | `@shyftlabs/continuum-core`, `@shyftlabs/continuum-headroom` | Settings, logging, errors, async context, Python-compatible helpers; Headroom compression |
+| **CLI** | `@shyftlabs/continuum-cli` | `continuum up/down/status/logs`, MCP catalogue review |
 
 ## Documentation
 

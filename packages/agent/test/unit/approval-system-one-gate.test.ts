@@ -2,7 +2,7 @@
 // The System One approval handler through the real gate (ToolExecutor + requestApproval) and the
 // build_approval_settings warning when its taint rule has no labels to read. The rest of the file
 // is in approval-system-one.test.ts.
-import { captureLogs, useCleanSystemOneState } from "@continuum/test-utils";
+import { captureLogs, useCleanSystemOneState } from "@shyftlabs/continuum-test-utils";
 import {
   type MCPServer,
   MCPToolArtifact,
@@ -10,7 +10,7 @@ import {
   ToolApprovalDeniedError,
   ToolExecutor,
   ToolExecutorConfig,
-} from "@continuum/tools";
+} from "@shyftlabs/continuum-tools";
 import { describe, expect, it, vi } from "vitest";
 import {
   buildApprovalSettings,

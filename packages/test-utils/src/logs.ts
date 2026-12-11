@@ -1,4 +1,4 @@
-import { Handler, type Level, type LogRecord, pyRepr } from "@continuum/core";
+import { Handler, type Level, type LogRecord, pyRepr } from "@shyftlabs/continuum-core";
 import { onTestFinished, vi } from "vitest";
 import { getLogger, LEVELS } from "./pending.js";
 

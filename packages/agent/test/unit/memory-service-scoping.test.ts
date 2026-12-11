@@ -2,8 +2,8 @@
 // MemoryService.retrieveMemories passes the identifier its isolation mode needs to search():
 // user -> user id; agent -> the session's agent_id (falling back to agent.name); conversation ->
 // conversation id (warning when missing). Ids, agent names and limits are generated.
-import { PyDateTime } from "@continuum/core";
-import { SessionMetadata } from "@continuum/session";
+import { PyDateTime } from "@shyftlabs/continuum-core";
+import { SessionMetadata } from "@shyftlabs/continuum-session";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { createRunContext, MemoryService } from "../../src/index.js";

@@ -1,6 +1,6 @@
 // Port of continuum/agent/interfaces/handler_interface.py: contracts for specialized handlers.
-import type { ToolCallInput } from "@continuum/llm";
-import type { ToolContextState, ToolExecutor } from "@continuum/tools";
+import type { ToolCallInput } from "@shyftlabs/continuum-llm";
+import type { ToolContextState, ToolExecutor } from "@shyftlabs/continuum-tools";
 import type { BaseAgent } from "../base.js";
 import type { HandoffResult } from "../types/handoff.js";
 import type { RunContext } from "../types/run-context.js";

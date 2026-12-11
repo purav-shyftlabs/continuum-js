@@ -1,5 +1,5 @@
-// agent conformance (01-WP1): fixtures/agent against @continuum/agent types and exceptions.
-import { PyDateTime, pyJsonDumps, pyRepr } from "@continuum/core";
+// agent conformance (01-WP1): fixtures/agent against @shyftlabs/continuum-agent types and exceptions.
+import { PyDateTime, pyJsonDumps, pyRepr } from "@shyftlabs/continuum-core";
 import * as agent from "../../../packages/agent/src/index.js"; // from src: the package exports point at dist
 import { agentBaseAdapters } from "./agent-base.js";
 import { defineArea } from "./cases.js";

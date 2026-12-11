@@ -15,7 +15,7 @@ import {
   pyStr,
   settings,
   type Token,
-} from "@continuum/core";
+} from "@shyftlabs/continuum-core";
 import { CompressionStats, HeadroomClient, type HeadroomMessage } from "./client.js";
 import { LocalHeadroomClient } from "./local-client.js";
 import { _logRoleEffect } from "./role-effect.js";

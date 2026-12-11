@@ -2,7 +2,7 @@
 //
 // The LLM returns valid JSON matching the schema; the runner parses it into a RankedLeadList stored
 // in AgentResponse.structuredOutput. The UI reads from the schema directly (no text parsing needed).
-import { AgentConfig, AgentMemoryConfig, BaseAgent } from "@continuum/agent";
+import { AgentConfig, AgentMemoryConfig, BaseAgent } from "@shyftlabs/continuum-agent";
 import { defaultConfig } from "../config.ts";
 import { RankedLeadList } from "../schemas.ts";
 

@@ -1,5 +1,5 @@
 // RunContext and PrepareRunResult of continuum/agent/types.py.
-import { compareCodePoints } from "@continuum/core";
+import { compareCodePoints } from "@shyftlabs/continuum-core";
 import { orDefault } from "../utils/py-compat.js";
 import type { HandoffData } from "./handoff.js";
 import type { AgentResponse } from "./response.js";

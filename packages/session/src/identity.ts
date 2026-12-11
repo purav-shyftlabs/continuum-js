@@ -5,10 +5,11 @@
 // knows the user id, so with a deployment secret it goes through HMAC-SHA256. A plain hash would not
 // help: SHA-256 is public, so the secret is the fix. The secret must be identical in every process
 // and stable across restarts; rotating it re-derives every id (same handling as the migration).
-import { validateConversationId, validateUserId } from "@continuum/core";
+
 import { hmac } from "@noble/hashes/hmac";
 import { sha256 } from "@noble/hashes/sha256";
 import { bytesToHex, utf8ToBytes } from "@noble/hashes/utils";
+import { validateConversationId, validateUserId } from "@shyftlabs/continuum-core";
 import { generateSessionId } from "./types.js";
 
 /** Marks a key produced by the keyed scheme, so hashed and legacy keys differ at a glance. */

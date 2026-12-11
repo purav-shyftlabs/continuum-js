@@ -6,7 +6,7 @@ import {
   allConnectors,
   type BaseConnector,
   registerDefaultConnectors,
-} from "@continuum/connectors";
+} from "@shyftlabs/continuum-connectors";
 import {
   BackgroundTaskRegistry,
   getLogger,
@@ -17,14 +17,14 @@ import {
   type OrchestratorLogger,
   setContainerLocator,
   settings,
-} from "@continuum/core";
-import { LLMClient, type LLMClientOptions } from "@continuum/llm";
+} from "@shyftlabs/continuum-core";
+import { LLMClient, type LLMClientOptions } from "@shyftlabs/continuum-llm";
 import {
   MemoryClient,
   MemoryConfig,
   type MemoryConfigInit,
   resetGlobalMemory,
-} from "@continuum/memory";
+} from "@shyftlabs/continuum-memory";
 import {
   getProvider,
   initializeObservability,
@@ -33,16 +33,16 @@ import {
   type ObservabilityConfigInput,
   type TracingManager,
   tracingManagerFactory,
-} from "@continuum/observability";
+} from "@shyftlabs/continuum-observability";
 import {
   type BaseSessionProvider,
   resetGlobalSession,
   SessionClient,
   SessionConfig,
   type SessionConfigInit,
-} from "@continuum/session";
-import { resolveClassifier } from "@continuum/system-one";
-import type { ToolExecutor } from "@continuum/tools";
+} from "@shyftlabs/continuum-session";
+import { resolveClassifier } from "@shyftlabs/continuum-system-one";
+import type { ToolExecutor } from "@shyftlabs/continuum-tools";
 import { shutdownContainer } from "./container-shutdown.js";
 
 const logger: OrchestratorLogger = getLogger("continuum.core.container");
@@ -195,7 +195,7 @@ export class Container {
 
   /**
    * The registered external-service connectors (redis, vector_store, temporal); registers the
-   * built-ins on first access. Use `healthCheckAll()` from `@continuum/connectors` to probe all.
+   * built-ins on first access. Use `healthCheckAll()` from `@shyftlabs/continuum-connectors` to probe all.
    */
   get connectors(): Record<string, BaseConnector<unknown>> {
     registerDefaultConnectors();

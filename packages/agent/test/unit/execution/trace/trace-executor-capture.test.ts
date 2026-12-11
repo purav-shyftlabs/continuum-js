@@ -2,7 +2,7 @@
 // Decision-trace capture wired into the real Executor loop, driven by a scripted LLM: LLM and tool
 // steps, fork checkpoints (taken before the turn's own answer, deep-copied), the agent stack stamped
 // per step, and no recorder being a no-op. Answers, tool names and stacks are generated.
-import { StepKind, TraceRecorder } from "@continuum/trace";
+import { StepKind, TraceRecorder } from "@shyftlabs/continuum-trace";
 import fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";
 import {

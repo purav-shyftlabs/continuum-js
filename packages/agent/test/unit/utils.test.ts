@@ -1,7 +1,7 @@
 // TS-only: agent utils (spec 01 sections 3.16, 3.17, 4.9): circuit breaker on an injected clock,
 // messageToDict, publishActivePolicy, injectToolContextToPrompt, tool-call accessors.
-import { getActivePolicy, PolicyStore, pyFixed } from "@continuum/core";
-import { ToolContextState } from "@continuum/tools";
+import { getActivePolicy, PolicyStore, pyFixed } from "@shyftlabs/continuum-core";
+import { ToolContextState } from "@shyftlabs/continuum-tools";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import {

@@ -1,6 +1,6 @@
 // Shared fakes for the IntelligentMemoryClient tests: Python's `object.__new__` client with a given
 // IntelligenceConfig, an AsyncMock LLM, and MemoryClient.add recorded (every write).
-import { captureLogs } from "@continuum/test-utils";
+import { captureLogs } from "@shyftlabs/continuum-test-utils";
 import { type Mock, onTestFinished, vi } from "vitest";
 import {
   IntelligenceConfig,

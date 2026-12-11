@@ -15,7 +15,7 @@ import {
   providerExtras,
   StreamChunk,
   type ToolCall,
-} from "@continuum/llm";
+} from "@shyftlabs/continuum-llm";
 import OpenAI from "openai";
 
 /**
@@ -45,7 +45,7 @@ function makeHttpAgent(): ((url: URL) => unknown) | undefined {
 /** A `fetch` the SDK can be handed (08-WP5 cassettes replay through it). */
 export type FetchLike = (input: string | URL | Request, init?: RequestInit) => Promise<Response>;
 
-/** Re-exported for the SSE tests; the fix lives in `@continuum/llm` with the Anthropic one. */
+/** Re-exported for the SSE tests; the fix lives in `@shyftlabs/continuum-llm` with the Anthropic one. */
 export { flushSseEvents };
 
 /**

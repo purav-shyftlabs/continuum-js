@@ -370,7 +370,7 @@ server. Run it by path — the SDK suite under `tests/` deliberately does not
 collect playground tests:
 
 ```bash
-pnpm --filter @continuum/playground-data-label-clinic test
+pnpm --filter @shyftlabs/continuum-playground-data-label-clinic test
 ```
 
 It covers: the policy is fail-closed, an invented tool is denied both tainted and

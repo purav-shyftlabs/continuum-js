@@ -6,7 +6,7 @@ import {
   ErrorSeverity,
   OrchestratorError,
   type OrchestratorErrorOptions,
-} from "@continuum/core";
+} from "@shyftlabs/continuum-core";
 
 /** Python `context or {}` (a non-empty caller dict is reused) plus the truthy extra keys. */
 function withContext(

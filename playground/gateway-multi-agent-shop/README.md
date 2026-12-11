@@ -18,10 +18,10 @@ Settings come from the repo-root `.env` (loaded with override semantics; stale g
 cleared when the file does not set them). Omit `SMART_GATEWAY_URL` to call the provider directly.
 
 ```bash
-pnpm build                                                          # once: apps import @continuum/* from dist
-pnpm --filter @continuum/playground-gateway-multi-agent-shop server # MCP server, http://localhost:8890/mcp
-pnpm --filter @continuum/playground-gateway-multi-agent-shop web    # web UI, http://localhost:8082
-pnpm --filter @continuum/playground-gateway-multi-agent-shop cli -- --mode router
+pnpm build                                                          # once: apps import @shyftlabs/continuum-* from dist
+pnpm --filter @shyftlabs/continuum-playground-gateway-multi-agent-shop server # MCP server, http://localhost:8890/mcp
+pnpm --filter @shyftlabs/continuum-playground-gateway-multi-agent-shop web    # web UI, http://localhost:8082
+pnpm --filter @shyftlabs/continuum-playground-gateway-multi-agent-shop cli -- --mode router
 ```
 
 Web routes: `GET /` (the page), `POST /chat` (`{message, user_id, conversation_id, mode}` →
@@ -30,7 +30,7 @@ Web routes: `GET /` (the page), `POST /chat` (`{message, user_id, conversation_i
 ## Tests
 
 ```bash
-pnpm --filter @continuum/playground-gateway-multi-agent-shop test
+pnpm --filter @shyftlabs/continuum-playground-gateway-multi-agent-shop test
 ```
 
 `test/workflows*.test.ts` port the Python `test_workflows.py`. `test/web.test.ts` and

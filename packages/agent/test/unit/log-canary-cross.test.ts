@@ -4,25 +4,40 @@
 // long-term memory, tool context capture, MCP invocation, the agent's memory service and the
 // Langfuse client. Each drives a real path with the sentinel embedded in generated text and asserts
 // the sentinel is absent from everything logged under "continuum" (read before any filter runs).
-import { _contextForOutput, clearLogContext, LogContext, setLogContext } from "@continuum/core";
-import { ChatMessage, defineOutputSchema } from "@continuum/llm";
+import {
+  _contextForOutput,
+  clearLogContext,
+  LogContext,
+  setLogContext,
+} from "@shyftlabs/continuum-core";
+import { ChatMessage, defineOutputSchema } from "@shyftlabs/continuum-llm";
 import {
   type BaseMemoryProvider,
   MemoryClient,
   MemoryConfig,
   MemoryEntry,
   MemorySearchResult,
-} from "@continuum/memory";
-import { LangfuseClient, ObservabilityConfig } from "@continuum/observability";
+} from "@shyftlabs/continuum-memory";
+import { LangfuseClient, ObservabilityConfig } from "@shyftlabs/continuum-observability";
 import {
   bindPrincipal,
   MemorySessionProvider,
   SessionClient,
   SessionConfig,
-} from "@continuum/session";
-import { assertClean, CANARY, captureLogs, overrideSettings } from "@continuum/test-utils";
-import { MCPUtil, ToolContextConfig, ToolContextVariable, ToolExecutor } from "@continuum/tools";
-import { ToolAttentionConfig, ToolAttentionRouter } from "@continuum/tools/attention";
+} from "@shyftlabs/continuum-session";
+import {
+  assertClean,
+  CANARY,
+  captureLogs,
+  overrideSettings,
+} from "@shyftlabs/continuum-test-utils";
+import {
+  MCPUtil,
+  ToolContextConfig,
+  ToolContextVariable,
+  ToolExecutor,
+} from "@shyftlabs/continuum-tools";
+import { ToolAttentionConfig, ToolAttentionRouter } from "@shyftlabs/continuum-tools/attention";
 import fc from "fast-check";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { z } from "zod";

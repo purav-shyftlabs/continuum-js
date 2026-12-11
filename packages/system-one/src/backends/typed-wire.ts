@@ -5,7 +5,7 @@
 //   BinaryQuestion  <->  noul    {"true": p, "false": 1-p}   <-  {"noul": p}
 //   ChoiceQuestion  <->  choice  labels -> probabilities      <-  {"probabilities", "confidence"}
 //   ScoreQuestion   <->  score   levels -> probabilities      <-  {"probabilities": {"0": p}}
-import { isPlainObject, pyStr, pyStrip } from "@continuum/core";
+import { isPlainObject, pyStr, pyStrip } from "@shyftlabs/continuum-core";
 import { SystemOneCapabilityError, SystemOneResponseError } from "../exceptions.js";
 import { pyInt } from "../layer.js";
 import {

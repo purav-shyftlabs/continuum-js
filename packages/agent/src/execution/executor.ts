@@ -13,8 +13,8 @@ import {
   pyStr,
   settings,
   useActivePolicy,
-} from "@continuum/core";
-import { useRunCompressorIfEnabled } from "@continuum/headroom";
+} from "@shyftlabs/continuum-core";
+import { useRunCompressorIfEnabled } from "@shyftlabs/continuum-headroom";
 import {
   type ChatOptions,
   isOutputSchema,
@@ -22,9 +22,9 @@ import {
   looksLikeJson,
   schemaPrompt,
   toOpenaiResponseFormat,
-} from "@continuum/llm";
-import { getMetricsCollector, SpanScope, truncateData } from "@continuum/observability";
-import { toolName } from "@continuum/tools/attention";
+} from "@shyftlabs/continuum-llm";
+import { getMetricsCollector, SpanScope, truncateData } from "@shyftlabs/continuum-observability";
+import { toolName } from "@shyftlabs/continuum-tools/attention";
 import type { BaseAgent } from "../base.js";
 import { MaxTurnsExceededError, StructuredOutputError } from "../exceptions.js";
 import type { IExecutor } from "../interfaces/executor-interface.js";

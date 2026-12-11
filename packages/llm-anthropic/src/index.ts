@@ -1,5 +1,5 @@
-// Public barrel of @continuum/llm-anthropic: the Anthropic provider.
-// Import `@continuum/llm-anthropic/register` to route `claude/`, `anthropic/` and `claude-` models
+// Public barrel of @shyftlabs/continuum-llm-anthropic: the Anthropic provider.
+// Import `@shyftlabs/continuum-llm-anthropic/register` to route `claude/`, `anthropic/` and `claude-` models
 // to it through `getProvider`.
 export {
   type AnthropicKwargs,

@@ -1,7 +1,12 @@
 // Port of continuum/session/config.py: session settings and their validation.
 // Field names stay snake_case so env and admin config map one to one with Python. Defaults are read
 // from `settings` at construction time, as pydantic's default_factory does.
-import { enforceCredential, MIN_OFFLINE_SECRET_LENGTH, pyStrip, settings } from "@continuum/core";
+import {
+  enforceCredential,
+  MIN_OFFLINE_SECRET_LENGTH,
+  pyStrip,
+  settings,
+} from "@shyftlabs/continuum-core";
 import { z } from "zod";
 import { SessionConfigurationError } from "./exceptions.js";
 

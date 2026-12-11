@@ -1,9 +1,9 @@
 // Ported from tests/unit/test_decision_trace_data_label_gate.py @ continuum 2.1.0 (fa2f7de)
 // TestPersistGate: RunFinalizer._gateDecisionTrace redacts the trace's content when the ambient
 // run policy denies `telemetry` for the run's labels, and leaves it unchanged otherwise. The query
-// and tool output are generated. TestRedactedCopy is ported in @continuum/trace.
-import { AccessPolicy, PolicyStore, useActivePolicy } from "@continuum/core";
-import { DecisionStep, DecisionTrace, StepKind } from "@continuum/trace";
+// and tool output are generated. TestRedactedCopy is ported in @shyftlabs/continuum-trace.
+import { AccessPolicy, PolicyStore, useActivePolicy } from "@shyftlabs/continuum-core";
+import { DecisionStep, DecisionTrace, StepKind } from "@shyftlabs/continuum-trace";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { RunFinalizer } from "../../../src/execution/run-finalizer.js";

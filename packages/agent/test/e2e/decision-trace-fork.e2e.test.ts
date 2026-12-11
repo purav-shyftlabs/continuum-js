@@ -2,7 +2,7 @@
 //
 // Fork + diff with a real LLM and the real Redis trace store: run with checkpoints, fork the first
 // step with an instruction override, diff the two persisted runs. Nothing is faked.
-import { diffTraces, getTraceStore } from "@continuum/trace";
+import { diffTraces, getTraceStore } from "@shyftlabs/continuum-trace";
 import { describe, expect, it } from "vitest";
 import { AgentConfig, AgentRunner, BaseAgent, createRunContext } from "../../src/index.js";
 import { live, noMemory, traceCheckpointEnabled } from "./live.js";

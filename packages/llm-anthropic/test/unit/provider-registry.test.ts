@@ -1,12 +1,12 @@
 // Ported from tests/unit/llm/test_provider_registry.py @ continuum 2.1.0 (fa2f7de)
 //
-// The Anthropic halves of the provider registry tests: `@continuum/llm-anthropic/register` adds the
+// The Anthropic halves of the provider registry tests: `@shyftlabs/continuum-llm-anthropic/register` adds the
 // claude/, anthropic/ and claude- built-ins, the factory builds an AnthropicProvider, and
 // config.maxRetries reaches the SDK client. The routing algorithm itself is tested in
-// @continuum/llm-openai.
-import type { Settings } from "@continuum/core";
-import { getProvider, LLMConfig, __registryForTests as registry } from "@continuum/llm";
-import { overrideSettings } from "@continuum/test-utils";
+// @shyftlabs/continuum-llm-openai.
+import type { Settings } from "@shyftlabs/continuum-core";
+import { getProvider, LLMConfig, __registryForTests as registry } from "@shyftlabs/continuum-llm";
+import { overrideSettings } from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { AnthropicProvider, makeAnthropic } from "../../src/index.js";

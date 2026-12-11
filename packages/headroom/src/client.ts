@@ -16,7 +16,7 @@ import {
   pyLen,
   pySlice,
   pyStr,
-} from "@continuum/core";
+} from "@shyftlabs/continuum-core";
 
 const logger = getLogger("continuum.llm.headroom.client");
 

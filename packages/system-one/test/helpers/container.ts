@@ -1,6 +1,6 @@
 // The root conftest `container` fixture, reduced to the System One part of core/container.py.
-// shortcut: stand-in for the 06 Container until @continuum/runtime lands; use its fixture then.
-import { type IContainer, setContainerLocator, settings } from "@continuum/core";
+// shortcut: stand-in for the 06 Container until @shyftlabs/continuum-runtime lands; use its fixture then.
+import { type IContainer, setContainerLocator, settings } from "@shyftlabs/continuum-core";
 import { afterEach, beforeEach } from "vitest";
 import { resolveClassifier, type SystemOneClassifier } from "../../src/index.js";
 

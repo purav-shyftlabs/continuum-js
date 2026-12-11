@@ -1,4 +1,4 @@
-# SPIKE-mem0: mem0ai (TS) for `@continuum/memory-mem0` (05-WP4)
+# SPIKE-mem0: mem0ai (TS) for `@shyftlabs/continuum-memory-mem0` (05-WP4)
 
 Date: 2026-12-10. Question (spec 05 §6, 05-WP4): can the pre-write `pre_store_filter` gate and the
 `Mem0Provider` be ported onto the npm `mem0ai` OSS `Memory`, and what does that package look like?
@@ -82,7 +82,7 @@ has `customInstructions` in the config). The provider still passes `prompt` (sam
 mem0-TS ignores it.
 
 `mem0ai/oss` imports `better-sqlite3`, `fs` and `crypto` at the top level, so it runs on Node (and Deno with
-npm support), not on Bun or edge runtimes. `@continuum/memory-mem0` loads it with `createRequire`, so the
+npm support), not on Bun or edge runtimes. `@shyftlabs/continuum-memory-mem0` loads it with `createRequire`, so the
 package still imports without it (`MEM0_AVAILABLE = false`, the provider is not registered).
 
 ## (d) Milvus

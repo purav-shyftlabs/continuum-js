@@ -1,6 +1,6 @@
 // Port of trace_agent from continuum/observability/decorators.py. The sync and async paths differ
 // on purpose; both quirks are preserved (spec 06 §3.6).
-import { getLogger, isPolicyDenied, pyStr } from "@continuum/core";
+import { getLogger, isPolicyDenied, pyStr } from "@shyftlabs/continuum-core";
 import {
   _serializeOutput,
   type AnyFunction,

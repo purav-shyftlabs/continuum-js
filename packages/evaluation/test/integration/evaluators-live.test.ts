@@ -2,7 +2,7 @@
 // (judge gpt-4o-mini). Skipped unless OPENAI_API_KEY is set; credential failures skip.
 //
 //   OPENAI_API_KEY=... pnpm exec vitest run --project integration packages/evaluation
-import { skipOnApiError } from "@continuum/test-utils";
+import { skipOnApiError } from "@shyftlabs/continuum-test-utils";
 import { describe, expect, it, vi } from "vitest";
 import { DeepEvalEvaluator } from "../../src/deepeval.js";
 import { RagasEvaluator } from "../../src/ragas.js";

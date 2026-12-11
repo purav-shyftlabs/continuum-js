@@ -1,7 +1,7 @@
 // TS-only (spec 07 WP6): HumanInLoopManager builds Python-shaped ApprovalDecision payloads and
 // sends them on submit_approval; escalate calls the escalation handler for a matching pending
 // request and otherwise warns with the Python message.
-import { getLogger, Handler, type LogRecord, pyRepr } from "@continuum/core";
+import { getLogger, Handler, type LogRecord, pyRepr } from "@shyftlabs/continuum-core";
 import fc from "fast-check";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {

@@ -9,9 +9,9 @@ import {
   pyJsonLoads,
   pyRepr,
   pyStr,
-} from "@continuum/core";
-import type { ToolDefinition } from "@continuum/llm";
-import { getProviderManager } from "@continuum/observability";
+} from "@shyftlabs/continuum-core";
+import type { ToolDefinition } from "@shyftlabs/continuum-llm";
+import { getProviderManager } from "@shyftlabs/continuum-observability";
 import { MCPError, MCPToolError } from "./exceptions.js";
 import type { MCPServer } from "./mcp/base.js";
 import { extractMcpContent, pyModelDumpContent } from "./mcp-util-content.js";

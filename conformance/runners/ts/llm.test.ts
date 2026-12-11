@@ -1,10 +1,10 @@
-// llm conformance: the cases in fixtures/llm against @continuum/llm's wire types and structured output.
+// llm conformance: the cases in fixtures/llm against @shyftlabs/continuum-llm's wire types and structured output.
 import {
   ChatMessage,
   defineOutputSchema,
   schemaPrompt,
   toOpenaiResponseFormat,
-} from "@continuum/llm";
+} from "@shyftlabs/continuum-llm";
 import { z } from "zod";
 import { defineArea } from "./cases.js";
 

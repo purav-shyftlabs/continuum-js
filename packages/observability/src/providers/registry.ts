@@ -1,5 +1,5 @@
 // Port of continuum/observability/providers/registry.py: named provider registry plus a global one.
-import { getLogger } from "@continuum/core";
+import { getLogger } from "@shyftlabs/continuum-core";
 import type { ObservabilityProvider } from "./base.js";
 
 const logger = getLogger("continuum.observability.providers.registry");

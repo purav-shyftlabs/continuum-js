@@ -7,7 +7,7 @@ import {
   pyJsonLoads,
   pyRepr,
   pyStr,
-} from "@continuum/core";
+} from "@shyftlabs/continuum-core";
 import type { MCPServer } from "./mcp/base.js";
 import { pyEq, pyTypeName } from "./schema.js";
 import { COMMON_CONTEXT_VARIABLES, SENSITIVE_CONTEXT_VARIABLES } from "./tool-executor-support.js";

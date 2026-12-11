@@ -9,7 +9,7 @@ import {
   type OrchestratorErrorOptions,
   POLICY_DENIED,
   ProviderError,
-} from "@continuum/core";
+} from "@shyftlabs/continuum-core";
 
 const SYSTEM_ONE: unique symbol = Symbol.for("continuum.SystemOneError");
 

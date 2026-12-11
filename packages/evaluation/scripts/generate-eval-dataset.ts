@@ -5,8 +5,8 @@
 // case/treaty names. Every question calls the RAG API for a real answer and citations.
 //
 // Usage (Node only; needs docker and the TaxPilot RAG API):
-// (after `pnpm build`; the root tsconfig has no src paths, so @continuum/* load from dist)
-//   pnpm --filter @continuum/evaluation exec tsx --tsconfig ../../tsconfig.json scripts/generate-eval-dataset.ts [--run-eval]
+// (after `pnpm build`; the root tsconfig has no src paths, so @shyftlabs/continuum-* load from dist)
+//   pnpm --filter @shyftlabs/continuum-evaluation exec tsx --tsconfig ../../tsconfig.json scripts/generate-eval-dataset.ts [--run-eval]
 //   ... generate-eval-dataset.ts --samples 5 --output my.json
 //
 // Outputs: scripts/eval-dataset/generated_cases.json, ragas_results.json, deepeval_results.json.
@@ -15,7 +15,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { compareCodePoints, pySlice, pyStr, pyStrip } from "@continuum/core";
+import { compareCodePoints, pySlice, pyStr, pyStrip } from "@shyftlabs/continuum-core";
 import { parseCsv } from "../src/scripts-shared/csv.js";
 import { runDeepeval, runRagas, skipIfMissing } from "../src/scripts-shared/evaluate.js";
 import { dockerPsql } from "../src/scripts-shared/psql.js";

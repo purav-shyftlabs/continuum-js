@@ -1,5 +1,5 @@
 // TS-only: edge cases of the layer and registry that have no Python test of their own.
-import { type IContainer, setContainerLocator, settings } from "@continuum/core";
+import { type IContainer, setContainerLocator, settings } from "@shyftlabs/continuum-core";
 import fc from "fast-check";
 import { afterEach, describe, expect, it } from "vitest";
 import {

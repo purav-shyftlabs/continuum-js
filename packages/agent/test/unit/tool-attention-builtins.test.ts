@@ -3,8 +3,8 @@
 // getToolsForLlm under their bare names (never "<server>__think"). The rest of the file, and
 // test_every_builtin_entry_corresponds_to_a_real_tool_name (needs _BUILTIN_ALWAYS_PROMOTE), port
 // with tool attention (04-WP5).
-import { RETRIEVE_TOOL_NAME } from "@continuum/headroom";
-import { overrideSettings } from "@continuum/test-utils";
+import { RETRIEVE_TOOL_NAME } from "@shyftlabs/continuum-headroom";
+import { overrideSettings } from "@shyftlabs/continuum-test-utils";
 import { describe, expect, it } from "vitest";
 import { AgentConfig, BaseAgent } from "../../src/index.js";
 

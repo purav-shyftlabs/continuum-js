@@ -8,8 +8,8 @@
 // 5. Build an EvalCase with real ground truth (expected_output from the chunk text).
 //
 // Usage (Node only; needs docker, OPENAI_API_KEY and the TaxPilot RAG API):
-// (after `pnpm build`; the root tsconfig has no src paths, so @continuum/* load from dist)
-//   pnpm --filter @continuum/evaluation exec tsx --tsconfig ../../tsconfig.json scripts/build-golden-dataset.ts [--run-eval]
+// (after `pnpm build`; the root tsconfig has no src paths, so @shyftlabs/continuum-* load from dist)
+//   pnpm --filter @shyftlabs/continuum-evaluation exec tsx --tsconfig ../../tsconfig.json scripts/build-golden-dataset.ts [--run-eval]
 //   ... build-golden-dataset.ts --output golden_cases.json
 //   ... build-golden-dataset.ts --eval-only eval-dataset/golden_cases.json
 //
@@ -19,7 +19,7 @@ import { existsSync, readFileSync, unlinkSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { compareCodePoints, isPlainObject, pySlice, pyStrip } from "@continuum/core";
+import { compareCodePoints, isPlainObject, pySlice, pyStrip } from "@shyftlabs/continuum-core";
 import { parseCsv } from "../src/scripts-shared/csv.js";
 import { runDeepeval, runRagas, skipIfMissing } from "../src/scripts-shared/evaluate.js";
 import { buildDocContext, type ChunkRow, MAX_CHUNK_CHARS } from "../src/scripts-shared/golden.js";

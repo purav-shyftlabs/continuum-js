@@ -1,8 +1,8 @@
 // TS-only: Mem0Provider behaviour from spec 05 §3.9 not covered by a ported Python test: every
 // swallow-and-neutral return, init and not-configured paths, how options become mem0-TS calls, the
 // Milvus Strong-consistency patch and flush, and registration. Inputs are generated.
-import { listProviders, MemoryConfigurationError, MemoryEntry } from "@continuum/memory";
-import { captureLogs, overrideSettings } from "@continuum/test-utils";
+import { listProviders, MemoryConfigurationError, MemoryEntry } from "@shyftlabs/continuum-memory";
+import { captureLogs, overrideSettings } from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";
 import { MEM0_AVAILABLE, Mem0Provider } from "../../src/index.js";

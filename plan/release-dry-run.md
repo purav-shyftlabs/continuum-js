@@ -12,7 +12,7 @@ installed `node_modules` are symlinked), works only there, and deletes it on exi
 | Check | Result | Evidence |
 | --- | --- | --- |
 | changesets config valid | pass | `changeset version` reads `.changeset/config.json` (`@changesets/config` 4.1.0 schema) and `.changeset/pre.json` (`mode: pre`, `tag: alpha`) without error |
-| every package moves together | pass | all 20 published packages `2.0.0` -> `2.1.0-alpha.0`; `@continuum/test-utils` (private, ignored) stays `0.0.0` |
+| every package moves together | pass | all 20 published packages `2.0.0` -> `2.1.0-alpha.0`; `@shyftlabs/continuum-test-utils` (private, ignored) stays `0.0.0` |
 | release-job checks | pass | tag `v2.1.0-alpha.0` equals every published version (the `release.yml` loop); `CONTINUUM_RELEASE=1 vitest version.test` on the fresh build: 11 files, 32 tests pass (`VERSION` built in, not `0.0.0`) |
 | `pnpm -r publish --dry-run --no-git-checks --tag alpha` | pass | 20 packages, all `2.1.0-alpha.0` |
 | tarball contents | pass | `scripts/release/check-tarballs.ts`: 20/20 tarballs ship `package.json`, `LICENSE`, `NOTICE`, `README.md`, every file `exports`/`main`/`types`/`bin` names (ESM, CJS, `.d.ts`, `.d.cts`), no `workspace:` range left; no `src/`, `test/`, `*.test.*`, `.env*`, `.tsbuildinfo`; no content matching OpenAI/Anthropic/AWS/GitHub/Slack key or private-key patterns |
@@ -25,7 +25,7 @@ evaluation 32/8, headroom 10/2, llm 22/6, llm-anthropic 20/4, llm-openai 20/4, m
 10/2, observability 58/14, runtime 28/8, session 10/2, session-redis 22/6, system-one 44/12, temporal 38/10,
 tools 118/26, trace 46/10.
 
-`aggregate-changelog` output for the dry-run changeset (`"@continuum/core": minor`, summary
+`aggregate-changelog` output for the dry-run changeset (`"@shyftlabs/continuum-core": minor`, summary
 `[Added] TypeScript port of Continuum 2.1.0 (release dry run entry).`):
 
 ```

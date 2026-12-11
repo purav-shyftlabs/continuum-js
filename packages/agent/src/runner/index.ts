@@ -7,15 +7,15 @@ import {
   type PolicyStore,
   resetActivePolicy,
   setActivePolicy,
-} from "@continuum/core";
-import { enterRunCompressor, exitRunCompressor } from "@continuum/headroom";
+} from "@shyftlabs/continuum-core";
+import { enterRunCompressor, exitRunCompressor } from "@shyftlabs/continuum-headroom";
 import {
   forkTraceContext,
   isObservabilityDeferred,
   observabilityReady,
-} from "@continuum/observability";
-import type { ToolContextState } from "@continuum/tools";
-import { checkpointEnabled, isTraceEnabled, TraceRecorder } from "@continuum/trace";
+} from "@shyftlabs/continuum-observability";
+import type { ToolContextState } from "@shyftlabs/continuum-tools";
+import { checkpointEnabled, isTraceEnabled, TraceRecorder } from "@shyftlabs/continuum-trace";
 import type { BaseAgent } from "../base.js";
 import { RunnerConfig } from "../config.js";
 import { MaxTurnsExceededError } from "../exceptions.js";

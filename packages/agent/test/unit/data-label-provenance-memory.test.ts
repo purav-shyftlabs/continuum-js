@@ -2,7 +2,7 @@
 // Data-label PROVENANCE tainting, memory side: memory-scope and row provenance through
 // MemoryService, the once-per-agent "provenance undeclared" warning, and the recall actions for
 // labelled rows (fence / drop / block). Labels and row contents are generated.
-import { AccessPolicy, PolicyStore } from "@continuum/core";
+import { AccessPolicy, PolicyStore } from "@shyftlabs/continuum-core";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import {

@@ -1,7 +1,7 @@
 // Ported from tests/unit/observability/test_telemetry_redaction.py @ continuum 2.1.0 (fa2f7de)
 // TestSpanScopeRedaction (06-WP4): SpanScope is the single chokepoint every span passes through, so
 // a tool-call span (no @observe) is redacted too. Payloads, subjects and labels are generated.
-import { PolicyDecision, type PolicyStore, useActivePolicy } from "@continuum/core";
+import { PolicyDecision, type PolicyStore, useActivePolicy } from "@shyftlabs/continuum-core";
 import fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";
 import * as tc from "../../src/trace-context.js";

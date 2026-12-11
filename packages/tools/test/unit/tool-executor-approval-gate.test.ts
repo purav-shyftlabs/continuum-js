@@ -1,6 +1,6 @@
 // Ported from tests/unit/tools/test_tool_approval_gate.py @ continuum 2.1.0 (fa2f7de)
 // The approval types are the executor's 01-WP1/01-WP2 stubs (tool-executor-approval.ts).
-import type { ToolCall } from "@continuum/llm";
+import type { ToolCall } from "@shyftlabs/continuum-llm";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   MCPToolArtifact,

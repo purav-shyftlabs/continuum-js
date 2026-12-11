@@ -9,10 +9,15 @@ import { spawn } from "node:child_process";
 import { randomBytes, randomUUID } from "node:crypto";
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
-import { pyJsonDumps } from "@continuum/core";
-import { ChatMessage } from "@continuum/llm";
-import { derivePlaintextKey, hashKey, SessionMessage, SessionMetadata } from "@continuum/session";
-import { test as it } from "@continuum/test-utils";
+import { pyJsonDumps } from "@shyftlabs/continuum-core";
+import { ChatMessage } from "@shyftlabs/continuum-llm";
+import {
+  derivePlaintextKey,
+  hashKey,
+  SessionMessage,
+  SessionMetadata,
+} from "@shyftlabs/continuum-session";
+import { test as it } from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
 import { describe, expect } from "vitest";
 import type { RedisSessionProvider } from "../../src/index.js";

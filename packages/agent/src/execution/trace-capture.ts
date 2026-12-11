@@ -1,14 +1,14 @@
 // Port of continuum/agent/execution/trace_capture.py: decision-trace capture shared by the
 // non-streaming executor and the streaming run loop, so both record the same steps and checkpoints
 // (a streamed run is as forkable as a non-streamed one).
-import { pyJsonLoads, pySlice, pyStr } from "@continuum/core";
+import { pyJsonLoads, pySlice, pyStr } from "@shyftlabs/continuum-core";
 import { pyDeepCopy } from "../utils/deep-copy.js";
 import { messageToDict } from "../utils/message-utils.js";
 import { tcArgs, tcId, tcName } from "../utils/tool-call.js";
 
 type Dict = Record<string, unknown>;
 
-/** The recorder surface these helpers use (a `TraceRecorder` of `@continuum/trace`). */
+/** The recorder surface these helpers use (a `TraceRecorder` of `@shyftlabs/continuum-trace`). */
 interface CaptureRecorder {
   checkpoint?: boolean;
   trace: { steps: unknown[] };

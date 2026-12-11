@@ -1,6 +1,6 @@
 // Port of continuum/temporal/workflows/parallel_workflow.py: run named agents concurrently on the
 // same input and merge their outputs.
-import { pyRepr, pyReprStr } from "@continuum/core";
+import { pyRepr, pyReprStr } from "@shyftlabs/continuum-core";
 import { setHandler } from "@temporalio/workflow";
 import { z } from "zod";
 import { AgentActivityParams, AgentActivityResult, WorkflowResult } from "../types/models.js";

@@ -1,6 +1,6 @@
 // TS-only: the DECISION_TRACE_* helpers read settings live and build the store once (spec 02 §3.3,
 // §4.9). The Python tests that drive them through the run finalizer port with 01-WP4.
-import { settings } from "@continuum/core";
+import { settings } from "@shyftlabs/continuum-core";
 import fc from "fast-check";
 import { describe, expect, it, onTestFinished } from "vitest";
 import {
