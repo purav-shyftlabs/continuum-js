@@ -92,6 +92,19 @@ function need(stats: LatencyStats, key: "mean_ms" | "p95_ms" | "p99_ms"): number
   return v;
 }
 
+/**
+ * Most entries kept per list (latencies, token usage, errors, each custom metric); older ones are
+ * dropped. Deviation from Python, whose lists grow without bound: the runner records into the
+ * global collector on every run and nothing resets it, so a long-lived process leaked about
+ * 330 bytes per run. Stats and reports cover the most recent entries.
+ */
+export const METRICS_HISTORY_LIMIT = 1000;
+
+/** Append `item`, dropping the oldest entries past {@link METRICS_HISTORY_LIMIT}. */
+function append<T>(list: T[], item: T): void {
+  if (list.push(item) > METRICS_HISTORY_LIMIT) list.splice(0, list.length - METRICS_HISTORY_LIMIT);
+}
+
 const sum = (values: number[]): number => values.reduce((a, b) => a + b, 0);
 
 /**
@@ -137,7 +150,7 @@ export class MetricsCollector {
 
   /** Append a latency measurement (a stopped {@link startLatency} metric). */
   addLatency(metric: LatencyMetric): void {
-    this._latencies.push(metric);
+    append(this._latencies, metric);
   }
 
   /**
@@ -152,7 +165,7 @@ export class MetricsCollector {
     const metric = this.startLatency(name, metadata);
     const done = (): void => {
       metric.stop();
-      this._latencies.push(metric);
+      append(this._latencies, metric);
     };
     let result: T;
     try {
@@ -177,13 +190,13 @@ export class MetricsCollector {
       return await fn(metric);
     } finally {
       metric.stop();
-      this._latencies.push(metric);
+      append(this._latencies, metric);
     }
   }
 
   /** Record a latency measurement directly. */
   recordLatency(name: string, durationMs: number, metadata?: Record<string, unknown> | null): void {
-    this._latencies.push(new LatencyMetric(name, 0, 0, durationMs, metadata || {}));
+    append(this._latencies, new LatencyMetric(name, 0, 0, durationMs, metadata || {}));
   }
 
   /** Track token usage for an LLM call. */
@@ -196,7 +209,7 @@ export class MetricsCollector {
       total_tokens: options.total_tokens ?? prompt + completion,
       model: options.model ?? null,
     });
-    this._token_usage.push(metric);
+    append(this._token_usage, metric);
     return metric;
   }
 
@@ -204,14 +217,14 @@ export class MetricsCollector {
   trackError(name: string, error: Error, metadata?: Record<string, unknown> | null): ErrorMetric {
     const type = error.name && error.name !== "Error" ? error.name : error.constructor.name;
     const metric = new ErrorMetric(name, type || "Error", pyStr(error), metadata || {});
-    this._errors.push(metric);
+    append(this._errors, metric);
     return metric;
   }
 
   /** Record a custom numeric metric. */
   recordMetric(name: string, value: number): void {
     const values = this._custom_metrics[name];
-    if (values) values.push(value);
+    if (values) append(values, value);
     else this._custom_metrics[name] = [value];
   }
 

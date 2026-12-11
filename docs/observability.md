@@ -293,6 +293,10 @@ is **10 KB** per field.
 
 `import { getMetricsCollector, getMetricsSummary, initializeMetricsCollector, MetricsCollector, resetMetrics } from "@continuum/observability"`
 
+Each collector keeps the most recent 1000 latency, token, error and per-name custom entries (Python keeps
+them all, which grows without bound because every agent run records into the global collector), so stats
+and reports cover the latest entries.
+
 ### Latency
 
 ```ts
