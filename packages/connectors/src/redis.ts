@@ -6,7 +6,14 @@
 // `redis_max_connections` and the pool-slot wait timeout have no equivalent and are ignored.
 import { readFileSync } from "node:fs";
 import type { ConnectionOptions } from "node:tls";
-import { enforceCredential, getLogger, maskValue, pyStr } from "@shyftlabs/continuum-core";
+import {
+  canRequireSync,
+  enforceCredential,
+  getLogger,
+  maskValue,
+  pyStr,
+  requireSync,
+} from "@shyftlabs/continuum-core";
 import { SessionConfig } from "@shyftlabs/continuum-session";
 import type { Redis, RedisOptions } from "ioredis";
 import { BaseConnector, ConnectionMode, type ConnectorDescription } from "./base.js";
@@ -33,8 +40,21 @@ type RedisCtor = new (options: RedisOptions) => Redis;
 let redisCtor: RedisCtor | null | undefined;
 let loading: Promise<boolean> | undefined;
 
-/** Import the optional `ioredis` peer once; resolves to whether it is available. */
+/**
+ * Load `ioredis` synchronously now if this runtime can (see `requireSync`); true when that settled
+ * `redisCtor` (to the class, or null when it is not installed).
+ */
+function loadIoredisSync(): boolean {
+  if (redisCtor !== undefined) return true;
+  const m = requireSync<{ Redis: RedisCtor }>("ioredis", import.meta.url);
+  if (m === undefined) return false;
+  redisCtor = m?.Redis ?? null;
+  return true;
+}
+
+/** Load the optional `ioredis` peer once; resolves to whether it is available. */
 export function ensureIoredisLoaded(): Promise<boolean> {
+  if (loadIoredisSync()) return Promise.resolve(redisCtor !== null);
   loading ??= import("ioredis").then(
     (m) => {
       redisCtor = m.Redis;
@@ -48,8 +68,15 @@ export function ensureIoredisLoaded(): Promise<boolean> {
   return loading;
 }
 
-// Started on load so the synchronous buildClient() works once the import settles.
-void ensureIoredisLoaded();
+/** Whether `ioredis` can be used synchronously now (loaded, or loadable on demand). */
+export function ioredisReady(): boolean {
+  return redisCtor !== undefined || canRequireSync(import.meta.url);
+}
+
+// TS-only: where `ioredis` loads synchronously (Node, Bun, Deno) it is loaded when a client is first
+// built, so a process that never opens Redis does not pay for it. Elsewhere the import starts on
+// load, so the synchronous buildClient() works once it settles.
+if (!canRequireSync(import.meta.url)) void ensureIoredisLoaded();
 
 const runtimeError = (message: string): Error =>
   Object.assign(new Error(message), { name: "RuntimeError" });
@@ -135,6 +162,7 @@ export class RedisConnector extends BaseConnector<Redis> {
       credential: this.config.redis_password,
       envVar: "SESSION_REDIS_PASSWORD",
     });
+    loadIoredisSync();
     if (!redisCtor) {
       throw runtimeError(
         "ioredis is not available: install the optional peer 'ioredis', or await connect().",

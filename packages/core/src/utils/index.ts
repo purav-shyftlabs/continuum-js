@@ -1,3 +1,4 @@
+export { canRequireSync, type RequireSyncResult, requireSync } from "./require-sync.js";
 export {
   detectInjectionPatterns,
   INJECTION_PATTERNS,

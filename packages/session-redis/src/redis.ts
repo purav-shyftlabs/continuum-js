@@ -1,17 +1,18 @@
 // RedisSessionProvider: the Redis session provider over ioredis (Node). The client is built by
 // @shyftlabs/continuum-connectors' RedisConnector, the single place Redis connections are constructed.
-import { ensureIoredisLoaded, RedisConnector } from "@shyftlabs/continuum-connectors/redis";
+import {
+  ensureIoredisLoaded,
+  ioredisReady,
+  RedisConnector,
+} from "@shyftlabs/continuum-connectors/redis";
 import type { SessionConfig } from "@shyftlabs/continuum-session";
 import { RedisLikeSessionProvider } from "./base-provider.js";
 import type { RedisLikeProviderOptions } from "./connection.js";
 import { fromIoredis, type RedisLike } from "./redis-like.js";
 
-// ioredis is an optional peer loaded with a dynamic import; until it settles a synchronous
-// initialize() defers (aping() awaits it and retries) instead of failing for good.
-let ioredisSettled = false;
-void ensureIoredisLoaded().then(() => {
-  ioredisSettled = true;
-});
+// ioredis is an optional peer, loaded on demand where it can be loaded synchronously and otherwise
+// with a dynamic import; until that settles a synchronous initialize() defers (aping() awaits it and
+// retries) instead of failing for good.
 
 /**
  * Session provider using Redis (ioredis): a JSON STRING per session for metadata, a LIST of JSON
@@ -44,7 +45,7 @@ export class RedisSessionProvider extends RedisLikeSessionProvider {
   }
 
   protected override _clientReady(): boolean {
-    return ioredisSettled;
+    return ioredisReady();
   }
 
   protected override async _prepare(): Promise<void> {
