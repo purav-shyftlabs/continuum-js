@@ -164,6 +164,8 @@ jobs:
           # npm skips optional peers: install them at the versions the repo tests against.
           dev() { node -p 'require("./packages/" + process.argv[1] + "/package.json").devDependencies[process.argv[2]]' "$1" "$2"; }
           sdks="@anthropic-ai/sdk@$(dev llm-anthropic @anthropic-ai/sdk) openai@$(dev llm-openai openai)"
+          # @shyftlabs/continuum-temporal's main entry imports the (optional) @temporalio/* peers.
+          for p in activity client worker workflow; do sdks="$sdks @temporalio/$p@$(dev temporal @temporalio/$p)"; done
           cd "$RUNNER_TEMP" && mkdir smoke && cd smoke && npm init -y >/dev/null
           npm install --no-audit --no-fund "$RUNNER_TEMP"/pack/*.tgz $sdks
           for t in "$RUNNER_TEMP"/pack/*.tgz; do
