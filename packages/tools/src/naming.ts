@@ -1,8 +1,6 @@
 // Port of continuum/tools/util.py L1-91: provider-valid `<server>__<tool>` names.
 
-import { sha256 } from "@noble/hashes/sha256";
-import { bytesToHex, utf8ToBytes } from "@noble/hashes/utils";
-import { getLogger, pyLen, pySlice } from "@shyftlabs/continuum-core";
+import { getLogger, pyLen, pySlice, sha256Hex } from "@shyftlabs/continuum-core";
 
 const logger = getLogger("continuum.tools.util");
 
@@ -38,7 +36,7 @@ export function buildNamespacedToolName(serverName: string, toolName: string): s
 
   // The sanitised prefix is ASCII, so code units are code points here.
   if (prefix.length > budget) {
-    const digest = bytesToHex(sha256(utf8ToBytes(serverName))).slice(0, TRUNCATION_HASH_LENGTH);
+    const digest = sha256Hex(serverName).slice(0, TRUNCATION_HASH_LENGTH);
     const keep = budget - TRUNCATION_HASH_LENGTH - 1; // room for the "_" before the digest
     prefix = `${pySlice(prefix, null, keep).replace(/_+$/, "")}_${digest}`;
   }

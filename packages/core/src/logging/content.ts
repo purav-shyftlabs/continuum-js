@@ -1,10 +1,8 @@
 // log_content() / log_id(): log arguments that render redacted unless PromptContentFilter reveals them.
-import { hmac } from "@noble/hashes/hmac";
-import { sha256 } from "@noble/hashes/sha256";
-import { bytesToHex, utf8ToBytes } from "@noble/hashes/utils";
 import { pyLen } from "../compat/py-len.js";
 import { isPlainObject, pyRepr, pyReprStr, pyStr } from "../compat/py-repr.js";
 import { settings } from "../config/settings.js";
+import { hmacSha256Hex } from "../utils/digest.js";
 
 /**
  * An argument the call site has declared to be user or model content. Renders as `<N chars>`, so a
@@ -34,7 +32,7 @@ export function _pseudonym(value: unknown): string {
   const text = pyStr(value);
   const secret = settings.sessionIdSecret;
   if (!secret) return `<${pyLen(text)} chars>`;
-  const digest = bytesToHex(hmac(sha256, utf8ToBytes(secret), utf8ToBytes(text)));
+  const digest = hmacSha256Hex(secret, text);
   return `${ID_PREFIX}${digest.slice(0, ID_CHARS)}`;
 }
 

@@ -6,10 +6,7 @@
 // help: SHA-256 is public, so the secret is the fix. The secret must be identical in every process
 // and stable across restarts; rotating it re-derives every id (same handling as the migration).
 
-import { hmac } from "@noble/hashes/hmac";
-import { sha256 } from "@noble/hashes/sha256";
-import { bytesToHex, utf8ToBytes } from "@noble/hashes/utils";
-import { validateConversationId, validateUserId } from "@shyftlabs/continuum-core";
+import { hmacSha256Hex, validateConversationId, validateUserId } from "@shyftlabs/continuum-core";
 import { generateSessionId } from "./types.js";
 
 /** Marks a key produced by the keyed scheme, so hashed and legacy keys differ at a glance. */
@@ -36,7 +33,7 @@ export function derivePlaintextKey(
 
 /** HMAC a derived plaintext key under the deployment secret: `s_` + 32 lowercase hex chars. */
 export function hashKey(plaintextKey: string, secret: string): string {
-  const digest = bytesToHex(hmac(sha256, utf8ToBytes(secret), utf8ToBytes(plaintextKey)));
+  const digest = hmacSha256Hex(secret, plaintextKey);
   return `${HASHED_PREFIX}${digest.slice(0, DIGEST_CHARS)}`;
 }
 

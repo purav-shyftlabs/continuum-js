@@ -1,8 +1,6 @@
 // Value types of continuum/llm/context_management.py: CompressionStrategy, ContextManagementConfig,
 // CompressionResult (snake_case `toDict()`), SummaryCache and the tool-I/O cut guard.
 
-import { sha256 } from "@noble/hashes/sha256";
-import { bytesToHex, utf8ToBytes } from "@noble/hashes/utils";
 import {
   getLogger,
   logId,
@@ -11,6 +9,7 @@ import {
   pySlice,
   pyStr,
   settings,
+  sha256Hex,
 } from "@shyftlabs/continuum-core";
 
 const logger = getLogger("continuum.llm.context_management");
@@ -200,7 +199,7 @@ export class SummaryCache {
     const parts = messages.map(
       (m) => `${pyStr(m.role ?? null)}:${m.content ? head(m.content, 100) : ""}`,
     );
-    return bytesToHex(sha256(utf8ToBytes(parts.join("|"))));
+    return sha256Hex(parts.join("|"));
   }
 
   private evictExpiredAndLru(): void {

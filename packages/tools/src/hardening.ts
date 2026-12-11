@@ -1,9 +1,7 @@
 // Port of continuum/tools/mcp.py L65-137: tool-catalogue hardening (security finding F3).
 // Split out of mcp so pinning and the MCP servers share it without an import cycle.
 
-import { sha256 } from "@noble/hashes/sha256";
-import { bytesToHex, utf8ToBytes } from "@noble/hashes/utils";
-import { isPlainObject, pyDeepEqual, pyJsonDumps } from "@shyftlabs/continuum-core";
+import { isPlainObject, pyDeepEqual, pyJsonDumps, sha256Hex } from "@shyftlabs/continuum-core";
 import { stripHiddenChars } from "@shyftlabs/continuum-llm";
 import type { MCPTool } from "./types.js";
 
@@ -54,7 +52,7 @@ export function toolDigest(tool: Pick<MCPTool, "description" | "inputSchema">): 
   // Python's .encode("utf-8") raises on a lone surrogate; TextEncoder would silently replace it.
   if (/\p{Cs}/u.test(payload))
     throw new TypeError("tool description or schema has a lone surrogate");
-  return bytesToHex(sha256(utf8ToBytes(payload)));
+  return sha256Hex(payload);
 }
 
 /** Python truthiness of an inputSchema (`None` or `{}` is falsy). */

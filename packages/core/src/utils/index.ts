@@ -1,3 +1,4 @@
+export { hmacSha256Hex, sha256Hex } from "./digest.js";
 export { canRequireSync, type RequireSyncResult, requireSync } from "./require-sync.js";
 export {
   detectInjectionPatterns,
