@@ -18,6 +18,7 @@ import {
 import OpenAI from "openai";
 import {
   type FetchLike,
+  flushSseOn,
   mapOpenAIError,
   rejectedParam,
   sharedHttpAgent,
@@ -107,6 +108,7 @@ export class OpenAIProvider extends BaseProvider {
     if (fetch) opts.fetch = fetch as never;
     if (sharedHttpAgent) opts.httpAgent = sharedHttpAgent as never;
     this.client = new OpenAI(opts);
+    flushSseOn(this.client);
   }
 
   /** Yes: response_format json_schema constrains decoding natively. */

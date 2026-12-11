@@ -17,26 +17,78 @@ import {
 import OpenAI from "openai";
 
 /**
- * The HTTP(S) agent every OpenAI SDK client in the process shares (providers are built per call).
+ * The HTTP(S) agents every OpenAI SDK client in the process shares (providers are built per call),
+ * as a function of the request URL (node-fetch accepts one), so http:// base URLs work too.
  * Two fixes over the SDK default on Node: idle sockets stay open until the server closes them (the
  * default drops them after 4 s, so every chat after a pause paid a new TCP + TLS handshake), and
  * happy eyeballs waits 1 s per address instead of 250 ms (with a 280 ms round trip every attempt was
- * cut short, so a connect took about 3 x 250 ms). Undefined where `node:https` is unavailable.
+ * cut short, so a connect took about 3 x 250 ms). Undefined where `node:http(s)` is unavailable.
  */
-export const sharedHttpAgent: unknown = makeHttpAgent();
+export const sharedHttpAgent: ((url: URL) => unknown) | undefined = makeHttpAgent();
 
-function makeHttpAgent(): unknown {
+function makeHttpAgent(): ((url: URL) => unknown) | undefined {
   const proc = (globalThis as { process?: { getBuiltinModule?: (id: string) => unknown } }).process;
+  const http = proc?.getBuiltinModule?.("node:http") as typeof import("node:http") | undefined;
   const https = proc?.getBuiltinModule?.("node:https") as typeof import("node:https") | undefined;
-  if (!https) return undefined;
-  return new https.Agent({
+  if (!http || !https) return undefined;
+  const options = {
     keepAlive: true,
     autoSelectFamilyAttemptTimeout: 1000,
-  } as import("node:https").AgentOptions);
+  } as import("node:https").AgentOptions;
+  const plain = new http.Agent(options);
+  const secure = new https.Agent(options);
+  return (url) => (url.protocol === "http:" ? plain : secure);
 }
 
 /** A `fetch` the SDK can be handed (08-WP5 cassettes replay through it). */
 export type FetchLike = (input: string | URL | Request, init?: RequestInit) => Promise<Response>;
+
+const LF = 10;
+const CR = 13;
+const EXTRA_LF = new Uint8Array([LF]);
+
+/**
+ * Re-yield an SSE body, adding one `\n` whenever the bytes so far end in a blank line. openai@4's
+ * `iterSSEChunks` scans for `\n\n` with `i < buffer.length - 2`, so an event whose `\n\n` ends the
+ * buffer is only split off when the next bytes arrive: every streamed token reached us one network
+ * chunk late. The extra `\n` is one more blank line, which SSE ignores (no data to dispatch).
+ */
+export async function* flushSseEvents(body: AsyncIterable<unknown>): AsyncGenerator<unknown> {
+  let prev = -1;
+  let last = -1;
+  for await (const chunk of body) {
+    yield chunk;
+    const bytes =
+      typeof chunk === "string"
+        ? new TextEncoder().encode(chunk)
+        : chunk instanceof ArrayBuffer
+          ? new Uint8Array(chunk)
+          : (chunk as Uint8Array);
+    if (!bytes?.length) continue;
+    prev = bytes.length > 1 ? (bytes[bytes.length - 2] as number) : last;
+    last = bytes[bytes.length - 1] as number;
+    if (prev === last && (last === LF || last === CR)) yield EXTRA_LF;
+  }
+}
+
+/**
+ * Install {@link flushSseEvents} on an SDK client: wraps its fetch (the SDK default with our
+ * `httpAgent`, a caller's fetch, or the timing probe) and swaps the body of event-stream responses.
+ */
+export function flushSseOn(client: OpenAI): void {
+  const c = client as unknown as { fetch: FetchLike };
+  const inner = c.fetch;
+  c.fetch = async (input, init) => {
+    const res = await inner(input, init);
+    const body = res.body as unknown;
+    const sse = res.headers.get("content-type")?.includes("text/event-stream");
+    // shortcut: a body without async iteration (none on Node 22+, Bun, Deno) keeps the SDK's delay.
+    if (sse && body && Symbol.asyncIterator in (body as object)) {
+      Object.defineProperty(res, "body", { value: flushSseEvents(body as AsyncIterable<unknown>) });
+    }
+    return res;
+  };
+}
 
 /** Error codes that mean "this model does not accept that parameter". */
 const UNSUPPORTED_PARAM_CODES = new Set(["unsupported_parameter", "unsupported_value"]);

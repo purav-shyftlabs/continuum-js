@@ -27,6 +27,7 @@ import {
   schemaFromResponseFormat,
   unwrapStructuredToolCall,
 } from "@continuum/llm";
+import { flushSseOn } from "./sse-flush.js";
 
 const logger = getLogger("continuum.llm.providers.anthropic_provider");
 
@@ -100,6 +101,7 @@ export class AnthropicProvider extends BaseProvider {
     if (options.maxRetries != null) opts.maxRetries = options.maxRetries;
     if (options.fetch) opts.fetch = options.fetch as never;
     this.client = new Anthropic(opts);
+    flushSseOn(this.client);
   }
 
   /** Yes: via forced tool use (see {@link schemaToolKwargs}). */

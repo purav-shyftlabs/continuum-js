@@ -17,6 +17,7 @@ import {
 import OpenAI from "openai";
 import {
   type FetchLike,
+  flushSseOn,
   mapOpenAIError,
   sharedHttpAgent,
   streamChunks,
@@ -54,6 +55,7 @@ export class GeminiProvider extends BaseProvider {
     if (options.fetch) opts.fetch = options.fetch as never;
     if (sharedHttpAgent) opts.httpAgent = sharedHttpAgent as never;
     this.client = new OpenAI(opts);
+    flushSseOn(this.client);
   }
 
   /** Yes: the OpenAI-compatible endpoint accepts a json_schema format. */
