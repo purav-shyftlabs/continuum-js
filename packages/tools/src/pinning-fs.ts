@@ -2,7 +2,15 @@
 // write it. Node/Bun/Deno only (node:fs); the pure review helpers are in pinning.ts.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
-import { compareCodePoints, getLogger, isPlainObject, pyJsonDumps, pyRepr } from "@continuum/core";
+import {
+  compareCodePoints,
+  getLogger,
+  isPlainObject,
+  pyDeepEqual,
+  pyJsonDumps,
+  pyJsonLoads,
+  pyRepr,
+} from "@continuum/core";
 import {
   formatToolCatalog,
   PIN_FORMAT_VERSION,
@@ -49,8 +57,12 @@ function dumpsIndented(value: unknown, level = 0): string {
 export function loadPins(path: string): Record<string, ServerPins> {
   let raw: unknown;
   try {
-    // fatal: invalid UTF-8 is unreadable, as Python's read_text(encoding="utf-8") says.
-    raw = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(readFileSync(path)));
+    // fatal: invalid UTF-8 is unreadable, as Python's read_text(encoding="utf-8") says; ignoreBOM
+    // keeps a BOM for JSON to reject, as json.loads does. Exact numbers: stored schemas round-trip.
+    const text = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(
+      readFileSync(path),
+    );
+    raw = pyJsonLoads(text, { exactFloats: true });
   } catch (e) {
     if ((e as NodeJS.ErrnoException).code === "ENOENT") return {};
     logger.warning("Ignoring unreadable MCP tool-pin file %s: %s", path, (e as Error).message);
@@ -64,7 +76,7 @@ export function loadPins(path: string): Record<string, ServerPins> {
 
   // Python compares `version != 1`, so `true` and `1.0` are accepted too.
   const version = raw.version;
-  if (version !== PIN_FORMAT_VERSION && version !== true) {
+  if (version !== true && !pyDeepEqual(version, PIN_FORMAT_VERSION)) {
     logger.warning(
       "Ignoring MCP tool-pin file %s: unsupported format version %r (this build reads version %s). Re-create it with `continuum mcp inspect URL --name SERVER --write-pins %s`.",
       path,

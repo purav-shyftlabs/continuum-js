@@ -85,6 +85,16 @@ export class PyDateTime {
     let offset: number | null = null;
     if (m[8]) offset = 0;
     else if (m[9]) offset = (m[9] === "-" ? -1 : 1) * (n(10) * 3600 + n(11) * 60 + n(12));
+    if (offset !== null && Math.abs(offset) >= 86_400) {
+      // Python validates the summed offset (minutes above 59 are fine) and shows its timedelta repr.
+      const days = Math.floor(offset / 86_400);
+      const secs = offset - days * 86_400;
+      const td = [`days=${days}`, ...(secs ? [`seconds=${secs}`] : [])].join(", ");
+      throw valueError(
+        "offset must be a timedelta strictly between -timedelta(hours=24) and " +
+          `timedelta(hours=24), not datetime.timedelta(${td}).`,
+      );
+    }
     return new PyDateTime(year, month, day, hour, minute, second, micro, offset);
   }
 

@@ -1,7 +1,7 @@
 // Run State Manager (continuum.agent.persistence.state): RunState in Redis for pause/resume and
 // recovery, on the same Redis as the session provider. Python's sync constructor connects; here the
 // constructor starts `ready` and every async method awaits it (spec 02 §4.3).
-import { getLogger, logOpts, pyJsonDumps, settings } from "@continuum/core";
+import { getLogger, logOpts, pyJsonDumps, pyJsonLoads, settings } from "@continuum/core";
 import { RunStateNotFoundError, RunStatePersistenceError } from "../exceptions.js";
 import { RunState, RunStatus } from "../types.js";
 
@@ -196,7 +196,7 @@ export class RunStateManager {
     try {
       const stateJson = await redis.get(this.getKey(runId));
       if (!stateJson) return null;
-      return RunState.fromDict(JSON.parse(stateJson));
+      return RunState.fromDict(pyJsonLoads(stateJson) as Record<string, unknown>);
     } catch (e) {
       logger.error(
         "Failed to load run state: %s",
@@ -273,7 +273,7 @@ export class RunStateManager {
       for (const key of await redis.keys(`${RunStateManager.KEY_PREFIX}:run_*`)) {
         const stateJson = await redis.get(key);
         if (!stateJson) continue;
-        const state = RunState.fromDict(JSON.parse(stateJson));
+        const state = RunState.fromDict(pyJsonLoads(stateJson) as Record<string, unknown>);
         if (state.status === RunStatus.RUNNING) active.push(state);
       }
       return active;

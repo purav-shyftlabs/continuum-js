@@ -63,7 +63,13 @@ export async function _cmdMcpInspect(args: CliArgs): Promise<number> {
     // loadPins/savePins are shared with the runtime so the file this writes is the file the
     // agent reads.
     const existing = loadPins(writePins);
-    existing[server.name] = snapshotToolDigests(server.name, tools);
+    // defineProperty, not assignment: "__proto__" must be an own key, as in Python.
+    Object.defineProperty(existing, server.name, {
+      value: snapshotToolDigests(server.name, tools),
+      enumerable: true,
+      writable: true,
+      configurable: true,
+    });
     savePins(writePins, existing);
     console.log(`\nPinned ${tools.length} tool(s) for '${server.name}' to ${writePins}.`);
     console.log(

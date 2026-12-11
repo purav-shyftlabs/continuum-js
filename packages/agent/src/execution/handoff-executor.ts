@@ -7,6 +7,7 @@ import {
   isPlainObject,
   logContent,
   logOpts,
+  pyJsonLoads,
   pyStr,
 } from "@continuum/core";
 import { observe } from "@continuum/observability";
@@ -344,7 +345,7 @@ function parseHandoffArgs(toolCall: unknown): Dict {
   let args: unknown = raw;
   if (typeof raw === "string") {
     try {
-      args = JSON.parse(raw);
+      args = pyJsonLoads(raw);
     } catch {
       args = {};
     }

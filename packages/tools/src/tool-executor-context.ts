@@ -4,6 +4,7 @@ import {
   getLogger,
   isPlainObject,
   logContent,
+  pyJsonLoads,
   pyRepr,
   pyStr,
 } from "@continuum/core";
@@ -117,7 +118,7 @@ export function captureContextVariables(
   const namespace = contextNamespace(server);
   let data: unknown;
   try {
-    data = JSON.parse(result);
+    data = pyJsonLoads(result);
   } catch (e) {
     logger.warning(
       "⚠️ Failed to parse tool result JSON for context capture (%s): %s. Result preview: %s",

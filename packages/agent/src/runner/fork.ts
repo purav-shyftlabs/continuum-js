@@ -22,6 +22,10 @@ const logger = getLogger("continuum.agent.runner");
 
 type Dict = Record<string, unknown>;
 
+// Own keys only: a trace's agent name such as "toString" must not resolve to an Object.prototype member.
+const registered = (registry: Record<string, BaseAgent>, name: string): BaseAgent | null =>
+  Object.hasOwn(registry, name) ? (registry[name] as BaseAgent) : null;
+
 /** Options of `AgentRunner.fork` (Python keyword-only arguments). */
 export interface ForkOptions {
   /** Edit applied to the restored messages (see `applyOverride`, e.g. `{set_tool_result: ...}`). */
@@ -62,7 +66,7 @@ export async function forkRun(
   }
 
   // Workflow orchestrators resume through their own control flow (the Forkable protocol).
-  const orchestrator = o.agent ?? deps.agentRegistry[parent.rootAgent] ?? null;
+  const orchestrator = o.agent ?? registered(deps.agentRegistry, parent.rootAgent);
   if (isForkable(orchestrator)) {
     const resumeCtx = createRunContext({
       maxTurns: (orchestrator as unknown as BaseAgent).config.maxTurns,
@@ -111,7 +115,7 @@ export async function forkRun(
   }
 
   const stepAgentName = step.agentName || parent.rootAgent;
-  const target = o.agent ?? deps.agentRegistry[stepAgentName] ?? null;
+  const target = o.agent ?? registered(deps.agentRegistry, stepAgentName);
   if (target === null) {
     throw new ValueError(
       `fork: agent '${stepAgentName}' not in registry; pass agent= explicitly ` +

@@ -11,7 +11,16 @@ const pyEscape = (c: string): string => (PY_SPECIAL.has(c) ? `\\${c}` : c);
 const jsChar = (c: string): string => `\\u{${(c.codePointAt(0) as number).toString(16)}}`;
 const jsChars = (s: string): string => Array.from(s, jsChar).join("");
 
+/** Python's `os.path.normcase` raises TypeError on a non-str; JS callers without types must not fail open. */
+function requireStr(value: unknown): string {
+  if (typeof value === "string") return value;
+  const name =
+    value === null || value === undefined ? "NoneType" : (value.constructor?.name ?? typeof value);
+  throw new TypeError(`expected str, bytes or os.PathLike object, not ${name}`);
+}
+
 function translateParts(pattern: string): Part[] {
+  requireStr(pattern);
   const pat = Array.from(pattern); // Python indexes by code point
   const n = pat.length;
   const find = (ch: string, from: number, to: number): number => {
@@ -151,5 +160,6 @@ export function fnmatchRegExp(pattern: string): RegExp {
 
 /** `fnmatch.fnmatch(name, pattern)` on POSIX (== `fnmatchcase`): case-sensitive. */
 export function fnmatch(name: string, pattern: string): boolean {
+  requireStr(name); // Python normcases the name before the pattern
   return fnmatchRegExp(pattern).test(name);
 }

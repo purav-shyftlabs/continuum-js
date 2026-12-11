@@ -3,6 +3,7 @@
 export * from "./exceptions.js";
 export { cleanSchema, cleanTool, toolDigest } from "./hardening.js";
 export * from "./mcp/base.js";
+export * from "./mcp/exact-schemas.js";
 export * from "./mcp/function.js";
 export * from "./mcp/session-server.js";
 export * from "./mcp/sse.js";

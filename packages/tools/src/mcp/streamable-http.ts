@@ -73,7 +73,7 @@ export class MCPServerStreamableHttp extends MCPServerWithClientSession {
     const { url, headers, fetch } = this.params;
     return new StreamableHTTPClientTransport(new URL(url), {
       ...(headers !== undefined && { requestInit: { headers } }),
-      ...(fetch !== undefined && { fetch }),
+      fetch: this.exactSchemas.wrapFetch(fetch),
     }) as unknown as MCPTransport;
   }
 

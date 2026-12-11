@@ -1,5 +1,5 @@
 # Dev/test image for continuum-js: Node 22 + Node 24, pnpm (corepack), Bun, Deno, Python 3.13 + uv,
-# pre-commit. The repo is bind-mounted at /repo at run time (see CONTRIBUTING.md); nothing is copied.
+# pre-commit. The repo is bind-mounted at /repo at run time (see CONTRIBUTING.md); only the entrypoint is copied.
 #
 #   docker build -t continuum-dev:local docker/dev
 #   NODE_VERSION=22|24 selects the default node; node22 / node24 call a version directly.
@@ -53,9 +53,8 @@ RUN set -eux; \
     rm -rf /tmp/uv-cache; \
     git config --system --add safe.directory '*'
 
-# Puts the selected node (NODE_VERSION) first on PATH for every command.
-RUN printf '#!/bin/sh\nexport PATH="/opt/node${NODE_VERSION}/bin:$PATH"\nexec "$@"\n' > /usr/local/bin/entrypoint \
- && chmod +x /usr/local/bin/entrypoint
+# Selects NODE_VERSION and rebuilds native addons built for the other Node (see entrypoint.sh).
+COPY --chmod=755 entrypoint.sh /usr/local/bin/entrypoint
 
 WORKDIR /repo
 ENTRYPOINT ["/usr/local/bin/entrypoint"]

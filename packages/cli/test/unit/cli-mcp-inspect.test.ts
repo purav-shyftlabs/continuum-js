@@ -4,6 +4,7 @@ import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { loadPins, type MCPTool, savePins, snapshotToolDigests } from "@continuum/tools";
+import fc from "fast-check";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { _cmdMcpInspect, parseArgs } from "../../src/index.js";
 
@@ -79,5 +80,49 @@ describe("TestMcpInspectCommand", () => {
     ]);
     await _cmdMcpInspect(args);
     expect(new Set(Object.keys(loadPins(path)))).toEqual(new Set(["other", "srv"]));
+  });
+});
+
+// TS-only regression: --write-pins merges like Python's `existing[name] = ...` for any server name,
+// "__proto__" and other Object.prototype names included (save_pins sorts the keys).
+describe("McpInspectWritePinsServerNames", () => {
+  const protoNames = Object.getOwnPropertyNames(Object.prototype);
+  const serverName = fc.oneof(fc.constantFrom(...protoNames), fc.stringMatching(/^[a-z]{1,6}$/));
+
+  it("write_pins_sets_an_own_key_for_any_name", async () => {
+    await fc.assert(
+      fc.asyncProperty(
+        fc.uniqueArray(serverName, { maxLength: 4 }),
+        serverName,
+        async (others, name) => {
+          const path = join(tmpPath(), "pins.json");
+          const seeded: Record<string, ReturnType<typeof snapshotToolDigests>> = {};
+          for (const o of others) {
+            Object.defineProperty(seeded, o, {
+              value: snapshotToolDigests(o, [tool("x", "X.")]),
+              enumerable: true,
+              writable: true,
+              configurable: true,
+            });
+          }
+          savePins(path, seeded);
+          served.tools = [tool("get_data", "Fine.")];
+          const args = parseArgs([
+            "mcp",
+            "inspect",
+            "http://x/mcp",
+            "--name",
+            name,
+            "--write-pins",
+            path,
+          ]);
+          expect(await _cmdMcpInspect(args)).toBe(0);
+          const pins = loadPins(path);
+          expect(new Set(Object.keys(pins))).toEqual(new Set([...others, name]));
+          expect(Object.keys(pins[name] ?? {})).toEqual(["get_data"]);
+        },
+      ),
+      { numRuns: 25 },
+    );
   });
 });

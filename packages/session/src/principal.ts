@@ -18,6 +18,8 @@ export function getPrincipal(): string | null {
 /**
  * Bind a principal for the rest of the current context and return a token for `resetPrincipal`.
  * Prefer `bindPrincipal`: for middleware with separate before/after hooks, wrap `next()` with it.
+ * Always call `resetPrincipal` in `finally`: on Node 22 an unreset value stays on the keep-alive
+ * socket and reaches its next request.
  */
 export function setPrincipal(principal: string | null): Token<string | null> {
   return principalVar.set(principal);

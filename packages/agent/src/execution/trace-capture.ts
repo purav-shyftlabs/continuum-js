@@ -1,7 +1,7 @@
 // Port of continuum/agent/execution/trace_capture.py: decision-trace capture shared by the
 // non-streaming executor and the streaming run loop, so both record the same steps and checkpoints
 // (a streamed run is as forkable as a non-streamed one).
-import { pySlice, pyStr } from "@continuum/core";
+import { pyJsonLoads, pySlice, pyStr } from "@continuum/core";
 import { pyDeepCopy } from "../utils/deep-copy.js";
 import { messageToDict } from "../utils/message-utils.js";
 import { tcArgs, tcId, tcName } from "../utils/tool-call.js";
@@ -135,7 +135,7 @@ export function recordToolSteps(
     let args: unknown = rawArgs;
     if (typeof rawArgs === "string") {
       try {
-        args = JSON.parse(rawArgs);
+        args = pyJsonLoads(rawArgs);
       } catch {
         args = rawArgs;
       }

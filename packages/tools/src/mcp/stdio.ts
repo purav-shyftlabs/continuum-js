@@ -49,13 +49,15 @@ export class MCPServerStdio extends MCPServerWithClientSession {
   protected async createTransport(): Promise<MCPTransport> {
     const { StdioClientTransport } = await import("@modelcontextprotocol/sdk/client/stdio.js");
     const { command, args, env, cwd } = this.params;
-    return new StdioClientTransport({
+    const transport = new StdioClientTransport({
       command,
       args,
       stderr: "inherit",
       ...(env !== undefined && { env }),
       ...(cwd !== undefined && { cwd }),
-    }) as unknown as MCPTransport;
+    });
+    this.exactSchemas.tapStdio(transport);
+    return transport as unknown as MCPTransport;
   }
 
   /** A readable name for the server. */

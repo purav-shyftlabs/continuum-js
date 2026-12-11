@@ -19,6 +19,7 @@ import {
   type Resource,
 } from "./base.js";
 import { CatalogueTrust } from "./catalogue-trust.js";
+import { ExactSchemaTap } from "./exact-schemas.js";
 
 const logger = getLogger("continuum.tools.mcp");
 
@@ -141,6 +142,8 @@ export abstract class MCPServerWithClientSession extends MCPServer {
   private readonly trust: CatalogueTrust;
   private client: { close(): Promise<void> } | null = null;
   private transport: MCPTransport | null = null;
+  /** Exact tools/list schemas from the wire, for the pinning digests; transports feed it. */
+  protected readonly exactSchemas: ExactSchemaTap = new ExactSchemaTap();
   private cleanupCalled = false;
   private activeCalls = 0;
   private drained: { promise: Promise<void>; resolve: () => void } | null = null;
@@ -233,6 +236,7 @@ export abstract class MCPServerWithClientSession extends MCPServer {
       const caller = this.callerMessageHandler;
       if (caller !== null) client.fallbackNotificationHandler = async (n) => caller(n);
       this.client = client;
+      this.exactSchemas.wrapSession(client as unknown as MCPClientSession);
       await client.connect(this.transport as never, this.requestOptions());
       this.serverInitializeResult = {
         serverInfo: client.getServerVersion(),

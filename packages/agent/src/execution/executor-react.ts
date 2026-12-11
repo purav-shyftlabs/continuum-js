@@ -1,7 +1,7 @@
 // The text-mode ReAct helpers of continuum/agent/execution/executor.py (`_parse_react_action`,
 // `_truncate_before_observation`). The loop itself is unused in 2.1.0 (react_mode uses the think
 // tool) and is kept on Executor for API parity.
-import { PY_WHITESPACE_CLASS, pyStrip } from "@continuum/core";
+import { PY_WHITESPACE_CLASS, pyJsonLoads, pyStrip } from "@continuum/core";
 
 type Dict = Record<string, unknown>;
 
@@ -34,7 +34,7 @@ export function parseReactAction(content: string): ReactAction {
   if (inputMatch) {
     try {
       // The match starts with "{" and ends with "}", so valid JSON is always an object.
-      actionInput = JSON.parse(inputMatch[1] as string) as Dict;
+      actionInput = pyJsonLoads(inputMatch[1] as string) as Dict;
     } catch {
       actionInput = {};
     }

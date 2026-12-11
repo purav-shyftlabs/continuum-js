@@ -2,11 +2,13 @@
 import {
   fnmatch,
   fnmatchTranslate,
+  PyDateTime,
   printf,
   pyCasefold,
   pyFloatRepr,
   pyIsoformat,
   pyJsonDumps,
+  pyJsonLoads,
   pyLen,
   pyRepr,
   pyRound,
@@ -50,4 +52,13 @@ defineArea("pycompat", {
     return out;
   },
   round: (i) => pyRound(i.value, i.ndigits),
+  "repr-codepoints": (i) => pyRepr(i.value),
+  fromisoformat: (i) => {
+    try {
+      return PyDateTime.fromisoformat(i.value).isoformat();
+    } catch (e) {
+      throw Object.assign(e as Error, { pyName: (e as Error).name });
+    }
+  },
+  "json-loads": (i) => pyJsonDumps(pyJsonLoads(i.text)),
 });

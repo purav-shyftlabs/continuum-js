@@ -65,6 +65,9 @@ PYCOMPAT = {
     "len": lambda i: {"len": len(i["value"]), "slice": i["value"][i["start"]:i["stop"]]},
     "printf": _printf,
     "round": lambda i: round(i["value"], i["ndigits"]),
+    "repr-codepoints": lambda i: repr(i["value"]),
+    "fromisoformat": lambda i: dt.datetime.fromisoformat(i["value"]).isoformat(),
+    "json-loads": lambda i: json.dumps(json.loads(i["text"])),
 }
 
 
@@ -635,6 +638,24 @@ def _tools():
         finally:
             pinning.logger.warning = original
 
+    def exact_numbers(i):
+        import tempfile
+        from pathlib import Path
+
+        from continuum.tools.pinning import load_pins, save_pins, snapshot_tool_digests
+
+        tool = Tool.model_validate_json(i["tool_text"])
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "tool-pins.json"
+            save_pins(path, {"thermo": snapshot_tool_digests("thermo", [tool])})
+            file = path.read_text(encoding="utf-8")
+            if i["bom"]:
+                path.write_bytes(b"\xef\xbb\xbf" + file.encode("utf-8"))
+            loaded = load_pins(path)
+            save_pins(path, loaded)
+            return {"raw": _tool_digest(tool), "effective": _tool_digest(_clean_tool(tool)), "file": file,
+                    "loaded_servers": sorted(loaded), "resaved": path.read_text(encoding="utf-8")}
+
     def catalog_review(i):
         from continuum.tools.pinning import (
             diff_catalogs,
@@ -665,6 +686,7 @@ def _tools():
     return {
         "pin-file": pin_file,
         "load-pins": load_pins_case,
+        "exact-numbers": exact_numbers,
         "catalog-review": catalog_review,
         "tool-digest": digest,
         "naming": lambda i: {"sanitized": sanitize_name_component(i["server"]),

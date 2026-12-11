@@ -183,6 +183,8 @@ export class ToolApprovalSettings {
   }
 }
 
+const MAX_DELAY_MS = 2 ** 31 - 1;
+
 // One reviewer prompt at a time (Python: an asyncio.Lock per loop; JS has one loop).
 let askQueue: Promise<unknown> = Promise.resolve();
 
@@ -198,7 +200,14 @@ async function askWithTimeout(
     const result = await Promise.race([
       handler(request, controller.signal),
       new Promise((resolve) => {
-        timer = setTimeout(() => resolve(timedOut), timeout * 1000);
+        // setTimeout clamps delays above 2^31-1 ms to 1 ms; chain timers so long (or infinite) waits hold.
+        const arm = (ms: number): void => {
+          timer = setTimeout(
+            () => (ms > MAX_DELAY_MS ? arm(ms - MAX_DELAY_MS) : resolve(timedOut)),
+            Math.min(ms, MAX_DELAY_MS),
+          );
+        };
+        arm(timeout * 1000);
       }),
     ]);
     if (result !== timedOut) return result;

@@ -7,6 +7,9 @@ describe       describe() of the four built-in connectors over generated configs
                dict (the health report body after "status"), secrets masked
 to-mem0-block  VectorStoreConnector.to_mem0_block over generated Milvus/Qdrant configs, with and
                without CONTINUUM_ALLOW_INSECURE -> the ordered block, or InsecureConfigurationError
+milvus-mode    VectorStoreConnector mode + effective host over generated MILVUS_URI strings that
+               urlparse and WHATWG URL read differently ("\\@", "127.1", brackets, NFKC) -> the
+               mode and host, or the ValueError urlsplit raises
 """
 
 from __future__ import annotations
@@ -129,7 +132,33 @@ def gen_mem0_block(r):
     return out
 
 
-GENERATORS = {"describe": gen_describe, "to-mem0-block": gen_mem0_block}
+URI_SCHEMES = ["http://", "https://", "tcp://", "HTTP://", "//", "", " \x01http://", "1x://", "h\tttp://"]
+URI_USERINFO = ["", "", "user:pw@", "localhost\\@", "a@b@", "[::1]@", "u%40@", "x:[y]@"]
+URI_HOSTS = LOCAL + REMOTE + [
+    "127.1", "0x7f000001", "2130706433", "LOCALHOST", "localhost.", "[::1]", "[::1", "::1]",
+    "[fe80::1%ETH0]", "[v1.x]", "[vZ.x]", "[1.2.3.4]", "[nope]", "x[::1]", "[::1]x",
+    "\uff4cocalhost", "a\u2100b", "", "local\nhost",
+]
+URI_PORTS = ["", ":19530", ":0", ":abc", ":"]
+URI_TAILS = ["", "/db", "?x=1", "#f", "\\@db.example.com", "/@db.example.com", "\\@[::1]"]
+
+
+def gen_milvus_mode(r):
+    out = []
+    for i in range(N):
+        uri = "".join(r.choice(p) for p in (URI_SCHEMES, URI_USERINFO, URI_HOSTS, URI_PORTS, URI_TAILS))
+        cfg = {**memory_config(r), "enabled": True, "vector_store_provider": "milvus", "milvus_uri": uri,
+               "milvus_token": r.choice([None, None, "", "ut-strong-secret-0123456789"])}
+        v = VectorStoreConnector(MemoryConfig(**cfg))
+        try:
+            expected = {"mode": v.mode.value, "host": v._milvus_effective_host()}
+        except ValueError as e:
+            expected = error(e)
+        out.append(case("connectors", "milvus-mode", i, "derive", "json-ordered", {"config": cfg}, expected))
+    return out
+
+
+GENERATORS = {"describe": gen_describe, "to-mem0-block": gen_mem0_block, "milvus-mode": gen_milvus_mode}
 
 
 def main() -> None:

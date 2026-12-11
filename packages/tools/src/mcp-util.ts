@@ -6,6 +6,7 @@ import {
   logContent,
   logOpts,
   pyJsonDumps,
+  pyJsonLoads,
   pyRepr,
   pyStr,
 } from "@continuum/core";
@@ -225,7 +226,7 @@ export class MCPUtil {
   ): Promise<[string, MCPToolArtifact]> {
     let args: Record<string, unknown>;
     try {
-      args = inputJson ? JSON.parse(inputJson) : {};
+      args = inputJson ? (pyJsonLoads(inputJson) as Record<string, unknown>) : {};
     } catch (e) {
       logger.debug("Invalid JSON input for tool %s: %s", tool.name, logContent(inputJson));
       throw new MCPToolError(`Invalid JSON input for tool ${tool.name}: ${inputJson}`, {

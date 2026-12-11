@@ -1,5 +1,5 @@
 // Parsing of stored session values, with the error classes Python's handlers distinguish.
-import { pyStr } from "@continuum/core";
+import { pyJsonLoads, pyStr } from "@continuum/core";
 import { SessionMetadata } from "@continuum/session";
 
 export const named = (name: string, message: string): Error =>
@@ -14,7 +14,7 @@ export const errorMessage = (e: unknown): string => pyStr(e);
 export function parseMetadata(raw: string): SessionMetadata {
   let data: unknown;
   try {
-    data = JSON.parse(raw);
+    data = pyJsonLoads(raw);
   } catch (e) {
     throw named("JSONDecodeError", errorMessage(e));
   }

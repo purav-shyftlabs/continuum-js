@@ -6,6 +6,7 @@ import {
   logOpts,
   PY_WHITESPACE_CLASS,
   pyCasefold,
+  pyJsonLoads,
   pyStr,
   pyStrip,
   settings,
@@ -68,7 +69,7 @@ export function handoffArgs(toolCall: unknown): [unknown, unknown] {
   let raw: unknown = fn != null ? fn.arguments : undefined;
   if (typeof raw === "string") {
     try {
-      raw = JSON.parse(raw);
+      raw = pyJsonLoads(raw);
     } catch {
       raw = {};
     }

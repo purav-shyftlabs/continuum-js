@@ -3,7 +3,7 @@
 import { compareCodePoints, getLogger, isPlainObject, pyJsonDumps, pyRepr } from "@continuum/core";
 import { getMetricsCollector } from "@continuum/observability";
 import { MCPServerUnreviewedError } from "../exceptions.js";
-import { toolDigest } from "../hardening.js";
+import { exactInputSchema, toolDigest } from "../hardening.js";
 import {
   findIdenticalCatalog,
   loadPins,
@@ -120,7 +120,7 @@ export class CatalogueTrust {
         const tool = byName.get(candidate);
         if (tool === undefined) continue;
         const sameRealSchema =
-          shape(tool.inputSchema) === shape(oldSchema) &&
+          shape(exactInputSchema(tool)) === shape(oldSchema) &&
           isPlainObject(oldSchema) &&
           truthy(oldSchema.properties);
         const appended =

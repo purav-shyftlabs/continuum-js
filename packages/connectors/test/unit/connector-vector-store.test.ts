@@ -374,3 +374,33 @@ describe("TestApingIsQuiet", () => {
     expect(await c.aping()).toBe(false);
   });
 });
+
+// TS-only regression: the Milvus host comes from urlparse, not WHATWG URL ("\" is not a path
+// separator, "127.1" is not rewritten), so these remote URIs stay CUSTOM and need a token.
+// Full differential cases: conformance/fixtures/connectors/milvus-mode.json.
+describe("MilvusUriUrlparseHost", () => {
+  it("backslash_userinfo_names_the_remote_host", () => {
+    secure();
+    const local = fc
+      .constantFrom(...VectorStoreConnector.LOCAL_HOSTS)
+      .filter((h) => !h.includes(":"));
+    fc.assert(
+      fc.property(local, remoteHost, fc.integer({ min: 1, max: 65535 }), (lh, host, port) => {
+        const c = make({ milvus_uri: `http://${lh}\\@${host}:${port}`, milvus_token: null });
+        expect(c.milvusEffectiveHost()).toBe(host.toLowerCase());
+        expect(c.mode).toBe(ConnectionMode.CUSTOM);
+        expect(() => c.toMem0Block()).toThrow(InsecureConfigurationError);
+      }),
+      { numRuns: 30 },
+    );
+  });
+
+  it("short_and_hex_loopback_forms_are_not_local", () => {
+    secure();
+    for (const host of ["127.1", "0x7f000001", "2130706433"]) {
+      const c = make({ milvus_uri: `http://${host}:19530`, milvus_token: null });
+      expect(c.mode).toBe(ConnectionMode.CUSTOM);
+      expect(() => c.toMem0Block()).toThrow(InsecureConfigurationError);
+    }
+  });
+});

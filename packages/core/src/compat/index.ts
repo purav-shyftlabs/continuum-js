@@ -11,11 +11,18 @@ export { printf } from "./printf.js";
 export { pyCasefold } from "./py-casefold.js";
 export { pyDeepEqual } from "./py-deep-equal.js";
 export { PyDateTime, pyIsoformat, pyIsoNow } from "./py-iso.js";
-export { compareCodePoints, type PyJsonDumpsOptions, pyJsonDumps } from "./py-json.js";
+export {
+  compareCodePoints,
+  type PyJsonDumpsOptions,
+  type PyJsonLoadsOptions,
+  pyJsonDumps,
+  pyJsonLoads,
+} from "./py-json.js";
 export { pyLen, pySlice } from "./py-len.js";
 export { pyRegExp } from "./py-regex.js";
 export {
   isPlainObject,
+  isRawJson,
   pyFloatRepr,
   pyNumberRepr,
   pyRepr,

@@ -316,6 +316,66 @@ def gen_json_default_str(r):
     return out
 
 
+def gen_repr_codepoints(r):
+    # repr() of single code points: every edge of the non-printable ranges plus random ones, so the
+    # escape table is pinned to Python's Unicode version, not the JS engine's. No surrogates (two
+    # lone halves in one JS string would pair up).
+    edges = set()
+    prev = False
+    for c in range(0x80, 0x110001):
+        np = c < 0x110000 and not chr(c).isprintable()
+        if np != prev:
+            edges.update({c - 1, c})
+        prev = np
+    cps = sorted(edges) + [r.randint(0x80, 0x10FFFF) for _ in range(N)]
+    cps = [c for c in cps if 0x80 <= c < 0x110000 and not 0xD800 <= c < 0xE000]
+    chunks = ["".join(chr(c) for c in cps[i:i + 16]) for i in range(0, len(cps), 16)]
+    return [case("repr-codepoints", i, "encode", "bytes", {"value": s}, repr(s),
+                 "Unicode " + unicodedata.unidata_version) for i, s in enumerate(chunks)]
+
+
+def gen_fromisoformat(r):
+    # datetime.fromisoformat round trips, including out-of-range UTC offsets (|offset| >= 24h fails).
+    out = []
+    for i in range(N):
+        base = f"{r.randint(1, 9999):04d}-{r.randint(1, 12):02d}-{r.randint(1, 28):02d}T{r.randint(0, 23):02d}:{r.randint(0, 59):02d}:{r.randint(0, 59):02d}"
+        if r.random() < 0.3:
+            base += f".{r.randint(0, 999999):06d}"
+        sign = r.choice("+-")
+        hh = r.choice([r.randint(0, 23), r.randint(20, 30), r.randint(0, 99)])
+        off = f"{sign}{hh:02d}:{r.randint(0, 99 if r.random() < 0.3 else 59):02d}"
+        if r.random() < 0.3:
+            off += f":{r.randint(0, 99 if r.random() < 0.3 else 59):02d}"
+        s = base + off
+        try:
+            expected = dt.datetime.fromisoformat(s).isoformat()
+        except ValueError as e:
+            expected = {"error": type(e).__name__, "message": str(e)}
+        out.append(case("fromisoformat", i, "decode", "bytes", {"value": s}, expected))
+    return out
+
+
+def gen_json_loads(r):
+    # json.dumps(json.loads(text)) keeps integers of any size exactly.
+    def big(r):
+        return r.choice([-1, 1]) * r.randint(2**53 - 3, 10 ** r.randint(16, 40))
+
+    def value(r, depth=0):
+        roll = r.random()
+        if depth >= 3 or roll < 0.4:
+            return big(r) if r.random() < 0.6 else rand_scalar(r)
+        if roll < 0.7:
+            return [value(r, depth + 1) for _ in range(r.randint(0, 4))]
+        return {rand_key(r): value(r, depth + 1) for _ in range(r.randint(0, 4))}
+
+    out = []
+    for i in range(N):
+        text = json.dumps(value(r))
+        out.append(case("json-loads", i, "decode", "bytes", {"text": text}, json.dumps(json.loads(text)),
+                        "integers beyond 2**53 stay exact"))
+    return out
+
+
 GENERATORS = {
     "repr": gen_repr,
     "json-dumps": gen_json,
@@ -328,6 +388,9 @@ GENERATORS = {
     "len": gen_len,
     "printf": gen_printf,
     "round": gen_round,
+    "repr-codepoints": gen_repr_codepoints,
+    "fromisoformat": gen_fromisoformat,
+    "json-loads": gen_json_loads,
 }
 
 

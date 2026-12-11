@@ -13,6 +13,9 @@ context-state      ToolContextState set ops -> to_dict (sensitive masking), to_p
                    clear_run_scoped; and from_dict of Python-written data
 pin-file           (04-WP2) snapshot_tool_digests per server -> save_pins file bytes -> load_pins
 load-pins          (04-WP2) load_pins over generated file texts (versions, malformed shapes, corrupt)
+exact-numbers      _tool_digest / snapshot_tool_digests / save_pins over tools/list wire text with
+                   integral floats and ints beyond 2**53, and load_pins of that file (sometimes
+                   BOM-prefixed, which json.loads rejects)
 catalog-review     (04-WP2) format_tool_catalog, diff_catalogs (+ hidden_char_delta) and
                    format_catalog_diff over generated approved/current catalogues
 extract-mcp-content (04-WP4) MCPUtil._extract_mcp_content and model_dump(mode="json") over generated
@@ -377,6 +380,49 @@ def gen_load_pins(r):
     return cases
 
 
+def _exact_number(r: random.Random):
+    """A number JS JSON.parse cannot keep: integral floats, ints beyond 2**53 (and controls)."""
+    return r.choice([
+        float(r.randint(-10**6, 10**6)), 0.0, -0.0, 1e16, 1e22, -1.5e300, float(2**60),
+        2**53 + r.randint(1, 10**6), r.choice([1, -1]) * r.randint(2**64, 2**70),
+        nonintegral_float(r), r.randint(-1000, 1000),
+    ])
+
+
+def gen_exact_numbers(r):
+    import tempfile
+    from pathlib import Path
+
+    from continuum.tools.pinning import load_pins, save_pins, snapshot_tool_digests
+
+    cases = []
+    for i in range(N_PIN):
+        props = {rand_key(r): {"type": "number",
+                               **{k: _exact_number(r) for k in r.sample(["default", "minimum", "maximum"], 2)},
+                               "enum": [_exact_number(r) for _ in range(r.randint(0, 3))],
+                               "description": hidden_str(r, 6)}
+                 for _ in range(r.randint(1, 3))}
+        tool_text = json.dumps({"name": "set_temp", "description": hidden_str(r, 20),
+                                "inputSchema": {"type": "object", "properties": props}},
+                               ensure_ascii=r.random() < 0.5)
+        tool = Tool.model_validate_json(tool_text)
+        bom = r.random() < 0.3
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "tool-pins.json"
+            save_pins(path, {"thermo": snapshot_tool_digests("thermo", [tool])})
+            file = path.read_text(encoding="utf-8")
+            if bom:
+                path.write_bytes(b"\xef\xbb\xbf" + file.encode("utf-8"))
+            loaded = load_pins(path)
+            save_pins(path, loaded)
+            resaved = path.read_text(encoding="utf-8")
+        cases.append(case(AREA, "exact-numbers", i, "derive", "json",
+                          {"tool_text": tool_text, "bom": bom},
+                          {"raw": _tool_digest(tool), "effective": _tool_digest(_clean_tool(tool)),
+                           "file": file, "loaded_servers": sorted(loaded), "resaved": resaved}))
+    return cases
+
+
 def gen_catalog_review(r):
     from continuum.tools.pinning import (
         diff_catalogs,
@@ -511,6 +557,7 @@ GENERATORS = {
     "context-state": gen_context_state,
     "pin-file": gen_pin_file,
     "load-pins": gen_load_pins,
+    "exact-numbers": gen_exact_numbers,
     "catalog-review": gen_catalog_review,
     "extract-mcp-content": gen_extract_mcp_content,
 }

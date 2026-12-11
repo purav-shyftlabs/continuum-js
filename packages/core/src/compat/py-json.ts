@@ -1,5 +1,5 @@
 // Python `json.dumps` with default separators (", " and ": ").
-import { isPlainObject, pyFloatRepr, pyNumberRepr } from "./py-repr.js";
+import { isPlainObject, isRawJson, pyFloatRepr, pyNumberRepr, RAW_JSON } from "./py-repr.js";
 
 /** Options mirroring `json.dumps(obj, sort_keys=, ensure_ascii=, default=)`. */
 export interface PyJsonDumpsOptions {
@@ -69,6 +69,7 @@ export function pyJsonDumps(value: unknown, options: PyJsonDumpsOptions = {}): s
     if (v === false) return "false";
     if (typeof v === "string") return encodeStr(v, ensureAscii);
     if (typeof v === "bigint") return v.toString();
+    if (isRawJson(v)) return v.rawJSON;
     if (typeof v === "number") {
       if (Number.isNaN(v)) return "NaN";
       if (!Number.isFinite(v)) return v > 0 ? "Infinity" : "-Infinity";
@@ -99,4 +100,32 @@ export function pyJsonDumps(value: unknown, options: PyJsonDumpsOptions = {}): s
     throw new TypeError(`Object of type ${type} is not JSON serializable`);
   };
   return enc(value);
+}
+
+/** Options for {@link pyJsonLoads}. */
+export interface PyJsonLoadsOptions {
+  /**
+   * Also keep integral floats (`1.0`, `1e16`) as `JSON.rawJSON` values in Python's float repr, so
+   * `pyJsonDumps` writes them as Python would. Off by default: callers expecting plain numbers get them.
+   */
+  exactFloats?: boolean;
+}
+
+/**
+ * `json.loads(text)`: `JSON.parse`, except integers JS numbers cannot hold exactly come back as
+ * `JSON.rawJSON` values with their original digits, which `pyJsonDumps`, `pyRepr` and
+ * `JSON.stringify` all write out unchanged (Python keeps big ints exact). Divergences kept (spec 05
+ * section 3.2): integral floats read as ints (unless `exactFloats`), and integer-like dict keys
+ * move first.
+ */
+export function pyJsonLoads(text: string, options: PyJsonLoadsOptions = {}): unknown {
+  const raw = RAW_JSON.rawJSON;
+  if (!raw) return JSON.parse(text);
+  const exactFloats = options.exactFloats ?? false;
+  return JSON.parse(text, (_key, value: unknown, context?: { source?: string }) => {
+    const source = context?.source;
+    if (typeof value !== "number" || source === undefined) return value;
+    if (/^-?\d+$/.test(source)) return Number.isSafeInteger(value) ? value : raw(source);
+    return exactFloats && Number.isInteger(value) ? raw(pyFloatRepr(value)) : value;
+  });
 }

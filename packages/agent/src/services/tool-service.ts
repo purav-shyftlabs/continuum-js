@@ -5,6 +5,7 @@ import {
   getLogger,
   logContent,
   pyJsonDumps,
+  pyJsonLoads,
   pyRound,
   pySlice,
   pyStr,
@@ -123,7 +124,7 @@ export class ToolService implements IToolService {
     let toolArgs: unknown = rawArgs;
     if (typeof rawArgs === "string") {
       try {
-        toolArgs = JSON.parse(rawArgs);
+        toolArgs = pyJsonLoads(rawArgs);
       } catch (e) {
         logger.warning(
           "Malformed JSON in tool arguments for '%s': %s. Raw args: %s. Proceeding with empty args.",

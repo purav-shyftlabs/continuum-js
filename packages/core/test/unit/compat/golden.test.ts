@@ -3,11 +3,13 @@ import { describe, expect, it } from "vitest";
 import {
   fnmatch,
   fnmatchTranslate,
+  PyDateTime,
   printf,
   pyCasefold,
   pyFloatRepr,
   pyIsoformat,
   pyJsonDumps,
+  pyJsonLoads,
   pyLen,
   pyRepr,
   pyRound,
@@ -87,6 +89,29 @@ describe("pycompat golden vectors", () => {
     "round $id",
     ({ input, expected }) => {
       expect(pyRound(input.value, input.ndigits)).toBe(expected);
+    },
+  );
+
+  it.each(loadCases<V, string>("repr-codepoints"))("repr-codepoints $id", ({ input, expected }) => {
+    expect(pyRepr(input.value)).toBe(expected);
+  });
+
+  it.each(
+    loadCases<{ value: string }, string | { error: string; message: string }>("fromisoformat"),
+  )("fromisoformat $id", ({ input, expected }) => {
+    if (typeof expected === "string") {
+      expect(PyDateTime.fromisoformat(input.value).isoformat()).toBe(expected);
+    } else {
+      expect(() => PyDateTime.fromisoformat(input.value)).toThrow(
+        expect.objectContaining({ name: expected.error, message: expected.message }),
+      );
+    }
+  });
+
+  it.each(loadCases<{ text: string }, string>("json-loads"))(
+    "json-loads $id",
+    ({ input, expected }) => {
+      expect(pyJsonDumps(pyJsonLoads(input.text))).toBe(expected);
     },
   );
 });

@@ -3,7 +3,7 @@
 // reviewServer) lives in pinning-fs.ts.
 import { compareCodePoints, pyDeepEqual, pyJsonDumps, pyLen, pyRepr } from "@continuum/core";
 import { stripHiddenChars } from "@continuum/llm";
-import { cleanTool, toolDigest } from "./hardening.js";
+import { cleanTool, exactInputSchema, toolDigest } from "./hardening.js";
 import { buildNamespacedToolName } from "./naming.js";
 import type { MCPTool } from "./types.js";
 
@@ -42,7 +42,7 @@ export function snapshotToolDigests(_serverName: string, tools: readonly MCPTool
         raw: toolDigest(tool),
         effective: toolDigest(cleanTool(tool)),
         description: tool.description || "",
-        inputSchema: tool.inputSchema || {},
+        inputSchema: exactInputSchema(tool) || {},
       },
     ]),
   );

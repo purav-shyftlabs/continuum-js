@@ -1,5 +1,12 @@
 // Python `==` on JSON-like values (dict / list / str / number / bool / None).
-import { isPlainObject } from "./py-repr.js";
+import { isPlainObject, isRawJson } from "./py-repr.js";
+
+/** A number, a big int, or null for anything else; a raw value is an int when it has no `.`/`e`. */
+function pyNumber(v: unknown): number | bigint | null {
+  if (typeof v === "number" || typeof v === "bigint") return v;
+  if (!isRawJson(v)) return null;
+  return /^-?\d+$/.test(v.rawJSON) ? BigInt(v.rawJSON) : Number(v.rawJSON);
+}
 
 /**
  * Deep equality as Python compares decoded JSON: dicts ignore key order, lists keep it, `1 == 1.0`.
@@ -7,6 +14,13 @@ import { isPlainObject } from "./py-repr.js";
  */
 export function pyDeepEqual(a: unknown, b: unknown): boolean {
   if (a === b || (a == null && b == null)) return true;
+  if (isRawJson(a) || isRawJson(b)) {
+    // Exact numbers (big ints, integral floats): compared by value, as Python's int/float `==` is.
+    const x = pyNumber(a);
+    const y = pyNumber(b);
+    // biome-ignore lint/suspicious/noDoubleEquals: bigint == number compares the exact values
+    return x !== null && y !== null && x == y;
+  }
   if (Array.isArray(a)) {
     return Array.isArray(b) && a.length === b.length && a.every((x, i) => pyDeepEqual(x, b[i]));
   }

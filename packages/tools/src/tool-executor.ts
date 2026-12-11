@@ -6,6 +6,7 @@ import {
   type PolicyStore,
   pyFloatRepr,
   pyJsonDumps,
+  pyJsonLoads,
   pyStr,
 } from "@continuum/core";
 import type { ChatMessage, ToolCall, ToolDefinition } from "@continuum/llm";
@@ -341,7 +342,9 @@ export class ToolExecutor {
 
     let args: Record<string, unknown>;
     try {
-      args = toolCall.function.arguments ? JSON.parse(toolCall.function.arguments) : {};
+      args = toolCall.function.arguments
+        ? (pyJsonLoads(toolCall.function.arguments) as Record<string, unknown>)
+        : {};
     } catch {
       args = {};
     }

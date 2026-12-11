@@ -35,8 +35,10 @@ Subpath exports: `@continuum/tools/exceptions`, `/types`, `/schema`, `/naming`, 
 
 Differences from Python:
 
-- `toolDigest` is byte-identical to Python's `_tool_digest`, except for schemas holding integral
-  floats (`1.0`): JSON parsing in JS turns them into `1`, so the digest differs.
+- `toolDigest` is byte-identical to Python's `_tool_digest`. The stdio, SSE and streamable HTTP
+  servers re-read each tools/list `inputSchema` from the wire text so integral floats (`1.0`) and
+  ints beyond 2**53 digest as in Python; the tool the model sees keeps plain JS numbers. A schema
+  built in JS (`MCPServerFunction`, hand-made tools) has no integral floats to keep.
 - `validateArgumentsAgainstSchema` accepts `3.0` for `"integer"` (JS has one number type).
 - `ToolChangeEvent` truthiness is `hasChanges()`; `ToolTrustConfig.lastSeenPath` is a string and
   `recordPath` is returned as given (not normalised like `pathlib.Path`).
@@ -51,7 +53,7 @@ Differences from Python:
 - Catalogue review: a non-string description is rendered with `pyRepr` (Python raises
   `AttributeError`), and integer-like tool, server or schema keys iterate first (JS object order),
   so `formatSchemaDescriptions` / `findIdenticalCatalog` may order them differently from Python.
-- Pin files are byte-identical to Python's `save_pins` (same integral-float limit as `toolDigest`).
+- Pin files are byte-identical to Python's `save_pins`, and `loadPins` keeps their numbers exact.
   `reviewServer` prints through an `out` option (default `console.log`).
 
 

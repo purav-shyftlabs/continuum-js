@@ -107,6 +107,11 @@ export class OrchestratorError extends Error {
     this.traceId = options.traceId ?? null;
     this.spanId = options.spanId ?? null;
     this.shouldReport = options.shouldReport ?? true;
+    // V8 bakes the raw message into the stack header; Python's traceback line uses the redacted __str__.
+    const header = `${this.name}: ${msg}`;
+    if (typeof this.stack === "string" && this.stack.startsWith(header)) {
+      this.stack = `${this.name}: ${this.toString()}${this.stack.slice(header.length)}`;
+    }
 
     if (this.shouldReport && errorReporter) {
       try {

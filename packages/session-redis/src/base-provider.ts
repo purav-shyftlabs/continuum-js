@@ -1,7 +1,15 @@
 // Port of continuum/session/providers/redis.py: the Redis session operations, shared by the ioredis
 // and Upstash providers through the RedisLike adapter. Keys, JSON and command order follow
 // spec 05 §3.2/§3.3 so Python and TS processes share sessions.
-import { getLogger, logContent, logId, logOpts, PyDateTime, pyJsonDumps } from "@continuum/core";
+import {
+  getLogger,
+  logContent,
+  logId,
+  logOpts,
+  PyDateTime,
+  pyJsonDumps,
+  pyJsonLoads,
+} from "@continuum/core";
 import { observe } from "@continuum/observability";
 import {
   type ChatMessage,
@@ -100,7 +108,7 @@ export abstract class RedisLikeSessionProvider extends RedisLikeConnection {
     // The stored metadata still carries the old id; correct it.
     const raw = await redis.get(this._getMetadataKey(resolved));
     if (raw) {
-      const metadata = SessionMetadata.fromDict(JSON.parse(raw));
+      const metadata = SessionMetadata.fromDict(pyJsonLoads(raw) as Record<string, unknown>);
       metadata.sessionId = resolved;
       await redis.set(this._getMetadataKey(resolved), this._dumps(metadata), {
         ex: this._config.ttl_seconds,
@@ -131,7 +139,7 @@ export abstract class RedisLikeSessionProvider extends RedisLikeConnection {
       }
       if (raw) {
         // Session exists: refresh TTLs and return.
-        const metadata = SessionMetadata.fromDict(JSON.parse(raw));
+        const metadata = SessionMetadata.fromDict(pyJsonLoads(raw) as Record<string, unknown>);
         metadata.lastAccessedAt = PyDateTime.now();
         await redis
           .multi()
@@ -267,7 +275,9 @@ export abstract class RedisLikeSessionProvider extends RedisLikeConnection {
       let messages: ChatMessage[] = [];
       for (const entry of await redis.lrange(messagesKey, 0, -1)) {
         try {
-          messages.push(SessionMessage.fromDict(JSON.parse(entry)).message);
+          messages.push(
+            SessionMessage.fromDict(pyJsonLoads(entry) as Record<string, unknown>).message,
+          );
         } catch (e) {
           // Malformed entries (bad JSON, wrong types, failed validation) are skipped.
           logger.warning(
@@ -285,7 +295,7 @@ export abstract class RedisLikeSessionProvider extends RedisLikeConnection {
         messages = sliced.slice(firstUser === -1 ? sliced.length : firstUser);
       }
       // Always refresh, even for an empty list, so the messages key never outlives the metadata.
-      const metadata = SessionMetadata.fromDict(JSON.parse(raw));
+      const metadata = SessionMetadata.fromDict(pyJsonLoads(raw) as Record<string, unknown>);
       metadata.lastAccessedAt = PyDateTime.now();
       await redis
         .multi()
@@ -311,7 +321,7 @@ export abstract class RedisLikeSessionProvider extends RedisLikeConnection {
     try {
       const raw = await redis.get(this._getMetadataKey(sessionId));
       if (!raw) return null;
-      const metadata = SessionMetadata.fromDict(JSON.parse(raw));
+      const metadata = SessionMetadata.fromDict(pyJsonLoads(raw) as Record<string, unknown>);
       metadata.messageCount = await redis.llen(this._getSessionKey(sessionId));
       return metadata;
     } catch (e) {
@@ -344,7 +354,7 @@ export abstract class RedisLikeSessionProvider extends RedisLikeConnection {
       const metadataKey = this._getMetadataKey(sessionId);
       const raw = await redis.get(metadataKey);
       if (raw) {
-        const metadata = SessionMetadata.fromDict(JSON.parse(raw));
+        const metadata = SessionMetadata.fromDict(pyJsonLoads(raw) as Record<string, unknown>);
         metadata.messageCount = 0;
         metadata.lastAccessedAt = PyDateTime.now();
         // One transaction, so a concurrent add_message cannot leave the count wrong.

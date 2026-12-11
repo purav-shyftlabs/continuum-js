@@ -63,6 +63,7 @@ export class MCPServerSse extends MCPServerWithClientSession {
     const { url, headers } = this.params;
     return new SSEClientTransport(new URL(url), {
       ...(headers !== undefined && { requestInit: { headers } }),
+      fetch: this.exactSchemas.wrapFetch(),
     }) as unknown as MCPTransport;
   }
 

@@ -19,19 +19,34 @@ export function cleanSchema(node: unknown): unknown {
   return node;
 }
 
+// Python reads `1.0` as a float and ints beyond 2**53 exactly; JSON.parse (in the MCP SDK) loses
+// both. The session servers re-read each tools/list inputSchema exactly from the wire text and
+// record it here, so digests and pin files match Python's. The tool object itself keeps plain
+// numbers: argument validation and the LLM-facing schema read them.
+const EXACT_SCHEMAS = new WeakMap<object, unknown>();
+
+/** Record `schema` (with exact numbers) as the wire form of `tool.inputSchema`. */
+export function setExactInputSchema(tool: object, schema: unknown): void {
+  EXACT_SCHEMAS.set(tool, schema);
+}
+
+/** `tool.inputSchema` as the server sent it: exact numbers when known, else the parsed schema. */
+export function exactInputSchema(tool: Pick<MCPTool, "inputSchema">): unknown {
+  return EXACT_SCHEMAS.has(tool) ? EXACT_SCHEMAS.get(tool) : tool.inputSchema;
+}
+
 /**
  * Identity of a tool's *instructional surface* (description and inputSchema, not the name): the
  * sha256 hex of `json.dumps({...}, sort_keys=True, ensure_ascii=False)`, byte-identical to Python so
- * pin files are shared. Computed over the RAW tool, before {@link cleanTool}.
- *
- * Known limit: an integral float (`1.0`) in a schema reads as `1` in JS, so such a schema digests
- * differently from Python.
+ * pin files are shared. Computed over the RAW tool, before {@link cleanTool}, using the exact
+ * wire schema ({@link exactInputSchema}) so integral floats and big ints digest as in Python.
  */
 export function toolDigest(tool: Pick<MCPTool, "description" | "inputSchema">): string {
+  const schema = exactInputSchema(tool);
   const payload = pyJsonDumps(
     {
       description: tool.description || "",
-      inputSchema: isEmpty(tool.inputSchema) ? {} : tool.inputSchema,
+      inputSchema: isEmpty(schema) ? {} : schema,
     },
     { sortKeys: true, ensureAscii: false },
   );
@@ -60,5 +75,10 @@ export function cleanTool<T extends MCPTool>(tool: T): T {
     const cleaned = cleanSchema(tool.inputSchema) as MCPTool["inputSchema"];
     if (!pyDeepEqual(cleaned, tool.inputSchema)) updates.inputSchema = cleaned;
   }
-  return Object.keys(updates).length > 0 ? { ...tool, ...updates } : tool;
+  if (Object.keys(updates).length === 0) return tool;
+  const copy = { ...tool, ...updates };
+  if (EXACT_SCHEMAS.has(tool)) {
+    EXACT_SCHEMAS.set(copy, cleanSchema(EXACT_SCHEMAS.get(tool)));
+  }
+  return copy;
 }

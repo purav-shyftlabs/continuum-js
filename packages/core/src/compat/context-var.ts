@@ -4,7 +4,7 @@
 /** A context: a context identity (for token checks) plus the variable values. */
 interface Store {
   readonly ctx: object;
-  readonly values: ReadonlyMap<symbol, unknown>;
+  readonly values: Map<symbol, unknown>;
 }
 
 interface Als {
@@ -83,6 +83,7 @@ export class Token<T> {
     readonly variable: ContextVar<T>,
     /** @internal */ readonly ctx: object,
     /** @internal */ readonly prev: unknown,
+    /** @internal */ readonly store: Store,
   ) {}
 }
 
@@ -125,7 +126,7 @@ export class ContextVar<T> {
     const prev = cur?.values.has(this.#key) ? cur.values.get(this.#key) : MISSING;
     const next = withValue(this.#key, value);
     als.enterWith(next);
-    return new Token(this, next.ctx, prev);
+    return new Token(this, next.ctx, prev, next);
   }
 
   /** Restores the value from before `token`'s `set`. */
@@ -136,6 +137,12 @@ export class ContextVar<T> {
     if (als.getStore()?.ctx !== token.ctx)
       throw new ContextVarTokenError("Token was created in a different Context");
     token.used = true;
+    // enterWith in `set` also lands on the async resource that was running then (on Node 22 a
+    // keep-alive socket's resource, reused by its next request), which this continuation's
+    // enterWith cannot reach: revert the store `set` made in place so nothing keeps the value.
+    // Every `set` makes a fresh store, so this only touches contexts that inherited this `set`.
+    if (token.prev === MISSING) token.store.values.delete(this.#key);
+    else token.store.values.set(this.#key, token.prev);
     als.enterWith(withValue(this.#key, token.prev));
   }
 }

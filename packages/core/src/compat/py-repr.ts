@@ -1,7 +1,6 @@
 // Python `repr()` / `str()` for the value shapes shared between Python and JS.
 import { pyIsoformat } from "./py-iso.js";
-
-const NON_PRINTABLE = /[\p{Cc}\p{Cf}\p{Cs}\p{Co}\p{Cn}\p{Zl}\p{Zp}\p{Zs}]/u;
+import { pyIsPrintable } from "./py-printable.js";
 
 const hex = (cp: number, width: number): string => cp.toString(16).padStart(width, "0");
 
@@ -16,7 +15,7 @@ export function pyReprStr(s: string): string {
     else if (ch === "\n") out += "\\n";
     else if (ch === "\r") out += "\\r";
     else if (cp < 0x20 || cp === 0x7f) out += `\\x${hex(cp, 2)}`;
-    else if (cp < 0x7f || !NON_PRINTABLE.test(ch)) out += ch;
+    else if (cp < 0x7f || pyIsPrintable(cp)) out += ch;
     else if (cp <= 0xff) out += `\\x${hex(cp, 2)}`;
     else if (cp <= 0xffff) out += `\\u${hex(cp, 4)}`;
     else out += `\\U${hex(cp, 8)}`;
@@ -48,9 +47,20 @@ export function pyNumberRepr(x: number): string {
   return Number.isInteger(x) ? BigInt(x).toString() : pyFloatRepr(x);
 }
 
+// ES2025 JSON source-text access (Node 22+, Deno, Bun); missing from the TypeScript lib.
+export const RAW_JSON: {
+  rawJSON?: (text: string) => object;
+  isRawJSON?: (value: unknown) => boolean;
+} = JSON as never;
+
+/** True for a `JSON.rawJSON` value, as `pyJsonLoads` returns for integers beyond 2**53. */
+export function isRawJson(v: unknown): v is { readonly rawJSON: string } {
+  return RAW_JSON.isRawJSON?.(v) ?? false;
+}
+
 /** True for `{}`-literal style objects (Python dicts). */
 export function isPlainObject(v: unknown): v is Record<string, unknown> {
-  if (typeof v !== "object" || v === null) return false;
+  if (typeof v !== "object" || v === null || isRawJson(v)) return false;
   const proto = Object.getPrototypeOf(v);
   return proto === Object.prototype || proto === null;
 }
@@ -60,6 +70,7 @@ function reprInner(v: unknown, seen: Set<object>): string {
   if (typeof v === "boolean") return v ? "True" : "False";
   if (typeof v === "number") return pyNumberRepr(v);
   if (typeof v === "bigint") return v.toString();
+  if (isRawJson(v)) return v.rawJSON;
   if (typeof v === "string") return pyReprStr(v);
   if (Array.isArray(v) || isPlainObject(v)) {
     if (seen.has(v)) return Array.isArray(v) ? "[...]" : "{...}";

@@ -1,7 +1,7 @@
 // Tool-call handling of one executor turn (continuum/agent/execution/executor.py): think calls,
 // Headroom retrieve calls, regular tools, then handoffs (sequentially, with the loop guard).
 // Tool result order within a turn: think, retrieve, regular tools, handoffs.
-import { getLogger, isPlainObject, logContent, pyStr } from "@continuum/core";
+import { getLogger, isPlainObject, logContent, pyJsonLoads, pyStr } from "@continuum/core";
 import { getHeadroomCompressor, RETRIEVE_TOOL_NAME } from "@continuum/headroom";
 import type { BaseAgent } from "../base.js";
 import { HandoffLoopError } from "../exceptions.js";
@@ -55,7 +55,7 @@ interface TurnRecorder {
 
 function parseArgs(raw: unknown): Dict {
   try {
-    const v: unknown = typeof raw === "string" ? JSON.parse(raw) : (raw ?? {});
+    const v: unknown = typeof raw === "string" ? pyJsonLoads(raw) : (raw ?? {});
     return isPlainObject(v) ? v : {};
   } catch {
     return {};
@@ -89,7 +89,7 @@ export async function handleToolCalls(ex: Executor, t: TurnInput): Promise<Agent
     const argsStr = tcArgs(tc);
     let thought: unknown;
     try {
-      const parsed: unknown = JSON.parse(argsStr);
+      const parsed: unknown = pyJsonLoads(argsStr);
       // Python `.get("thought", "")` on a non-dict raises, landing in the except.
       if (!isPlainObject(parsed)) throw new TypeError("not a dict");
       thought = Object.hasOwn(parsed, "thought") ? parsed.thought : "";

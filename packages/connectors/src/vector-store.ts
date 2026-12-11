@@ -13,6 +13,7 @@ import {
   resolveMilvusUri,
 } from "@continuum/core";
 import { BaseConnector, ConnectionMode, type ConnectorDescription } from "./base.js";
+import { urlparseHostname } from "./py-urlparse.js";
 
 const logger = getLogger("continuum.connectors.vector_store");
 
@@ -148,13 +149,7 @@ export class VectorStoreConnector extends BaseConnector<VectorStoreProbeClient> 
    * MILVUS_URI is never classified by the default "localhost" and skips the credential check.
    */
   milvusEffectiveHost(): string {
-    let host = "";
-    try {
-      host = new URL(this.milvusUri()).hostname.replace(/^\[|\]$/g, "").toLowerCase();
-    } catch {
-      // not a URL: urlparse().hostname is None
-    }
-    return host || this.config.milvus_host;
+    return urlparseHostname(this.milvusUri()) || this.config.milvus_host;
   }
 
   get mode(): ConnectionMode {

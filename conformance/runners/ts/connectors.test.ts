@@ -21,6 +21,10 @@ const BUILD: Record<string, (config: never) => { describe(): unknown }> = {
 
 defineArea("connectors", {
   describe: (i) => BUILD[i.connector]?.(i.config as never).describe(),
+  "milvus-mode": (i) => {
+    const v = new VectorStoreConnector(i.config);
+    return { mode: v.mode, host: v.milvusEffectiveHost() };
+  },
   "to-mem0-block": (i) => {
     const prev = process.env.CONTINUUM_ALLOW_INSECURE;
     if (i.allow_insecure) process.env.CONTINUUM_ALLOW_INSECURE = "1";

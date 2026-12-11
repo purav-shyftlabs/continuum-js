@@ -7,6 +7,7 @@ import {
   logContent,
   logOpts,
   pyDeepEqual,
+  pyJsonLoads,
   pySlice,
   pyStr,
   pyStrip,
@@ -272,7 +273,7 @@ async function streamToolCall(
     let args: Dict = {};
     try {
       const raw: unknown = tcArgs(tc);
-      const parsed: unknown = typeof raw === "string" ? JSON.parse(raw) : (raw ?? {});
+      const parsed: unknown = typeof raw === "string" ? pyJsonLoads(raw) : (raw ?? {});
       if (isPlainObject(parsed)) args = parsed;
     } catch {
       args = {};

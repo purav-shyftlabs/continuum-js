@@ -8,6 +8,7 @@ import {
   buildNamespacedToolName,
   cleanTool,
   diffCatalogs,
+  ExactSchemaTap,
   extractMcpContent,
   formatCatalogDiff,
   formatToolCatalog,
@@ -121,6 +122,36 @@ defineArea("tools", {
       } finally {
         spy.mockRestore();
       }
+    }),
+  "exact-numbers": (i) =>
+    withPinPath((path) => {
+      // The wire path: the SDK parses with JSON.parse, the tap re-reads the same text exactly.
+      const message = `{"jsonrpc": "2.0", "id": 1, "result": {"tools": [${i.tool_text}]}}`;
+      const tools = (JSON.parse(message) as { result: { tools: MCPTool[] } }).result.tools;
+      const tap = new ExactSchemaTap();
+      tap.feed(message);
+      tap.attach(tools);
+      const tool = tools[0] as MCPTool;
+      savePins(path, { thermo: snapshotToolDigests("thermo", [tool]) });
+      const file = readFileSync(path, "utf8");
+      if (i.bom) writeFileSync(path, `\ufeff${file}`, "utf8");
+      const spy = vi
+        .spyOn(getLogger("continuum.tools.pinning"), "warning")
+        .mockImplementation(() => {});
+      let loaded: ReturnType<typeof loadPins>;
+      try {
+        loaded = loadPins(path);
+      } finally {
+        spy.mockRestore();
+      }
+      savePins(path, loaded);
+      return {
+        raw: toolDigest(tool),
+        effective: toolDigest(cleanTool(tool)),
+        file,
+        loaded_servers: Object.keys(loaded).sort(),
+        resaved: readFileSync(path, "utf8"),
+      };
     }),
   "catalog-review": (i) => {
     const diffs = diffCatalogs(
