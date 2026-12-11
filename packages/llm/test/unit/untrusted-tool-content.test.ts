@@ -287,7 +287,10 @@ describe("properties", () => {
         }
         const hasRule = out.some(
           (m) =>
-            (m as Msg).role === "system" && String((m as Msg).content).includes(SYSTEM_INSTRUCTION),
+            // The rule only ever goes into string content; String() throws on {toString: ""}.
+            (m as Msg).role === "system" &&
+            typeof (m as Msg).content === "string" &&
+            ((m as Msg).content as string).includes(SYSTEM_INSTRUCTION),
         );
         if (flag) expect(hasRule).toBe(true);
       }),
