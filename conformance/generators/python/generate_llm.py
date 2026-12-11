@@ -8,6 +8,9 @@ chat-message-to-dict  ChatMessage(**input).to_dict() over generated messages: op
                       thought_signature and unknown keys), unknown message keys (ignored)
 schema-prompt         schema_prompt(model) over generated Pydantic models: field types, required,
                       `T | None = None`, defaults, descriptions, nested models
+response-format       to_openai_response_format(model): the json_schema response_format with
+                      pydantic's model_json_schema (titles, $defs, sorted keys) over the same models
+                      plus constrained, list/dict-of-type, union and extra="forbid" fields
 """
 
 from __future__ import annotations
@@ -16,9 +19,9 @@ import typing
 
 from _common import FIXTURES, case, run
 from generate_pycompat import rand_key, rand_str, rand_value
-from pydantic import BaseModel, Field, create_model
+from pydantic import BaseModel, ConfigDict, Field, create_model
 
-from continuum.llm.structured_output import schema_prompt
+from continuum.llm.structured_output import schema_prompt, to_openai_response_format
 from continuum.llm.types import ChatMessage
 
 OUT = FIXTURES
@@ -126,7 +129,69 @@ def gen_schema_prompt(r):
     return out
 
 
-GENERATORS = {"chat-message-to-dict": gen_chat_message, "schema-prompt": gen_schema_prompt}
+# Extra field types for response-format: constraints, typed containers, unions, lists of models.
+EXTRA = ["str_c", "int_c", "float_c", "list_str", "list_int", "dict_int", "union", "list_nested"]
+NAMES = ["intent", "steps", "lead_time", "HTTPCode", "x2y", "already_Mixed", "a__b", "camelCase"]
+
+
+def response_field(r, i):
+    f = field_spec(r, i)
+    f["name"] = f"{r.choice(NAMES)}_{i}"
+    if r.random() < 0.4:
+        f["type"] = r.choice(EXTRA)
+        f["kind"] = r.choice(["required", "optional_none", "nullable_required"])
+        f["bounds"] = [r.randint(0, 3), r.randint(4, 9), r.randint(-5, 0), r.randint(1, 50), r.randint(1, 9)]
+    return f
+
+
+def extra_field(t, bounds, inner):
+    lo, hi, ge, le, lt = bounds
+    return {
+        "str_c": lambda: (str, {"min_length": lo, "max_length": hi, "pattern": "^[a-z]"}),
+        "int_c": lambda: (int, {"ge": ge, "le": le}),
+        "float_c": lambda: (float, {"gt": 0, "lt": lt, "multiple_of": 0.5}),
+        "list_str": lambda: (list[str], {"min_length": lo, "max_length": hi}),
+        "list_int": lambda: (list[int], {}),
+        "dict_int": lambda: (dict[str, int], {}),
+        "union": lambda: (int | str, {}),
+        "list_nested": lambda: (list[inner], {}),
+    }[t]()
+
+
+def build_response_model(spec) -> type[BaseModel]:
+    inner = create_model(spec["nested"], value=(int, ...))
+    fields = {}
+    for f in spec["fields"]:
+        if f["type"] in EXTRA:
+            ann, constraints = extra_field(f["type"], f["bounds"], inner)
+            default = ...
+        elif f["type"] == "Literal":
+            ann, default, constraints = typing.Literal[tuple(f["literal"])], f["literal"][0], {}
+        elif f["type"] == "nested":
+            ann, default, constraints = inner, None, {}
+        else:
+            (ann, default), constraints = TYPES[f["type"]], {}
+        if f["kind"] in ("optional_none", "nullable_required"):
+            ann = ann | None
+        default = {"required": ..., "nullable_required": ..., "optional_none": None, "default": default}[f["kind"]]
+        fields[f["name"]] = (ann, Field(default, description=f["description"], **constraints))
+    config = ConfigDict(extra="forbid") if spec["forbid"] else None
+    return create_model(spec["name"], __config__=config, **fields)
+
+
+def gen_response_format(r):
+    out = []
+    for n in range(N // 3):
+        spec = {"name": r.choice(["Plan", "Review", "Lead"]) + str(n), "nested": f"Inner{n}",
+                "forbid": r.random() < 0.2,
+                "fields": [response_field(r, i) for i in range(r.randint(1, 6))]}
+        out.append(case("llm", "response-format", n, "derive", "json-ordered", spec,
+                        to_openai_response_format(build_response_model(spec))))
+    return out
+
+
+GENERATORS = {"chat-message-to-dict": gen_chat_message, "schema-prompt": gen_schema_prompt,
+              "response-format": gen_response_format}
 
 
 def main() -> None:

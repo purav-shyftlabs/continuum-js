@@ -343,7 +343,10 @@ const [parsed, error] = coerceAndValidate(resp.content, Result);
 > `defineOutputSchema(name, z.object(...))`; the name stands in for the model's
 > `__name__` and is what the provider sees. `coerceAndValidate()` replaces
 > `Model.model_validate_json()` and returns `[value, null]` or `[null, error]`
-> instead of raising.
+> instead of raising. The JSON Schema sent to the provider is the one pydantic
+> builds for the equivalent model (field titles, `$defs`, key order), so Python
+> and TS send the same `response_format`; an unnamed nested `z.object` is inlined
+> (name it with `defineOutputSchema` to get a `$defs` entry).
 
 When using `BaseAgent`, `outputSchema: Result` is the equivalent:
 `AgentRunner` parses the response for you and returns it on

@@ -11,7 +11,7 @@
 // `__name__` (spec 03 section 4.4).
 import { isPlainObject, PY_WHITESPACE_CLASS, pyStrip } from "@continuum/core";
 import type { z } from "zod";
-import { zodToJsonSchema } from "zod-to-json-schema";
+import { pydanticJsonSchema } from "./pydantic-schema.js";
 import type { LLMResponse } from "./types.js";
 
 /** The synthetic tool that forces a schema on providers without response_format. */
@@ -24,7 +24,7 @@ const BRAND: unique symbol = Symbol.for("continuum.OutputSchema");
  * Registered output schemas, so a nested one renders by its name. Keyed by the object's shape
  * getter, which `.describe()` and the other cloning methods carry over to the copy.
  */
-const names = new WeakMap<object, string>();
+const names = new WeakMap<object, { name: string; schema: z.AnyZodObject }>();
 
 /** A named zod object schema (Python: a Pydantic model class). */
 export interface OutputSchema<T extends z.AnyZodObject = z.AnyZodObject> {
@@ -38,7 +38,7 @@ export function defineOutputSchema<T extends z.AnyZodObject>(
   name: string,
   schema: T,
 ): OutputSchema<T> {
-  names.set(schema._def.shape, name);
+  names.set(schema._def.shape, { name, schema });
   return Object.freeze({ name, schema, [BRAND]: true as const });
 }
 
@@ -88,7 +88,7 @@ function baseTypeName(t: z.ZodTypeAny): string {
     case "ZodRecord":
       return "dict";
     case "ZodObject":
-      return names.get(t._def.shape) ?? "dict";
+      return names.get(t._def.shape)?.name ?? "dict";
     case "ZodEnum":
     case "ZodLiteral":
       return "Literal";
@@ -116,13 +116,12 @@ export function schemaPrompt(schema: OutputSchema): string {
   );
 }
 
-/** The JSON Schema of an output schema (refs inlined; not byte-identical to pydantic's). */
+/**
+ * The JSON Schema of an output schema, as pydantic's `model_json_schema()` renders the equivalent
+ * model (titles, `$defs` for named nested schemas, pydantic's key order).
+ */
 export function outputJsonSchema(schema: OutputSchema): Record<string, unknown> {
-  const { $schema: _, ...json } = zodToJsonSchema(schema.schema, {
-    target: "jsonSchema7",
-    $refStrategy: "none",
-  }) as Record<string, unknown>;
-  return json;
+  return pydanticJsonSchema(schema.schema, schema.name, (obj) => names.get(obj._def.shape));
 }
 
 /** An OpenAI `json_schema` response_format (not `strict`). */

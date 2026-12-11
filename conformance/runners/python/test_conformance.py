@@ -268,15 +268,20 @@ def _cli():
     }
 
 
-def _generator_adapters(module: str) -> dict:
-    """The ADAPTERS a generator module exports (the generators dir joins sys.path)."""
+def _generator_module(module: str):
+    """A generator module (the generators dir joins sys.path)."""
     import importlib
     import sys
 
     gen = str(Path(__file__).resolve().parents[2] / "generators" / "python")
     if gen not in sys.path:
         sys.path.insert(0, gen)
-    return importlib.import_module(module).ADAPTERS
+    return importlib.import_module(module)
+
+
+def _generator_adapters(module: str) -> dict:
+    """The ADAPTERS a generator module exports."""
+    return _generator_module(module).ADAPTERS
 
 
 ADAPTERS = {"pycompat": lambda: PYCOMPAT, "session": _session, "trace": _trace, "cli": _cli}
@@ -508,6 +513,8 @@ def _llm():
     return {
         "chat-message-to-dict": lambda i: ChatMessage(**i).to_dict(),
         "schema-prompt": lambda i: schema_prompt(model(i)),
+        "response-format": lambda i: _generator_module("generate_llm").to_openai_response_format(
+            _generator_module("generate_llm").build_response_model(i)),
     }
 
 
