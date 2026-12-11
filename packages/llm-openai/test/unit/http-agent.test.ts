@@ -9,7 +9,7 @@ describe("shared http agent", () => {
   it("keeps sockets alive and gives each address 1 s to connect", () => {
     expect(sharedHttpAgent).toBeInstanceOf(https.Agent);
     const agent = sharedHttpAgent as https.Agent & { options: Record<string, unknown> };
-    expect(agent.keepAlive).toBe(true);
+    expect(agent.options.keepAlive).toBe(true);
     expect(agent.options.autoSelectFamilyAttemptTimeout).toBe(1000);
   });
 
