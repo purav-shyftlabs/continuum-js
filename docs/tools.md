@@ -181,6 +181,10 @@ const utils = new MCPServerFunction("utils", [formatCurrency]);
 > `functionTool(fn, { name, description, schema })`. The function receives one
 > arguments object. `schema` is a zod 3 object or a JSON Schema; without one the
 > model is shown an open `{"type": "object"}` schema and a WARNING is logged.
+> From a zod object the model sees each field's JSON type, its enum values and
+> its `.describe()` text; bounds, formats and refinements are not in that schema
+> but are checked with the zod schema before your function runs, and a failure
+> comes back to the model as a `ToolArgumentError` result it can correct.
 
 ---
 

@@ -2,7 +2,7 @@
 // Python built schemas from type hints; JS has none, so a tool declares a zod object or a JSON
 // Schema explicitly (spec 04 section 4).
 import { getLogger, isPlainObject, pyJsonDumps, pyRepr, pyStr } from "@continuum/core";
-import { MCPError } from "../exceptions.js";
+import { MCPError, ToolArgumentError } from "../exceptions.js";
 import { validateArgumentsAgainstSchema } from "../schema.js";
 import type { MCPTool, ToolContextConfig } from "../types.js";
 import {
@@ -82,10 +82,18 @@ function typeToSchema(t: ZodLike): Record<string, unknown> {
   }
 }
 
+/** A field's `.describe()` text, read through optional/nullable/default wrappers. */
+function descriptionOf(t: ZodLike): string | undefined {
+  const d = def(t);
+  if (typeof d.description === "string") return d.description;
+  return WRAPPERS.has(d.typeName as string) ? descriptionOf(d.innerType as ZodLike) : undefined;
+}
+
 /**
  * Convert a zod object to the tool's input schema, shaped as Python's generator emitted it:
  * `{"type": "object", "properties": {...}, "required": [...]}` (`required` omitted when empty,
- * `"additionalProperties": true` for `.passthrough()`/`.catchall()`). A required parameter with no
+ * `"additionalProperties": true` for `.passthrough()`/`.catchall()`). A field's `.describe()` text
+ * becomes its `description` (TS-only: Python type hints carry none). A required parameter with no
  * expressible schema gets `{}` and a WARNING naming it.
  */
 export function zodToToolSchema(schema: ZodLike, toolName = "unknown"): Record<string, unknown> {
@@ -98,10 +106,12 @@ export function zodToToolSchema(schema: ZodLike, toolName = "unknown"): Record<s
   const unexpressible: string[] = [];
   for (const [name, field] of Object.entries(d.shape() as Record<string, ZodLike>)) {
     const prop = typeToSchema(field);
+    const description = descriptionOf(field);
+    if (description !== undefined) prop.description = description;
     Object.defineProperty(properties, name, { value: prop, enumerable: true, writable: true });
     if (!isOptional(field)) {
       required.push(name);
-      if (Object.keys(prop).length === 0) unexpressible.push(name);
+      if (prop.type === undefined && prop.enum === undefined) unexpressible.push(name);
     }
   }
   const out: Record<string, unknown> = { type: "object", properties };
@@ -189,12 +199,44 @@ function resolveSchema(fn: ToolFunction, name: string, schema: ToolSchema | null
  */
 export function functionTool(fn: ToolFunction, opts: FunctionToolOptions = {}): FunctionTool {
   const name = opts.name || fn.name || "unknown";
+  const inputSchema = resolveSchema(fn, name, opts.schema);
   return new FunctionTool({
     name,
-    fn,
+    fn: isZod(opts.schema) ? enforceZod(fn, name, opts.schema) : fn,
     description: opts.description ?? "",
-    inputSchema: resolveSchema(fn, name, opts.schema),
+    inputSchema,
   });
+}
+
+type SafeParse = (v: unknown) => { success: boolean; error?: { issues: ZodIssueLike[] } };
+interface ZodIssueLike {
+  path: (string | number)[];
+  message: string;
+}
+
+/**
+ * Wrap `fn` so the zod schema's own checks (bounds, formats, refinements) run before the body; the
+ * JSON Schema the model sees only carries types. The body still receives the raw arguments.
+ */
+function enforceZod(fn: ToolFunction, name: string, schema: ZodLike): ToolFunction {
+  const safeParse = (schema as { safeParse?: SafeParse }).safeParse;
+  if (typeof safeParse !== "function") return fn;
+  const shape = (def(schema).shape as () => Record<string, { safeParse?: SafeParse }>)();
+  const takesNull = (k: string): boolean => shape[k]?.safeParse?.(null).success === true;
+  return (args) => {
+    // Providers send null for an unfilled optional; the shape check allows it, so treat it as absent.
+    const given = Object.fromEntries(
+      Object.entries(args).filter(([k, v]) => v !== null || takesNull(k)),
+    );
+    const result = safeParse.call(schema, given);
+    if (!result.success) {
+      const issues = (result.error?.issues ?? [])
+        .map((i) => (i.path.length > 0 ? `${i.path.join(".")}: ${i.message}` : i.message))
+        .join("; ");
+      throw new ToolArgumentError(`Tool '${name}' received invalid argument(s): ${issues}`);
+    }
+    return fn(args);
+  };
 }
 
 /** The dict tool format: `{name, description, inputSchema, fn}` (only `fn` is required). */
