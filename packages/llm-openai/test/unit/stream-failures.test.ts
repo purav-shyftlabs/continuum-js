@@ -1,4 +1,4 @@
-// A stream that breaks after the headers fails like Python's httpx-based SDK: a dropped connection is
+// TS-only: a stream that breaks after the headers fails like Python's httpx-based SDK: a dropped connection is
 // APIConnectionError ("Connection error.") -> LLMServiceUnavailableError, a body that goes silent for
 // the request timeout is APITimeoutError ("Request timed out.") -> LLMTimeoutError. Before the fix a
 // drop crashed the process (node-fetch called `.emit` on the swapped body) and a silent body hung.

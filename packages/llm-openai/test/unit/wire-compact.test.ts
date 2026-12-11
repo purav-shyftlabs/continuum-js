@@ -1,4 +1,4 @@
-// Request bodies go on the wire as compact JSON, like Python's SDK (httpx: separators (",", ":"),
+// TS-only: request bodies go on the wire as compact JSON, like Python's SDK (httpx: separators (",", ":"),
 // ensure_ascii=False). openai@4 alone indents them by 2 (18-40 % more bytes).
 import http from "node:http";
 import type { AddressInfo } from "node:net";

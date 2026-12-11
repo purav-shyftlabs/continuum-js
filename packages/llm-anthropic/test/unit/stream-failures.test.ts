@@ -1,4 +1,4 @@
-// A stream that breaks after the headers fails like Python's anthropic SDK (httpx): a dropped
+// TS-only: a stream that breaks after the headers fails like Python's anthropic SDK (httpx): a dropped
 // connection is APIConnectionError ("Connection error.") -> LLMServiceUnavailableError, a body silent
 // for the request timeout is APITimeoutError ("Request timed out.") -> LLMTimeoutError.
 import http from "node:http";

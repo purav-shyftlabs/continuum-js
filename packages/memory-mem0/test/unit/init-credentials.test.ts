@@ -1,4 +1,4 @@
-// Regression: without provider credentials, Python 2.1.0's mem0 clients raise at init, so
+// TS-only: regression: without provider credentials, Python 2.1.0's mem0 clients raise at init, so
 // MemoryClient().is_enabled is False and memory is skipped. The TS provider used to initialise and
 // send every call with an empty key (401). The expected decision and log line per setting
 // combination come from the real Python (conformance/fixtures/memory/provider/init-credentials.json,
