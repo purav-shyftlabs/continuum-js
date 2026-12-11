@@ -38,7 +38,11 @@ export class ExactSchemaTap {
       const exact = this.latest.get(tool.name);
       // JSON round trip: exact numbers back to JS numbers, to compare with what the SDK parsed.
       const plain = exact === undefined ? undefined : JSON.parse(JSON.stringify(exact));
-      if (pyDeepEqual(plain, tool.inputSchema)) setExactInputSchema(tool, exact);
+      if (!pyDeepEqual(plain, tool.inputSchema)) continue;
+      setExactInputSchema(tool, exact);
+      // The SDK's zod parse moves declared keys (type, properties, required) first; Python keeps
+      // the server's key order, which reaches the LLM request body.
+      tool.inputSchema = plain;
     }
   }
 

@@ -10,6 +10,7 @@ import {
   type InputCaptureOptions,
 } from "./decorators.js";
 import * as errorReporter from "./error-reporter.js";
+import { observabilityReady } from "./initialization.js";
 import * as providerManager from "./provider-manager.js";
 import {
   getCurrentTraceClient,
@@ -118,6 +119,7 @@ export function traceAgent(options: TraceAgentOptions = {}): FunctionDecorator {
           });
         }
         // parity: a new trace even without createNewTrace, and no context is set.
+        await observabilityReady(); // TS-only: the provider may still wait for the SDK import
         const { trace, user_id } = newTrace(args, input);
         try {
           const result = await call(this, args);

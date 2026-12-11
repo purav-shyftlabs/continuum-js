@@ -28,6 +28,7 @@ import {
 import {
   getProvider,
   initializeObservability,
+  isObservabilityDeferred,
   ObservabilityConfig,
   type ObservabilityConfigInput,
   type TracingManager,
@@ -106,6 +107,8 @@ export class Container {
   _memoryInitialized = false;
   _sessionInitialized = false;
   _langfuseInitialized = false;
+  /** TS-only: the last Langfuse init waited for the SDK import, so the next access retries. */
+  _langfuseDeferred = false;
   _tracingInitialized = false;
   _toolInitialized = false;
   // Never cached as null: a SYSTEM_ONE_BACKEND set after first access must still take effect.
@@ -243,10 +246,16 @@ export class Container {
   }
 
   _initializeLangfuseClient(): void {
-    initializeObservability(new ObservabilityConfig(this._config.langfuseConfig ?? {}));
-    const provider = getProvider("langfuse") as { isEnabled: boolean; client: unknown } | null;
+    type LangfuseProviderLike = { isEnabled: boolean; client: unknown } | null;
+    // A retry reuses the provider observabilityReady() registered meanwhile (no second SDK client).
+    const ready =
+      this._langfuseDeferred && (getProvider("langfuse") as LangfuseProviderLike)?.isEnabled;
+    if (!ready) initializeObservability(new ObservabilityConfig(this._config.langfuseConfig ?? {}));
+    const provider = getProvider("langfuse") as LangfuseProviderLike;
     this._langfuseClient = provider?.isEnabled ? provider.client : null;
-    this._langfuseInitialized = true;
+    // TS-only: while the `langfuse` import is pending, do not cache null; retry on next access.
+    this._langfuseDeferred = this._langfuseClient === null && isObservabilityDeferred();
+    this._langfuseInitialized = !this._langfuseDeferred;
     logger.debug("Observability providers initialized via container");
   }
 

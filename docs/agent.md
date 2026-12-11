@@ -1068,23 +1068,25 @@ const agent = new BaseAgent({
 
 **Per-tier instruction modifier**
 
+The runner resolves the system prompt without a `RunContext`, as Python does: modifiers receive
+`null`, `{date}`, `{agent_name}` and `templateVars` slots are filled, and `{user_id}`,
+`{session_id}` and `{run_id}` become empty strings. Run `metadata`, `userId` and `sessionId` never
+reach modifiers or templates, so take per-run values from a closure (or build the agent per request).
+
 ```ts
-import { AgentRunner, BaseAgent, type RunContext } from "@continuum/agent";
+import { AgentRunner, BaseAgent } from "@continuum/agent";
 
-function upgradeForEnterprise(prompt: string, ctx: unknown): string {
-  if ((ctx as RunContext | null)?.metadata.tier === "enterprise") {
-    return `${prompt}\nThis is an enterprise account. SLA priority.`;
-  }
-  return prompt;
+function adaptiveAgent(tier: string): BaseAgent {
+  return new BaseAgent({
+    name: "adaptive",
+    instructions: "You are helping {user_name}.",
+    templateVars: { user_name: "Alice" },
+    instructionModifiers: [
+      (prompt) => (tier === "enterprise" ? `${prompt}\nThis is an enterprise account. SLA priority.` : prompt),
+    ],
+  });
 }
-
-const agent = new BaseAgent({
-  name: "adaptive",
-  instructions: "You are helping {user_name}.",
-  templateVars: { user_name: "Alice" },
-  instructionModifiers: [upgradeForEnterprise],
-});
-await new AgentRunner().run(agent, "...", { metadata: { tier: "enterprise" } });
+await new AgentRunner().run(adaptiveAgent("enterprise"), "...");
 ```
 
 **Streaming with tool events**

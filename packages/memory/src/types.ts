@@ -159,7 +159,12 @@ export class MemoryEntry {
    * `{}`. Accepts snake_case (mem0 Python) and camelCase (mem0-TS) keys, preferring snake_case.
    */
   static fromMem0Result(result: Record<string, unknown>): MemoryEntry {
-    const metadata = isPlainObject(result.metadata) ? result.metadata : {};
+    // Python mem0 lifts `role`/`actor_id` out of the payload; mem0ai leaves them in metadata.
+    const {
+      role: _r,
+      actor_id: _a,
+      ...metadata
+    } = isPlainObject(result.metadata) ? result.metadata : {};
     return new MemoryEntry({
       id: (result.id ?? "") as string,
       memory: (result.memory ?? "") as string,
@@ -206,6 +211,31 @@ export class MemorySearchResult {
     const rows = (response.results ?? []) as Record<string, unknown>[];
     const results = rows.map((r) => MemoryEntry.fromMem0Result(r));
     return new MemorySearchResult({ results, query, limit, totalResults: results.length });
+  }
+
+  /**
+   * Python's `model_dump()`: snake_case keys, every entry with all its fields (unset ones null).
+   * Observability spans serialize the search output through this.
+   */
+  toDict(): Record<string, unknown> {
+    const date = (d: DateLike): string | null => (d ? iso(d) : null);
+    return {
+      results: this.results.map((e) => ({
+        id: e.id,
+        memory: e.memory,
+        hash: e.hash,
+        user_id: e.userId,
+        agent_id: e.agentId,
+        conversation_id: e.conversationId,
+        metadata: e.metadata,
+        created_at: date(e.createdAt),
+        updated_at: date(e.updatedAt),
+        score: e.score,
+      })),
+      query: this.query,
+      limit: this.limit,
+      total_results: this.totalResults,
+    };
   }
 
   /** Just the memory text of every result. */

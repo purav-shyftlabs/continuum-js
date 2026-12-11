@@ -92,10 +92,14 @@ const EXTRAS = [
   // observe toggle (§4.4), VERSION
   "forkTraceContext",
   "ensureLangfuseLoaded",
+  "isLangfuseLoading",
   "langfuseAuthCheck",
   "toLangfuseUsage",
   "tracingManagerFactory",
   "setObserveEnabled",
+  // TS additions: settle the async `langfuse` import before the first trace (start-up race)
+  "observabilityReady",
+  "isObservabilityDeferred",
   "VERSION",
 ];
 

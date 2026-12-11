@@ -5,8 +5,10 @@ import {
   clearTraceContext,
   getCurrentTraceClient,
   getCurrentTraceId,
+  isObservabilityDeferred,
   type MetricsCollector,
   type ObservationClient,
+  observabilityReady,
   observe,
   redactForTelemetry,
   reportError,
@@ -52,15 +54,21 @@ export class RunLifecycle {
    * Create the trace and set the trace context for the run. Returns true only if this call
    * CREATED a trace (the caller then owns its teardown); false when it reused an ambient parent
    * trace, so a nested run does not clear the shared trace, and false on failure.
+   * `traceMetadata` (TS-only) adds keys to a created trace's metadata (fork lineage).
    */
   async startTrace(
     agent: BaseAgent,
     context: RunContext,
     _runState: RunState | null,
     inputPreview = "",
+    traceMetadata: Dict = {},
   ): Promise<boolean> {
     let ownsTrace = false;
     try {
+      // TS-only: a provider whose `langfuse` import was still pending is created now, so the
+      // first run after static imports is traced too. Conditional: when nothing is pending the
+      // context is still bound before this method's first await, which prepareRun relies on.
+      if (isObservabilityDeferred()) await observabilityReady();
       const existingTraceId = getCurrentTraceId();
       if (existingTraceId) {
         context.traceId = existingTraceId;
@@ -82,6 +90,7 @@ export class RunLifecycle {
             agent_name: agent.name,
             model: agent.model,
             max_turns: context.maxTurns,
+            ...traceMetadata,
           },
           tags: [...context.tags, ...agent.tags],
         });

@@ -38,6 +38,7 @@ export interface OrchestratorLifecycleOptions {
 type Signal = "SIGTERM" | "SIGINT";
 interface DenoLike {
   addSignalListener?(sig: Signal, fn: () => void): void;
+  removeSignalListener?(sig: Signal, fn: () => void): void;
 }
 
 /**
@@ -65,6 +66,8 @@ export class OrchestratorLifecycle {
   _initializedComponents: string[] = [];
   /** Whether SIGTERM/SIGINT listeners are registered (Python's add_signal_handler replaces, not adds). */
   _signalHandlersRegistered = false;
+  /** The registered listeners, removed again at the end of shutdown. */
+  _signalListeners: [Signal, () => void][] = [];
 
   constructor(options: OrchestratorLifecycleOptions = {}) {
     this._shutdownTimeout = options.shutdownTimeout ?? 10.0;
@@ -206,10 +209,11 @@ export class OrchestratorLifecycle {
   _setupSignalHandlers(): void {
     if (this._signalHandlersRegistered) return;
     const g = globalThis as { Deno?: DenoLike; process?: NodeJS.Process };
-    const on =
-      (sig: Signal): (() => void) =>
-      () =>
-        void this._signalHandler(sig);
+    const on = (sig: Signal): (() => void) => {
+      const fn = (): void => void this._signalHandler(sig);
+      this._signalListeners.push([sig, fn]);
+      return fn;
+    };
     try {
       if (typeof g.Deno?.addSignalListener === "function") {
         for (const sig of SIGNALS) g.Deno.addSignalListener(sig, on(sig));
@@ -229,6 +233,25 @@ export class OrchestratorLifecycle {
       g.process.once("beforeExit", () => void this._syncShutdown());
       logger.debug("Atexit handler registered");
     }
+  }
+
+  /**
+   * Remove the listeners `_setupSignalHandlers` added, so later signals get the runtime's default
+   * exit again (Python's handlers go away when asyncio.run closes the loop). Without this a process
+   * whose shared Redis socket stays open after shutdown ignores Ctrl+C and SIGTERM.
+   */
+  _removeSignalHandlers(): void {
+    const g = globalThis as { Deno?: DenoLike; process?: NodeJS.Process };
+    for (const [sig, fn] of this._signalListeners.splice(0)) {
+      try {
+        if (typeof g.Deno?.removeSignalListener === "function")
+          g.Deno.removeSignalListener(sig, fn);
+        else g.process?.off?.(sig, fn);
+      } catch {
+        // Nothing to undo: the listener was never added.
+      }
+    }
+    this._signalHandlersRegistered = false;
   }
 
   /** Handle a shutdown signal. */
@@ -287,6 +310,8 @@ export class OrchestratorLifecycle {
     } catch (e) {
       logger.error("Error during shutdown: %s", e);
       this._state = LifecycleState.SHUTDOWN;
+    } finally {
+      this._removeSignalHandlers();
     }
   }
 

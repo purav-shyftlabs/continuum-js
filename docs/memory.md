@@ -122,6 +122,15 @@ The scope identifier for one conversation is `conversationId` (Python
 > **TS difference:** there are no `*_sync` counterparts (`add_sync`,
 > `search_sync`, …). Every method returns a Promise; `await` it.
 
+`update` with `metadata` replaces the row's metadata (mem0 keeps `user_id`,
+`agent_id`, `run_id`, `actor_id` and `role`), as in Python. `history` rows have
+Python mem0's keys (`old_memory`, `new_memory`, `event`, boolean `is_deleted`,
+`actor_id`, `role`), oldest first, and each `add` result item carries `event`.
+
+> **TS difference:** `update` without `metadata` keeps the row's metadata.
+> Python mem0 rebuilds the payload even then and drops it (including
+> provenance labels), which Python's own client docs say it should not do.
+
 ### Context manager
 
 ```ts

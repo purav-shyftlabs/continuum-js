@@ -185,7 +185,7 @@ describe("options become mem0-TS calls", () => {
     );
   });
 
-  it("search: topK is the limit (default 5), scope ids win over caller filters", async () => {
+  it("search: topK is the limit (default 5), threshold 0, scope ids win over caller filters", async () => {
     await fc.assert(
       fc.asyncProperty(
         id,
@@ -201,6 +201,7 @@ describe("options become mem0-TS calls", () => {
           expect(mem.search).toHaveBeenCalledWith("q", {
             topK: limit ?? 5,
             filters: { ...filters, user_id: u },
+            threshold: 0,
           });
         },
       ),

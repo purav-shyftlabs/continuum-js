@@ -407,4 +407,5 @@ function logTarget(targetAgent: BaseAgent, targetMessages: Dict[]): void {
 HandoffExecutor.prototype.executeHandoff = observe({
   name: "execute_handoff",
   captureOutput: true,
+  argNames: ["agent", "target_name", "tool_call", "messages", "context", "run_state"],
 })(HandoffExecutor.prototype.executeHandoff);

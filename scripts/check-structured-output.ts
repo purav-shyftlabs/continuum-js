@@ -13,7 +13,7 @@ import {
   RunContext,
   RunnerConfig,
 } from "@continuum/agent";
-import { pyFloatRepr, pyRepr, pySlice, pyStr } from "@continuum/core";
+import { pyFloatRepr, pyRepr, pySlice, pyStr, resetSettings } from "@continuum/core";
 import { defineOutputSchema } from "@continuum/llm";
 // Python's `import continuum` wires these up: the global container and the built-in providers.
 import "@continuum/llm-anthropic/register";
@@ -55,6 +55,8 @@ export function setupEnv(): void {
       delete process.env[name];
     }
   }
+  // ESM imports are hoisted, so `settings` was built before this ran: re-read the cleaned env.
+  resetSettings();
 }
 
 function makeAgent(model: string): BaseAgent {

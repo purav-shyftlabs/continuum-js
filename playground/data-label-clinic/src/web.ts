@@ -354,6 +354,7 @@ export async function startup(): Promise<void> {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  await import("../../_shared/providers.ts");
   setupLogging({ level: "INFO" });
   await startup();
   const server = serve({ fetch: app.fetch, hostname: "0.0.0.0", port: 8910 });

@@ -15,6 +15,7 @@ export {
 export { LangfuseProvider } from "./langfuse.js";
 export {
   ensureLangfuseLoaded,
+  isLangfuseLoading,
   LangfuseClient,
   type LangfuseSdkClient,
   langfuseAuthCheck,

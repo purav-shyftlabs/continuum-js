@@ -3,3 +3,4 @@
 // load the agent without the provider SDK.
 import "@continuum/runtime";
 import "@continuum/llm-openai/register";
+import "../../_shared/providers.ts";

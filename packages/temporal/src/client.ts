@@ -1,4 +1,6 @@
 // Port of continuum/temporal/client.py: a thin wrapper over the @temporalio/client Client.
+import { createRequire } from "node:module";
+import { pathToFileURL } from "node:url";
 import { getLogger, pyStr } from "@continuum/core";
 import type { Client, WorkflowHandle, WorkflowStartOptions } from "@temporalio/client";
 import { TemporalConfig, TemporalConnectionError } from "./types/index.js";
@@ -10,6 +12,30 @@ const logger = getLogger("continuum.temporal.client");
 // shortcut: not declared as a peer (pnpm would link a build cycle); it resolves when installed beside
 // this package (the `continuum` umbrella depends on both). Declare it if a standalone install needs it.
 const CONNECTORS = "@continuum/connectors/temporal";
+
+/**
+ * Load `@continuum/connectors/temporal`: by name first, then from the application (`cwd`). A linked
+ * or workspace install resolves bare names from this package's real path, which never sees the app's
+ * node_modules. Exported for tests.
+ */
+export async function loadConnectors(
+  importer: (url: string) => Promise<unknown> = (url) => import(url),
+  cwd: string = process.cwd(),
+): Promise<unknown> {
+  try {
+    return await importer(CONNECTORS);
+  } catch (e) {
+    if ((e as { code?: unknown }).code !== "ERR_MODULE_NOT_FOUND") throw e;
+    let resolved: string;
+    try {
+      resolved = createRequire(pathToFileURL(`${cwd}/`)).resolve(CONNECTORS);
+    } catch {
+      throw e;
+    }
+    // require.resolve picks the CJS entry; load the ESM twin (tsup emits both) as a bare import would.
+    return await importer(pathToFileURL(resolved.replace(/\.cjs$/, ".js")).href);
+  }
+}
 
 interface Connector {
   connect(host?: string | null, namespace?: string | null): Promise<Client>;
@@ -41,7 +67,7 @@ export class TemporalClient {
    * truth for Temporal connections.
    */
   async connect(host?: string | null, namespace?: string | null): Promise<void> {
-    const { TemporalConnector } = (await import(CONNECTORS)) as {
+    const { TemporalConnector } = (await loadConnectors()) as {
       TemporalConnector: new (config: TemporalConfig) => Connector;
     };
     this._client = await new TemporalConnector(this._config).connect(host, namespace);

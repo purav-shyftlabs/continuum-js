@@ -2,6 +2,7 @@
 // its execute() entry point. Moved out of runner/index.ts to keep that file under 500 lines.
 import { getLogger, InvalidIdentifierError, pySlice, pyStr } from "@continuum/core";
 import type { BaseAgent } from "../base.js";
+import { bindTraceContext } from "../execution/run-lifecycle.js";
 import { extractLastUserText } from "../smart-layer/runner-facade.js";
 import { ResponseStatus } from "../types/enums.js";
 import { AgentResponse } from "../types/response.js";
@@ -56,6 +57,9 @@ export async function runWorkflowAgent(
   // if created here (a workflow inside a workflow reuses the outer trace).
   const preview = pySlice(inputText, 0, 500);
   const ownsTrace = await runner._lifecycle.startTrace(agent, context, null, preview);
+  // Bind in this frame explicitly, as run()/runStream() do, instead of relying on startTrace
+  // setting the context before its first await.
+  bindTraceContext(agent, context);
   logger.info("Dispatching workflow agent '%s' to its execute() entry point", agent.name);
   try {
     const { execute } = agent as unknown as WorkflowAgent;

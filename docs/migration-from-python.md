@@ -176,6 +176,15 @@ denials, session ownership errors, validation messages shown to the model).
 - **Headroom**: sidecar HTTP mode only.
 - **Tests**: `pytest` fixtures become vitest helpers; `fakeredis` becomes `ioredis-mock`
   ([`testing.md`](testing.md)).
+- **Langfuse traces per run**: each top-level `run()`, `runStream()`, workflow run and `fork()` owns
+  its own trace; Python reuses the first run's trace for every later run in the same async context.
+  `fork()` is traced like `run()` (with `parent_run_id` and `forked_from_step` metadata); Python's
+  fork records no trace of its own ([`observability.md`](observability.md) §5).
+- **Langfuse start-up**: the `langfuse` SDK is imported asynchronously; the runner waits for it
+  before the first trace (`observabilityReady()`), so nothing is lost when a runner is built right
+  after the imports ([`observability.md`](observability.md) §8).
+- **Flushing**: `process.exit()`, signals and serverless freezes skip the exit flush; `await
+  flushLangfuse()` or `shutdownOrchestrator()` first ([`observability.md`](observability.md) §10).
 
 ---
 

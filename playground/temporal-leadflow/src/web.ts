@@ -5,6 +5,7 @@
 //   pnpm web -- --host 0.0.0.0 --port 8085
 import "@continuum/runtime";
 import "@continuum/llm-openai/register";
+import "../../_shared/providers.ts";
 import { parseArgs } from "node:util";
 import { LogLevel, setupLogging } from "@continuum/core";
 import { serve } from "@hono/node-server";

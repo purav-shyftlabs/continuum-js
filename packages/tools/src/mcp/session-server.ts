@@ -119,6 +119,45 @@ function isJsonError(e: unknown): boolean {
   return e.name.includes("JSONDecodeError") || e.name.includes("JsonDecodeError");
 }
 
+type ParseResult = { success: boolean; data?: unknown; error?: unknown };
+type SafeParser = { safeParse(data: unknown): ParseResult };
+type Requester = { request(req: unknown, schema: unknown, options?: unknown): Promise<unknown> };
+
+/**
+ * Python's `Tool.inputSchema` is a plain dict, so a server that omits `"type"` still lists its tools
+ * (the normaliser adds `type: object` later). The SDK requires the literal: for tools/list only,
+ * validate with the missing `type` filled in, then hand back the schema as the server sent it.
+ */
+export function lenientToolsList(client: object, strict: unknown): void {
+  const c = client as Requester;
+  const request = c.request.bind(c);
+  const lenient = {
+    safeParse(data: unknown): ParseResult {
+      const tools = isPlainObject(data) && Array.isArray(data.tools) ? data.tools : [];
+      const untyped = new Set<number>();
+      const filled = tools.map((t: unknown, i: number) => {
+        if (!isPlainObject(t) || !isPlainObject(t.inputSchema) || "type" in t.inputSchema) return t;
+        untyped.add(i);
+        return { ...t, inputSchema: { ...t.inputSchema, type: "object" } };
+      });
+      const r = (strict as SafeParser).safeParse(
+        untyped.size ? { ...(data as object), tools: filled } : data,
+      );
+      if (r.success) {
+        const parsed = (r.data as { tools: { inputSchema: Record<string, unknown> }[] }).tools;
+        for (const i of untyped) delete parsed[i]?.inputSchema.type;
+      }
+      return r;
+    },
+    parse(data: unknown): unknown {
+      const r = this.safeParse(data);
+      if (!r.success) throw r.error;
+      return r.data;
+    },
+  };
+  c.request = (req, schema, options) => request(req, schema === strict ? lenient : schema, options);
+}
+
 /** Base class for MCP servers that talk to the server through an SDK client session. */
 export abstract class MCPServerWithClientSession extends MCPServer {
   /** The connected client session, or `null` before `connect()` / after `cleanup()`. */
@@ -225,7 +264,7 @@ export abstract class MCPServerWithClientSession extends MCPServer {
     this.cacheDirty = true;
     try {
       const { Client } = await import("@modelcontextprotocol/sdk/client/index.js");
-      const { ToolListChangedNotificationSchema } = await import(
+      const { ListToolsResultSchema, ToolListChangedNotificationSchema } = await import(
         "@modelcontextprotocol/sdk/types.js"
       );
       this.transport = await this.createTransport();
@@ -236,6 +275,7 @@ export abstract class MCPServerWithClientSession extends MCPServer {
       const caller = this.callerMessageHandler;
       if (caller !== null) client.fallbackNotificationHandler = async (n) => caller(n);
       this.client = client;
+      lenientToolsList(client, ListToolsResultSchema);
       this.exactSchemas.wrapSession(client as unknown as MCPClientSession);
       await client.connect(this.transport as never, this.requestOptions());
       this.serverInitializeResult = {

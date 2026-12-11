@@ -10,7 +10,7 @@ import {
   pyJsonDumps,
   pyJsonLoads,
 } from "@continuum/core";
-import { observe } from "@continuum/observability";
+import { type ObserveOptions, observe } from "@continuum/observability";
 import {
   type ChatMessage,
   computeSessionId,
@@ -385,22 +385,39 @@ export abstract class RedisLikeSessionProvider extends RedisLikeConnection {
   }
 }
 
-// Python's @observe(name=..., capture_output=True) on each operation.
-const SPANS = {
-  getOrCreateSession: "session_provider_get_or_create",
-  addMessage: "session_provider_add_message",
-  getMessages: "session_provider_get_messages",
-  getSessionMetadata: "session_provider_get_metadata",
-  updateSessionMetadata: "session_provider_update_metadata",
-  clearSession: "session_provider_clear",
-  deleteSession: "session_provider_delete",
-} as const;
+// Python's @observe(name=..., capture_output=True) on each operation; span inputs are keyed by
+// Python's parameter names (the keyword-only `metadata` of add_message comes from the options).
+const SID = ["session_id"];
+const SPANS: Record<string, ObserveOptions> = {
+  getOrCreateSession: {
+    name: "session_provider_get_or_create",
+    argNames: ["session_id", "user_id", "conversation_id"],
+    defaults: { session_id: null, user_id: null, conversation_id: null },
+  },
+  addMessage: {
+    name: "session_provider_add_message",
+    argNames: ["session_id", "message"],
+    kwNames: ["metadata"],
+  },
+  getMessages: {
+    name: "session_provider_get_messages",
+    argNames: ["session_id", "limit"],
+    defaults: { limit: null },
+  },
+  getSessionMetadata: { name: "session_provider_get_metadata", argNames: SID },
+  updateSessionMetadata: {
+    name: "session_provider_update_metadata",
+    argNames: ["session_id", "metadata"],
+  },
+  clearSession: { name: "session_provider_clear", argNames: SID },
+  deleteSession: { name: "session_provider_delete", argNames: SID },
+};
 const proto = RedisLikeSessionProvider.prototype as unknown as Record<
   string,
   (...a: unknown[]) => unknown
 >;
-for (const [method, name] of Object.entries(SPANS)) {
-  proto[method] = observe({ name, captureOutput: true })(
+for (const [method, opts] of Object.entries(SPANS)) {
+  proto[method] = observe({ ...opts, captureOutput: true })(
     proto[method] as (...a: unknown[]) => unknown,
   );
 }

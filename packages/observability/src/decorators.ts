@@ -23,6 +23,12 @@ export type AnyFunction = (...args: never[]) => unknown;
 export interface InputCaptureOptions {
   /** Parameter names, bound positionally like `signature.bind` (spec 06 §4.4). */
   argNames?: string[];
+  /**
+   * TS-only: Python keyword parameters that the TS method takes in one trailing options object.
+   * Each snake_case name is read from that object under its camelCase key; absent values fall back
+   * to `defaults`, then null. Keys follow `argNames` then `kwNames` (the Python signature order).
+   */
+  kwNames?: string[];
   /** Defaults for trailing parameters, like `apply_defaults`. */
   defaults?: Record<string, unknown>;
   /** Full control over the captured input; wins over `argNames`. */
@@ -96,23 +102,46 @@ export function _getFunctionInput(
   kwargs: Record<string, unknown> = {},
   options: InputCaptureOptions = {},
 ): Record<string, unknown> {
-  const { argNames, defaults = {}, inputMapper, isMethod = false } = options;
+  const { kwNames, defaults = {}, inputMapper, isMethod = false } = options;
   if (inputMapper) return inputMapper(...(args as never[])) as Record<string, unknown>;
-  if (!argNames) return { args: [...args], ...kwargs };
-  if (args.length > argNames.length) throw new TypeError("too many positional arguments");
+  if (!options.argNames && !kwNames) return { args: [...args], ...kwargs };
+  const argNames = options.argNames ?? [];
+  // With kwNames, one extra trailing argument is the options object.
+  if (args.length > argNames.length + (kwNames ? 1 : 0)) {
+    throw new TypeError("too many positional arguments");
+  }
   const out: Record<string, unknown> = {};
   argNames.forEach((name, i) => {
-    if (i < args.length) out[name] = args[i];
+    if (i < args.length && args[i] !== undefined) out[name] = args[i];
     else if (name in kwargs) out[name] = kwargs[name];
     else if (name in defaults) out[name] = defaults[name];
+    else if (i < args.length)
+      out[name] = null; // an explicit undefined is Python's None
     else throw new TypeError(`missing a required argument: '${name}'`);
   });
+  if (kwNames) {
+    const bag = args[argNames.length];
+    const opts = bag !== null && typeof bag === "object" ? (bag as Record<string, unknown>) : {};
+    for (const name of kwNames) {
+      const key = snakeToCamel(name);
+      const value = Object.hasOwn(opts, key) ? opts[key] : undefined;
+      out[name] = value !== undefined ? value : name in defaults ? defaults[name] : null;
+    }
+  }
   const first = argNames[0];
   if (first !== undefined && (first === "self" || first === "cls") && isMethod) delete out[first];
   return out;
 }
 
-/** Serialize output for tracing (`toJSON` stands in for pydantic's `model_dump`). */
+/** `trace_id` -> `traceId`: the TS options key of a Python keyword parameter. */
+function snakeToCamel(name: string): string {
+  return name.replace(/_([a-z0-9])/g, (_m, c: string) => c.toUpperCase());
+}
+
+/**
+ * Serialize output for tracing. A zero-argument `toDict()` (the snake_case dict every ported model
+ * has) stands in for pydantic's `model_dump`, then `toJSON`, then the public own fields.
+ */
 export function _serializeOutput(output: unknown): unknown {
   if (output == null) return null;
   const t = typeof output;
@@ -127,6 +156,14 @@ export function _serializeOutput(output: unknown): unknown {
           .slice(0, 50)
           .map(([k, v]) => [k, _serializeOutput(v)]),
       );
+    }
+    const toDict = (obj as { toDict?: unknown }).toDict;
+    if (typeof toDict === "function" && toDict.length === 0) {
+      try {
+        return toDict.call(obj);
+      } catch {
+        // a failing toDict must not fail the traced call; fall back below
+      }
     }
     if (typeof obj.toJSON === "function") return obj.toJSON();
     return Object.fromEntries(Object.entries(obj).filter(([k]) => !k.startsWith("_")));

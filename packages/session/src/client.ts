@@ -1,7 +1,7 @@
 // Port of continuum/session/client.py: the high-level session API. Lazy provider resolution with
 // the in-memory fallback, the ownership gate, and the long-term memory write. Globals are in client-global.ts.
 import { type BackgroundTaskRegistry, logId, logOpts, pySlice, pyStr } from "@continuum/core";
-import { observe } from "@continuum/observability";
+import { type ObserveOptions, observe } from "@continuum/observability";
 import type { BaseSessionProvider } from "./base.js";
 import { storeInMemory } from "./client-memory.js";
 import { requireOwnership } from "./client-ownership.js";
@@ -452,20 +452,42 @@ export class SessionClient implements SessionClientLike {
   }
 }
 
-// @observe spans, as Python's decorators (names verbatim).
-const SPANS = {
-  getOrCreateSession: "session_get_or_create",
-  addMessage: "session_add_message",
-  getConversationHistory: "session_get_history",
-  getRelevantMemories: "session_get_memories",
-  clearSession: "session_clear",
-  deleteSession: "session_delete",
-  getSessionMetadata: "session_get_metadata",
-  updateSessionMetadata: "session_update_metadata",
-} as const;
+// @observe spans, as Python's decorators (names verbatim); span inputs are keyed by Python's
+// parameter names (the keyword-only ones are read from the options object).
+const SID = ["session_id"];
+const SPANS: Record<string, ObserveOptions> = {
+  getOrCreateSession: {
+    name: "session_get_or_create",
+    argNames: ["session_id", "user_id", "conversation_id"],
+    defaults: { session_id: null, user_id: null, conversation_id: null },
+  },
+  addMessage: {
+    name: "session_add_message",
+    argNames: ["session_id", "message"],
+    kwNames: [
+      ...["agent_id", "metadata", "store_in_memory", "extraction_prompt", "pre_store_filter"],
+      "on_stored",
+    ],
+    defaults: { store_in_memory: true },
+  },
+  getConversationHistory: {
+    name: "session_get_history",
+    argNames: ["session_id", "limit"],
+    defaults: { limit: null },
+  },
+  getRelevantMemories: {
+    name: "session_get_memories",
+    argNames: ["session_id", "query"],
+    kwNames: ["agent_id", "limit"],
+  },
+  clearSession: { name: "session_clear", argNames: SID },
+  deleteSession: { name: "session_delete", argNames: SID },
+  getSessionMetadata: { name: "session_get_metadata", argNames: SID },
+  updateSessionMetadata: { name: "session_update_metadata", argNames: ["session_id", "metadata"] },
+};
 const proto = SessionClient.prototype as unknown as Record<string, (...a: unknown[]) => unknown>;
-for (const [method, name] of Object.entries(SPANS)) {
-  proto[method] = observe({ name, captureOutput: true })(
+for (const [method, opts] of Object.entries(SPANS)) {
+  proto[method] = observe({ ...opts, captureOutput: true })(
     proto[method] as (...a: unknown[]) => unknown,
   );
 }

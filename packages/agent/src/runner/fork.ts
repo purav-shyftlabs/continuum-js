@@ -12,6 +12,7 @@ import {
 import type { BaseAgent } from "../base.js";
 import type { Executor } from "../execution/executor.js";
 import type { RunFinalizer } from "../execution/run-finalizer.js";
+import { bindTraceContext, type RunLifecycle } from "../execution/run-lifecycle.js";
 import { isForkable } from "../interfaces/forkable.js";
 import type { ContextService } from "../services/context-service.js";
 import type { AgentResponse } from "../types/response.js";
@@ -42,9 +43,17 @@ export interface ForkDeps {
   agentRegistry: Record<string, BaseAgent>;
   registerAgent(agent: BaseAgent): void;
   contextService: ContextService;
+  /** TS-only: the replay owns a run trace like run() (Python's fork records no spans of its own). */
+  lifecycle: Pick<RunLifecycle, "startTrace" | "endTrace" | "reportError">;
   executor: Pick<Executor, "executeLoop">;
   finalizer: Pick<RunFinalizer, "finalize">;
 }
+
+/** Trace metadata recording where a replay came from. */
+const lineage = (runId: string, fromStep: string): Dict => ({
+  parent_run_id: runId,
+  forked_from_step: fromStep,
+});
 
 /** Re-run a past run from `fromStep` (see `AgentRunner.fork`). */
 export async function forkRun(
@@ -73,13 +82,30 @@ export async function forkRun(
     });
     resumeCtx.disableMemoryWrites = true; // a fork is a hypothetical replay
     resumeCtx.dataLabels = new Set(step.dataLabels ?? []);
-    return orchestrator.resumeFrom({
-      parentTrace: parent,
-      fromStep,
-      override,
-      runner: deps.runner,
-      context: resumeCtx,
-    });
+    const wf = orchestrator as unknown as BaseAgent;
+    const query = parent.userQuery;
+    const owns = await deps.lifecycle.startTrace(
+      wf,
+      resumeCtx,
+      null,
+      query,
+      lineage(runId, fromStep),
+    );
+    bindTraceContext(wf, resumeCtx);
+    try {
+      const response = await orchestrator.resumeFrom({
+        parentTrace: parent,
+        fromStep,
+        override,
+        runner: deps.runner,
+        context: resumeCtx,
+      });
+      await deps.lifecycle.endTrace(wf, resumeCtx, response, owns);
+      return response;
+    } catch (e) {
+      await deps.lifecycle.reportError(wf, resumeCtx, e, null, owns);
+      throw e;
+    }
   }
 
   // Resuming a child of a return-to-parent handoff cannot rebuild the parent's final answer.
@@ -152,11 +178,27 @@ export async function forkRun(
   runState.agentStack = resumeStack;
   runState.currentAgent = target.name;
   runState.messages = [...messages];
+  // TS-only: the replay owns a run trace, so its turns and llm calls are traced like run()'s;
+  // finalize() reports metrics and ends it.
+  runState.ownsTrace = await deps.lifecycle.startTrace(
+    target,
+    ctx,
+    runState,
+    parent.userQuery,
+    lineage(runId, fromStep),
+  );
+  bindTraceContext(target, ctx);
 
   // fork bypasses run()'s publish, so publish the policy here for the replay's gates.
   return useActivePolicy((target.policyStore ?? null) as PolicyStore, target.name, ctx, () =>
     useRunCompressorIfEnabled(async () => {
-      const response = await deps.executor.executeLoop(target, messages, ctx, runState);
+      let response: AgentResponse;
+      try {
+        response = await deps.executor.executeLoop(target, messages, ctx, runState);
+      } catch (e) {
+        await deps.lifecycle.reportError(target, ctx, e, runState, runState.ownsTrace);
+        throw e;
+      }
       if (target.onEnd) target.onEnd(target, { context: ctx, response });
       await deps.finalizer.finalize(
         target,

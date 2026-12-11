@@ -479,6 +479,43 @@ describe("signal handlers", () => {
     await lc._signalHandler("SIGINT");
     expect(shutdown).not.toHaveBeenCalled();
   });
+
+  // Left installed, the listeners disable Node's default exit, so a process with an open shared
+  // Redis socket could only be stopped with SIGKILL after shutdown.
+  it("removes its listeners when shutdown ends, on the success and the error path", async () => {
+    await fc.assert(
+      fc.asyncProperty(fc.integer({ min: 1, max: 3 }), fc.boolean(), async (setups, fail) => {
+        // Spies, not process.listenerCount: Deno's node:process does not count signal listeners.
+        const on = vi.spyOn(process, "on").mockReturnValue(process);
+        const off = vi.spyOn(process, "off").mockReturnValue(process);
+        const lc = lifecycle();
+        lc._state = LifecycleState.RUNNING;
+        for (let i = 0; i < setups; i++) lc._setupSignalHandlers();
+        expect(on.mock.calls.map((c) => c[0])).toEqual(SIGNALS);
+        vi.spyOn(lc, "_shutdownClients").mockImplementation(async () => {
+          if (fail) throw new Error("boom");
+        });
+        await lc.shutdown();
+        expect(lc.state).toBe(LifecycleState.SHUTDOWN);
+        expect(off.mock.calls).toEqual(on.mock.calls);
+        expect(lc._signalHandlersRegistered).toBe(false);
+        on.mockRestore();
+        off.mockRestore();
+      }),
+      { numRuns: 20 },
+    );
+  });
+
+  it("removes Deno signal listeners at shutdown", async () => {
+    const addSignalListener = vi.fn();
+    const removeSignalListener = vi.fn();
+    vi.stubGlobal("Deno", { addSignalListener, removeSignalListener });
+    const lc = lifecycle();
+    lc._state = LifecycleState.RUNNING;
+    lc._setupSignalHandlers();
+    await lc.shutdown();
+    expect(removeSignalListener.mock.calls).toEqual(addSignalListener.mock.calls);
+  });
 });
 
 describe("async dispose", () => {

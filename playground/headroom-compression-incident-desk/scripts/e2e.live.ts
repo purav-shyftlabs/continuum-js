@@ -238,4 +238,6 @@ async function main(): Promise<number> {
   return count("FAIL") ? 1 : 0;
 }
 
-process.exitCode = await main();
+// Exit explicitly: the shared Redis session socket stays open after shutdown (SHARED_SERVICES_ENABLED)
+// and would keep Node's event loop alive, where Python's asyncio.run returns and the interpreter exits.
+process.exit(await main());

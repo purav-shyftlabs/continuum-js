@@ -124,4 +124,7 @@ if (!settings.smartGatewayUrl) {
   }
   console.log(`\n${DIVIDER}\n  All gateway tests complete.\n${DIVIDER}`);
   await lifecycle.shutdown();
+  // Exit explicitly: the shared Redis session socket stays open after shutdown (SHARED_SERVICES_ENABLED)
+  // and would keep Node's event loop alive, where Python's asyncio.run returns and the interpreter exits.
+  process.exit(0);
 }

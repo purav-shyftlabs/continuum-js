@@ -1,0 +1,179 @@
+{
+  "execute_handoff": {
+    "keys": ["agent", "target_name", "tool_call", "messages", "context", "run_state"],
+    "defaults": {}
+  },
+  "save_messages": {
+    "keys": [
+      "agent",
+      "messages",
+      "user_message_index",
+      "session_id",
+      "trace_id",
+      "tool_execution_summary",
+      "run_id",
+      "disable_memory",
+      "data_labels"
+    ],
+    "defaults": {
+      "trace_id": null,
+      "tool_execution_summary": null,
+      "run_id": null,
+      "disable_memory": false,
+      "data_labels": null
+    }
+  },
+  "retrieve_memories": {
+    "keys": ["agent", "query", "context"],
+    "defaults": {}
+  },
+  "store_memories": {
+    "keys": ["agent", "messages", "context"],
+    "defaults": {}
+  },
+  "memory_add": {
+    "keys": [
+      "messages",
+      "user_id",
+      "agent_id",
+      "conversation_id",
+      "metadata",
+      "custom_prompt",
+      "infer",
+      "pre_store_filter"
+    ],
+    "defaults": {
+      "user_id": null,
+      "agent_id": null,
+      "conversation_id": null,
+      "metadata": null,
+      "custom_prompt": null,
+      "infer": true,
+      "pre_store_filter": null
+    }
+  },
+  "memory_search": {
+    "keys": ["query", "user_id", "agent_id", "conversation_id", "limit", "filters"],
+    "defaults": {
+      "user_id": null,
+      "agent_id": null,
+      "conversation_id": null,
+      "limit": 5,
+      "filters": null
+    }
+  },
+  "session_get_or_create": {
+    "keys": ["session_id", "user_id", "conversation_id"],
+    "defaults": {
+      "session_id": null,
+      "user_id": null,
+      "conversation_id": null
+    }
+  },
+  "session_add_message": {
+    "keys": [
+      "session_id",
+      "message",
+      "agent_id",
+      "metadata",
+      "store_in_memory",
+      "extraction_prompt",
+      "pre_store_filter",
+      "on_stored"
+    ],
+    "defaults": {
+      "agent_id": null,
+      "metadata": null,
+      "store_in_memory": true,
+      "extraction_prompt": null,
+      "pre_store_filter": null,
+      "on_stored": null
+    }
+  },
+  "session_get_history": {
+    "keys": ["session_id", "limit"],
+    "defaults": {
+      "limit": null
+    }
+  },
+  "session_get_memories": {
+    "keys": ["session_id", "query", "agent_id", "limit"],
+    "defaults": {
+      "agent_id": null,
+      "limit": null
+    }
+  },
+  "session_clear": {
+    "keys": ["session_id"],
+    "defaults": {}
+  },
+  "session_delete": {
+    "keys": ["session_id"],
+    "defaults": {}
+  },
+  "session_get_metadata": {
+    "keys": ["session_id"],
+    "defaults": {}
+  },
+  "session_update_metadata": {
+    "keys": ["session_id", "metadata"],
+    "defaults": {}
+  },
+  "session_provider_get_or_create": {
+    "keys": ["session_id", "user_id", "conversation_id"],
+    "defaults": {
+      "session_id": null,
+      "user_id": null,
+      "conversation_id": null
+    }
+  },
+  "session_provider_add_message": {
+    "keys": ["session_id", "message", "metadata"],
+    "defaults": {
+      "metadata": null
+    }
+  },
+  "session_provider_get_messages": {
+    "keys": ["session_id", "limit"],
+    "defaults": {
+      "limit": null
+    }
+  },
+  "session_provider_get_metadata": {
+    "keys": ["session_id"],
+    "defaults": {}
+  },
+  "session_provider_update_metadata": {
+    "keys": ["session_id", "metadata"],
+    "defaults": {}
+  },
+  "session_provider_clear": {
+    "keys": ["session_id"],
+    "defaults": {}
+  },
+  "session_provider_delete": {
+    "keys": ["session_id"],
+    "defaults": {}
+  },
+  "execute_tool_calls": {
+    "keys": [
+      "tool_calls",
+      "trace_id",
+      "span_id",
+      "metadata",
+      "policy_store",
+      "subject",
+      "data_labels",
+      "approval"
+    ],
+    "defaults": {
+      "trace_id": null,
+      "span_id": null,
+      "metadata": null,
+      "policy_store": null,
+      "subject": null,
+      "data_labels": null,
+      "approval": null
+    }
+  }
+}

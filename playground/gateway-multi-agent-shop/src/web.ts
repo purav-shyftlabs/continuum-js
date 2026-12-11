@@ -181,6 +181,7 @@ export async function shutdown(): Promise<void> {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   await import("@continuum/runtime");
   await import("@continuum/llm-openai/register");
+  await import("../../_shared/providers.ts");
   const { serve } = await import("@hono/node-server");
   setupLogging({ level: LogLevel.INFO });
   const gatewayUrl = process.env.SMART_GATEWAY_URL;

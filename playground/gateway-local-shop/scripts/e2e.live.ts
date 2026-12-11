@@ -59,4 +59,6 @@ for (const [name, passed] of Object.entries(checks))
   console.log(`  [${passed ? "PASS" : "FAIL"}] ${name}`);
 const ok = Object.values(checks).every(Boolean);
 console.log(`\n${ok ? "✅ E2E PASSED" : "❌ E2E FAILED"}`);
-process.exitCode = ok ? 0 : 1;
+// Exit explicitly: the shared Redis session socket stays open after shutdown (SHARED_SERVICES_ENABLED)
+// and would keep Node's event loop alive, where Python's asyncio.run returns and the interpreter exits.
+process.exit(ok ? 0 : 1);

@@ -18,11 +18,11 @@ import {
   MemoryUpdateError,
   type MemoryUpdateOptions,
 } from "@continuum/memory";
-import { observe, reportError } from "@continuum/observability";
+import { type ObserveOptions, observe, reportError } from "@continuum/observability";
 import { buildFilteredMemoryClass, usePreStoreFilter } from "./filtered-memory.js";
 import { toMem0TsConfig } from "./mem0-config.js";
 import { type Mem0Memory, type Mem0MemoryClass, Memory } from "./mem0-module.js";
-import { normalizeTimestampPayloads } from "./timestamp-payload.js";
+import { normalizeTimestampPayloads, replacingPayload } from "./timestamp-payload.js";
 
 const logger = getLogger("continuum.memory.providers.mem0");
 
@@ -71,6 +71,42 @@ function entity(ids: Record<string, string>): Record<string, string> {
 
 const nonEmpty = (m: Record<string, unknown> | null | undefined): m is Record<string, unknown> =>
   m != null && Object.keys(m).length > 0;
+
+/** A mem0ai add-result item in Python mem0's shape: `event` at the top level, not in `metadata`. */
+function hoistEvent(item: Record<string, unknown>): Record<string, unknown> {
+  const { metadata, ...rest } = item;
+  if (!isRecord(metadata) || !("event" in metadata)) return item;
+  const { event, ...others } = metadata;
+  return { ...rest, event, ...(Object.keys(others).length > 0 ? { metadata: others } : {}) };
+}
+
+const isRecord = (v: unknown): v is Record<string, unknown> =>
+  typeof v === "object" && v !== null && !Array.isArray(v);
+
+/**
+ * mem0ai history rows in Python mem0's shape: `old_memory`/`new_memory`/`event`, boolean
+ * `is_deleted`, `actor_id`/`role`, oldest first (Python orders by created_at, then updated_at).
+ */
+function toPythonHistory(rows: Record<string, unknown>[]): Record<string, unknown>[] {
+  const out = rows.map((r) => ({
+    id: r.id,
+    memory_id: r.memory_id,
+    old_memory: r.old_memory ?? r.previous_value ?? null,
+    new_memory: r.new_memory ?? r.new_value ?? null,
+    event: r.event ?? r.action,
+    created_at: r.created_at ?? null,
+    updated_at: r.updated_at ?? null,
+    is_deleted: Boolean(r.is_deleted),
+    actor_id: r.actor_id ?? null,
+    role: r.role ?? null,
+  }));
+  // SQLite text order, as Python's ORDER BY; nulls first. Stable, so equal keys keep mem0ai's order.
+  const key = (v: unknown): string => (v == null ? "" : String(v));
+  const cmp = (a: unknown, b: unknown): number => (key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0);
+  return out
+    .reverse()
+    .sort((a, b) => cmp(a.created_at, b.created_at) || cmp(a.updated_at, b.updated_at));
+}
 
 /**
  * Memory provider using mem0 (Qdrant or Milvus). The `Memory` is built with the pre_store_filter gate
@@ -245,6 +281,7 @@ export class Mem0Provider extends BaseMemoryProvider {
         async (sup): Promise<[unknown, string[]]> => [await memory.add(messages, kwargs), [...sup]],
       );
       const result = MemoryAddResult.fromMem0Response(response as Record<string, unknown>);
+      result.results = result.results.map(hoistEvent);
       result.suppressed = suppressed;
       if (suppressed.length > 0) {
         logger.info(
@@ -272,7 +309,8 @@ export class Mem0Provider extends BaseMemoryProvider {
     };
     try {
       logger.debug("mem0.search() query='%s', limit=%s", logContent(query), limit);
-      const response = await memory.search(query, { topK: limit, filters });
+      // mem0ai defaults threshold to 0.1; Python mem0 (threshold=None) drops nothing. 0 is its floor.
+      const response = await memory.search(query, { topK: limit, filters, threshold: 0 });
       const result = MemorySearchResult.fromMem0Response(
         response as Record<string, unknown>,
         query,
@@ -363,9 +401,9 @@ export class Mem0Provider extends BaseMemoryProvider {
   }
 
   /**
-   * Update a memory. Python mem0 REPLACES the payload with `metadata`; mem0ai 3.3.1 merges it into
-   * the existing payload, so a key cannot be removed this way. Callers should read the row and pass
-   * its full metadata back with their edit applied, which works under both.
+   * Update a memory. Given `metadata` REPLACES the payload (mem0's core keys survive), as in Python
+   * mem0; mem0ai 3.3.1 would merge it, so the store write is scoped to drop the other keys. Without
+   * `metadata` the row's metadata is kept (Python mem0 would wipe it; see docs/memory.md).
    * @throws MemoryUpdateError when mem0 fails or returns nothing.
    */
   async update(
@@ -380,7 +418,10 @@ export class Mem0Provider extends BaseMemoryProvider {
     let response: unknown;
     try {
       logger.debug("mem0.update() memory_id=%s", logId(memoryId));
-      response = await memory.update(memoryId, kwargs);
+      const metadata = options.metadata;
+      response = await (metadata != null
+        ? replacingPayload(metadata, () => memory.update(memoryId, kwargs))
+        : memory.update(memoryId, kwargs));
     } catch (e) {
       logger.error(
         "mem0.update() failed for %s: %s",
@@ -404,7 +445,9 @@ export class Mem0Provider extends BaseMemoryProvider {
     const memory = this._ensureInitialized();
     try {
       logger.debug("mem0.history() memory_id=%s", logId(memoryId));
-      const history = (await memory.history(memoryId)) as Record<string, unknown>[];
+      const history = toPythonHistory(
+        (await memory.history(memoryId)) as Record<string, unknown>[],
+      );
       logger.debug("mem0.history() returned %s versions", history.length);
       return history;
     } catch (e) {
@@ -443,13 +486,26 @@ export class Mem0Provider extends BaseMemoryProvider {
   }
 }
 
-// Python's @observe(name=..., capture_output=True) on add and search.
+// Python's @observe(name=..., capture_output=True) on add and search; span inputs are keyed by
+// Python's parameter names (the keyword-only ones are read from the options object).
+const SCOPE = ["user_id", "agent_id", "conversation_id"];
+const SPANS: Record<string, ObserveOptions> = {
+  add: {
+    name: "memory_add",
+    argNames: ["messages"],
+    kwNames: [...SCOPE, "metadata", "custom_prompt", "infer", "pre_store_filter"],
+    defaults: { infer: true },
+  },
+  search: {
+    name: "memory_search",
+    argNames: ["query"],
+    kwNames: [...SCOPE, "limit", "filters"],
+    defaults: { limit: 5 },
+  },
+};
 const proto = Mem0Provider.prototype as unknown as Record<string, (...a: unknown[]) => unknown>;
-for (const [method, name] of [
-  ["add", "memory_add"],
-  ["search", "memory_search"],
-] as const) {
-  proto[method] = observe({ name, captureOutput: true })(
+for (const [method, opts] of Object.entries(SPANS)) {
+  proto[method] = observe({ ...opts, captureOutput: true })(
     proto[method] as (...a: unknown[]) => unknown,
   );
 }

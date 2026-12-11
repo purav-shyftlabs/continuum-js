@@ -9,6 +9,11 @@ import {
   setActivePolicy,
 } from "@continuum/core";
 import { enterRunCompressor, exitRunCompressor } from "@continuum/headroom";
+import {
+  forkTraceContext,
+  isObservabilityDeferred,
+  observabilityReady,
+} from "@continuum/observability";
 import type { ToolContextState } from "@continuum/tools";
 import { checkpointEnabled, isTraceEnabled, TraceRecorder } from "@continuum/trace";
 import type { BaseAgent } from "../base.js";
@@ -318,7 +323,20 @@ export class AgentRunner {
    * it first and pass the same `userId`); omit it for a stateless run. `requireSession` overrides
    * the session guardrail (see {@link RunOptions}).
    */
-  async run(agent: BaseAgent, input: RunInput, options: RunOptions = {}): Promise<AgentResponse> {
+  run(agent: BaseAgent, input: RunInput, options: RunOptions = {}): Promise<AgentResponse> {
+    // TS-only: each run gets its own trace context, so a top-level run owns a fresh trace and
+    // leaves nothing behind for the caller's next run (Python leaks it); a nested run still
+    // inherits the parent trace.
+    return forkTraceContext(() => this._runInContext(agent, input, options));
+  }
+
+  private async _runInContext(
+    agent: BaseAgent,
+    input: RunInput,
+    options: RunOptions,
+  ): Promise<AgentResponse> {
+    // TS-only: settle a pending `langfuse` import before prepare, so its spans are traced too.
+    if (isObservabilityDeferred()) await observabilityReady();
     // Workflow agents carry their orchestration in execute(); the plain loop would flatten them.
     if (AgentRunner._isWorkflowAgent(agent)) {
       const { requireSession: _ignored, ...scope } = options;
@@ -437,19 +455,17 @@ export class AgentRunner {
    * (every workflow orchestrator) resumes through its own `resumeFrom`.
    */
   fork(runId: string, fromStep: string, options: ForkOptions = {}): Promise<AgentResponse> {
-    return forkRun(
-      {
-        runner: this,
-        agentRegistry: this._agentRegistry,
-        registerAgent: (a) => this.registerAgent(a),
-        contextService: this._contextService,
-        executor: this._executor,
-        finalizer: this._finalizer,
-      },
-      runId,
-      fromStep,
-      options,
-    );
+    const deps = {
+      runner: this,
+      agentRegistry: this._agentRegistry,
+      registerAgent: (a: BaseAgent) => this.registerAgent(a),
+      contextService: this._contextService,
+      lifecycle: this._lifecycle,
+      executor: this._executor,
+      finalizer: this._finalizer,
+    };
+    // TS-only: like run(), the replay owns its own trace context.
+    return forkTraceContext(() => forkRun(deps, runId, fromStep, options));
   }
 
   /**

@@ -147,6 +147,17 @@ export function _allowed(memory: object, data: string): Promise<boolean> {
   return decision;
 }
 
+/**
+ * Whether an "add" embedding of `text` is a fact the filter must see. mem0ai also embeds the entity
+ * names of accepted facts with action "add", after the facts; Python's filter never sees those. The
+ * facts come first (createMemory, or the first embedBatch), so once a decision exists a text with
+ * none is an entity and passes.
+ */
+function isFact(memory: object, text: string): boolean {
+  const active = activePreStoreFilter(memory);
+  return active != null && (active.decisions.size === 0 || active.decisions.has(text));
+}
+
 /** The embedder calls mem0 makes; `action` is "add", "update" or "search". */
 interface Embedder {
   embed(text: string, action?: string): Promise<number[]>;
@@ -159,14 +170,17 @@ const SUPPRESSED = "pre_store_filter suppressed a fact";
 function gateEmbedder(memory: object, inner: Embedder): Embedder {
   const gated = Object.create(inner) as Embedder;
   gated.embed = async (text, action) => {
-    if (action === "add" && !(await _allowed(memory, text))) throw new Error(SUPPRESSED);
+    if (action === "add" && isFact(memory, text) && !(await _allowed(memory, text))) {
+      throw new Error(SUPPRESSED);
+    }
     return inner.embed(text, action);
   };
   gated.embedBatch = async (texts, action) => {
-    if (action === "add" && activePreStoreFilter(memory)) {
+    if (action === "add" && texts.some((t) => isFact(memory, t))) {
       // Ask about every text (each lands in `suppressed` when rejected), then make mem0 fall back
       // to per-text embedding, where a rejected text throws and its record is skipped.
-      const verdicts = await Promise.all(texts.map((t) => _allowed(memory, t)));
+      const facts = texts.filter((t) => isFact(memory, t));
+      const verdicts = await Promise.all(facts.map((t) => _allowed(memory, t)));
       if (verdicts.includes(false)) throw new Error(SUPPRESSED);
     }
     return inner.embedBatch(texts, action);

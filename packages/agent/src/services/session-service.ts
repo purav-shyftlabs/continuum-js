@@ -259,6 +259,11 @@ function truthy(v: unknown): boolean {
   return Boolean(v);
 }
 
-SessionService.prototype.saveMessages = observe({ name: "save_messages", captureOutput: false })(
-  SessionService.prototype.saveMessages,
-);
+// argNames/kwNames: Python's parameter names, so the span input is keyed like Python's.
+SessionService.prototype.saveMessages = observe({
+  name: "save_messages",
+  captureOutput: false,
+  argNames: ["agent", "messages", "user_message_index", "session_id"],
+  kwNames: ["trace_id", "tool_execution_summary", "run_id", "disable_memory", "data_labels"],
+  defaults: { disable_memory: false },
+})(SessionService.prototype.saveMessages);

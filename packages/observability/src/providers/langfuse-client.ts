@@ -58,6 +58,11 @@ export function ensureLangfuseLoaded(): Promise<boolean> {
   return loading;
 }
 
+/** True while the `langfuse` import started by {@link ensureLangfuseLoaded} has not finished. */
+export function isLangfuseLoading(): boolean {
+  return sdkCtor === undefined;
+}
+
 /** Test hook: forget the loaded SDK so the next `ensureLangfuseLoaded()` imports again. */
 export function _resetLangfuseLoader(): void {
   sdkCtor = undefined;
@@ -170,7 +175,8 @@ export class LangfuseClient {
       return false;
     }
     if (sdkCtor === undefined) {
-      logger.warning("Langfuse package still loading; await ensureLangfuseLoaded() first");
+      // initializeObservability defers and retries once the import settles (observabilityReady).
+      logger.debug("Langfuse package still loading; await ensureLangfuseLoaded() first");
       return false;
     }
     if (sdkCtor === null) {

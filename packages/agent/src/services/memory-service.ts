@@ -300,7 +300,10 @@ export class MemoryService implements IMemoryService {
 MemoryService.prototype.retrieveMemories = observe({
   name: "retrieve_memories",
   captureOutput: true,
+  argNames: ["agent", "query", "context"],
 })(MemoryService.prototype.retrieveMemories);
-MemoryService.prototype.storeMemories = observe({ name: "store_memories", captureOutput: false })(
-  MemoryService.prototype.storeMemories,
-);
+MemoryService.prototype.storeMemories = observe({
+  name: "store_memories",
+  captureOutput: false,
+  argNames: ["agent", "messages", "context"],
+})(MemoryService.prototype.storeMemories);

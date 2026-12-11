@@ -4,6 +4,7 @@
 import "@continuum/runtime"; // the global container
 import "@continuum/llm-openai/register";
 import "@continuum/llm-anthropic/register";
+import "@continuum/session-redis"; // registers the "redis" session provider
 import {
   type fakeMcpServer,
   hasLlmKey,

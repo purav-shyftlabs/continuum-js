@@ -125,6 +125,12 @@ export class ToolExecutor {
       name: "execute_tool_calls",
       toolType: "mcp",
       captureOutput: true,
+      // Python's parameter names; the keyword ones are read from the options object.
+      argNames: ["tool_calls"],
+      kwNames: [
+        ...["trace_id", "span_id", "metadata", "policy_store", "subject", "data_labels"],
+        "approval",
+      ],
     })(this.runToolCalls.bind(this)) as typeof this.executeToolCalls;
   }
 

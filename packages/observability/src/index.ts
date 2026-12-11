@@ -31,7 +31,13 @@ export {
   reportError,
   reportException,
 } from "./error-reporter.js";
-export { initializeObservability, isInitialized, resetInitialization } from "./initialization.js";
+export {
+  initializeObservability,
+  isInitialized,
+  isObservabilityDeferred,
+  observabilityReady,
+  resetInitialization,
+} from "./initialization.js";
 export type {
   CustomMetricSummary,
   ErrorStats,

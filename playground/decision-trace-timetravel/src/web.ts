@@ -239,6 +239,7 @@ export function createApp(state: AppState): Hono {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  await import("../../_shared/providers.ts");
   setupLogging({ level: LogLevel.INFO });
   const state = createState();
   await startup(state);

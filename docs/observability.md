@@ -174,8 +174,17 @@ exceptions, and timing. Nests under any active span via `SpanScope`.
 > **TS difference:** JavaScript has no `inspect.signature`, so parameter names
 > cannot be read from the function. Pass `argNames` (and `defaults`) to capture
 > the input as a `{name: value}` object like Python does, or `inputMapper` for
-> full control; without them the input is captured positionally. `manager` is
-> accepted and ignored, as in Python.
+> full control; without them the input is captured positionally. Python keyword
+> parameters that the TS method takes in one trailing options object go in
+> `kwNames` (snake_case): each is read from the options object by its camelCase
+> key (`trace_id` from `traceId`), falling back to `defaults`, then `null`, so
+> the span input has Python's keys in Python's order. Live objects (an agent, a
+> run context, a config) are captured opaquely as `<Name object at 0x...>` or
+> their `toString()`, never property by property, so a client holding an API
+> key cannot leak into a span. Object outputs go through a zero-argument
+> `toDict()` when the model has one (the snake_case dict, standing in for
+> pydantic's `model_dump()`), then `toJSON()`, then the public own fields.
+> `manager` is accepted and ignored, as in Python.
 
 ### `traceTool`
 
@@ -252,6 +261,24 @@ try {
 > seen by concurrent callers, exactly as with `contextvars` and
 > `asyncio.gather()`. `forkTraceContext(fn)` runs `fn` in a copy of the current
 > context (the `copy_context().run` counterpart).
+
+> **TS difference (intentional): each top-level run owns its trace.** In Python
+> a run leaves its trace context set when it returns, so every later run in the
+> same async context (a script calling `run()` twice, a workflow followed by a
+> run) and its scores land on the first run's trace. `AgentRunner.run()`,
+> `runStream()`, workflow runs and `fork()` each run in their own forked trace
+> context: a top-level call creates one `agent-run-<agent>` trace, and nothing
+> is left behind for the caller's next run, so `getCurrentTraceId()` is `null`
+> again after it returns. A run started inside a trace you set (a
+> `traceScope`, an `observe`d function, `setTraceContext`) still joins that
+> trace instead of creating its own, and nested workflow steps share the
+> workflow's trace.
+
+> **TS difference (intentional): `fork()` is traced.** `runner.fork(...)` owns
+> an `agent-run-<agent>` trace like `run()`, with `turn.N`, `llm_chat`,
+> `report_metrics` and `trace_run_end`, and its metadata adds `parent_run_id`
+> and `forked_from_step`. Python's fork opens no trace of its own; its spans
+> only appear when a previous run's trace context leaked into it.
 
 `getParentObservationId()` returns the current span id if you're
 inside one, otherwise the trace id: exactly what Langfuse wants for
@@ -453,6 +480,16 @@ resetInitialization();        // tests
 
 The lifecycle manager calls `initializeObservability()` for you.
 
+> **TS difference:** the optional `langfuse` package is loaded with a dynamic
+> `import()` when `@continuum/observability` loads. An `initializeObservability()`
+> that runs before that import has finished (static imports, then an
+> `LLMClient` or `AgentRunner` built right away) is deferred instead of being
+> dropped: `observabilityReady()` awaits the import and finishes it, and the
+> runner awaits it before it creates a run's trace, so the first run is traced
+> too. Call `await observabilityReady()` yourself only when you create traces
+> directly with `TracingManager` at start-up. `isObservabilityDeferred()` tells
+> whether one is pending. A missing `langfuse` package is not retried.
+
 ---
 
 ## 9 · Common patterns
@@ -537,3 +574,24 @@ try {
   exited without flushing. Short-lived scripts and serverless handlers should
   `await` the lifecycle shutdown (or `flushLangfuse()` from `@continuum/llm`)
   before returning.
+- **Flushing on exit.** Events are batched and sent in the background. A
+  process that ends by itself (the event loop drains) flushes them through a
+  `beforeExit` hook. Nothing flushes on `process.exit()`, `SIGINT`/`SIGTERM`
+  or when a serverless platform freezes the handler after it returns, so
+  flush first: `await shutdownOrchestrator()` (from `@continuum/runtime`) when
+  you started with `initializeOrchestrator()`, otherwise
+  `await flushLangfuse()` (from `@continuum/llm`) or
+  `await getProviderManager().flush()`.
+
+  ```ts
+  import { flushLangfuse } from "@continuum/llm";
+
+  process.once("SIGTERM", async () => {
+    await flushLangfuse(); // send buffered traces before exiting
+    process.exit(0);
+  });
+  ```
+- **`response.traceId` is not the Langfuse trace id** (Python parity). The run's
+  trace id comes from `TraceData`, and the Langfuse trace is created without
+  it, so the Langfuse UI shows its own id. Look a run up in Langfuse by its
+  `run_id` metadata, user or session instead. Python 2.1.0 behaves the same.

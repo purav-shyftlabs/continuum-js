@@ -12,6 +12,7 @@
 // `MemoryClient.add` (the strip runs); arm two, the negative control, writes straight to the
 // provider (no strip). Measured on a live Milvus in Python: 30 codepoints in, 0 stored through the
 // client, all 30 through the provider. That gap is the proof.
+import "../../_shared/providers.ts";
 import { randomUUID } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { stripHiddenChars } from "@continuum/llm";

@@ -9,6 +9,7 @@ import { bindPrincipal } from "@continuum/session";
 import { zValidator } from "@hono/zod-validator";
 import { Hono, type ValidationTargets } from "hono";
 import { z } from "zod";
+import { fastapiDetail } from "../../_shared/fastapi-422.ts";
 import { LocalShopAgent } from "./agent.ts";
 import { defaultConfig } from "./config.ts";
 
@@ -67,7 +68,7 @@ export const valid = <T extends z.ZodTypeAny, K extends keyof ValidationTargets>
   schema: T,
 ) =>
   zValidator(target, schema, (r, c) => {
-    if (!r.success) return c.json({ detail: r.error.issues }, 422);
+    if (!r.success) return c.json({ detail: fastapiDetail(r.error.issues, target, r.data) }, 422);
   });
 
 const errText = (e: unknown): string => (e instanceof Error ? e.message : String(e));

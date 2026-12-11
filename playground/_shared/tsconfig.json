@@ -1,4 +1,9 @@
 {
   "extends": "./tsconfig.playground.json",
+  "compilerOptions": {
+    // providers.test.ts reaches SDK src (parameter properties) through the base paths, so this flag
+    // would fail on SDK files; Node type stripping still rejects non-erasable syntax here.
+    "erasableSyntaxOnly": false
+  },
   "include": ["*.ts", "test"]
 }

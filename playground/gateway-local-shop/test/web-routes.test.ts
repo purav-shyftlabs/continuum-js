@@ -98,7 +98,7 @@ async function replay(expected: Recorded[]): Promise<void> {
     if (r.json === null) {
       expect(await res.text(), where).toBe(tsCommand(r.text ?? ""));
     } else if (r.status === 422) {
-      expect(Object.keys((await res.json()) as Dict), where).toEqual(Object.keys(r.json));
+      expect(await res.json(), where).toEqual(r.json);
     } else {
       expect(await res.json(), where).toEqual(JSON.parse(tsCommand(JSON.stringify(r.json))));
     }

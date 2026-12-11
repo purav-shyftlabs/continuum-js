@@ -273,10 +273,10 @@ const longContext = new BaseAgent({
 ```ts
 import { AgentRunner, BaseAgent } from "@continuum/agent";
 
-const addTierNote = (prompt: string, ctx: unknown): string =>
-  (ctx as { metadata?: Record<string, unknown> }).metadata?.tier === "enterprise"
-    ? `${prompt}\nThis is an enterprise account: SLA priority.`
-    : prompt;
+// Modifiers get no RunContext (ctx is null, as in Python): take per-run values from a closure.
+const tier: string = "enterprise";
+const addTierNote = (prompt: string): string =>
+  tier === "enterprise" ? `${prompt}\nThis is an enterprise account: SLA priority.` : prompt;
 
 const adaptive = new BaseAgent({
   name: "adaptive",
@@ -288,7 +288,7 @@ const adaptive = new BaseAgent({
   ],
   instructionModifiers: [addTierNote],
 });
-await new AgentRunner().run(adaptive, "...", { metadata: { tier: "enterprise" } });
+await new AgentRunner().run(adaptive, "...");
 ```
 
 ### Common error patterns

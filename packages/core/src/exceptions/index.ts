@@ -37,6 +37,11 @@ export const ErrorCategory = {
 /** One of the {@link ErrorCategory} values. */
 export type ErrorCategory = (typeof ErrorCategory)[keyof typeof ErrorCategory];
 
+// SDK error classes (openai, @anthropic-ai/sdk) never set `name`; Python reports type(e).__name__.
+function errorTypeName(e: Error): string {
+  return e.name && e.name !== "Error" ? e.name : e.constructor?.name || e.name;
+}
+
 /** Called with every reportable error at construction (set by observability init). */
 export type ErrorReporter = (error: OrchestratorError) => void;
 
@@ -135,7 +140,7 @@ export class OrchestratorError extends Error {
     }
     if (this.originalError) {
       const safeMsg = redactSensitiveValues(pyStr(this.originalError));
-      parts.push(`Caused by: ${this.originalError.name}: ${safeMsg}`);
+      parts.push(`Caused by: ${errorTypeName(this.originalError)}: ${safeMsg}`);
     }
     return parts.join(" | ");
   }
@@ -163,7 +168,7 @@ export class OrchestratorError extends Error {
     if (this.spanId) data.span_id = this.spanId;
     if (this.originalError) {
       data.original_error = {
-        type: this.originalError.name,
+        type: errorTypeName(this.originalError),
         message: redactSensitiveValues(pyStr(this.originalError)),
       };
     }

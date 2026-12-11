@@ -175,5 +175,6 @@ async function main(): Promise<void> {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   await import("@continuum/runtime");
   await import("@continuum/llm-openai/register");
+  await import("../../_shared/providers.ts");
   await main();
 }

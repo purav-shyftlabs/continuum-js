@@ -3,6 +3,8 @@
 // stores `createdAt`/`updatedAt`. The wrapper writes the Python spelling and hands mem0ai its own
 // spelling on every read, so a row keeps its timestamps whichever runtime wrote or reads it.
 
+import { ContextVar } from "@continuum/core";
+
 type Payload = Record<string, unknown>;
 type Hit = { payload?: Payload } | null | undefined;
 type Store = Record<string | symbol, unknown>;
@@ -35,6 +37,43 @@ export function fromStoredPayload(payload: Payload | undefined): Payload | undef
   return out;
 }
 
+// Python mem0's update REPLACES the payload with the caller's metadata plus these keys; mem0ai merges.
+// The mem0ai-only keys (textLemmatized, attributedTo, expiration_date) stay so BM25 and expiry work.
+const CORE_KEYS = new Set([
+  "data",
+  "hash",
+  "createdAt",
+  "updatedAt",
+  "created_at",
+  "updated_at",
+  "user_id",
+  "agent_id",
+  "run_id",
+  "actor_id",
+  "role",
+  "textLemmatized",
+  "attributedTo",
+  "expiration_date",
+]);
+const replaceWith = new ContextVar<Payload | null>("continuum_mem0_replace_payload", {
+  default: null,
+});
+
+/**
+ * Run `fn` (a mem0 `update`) so the store write REPLACES the row's payload with `metadata` plus
+ * mem0's core keys, as Python mem0 does, instead of mem0ai's merge.
+ */
+export function replacingPayload<R>(metadata: Payload, fn: () => R): R {
+  return replaceWith.run(metadata, fn);
+}
+
+/** The payload with every non-core key the active replace scope did not pass dropped. */
+export function applyReplace(payload: Payload | undefined): Payload | undefined {
+  const keep = replaceWith.get();
+  if (!payload || !keep) return payload;
+  return Object.fromEntries(Object.entries(payload).filter(([k]) => CORE_KEYS.has(k) || k in keep));
+}
+
 const readHit = <T extends Hit>(hit: T): T =>
   hit?.payload ? { ...hit, payload: fromStoredPayload(hit.payload) } : hit;
 
@@ -51,7 +90,7 @@ function wrapStore(store: unknown): unknown {
   if (has("update")) {
     const update = call("update");
     s.update = (id: unknown, vector: unknown, payload?: Payload) =>
-      update(id, vector, toStoredPayload(payload));
+      update(id, vector, toStoredPayload(applyReplace(payload)));
   }
   if (has("get")) {
     const get = call("get");

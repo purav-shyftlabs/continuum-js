@@ -277,6 +277,7 @@ async function startMcpServer(): Promise<ChildProcess | null> {
 async function t2RealWorkflows(): Promise<void> {
   await import("@continuum/runtime");
   await import("@continuum/llm-openai/register");
+  await import("../../_shared/providers.ts");
   const { createWorkflow } = await import("../src/workflows/index.ts");
   const { bindPrincipal } = await import("@continuum/session");
 
@@ -358,4 +359,6 @@ async function main(): Promise<number> {
   return count("FAIL") ? 1 : 0;
 }
 
-process.exitCode = await main();
+// Exit explicitly: the shared Redis session socket stays open after shutdown (SHARED_SERVICES_ENABLED)
+// and would keep Node's event loop alive, where Python's asyncio.run returns and the interpreter exits.
+process.exit(await main());

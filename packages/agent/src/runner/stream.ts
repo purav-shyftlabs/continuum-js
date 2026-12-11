@@ -3,6 +3,11 @@
 // the producer/channel design (spec 01 §4.1) is in stream-channel.ts.
 import { type PolicyStore, pyStr, useActivePolicy } from "@continuum/core";
 import { useRunCompressorIfEnabled } from "@continuum/headroom";
+import {
+  forkTraceContext,
+  isObservabilityDeferred,
+  observabilityReady,
+} from "@continuum/observability";
 import { StepKind, type TraceRecorder } from "@continuum/trace";
 import type { BaseAgent } from "../base.js";
 import { pyTruthy } from "../execution/format.js";
@@ -41,7 +46,11 @@ export function runStream(
   input: RunInput,
   options: RunStreamOptions = {},
 ): AsyncGenerator<AgentEvent, void, undefined> {
-  return channel<AgentEvent>((emit) => produce(runner, agent, input, options, emit));
+  // TS-only: the producer runs in its own trace context, so a top-level stream owns its trace
+  // and leaves no trace context behind for the caller's next run (Python leaks it).
+  return channel<AgentEvent>((emit) =>
+    forkTraceContext(() => produce(runner, agent, input, options, emit)),
+  );
 }
 
 async function produce(
@@ -86,6 +95,8 @@ async function produce(
   }
 
   const startTime = Date.now();
+  // TS-only: settle a pending `langfuse` import before prepare, so its spans are traced too.
+  if (isObservabilityDeferred()) await observabilityReady();
   const result = await runner._prepareRun(agent, input, options);
   if (!result.success) {
     const runId = generateRunId();

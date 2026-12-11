@@ -17,6 +17,7 @@
 //
 // The mode must be set BEFORE the agent is built, so this module sets CLINIC_APPROVAL first.
 import "@continuum/llm-openai/register";
+import "../../_shared/providers.ts";
 import { randomUUID } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
@@ -142,5 +143,6 @@ export async function main(argv: string[] = process.argv.slice(2)): Promise<numb
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  process.exitCode = await main();
+  // Exit explicitly: open shared Redis/Temporal sockets would keep the event loop alive.
+  process.exit(await main());
 }

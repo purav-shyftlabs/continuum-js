@@ -11,6 +11,11 @@ Shared pieces for the playground apps (spec 08 §7.0). Private workspace package
   and `EMBEDDER_API_KEY`. A missing `.env` is fine.
 - `load-env.ts`: the side-effect entry that calls `loadEnv()`. Load it with `node --import` so it runs
   before any `@continuum/*` module reads settings.
+- `providers.ts`: the side-effect entry that registers the Redis session and mem0 memory providers
+  (Python's `import continuum` does this implicitly). Import it from every runnable entry point (web,
+  cli, live scripts), not from modules the tests load.
+- `fastapi-422.ts`: `fastapiDetail(issues, target, input)` turns zod issues into FastAPI's 422
+  `detail` items; checked against golden bodies from real FastAPI (`test/fixtures/`).
 - `tsconfig.playground.json`: the tsconfig every app extends.
 
 ## Conventions for an app at `playground/<app>/`

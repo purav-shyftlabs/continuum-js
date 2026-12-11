@@ -16,6 +16,7 @@
 //
 // Step 4 is the control; the fence in step 3 is defence in depth. The model turn at the end is
 // PRINTED, NOT ASSERTED: asserting it would test a vendor's current disposition, not this SDK.
+import "../../_shared/providers.ts";
 import { randomUUID } from "node:crypto";
 import { Socket } from "node:net";
 import { fileURLToPath } from "node:url";

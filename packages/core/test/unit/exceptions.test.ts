@@ -155,6 +155,28 @@ describe("exceptions", () => {
     );
   });
 
+  it("names a cause by its class when the SDK error never set `name` (Python type(e).__name__)", () => {
+    const ident = fc.stringMatching(/^[A-Z][A-Za-z0-9]{0,20}$/).filter((n) => n !== "Error");
+    fc.assert(
+      fc.property(ident, fc.boolean(), fc.stringMatching(/^[a-z ]{1,20}$/), (cls, named, m) => {
+        // Like openai's AuthenticationError: a subclass that leaves `name` as "Error".
+        const Ctor = { [cls]: class extends Error {} }[cls] as new (m: string) => Error;
+        const cause = new Ctor(m);
+        if (named) cause.name = `${cls}Named`;
+        const want = named ? `${cls}Named` : cls;
+        const e = new OrchestratorError("x", { originalError: cause });
+        expect(e.toString().endsWith(` | Caused by: ${want}: ${m}`)).toBe(true);
+        expect((e.toDict().original_error as { type: string }).type).toBe(want);
+      }),
+    );
+    expect(
+      new OrchestratorError("x", { originalError: new Error("p") }).toDict().original_error,
+    ).toEqual({
+      type: "Error",
+      message: "p",
+    });
+  });
+
   it("repr mirrors Python __repr__ and is what util.inspect shows", () => {
     fc.assert(
       fc.property(fc.string(), (m) => {

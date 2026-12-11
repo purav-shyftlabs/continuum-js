@@ -18,6 +18,7 @@ import { Hono } from "hono";
 import { stream } from "hono/streaming";
 import type { ValidationTargets } from "hono/types";
 import { z } from "zod";
+import { fastapiDetail } from "../../_shared/fastapi-422.ts";
 import type { IncidentAgent } from "./agent.ts";
 import { sidecarHealth } from "./config.ts";
 import { formatRunbookResults } from "./data.ts";
@@ -42,7 +43,7 @@ const SidecarToggle = z.object({ dead: z.boolean() });
 /** zod validation answering like FastAPI: 422 with a `detail` list. */
 const valid = <T extends z.ZodTypeAny, K extends keyof ValidationTargets>(target: K, schema: T) =>
   zValidator(target, schema, (r, c) => {
-    if (!r.success) return c.json({ detail: r.error.issues }, 422);
+    if (!r.success) return c.json({ detail: fastapiDetail(r.error.issues, target, r.data) }, 422);
   });
 
 const ready = (s: WebState): s is WebState & { agent: IncidentAgent } =>

@@ -3,21 +3,10 @@
 // the embedder. Checked on a stub and, when mem0ai/oss and better-sqlite3 load (Node), against the
 // real Memory with a fake LLM and embedder, the in-process vector store and no history (telemetry
 // stubbed out: no network).
-import { createRequire } from "node:module";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
-import {
-  activePreStoreFilter,
-  buildFilteredMemoryClass,
-  filteredMemory,
-  Memory,
-  usePreStoreFilter,
-} from "../../src/index.js";
-
-interface Embedder {
-  embed(text: string, action?: string): Promise<number[]>;
-  embedBatch(texts: string[], action?: string): Promise<number[][]>;
-}
+import { filteredMemory, Memory, usePreStoreFilter } from "../../src/index.js";
+import { type Embedder, realMemory, sqliteLoads } from "./real-memory.js";
 
 const fact = fc.string({ minLength: 1, maxLength: 20 });
 const unitEmbedder = (): Embedder => ({
@@ -80,55 +69,6 @@ describe("the embedder gate (stub)", () => {
   });
 });
 
-type Real = {
-  add(
-    messages: string,
-    options: Record<string, unknown>,
-  ): Promise<{ results: { id: string | null; memory: string }[] }>;
-  getAll(options: Record<string, unknown>): Promise<{ results: { memory: string }[] }>;
-  embedder: Embedder;
-  llm: { generateResponse(...args: unknown[]): Promise<string> };
-};
-
-const realConfig = {
-  embedder: { provider: "openai", config: { apiKey: "unused", embeddingDims: 4 } },
-  vectorStore: { provider: "memory", config: { dimension: 4, dbPath: ":memory:" } },
-  llm: { provider: "openai", config: { apiKey: "unused" } },
-  disableHistory: true,
-};
-
-/** The real mem0 Memory with telemetry and notices stubbed out, gated, with fake LLM and embedder. */
-function realMemory(extracted: string[], seen: unknown[] = []): Real {
-  const Mem0 = Memory as NonNullable<typeof Memory>;
-  class Quiet extends (Mem0 as unknown as new (c: object) => object) {
-    async _initializeTelemetry() {}
-    async _captureEvent() {}
-    async _getTelemetryId() {
-      return "test";
-    }
-    async _getNoticeTelemetryId() {}
-    async _displayFirstRunNotice() {}
-    async _displayScaleThresholdNotice() {}
-    async _displayTemporalUsageNotice() {}
-    async _displayDecayUsageNotice() {}
-  }
-  const memory = new (buildFilteredMemoryClass(Quiet))(realConfig) as unknown as Real;
-  memory.embedder = {
-    embed: async () => {
-      seen.push(activePreStoreFilter(memory));
-      return [1, 0, 0, 0];
-    },
-    embedBatch: async (texts) => {
-      seen.push(activePreStoreFilter(memory));
-      return texts.map((_, i) => [0, 1, i, 0]);
-    },
-  };
-  memory.llm = {
-    generateResponse: async () => JSON.stringify({ memory: extracted.map((text) => ({ text })) }),
-  };
-  return memory;
-}
-
 // Facts unlikely to collide with entity texts, so the checks below are about facts only.
 const facts = fc
   .uniqueArray(fc.tuple(fc.integer({ min: 0, max: 999 }), fc.boolean()), {
@@ -137,21 +77,6 @@ const facts = fc
     selector: ([n]) => n,
   })
   .map((xs) => xs.map(([n, reject]): [string, boolean] => [`fact number ${n} about tea`, reject]));
-
-// mem0's in-process stores need better-sqlite3's native addon, which Bun and Deno cannot load.
-function sqliteLoads(): boolean {
-  try {
-    const Database = createRequire(import.meta.url)("better-sqlite3") as new (
-      p: string,
-    ) => {
-      close(): void;
-    };
-    new Database(":memory:").close();
-    return true;
-  } catch {
-    return false;
-  }
-}
 
 describe.skipIf(!Memory || !sqliteLoads())("the gate inside the real mem0ai Memory", () => {
   it("the async-context scope reaches every embedder call mem0 makes", async () => {
