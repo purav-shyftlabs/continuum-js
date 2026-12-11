@@ -76,6 +76,7 @@ export {
   registerProvider,
   tierForMode,
 } from "./providers/registry.js";
+export * from "./providers/sdk-transport.js";
 export * from "./structured-output.js";
 export * from "./types.js";
 export {
