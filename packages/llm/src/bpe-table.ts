@@ -5,6 +5,39 @@
 // 2 MB for cl100k_base), and builds the rank -> token index for decode on the first decode.
 import { Tiktoken, type TiktokenBPE } from "js-tiktoken/lite";
 
+const B64 = new Int16Array(128).fill(-1);
+for (let i = 0; i < 64; i++) {
+  B64["ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/".charCodeAt(i)] = i;
+}
+
+/**
+ * Decode the base64 text `s[start, end)` into `out` at `pos` (as `atob`, which js-tiktoken's
+ * base64-js matches on the rank tables' padded tokens); returns the new end position.
+ */
+function decodeBase64Into(
+  s: string,
+  start: number,
+  end: number,
+  out: Uint8Array,
+  pos: number,
+): number {
+  let acc = 0;
+  let bits = 0;
+  for (let i = start; i < end; i++) {
+    const c = s.charCodeAt(i);
+    if (c === 61) break; // "=" padding
+    const v = c < 128 ? (B64[c] as number) : -1;
+    if (v < 0) throw new Error(`Invalid base64 in rank table: ${s.slice(start, end)}`);
+    acc = (acc << 6) | v;
+    bits += 6;
+    if (bits >= 8) {
+      bits -= 8;
+      out[pos++] = (acc >> bits) & 0xff;
+    }
+  }
+  return pos;
+}
+
 /** Byte-pair ranks: token bytes -> rank, and rank -> token bytes. */
 export class BpeTable {
   /** Number of tokens. */
@@ -16,42 +49,86 @@ export class BpeTable {
   private readonly mask: number;
   private byRank: Int32Array | null = null; // rank -> entry index + 1, built on first decode
 
-  /** Parse a js-tiktoken `bpe_ranks` string ("! <offset> <base64 token> ..." lines). */
+  /**
+   * Parse a js-tiktoken `bpe_ranks` string ("! <offset> <base64 token> ..." lines, fields split on
+   * " " as js-tiktoken splits them) in one pass: each token is base64-decoded straight into the byte
+   * buffer and indexed. As in js-tiktoken, a token listed twice keeps its last rank.
+   */
   constructor(bpeRanks: string) {
-    // As js-tiktoken: a token listed twice keeps its last rank.
-    const tokenRanks = new Map<string, number>();
-    for (const line of bpeRanks.split("\n")) {
-      if (!line) continue;
-      const [, offsetStr, ...tokens] = line.split(" ");
-      const offset = Number.parseInt(offsetStr as string, 10);
-      for (let i = 0; i < tokens.length; i++) tokenRanks.set(tokens[i] as string, offset + i);
-    }
-    const decoded: string[] = [];
-    let total = 0;
-    for (const token of tokenRanks.keys()) {
-      const bin = atob(token);
-      decoded.push(bin);
-      total += bin.length;
-    }
-    const n = decoded.length;
-    this.size = n;
-    this.bytes = new Uint8Array(total);
-    this.offsets = new Int32Array(n + 1);
-    this.ranks = Int32Array.from(tokenRanks.values());
+    const s = bpeRanks;
+    const len = s.length;
+    // Upper bound of the token count: one per space (each line has "!" and the offset first).
+    let spaces = 0;
+    for (let i = s.indexOf(" "); i !== -1; i = s.indexOf(" ", i + 1)) spaces++;
+    const maxTokens = spaces;
+    const bytes = new Uint8Array(Math.ceil((len * 3) / 4) + 3);
+    const offsets = new Int32Array(maxTokens + 1);
+    const ranks = new Int32Array(maxTokens);
     let cap = 1;
-    while (cap < n * 2) cap <<= 1;
-    this.slots = new Int32Array(cap);
-    this.mask = cap - 1;
+    while (cap < maxTokens * 2) cap <<= 1;
+    const slots = new Int32Array(cap);
+    const mask = cap - 1;
+    let n = 0;
     let pos = 0;
-    for (let e = 0; e < n; e++) {
-      const bin = decoded[e] as string;
-      this.offsets[e] = pos;
-      for (let i = 0; i < bin.length; i++) this.bytes[pos++] = bin.charCodeAt(i);
-      this.offsets[e + 1] = pos;
-      let slot = this.hash(this.bytes, pos - bin.length, pos) & this.mask;
-      while (this.slots[slot] !== 0) slot = (slot + 1) & this.mask;
-      this.slots[slot] = e + 1;
+    let lineStart = 0;
+    while (lineStart < len) {
+      let lineEnd = s.indexOf("\n", lineStart);
+      if (lineEnd === -1) lineEnd = len;
+      if (lineEnd > lineStart) {
+        // fields: [ignored, offset, ...tokens]
+        const f1 = s.indexOf(" ", lineStart);
+        if (f1 !== -1 && f1 < lineEnd) {
+          let f2 = s.indexOf(" ", f1 + 1);
+          if (f2 === -1 || f2 > lineEnd) f2 = lineEnd;
+          const offset = Number.parseInt(s.slice(f1 + 1, f2), 10);
+          let rank = offset;
+          let t = f2 + 1;
+          while (t <= lineEnd && f2 < lineEnd) {
+            let tEnd = s.indexOf(" ", t);
+            if (tEnd === -1 || tEnd > lineEnd) tEnd = lineEnd;
+            const start = pos;
+            pos = decodeBase64Into(s, t, tEnd, bytes, pos);
+            let h = 0x811c9dc5;
+            for (let i = start; i < pos; i++) h = Math.imul(h ^ (bytes[i] as number), 0x01000193);
+            let slot = (h >>> 0) & mask;
+            let dup = false;
+            for (;;) {
+              const e = slots[slot] as number;
+              if (e === 0) break;
+              const o = offsets[e - 1] as number;
+              const l = (offsets[e] as number) - o;
+              if (l === pos - start) {
+                let i = 0;
+                while (i < l && bytes[o + i] === bytes[start + i]) i++;
+                if (i === l) {
+                  ranks[e - 1] = rank; // listed again: the last rank wins
+                  pos = start;
+                  dup = true;
+                  break;
+                }
+              }
+              slot = (slot + 1) & mask;
+            }
+            if (!dup) {
+              offsets[n] = start;
+              offsets[n + 1] = pos;
+              ranks[n] = rank;
+              slots[slot] = n + 1;
+              n++;
+            }
+            rank++;
+            t = tEnd + 1;
+          }
+        }
+      }
+      lineStart = lineEnd + 1;
     }
+    this.size = n;
+    this.bytes = bytes.slice(0, pos);
+    this.offsets = offsets.slice(0, n + 1);
+    this.ranks = ranks.slice(0, n);
+    this.slots = slots;
+    this.mask = mask;
   }
 
   // FNV-1a over bytes[start, end).

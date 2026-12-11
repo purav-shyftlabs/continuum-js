@@ -76,6 +76,34 @@ describe("lean tokenizer", () => {
     expect(new Map(table.entries())).toEqual(rankMapOf(stockFor(name)));
   });
 
+  it("parses generated rank tables (duplicates, offsets, padding) as js-tiktoken does", () => {
+    const b64 = (b: Uint8Array) => btoa(String.fromCharCode(...b));
+    fc.assert(
+      fc.property(
+        fc.array(
+          fc.record({
+            offset: fc.nat(5000),
+            tokens: fc.array(fc.uint8Array({ minLength: 1, maxLength: 7 }), {
+              minLength: 1,
+              maxLength: 12,
+            }),
+          }),
+          { minLength: 1, maxLength: 8 },
+        ),
+        (lines) => {
+          const bpe = lines.map((l) => `! ${l.offset} ${l.tokens.map(b64).join(" ")}`).join("\n");
+          const ref = new Tiktoken({ bpe_ranks: bpe, special_tokens: {}, pat_str: "\\S+" });
+          const table = new BpeTable(bpe);
+          expect(new Map(table.entries())).toEqual(rankMapOf(ref));
+          for (const [key, rank] of rankMapOf(ref)) {
+            const bytes = Uint8Array.from(key.split(","), Number);
+            expect(table.get(bytes)).toBe(rank);
+          }
+        },
+      ),
+    );
+  });
+
   it.each(["gpt2", "r50k_base", "p50k_base", "p50k_edit", "cl100k_base", "o200k_base"])(
     "%s: encode and decode match stock js-tiktoken on generated input",
     (name) => {
