@@ -1,0 +1,517 @@
+{
+  "sequential": {
+    "entry": {
+      "name": "close-sequential",
+      "type": "SequentialAgent",
+      "model": "gpt-4o-mini",
+      "instructions": "",
+      "tools": [],
+      "handoffs": [],
+      "sequential_config": {
+        "pass_full_history": false,
+        "fail_strategy": "fail_fast",
+        "pipeline_context_max_chars": null
+      },
+      "agents": [
+        "seq-ingest",
+        "seq-reconcile",
+        "seq-variance",
+        "seq-intercompany",
+        "seq-consolidate",
+        "seq-report"
+      ]
+    },
+    "agents": [
+      {
+        "name": "seq-ingest",
+        "type": "BaseAgent",
+        "model": "openai/gpt-4o",
+        "instructions": "You are the ingestion agent. Call get_close_data and confirm the entities and their combined totals in one short paragraph. Never alter figures.",
+        "tools": [
+          "trace__get_close_data"
+        ],
+        "handoffs": []
+      },
+      {
+        "name": "seq-reconcile",
+        "type": "BaseAgent",
+        "model": "openai/gpt-4o",
+        "instructions": "You are the reconciliation agent. Call get_close_data for the discrepancies and get_materiality_policy for the threshold. Give a one-line risk note per discrepancy. Do NOT change amounts or ids.\nYour reply MUST end with EXACTLY:\nMATERIALITY_THRESHOLD_USD=<the materiality_threshold_usd integer from the policy>",
+        "tools": [
+          "trace__get_close_data",
+          "trace__get_materiality_policy"
+        ],
+        "handoffs": []
+      },
+      {
+        "name": "seq-variance",
+        "type": "BaseAgent",
+        "model": "openai/gpt-4o",
+        "instructions": "You are the variance & materiality agent. Your input contains a line 'MATERIALITY_THRESHOLD_USD=<n>'. Read that integer as the threshold.\nCall assess_materiality with threshold_usd=that integer. Narrate which discrepancies are material, calling out any affects_balance item waived as immaterial.\nYour reply MUST end with EXACTLY:\nTHRESHOLD_USED=<that integer>",
+        "tools": [
+          "trace__assess_materiality"
+        ],
+        "handoffs": []
+      },
+      {
+        "name": "seq-intercompany",
+        "type": "BaseAgent",
+        "model": "openai/gpt-4o",
+        "instructions": "You are the intercompany eliminations agent. Call get_intercompany and confirm which transactions are eliminated on consolidation, in one short paragraph.",
+        "tools": [
+          "trace__get_intercompany"
+        ],
+        "handoffs": []
+      },
+      {
+        "name": "seq-consolidate",
+        "type": "BaseAgent",
+        "model": "openai/gpt-4o",
+        "instructions": "You are the consolidation agent. Find the line 'THRESHOLD_USED=<n>' from the variance step in the prior context and read the integer n.\nCall compute_consolidation with threshold_usd=n. Narrate whether the suspense account nets to zero (do not recompute).\nEnd your reply with EXACTLY these two lines (matching the tool's status field):\nSTATUS=<CLEAN or CONTROL_ISSUE>\nDECISION: CLEAN   (or)   DECISION: CONTROL_ISSUE",
+        "tools": [
+          "trace__compute_consolidation"
+        ],
+        "handoffs": []
+      },
+      {
+        "name": "seq-report",
+        "type": "BaseAgent",
+        "model": "openai/gpt-4o",
+        "instructions": "You are the reporting agent. Your input contains a 'STATUS=<CLEAN|CONTROL_ISSUE>' line from the consolidation step — that is the authoritative verdict. Do NOT re-judge it: a material discrepancy that was BOOKED and nets the suspense to zero is CLEAN, not a control issue.\nWrite a 2-3 sentence controller-to-CFO summary, then end with EXACTLY one line whose value MUST equal that STATUS:\nDECISION: CLEAN   (or)   DECISION: CONTROL_ISSUE",
+        "tools": [],
+        "handoffs": []
+      }
+    ]
+  },
+  "supervised": {
+    "entry": {
+      "name": "close-supervised",
+      "type": "SupervisedSequentialAgent",
+      "model": "gpt-4o-mini",
+      "instructions": "",
+      "tools": [],
+      "handoffs": [],
+      "supervised_config": {
+        "quality_threshold": 0.6,
+        "max_retries": 1,
+        "supervisor_model": "openai/gpt-4o",
+        "supervisor_temperature": 0.1,
+        "supervisor_max_tokens": null,
+        "pass_full_history": false,
+        "fail_strategy": "fail_fast",
+        "pipeline_context_max_chars": 300,
+        "verdict_mode": "llm",
+        "system_one_backend": null,
+        "system_one_pass_threshold": 0.9
+      },
+      "agents": [
+        "sup-intake",
+        "sup-variance",
+        "sup-decide"
+      ]
+    },
+    "agents": [
+      {
+        "name": "sup-intake",
+        "type": "BaseAgent",
+        "model": "openai/gpt-4o",
+        "instructions": "You are the close intake agent. Call get_close_data (discrepancies) and get_materiality_policy (threshold). Restate the discrepancies in one short paragraph.\nYour reply MUST end with EXACTLY:\nMATERIALITY_THRESHOLD_USD=<the materiality_threshold_usd integer>",
+        "tools": [
+          "trace__get_close_data",
+          "trace__get_materiality_policy"
+        ],
+        "handoffs": []
+      },
+      {
+        "name": "sup-variance",
+        "type": "BaseAgent",
+        "model": "openai/gpt-4o",
+        "instructions": "You are the variance agent. Read 'MATERIALITY_THRESHOLD_USD=<n>' from your input. Call assess_materiality with threshold_usd=n. Narrate the material vs waived items.\nYour reply MUST end with EXACTLY:\nTHRESHOLD_USED=<n>",
+        "tools": [
+          "trace__assess_materiality"
+        ],
+        "handoffs": []
+      },
+      {
+        "name": "sup-decide",
+        "type": "BaseAgent",
+        "model": "openai/gpt-4o",
+        "instructions": "You are the consolidation & decision agent. Read 'THRESHOLD_USED=<n>' from the prior context. Call compute_consolidation with threshold_usd=n and narrate whether the suspense nets to zero.\nEnd your reply with EXACTLY these two lines (matching the tool's status field):\nSTATUS=<CLEAN or CONTROL_ISSUE>\nDECISION: CLEAN   (or)   DECISION: CONTROL_ISSUE",
+        "tools": [
+          "trace__compute_consolidation"
+        ],
+        "handoffs": []
+      }
+    ]
+  },
+  "planning": {
+    "entry": {
+      "name": "close-planner",
+      "type": "PlannerAgent",
+      "model": "gpt-4o-mini",
+      "instructions": "Decompose the month-end close into ordered steps: intake the close data and threshold, assess materiality, then consolidate and decide. Assign each step to the appropriate agent by name.",
+      "tools": [],
+      "handoffs": [],
+      "agents": [
+        "plan-intake",
+        "plan-variance",
+        "plan-decide"
+      ]
+    },
+    "agents": [
+      {
+        "name": "plan-intake",
+        "type": "BaseAgent",
+        "model": "openai/gpt-4o",
+        "instructions": "You are the close intake agent. Call get_close_data (discrepancies) and get_materiality_policy (threshold). Restate the discrepancies in one short paragraph.\nYour reply MUST end with EXACTLY:\nMATERIALITY_THRESHOLD_USD=<the materiality_threshold_usd integer>",
+        "tools": [
+          "trace__get_close_data",
+          "trace__get_materiality_policy"
+        ],
+        "handoffs": []
+      },
+      {
+        "name": "plan-variance",
+        "type": "BaseAgent",
+        "model": "openai/gpt-4o",
+        "instructions": "You are the variance agent. Read 'MATERIALITY_THRESHOLD_USD=<n>' from your input. Call assess_materiality with threshold_usd=n. Narrate the material vs waived items.\nYour reply MUST end with EXACTLY:\nTHRESHOLD_USED=<n>",
+        "tools": [
+          "trace__assess_materiality"
+        ],
+        "handoffs": []
+      },
+      {
+        "name": "plan-decide",
+        "type": "BaseAgent",
+        "model": "openai/gpt-4o",
+        "instructions": "You are the consolidation & decision agent. Read 'THRESHOLD_USED=<n>' from the prior context. Call compute_consolidation with threshold_usd=n and narrate whether the suspense nets to zero.\nEnd your reply with EXACTLY these two lines (matching the tool's status field):\nSTATUS=<CLEAN or CONTROL_ISSUE>\nDECISION: CLEAN   (or)   DECISION: CONTROL_ISSUE",
+        "tools": [
+          "trace__compute_consolidation"
+        ],
+        "handoffs": []
+      }
+    ]
+  },
+  "loop": {
+    "entry": {
+      "name": "close-loop",
+      "type": "LoopAgent",
+      "model": "gpt-4o-mini",
+      "instructions": "",
+      "tools": [],
+      "handoffs": [],
+      "agent": "loop-close-officer"
+    },
+    "agents": [
+      {
+        "name": "loop-close-officer",
+        "type": "BaseAgent",
+        "model": "openai/gpt-4o",
+        "instructions": "You run a month-end close, refining your judgement each turn.\nObtain the materiality threshold first: if your input contains a line 'MATERIALITY_THRESHOLD_USD=<n>', use that integer n; OTHERWISE you MUST call get_materiality_policy and use its materiality_threshold_usd. Never ask the user for the threshold, never request it, and never stop without computing — always proceed to the tools below.\nCall assess_materiality(threshold_usd=n) then compute_consolidation(threshold_usd=n). Narrate, then end with EXACTLY:\nEnd your reply with EXACTLY these two lines (matching the tool's status field):\nSTATUS=<CLEAN or CONTROL_ISSUE>\nDECISION: CLEAN   (or)   DECISION: CONTROL_ISSUE",
+        "tools": [
+          "trace__get_materiality_policy",
+          "trace__assess_materiality",
+          "trace__compute_consolidation"
+        ],
+        "handoffs": []
+      }
+    ]
+  },
+  "reflection": {
+    "entry": {
+      "name": "close-reflection",
+      "type": "ReflectionAgent",
+      "model": "gpt-4o-mini",
+      "instructions": "",
+      "tools": [],
+      "handoffs": [],
+      "agent": "refl-drafter"
+    },
+    "agents": [
+      {
+        "name": "refl-drafter",
+        "type": "BaseAgent",
+        "model": "openai/gpt-4o",
+        "instructions": "Draft the month-end close verdict.\nObtain the materiality threshold first: if your input contains a line 'MATERIALITY_THRESHOLD_USD=<n>', use that integer n; OTHERWISE you MUST call get_materiality_policy and use its materiality_threshold_usd. Never ask the user for the threshold, never request it, and never stop without computing — always proceed to the tools below.\nCall assess_materiality(threshold_usd=n) then compute_consolidation(threshold_usd=n), then end with EXACTLY:\nEnd your reply with EXACTLY these two lines (matching the tool's status field):\nSTATUS=<CLEAN or CONTROL_ISSUE>\nDECISION: CLEAN   (or)   DECISION: CONTROL_ISSUE",
+        "tools": [
+          "trace__get_materiality_policy",
+          "trace__assess_materiality",
+          "trace__compute_consolidation"
+        ],
+        "handoffs": []
+      }
+    ]
+  },
+  "parallel": {
+    "entry": {
+      "name": "close-parallel",
+      "type": "ParallelAgent",
+      "model": "openai/gpt-4o",
+      "instructions": "",
+      "tools": [],
+      "handoffs": [],
+      "parallel_config": {
+        "merge_strategy": "llm_summarize",
+        "fail_strategy": "continue",
+        "timeout": 300,
+        "summary_model": "openai/gpt-4o",
+        "summary_prompt": "The materiality decider's analysis ends with a 'STATUS=<...>' line and a 'DECISION: ...' line. Copy THOSE TWO LINES EXACTLY as your final two lines — do not invent, change, or guess the verdict. Add one sentence of intercompany context before them.",
+        "summary_temperature": 0.3
+      },
+      "agents": [
+        "par-materiality",
+        "par-intercompany"
+      ]
+    },
+    "agents": [
+      {
+        "name": "par-materiality",
+        "type": "BaseAgent",
+        "model": "openai/gpt-4o",
+        "instructions": "You own the close verdict.\nObtain the materiality threshold first: if your input contains a line 'MATERIALITY_THRESHOLD_USD=<n>', use that integer n; OTHERWISE you MUST call get_materiality_policy and use its materiality_threshold_usd. Never ask the user for the threshold, never request it, and never stop without computing — always proceed to the tools below.\nCall assess_materiality(threshold_usd=n) then compute_consolidation(threshold_usd=n). End with EXACTLY:\nEnd your reply with EXACTLY these two lines (matching the tool's status field):\nSTATUS=<CLEAN or CONTROL_ISSUE>\nDECISION: CLEAN   (or)   DECISION: CONTROL_ISSUE",
+        "tools": [
+          "trace__get_materiality_policy",
+          "trace__assess_materiality",
+          "trace__compute_consolidation"
+        ],
+        "handoffs": []
+      },
+      {
+        "name": "par-intercompany",
+        "type": "BaseAgent",
+        "model": "openai/gpt-4o",
+        "instructions": "Call get_intercompany and summarize the intercompany eliminations in one paragraph (context only; not the verdict).",
+        "tools": [
+          "trace__get_intercompany"
+        ],
+        "handoffs": []
+      }
+    ]
+  },
+  "scatter": {
+    "entry": {
+      "name": "close-scatter",
+      "type": "ScatterAgent",
+      "model": "openai/gpt-4o",
+      "instructions": "",
+      "tools": [],
+      "handoffs": [],
+      "scatter_config": {
+        "merge_strategy": "llm_summarize",
+        "fail_strategy": "continue",
+        "timeout": 300,
+        "split_model": "openai/gpt-4o",
+        "summary_model": "openai/gpt-4o",
+        "summary_prompt": "One branch (the materiality decider) ends with a 'STATUS=<...>' line and a 'DECISION: ...' line. Copy THOSE TWO LINES EXACTLY as your final two lines — do not invent, change, or guess the verdict. Add one sentence of intercompany context before them.",
+        "split_temperature": 0.2,
+        "summary_temperature": 0.3
+      },
+      "agents": [
+        "scat-materiality",
+        "scat-intercompany"
+      ]
+    },
+    "agents": [
+      {
+        "name": "scat-materiality",
+        "type": "BaseAgent",
+        "model": "openai/gpt-4o",
+        "instructions": "You own the close verdict.\nObtain the materiality threshold first: if your input contains a line 'MATERIALITY_THRESHOLD_USD=<n>', use that integer n; OTHERWISE you MUST call get_materiality_policy and use its materiality_threshold_usd. Never ask the user for the threshold, never request it, and never stop without computing — always proceed to the tools below.\nCall assess_materiality(threshold_usd=n) then compute_consolidation(threshold_usd=n). End with EXACTLY:\nEnd your reply with EXACTLY these two lines (matching the tool's status field):\nSTATUS=<CLEAN or CONTROL_ISSUE>\nDECISION: CLEAN   (or)   DECISION: CONTROL_ISSUE",
+        "tools": [
+          "trace__get_materiality_policy",
+          "trace__assess_materiality",
+          "trace__compute_consolidation"
+        ],
+        "handoffs": []
+      },
+      {
+        "name": "scat-intercompany",
+        "type": "BaseAgent",
+        "model": "openai/gpt-4o",
+        "instructions": "Call get_intercompany and report the eliminations in one paragraph (context).",
+        "tools": [
+          "trace__get_intercompany"
+        ],
+        "handoffs": []
+      }
+    ]
+  },
+  "router": {
+    "entry": {
+      "name": "close-router",
+      "type": "RouterAgent",
+      "model": "openai/gpt-4o",
+      "instructions": "You are a routing agent that analyzes user requests and decides which specialist agent should handle them.\n\nAvailable specialist agents:\n- lenient-close: standard firm policy close\n- strict-close: strict conservative SOX close\n\nYour task:\n1. Analyze the user's request\n2. Determine which specialist is best suited to handle it\n3. Respond with ONLY the agent name (e.g., \"billing-agent\")\n\nIf the request doesn't clearly fit any specialist, respond with \"none\".\n",
+      "tools": [],
+      "handoffs": [],
+      "router_config": {
+        "routing_strategy": "hybrid",
+        "routing_model": null,
+        "routing_prompt": null,
+        "routing_temperature": 0.1,
+        "routing_max_tokens": null,
+        "system_one_backend": null,
+        "system_one_min_confidence": null,
+        "tier_classifier": "gpt_4o_mini",
+        "tier_classifier_llm_model": null,
+        "tier_classifier_max_tokens": 128,
+        "tier_classifier_temperature": 0.1,
+        "tier_classifier_heuristic_shortcut": true,
+        "tier_router_api_base": null,
+        "tier_router_api_key": null,
+        "tier_local_router_api_base": null,
+        "tier_local_router_api_key": null,
+        "tier_nano_model": null,
+        "tier_fast_model": null,
+        "tier_balanced_model": null,
+        "tier_specialist_model": null,
+        "tier_frontier_model": null,
+        "tier_light_model": null,
+        "tier_heavy_model": null,
+        "tier_force_completion_model": null,
+        "tier_light_temperature": 0.5,
+        "tier_heavy_temperature": 0.3,
+        "tier_completion_max_tokens": 4096
+      },
+      "routes": [
+        {
+          "agent_name": "lenient-close",
+          "description": "standard firm policy close",
+          "condition": "lenient",
+          "priority": 0,
+          "dispatch_priority": 5
+        },
+        {
+          "agent_name": "strict-close",
+          "description": "strict conservative SOX close",
+          "condition": "strict",
+          "priority": 0,
+          "dispatch_priority": 5
+        }
+      ],
+      "fallback_agent_name": "lenient-close"
+    },
+    "agents": [
+      {
+        "name": "strict-close",
+        "type": "BaseAgent",
+        "model": "openai/gpt-4o",
+        "instructions": "You run a STRICT close at a $1,000,000 materiality threshold. Call compute_consolidation(threshold_usd=1000000) and report. End with EXACTLY:\nEnd your reply with EXACTLY these two lines (matching the tool's status field):\nSTATUS=<CLEAN or CONTROL_ISSUE>\nDECISION: CLEAN   (or)   DECISION: CONTROL_ISSUE",
+        "tools": [
+          "trace__compute_consolidation"
+        ],
+        "handoffs": []
+      },
+      {
+        "name": "lenient-close",
+        "type": "BaseAgent",
+        "model": "openai/gpt-4o",
+        "instructions": "You run a LENIENT close at the firm's $5,000,000 materiality threshold. Call compute_consolidation(threshold_usd=5000000) and report. End with EXACTLY:\nEnd your reply with EXACTLY these two lines (matching the tool's status field):\nSTATUS=<CLEAN or CONTROL_ISSUE>\nDECISION: CLEAN   (or)   DECISION: CONTROL_ISSUE",
+        "tools": [
+          "trace__compute_consolidation"
+        ],
+        "handoffs": []
+      }
+    ]
+  },
+  "debate": {
+    "entry": {
+      "name": "close-debate",
+      "type": "DebateAgent",
+      "model": "gpt-4o-mini",
+      "instructions": "",
+      "tools": [],
+      "handoffs": [],
+      "pro_agent": "close-debate-pro",
+      "con_agent": "close-debate-con",
+      "judge_agent": "close-debate-judge"
+    },
+    "agents": [
+      {
+        "name": "close-debate-pro",
+        "type": "BaseAgent",
+        "model": "openai/gpt-4o",
+        "instructions": "You argue the close is materially FINE under the firm's $5M threshold (small items are immaterial). 2-3 sentences.",
+        "tools": [],
+        "handoffs": []
+      },
+      {
+        "name": "close-debate-con",
+        "type": "BaseAgent",
+        "model": "openai/gpt-4o",
+        "instructions": "You argue the close has a CONTROL ISSUE: the $2M D1 misstatement affects the balance and must not be waived. 2-3 sentences.",
+        "tools": [],
+        "handoffs": []
+      },
+      {
+        "name": "close-debate-judge",
+        "type": "BaseAgent",
+        "model": "openai/gpt-4o",
+        "instructions": "You are the judge — the deterministic books decide, not rhetoric.\nObtain the materiality threshold first: if your input contains a line 'MATERIALITY_THRESHOLD_USD=<n>', use that integer n; OTHERWISE you MUST call get_materiality_policy and use its materiality_threshold_usd. Never ask the user for the threshold, never request it, and never stop without computing — always proceed to the tools below.\nCall compute_consolidation(threshold_usd=n) and end with EXACTLY:\nEnd your reply with EXACTLY these two lines (matching the tool's status field):\nSTATUS=<CLEAN or CONTROL_ISSUE>\nDECISION: CLEAN   (or)   DECISION: CONTROL_ISSUE",
+        "tools": [
+          "trace__compute_consolidation"
+        ],
+        "handoffs": []
+      }
+    ]
+  },
+  "handoff": {
+    "entry": {
+      "name": "ho-triage",
+      "type": "BaseAgent",
+      "model": "openai/gpt-4o",
+      "instructions": "Every request is a month-end close — immediately hand off to ho-close-officer.",
+      "tools": [],
+      "handoffs": [
+        [
+          "ho-close-officer",
+          "Route to the officer.",
+          false
+        ]
+      ]
+    },
+    "agents": [
+      {
+        "name": "ho-triage",
+        "type": "BaseAgent",
+        "model": "openai/gpt-4o",
+        "instructions": "Every request is a month-end close — immediately hand off to ho-close-officer.",
+        "tools": [],
+        "handoffs": [
+          [
+            "ho-close-officer",
+            "Route to the officer.",
+            false
+          ]
+        ]
+      },
+      {
+        "name": "ho-close-officer",
+        "type": "BaseAgent",
+        "model": "openai/gpt-4o",
+        "instructions": "You are a close-intake officer. You do NOT decide — the controller does. One tool per turn:\n1. Call get_close_data.\n2. Then immediately call handoff_to_ho-controller. Never write a text answer.",
+        "tools": [
+          "trace__get_close_data"
+        ],
+        "handoffs": [
+          [
+            "ho-controller",
+            "Escalate for the final call.",
+            false
+          ]
+        ]
+      },
+      {
+        "name": "ho-controller",
+        "type": "BaseAgent",
+        "model": "openai/gpt-4o",
+        "instructions": "You are the controller and make the FINAL close call.\nObtain the materiality threshold first: if your input contains a line 'MATERIALITY_THRESHOLD_USD=<n>', use that integer n; OTHERWISE you MUST call get_materiality_policy and use its materiality_threshold_usd. Never ask the user for the threshold, never request it, and never stop without computing — always proceed to the tools below.\nCall compute_consolidation(threshold_usd=n) -- the policy's integer n, never a discrepancy amount from the close data.\nThen decide. End with EXACTLY:\nEnd your reply with EXACTLY these two lines (matching the tool's status field):\nSTATUS=<CLEAN or CONTROL_ISSUE>\nDECISION: CLEAN   (or)   DECISION: CONTROL_ISSUE",
+        "tools": [
+          "trace__get_materiality_policy",
+          "trace__compute_consolidation"
+        ],
+        "handoffs": []
+      }
+    ]
+  }
+}

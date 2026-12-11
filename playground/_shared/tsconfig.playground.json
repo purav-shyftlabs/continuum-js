@@ -1,0 +1,64 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "composite": false,
+    "declaration": false,
+    "declarationMap": false,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "types": ["node"],
+    "paths": {
+      "@continuum/*": ["../../packages/*/src/index.ts"],
+      "@continuum/agent/handoff": ["../../packages/agent/src/handoff/index.ts"],
+      "@continuum/agent/persistence": ["../../packages/agent/src/persistence/index.ts"],
+      "@continuum/agent/smart-layer": ["../../packages/agent/src/smart-layer/index.ts"],
+      "@continuum/agent/system-one-approval": ["../../packages/agent/src/system-one-approval.ts"],
+      "@continuum/agent/workflow": ["../../packages/agent/src/workflow/index.ts"],
+      "@continuum/connectors/langfuse": ["../../packages/connectors/src/langfuse.ts"],
+      "@continuum/connectors/redis": ["../../packages/connectors/src/redis.ts"],
+      "@continuum/connectors/temporal": ["../../packages/connectors/src/temporal.ts"],
+      "@continuum/connectors/vector-store": ["../../packages/connectors/src/vector-store.ts"],
+      "@continuum/continuum/temporal": ["../../packages/continuum/src/temporal.ts"],
+      "@continuum/evaluation/deepeval": ["../../packages/evaluation/src/deepeval.ts"],
+      "@continuum/evaluation/ragas": ["../../packages/evaluation/src/ragas.ts"],
+      "@continuum/llm-anthropic/register": ["../../packages/llm-anthropic/src/register.ts"],
+      "@continuum/llm-openai/register": ["../../packages/llm-openai/src/register.ts"],
+      "@continuum/llm/tokenizer": ["../../packages/llm/src/tokenizer.ts"],
+      "@continuum/observability/compat": ["../../packages/observability/src/compat.ts"],
+      "@continuum/observability/data-redaction": [
+        "../../packages/observability/src/data-redaction.ts"
+      ],
+      "@continuum/observability/metrics": ["../../packages/observability/src/metrics/index.ts"],
+      "@continuum/observability/providers": ["../../packages/observability/src/providers/index.ts"],
+      "@continuum/runtime/compat": ["../../packages/runtime/src/compat.ts"],
+      "@continuum/runtime/core": ["../../packages/runtime/src/core/index.ts"],
+      "@continuum/session-redis/upstash": ["../../packages/session-redis/src/upstash.ts"],
+      "@continuum/system-one/backends/jev": ["../../packages/system-one/src/backends/jev.ts"],
+      "@continuum/system-one/backends/local-nli": [
+        "../../packages/system-one/src/backends/local-nli.ts"
+      ],
+      "@continuum/system-one/backends/typed-wire": [
+        "../../packages/system-one/src/backends/typed-wire.ts"
+      ],
+      "@continuum/system-one/testing": ["../../packages/system-one/src/testing.ts"],
+      "@continuum/temporal/types": ["../../packages/temporal/src/types/index.ts"],
+      "@continuum/temporal/workflows": ["../../packages/temporal/src/workflows/index.ts"],
+      "@continuum/test-utils/setup/load-env": ["../../packages/test-utils/src/setup/load-env.ts"],
+      "@continuum/tools/attention": ["../../packages/tools/src/attention/index.ts"],
+      "@continuum/tools/exceptions": ["../../packages/tools/src/exceptions.ts"],
+      "@continuum/tools/executor": ["../../packages/tools/src/tool-executor.ts"],
+      "@continuum/tools/hardening": ["../../packages/tools/src/hardening.ts"],
+      "@continuum/tools/mcp": ["../../packages/tools/src/mcp/index.ts"],
+      "@continuum/tools/naming": ["../../packages/tools/src/naming.ts"],
+      "@continuum/tools/pinning": ["../../packages/tools/src/pinning.ts"],
+      "@continuum/tools/pinning-fs": ["../../packages/tools/src/pinning-fs.ts"],
+      "@continuum/tools/schema": ["../../packages/tools/src/schema.ts"],
+      "@continuum/tools/types": ["../../packages/tools/src/types.ts"],
+      "@continuum/tools/util": ["../../packages/tools/src/mcp-util.ts"],
+      "@continuum/trace/config": ["../../packages/trace/src/config.ts"],
+      "@continuum/trace/recorder": ["../../packages/trace/src/recorder.ts"],
+      "@continuum/trace/store": ["../../packages/trace/src/store.ts"]
+    }
+  }
+}

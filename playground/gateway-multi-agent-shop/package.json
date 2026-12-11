@@ -1,0 +1,37 @@
+{
+  "name": "@continuum/playground-gateway-multi-agent-shop",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Every workflow mode through the Smart Gateway, with per-agent gatewayMode tiers (port of playground/gateway-multi-agent-shop).",
+  "type": "module",
+  "license": "Apache-2.0",
+  "scripts": {
+    "server": "node --import ../_shared/load-env.ts src/server.ts",
+    "web": "node --import ../_shared/load-env.ts src/web.ts",
+    "cli": "node --import ../_shared/load-env.ts src/cli.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "cd ../.. && vitest run --project playground playground/gateway-multi-agent-shop/"
+  },
+  "dependencies": {
+    "@continuum/agent": "workspace:*",
+    "@continuum/core": "workspace:*",
+    "@continuum/headroom": "workspace:*",
+    "@continuum/llm": "workspace:*",
+    "@continuum/llm-openai": "workspace:*",
+    "@continuum/runtime": "workspace:*",
+    "@continuum/session": "workspace:*",
+    "@continuum/system-one": "workspace:*",
+    "@continuum/tools": "workspace:*",
+    "@hono/node-server": "catalog:playground",
+    "@hono/zod-validator": "catalog:playground",
+    "@modelcontextprotocol/sdk": "catalog:playground",
+    "hono": "catalog:playground",
+    "zod": "catalog:playground"
+  },
+  "devDependencies": {
+    "@continuum/test-utils": "workspace:*",
+    "@types/node": "22.20.7",
+    "fast-check": "4.11.0",
+    "vitest": "5.1.2"
+  }
+}

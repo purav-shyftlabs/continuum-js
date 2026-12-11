@@ -24,6 +24,7 @@ conformance/                 shared JSON cases run against Python and TS; fixtur
 tests/{cross,e2e,docs,lint,runtime-smoke}/   repo-level tests
 tools/                       tsup preset, Biome plugins, package template
 docker/dev/                  dev/test image (Node 22 + 24, Bun, Deno, Python 3.13 + uv)
+playground/                  example apps (private @continuum/playground-*); see playground/README.md
 ```
 
 ## Rules that keep Python and TS interchangeable
@@ -325,6 +326,8 @@ Also exported: `AgentToolError`, `HandoffNotAllowedError`, `HandoffDepthExceeded
 ### Getting started tips
 
 - Start small (one `BaseAgent` + `AgentRunner`), then add memory, tools and handoffs one at a time.
+- For a runnable app, start from `playground/gateway-local-shop/` (MCP server, agent and chat UI);
+  `playground/README.md` lists every app and how to run it.
 - `continuum status` confirms Redis and Qdrant are healthy before memory examples.
 - Tracing: `continuum up standard` adds Langfuse at `http://localhost:3000`.
 - Durable workflows: `pnpm add @continuum/temporal` plus its `@temporalio/*` peers,

@@ -1,0 +1,9 @@
+{
+  "extends": "../_shared/tsconfig.playground.json",
+  "compilerOptions": {
+    // The base maps @continuum/* to package src, which uses parameter properties, so this flag
+    // would fail on SDK files; Node type stripping still rejects non-erasable syntax in this app.
+    "erasableSyntaxOnly": false
+  },
+  "include": ["src", "test", "scripts"]
+}

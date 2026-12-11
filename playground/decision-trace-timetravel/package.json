@@ -1,0 +1,36 @@
+{
+  "name": "@continuum/playground-decision-trace-timetravel",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Decision-Trace TimeTravel: a month-end close in all 9 multi-agent patterns plus handoff, forked and diffed over the decision trace.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "scripts": {
+    "server": "node src/server.ts",
+    "web": "node --import ./src/load-env.ts src/web.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "cd ../.. && vitest run --project playground playground/decision-trace-timetravel/"
+  },
+  "dependencies": {
+    "@continuum/agent": "workspace:*",
+    "@continuum/core": "workspace:*",
+    "@continuum/llm": "workspace:*",
+    "@continuum/llm-openai": "workspace:*",
+    "@continuum/runtime": "workspace:*",
+    "@continuum/tools": "workspace:*",
+    "@continuum/trace": "workspace:*",
+    "@hono/node-server": "catalog:playground",
+    "@hono/zod-validator": "catalog:playground",
+    "@modelcontextprotocol/sdk": "catalog:playground",
+    "hono": "catalog:playground",
+    "ioredis": "5.11.1",
+    "openai": "4.77.4",
+    "zod": "catalog:playground"
+  },
+  "devDependencies": {
+    "@continuum/test-utils": "workspace:*",
+    "@types/node": "22.20.7",
+    "fast-check": "4.11.0",
+    "vitest": "5.1.2"
+  }
+}

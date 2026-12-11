@@ -1,0 +1,1519 @@
+{
+  "streams": {
+    "tools": [
+      [
+        "CONTENT_DELTA",
+        {
+          "content": "Looking"
+        }
+      ],
+      [
+        "CONTENT_DELTA",
+        {
+          "content": ""
+        }
+      ],
+      [
+        "TOOL_CALL_START",
+        {
+          "tool_name": "shop__search_products"
+        }
+      ],
+      [
+        "TOOL_CALL_END",
+        {
+          "tool_name": "shop__search_products",
+          "result": "[]"
+        }
+      ],
+      [
+        "CONTENT_DELTA",
+        {
+          "content": " Found 3 dog toys — ünïcode \"q\""
+        }
+      ],
+      [
+        "RUN_END",
+        {
+          "content": "x",
+          "turn_count": 2
+        }
+      ],
+      [
+        "CONTENT_DELTA",
+        {
+          "content": "after the end"
+        }
+      ]
+    ],
+    "run_error": [
+      [
+        "RUN_ERROR",
+        {
+          "error": "boom",
+          "error_type": "RuntimeError"
+        }
+      ]
+    ],
+    "no_error_text": [["RUN_ERROR", {}]],
+    "raises": "kaput"
+  },
+  "entries": [
+    [
+      "id-1",
+      "likes dogs",
+      {
+        "_data_labels": ["external"],
+        "_user_id": "u1"
+      }
+    ],
+    ["id-2", "name is Tom", null],
+    [
+      "id-3",
+      "Jack is a student",
+      {
+        "_reviewed": {
+          "by": "tom",
+          "at": "2026-09-02T10:00:00",
+          "cleared": ["external"]
+        }
+      }
+    ],
+    ["id-4", "odd", "not a dict"]
+  ],
+  "cases": {
+    "not_connected": [
+      {
+        "method": "GET",
+        "path": "/status",
+        "body": null,
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "ready": false,
+          "error": null,
+          "tools": []
+        },
+        "text": null
+      },
+      {
+        "method": "POST",
+        "path": "/chat",
+        "body": {
+          "message": "hi",
+          "user_id": "u1",
+          "conversation_id": "c1"
+        },
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "response": "Agent not connected to MCP server. Start the MCP server with: python server.py"
+        },
+        "text": null
+      },
+      {
+        "method": "POST",
+        "path": "/chat",
+        "body": {
+          "message": "hi",
+          "user_id": "bad id!",
+          "conversation_id": "c1"
+        },
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "response": "Agent not connected to MCP server. Start the MCP server with: python server.py"
+        },
+        "text": null
+      },
+      {
+        "method": "POST",
+        "path": "/chat",
+        "body": {
+          "message": "hi"
+        },
+        "status": 422,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "detail": [
+            {
+              "type": "missing",
+              "loc": ["body", "user_id"],
+              "msg": "Field required",
+              "input": {
+                "message": "hi"
+              }
+            },
+            {
+              "type": "missing",
+              "loc": ["body", "conversation_id"],
+              "msg": "Field required",
+              "input": {
+                "message": "hi"
+              }
+            }
+          ]
+        },
+        "text": null
+      },
+      {
+        "method": "POST",
+        "path": "/chat/stream",
+        "body": {
+          "message": "hi",
+          "user_id": "u1",
+          "conversation_id": "c1"
+        },
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "headers": {},
+        "json": null,
+        "text": "data: {\"type\": \"error\", \"error\": \"Agent not connected to MCP server. Start the MCP server with: python server.py\"}\n\n"
+      },
+      {
+        "method": "POST",
+        "path": "/chat/stream",
+        "body": {
+          "message": "hi",
+          "user_id": "bad id!",
+          "conversation_id": "c1"
+        },
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "headers": {},
+        "json": null,
+        "text": "data: {\"type\": \"error\", \"error\": \"Agent not connected to MCP server. Start the MCP server with: python server.py\"}\n\n"
+      },
+      {
+        "method": "GET",
+        "path": "/memory/list?user_id=u1",
+        "body": null,
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "success": false,
+          "error": "Memory not available"
+        },
+        "text": null
+      },
+      {
+        "method": "GET",
+        "path": "/memory/list",
+        "body": null,
+        "status": 422,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "detail": [
+            {
+              "type": "missing",
+              "loc": ["query", "user_id"],
+              "msg": "Field required",
+              "input": null
+            }
+          ]
+        },
+        "text": null
+      },
+      {
+        "method": "POST",
+        "path": "/memory/delete",
+        "body": {
+          "memory_id": "id-1"
+        },
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "success": false,
+          "error": "Memory not available"
+        },
+        "text": null
+      },
+      {
+        "method": "POST",
+        "path": "/memory/approve",
+        "body": {
+          "memory_id": "id-1",
+          "user_id": "tom"
+        },
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "success": false,
+          "error": "Memory not available"
+        },
+        "text": null
+      },
+      {
+        "method": "POST",
+        "path": "/memory/clear",
+        "body": {
+          "user_id": "u1"
+        },
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "success": false,
+          "error": "Memory not available"
+        },
+        "text": null
+      }
+    ],
+    "init_error": [
+      {
+        "method": "GET",
+        "path": "/status",
+        "body": null,
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "ready": false,
+          "error": "connection refused",
+          "tools": []
+        },
+        "text": null
+      },
+      {
+        "method": "POST",
+        "path": "/chat",
+        "body": {
+          "message": "hi",
+          "user_id": "u1",
+          "conversation_id": "c1"
+        },
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "response": "Agent not connected to MCP server. connection refused"
+        },
+        "text": null
+      },
+      {
+        "method": "POST",
+        "path": "/chat",
+        "body": {
+          "message": "hi",
+          "user_id": "bad id!",
+          "conversation_id": "c1"
+        },
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "response": "Agent not connected to MCP server. connection refused"
+        },
+        "text": null
+      },
+      {
+        "method": "POST",
+        "path": "/chat",
+        "body": {
+          "message": "hi"
+        },
+        "status": 422,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "detail": [
+            {
+              "type": "missing",
+              "loc": ["body", "user_id"],
+              "msg": "Field required",
+              "input": {
+                "message": "hi"
+              }
+            },
+            {
+              "type": "missing",
+              "loc": ["body", "conversation_id"],
+              "msg": "Field required",
+              "input": {
+                "message": "hi"
+              }
+            }
+          ]
+        },
+        "text": null
+      },
+      {
+        "method": "POST",
+        "path": "/chat/stream",
+        "body": {
+          "message": "hi",
+          "user_id": "u1",
+          "conversation_id": "c1"
+        },
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "headers": {},
+        "json": null,
+        "text": "data: {\"type\": \"error\", \"error\": \"Agent not connected to MCP server. connection refused\"}\n\n"
+      },
+      {
+        "method": "POST",
+        "path": "/chat/stream",
+        "body": {
+          "message": "hi",
+          "user_id": "bad id!",
+          "conversation_id": "c1"
+        },
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "headers": {},
+        "json": null,
+        "text": "data: {\"type\": \"error\", \"error\": \"Agent not connected to MCP server. connection refused\"}\n\n"
+      },
+      {
+        "method": "GET",
+        "path": "/memory/list?user_id=u1",
+        "body": null,
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "success": false,
+          "error": "Memory not available"
+        },
+        "text": null
+      },
+      {
+        "method": "GET",
+        "path": "/memory/list",
+        "body": null,
+        "status": 422,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "detail": [
+            {
+              "type": "missing",
+              "loc": ["query", "user_id"],
+              "msg": "Field required",
+              "input": null
+            }
+          ]
+        },
+        "text": null
+      },
+      {
+        "method": "POST",
+        "path": "/memory/delete",
+        "body": {
+          "memory_id": "id-1"
+        },
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "success": false,
+          "error": "Memory not available"
+        },
+        "text": null
+      },
+      {
+        "method": "POST",
+        "path": "/memory/approve",
+        "body": {
+          "memory_id": "id-1",
+          "user_id": "tom"
+        },
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "success": false,
+          "error": "Memory not available"
+        },
+        "text": null
+      },
+      {
+        "method": "POST",
+        "path": "/memory/clear",
+        "body": {
+          "user_id": "u1"
+        },
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "success": false,
+          "error": "Memory not available"
+        },
+        "text": null
+      }
+    ],
+    "tools": [
+      {
+        "method": "GET",
+        "path": "/status",
+        "body": null,
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "ready": true,
+          "error": null,
+          "tools": ["shop__search_products", "shop__view_cart"]
+        },
+        "text": null
+      },
+      {
+        "method": "POST",
+        "path": "/chat",
+        "body": {
+          "message": "hi",
+          "user_id": "u1",
+          "conversation_id": "c1"
+        },
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "response": "Here you go"
+        },
+        "text": null
+      },
+      {
+        "method": "POST",
+        "path": "/chat",
+        "body": {
+          "message": "hi",
+          "user_id": "bad id!",
+          "conversation_id": "c1"
+        },
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "response": "Error: Invalid user_id: contains disallowed character ' '; allowed characters are letters, digits, and - _ . @ |"
+        },
+        "text": null
+      },
+      {
+        "method": "POST",
+        "path": "/chat",
+        "body": {
+          "message": "hi"
+        },
+        "status": 422,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "detail": [
+            {
+              "type": "missing",
+              "loc": ["body", "user_id"],
+              "msg": "Field required",
+              "input": {
+                "message": "hi"
+              }
+            },
+            {
+              "type": "missing",
+              "loc": ["body", "conversation_id"],
+              "msg": "Field required",
+              "input": {
+                "message": "hi"
+              }
+            }
+          ]
+        },
+        "text": null
+      },
+      {
+        "method": "POST",
+        "path": "/chat/stream",
+        "body": {
+          "message": "hi",
+          "user_id": "u1",
+          "conversation_id": "c1"
+        },
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "headers": {
+          "cache-control": "no-cache",
+          "x-accel-buffering": "no"
+        },
+        "json": null,
+        "text": "data: {\"type\": \"start\", \"session_id\": \"sess-1\", \"user_id\": \"u1\"}\n\ndata: {\"type\": \"content\", \"content\": \"Looking\"}\n\ndata: {\"type\": \"tool_call\", \"tool_name\": \"shop__search_products\", \"status\": \"start\"}\n\ndata: {\"type\": \"tool_call\", \"tool_name\": \"shop__search_products\", \"status\": \"end\"}\n\ndata: {\"type\": \"content\", \"content\": \" Found 3 dog toys \\u2014 \\u00fcn\\u00efcode \\\"q\\\"\"}\n\ndata: {\"type\": \"done\"}\n\n"
+      },
+      {
+        "method": "POST",
+        "path": "/chat/stream",
+        "body": {
+          "message": "hi",
+          "user_id": "bad id!",
+          "conversation_id": "c1"
+        },
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "headers": {
+          "cache-control": "no-cache",
+          "x-accel-buffering": "no"
+        },
+        "json": null,
+        "text": "data: {\"type\": \"error\", \"error\": \"Invalid user_id: contains disallowed character ' '; allowed characters are letters, digits, and - _ . @ |\"}\n\n"
+      },
+      {
+        "method": "GET",
+        "path": "/memory/list?user_id=u1",
+        "body": null,
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "success": true,
+          "memories": [
+            {
+              "id": "id-1",
+              "text": "likes dogs",
+              "labels": ["external"],
+              "reviewed": null
+            },
+            {
+              "id": "id-2",
+              "text": "name is Tom",
+              "labels": null,
+              "reviewed": null
+            },
+            {
+              "id": "id-3",
+              "text": "Jack is a student",
+              "labels": null,
+              "reviewed": {
+                "by": "tom",
+                "at": "2026-09-02T10:00:00",
+                "cleared": ["external"]
+              }
+            },
+            {
+              "id": "id-4",
+              "text": "odd",
+              "labels": null,
+              "reviewed": null
+            }
+          ]
+        },
+        "text": null
+      },
+      {
+        "method": "GET",
+        "path": "/memory/list",
+        "body": null,
+        "status": 422,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "detail": [
+            {
+              "type": "missing",
+              "loc": ["query", "user_id"],
+              "msg": "Field required",
+              "input": null
+            }
+          ]
+        },
+        "text": null
+      },
+      {
+        "method": "POST",
+        "path": "/memory/delete",
+        "body": {
+          "memory_id": "id-1"
+        },
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "success": true
+        },
+        "text": null
+      },
+      {
+        "method": "POST",
+        "path": "/memory/approve",
+        "body": {
+          "memory_id": "id-1",
+          "user_id": "tom"
+        },
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "success": true
+        },
+        "text": null
+      },
+      {
+        "method": "POST",
+        "path": "/memory/clear",
+        "body": {
+          "user_id": "u1"
+        },
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "success": true,
+          "message": "All memories cleared for user 'u1'"
+        },
+        "text": null
+      }
+    ],
+    "run_error": [
+      {
+        "method": "GET",
+        "path": "/status",
+        "body": null,
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "ready": true,
+          "error": null,
+          "tools": ["shop__search_products", "shop__view_cart"]
+        },
+        "text": null
+      },
+      {
+        "method": "POST",
+        "path": "/chat",
+        "body": {
+          "message": "hi",
+          "user_id": "u1",
+          "conversation_id": "c1"
+        },
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "response": "Here you go"
+        },
+        "text": null
+      },
+      {
+        "method": "POST",
+        "path": "/chat",
+        "body": {
+          "message": "hi",
+          "user_id": "bad id!",
+          "conversation_id": "c1"
+        },
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "response": "Error: Invalid user_id: contains disallowed character ' '; allowed characters are letters, digits, and - _ . @ |"
+        },
+        "text": null
+      },
+      {
+        "method": "POST",
+        "path": "/chat",
+        "body": {
+          "message": "hi"
+        },
+        "status": 422,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "detail": [
+            {
+              "type": "missing",
+              "loc": ["body", "user_id"],
+              "msg": "Field required",
+              "input": {
+                "message": "hi"
+              }
+            },
+            {
+              "type": "missing",
+              "loc": ["body", "conversation_id"],
+              "msg": "Field required",
+              "input": {
+                "message": "hi"
+              }
+            }
+          ]
+        },
+        "text": null
+      },
+      {
+        "method": "POST",
+        "path": "/chat/stream",
+        "body": {
+          "message": "hi",
+          "user_id": "u1",
+          "conversation_id": "c1"
+        },
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "headers": {
+          "cache-control": "no-cache",
+          "x-accel-buffering": "no"
+        },
+        "json": null,
+        "text": "data: {\"type\": \"start\", \"session_id\": \"sess-1\", \"user_id\": \"u1\"}\n\ndata: {\"type\": \"error\", \"error\": \"boom\"}\n\n"
+      },
+      {
+        "method": "POST",
+        "path": "/chat/stream",
+        "body": {
+          "message": "hi",
+          "user_id": "bad id!",
+          "conversation_id": "c1"
+        },
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "headers": {
+          "cache-control": "no-cache",
+          "x-accel-buffering": "no"
+        },
+        "json": null,
+        "text": "data: {\"type\": \"error\", \"error\": \"Invalid user_id: contains disallowed character ' '; allowed characters are letters, digits, and - _ . @ |\"}\n\n"
+      },
+      {
+        "method": "GET",
+        "path": "/memory/list?user_id=u1",
+        "body": null,
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "success": true,
+          "memories": [
+            {
+              "id": "id-1",
+              "text": "likes dogs",
+              "labels": ["external"],
+              "reviewed": null
+            },
+            {
+              "id": "id-2",
+              "text": "name is Tom",
+              "labels": null,
+              "reviewed": null
+            },
+            {
+              "id": "id-3",
+              "text": "Jack is a student",
+              "labels": null,
+              "reviewed": {
+                "by": "tom",
+                "at": "2026-09-02T10:00:00",
+                "cleared": ["external"]
+              }
+            },
+            {
+              "id": "id-4",
+              "text": "odd",
+              "labels": null,
+              "reviewed": null
+            }
+          ]
+        },
+        "text": null
+      },
+      {
+        "method": "GET",
+        "path": "/memory/list",
+        "body": null,
+        "status": 422,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "detail": [
+            {
+              "type": "missing",
+              "loc": ["query", "user_id"],
+              "msg": "Field required",
+              "input": null
+            }
+          ]
+        },
+        "text": null
+      },
+      {
+        "method": "POST",
+        "path": "/memory/delete",
+        "body": {
+          "memory_id": "id-1"
+        },
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "success": true
+        },
+        "text": null
+      },
+      {
+        "method": "POST",
+        "path": "/memory/approve",
+        "body": {
+          "memory_id": "id-1",
+          "user_id": "tom"
+        },
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "success": true
+        },
+        "text": null
+      },
+      {
+        "method": "POST",
+        "path": "/memory/clear",
+        "body": {
+          "user_id": "u1"
+        },
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "success": true,
+          "message": "All memories cleared for user 'u1'"
+        },
+        "text": null
+      }
+    ],
+    "no_error_text": [
+      {
+        "method": "GET",
+        "path": "/status",
+        "body": null,
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "ready": true,
+          "error": null,
+          "tools": ["shop__search_products", "shop__view_cart"]
+        },
+        "text": null
+      },
+      {
+        "method": "POST",
+        "path": "/chat",
+        "body": {
+          "message": "hi",
+          "user_id": "u1",
+          "conversation_id": "c1"
+        },
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "response": "Here you go"
+        },
+        "text": null
+      },
+      {
+        "method": "POST",
+        "path": "/chat",
+        "body": {
+          "message": "hi",
+          "user_id": "bad id!",
+          "conversation_id": "c1"
+        },
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "response": "Error: Invalid user_id: contains disallowed character ' '; allowed characters are letters, digits, and - _ . @ |"
+        },
+        "text": null
+      },
+      {
+        "method": "POST",
+        "path": "/chat",
+        "body": {
+          "message": "hi"
+        },
+        "status": 422,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "detail": [
+            {
+              "type": "missing",
+              "loc": ["body", "user_id"],
+              "msg": "Field required",
+              "input": {
+                "message": "hi"
+              }
+            },
+            {
+              "type": "missing",
+              "loc": ["body", "conversation_id"],
+              "msg": "Field required",
+              "input": {
+                "message": "hi"
+              }
+            }
+          ]
+        },
+        "text": null
+      },
+      {
+        "method": "POST",
+        "path": "/chat/stream",
+        "body": {
+          "message": "hi",
+          "user_id": "u1",
+          "conversation_id": "c1"
+        },
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "headers": {
+          "cache-control": "no-cache",
+          "x-accel-buffering": "no"
+        },
+        "json": null,
+        "text": "data: {\"type\": \"start\", \"session_id\": \"sess-1\", \"user_id\": \"u1\"}\n\ndata: {\"type\": \"error\", \"error\": \"Unknown error\"}\n\n"
+      },
+      {
+        "method": "POST",
+        "path": "/chat/stream",
+        "body": {
+          "message": "hi",
+          "user_id": "bad id!",
+          "conversation_id": "c1"
+        },
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "headers": {
+          "cache-control": "no-cache",
+          "x-accel-buffering": "no"
+        },
+        "json": null,
+        "text": "data: {\"type\": \"error\", \"error\": \"Invalid user_id: contains disallowed character ' '; allowed characters are letters, digits, and - _ . @ |\"}\n\n"
+      },
+      {
+        "method": "GET",
+        "path": "/memory/list?user_id=u1",
+        "body": null,
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "success": true,
+          "memories": [
+            {
+              "id": "id-1",
+              "text": "likes dogs",
+              "labels": ["external"],
+              "reviewed": null
+            },
+            {
+              "id": "id-2",
+              "text": "name is Tom",
+              "labels": null,
+              "reviewed": null
+            },
+            {
+              "id": "id-3",
+              "text": "Jack is a student",
+              "labels": null,
+              "reviewed": {
+                "by": "tom",
+                "at": "2026-09-02T10:00:00",
+                "cleared": ["external"]
+              }
+            },
+            {
+              "id": "id-4",
+              "text": "odd",
+              "labels": null,
+              "reviewed": null
+            }
+          ]
+        },
+        "text": null
+      },
+      {
+        "method": "GET",
+        "path": "/memory/list",
+        "body": null,
+        "status": 422,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "detail": [
+            {
+              "type": "missing",
+              "loc": ["query", "user_id"],
+              "msg": "Field required",
+              "input": null
+            }
+          ]
+        },
+        "text": null
+      },
+      {
+        "method": "POST",
+        "path": "/memory/delete",
+        "body": {
+          "memory_id": "id-1"
+        },
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "success": true
+        },
+        "text": null
+      },
+      {
+        "method": "POST",
+        "path": "/memory/approve",
+        "body": {
+          "memory_id": "id-1",
+          "user_id": "tom"
+        },
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "success": true
+        },
+        "text": null
+      },
+      {
+        "method": "POST",
+        "path": "/memory/clear",
+        "body": {
+          "user_id": "u1"
+        },
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "success": true,
+          "message": "All memories cleared for user 'u1'"
+        },
+        "text": null
+      }
+    ],
+    "raises": [
+      {
+        "method": "GET",
+        "path": "/status",
+        "body": null,
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "ready": true,
+          "error": null,
+          "tools": ["shop__search_products", "shop__view_cart"]
+        },
+        "text": null
+      },
+      {
+        "method": "POST",
+        "path": "/chat",
+        "body": {
+          "message": "hi",
+          "user_id": "u1",
+          "conversation_id": "c1"
+        },
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "response": "Here you go"
+        },
+        "text": null
+      },
+      {
+        "method": "POST",
+        "path": "/chat",
+        "body": {
+          "message": "hi",
+          "user_id": "bad id!",
+          "conversation_id": "c1"
+        },
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "response": "Error: Invalid user_id: contains disallowed character ' '; allowed characters are letters, digits, and - _ . @ |"
+        },
+        "text": null
+      },
+      {
+        "method": "POST",
+        "path": "/chat",
+        "body": {
+          "message": "hi"
+        },
+        "status": 422,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "detail": [
+            {
+              "type": "missing",
+              "loc": ["body", "user_id"],
+              "msg": "Field required",
+              "input": {
+                "message": "hi"
+              }
+            },
+            {
+              "type": "missing",
+              "loc": ["body", "conversation_id"],
+              "msg": "Field required",
+              "input": {
+                "message": "hi"
+              }
+            }
+          ]
+        },
+        "text": null
+      },
+      {
+        "method": "POST",
+        "path": "/chat/stream",
+        "body": {
+          "message": "hi",
+          "user_id": "u1",
+          "conversation_id": "c1"
+        },
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "headers": {
+          "cache-control": "no-cache",
+          "x-accel-buffering": "no"
+        },
+        "json": null,
+        "text": "data: {\"type\": \"start\", \"session_id\": \"sess-1\", \"user_id\": \"u1\"}\n\ndata: {\"type\": \"error\", \"error\": \"kaput\"}\n\n"
+      },
+      {
+        "method": "POST",
+        "path": "/chat/stream",
+        "body": {
+          "message": "hi",
+          "user_id": "bad id!",
+          "conversation_id": "c1"
+        },
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "headers": {
+          "cache-control": "no-cache",
+          "x-accel-buffering": "no"
+        },
+        "json": null,
+        "text": "data: {\"type\": \"error\", \"error\": \"Invalid user_id: contains disallowed character ' '; allowed characters are letters, digits, and - _ . @ |\"}\n\n"
+      },
+      {
+        "method": "GET",
+        "path": "/memory/list?user_id=u1",
+        "body": null,
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "success": true,
+          "memories": [
+            {
+              "id": "id-1",
+              "text": "likes dogs",
+              "labels": ["external"],
+              "reviewed": null
+            },
+            {
+              "id": "id-2",
+              "text": "name is Tom",
+              "labels": null,
+              "reviewed": null
+            },
+            {
+              "id": "id-3",
+              "text": "Jack is a student",
+              "labels": null,
+              "reviewed": {
+                "by": "tom",
+                "at": "2026-09-02T10:00:00",
+                "cleared": ["external"]
+              }
+            },
+            {
+              "id": "id-4",
+              "text": "odd",
+              "labels": null,
+              "reviewed": null
+            }
+          ]
+        },
+        "text": null
+      },
+      {
+        "method": "GET",
+        "path": "/memory/list",
+        "body": null,
+        "status": 422,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "detail": [
+            {
+              "type": "missing",
+              "loc": ["query", "user_id"],
+              "msg": "Field required",
+              "input": null
+            }
+          ]
+        },
+        "text": null
+      },
+      {
+        "method": "POST",
+        "path": "/memory/delete",
+        "body": {
+          "memory_id": "id-1"
+        },
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "success": true
+        },
+        "text": null
+      },
+      {
+        "method": "POST",
+        "path": "/memory/approve",
+        "body": {
+          "memory_id": "id-1",
+          "user_id": "tom"
+        },
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "success": true
+        },
+        "text": null
+      },
+      {
+        "method": "POST",
+        "path": "/memory/clear",
+        "body": {
+          "user_id": "u1"
+        },
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "success": true,
+          "message": "All memories cleared for user 'u1'"
+        },
+        "text": null
+      }
+    ],
+    "memory_fails": [
+      {
+        "method": "GET",
+        "path": "/status",
+        "body": null,
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "ready": true,
+          "error": null,
+          "tools": ["shop__search_products", "shop__view_cart"]
+        },
+        "text": null
+      },
+      {
+        "method": "POST",
+        "path": "/chat",
+        "body": {
+          "message": "hi",
+          "user_id": "u1",
+          "conversation_id": "c1"
+        },
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "response": "Here you go"
+        },
+        "text": null
+      },
+      {
+        "method": "POST",
+        "path": "/chat",
+        "body": {
+          "message": "hi",
+          "user_id": "bad id!",
+          "conversation_id": "c1"
+        },
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "response": "Error: Invalid user_id: contains disallowed character ' '; allowed characters are letters, digits, and - _ . @ |"
+        },
+        "text": null
+      },
+      {
+        "method": "POST",
+        "path": "/chat",
+        "body": {
+          "message": "hi"
+        },
+        "status": 422,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "detail": [
+            {
+              "type": "missing",
+              "loc": ["body", "user_id"],
+              "msg": "Field required",
+              "input": {
+                "message": "hi"
+              }
+            },
+            {
+              "type": "missing",
+              "loc": ["body", "conversation_id"],
+              "msg": "Field required",
+              "input": {
+                "message": "hi"
+              }
+            }
+          ]
+        },
+        "text": null
+      },
+      {
+        "method": "POST",
+        "path": "/chat/stream",
+        "body": {
+          "message": "hi",
+          "user_id": "u1",
+          "conversation_id": "c1"
+        },
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "headers": {
+          "cache-control": "no-cache",
+          "x-accel-buffering": "no"
+        },
+        "json": null,
+        "text": "data: {\"type\": \"start\", \"session_id\": \"sess-1\", \"user_id\": \"u1\"}\n\ndata: {\"type\": \"content\", \"content\": \"Looking\"}\n\ndata: {\"type\": \"tool_call\", \"tool_name\": \"shop__search_products\", \"status\": \"start\"}\n\ndata: {\"type\": \"tool_call\", \"tool_name\": \"shop__search_products\", \"status\": \"end\"}\n\ndata: {\"type\": \"content\", \"content\": \" Found 3 dog toys \\u2014 \\u00fcn\\u00efcode \\\"q\\\"\"}\n\ndata: {\"type\": \"done\"}\n\n"
+      },
+      {
+        "method": "POST",
+        "path": "/chat/stream",
+        "body": {
+          "message": "hi",
+          "user_id": "bad id!",
+          "conversation_id": "c1"
+        },
+        "status": 200,
+        "content_type": "text/event-stream; charset=utf-8",
+        "headers": {
+          "cache-control": "no-cache",
+          "x-accel-buffering": "no"
+        },
+        "json": null,
+        "text": "data: {\"type\": \"error\", \"error\": \"Invalid user_id: contains disallowed character ' '; allowed characters are letters, digits, and - _ . @ |\"}\n\n"
+      },
+      {
+        "method": "GET",
+        "path": "/memory/list?user_id=u1",
+        "body": null,
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "success": false,
+          "error": "row vanished"
+        },
+        "text": null
+      },
+      {
+        "method": "GET",
+        "path": "/memory/list",
+        "body": null,
+        "status": 422,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "detail": [
+            {
+              "type": "missing",
+              "loc": ["query", "user_id"],
+              "msg": "Field required",
+              "input": null
+            }
+          ]
+        },
+        "text": null
+      },
+      {
+        "method": "POST",
+        "path": "/memory/delete",
+        "body": {
+          "memory_id": "id-1"
+        },
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "success": false,
+          "error": "row vanished"
+        },
+        "text": null
+      },
+      {
+        "method": "POST",
+        "path": "/memory/approve",
+        "body": {
+          "memory_id": "id-1",
+          "user_id": "tom"
+        },
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "success": false,
+          "error": "row vanished"
+        },
+        "text": null
+      },
+      {
+        "method": "POST",
+        "path": "/memory/clear",
+        "body": {
+          "user_id": "u1"
+        },
+        "status": 200,
+        "content_type": "application/json",
+        "headers": {},
+        "json": {
+          "success": false,
+          "error": "row vanished"
+        },
+        "text": null
+      }
+    ]
+  }
+}

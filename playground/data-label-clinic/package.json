@@ -1,0 +1,48 @@
+{
+  "name": "@continuum/playground-data-label-clinic",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Data-label clinic: data-label enforcement glassbox (port of playground/data-label-clinic).",
+  "type": "module",
+  "license": "Apache-2.0",
+  "scripts": {
+    "server": "node --import ../_shared/load-env.ts src/server.ts",
+    "pharmacy": "node --import ../_shared/load-env.ts src/pharmacy-server.ts",
+    "web": "node --import ../_shared/load-env.ts src/web.ts",
+    "cli": "node --import ../_shared/load-env.ts src/review.ts",
+    "review": "node --import ../_shared/load-env.ts src/review.ts",
+    "approval-temporal": "node --import ../_shared/load-env.ts src/approval-temporal.ts",
+    "live:hidden-char": "node --import ../_shared/load-env.ts scripts/hidden-char.live.ts",
+    "live:memory-provenance": "node --import ../_shared/load-env.ts scripts/memory-provenance.live.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "cd ../.. && vitest run --project playground playground/data-label-clinic/"
+  },
+  "dependencies": {
+    "@continuum/agent": "workspace:*",
+    "@continuum/core": "workspace:*",
+    "@continuum/llm": "workspace:*",
+    "@continuum/llm-openai": "workspace:*",
+    "@continuum/memory": "workspace:*",
+    "@continuum/observability": "workspace:*",
+    "@continuum/runtime": "workspace:*",
+    "@continuum/session": "workspace:*",
+    "@continuum/system-one": "workspace:*",
+    "@continuum/temporal": "workspace:*",
+    "@continuum/tools": "workspace:*",
+    "@hono/node-server": "catalog:playground",
+    "@hono/zod-validator": "catalog:playground",
+    "@modelcontextprotocol/sdk": "catalog:playground",
+    "@temporalio/activity": "1.27.0",
+    "@temporalio/client": "1.27.0",
+    "@temporalio/worker": "1.27.0",
+    "@temporalio/workflow": "1.27.0",
+    "hono": "catalog:playground",
+    "zod": "catalog:playground"
+  },
+  "devDependencies": {
+    "@continuum/cli": "workspace:*",
+    "@continuum/test-utils": "workspace:*",
+    "@types/node": "22.20.7",
+    "vitest": "5.1.2"
+  }
+}

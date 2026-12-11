@@ -1,0 +1,1448 @@
+{
+  "server": {
+    "server_name": "local-shop",
+    "tools": [
+      {
+        "name": "search_products",
+        "description": "Search for pet products. Filter by animal type (dog/cat/all) or category.",
+        "inputSchema": {
+          "properties": {
+            "query": {
+              "default": "",
+              "title": "Query",
+              "type": "string"
+            },
+            "animal": {
+              "default": "",
+              "title": "Animal",
+              "type": "string"
+            },
+            "category": {
+              "default": "",
+              "title": "Category",
+              "type": "string"
+            }
+          },
+          "title": "search_productsArguments",
+          "type": "object"
+        },
+        "outputSchema": {
+          "properties": {
+            "result": {
+              "items": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "title": "Result",
+              "type": "array"
+            }
+          },
+          "required": ["result"],
+          "title": "search_productsOutput",
+          "type": "object"
+        }
+      },
+      {
+        "name": "get_product",
+        "description": "Get details for a specific product by ID.",
+        "inputSchema": {
+          "properties": {
+            "product_id": {
+              "title": "Product Id",
+              "type": "string"
+            }
+          },
+          "required": ["product_id"],
+          "title": "get_productArguments",
+          "type": "object"
+        }
+      },
+      {
+        "name": "add_to_cart",
+        "description": "Add a product to the cart for a given session.",
+        "inputSchema": {
+          "properties": {
+            "session_id": {
+              "title": "Session Id",
+              "type": "string"
+            },
+            "product_id": {
+              "title": "Product Id",
+              "type": "string"
+            },
+            "quantity": {
+              "default": 1,
+              "title": "Quantity",
+              "type": "integer"
+            }
+          },
+          "required": ["session_id", "product_id"],
+          "title": "add_to_cartArguments",
+          "type": "object"
+        }
+      },
+      {
+        "name": "view_cart",
+        "description": "View current cart contents and total for a session.",
+        "inputSchema": {
+          "properties": {
+            "session_id": {
+              "title": "Session Id",
+              "type": "string"
+            }
+          },
+          "required": ["session_id"],
+          "title": "view_cartArguments",
+          "type": "object"
+        }
+      },
+      {
+        "name": "checkout",
+        "description": "Complete checkout for the session cart.",
+        "inputSchema": {
+          "properties": {
+            "session_id": {
+              "title": "Session Id",
+              "type": "string"
+            }
+          },
+          "required": ["session_id"],
+          "title": "checkoutArguments",
+          "type": "object"
+        }
+      }
+    ],
+    "resources": [
+      {
+        "name": "get_catalogue",
+        "uri": "shop://catalogue",
+        "description": "Full product catalogue.",
+        "mimeType": "text/plain"
+      },
+      {
+        "name": "get_categories",
+        "uri": "shop://categories",
+        "description": "All available categories and animal types.",
+        "mimeType": "text/plain"
+      }
+    ],
+    "resource_templates": [
+      {
+        "name": "get_product_resource",
+        "uriTemplate": "shop://products/{product_id}",
+        "description": "Single product details by ID.",
+        "mimeType": "text/plain"
+      }
+    ],
+    "calls": [
+      {
+        "tool": "search_products",
+        "args": {
+          "query": "dog"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"id\": \"p1\",\n  \"name\": \"Dog Food (Dry) 5kg\",\n  \"price\": 29.99,\n  \"category\": \"food\",\n  \"animal\": \"dog\"\n}"
+            },
+            {
+              "type": "text",
+              "text": "{\n  \"id\": \"p3\",\n  \"name\": \"Dog Leash (Nylon)\",\n  \"price\": 12.99,\n  \"category\": \"accessories\",\n  \"animal\": \"dog\"\n}"
+            },
+            {
+              "type": "text",
+              "text": "{\n  \"id\": \"p5\",\n  \"name\": \"Dog Toy - Tennis Ball 3-pack\",\n  \"price\": 6.99,\n  \"category\": \"toys\",\n  \"animal\": \"dog\"\n}"
+            },
+            {
+              "type": "text",
+              "text": "{\n  \"id\": \"p8\",\n  \"name\": \"Dog Collar (Adjustable)\",\n  \"price\": 9.99,\n  \"category\": \"accessories\",\n  \"animal\": \"dog\"\n}"
+            }
+          ],
+          "structuredContent": {
+            "result": [
+              {
+                "id": "p1",
+                "name": "Dog Food (Dry) 5kg",
+                "price": 29.99,
+                "category": "food",
+                "animal": "dog"
+              },
+              {
+                "id": "p3",
+                "name": "Dog Leash (Nylon)",
+                "price": 12.99,
+                "category": "accessories",
+                "animal": "dog"
+              },
+              {
+                "id": "p5",
+                "name": "Dog Toy - Tennis Ball 3-pack",
+                "price": 6.99,
+                "category": "toys",
+                "animal": "dog"
+              },
+              {
+                "id": "p8",
+                "name": "Dog Collar (Adjustable)",
+                "price": 9.99,
+                "category": "accessories",
+                "animal": "dog"
+              }
+            ]
+          },
+          "isError": false
+        }
+      },
+      {
+        "tool": "search_products",
+        "args": {
+          "query": "",
+          "animal": "cat"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"id\": \"p2\",\n  \"name\": \"Cat Food (Wet) 12-pack\",\n  \"price\": 18.99,\n  \"category\": \"food\",\n  \"animal\": \"cat\"\n}"
+            },
+            {
+              "type": "text",
+              "text": "{\n  \"id\": \"p4\",\n  \"name\": \"Cat Toy - Feather Wand\",\n  \"price\": 8.99,\n  \"category\": \"toys\",\n  \"animal\": \"cat\"\n}"
+            },
+            {
+              "type": "text",
+              "text": "{\n  \"id\": \"p6\",\n  \"name\": \"Pet Shampoo (All breeds)\",\n  \"price\": 11.99,\n  \"category\": \"grooming\",\n  \"animal\": \"all\"\n}"
+            },
+            {
+              "type": "text",
+              "text": "{\n  \"id\": \"p7\",\n  \"name\": \"Cat Litter (Clumping) 10L\",\n  \"price\": 15.99,\n  \"category\": \"litter\",\n  \"animal\": \"cat\"\n}"
+            }
+          ],
+          "structuredContent": {
+            "result": [
+              {
+                "id": "p2",
+                "name": "Cat Food (Wet) 12-pack",
+                "price": 18.99,
+                "category": "food",
+                "animal": "cat"
+              },
+              {
+                "id": "p4",
+                "name": "Cat Toy - Feather Wand",
+                "price": 8.99,
+                "category": "toys",
+                "animal": "cat"
+              },
+              {
+                "id": "p6",
+                "name": "Pet Shampoo (All breeds)",
+                "price": 11.99,
+                "category": "grooming",
+                "animal": "all"
+              },
+              {
+                "id": "p7",
+                "name": "Cat Litter (Clumping) 10L",
+                "price": 15.99,
+                "category": "litter",
+                "animal": "cat"
+              }
+            ]
+          },
+          "isError": false
+        }
+      },
+      {
+        "tool": "search_products",
+        "args": {
+          "query": "toys",
+          "category": "TOYS"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"id\": \"p4\",\n  \"name\": \"Cat Toy - Feather Wand\",\n  \"price\": 8.99,\n  \"category\": \"toys\",\n  \"animal\": \"cat\"\n}"
+            },
+            {
+              "type": "text",
+              "text": "{\n  \"id\": \"p5\",\n  \"name\": \"Dog Toy - Tennis Ball 3-pack\",\n  \"price\": 6.99,\n  \"category\": \"toys\",\n  \"animal\": \"dog\"\n}"
+            }
+          ],
+          "structuredContent": {
+            "result": [
+              {
+                "id": "p4",
+                "name": "Cat Toy - Feather Wand",
+                "price": 8.99,
+                "category": "toys",
+                "animal": "cat"
+              },
+              {
+                "id": "p5",
+                "name": "Dog Toy - Tennis Ball 3-pack",
+                "price": 6.99,
+                "category": "toys",
+                "animal": "dog"
+              }
+            ]
+          },
+          "isError": false
+        }
+      },
+      {
+        "tool": "search_products",
+        "args": {
+          "query": "zzz"
+        },
+        "result": {
+          "content": [],
+          "structuredContent": {
+            "result": []
+          },
+          "isError": false
+        }
+      },
+      {
+        "tool": "get_product",
+        "args": {
+          "product_id": "p3"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"id\": \"p3\",\n  \"name\": \"Dog Leash (Nylon)\",\n  \"price\": 12.99,\n  \"category\": \"accessories\",\n  \"animal\": \"dog\"\n}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "get_product",
+        "args": {
+          "product_id": "nope"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"error\": \"Product 'nope' not found\"\n}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "view_cart",
+        "args": {
+          "session_id": "s1"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"items\": [],\n  \"total\": 0.0,\n  \"message\": \"Cart is empty\"\n}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "checkout",
+        "args": {
+          "session_id": "s1"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"error\": \"Cart is empty\"\n}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "add_to_cart",
+        "args": {
+          "session_id": "s1",
+          "product_id": "p5"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"message\": \"Added Dog Toy - Tennis Ball 3-pack to cart\",\n  \"cart_size\": 1\n}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "add_to_cart",
+        "args": {
+          "session_id": "s1",
+          "product_id": "p5",
+          "quantity": 2
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"message\": \"Updated quantity for Dog Toy - Tennis Ball 3-pack\",\n  \"cart_size\": 1\n}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "add_to_cart",
+        "args": {
+          "session_id": "s1",
+          "product_id": "p1"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"message\": \"Added Dog Food (Dry) 5kg to cart\",\n  \"cart_size\": 2\n}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "add_to_cart",
+        "args": {
+          "session_id": "s1",
+          "product_id": "zz"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"error\": \"Product 'zz' not found\"\n}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "view_cart",
+        "args": {
+          "session_id": "s1"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"items\": [\n    {\n      \"product_id\": \"p5\",\n      \"name\": \"Dog Toy - Tennis Ball 3-pack\",\n      \"price\": 6.99,\n      \"quantity\": 3\n    },\n    {\n      \"product_id\": \"p1\",\n      \"name\": \"Dog Food (Dry) 5kg\",\n      \"price\": 29.99,\n      \"quantity\": 1\n    }\n  ],\n  \"total\": 50.96,\n  \"item_count\": 2\n}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "checkout",
+        "args": {
+          "session_id": "s1"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"order_id\": \"ORD-02636\",\n  \"total\": 50.96,\n  \"items_purchased\": 2,\n  \"message\": \"Order ORD-02636 placed successfully!\"\n}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "view_cart",
+        "args": {
+          "session_id": "s1"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"items\": [],\n  \"total\": 0.0,\n  \"message\": \"Cart is empty\"\n}"
+            }
+          ],
+          "isError": false
+        }
+      }
+    ],
+    "reads": [
+      {
+        "uri": "shop://catalogue",
+        "result": {
+          "contents": [
+            {
+              "uri": "shop://catalogue",
+              "mimeType": "text/plain",
+              "text": "[{\"id\": \"p1\", \"name\": \"Dog Food (Dry) 5kg\", \"price\": 29.99, \"category\": \"food\", \"animal\": \"dog\"}, {\"id\": \"p2\", \"name\": \"Cat Food (Wet) 12-pack\", \"price\": 18.99, \"category\": \"food\", \"animal\": \"cat\"}, {\"id\": \"p3\", \"name\": \"Dog Leash (Nylon)\", \"price\": 12.99, \"category\": \"accessories\", \"animal\": \"dog\"}, {\"id\": \"p4\", \"name\": \"Cat Toy - Feather Wand\", \"price\": 8.99, \"category\": \"toys\", \"animal\": \"cat\"}, {\"id\": \"p5\", \"name\": \"Dog Toy - Tennis Ball 3-pack\", \"price\": 6.99, \"category\": \"toys\", \"animal\": \"dog\"}, {\"id\": \"p6\", \"name\": \"Pet Shampoo (All breeds)\", \"price\": 11.99, \"category\": \"grooming\", \"animal\": \"all\"}, {\"id\": \"p7\", \"name\": \"Cat Litter (Clumping) 10L\", \"price\": 15.99, \"category\": \"litter\", \"animal\": \"cat\"}, {\"id\": \"p8\", \"name\": \"Dog Collar (Adjustable)\", \"price\": 9.99, \"category\": \"accessories\", \"animal\": \"dog\"}]"
+            }
+          ]
+        }
+      },
+      {
+        "uri": "shop://categories",
+        "result": {
+          "contents": [
+            {
+              "uri": "shop://categories",
+              "mimeType": "text/plain",
+              "text": "{\"categories\": [\"accessories\", \"food\", \"grooming\", \"litter\", \"toys\"], \"animals\": [\"all\", \"cat\", \"dog\"]}"
+            }
+          ]
+        }
+      },
+      {
+        "uri": "shop://products/p2",
+        "result": {
+          "contents": [
+            {
+              "uri": "shop://products/p2",
+              "mimeType": "text/plain",
+              "text": "{\"id\": \"p2\", \"name\": \"Cat Food (Wet) 12-pack\", \"price\": 18.99, \"category\": \"food\", \"animal\": \"cat\"}"
+            }
+          ]
+        }
+      },
+      {
+        "uri": "shop://products/x",
+        "result": {
+          "contents": [
+            {
+              "uri": "shop://products/x",
+              "mimeType": "text/plain",
+              "text": "{\"error\": \"Product 'x' not found\"}"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "server_sse": {
+    "server_name": "local-shop-sse",
+    "tools": [
+      {
+        "name": "search_products",
+        "description": "Search for pet products. Filter by animal type (dog/cat/all) or category.",
+        "inputSchema": {
+          "properties": {
+            "query": {
+              "title": "Query",
+              "type": "string"
+            },
+            "animal": {
+              "default": "",
+              "title": "Animal",
+              "type": "string"
+            },
+            "category": {
+              "default": "",
+              "title": "Category",
+              "type": "string"
+            }
+          },
+          "required": ["query"],
+          "title": "search_productsArguments",
+          "type": "object"
+        },
+        "outputSchema": {
+          "properties": {
+            "result": {
+              "items": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "title": "Result",
+              "type": "array"
+            }
+          },
+          "required": ["result"],
+          "title": "search_productsOutput",
+          "type": "object"
+        }
+      },
+      {
+        "name": "get_product",
+        "description": "Get details for a specific product by ID.",
+        "inputSchema": {
+          "properties": {
+            "product_id": {
+              "title": "Product Id",
+              "type": "string"
+            }
+          },
+          "required": ["product_id"],
+          "title": "get_productArguments",
+          "type": "object"
+        }
+      },
+      {
+        "name": "add_to_cart",
+        "description": "Add a product to the cart for a given session.",
+        "inputSchema": {
+          "properties": {
+            "session_id": {
+              "title": "Session Id",
+              "type": "string"
+            },
+            "product_id": {
+              "title": "Product Id",
+              "type": "string"
+            },
+            "quantity": {
+              "default": 1,
+              "title": "Quantity",
+              "type": "integer"
+            }
+          },
+          "required": ["session_id", "product_id"],
+          "title": "add_to_cartArguments",
+          "type": "object"
+        }
+      },
+      {
+        "name": "view_cart",
+        "description": "View current cart contents and total for a session.",
+        "inputSchema": {
+          "properties": {
+            "session_id": {
+              "title": "Session Id",
+              "type": "string"
+            }
+          },
+          "required": ["session_id"],
+          "title": "view_cartArguments",
+          "type": "object"
+        }
+      },
+      {
+        "name": "checkout",
+        "description": "Complete checkout for the session cart.",
+        "inputSchema": {
+          "properties": {
+            "session_id": {
+              "title": "Session Id",
+              "type": "string"
+            }
+          },
+          "required": ["session_id"],
+          "title": "checkoutArguments",
+          "type": "object"
+        }
+      }
+    ],
+    "resources": [],
+    "resource_templates": [],
+    "calls": [
+      {
+        "tool": "search_products",
+        "args": {
+          "query": "dog"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"id\": \"p1\",\n  \"name\": \"Dog Food (Dry) 5kg\",\n  \"price\": 29.99,\n  \"category\": \"food\",\n  \"animal\": \"dog\"\n}"
+            },
+            {
+              "type": "text",
+              "text": "{\n  \"id\": \"p3\",\n  \"name\": \"Dog Leash (Nylon)\",\n  \"price\": 12.99,\n  \"category\": \"accessories\",\n  \"animal\": \"dog\"\n}"
+            },
+            {
+              "type": "text",
+              "text": "{\n  \"id\": \"p5\",\n  \"name\": \"Dog Toy - Tennis Ball 3-pack\",\n  \"price\": 6.99,\n  \"category\": \"toys\",\n  \"animal\": \"dog\"\n}"
+            },
+            {
+              "type": "text",
+              "text": "{\n  \"id\": \"p8\",\n  \"name\": \"Dog Collar (Adjustable)\",\n  \"price\": 9.99,\n  \"category\": \"accessories\",\n  \"animal\": \"dog\"\n}"
+            }
+          ],
+          "structuredContent": {
+            "result": [
+              {
+                "id": "p1",
+                "name": "Dog Food (Dry) 5kg",
+                "price": 29.99,
+                "category": "food",
+                "animal": "dog"
+              },
+              {
+                "id": "p3",
+                "name": "Dog Leash (Nylon)",
+                "price": 12.99,
+                "category": "accessories",
+                "animal": "dog"
+              },
+              {
+                "id": "p5",
+                "name": "Dog Toy - Tennis Ball 3-pack",
+                "price": 6.99,
+                "category": "toys",
+                "animal": "dog"
+              },
+              {
+                "id": "p8",
+                "name": "Dog Collar (Adjustable)",
+                "price": 9.99,
+                "category": "accessories",
+                "animal": "dog"
+              }
+            ]
+          },
+          "isError": false
+        }
+      },
+      {
+        "tool": "search_products",
+        "args": {
+          "query": "",
+          "animal": "cat"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"id\": \"p2\",\n  \"name\": \"Cat Food (Wet) 12-pack\",\n  \"price\": 18.99,\n  \"category\": \"food\",\n  \"animal\": \"cat\"\n}"
+            },
+            {
+              "type": "text",
+              "text": "{\n  \"id\": \"p4\",\n  \"name\": \"Cat Toy - Feather Wand\",\n  \"price\": 8.99,\n  \"category\": \"toys\",\n  \"animal\": \"cat\"\n}"
+            },
+            {
+              "type": "text",
+              "text": "{\n  \"id\": \"p6\",\n  \"name\": \"Pet Shampoo (All breeds)\",\n  \"price\": 11.99,\n  \"category\": \"grooming\",\n  \"animal\": \"all\"\n}"
+            },
+            {
+              "type": "text",
+              "text": "{\n  \"id\": \"p7\",\n  \"name\": \"Cat Litter (Clumping) 10L\",\n  \"price\": 15.99,\n  \"category\": \"litter\",\n  \"animal\": \"cat\"\n}"
+            }
+          ],
+          "structuredContent": {
+            "result": [
+              {
+                "id": "p2",
+                "name": "Cat Food (Wet) 12-pack",
+                "price": 18.99,
+                "category": "food",
+                "animal": "cat"
+              },
+              {
+                "id": "p4",
+                "name": "Cat Toy - Feather Wand",
+                "price": 8.99,
+                "category": "toys",
+                "animal": "cat"
+              },
+              {
+                "id": "p6",
+                "name": "Pet Shampoo (All breeds)",
+                "price": 11.99,
+                "category": "grooming",
+                "animal": "all"
+              },
+              {
+                "id": "p7",
+                "name": "Cat Litter (Clumping) 10L",
+                "price": 15.99,
+                "category": "litter",
+                "animal": "cat"
+              }
+            ]
+          },
+          "isError": false
+        }
+      },
+      {
+        "tool": "search_products",
+        "args": {
+          "query": "toys",
+          "category": "TOYS"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"id\": \"p4\",\n  \"name\": \"Cat Toy - Feather Wand\",\n  \"price\": 8.99,\n  \"category\": \"toys\",\n  \"animal\": \"cat\"\n}"
+            },
+            {
+              "type": "text",
+              "text": "{\n  \"id\": \"p5\",\n  \"name\": \"Dog Toy - Tennis Ball 3-pack\",\n  \"price\": 6.99,\n  \"category\": \"toys\",\n  \"animal\": \"dog\"\n}"
+            }
+          ],
+          "structuredContent": {
+            "result": [
+              {
+                "id": "p4",
+                "name": "Cat Toy - Feather Wand",
+                "price": 8.99,
+                "category": "toys",
+                "animal": "cat"
+              },
+              {
+                "id": "p5",
+                "name": "Dog Toy - Tennis Ball 3-pack",
+                "price": 6.99,
+                "category": "toys",
+                "animal": "dog"
+              }
+            ]
+          },
+          "isError": false
+        }
+      },
+      {
+        "tool": "search_products",
+        "args": {
+          "query": "zzz"
+        },
+        "result": {
+          "content": [],
+          "structuredContent": {
+            "result": []
+          },
+          "isError": false
+        }
+      },
+      {
+        "tool": "get_product",
+        "args": {
+          "product_id": "p3"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"id\": \"p3\",\n  \"name\": \"Dog Leash (Nylon)\",\n  \"price\": 12.99,\n  \"category\": \"accessories\",\n  \"animal\": \"dog\"\n}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "get_product",
+        "args": {
+          "product_id": "nope"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"error\": \"Product 'nope' not found\"\n}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "view_cart",
+        "args": {
+          "session_id": "s1"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"items\": [],\n  \"total\": 0.0,\n  \"message\": \"Cart is empty\"\n}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "checkout",
+        "args": {
+          "session_id": "s1"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"error\": \"Cart is empty\"\n}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "add_to_cart",
+        "args": {
+          "session_id": "s1",
+          "product_id": "p5"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"message\": \"Added Dog Toy - Tennis Ball 3-pack to cart\",\n  \"cart_size\": 1\n}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "add_to_cart",
+        "args": {
+          "session_id": "s1",
+          "product_id": "p5",
+          "quantity": 2
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"message\": \"Updated quantity for Dog Toy - Tennis Ball 3-pack\",\n  \"cart_size\": 1\n}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "add_to_cart",
+        "args": {
+          "session_id": "s1",
+          "product_id": "p1"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"message\": \"Added Dog Food (Dry) 5kg to cart\",\n  \"cart_size\": 2\n}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "add_to_cart",
+        "args": {
+          "session_id": "s1",
+          "product_id": "zz"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"error\": \"Product 'zz' not found\"\n}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "view_cart",
+        "args": {
+          "session_id": "s1"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"items\": [\n    {\n      \"product_id\": \"p5\",\n      \"name\": \"Dog Toy - Tennis Ball 3-pack\",\n      \"price\": 6.99,\n      \"quantity\": 3\n    },\n    {\n      \"product_id\": \"p1\",\n      \"name\": \"Dog Food (Dry) 5kg\",\n      \"price\": 29.99,\n      \"quantity\": 1\n    }\n  ],\n  \"total\": 50.96,\n  \"item_count\": 2\n}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "checkout",
+        "args": {
+          "session_id": "s1"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"order_id\": \"ORD-02636\",\n  \"total\": 50.96,\n  \"items_purchased\": 2,\n  \"message\": \"Order ORD-02636 placed successfully!\"\n}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "view_cart",
+        "args": {
+          "session_id": "s1"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"items\": [],\n  \"total\": 0.0,\n  \"message\": \"Cart is empty\"\n}"
+            }
+          ],
+          "isError": false
+        }
+      }
+    ],
+    "reads": []
+  },
+  "server_stdio": {
+    "server_name": "local-shop-stdio",
+    "tools": [
+      {
+        "name": "search_products",
+        "description": "Search for pet products. Filter by animal type (dog/cat/all) or category.",
+        "inputSchema": {
+          "properties": {
+            "query": {
+              "title": "Query",
+              "type": "string"
+            },
+            "animal": {
+              "default": "",
+              "title": "Animal",
+              "type": "string"
+            },
+            "category": {
+              "default": "",
+              "title": "Category",
+              "type": "string"
+            }
+          },
+          "required": ["query"],
+          "title": "search_productsArguments",
+          "type": "object"
+        },
+        "outputSchema": {
+          "properties": {
+            "result": {
+              "items": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "title": "Result",
+              "type": "array"
+            }
+          },
+          "required": ["result"],
+          "title": "search_productsOutput",
+          "type": "object"
+        }
+      },
+      {
+        "name": "get_product",
+        "description": "Get details for a specific product by ID.",
+        "inputSchema": {
+          "properties": {
+            "product_id": {
+              "title": "Product Id",
+              "type": "string"
+            }
+          },
+          "required": ["product_id"],
+          "title": "get_productArguments",
+          "type": "object"
+        }
+      },
+      {
+        "name": "add_to_cart",
+        "description": "Add a product to the cart for a given session.",
+        "inputSchema": {
+          "properties": {
+            "session_id": {
+              "title": "Session Id",
+              "type": "string"
+            },
+            "product_id": {
+              "title": "Product Id",
+              "type": "string"
+            },
+            "quantity": {
+              "default": 1,
+              "title": "Quantity",
+              "type": "integer"
+            }
+          },
+          "required": ["session_id", "product_id"],
+          "title": "add_to_cartArguments",
+          "type": "object"
+        }
+      },
+      {
+        "name": "view_cart",
+        "description": "View current cart contents and total for a session.",
+        "inputSchema": {
+          "properties": {
+            "session_id": {
+              "title": "Session Id",
+              "type": "string"
+            }
+          },
+          "required": ["session_id"],
+          "title": "view_cartArguments",
+          "type": "object"
+        }
+      },
+      {
+        "name": "checkout",
+        "description": "Complete checkout for the session cart.",
+        "inputSchema": {
+          "properties": {
+            "session_id": {
+              "title": "Session Id",
+              "type": "string"
+            }
+          },
+          "required": ["session_id"],
+          "title": "checkoutArguments",
+          "type": "object"
+        }
+      }
+    ],
+    "resources": [],
+    "resource_templates": [],
+    "calls": [
+      {
+        "tool": "search_products",
+        "args": {
+          "query": "dog"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"id\": \"p1\",\n  \"name\": \"Dog Food (Dry) 5kg\",\n  \"price\": 29.99,\n  \"category\": \"food\",\n  \"animal\": \"dog\"\n}"
+            },
+            {
+              "type": "text",
+              "text": "{\n  \"id\": \"p3\",\n  \"name\": \"Dog Leash (Nylon)\",\n  \"price\": 12.99,\n  \"category\": \"accessories\",\n  \"animal\": \"dog\"\n}"
+            },
+            {
+              "type": "text",
+              "text": "{\n  \"id\": \"p5\",\n  \"name\": \"Dog Toy - Tennis Ball 3-pack\",\n  \"price\": 6.99,\n  \"category\": \"toys\",\n  \"animal\": \"dog\"\n}"
+            },
+            {
+              "type": "text",
+              "text": "{\n  \"id\": \"p8\",\n  \"name\": \"Dog Collar (Adjustable)\",\n  \"price\": 9.99,\n  \"category\": \"accessories\",\n  \"animal\": \"dog\"\n}"
+            }
+          ],
+          "structuredContent": {
+            "result": [
+              {
+                "id": "p1",
+                "name": "Dog Food (Dry) 5kg",
+                "price": 29.99,
+                "category": "food",
+                "animal": "dog"
+              },
+              {
+                "id": "p3",
+                "name": "Dog Leash (Nylon)",
+                "price": 12.99,
+                "category": "accessories",
+                "animal": "dog"
+              },
+              {
+                "id": "p5",
+                "name": "Dog Toy - Tennis Ball 3-pack",
+                "price": 6.99,
+                "category": "toys",
+                "animal": "dog"
+              },
+              {
+                "id": "p8",
+                "name": "Dog Collar (Adjustable)",
+                "price": 9.99,
+                "category": "accessories",
+                "animal": "dog"
+              }
+            ]
+          },
+          "isError": false
+        }
+      },
+      {
+        "tool": "search_products",
+        "args": {
+          "query": "",
+          "animal": "cat"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"id\": \"p2\",\n  \"name\": \"Cat Food (Wet) 12-pack\",\n  \"price\": 18.99,\n  \"category\": \"food\",\n  \"animal\": \"cat\"\n}"
+            },
+            {
+              "type": "text",
+              "text": "{\n  \"id\": \"p4\",\n  \"name\": \"Cat Toy - Feather Wand\",\n  \"price\": 8.99,\n  \"category\": \"toys\",\n  \"animal\": \"cat\"\n}"
+            },
+            {
+              "type": "text",
+              "text": "{\n  \"id\": \"p6\",\n  \"name\": \"Pet Shampoo (All breeds)\",\n  \"price\": 11.99,\n  \"category\": \"grooming\",\n  \"animal\": \"all\"\n}"
+            },
+            {
+              "type": "text",
+              "text": "{\n  \"id\": \"p7\",\n  \"name\": \"Cat Litter (Clumping) 10L\",\n  \"price\": 15.99,\n  \"category\": \"litter\",\n  \"animal\": \"cat\"\n}"
+            }
+          ],
+          "structuredContent": {
+            "result": [
+              {
+                "id": "p2",
+                "name": "Cat Food (Wet) 12-pack",
+                "price": 18.99,
+                "category": "food",
+                "animal": "cat"
+              },
+              {
+                "id": "p4",
+                "name": "Cat Toy - Feather Wand",
+                "price": 8.99,
+                "category": "toys",
+                "animal": "cat"
+              },
+              {
+                "id": "p6",
+                "name": "Pet Shampoo (All breeds)",
+                "price": 11.99,
+                "category": "grooming",
+                "animal": "all"
+              },
+              {
+                "id": "p7",
+                "name": "Cat Litter (Clumping) 10L",
+                "price": 15.99,
+                "category": "litter",
+                "animal": "cat"
+              }
+            ]
+          },
+          "isError": false
+        }
+      },
+      {
+        "tool": "search_products",
+        "args": {
+          "query": "toys",
+          "category": "TOYS"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"id\": \"p4\",\n  \"name\": \"Cat Toy - Feather Wand\",\n  \"price\": 8.99,\n  \"category\": \"toys\",\n  \"animal\": \"cat\"\n}"
+            },
+            {
+              "type": "text",
+              "text": "{\n  \"id\": \"p5\",\n  \"name\": \"Dog Toy - Tennis Ball 3-pack\",\n  \"price\": 6.99,\n  \"category\": \"toys\",\n  \"animal\": \"dog\"\n}"
+            }
+          ],
+          "structuredContent": {
+            "result": [
+              {
+                "id": "p4",
+                "name": "Cat Toy - Feather Wand",
+                "price": 8.99,
+                "category": "toys",
+                "animal": "cat"
+              },
+              {
+                "id": "p5",
+                "name": "Dog Toy - Tennis Ball 3-pack",
+                "price": 6.99,
+                "category": "toys",
+                "animal": "dog"
+              }
+            ]
+          },
+          "isError": false
+        }
+      },
+      {
+        "tool": "search_products",
+        "args": {
+          "query": "zzz"
+        },
+        "result": {
+          "content": [],
+          "structuredContent": {
+            "result": []
+          },
+          "isError": false
+        }
+      },
+      {
+        "tool": "get_product",
+        "args": {
+          "product_id": "p3"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"id\": \"p3\",\n  \"name\": \"Dog Leash (Nylon)\",\n  \"price\": 12.99,\n  \"category\": \"accessories\",\n  \"animal\": \"dog\"\n}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "get_product",
+        "args": {
+          "product_id": "nope"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"error\": \"Product 'nope' not found\"\n}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "view_cart",
+        "args": {
+          "session_id": "s1"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"items\": [],\n  \"total\": 0.0,\n  \"message\": \"Cart is empty\"\n}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "checkout",
+        "args": {
+          "session_id": "s1"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"error\": \"Cart is empty\"\n}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "add_to_cart",
+        "args": {
+          "session_id": "s1",
+          "product_id": "p5"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"message\": \"Added Dog Toy - Tennis Ball 3-pack to cart\",\n  \"cart_size\": 1\n}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "add_to_cart",
+        "args": {
+          "session_id": "s1",
+          "product_id": "p5",
+          "quantity": 2
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"message\": \"Updated quantity for Dog Toy - Tennis Ball 3-pack\",\n  \"cart_size\": 1\n}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "add_to_cart",
+        "args": {
+          "session_id": "s1",
+          "product_id": "p1"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"message\": \"Added Dog Food (Dry) 5kg to cart\",\n  \"cart_size\": 2\n}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "add_to_cart",
+        "args": {
+          "session_id": "s1",
+          "product_id": "zz"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"error\": \"Product 'zz' not found\"\n}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "view_cart",
+        "args": {
+          "session_id": "s1"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"items\": [\n    {\n      \"product_id\": \"p5\",\n      \"name\": \"Dog Toy - Tennis Ball 3-pack\",\n      \"price\": 6.99,\n      \"quantity\": 3\n    },\n    {\n      \"product_id\": \"p1\",\n      \"name\": \"Dog Food (Dry) 5kg\",\n      \"price\": 29.99,\n      \"quantity\": 1\n    }\n  ],\n  \"total\": 50.96,\n  \"item_count\": 2\n}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "checkout",
+        "args": {
+          "session_id": "s1"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"order_id\": \"ORD-02636\",\n  \"total\": 50.96,\n  \"items_purchased\": 2,\n  \"message\": \"Order ORD-02636 placed successfully!\"\n}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "view_cart",
+        "args": {
+          "session_id": "s1"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"items\": [],\n  \"total\": 0.0,\n  \"message\": \"Cart is empty\"\n}"
+            }
+          ],
+          "isError": false
+        }
+      }
+    ],
+    "reads": []
+  }
+}

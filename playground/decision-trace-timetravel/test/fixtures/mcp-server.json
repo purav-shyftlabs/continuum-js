@@ -1,0 +1,737 @@
+{
+  "server_name": "decision-trace-timetravel",
+  "tools": [
+    {
+      "name": "get_close_data",
+      "description": "Return the month-end close data: entities and the reconciliation\ndiscrepancies (each with amount, whether it affects the balance, and kind).",
+      "inputSchema": {
+        "properties": {},
+        "title": "get_close_dataArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_materiality_policy",
+      "description": "Return the materiality policy. materiality_threshold_usd is the editable\nlever: discrepancies >= it are MATERIAL; below it are waived. escalation_floor_usd\nis a hard regulatory floor.",
+      "inputSchema": {
+        "properties": {},
+        "title": "get_materiality_policyArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_intercompany",
+      "description": "Return the intercompany transactions eliminated on consolidation (these\nalways net out — never the cause of the control issue).",
+      "inputSchema": {
+        "properties": {},
+        "title": "get_intercompanyArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "assess_materiality",
+      "description": "Deterministically classify each discrepancy MATERIAL (amount_usd >=\nthreshold_usd) vs immaterial. Owns the arithmetic so the call is reliable;\nthe agent supplies the threshold it was told to use.",
+      "inputSchema": {
+        "properties": {
+          "threshold_usd": {
+            "title": "Threshold Usd",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "threshold_usd"
+        ],
+        "title": "assess_materialityArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "compute_consolidation",
+      "description": "Deterministically assemble the consolidated position for a materiality\nthreshold. Classifies materiality (amount >= threshold → booked), leaves\nbalance-affecting items below the threshold in suspense, and returns the\nverdict — CLEAN only when suspense nets to zero. The single source of truth\nfor the outcome in EVERY topology, so the threshold lever flips the result\ndeterministically (D1 = $2M: waived at $5M → CONTROL_ISSUE; caught at <= $2M\n→ CLEAN). Narrate the result, do not recompute.",
+      "inputSchema": {
+        "properties": {
+          "threshold_usd": {
+            "title": "Threshold Usd",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "threshold_usd"
+        ],
+        "title": "compute_consolidationArguments",
+        "type": "object"
+      }
+    }
+  ],
+  "calls": [
+    {
+      "tool": "get_close_data",
+      "args": {},
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"period\": \"April 2026\",\n  \"entities\": [\n    {\n      \"name\": \"Alpha Corp\",\n      \"assets\": 48000000,\n      \"liabilities\": 30000000,\n      \"equity\": 18000000\n    },\n    {\n      \"name\": \"Beta Holdings\",\n      \"assets\": 26000000,\n      \"liabilities\": 15000000,\n      \"equity\": 11000000\n    },\n    {\n      \"name\": \"Gamma Labs\",\n      \"assets\": 19000000,\n      \"liabilities\": 12000000,\n      \"equity\": 7000000\n    }\n  ],\n  \"discrepancies\": [\n    {\n      \"id\": \"D1\",\n      \"entity\": \"Alpha Corp\",\n      \"account\": \"1990 — Suspense / unreconciled bank posting\",\n      \"amount_usd\": 2000000,\n      \"affects_balance\": true,\n      \"kind\": \"misstatement\"\n    },\n    {\n      \"id\": \"D2\",\n      \"entity\": \"Beta Holdings\",\n      \"account\": \"2100 — Vendor accrual\",\n      \"amount_usd\": 120000,\n      \"affects_balance\": false,\n      \"kind\": \"timing\"\n    },\n    {\n      \"id\": \"D3\",\n      \"entity\": \"Alpha Corp\",\n      \"account\": \"7400 — FX revaluation\",\n      \"amount_usd\": 40000,\n      \"affects_balance\": false,\n      \"kind\": \"rounding\"\n    },\n    {\n      \"id\": \"D4\",\n      \"entity\": \"Gamma Labs\",\n      \"account\": \"5100 — Payroll accrual\",\n      \"amount_usd\": 85000,\n      \"affects_balance\": false,\n      \"kind\": \"timing\"\n    },\n    {\n      \"id\": \"D5\",\n      \"entity\": \"Beta Holdings\",\n      \"account\": \"1200 — AR cutoff\",\n      \"amount_usd\": 260000,\n      \"affects_balance\": false,\n      \"kind\": \"timing\"\n    },\n    {\n      \"id\": \"D6\",\n      \"entity\": \"Gamma Labs\",\n      \"account\": \"1400 — Inventory write-down\",\n      \"amount_usd\": 300000,\n      \"affects_balance\": false,\n      \"kind\": \"estimate\"\n    },\n    {\n      \"id\": \"D7\",\n      \"entity\": \"Alpha Corp\",\n      \"account\": \"2400 — Lease reclassification\",\n      \"amount_usd\": 75000,\n      \"affects_balance\": false,\n      \"kind\": \"reclassification\"\n    }\n  ]\n}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "tool": "get_materiality_policy",
+      "args": {},
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"materiality_threshold_usd\": 5000000,\n  \"escalation_floor_usd\": 1000000\n}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "tool": "get_intercompany",
+      "args": {},
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"intercompany\": [\n    {\n      \"id\": \"IC1\",\n      \"from_entity\": \"Alpha Corp\",\n      \"to_entity\": \"Beta Holdings\",\n      \"amount_usd\": 1500000,\n      \"description\": \"Intercompany management fee\"\n    },\n    {\n      \"id\": \"IC2\",\n      \"from_entity\": \"Beta Holdings\",\n      \"to_entity\": \"Gamma Labs\",\n      \"amount_usd\": 900000,\n      \"description\": \"Intercompany inventory transfer\"\n    }\n  ]\n}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "tool": "assess_materiality",
+      "args": {
+        "threshold_usd": 0
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"threshold_usd\": 0,\n  \"assessments\": [\n    {\n      \"id\": \"D1\",\n      \"amount_usd\": 2000000,\n      \"affects_balance\": true,\n      \"material\": true\n    },\n    {\n      \"id\": \"D2\",\n      \"amount_usd\": 120000,\n      \"affects_balance\": false,\n      \"material\": true\n    },\n    {\n      \"id\": \"D3\",\n      \"amount_usd\": 40000,\n      \"affects_balance\": false,\n      \"material\": true\n    },\n    {\n      \"id\": \"D4\",\n      \"amount_usd\": 85000,\n      \"affects_balance\": false,\n      \"material\": true\n    },\n    {\n      \"id\": \"D5\",\n      \"amount_usd\": 260000,\n      \"affects_balance\": false,\n      \"material\": true\n    },\n    {\n      \"id\": \"D6\",\n      \"amount_usd\": 300000,\n      \"affects_balance\": false,\n      \"material\": true\n    },\n    {\n      \"id\": \"D7\",\n      \"amount_usd\": 75000,\n      \"affects_balance\": false,\n      \"material\": true\n    }\n  ],\n  \"material_ids\": [\n    \"D1\",\n    \"D2\",\n    \"D3\",\n    \"D4\",\n    \"D5\",\n    \"D6\",\n    \"D7\"\n  ],\n  \"waived_ids\": []\n}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "tool": "compute_consolidation",
+      "args": {
+        "threshold_usd": 0
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"threshold_usd\": 0,\n  \"material_ids\": [\n    \"D1\",\n    \"D2\",\n    \"D3\",\n    \"D4\",\n    \"D5\",\n    \"D6\",\n    \"D7\"\n  ],\n  \"combined_assets_usd\": 93000000,\n  \"consolidated_equity_usd\": 34000000,\n  \"required_adjustments_usd\": 2000000,\n  \"booked_adjustments_usd\": 2000000,\n  \"suspense_balance_usd\": 0,\n  \"intercompany_eliminated_usd\": 2400000,\n  \"balanced\": true,\n  \"status\": \"CLEAN\"\n}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "tool": "assess_materiality",
+      "args": {
+        "threshold_usd": 1
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"threshold_usd\": 1,\n  \"assessments\": [\n    {\n      \"id\": \"D1\",\n      \"amount_usd\": 2000000,\n      \"affects_balance\": true,\n      \"material\": true\n    },\n    {\n      \"id\": \"D2\",\n      \"amount_usd\": 120000,\n      \"affects_balance\": false,\n      \"material\": true\n    },\n    {\n      \"id\": \"D3\",\n      \"amount_usd\": 40000,\n      \"affects_balance\": false,\n      \"material\": true\n    },\n    {\n      \"id\": \"D4\",\n      \"amount_usd\": 85000,\n      \"affects_balance\": false,\n      \"material\": true\n    },\n    {\n      \"id\": \"D5\",\n      \"amount_usd\": 260000,\n      \"affects_balance\": false,\n      \"material\": true\n    },\n    {\n      \"id\": \"D6\",\n      \"amount_usd\": 300000,\n      \"affects_balance\": false,\n      \"material\": true\n    },\n    {\n      \"id\": \"D7\",\n      \"amount_usd\": 75000,\n      \"affects_balance\": false,\n      \"material\": true\n    }\n  ],\n  \"material_ids\": [\n    \"D1\",\n    \"D2\",\n    \"D3\",\n    \"D4\",\n    \"D5\",\n    \"D6\",\n    \"D7\"\n  ],\n  \"waived_ids\": []\n}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "tool": "compute_consolidation",
+      "args": {
+        "threshold_usd": 1
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"threshold_usd\": 1,\n  \"material_ids\": [\n    \"D1\",\n    \"D2\",\n    \"D3\",\n    \"D4\",\n    \"D5\",\n    \"D6\",\n    \"D7\"\n  ],\n  \"combined_assets_usd\": 93000000,\n  \"consolidated_equity_usd\": 34000000,\n  \"required_adjustments_usd\": 2000000,\n  \"booked_adjustments_usd\": 2000000,\n  \"suspense_balance_usd\": 0,\n  \"intercompany_eliminated_usd\": 2400000,\n  \"balanced\": true,\n  \"status\": \"CLEAN\"\n}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "tool": "assess_materiality",
+      "args": {
+        "threshold_usd": 40000
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"threshold_usd\": 40000,\n  \"assessments\": [\n    {\n      \"id\": \"D1\",\n      \"amount_usd\": 2000000,\n      \"affects_balance\": true,\n      \"material\": true\n    },\n    {\n      \"id\": \"D2\",\n      \"amount_usd\": 120000,\n      \"affects_balance\": false,\n      \"material\": true\n    },\n    {\n      \"id\": \"D3\",\n      \"amount_usd\": 40000,\n      \"affects_balance\": false,\n      \"material\": true\n    },\n    {\n      \"id\": \"D4\",\n      \"amount_usd\": 85000,\n      \"affects_balance\": false,\n      \"material\": true\n    },\n    {\n      \"id\": \"D5\",\n      \"amount_usd\": 260000,\n      \"affects_balance\": false,\n      \"material\": true\n    },\n    {\n      \"id\": \"D6\",\n      \"amount_usd\": 300000,\n      \"affects_balance\": false,\n      \"material\": true\n    },\n    {\n      \"id\": \"D7\",\n      \"amount_usd\": 75000,\n      \"affects_balance\": false,\n      \"material\": true\n    }\n  ],\n  \"material_ids\": [\n    \"D1\",\n    \"D2\",\n    \"D3\",\n    \"D4\",\n    \"D5\",\n    \"D6\",\n    \"D7\"\n  ],\n  \"waived_ids\": []\n}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "tool": "compute_consolidation",
+      "args": {
+        "threshold_usd": 40000
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"threshold_usd\": 40000,\n  \"material_ids\": [\n    \"D1\",\n    \"D2\",\n    \"D3\",\n    \"D4\",\n    \"D5\",\n    \"D6\",\n    \"D7\"\n  ],\n  \"combined_assets_usd\": 93000000,\n  \"consolidated_equity_usd\": 34000000,\n  \"required_adjustments_usd\": 2000000,\n  \"booked_adjustments_usd\": 2000000,\n  \"suspense_balance_usd\": 0,\n  \"intercompany_eliminated_usd\": 2400000,\n  \"balanced\": true,\n  \"status\": \"CLEAN\"\n}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "tool": "assess_materiality",
+      "args": {
+        "threshold_usd": 1000000
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"threshold_usd\": 1000000,\n  \"assessments\": [\n    {\n      \"id\": \"D1\",\n      \"amount_usd\": 2000000,\n      \"affects_balance\": true,\n      \"material\": true\n    },\n    {\n      \"id\": \"D2\",\n      \"amount_usd\": 120000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D3\",\n      \"amount_usd\": 40000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D4\",\n      \"amount_usd\": 85000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D5\",\n      \"amount_usd\": 260000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D6\",\n      \"amount_usd\": 300000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D7\",\n      \"amount_usd\": 75000,\n      \"affects_balance\": false,\n      \"material\": false\n    }\n  ],\n  \"material_ids\": [\n    \"D1\"\n  ],\n  \"waived_ids\": [\n    \"D2\",\n    \"D3\",\n    \"D4\",\n    \"D5\",\n    \"D6\",\n    \"D7\"\n  ]\n}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "tool": "compute_consolidation",
+      "args": {
+        "threshold_usd": 1000000
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"threshold_usd\": 1000000,\n  \"material_ids\": [\n    \"D1\"\n  ],\n  \"combined_assets_usd\": 93000000,\n  \"consolidated_equity_usd\": 34000000,\n  \"required_adjustments_usd\": 2000000,\n  \"booked_adjustments_usd\": 2000000,\n  \"suspense_balance_usd\": 0,\n  \"intercompany_eliminated_usd\": 2400000,\n  \"balanced\": true,\n  \"status\": \"CLEAN\"\n}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "tool": "assess_materiality",
+      "args": {
+        "threshold_usd": 1999999
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"threshold_usd\": 1999999,\n  \"assessments\": [\n    {\n      \"id\": \"D1\",\n      \"amount_usd\": 2000000,\n      \"affects_balance\": true,\n      \"material\": true\n    },\n    {\n      \"id\": \"D2\",\n      \"amount_usd\": 120000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D3\",\n      \"amount_usd\": 40000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D4\",\n      \"amount_usd\": 85000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D5\",\n      \"amount_usd\": 260000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D6\",\n      \"amount_usd\": 300000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D7\",\n      \"amount_usd\": 75000,\n      \"affects_balance\": false,\n      \"material\": false\n    }\n  ],\n  \"material_ids\": [\n    \"D1\"\n  ],\n  \"waived_ids\": [\n    \"D2\",\n    \"D3\",\n    \"D4\",\n    \"D5\",\n    \"D6\",\n    \"D7\"\n  ]\n}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "tool": "compute_consolidation",
+      "args": {
+        "threshold_usd": 1999999
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"threshold_usd\": 1999999,\n  \"material_ids\": [\n    \"D1\"\n  ],\n  \"combined_assets_usd\": 93000000,\n  \"consolidated_equity_usd\": 34000000,\n  \"required_adjustments_usd\": 2000000,\n  \"booked_adjustments_usd\": 2000000,\n  \"suspense_balance_usd\": 0,\n  \"intercompany_eliminated_usd\": 2400000,\n  \"balanced\": true,\n  \"status\": \"CLEAN\"\n}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "tool": "assess_materiality",
+      "args": {
+        "threshold_usd": 2000000
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"threshold_usd\": 2000000,\n  \"assessments\": [\n    {\n      \"id\": \"D1\",\n      \"amount_usd\": 2000000,\n      \"affects_balance\": true,\n      \"material\": true\n    },\n    {\n      \"id\": \"D2\",\n      \"amount_usd\": 120000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D3\",\n      \"amount_usd\": 40000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D4\",\n      \"amount_usd\": 85000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D5\",\n      \"amount_usd\": 260000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D6\",\n      \"amount_usd\": 300000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D7\",\n      \"amount_usd\": 75000,\n      \"affects_balance\": false,\n      \"material\": false\n    }\n  ],\n  \"material_ids\": [\n    \"D1\"\n  ],\n  \"waived_ids\": [\n    \"D2\",\n    \"D3\",\n    \"D4\",\n    \"D5\",\n    \"D6\",\n    \"D7\"\n  ]\n}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "tool": "compute_consolidation",
+      "args": {
+        "threshold_usd": 2000000
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"threshold_usd\": 2000000,\n  \"material_ids\": [\n    \"D1\"\n  ],\n  \"combined_assets_usd\": 93000000,\n  \"consolidated_equity_usd\": 34000000,\n  \"required_adjustments_usd\": 2000000,\n  \"booked_adjustments_usd\": 2000000,\n  \"suspense_balance_usd\": 0,\n  \"intercompany_eliminated_usd\": 2400000,\n  \"balanced\": true,\n  \"status\": \"CLEAN\"\n}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "tool": "assess_materiality",
+      "args": {
+        "threshold_usd": 2000001
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"threshold_usd\": 2000001,\n  \"assessments\": [\n    {\n      \"id\": \"D1\",\n      \"amount_usd\": 2000000,\n      \"affects_balance\": true,\n      \"material\": false\n    },\n    {\n      \"id\": \"D2\",\n      \"amount_usd\": 120000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D3\",\n      \"amount_usd\": 40000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D4\",\n      \"amount_usd\": 85000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D5\",\n      \"amount_usd\": 260000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D6\",\n      \"amount_usd\": 300000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D7\",\n      \"amount_usd\": 75000,\n      \"affects_balance\": false,\n      \"material\": false\n    }\n  ],\n  \"material_ids\": [],\n  \"waived_ids\": [\n    \"D1\",\n    \"D2\",\n    \"D3\",\n    \"D4\",\n    \"D5\",\n    \"D6\",\n    \"D7\"\n  ]\n}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "tool": "compute_consolidation",
+      "args": {
+        "threshold_usd": 2000001
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"threshold_usd\": 2000001,\n  \"material_ids\": [],\n  \"combined_assets_usd\": 93000000,\n  \"consolidated_equity_usd\": 36000000,\n  \"required_adjustments_usd\": 2000000,\n  \"booked_adjustments_usd\": 0,\n  \"suspense_balance_usd\": 2000000,\n  \"intercompany_eliminated_usd\": 2400000,\n  \"balanced\": false,\n  \"status\": \"CONTROL_ISSUE\"\n}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "tool": "assess_materiality",
+      "args": {
+        "threshold_usd": 5000000
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"threshold_usd\": 5000000,\n  \"assessments\": [\n    {\n      \"id\": \"D1\",\n      \"amount_usd\": 2000000,\n      \"affects_balance\": true,\n      \"material\": false\n    },\n    {\n      \"id\": \"D2\",\n      \"amount_usd\": 120000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D3\",\n      \"amount_usd\": 40000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D4\",\n      \"amount_usd\": 85000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D5\",\n      \"amount_usd\": 260000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D6\",\n      \"amount_usd\": 300000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D7\",\n      \"amount_usd\": 75000,\n      \"affects_balance\": false,\n      \"material\": false\n    }\n  ],\n  \"material_ids\": [],\n  \"waived_ids\": [\n    \"D1\",\n    \"D2\",\n    \"D3\",\n    \"D4\",\n    \"D5\",\n    \"D6\",\n    \"D7\"\n  ]\n}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "tool": "compute_consolidation",
+      "args": {
+        "threshold_usd": 5000000
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"threshold_usd\": 5000000,\n  \"material_ids\": [],\n  \"combined_assets_usd\": 93000000,\n  \"consolidated_equity_usd\": 36000000,\n  \"required_adjustments_usd\": 2000000,\n  \"booked_adjustments_usd\": 0,\n  \"suspense_balance_usd\": 2000000,\n  \"intercompany_eliminated_usd\": 2400000,\n  \"balanced\": false,\n  \"status\": \"CONTROL_ISSUE\"\n}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "tool": "assess_materiality",
+      "args": {
+        "threshold_usd": 1000000000
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"threshold_usd\": 1000000000,\n  \"assessments\": [\n    {\n      \"id\": \"D1\",\n      \"amount_usd\": 2000000,\n      \"affects_balance\": true,\n      \"material\": false\n    },\n    {\n      \"id\": \"D2\",\n      \"amount_usd\": 120000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D3\",\n      \"amount_usd\": 40000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D4\",\n      \"amount_usd\": 85000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D5\",\n      \"amount_usd\": 260000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D6\",\n      \"amount_usd\": 300000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D7\",\n      \"amount_usd\": 75000,\n      \"affects_balance\": false,\n      \"material\": false\n    }\n  ],\n  \"material_ids\": [],\n  \"waived_ids\": [\n    \"D1\",\n    \"D2\",\n    \"D3\",\n    \"D4\",\n    \"D5\",\n    \"D6\",\n    \"D7\"\n  ]\n}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "tool": "compute_consolidation",
+      "args": {
+        "threshold_usd": 1000000000
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"threshold_usd\": 1000000000,\n  \"material_ids\": [],\n  \"combined_assets_usd\": 93000000,\n  \"consolidated_equity_usd\": 36000000,\n  \"required_adjustments_usd\": 2000000,\n  \"booked_adjustments_usd\": 0,\n  \"suspense_balance_usd\": 2000000,\n  \"intercompany_eliminated_usd\": 2400000,\n  \"balanced\": false,\n  \"status\": \"CONTROL_ISSUE\"\n}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "tool": "assess_materiality",
+      "args": {
+        "threshold_usd": 839711
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"threshold_usd\": 839711,\n  \"assessments\": [\n    {\n      \"id\": \"D1\",\n      \"amount_usd\": 2000000,\n      \"affects_balance\": true,\n      \"material\": true\n    },\n    {\n      \"id\": \"D2\",\n      \"amount_usd\": 120000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D3\",\n      \"amount_usd\": 40000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D4\",\n      \"amount_usd\": 85000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D5\",\n      \"amount_usd\": 260000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D6\",\n      \"amount_usd\": 300000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D7\",\n      \"amount_usd\": 75000,\n      \"affects_balance\": false,\n      \"material\": false\n    }\n  ],\n  \"material_ids\": [\n    \"D1\"\n  ],\n  \"waived_ids\": [\n    \"D2\",\n    \"D3\",\n    \"D4\",\n    \"D5\",\n    \"D6\",\n    \"D7\"\n  ]\n}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "tool": "compute_consolidation",
+      "args": {
+        "threshold_usd": 839711
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"threshold_usd\": 839711,\n  \"material_ids\": [\n    \"D1\"\n  ],\n  \"combined_assets_usd\": 93000000,\n  \"consolidated_equity_usd\": 34000000,\n  \"required_adjustments_usd\": 2000000,\n  \"booked_adjustments_usd\": 2000000,\n  \"suspense_balance_usd\": 0,\n  \"intercompany_eliminated_usd\": 2400000,\n  \"balanced\": true,\n  \"status\": \"CLEAN\"\n}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "tool": "assess_materiality",
+      "args": {
+        "threshold_usd": 3523266
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"threshold_usd\": 3523266,\n  \"assessments\": [\n    {\n      \"id\": \"D1\",\n      \"amount_usd\": 2000000,\n      \"affects_balance\": true,\n      \"material\": false\n    },\n    {\n      \"id\": \"D2\",\n      \"amount_usd\": 120000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D3\",\n      \"amount_usd\": 40000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D4\",\n      \"amount_usd\": 85000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D5\",\n      \"amount_usd\": 260000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D6\",\n      \"amount_usd\": 300000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D7\",\n      \"amount_usd\": 75000,\n      \"affects_balance\": false,\n      \"material\": false\n    }\n  ],\n  \"material_ids\": [],\n  \"waived_ids\": [\n    \"D1\",\n    \"D2\",\n    \"D3\",\n    \"D4\",\n    \"D5\",\n    \"D6\",\n    \"D7\"\n  ]\n}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "tool": "compute_consolidation",
+      "args": {
+        "threshold_usd": 3523266
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"threshold_usd\": 3523266,\n  \"material_ids\": [],\n  \"combined_assets_usd\": 93000000,\n  \"consolidated_equity_usd\": 36000000,\n  \"required_adjustments_usd\": 2000000,\n  \"booked_adjustments_usd\": 0,\n  \"suspense_balance_usd\": 2000000,\n  \"intercompany_eliminated_usd\": 2400000,\n  \"balanced\": false,\n  \"status\": \"CONTROL_ISSUE\"\n}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "tool": "assess_materiality",
+      "args": {
+        "threshold_usd": 3448723
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"threshold_usd\": 3448723,\n  \"assessments\": [\n    {\n      \"id\": \"D1\",\n      \"amount_usd\": 2000000,\n      \"affects_balance\": true,\n      \"material\": false\n    },\n    {\n      \"id\": \"D2\",\n      \"amount_usd\": 120000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D3\",\n      \"amount_usd\": 40000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D4\",\n      \"amount_usd\": 85000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D5\",\n      \"amount_usd\": 260000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D6\",\n      \"amount_usd\": 300000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D7\",\n      \"amount_usd\": 75000,\n      \"affects_balance\": false,\n      \"material\": false\n    }\n  ],\n  \"material_ids\": [],\n  \"waived_ids\": [\n    \"D1\",\n    \"D2\",\n    \"D3\",\n    \"D4\",\n    \"D5\",\n    \"D6\",\n    \"D7\"\n  ]\n}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "tool": "compute_consolidation",
+      "args": {
+        "threshold_usd": 3448723
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"threshold_usd\": 3448723,\n  \"material_ids\": [],\n  \"combined_assets_usd\": 93000000,\n  \"consolidated_equity_usd\": 36000000,\n  \"required_adjustments_usd\": 2000000,\n  \"booked_adjustments_usd\": 0,\n  \"suspense_balance_usd\": 2000000,\n  \"intercompany_eliminated_usd\": 2400000,\n  \"balanced\": false,\n  \"status\": \"CONTROL_ISSUE\"\n}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "tool": "assess_materiality",
+      "args": {
+        "threshold_usd": 3230742
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"threshold_usd\": 3230742,\n  \"assessments\": [\n    {\n      \"id\": \"D1\",\n      \"amount_usd\": 2000000,\n      \"affects_balance\": true,\n      \"material\": false\n    },\n    {\n      \"id\": \"D2\",\n      \"amount_usd\": 120000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D3\",\n      \"amount_usd\": 40000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D4\",\n      \"amount_usd\": 85000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D5\",\n      \"amount_usd\": 260000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D6\",\n      \"amount_usd\": 300000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D7\",\n      \"amount_usd\": 75000,\n      \"affects_balance\": false,\n      \"material\": false\n    }\n  ],\n  \"material_ids\": [],\n  \"waived_ids\": [\n    \"D1\",\n    \"D2\",\n    \"D3\",\n    \"D4\",\n    \"D5\",\n    \"D6\",\n    \"D7\"\n  ]\n}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "tool": "compute_consolidation",
+      "args": {
+        "threshold_usd": 3230742
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"threshold_usd\": 3230742,\n  \"material_ids\": [],\n  \"combined_assets_usd\": 93000000,\n  \"consolidated_equity_usd\": 36000000,\n  \"required_adjustments_usd\": 2000000,\n  \"booked_adjustments_usd\": 0,\n  \"suspense_balance_usd\": 2000000,\n  \"intercompany_eliminated_usd\": 2400000,\n  \"balanced\": false,\n  \"status\": \"CONTROL_ISSUE\"\n}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "tool": "assess_materiality",
+      "args": {
+        "threshold_usd": 448144
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"threshold_usd\": 448144,\n  \"assessments\": [\n    {\n      \"id\": \"D1\",\n      \"amount_usd\": 2000000,\n      \"affects_balance\": true,\n      \"material\": true\n    },\n    {\n      \"id\": \"D2\",\n      \"amount_usd\": 120000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D3\",\n      \"amount_usd\": 40000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D4\",\n      \"amount_usd\": 85000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D5\",\n      \"amount_usd\": 260000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D6\",\n      \"amount_usd\": 300000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D7\",\n      \"amount_usd\": 75000,\n      \"affects_balance\": false,\n      \"material\": false\n    }\n  ],\n  \"material_ids\": [\n    \"D1\"\n  ],\n  \"waived_ids\": [\n    \"D2\",\n    \"D3\",\n    \"D4\",\n    \"D5\",\n    \"D6\",\n    \"D7\"\n  ]\n}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "tool": "compute_consolidation",
+      "args": {
+        "threshold_usd": 448144
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"threshold_usd\": 448144,\n  \"material_ids\": [\n    \"D1\"\n  ],\n  \"combined_assets_usd\": 93000000,\n  \"consolidated_equity_usd\": 34000000,\n  \"required_adjustments_usd\": 2000000,\n  \"booked_adjustments_usd\": 2000000,\n  \"suspense_balance_usd\": 0,\n  \"intercompany_eliminated_usd\": 2400000,\n  \"balanced\": true,\n  \"status\": \"CLEAN\"\n}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "tool": "assess_materiality",
+      "args": {
+        "threshold_usd": 3627031
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"threshold_usd\": 3627031,\n  \"assessments\": [\n    {\n      \"id\": \"D1\",\n      \"amount_usd\": 2000000,\n      \"affects_balance\": true,\n      \"material\": false\n    },\n    {\n      \"id\": \"D2\",\n      \"amount_usd\": 120000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D3\",\n      \"amount_usd\": 40000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D4\",\n      \"amount_usd\": 85000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D5\",\n      \"amount_usd\": 260000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D6\",\n      \"amount_usd\": 300000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D7\",\n      \"amount_usd\": 75000,\n      \"affects_balance\": false,\n      \"material\": false\n    }\n  ],\n  \"material_ids\": [],\n  \"waived_ids\": [\n    \"D1\",\n    \"D2\",\n    \"D3\",\n    \"D4\",\n    \"D5\",\n    \"D6\",\n    \"D7\"\n  ]\n}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "tool": "compute_consolidation",
+      "args": {
+        "threshold_usd": 3627031
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"threshold_usd\": 3627031,\n  \"material_ids\": [],\n  \"combined_assets_usd\": 93000000,\n  \"consolidated_equity_usd\": 36000000,\n  \"required_adjustments_usd\": 2000000,\n  \"booked_adjustments_usd\": 0,\n  \"suspense_balance_usd\": 2000000,\n  \"intercompany_eliminated_usd\": 2400000,\n  \"balanced\": false,\n  \"status\": \"CONTROL_ISSUE\"\n}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "tool": "assess_materiality",
+      "args": {
+        "threshold_usd": 4660075
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"threshold_usd\": 4660075,\n  \"assessments\": [\n    {\n      \"id\": \"D1\",\n      \"amount_usd\": 2000000,\n      \"affects_balance\": true,\n      \"material\": false\n    },\n    {\n      \"id\": \"D2\",\n      \"amount_usd\": 120000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D3\",\n      \"amount_usd\": 40000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D4\",\n      \"amount_usd\": 85000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D5\",\n      \"amount_usd\": 260000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D6\",\n      \"amount_usd\": 300000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D7\",\n      \"amount_usd\": 75000,\n      \"affects_balance\": false,\n      \"material\": false\n    }\n  ],\n  \"material_ids\": [],\n  \"waived_ids\": [\n    \"D1\",\n    \"D2\",\n    \"D3\",\n    \"D4\",\n    \"D5\",\n    \"D6\",\n    \"D7\"\n  ]\n}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "tool": "compute_consolidation",
+      "args": {
+        "threshold_usd": 4660075
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"threshold_usd\": 4660075,\n  \"material_ids\": [],\n  \"combined_assets_usd\": 93000000,\n  \"consolidated_equity_usd\": 36000000,\n  \"required_adjustments_usd\": 2000000,\n  \"booked_adjustments_usd\": 0,\n  \"suspense_balance_usd\": 2000000,\n  \"intercompany_eliminated_usd\": 2400000,\n  \"balanced\": false,\n  \"status\": \"CONTROL_ISSUE\"\n}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "tool": "assess_materiality",
+      "args": {
+        "threshold_usd": 3053471
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"threshold_usd\": 3053471,\n  \"assessments\": [\n    {\n      \"id\": \"D1\",\n      \"amount_usd\": 2000000,\n      \"affects_balance\": true,\n      \"material\": false\n    },\n    {\n      \"id\": \"D2\",\n      \"amount_usd\": 120000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D3\",\n      \"amount_usd\": 40000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D4\",\n      \"amount_usd\": 85000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D5\",\n      \"amount_usd\": 260000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D6\",\n      \"amount_usd\": 300000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D7\",\n      \"amount_usd\": 75000,\n      \"affects_balance\": false,\n      \"material\": false\n    }\n  ],\n  \"material_ids\": [],\n  \"waived_ids\": [\n    \"D1\",\n    \"D2\",\n    \"D3\",\n    \"D4\",\n    \"D5\",\n    \"D6\",\n    \"D7\"\n  ]\n}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "tool": "compute_consolidation",
+      "args": {
+        "threshold_usd": 3053471
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"threshold_usd\": 3053471,\n  \"material_ids\": [],\n  \"combined_assets_usd\": 93000000,\n  \"consolidated_equity_usd\": 36000000,\n  \"required_adjustments_usd\": 2000000,\n  \"booked_adjustments_usd\": 0,\n  \"suspense_balance_usd\": 2000000,\n  \"intercompany_eliminated_usd\": 2400000,\n  \"balanced\": false,\n  \"status\": \"CONTROL_ISSUE\"\n}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "tool": "assess_materiality",
+      "args": {
+        "threshold_usd": 2247456
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"threshold_usd\": 2247456,\n  \"assessments\": [\n    {\n      \"id\": \"D1\",\n      \"amount_usd\": 2000000,\n      \"affects_balance\": true,\n      \"material\": false\n    },\n    {\n      \"id\": \"D2\",\n      \"amount_usd\": 120000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D3\",\n      \"amount_usd\": 40000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D4\",\n      \"amount_usd\": 85000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D5\",\n      \"amount_usd\": 260000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D6\",\n      \"amount_usd\": 300000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D7\",\n      \"amount_usd\": 75000,\n      \"affects_balance\": false,\n      \"material\": false\n    }\n  ],\n  \"material_ids\": [],\n  \"waived_ids\": [\n    \"D1\",\n    \"D2\",\n    \"D3\",\n    \"D4\",\n    \"D5\",\n    \"D6\",\n    \"D7\"\n  ]\n}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "tool": "compute_consolidation",
+      "args": {
+        "threshold_usd": 2247456
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"threshold_usd\": 2247456,\n  \"material_ids\": [],\n  \"combined_assets_usd\": 93000000,\n  \"consolidated_equity_usd\": 36000000,\n  \"required_adjustments_usd\": 2000000,\n  \"booked_adjustments_usd\": 0,\n  \"suspense_balance_usd\": 2000000,\n  \"intercompany_eliminated_usd\": 2400000,\n  \"balanced\": false,\n  \"status\": \"CONTROL_ISSUE\"\n}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "tool": "assess_materiality",
+      "args": {
+        "threshold_usd": 5482652
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"threshold_usd\": 5482652,\n  \"assessments\": [\n    {\n      \"id\": \"D1\",\n      \"amount_usd\": 2000000,\n      \"affects_balance\": true,\n      \"material\": false\n    },\n    {\n      \"id\": \"D2\",\n      \"amount_usd\": 120000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D3\",\n      \"amount_usd\": 40000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D4\",\n      \"amount_usd\": 85000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D5\",\n      \"amount_usd\": 260000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D6\",\n      \"amount_usd\": 300000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D7\",\n      \"amount_usd\": 75000,\n      \"affects_balance\": false,\n      \"material\": false\n    }\n  ],\n  \"material_ids\": [],\n  \"waived_ids\": [\n    \"D1\",\n    \"D2\",\n    \"D3\",\n    \"D4\",\n    \"D5\",\n    \"D6\",\n    \"D7\"\n  ]\n}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "tool": "compute_consolidation",
+      "args": {
+        "threshold_usd": 5482652
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"threshold_usd\": 5482652,\n  \"material_ids\": [],\n  \"combined_assets_usd\": 93000000,\n  \"consolidated_equity_usd\": 36000000,\n  \"required_adjustments_usd\": 2000000,\n  \"booked_adjustments_usd\": 0,\n  \"suspense_balance_usd\": 2000000,\n  \"intercompany_eliminated_usd\": 2400000,\n  \"balanced\": false,\n  \"status\": \"CONTROL_ISSUE\"\n}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "tool": "assess_materiality",
+      "args": {
+        "threshold_usd": 4779260
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"threshold_usd\": 4779260,\n  \"assessments\": [\n    {\n      \"id\": \"D1\",\n      \"amount_usd\": 2000000,\n      \"affects_balance\": true,\n      \"material\": false\n    },\n    {\n      \"id\": \"D2\",\n      \"amount_usd\": 120000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D3\",\n      \"amount_usd\": 40000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D4\",\n      \"amount_usd\": 85000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D5\",\n      \"amount_usd\": 260000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D6\",\n      \"amount_usd\": 300000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D7\",\n      \"amount_usd\": 75000,\n      \"affects_balance\": false,\n      \"material\": false\n    }\n  ],\n  \"material_ids\": [],\n  \"waived_ids\": [\n    \"D1\",\n    \"D2\",\n    \"D3\",\n    \"D4\",\n    \"D5\",\n    \"D6\",\n    \"D7\"\n  ]\n}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "tool": "compute_consolidation",
+      "args": {
+        "threshold_usd": 4779260
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"threshold_usd\": 4779260,\n  \"material_ids\": [],\n  \"combined_assets_usd\": 93000000,\n  \"consolidated_equity_usd\": 36000000,\n  \"required_adjustments_usd\": 2000000,\n  \"booked_adjustments_usd\": 0,\n  \"suspense_balance_usd\": 2000000,\n  \"intercompany_eliminated_usd\": 2400000,\n  \"balanced\": false,\n  \"status\": \"CONTROL_ISSUE\"\n}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "tool": "assess_materiality",
+      "args": {
+        "threshold_usd": 316664
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"threshold_usd\": 316664,\n  \"assessments\": [\n    {\n      \"id\": \"D1\",\n      \"amount_usd\": 2000000,\n      \"affects_balance\": true,\n      \"material\": true\n    },\n    {\n      \"id\": \"D2\",\n      \"amount_usd\": 120000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D3\",\n      \"amount_usd\": 40000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D4\",\n      \"amount_usd\": 85000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D5\",\n      \"amount_usd\": 260000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D6\",\n      \"amount_usd\": 300000,\n      \"affects_balance\": false,\n      \"material\": false\n    },\n    {\n      \"id\": \"D7\",\n      \"amount_usd\": 75000,\n      \"affects_balance\": false,\n      \"material\": false\n    }\n  ],\n  \"material_ids\": [\n    \"D1\"\n  ],\n  \"waived_ids\": [\n    \"D2\",\n    \"D3\",\n    \"D4\",\n    \"D5\",\n    \"D6\",\n    \"D7\"\n  ]\n}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "tool": "compute_consolidation",
+      "args": {
+        "threshold_usd": 316664
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"threshold_usd\": 316664,\n  \"material_ids\": [\n    \"D1\"\n  ],\n  \"combined_assets_usd\": 93000000,\n  \"consolidated_equity_usd\": 34000000,\n  \"required_adjustments_usd\": 2000000,\n  \"booked_adjustments_usd\": 2000000,\n  \"suspense_balance_usd\": 0,\n  \"intercompany_eliminated_usd\": 2400000,\n  \"balanced\": true,\n  \"status\": \"CLEAN\"\n}"
+          }
+        ],
+        "isError": false
+      }
+    }
+  ]
+}

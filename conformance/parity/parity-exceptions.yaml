@@ -32,26 +32,6 @@
   reason: "pytest marker, not a test."
   owner: 08-WP3
 # pending: one entry per Python test file, owner from the spec work-package tables.
-- node: "playground/data-label-clinic/test_server_trust.py::*"
-  kind: pending
-  reason: not ported yet
-  owner: 08-WP8
-- node: "playground/data-label-clinic/test_system_one_approval.py::*"
-  kind: pending
-  reason: not ported yet
-  owner: 08-WP8
-- node: "playground/gateway-local-shop/test_agent_logging.py::*"
-  kind: pending
-  reason: not ported yet
-  owner: 08-WP8
-- node: "playground/gateway-local-shop/test_memory_list.py::*"
-  kind: pending
-  reason: not ported yet
-  owner: 08-WP8
-- node: "playground/gateway-multi-agent-shop/test_workflows.py::*"
-  kind: pending
-  reason: not ported yet
-  owner: 08-WP8
 - node: "tests/integration/test_system_one_live.py::TestLayaLive::*"
   kind: dropped
   reason: "out of scope by owner decision (2026-12-10)"
@@ -82,12 +62,3 @@
   into: "packages/connectors/test/unit/connector-vector-store.test.ts > TestMem0Block > test_milvus_block"
   reason: "Round-trips the block through mem0's pydantic MilvusDBConfig (Python only); TS asserts the token is always a string in the block, which is what that round trip needs."
   owner: 04-WP6
-- node: "tests/unit/test_local_shop_resources.py::*"
-  kind: pending
-  reason: "Imports the gateway-local-shop playground app (server.py, agent.py); ports with the TS playground."
-  owner: 08-WP8a
-# it.todo tests left by 03-WP1 in packages/core/test/unit/user-id-prompt-injection.test.ts.
-- node: "tests/unit/test_user_id_prompt_injection.py::TestLocalShopIsNotVulnerable::test_local_shop_instructions_do_not_contain_user_id_slot"
-  kind: pending
-  reason: "Reads the gateway-local-shop config.py system_instructions; needs the TS playground app (it.todo until then)."
-  owner: 08-WP8a

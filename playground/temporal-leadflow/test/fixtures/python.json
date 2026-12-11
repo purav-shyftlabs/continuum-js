@@ -1,0 +1,4049 @@
+{
+  "twilio": {
+    "tools": [
+      {
+        "name": "call_lead",
+        "description": "Place a simulated outbound call to a lead. Returns a call transcript.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "Lead business name"
+            },
+            "phone": {
+              "type": "string",
+              "description": "Phone number to call"
+            },
+            "goal": {
+              "type": "string",
+              "description": "Goal of the call (e.g. book a meeting)"
+            }
+          },
+          "required": [
+            "name",
+            "phone",
+            "goal"
+          ]
+        }
+      },
+      {
+        "name": "leave_voicemail",
+        "description": "Leave a voicemail for a lead who did not answer.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "Lead business name"
+            },
+            "phone": {
+              "type": "string",
+              "description": "Phone number"
+            },
+            "message": {
+              "type": "string",
+              "description": "Voicemail message script"
+            }
+          },
+          "required": [
+            "name",
+            "phone",
+            "message"
+          ]
+        }
+      },
+      {
+        "name": "check_availability",
+        "description": "Query the CRM for a lead's preferred contact window or previous interaction notes.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "Lead business name"
+            }
+          },
+          "required": [
+            "name"
+          ]
+        }
+      }
+    ],
+    "calls": [
+      {
+        "tool": "call_lead",
+        "args": {
+          "name": "Caf\u00e9 Bright 297",
+          "phone": "555-5777",
+          "goal": "demo"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[CALL LOG] Calling Caf\u00e9 Bright 297 at 555-5777\nRing... Ring... Ring... Ring...\n[OUTCOME: NO ANSWER \u2014 went to voicemail system]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "leave_voicemail",
+        "args": {
+          "name": "Caf\u00e9 Bright 297",
+          "phone": "1",
+          "message": "Hi Caf\u00e9 Bright 297"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[VOICEMAIL LOG] No answer at Caf\u00e9 Bright 297.\nVoicemail left: \"Hi Caf\u00e9 Bright 297\"\n[OUTCOME: VOICEMAIL]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "check_availability",
+        "args": {
+          "name": "Caf\u00e9 Bright 297"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"lead\": \"Caf\\u00e9 Bright 297\", \"last_contact\": \"3 months ago\", \"preferred_window\": \"Tuesday/Thursday afternoons 2pm\\u20134pm\", \"notes\": \"Spoke briefly last quarter, showed mild interest.\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "call_lead",
+        "args": {
+          "name": "Green Kite Green 130",
+          "phone": "555-4479",
+          "goal": "demo"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[CALL LOG] Calling Green Kite Green 130 at 555-4479\nRing... Ring...\nOwner: Hello, Green Kite Green 130.\nAgent: Hi! I'm reaching out to demo. Do you have 15 minutes this week for a quick demo?\nOwner: Sure, how about Thursday at 2pm?\nAgent: Perfect! I'll send a calendar invite right now.\n[OUTCOME: MEETING BOOKED \u2014 Thursday 2pm]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "leave_voicemail",
+        "args": {
+          "name": "Green Kite Green 130",
+          "phone": "1",
+          "message": "Hi Green Kite Green 130"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[VOICEMAIL LOG] No answer at Green Kite Green 130.\nVoicemail left: \"Hi Green Kite Green 130\"\n[OUTCOME: VOICEMAIL]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "check_availability",
+        "args": {
+          "name": "Green Kite Green 130"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"lead\": \"Green Kite Green 130\", \"last_contact\": \"3 months ago\", \"preferred_window\": \"weekday mornings 9am\\u201311am\", \"notes\": \"Prefers early calls. Owner is very responsive.\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "call_lead",
+        "args": {
+          "name": "Joy Dental 495",
+          "phone": "555-4527",
+          "goal": "demo"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[CALL LOG] Calling Joy Dental 495 at 555-4527\nRing... Ring...\nOwner: Hello, Joy Dental 495.\nAgent: Hi! I'm reaching out to demo. Do you have 15 minutes this week for a quick demo?\nOwner: Sure, how about Thursday at 2pm?\nAgent: Perfect! I'll send a calendar invite right now.\n[OUTCOME: MEETING BOOKED \u2014 Thursday 2pm]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "leave_voicemail",
+        "args": {
+          "name": "Joy Dental 495",
+          "phone": "1",
+          "message": "Hi Joy Dental 495"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[VOICEMAIL LOG] No answer at Joy Dental 495.\nVoicemail left: \"Hi Joy Dental 495\"\n[OUTCOME: VOICEMAIL]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "check_availability",
+        "args": {
+          "name": "Joy Dental 495"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"lead\": \"Joy Dental 495\", \"last_contact\": \"3 months ago\", \"preferred_window\": \"weekday mornings 9am\\u201311am\", \"notes\": \"Prefers early calls. Owner is very responsive.\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "call_lead",
+        "args": {
+          "name": "Fox Caf\u00e9 H\u00f6he 365",
+          "phone": "555-3342",
+          "goal": "demo"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[CALL LOG] Calling Fox Caf\u00e9 H\u00f6he 365 at 555-3342\nRing... Ring...\nReceptionist: Fox Caf\u00e9 H\u00f6he 365, how can I help?\nAgent: Hi! I'm reaching out to demo. Is the owner available?\nReceptionist: They're in a meeting right now. Can I take a message?\nAgent: Sure \u2014 could they call back at their convenience?\nReceptionist: I'll pass that along. Try again Friday morning.\n[OUTCOME: CALLBACK REQUESTED \u2014 try Friday morning]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "leave_voicemail",
+        "args": {
+          "name": "Fox Caf\u00e9 H\u00f6he 365",
+          "phone": "1",
+          "message": "Hi Fox Caf\u00e9 H\u00f6he 365"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[VOICEMAIL LOG] No answer at Fox Caf\u00e9 H\u00f6he 365.\nVoicemail left: \"Hi Fox Caf\u00e9 H\u00f6he 365\"\n[OUTCOME: VOICEMAIL]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "check_availability",
+        "args": {
+          "name": "Fox Caf\u00e9 H\u00f6he 365"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"lead\": \"Fox Caf\\u00e9 H\\u00f6he 365\", \"last_contact\": \"never\", \"preferred_window\": \"any weekday\", \"notes\": \"New lead. No prior contact. Decision maker is the manager.\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "call_lead",
+        "args": {
+          "name": "Kite Bright \u00c9lan 271",
+          "phone": "555-6823",
+          "goal": "demo"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[CALL LOG] Calling Kite Bright \u00c9lan 271 at 555-6823\nRing... Ring... Ring...\nVoicemail: You've reached Kite Bright \u00c9lan 271. Please leave a message.\nAgent: Hi, this is a message for the owner. I'd love to show you how our AI platform can help with demo. I'll try again or feel free to reach back.\n[OUTCOME: VOICEMAIL LEFT]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "leave_voicemail",
+        "args": {
+          "name": "Kite Bright \u00c9lan 271",
+          "phone": "1",
+          "message": "Hi Kite Bright \u00c9lan 271"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[VOICEMAIL LOG] No answer at Kite Bright \u00c9lan 271.\nVoicemail left: \"Hi Kite Bright \u00c9lan 271\"\n[OUTCOME: VOICEMAIL]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "check_availability",
+        "args": {
+          "name": "Kite Bright \u00c9lan 271"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"lead\": \"Kite Bright \\u00c9lan 271\", \"last_contact\": \"3 months ago\", \"preferred_window\": \"Monday mornings 8am\\u201310am\", \"notes\": \"Previously requested a callback but never followed up.\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "call_lead",
+        "args": {
+          "name": "Acme Fox 267",
+          "phone": "555-5787",
+          "goal": "demo"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[CALL LOG] Calling Acme Fox 267 at 555-5787\nRing... Ring...\nReceptionist: Acme Fox 267, how can I help?\nAgent: Hi! I'm reaching out to demo. Is the owner available?\nReceptionist: They're in a meeting right now. Can I take a message?\nAgent: Sure \u2014 could they call back at their convenience?\nReceptionist: I'll pass that along. Try again Friday morning.\n[OUTCOME: CALLBACK REQUESTED \u2014 try Friday morning]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "leave_voicemail",
+        "args": {
+          "name": "Acme Fox 267",
+          "phone": "1",
+          "message": "Hi Acme Fox 267"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[VOICEMAIL LOG] No answer at Acme Fox 267.\nVoicemail left: \"Hi Acme Fox 267\"\n[OUTCOME: VOICEMAIL]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "check_availability",
+        "args": {
+          "name": "Acme Fox 267"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"lead\": \"Acme Fox 267\", \"last_contact\": \"never\", \"preferred_window\": \"any weekday\", \"notes\": \"New lead. No prior contact. Decision maker is the manager.\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "call_lead",
+        "args": {
+          "name": "Caf\u00e9 Caf\u00e9 Dental 655",
+          "phone": "555-3652",
+          "goal": "demo"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[CALL LOG] Calling Caf\u00e9 Caf\u00e9 Dental 655 at 555-3652\nRing... Ring...\nOwner: Hello, Caf\u00e9 Caf\u00e9 Dental 655.\nAgent: Hi! I'm reaching out to demo. Do you have 15 minutes this week for a quick demo?\nOwner: Sure, how about Thursday at 2pm?\nAgent: Perfect! I'll send a calendar invite right now.\n[OUTCOME: MEETING BOOKED \u2014 Thursday 2pm]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "leave_voicemail",
+        "args": {
+          "name": "Caf\u00e9 Caf\u00e9 Dental 655",
+          "phone": "1",
+          "message": "Hi Caf\u00e9 Caf\u00e9 Dental 655"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[VOICEMAIL LOG] No answer at Caf\u00e9 Caf\u00e9 Dental 655.\nVoicemail left: \"Hi Caf\u00e9 Caf\u00e9 Dental 655\"\n[OUTCOME: VOICEMAIL]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "check_availability",
+        "args": {
+          "name": "Caf\u00e9 Caf\u00e9 Dental 655"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"lead\": \"Caf\\u00e9 Caf\\u00e9 Dental 655\", \"last_contact\": \"3 months ago\", \"preferred_window\": \"weekday mornings 9am\\u201311am\", \"notes\": \"Prefers early calls. Owner is very responsive.\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "call_lead",
+        "args": {
+          "name": "H\u00f6he H\u00f6he 925",
+          "phone": "555-6990",
+          "goal": "demo"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[CALL LOG] Calling H\u00f6he H\u00f6he 925 at 555-6990\nRing... Ring... Ring... Ring...\n[OUTCOME: NO ANSWER \u2014 went to voicemail system]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "leave_voicemail",
+        "args": {
+          "name": "H\u00f6he H\u00f6he 925",
+          "phone": "1",
+          "message": "Hi H\u00f6he H\u00f6he 925"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[VOICEMAIL LOG] No answer at H\u00f6he H\u00f6he 925.\nVoicemail left: \"Hi H\u00f6he H\u00f6he 925\"\n[OUTCOME: VOICEMAIL]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "check_availability",
+        "args": {
+          "name": "H\u00f6he H\u00f6he 925"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"lead\": \"H\\u00f6he H\\u00f6he 925\", \"last_contact\": \"3 months ago\", \"preferred_window\": \"Tuesday/Thursday afternoons 2pm\\u20134pm\", \"notes\": \"Spoke briefly last quarter, showed mild interest.\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "call_lead",
+        "args": {
+          "name": "Green H\u00f6he 216",
+          "phone": "555-7598",
+          "goal": "demo"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[CALL LOG] Calling Green H\u00f6he 216 at 555-7598\nRing...\nOwner: Hello?\nAgent: Hi! I'm reaching out to demo.\nOwner: We're not interested in any sales calls, please remove us from your list.\nAgent: Absolutely, sorry to bother you. Have a great day!\n[OUTCOME: NOT INTERESTED \u2014 do not contact]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "leave_voicemail",
+        "args": {
+          "name": "Green H\u00f6he 216",
+          "phone": "1",
+          "message": "Hi Green H\u00f6he 216"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[VOICEMAIL LOG] No answer at Green H\u00f6he 216.\nVoicemail left: \"Hi Green H\u00f6he 216\"\n[OUTCOME: VOICEMAIL]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "check_availability",
+        "args": {
+          "name": "Green H\u00f6he 216"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"lead\": \"Green H\\u00f6he 216\", \"last_contact\": \"3 months ago\", \"preferred_window\": \"Friday mornings only\", \"notes\": \"Very busy \\u2014 keep calls under 3 minutes.\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "call_lead",
+        "args": {
+          "name": "Kite Bright 543",
+          "phone": "555-5898",
+          "goal": "demo"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[CALL LOG] Calling Kite Bright 543 at 555-5898\nRing...\nOwner: Hello?\nAgent: Hi! I'm reaching out to demo.\nOwner: We're not interested in any sales calls, please remove us from your list.\nAgent: Absolutely, sorry to bother you. Have a great day!\n[OUTCOME: NOT INTERESTED \u2014 do not contact]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "leave_voicemail",
+        "args": {
+          "name": "Kite Bright 543",
+          "phone": "1",
+          "message": "Hi Kite Bright 543"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[VOICEMAIL LOG] No answer at Kite Bright 543.\nVoicemail left: \"Hi Kite Bright 543\"\n[OUTCOME: VOICEMAIL]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "check_availability",
+        "args": {
+          "name": "Kite Bright 543"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"lead\": \"Kite Bright 543\", \"last_contact\": \"3 months ago\", \"preferred_window\": \"Friday mornings only\", \"notes\": \"Very busy \\u2014 keep calls under 3 minutes.\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "call_lead",
+        "args": {
+          "name": "Dental Dental 494",
+          "phone": "555-6495",
+          "goal": "demo"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[CALL LOG] Calling Dental Dental 494 at 555-6495\nRing...\nOwner: Hello?\nAgent: Hi! I'm reaching out to demo.\nOwner: We're not interested in any sales calls, please remove us from your list.\nAgent: Absolutely, sorry to bother you. Have a great day!\n[OUTCOME: NOT INTERESTED \u2014 do not contact]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "leave_voicemail",
+        "args": {
+          "name": "Dental Dental 494",
+          "phone": "1",
+          "message": "Hi Dental Dental 494"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[VOICEMAIL LOG] No answer at Dental Dental 494.\nVoicemail left: \"Hi Dental Dental 494\"\n[OUTCOME: VOICEMAIL]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "check_availability",
+        "args": {
+          "name": "Dental Dental 494"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"lead\": \"Dental Dental 494\", \"last_contact\": \"3 months ago\", \"preferred_window\": \"Friday mornings only\", \"notes\": \"Very busy \\u2014 keep calls under 3 minutes.\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "call_lead",
+        "args": {
+          "name": "Bright \u00c9lan 363",
+          "phone": "555-4343",
+          "goal": "demo"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[CALL LOG] Calling Bright \u00c9lan 363 at 555-4343\nRing... Ring...\nReceptionist: Bright \u00c9lan 363, how can I help?\nAgent: Hi! I'm reaching out to demo. Is the owner available?\nReceptionist: They're in a meeting right now. Can I take a message?\nAgent: Sure \u2014 could they call back at their convenience?\nReceptionist: I'll pass that along. Try again Friday morning.\n[OUTCOME: CALLBACK REQUESTED \u2014 try Friday morning]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "leave_voicemail",
+        "args": {
+          "name": "Bright \u00c9lan 363",
+          "phone": "1",
+          "message": "Hi Bright \u00c9lan 363"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[VOICEMAIL LOG] No answer at Bright \u00c9lan 363.\nVoicemail left: \"Hi Bright \u00c9lan 363\"\n[OUTCOME: VOICEMAIL]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "check_availability",
+        "args": {
+          "name": "Bright \u00c9lan 363"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"lead\": \"Bright \\u00c9lan 363\", \"last_contact\": \"never\", \"preferred_window\": \"any weekday\", \"notes\": \"New lead. No prior contact. Decision maker is the manager.\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "call_lead",
+        "args": {
+          "name": "Dental 980",
+          "phone": "555-8578",
+          "goal": "demo"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[CALL LOG] Calling Dental 980 at 555-8578\nRing... Ring... Ring...\nVoicemail: You've reached Dental 980. Please leave a message.\nAgent: Hi, this is a message for the owner. I'd love to show you how our AI platform can help with demo. I'll try again or feel free to reach back.\n[OUTCOME: VOICEMAIL LEFT]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "leave_voicemail",
+        "args": {
+          "name": "Dental 980",
+          "phone": "1",
+          "message": "Hi Dental 980"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[VOICEMAIL LOG] No answer at Dental 980.\nVoicemail left: \"Hi Dental 980\"\n[OUTCOME: VOICEMAIL]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "check_availability",
+        "args": {
+          "name": "Dental 980"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"lead\": \"Dental 980\", \"last_contact\": \"3 months ago\", \"preferred_window\": \"Monday mornings 8am\\u201310am\", \"notes\": \"Previously requested a callback but never followed up.\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "call_lead",
+        "args": {
+          "name": "Green Fox 954",
+          "phone": "555-7700",
+          "goal": "demo"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[CALL LOG] Calling Green Fox 954 at 555-7700\nRing...\nOwner: Hello?\nAgent: Hi! I'm reaching out to demo.\nOwner: We're not interested in any sales calls, please remove us from your list.\nAgent: Absolutely, sorry to bother you. Have a great day!\n[OUTCOME: NOT INTERESTED \u2014 do not contact]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "leave_voicemail",
+        "args": {
+          "name": "Green Fox 954",
+          "phone": "1",
+          "message": "Hi Green Fox 954"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[VOICEMAIL LOG] No answer at Green Fox 954.\nVoicemail left: \"Hi Green Fox 954\"\n[OUTCOME: VOICEMAIL]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "check_availability",
+        "args": {
+          "name": "Green Fox 954"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"lead\": \"Green Fox 954\", \"last_contact\": \"3 months ago\", \"preferred_window\": \"Friday mornings only\", \"notes\": \"Very busy \\u2014 keep calls under 3 minutes.\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "call_lead",
+        "args": {
+          "name": "Dental H\u00f6he Caf\u00e9 436",
+          "phone": "555-2273",
+          "goal": "demo"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[CALL LOG] Calling Dental H\u00f6he Caf\u00e9 436 at 555-2273\nRing... Ring...\nReceptionist: Dental H\u00f6he Caf\u00e9 436, how can I help?\nAgent: Hi! I'm reaching out to demo. Is the owner available?\nReceptionist: They're in a meeting right now. Can I take a message?\nAgent: Sure \u2014 could they call back at their convenience?\nReceptionist: I'll pass that along. Try again Friday morning.\n[OUTCOME: CALLBACK REQUESTED \u2014 try Friday morning]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "leave_voicemail",
+        "args": {
+          "name": "Dental H\u00f6he Caf\u00e9 436",
+          "phone": "1",
+          "message": "Hi Dental H\u00f6he Caf\u00e9 436"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[VOICEMAIL LOG] No answer at Dental H\u00f6he Caf\u00e9 436.\nVoicemail left: \"Hi Dental H\u00f6he Caf\u00e9 436\"\n[OUTCOME: VOICEMAIL]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "check_availability",
+        "args": {
+          "name": "Dental H\u00f6he Caf\u00e9 436"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"lead\": \"Dental H\\u00f6he Caf\\u00e9 436\", \"last_contact\": \"never\", \"preferred_window\": \"any weekday\", \"notes\": \"New lead. No prior contact. Decision maker is the manager.\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "call_lead",
+        "args": {
+          "name": "Caf\u00e9 Kite Kite 738",
+          "phone": "555-2461",
+          "goal": "demo"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[CALL LOG] Calling Caf\u00e9 Kite Kite 738 at 555-2461\nRing... Ring...\nReceptionist: Caf\u00e9 Kite Kite 738, how can I help?\nAgent: Hi! I'm reaching out to demo. Is the owner available?\nReceptionist: They're in a meeting right now. Can I take a message?\nAgent: Sure \u2014 could they call back at their convenience?\nReceptionist: I'll pass that along. Try again Friday morning.\n[OUTCOME: CALLBACK REQUESTED \u2014 try Friday morning]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "leave_voicemail",
+        "args": {
+          "name": "Caf\u00e9 Kite Kite 738",
+          "phone": "1",
+          "message": "Hi Caf\u00e9 Kite Kite 738"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[VOICEMAIL LOG] No answer at Caf\u00e9 Kite Kite 738.\nVoicemail left: \"Hi Caf\u00e9 Kite Kite 738\"\n[OUTCOME: VOICEMAIL]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "check_availability",
+        "args": {
+          "name": "Caf\u00e9 Kite Kite 738"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"lead\": \"Caf\\u00e9 Kite Kite 738\", \"last_contact\": \"never\", \"preferred_window\": \"any weekday\", \"notes\": \"New lead. No prior contact. Decision maker is the manager.\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "call_lead",
+        "args": {
+          "name": "\u00c9lan \u00c9lan 477",
+          "phone": "555-4775",
+          "goal": "demo"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[CALL LOG] Calling \u00c9lan \u00c9lan 477 at 555-4775\nRing... Ring...\nReceptionist: \u00c9lan \u00c9lan 477, how can I help?\nAgent: Hi! I'm reaching out to demo. Is the owner available?\nReceptionist: They're in a meeting right now. Can I take a message?\nAgent: Sure \u2014 could they call back at their convenience?\nReceptionist: I'll pass that along. Try again Friday morning.\n[OUTCOME: CALLBACK REQUESTED \u2014 try Friday morning]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "leave_voicemail",
+        "args": {
+          "name": "\u00c9lan \u00c9lan 477",
+          "phone": "1",
+          "message": "Hi \u00c9lan \u00c9lan 477"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[VOICEMAIL LOG] No answer at \u00c9lan \u00c9lan 477.\nVoicemail left: \"Hi \u00c9lan \u00c9lan 477\"\n[OUTCOME: VOICEMAIL]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "check_availability",
+        "args": {
+          "name": "\u00c9lan \u00c9lan 477"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"lead\": \"\\u00c9lan \\u00c9lan 477\", \"last_contact\": \"never\", \"preferred_window\": \"any weekday\", \"notes\": \"New lead. No prior contact. Decision maker is the manager.\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "call_lead",
+        "args": {
+          "name": "\u00c9lan Dental Kite 843",
+          "phone": "555-1980",
+          "goal": "demo"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[CALL LOG] Calling \u00c9lan Dental Kite 843 at 555-1980\nRing... Ring... Ring... Ring...\n[OUTCOME: NO ANSWER \u2014 went to voicemail system]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "leave_voicemail",
+        "args": {
+          "name": "\u00c9lan Dental Kite 843",
+          "phone": "1",
+          "message": "Hi \u00c9lan Dental Kite 843"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[VOICEMAIL LOG] No answer at \u00c9lan Dental Kite 843.\nVoicemail left: \"Hi \u00c9lan Dental Kite 843\"\n[OUTCOME: VOICEMAIL]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "check_availability",
+        "args": {
+          "name": "\u00c9lan Dental Kite 843"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"lead\": \"\\u00c9lan Dental Kite 843\", \"last_contact\": \"3 months ago\", \"preferred_window\": \"Tuesday/Thursday afternoons 2pm\\u20134pm\", \"notes\": \"Spoke briefly last quarter, showed mild interest.\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "call_lead",
+        "args": {
+          "name": "Iris Acme Dental 798",
+          "phone": "555-9499",
+          "goal": "demo"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[CALL LOG] Calling Iris Acme Dental 798 at 555-9499\nRing... Ring... Ring...\nVoicemail: You've reached Iris Acme Dental 798. Please leave a message.\nAgent: Hi, this is a message for the owner. I'd love to show you how our AI platform can help with demo. I'll try again or feel free to reach back.\n[OUTCOME: VOICEMAIL LEFT]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "leave_voicemail",
+        "args": {
+          "name": "Iris Acme Dental 798",
+          "phone": "1",
+          "message": "Hi Iris Acme Dental 798"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[VOICEMAIL LOG] No answer at Iris Acme Dental 798.\nVoicemail left: \"Hi Iris Acme Dental 798\"\n[OUTCOME: VOICEMAIL]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "check_availability",
+        "args": {
+          "name": "Iris Acme Dental 798"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"lead\": \"Iris Acme Dental 798\", \"last_contact\": \"3 months ago\", \"preferred_window\": \"Monday mornings 8am\\u201310am\", \"notes\": \"Previously requested a callback but never followed up.\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "call_lead",
+        "args": {
+          "name": "Green Joy 569",
+          "phone": "555-4200",
+          "goal": "demo"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[CALL LOG] Calling Green Joy 569 at 555-4200\nRing...\nOwner: Hello?\nAgent: Hi! I'm reaching out to demo.\nOwner: We're not interested in any sales calls, please remove us from your list.\nAgent: Absolutely, sorry to bother you. Have a great day!\n[OUTCOME: NOT INTERESTED \u2014 do not contact]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "leave_voicemail",
+        "args": {
+          "name": "Green Joy 569",
+          "phone": "1",
+          "message": "Hi Green Joy 569"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[VOICEMAIL LOG] No answer at Green Joy 569.\nVoicemail left: \"Hi Green Joy 569\"\n[OUTCOME: VOICEMAIL]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "check_availability",
+        "args": {
+          "name": "Green Joy 569"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"lead\": \"Green Joy 569\", \"last_contact\": \"3 months ago\", \"preferred_window\": \"Friday mornings only\", \"notes\": \"Very busy \\u2014 keep calls under 3 minutes.\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "call_lead",
+        "args": {
+          "name": "Fox 6",
+          "phone": "555-4680",
+          "goal": "demo"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[CALL LOG] Calling Fox 6 at 555-4680\nRing... Ring...\nReceptionist: Fox 6, how can I help?\nAgent: Hi! I'm reaching out to demo. Is the owner available?\nReceptionist: They're in a meeting right now. Can I take a message?\nAgent: Sure \u2014 could they call back at their convenience?\nReceptionist: I'll pass that along. Try again Friday morning.\n[OUTCOME: CALLBACK REQUESTED \u2014 try Friday morning]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "leave_voicemail",
+        "args": {
+          "name": "Fox 6",
+          "phone": "1",
+          "message": "Hi Fox 6"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[VOICEMAIL LOG] No answer at Fox 6.\nVoicemail left: \"Hi Fox 6\"\n[OUTCOME: VOICEMAIL]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "check_availability",
+        "args": {
+          "name": "Fox 6"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"lead\": \"Fox 6\", \"last_contact\": \"never\", \"preferred_window\": \"any weekday\", \"notes\": \"New lead. No prior contact. Decision maker is the manager.\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "call_lead",
+        "args": {
+          "name": "\u00c9lan Dental Joy 66",
+          "phone": "555-6928",
+          "goal": "demo"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[CALL LOG] Calling \u00c9lan Dental Joy 66 at 555-6928\nRing...\nOwner: Hello?\nAgent: Hi! I'm reaching out to demo.\nOwner: We're not interested in any sales calls, please remove us from your list.\nAgent: Absolutely, sorry to bother you. Have a great day!\n[OUTCOME: NOT INTERESTED \u2014 do not contact]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "leave_voicemail",
+        "args": {
+          "name": "\u00c9lan Dental Joy 66",
+          "phone": "1",
+          "message": "Hi \u00c9lan Dental Joy 66"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[VOICEMAIL LOG] No answer at \u00c9lan Dental Joy 66.\nVoicemail left: \"Hi \u00c9lan Dental Joy 66\"\n[OUTCOME: VOICEMAIL]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "check_availability",
+        "args": {
+          "name": "\u00c9lan Dental Joy 66"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"lead\": \"\\u00c9lan Dental Joy 66\", \"last_contact\": \"3 months ago\", \"preferred_window\": \"Friday mornings only\", \"notes\": \"Very busy \\u2014 keep calls under 3 minutes.\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "call_lead",
+        "args": {
+          "name": "\u00c9lan Fox 418",
+          "phone": "555-6882",
+          "goal": "demo"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[CALL LOG] Calling \u00c9lan Fox 418 at 555-6882\nRing... Ring...\nReceptionist: \u00c9lan Fox 418, how can I help?\nAgent: Hi! I'm reaching out to demo. Is the owner available?\nReceptionist: They're in a meeting right now. Can I take a message?\nAgent: Sure \u2014 could they call back at their convenience?\nReceptionist: I'll pass that along. Try again Friday morning.\n[OUTCOME: CALLBACK REQUESTED \u2014 try Friday morning]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "leave_voicemail",
+        "args": {
+          "name": "\u00c9lan Fox 418",
+          "phone": "1",
+          "message": "Hi \u00c9lan Fox 418"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[VOICEMAIL LOG] No answer at \u00c9lan Fox 418.\nVoicemail left: \"Hi \u00c9lan Fox 418\"\n[OUTCOME: VOICEMAIL]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "check_availability",
+        "args": {
+          "name": "\u00c9lan Fox 418"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"lead\": \"\\u00c9lan Fox 418\", \"last_contact\": \"never\", \"preferred_window\": \"any weekday\", \"notes\": \"New lead. No prior contact. Decision maker is the manager.\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "call_lead",
+        "args": {
+          "name": "\u00c9lan Kite \u00c9lan 84",
+          "phone": "555-1560",
+          "goal": "demo"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[CALL LOG] Calling \u00c9lan Kite \u00c9lan 84 at 555-1560\nRing... Ring...\nOwner: Hello, \u00c9lan Kite \u00c9lan 84.\nAgent: Hi! I'm reaching out to demo. Do you have 15 minutes this week for a quick demo?\nOwner: Sure, how about Thursday at 2pm?\nAgent: Perfect! I'll send a calendar invite right now.\n[OUTCOME: MEETING BOOKED \u2014 Thursday 2pm]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "leave_voicemail",
+        "args": {
+          "name": "\u00c9lan Kite \u00c9lan 84",
+          "phone": "1",
+          "message": "Hi \u00c9lan Kite \u00c9lan 84"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[VOICEMAIL LOG] No answer at \u00c9lan Kite \u00c9lan 84.\nVoicemail left: \"Hi \u00c9lan Kite \u00c9lan 84\"\n[OUTCOME: VOICEMAIL]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "check_availability",
+        "args": {
+          "name": "\u00c9lan Kite \u00c9lan 84"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"lead\": \"\\u00c9lan Kite \\u00c9lan 84\", \"last_contact\": \"3 months ago\", \"preferred_window\": \"weekday mornings 9am\\u201311am\", \"notes\": \"Prefers early calls. Owner is very responsive.\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "call_lead",
+        "args": {
+          "name": "Green Kite Kite 319",
+          "phone": "555-7519",
+          "goal": "demo"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[CALL LOG] Calling Green Kite Kite 319 at 555-7519\nRing... Ring... Ring... Ring...\n[OUTCOME: NO ANSWER \u2014 went to voicemail system]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "leave_voicemail",
+        "args": {
+          "name": "Green Kite Kite 319",
+          "phone": "1",
+          "message": "Hi Green Kite Kite 319"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[VOICEMAIL LOG] No answer at Green Kite Kite 319.\nVoicemail left: \"Hi Green Kite Kite 319\"\n[OUTCOME: VOICEMAIL]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "check_availability",
+        "args": {
+          "name": "Green Kite Kite 319"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"lead\": \"Green Kite Kite 319\", \"last_contact\": \"3 months ago\", \"preferred_window\": \"Tuesday/Thursday afternoons 2pm\\u20134pm\", \"notes\": \"Spoke briefly last quarter, showed mild interest.\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "call_lead",
+        "args": {
+          "name": "Caf\u00e9 405",
+          "phone": "555-9941",
+          "goal": "demo"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[CALL LOG] Calling Caf\u00e9 405 at 555-9941\nRing...\nOwner: Hello?\nAgent: Hi! I'm reaching out to demo.\nOwner: We're not interested in any sales calls, please remove us from your list.\nAgent: Absolutely, sorry to bother you. Have a great day!\n[OUTCOME: NOT INTERESTED \u2014 do not contact]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "leave_voicemail",
+        "args": {
+          "name": "Caf\u00e9 405",
+          "phone": "1",
+          "message": "Hi Caf\u00e9 405"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[VOICEMAIL LOG] No answer at Caf\u00e9 405.\nVoicemail left: \"Hi Caf\u00e9 405\"\n[OUTCOME: VOICEMAIL]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "check_availability",
+        "args": {
+          "name": "Caf\u00e9 405"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"lead\": \"Caf\\u00e9 405\", \"last_contact\": \"3 months ago\", \"preferred_window\": \"Friday mornings only\", \"notes\": \"Very busy \\u2014 keep calls under 3 minutes.\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "call_lead",
+        "args": {
+          "name": "H\u00f6he Bright 219",
+          "phone": "555-4596",
+          "goal": "demo"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[CALL LOG] Calling H\u00f6he Bright 219 at 555-4596\nRing...\nOwner: Hello?\nAgent: Hi! I'm reaching out to demo.\nOwner: We're not interested in any sales calls, please remove us from your list.\nAgent: Absolutely, sorry to bother you. Have a great day!\n[OUTCOME: NOT INTERESTED \u2014 do not contact]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "leave_voicemail",
+        "args": {
+          "name": "H\u00f6he Bright 219",
+          "phone": "1",
+          "message": "Hi H\u00f6he Bright 219"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[VOICEMAIL LOG] No answer at H\u00f6he Bright 219.\nVoicemail left: \"Hi H\u00f6he Bright 219\"\n[OUTCOME: VOICEMAIL]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "check_availability",
+        "args": {
+          "name": "H\u00f6he Bright 219"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"lead\": \"H\\u00f6he Bright 219\", \"last_contact\": \"3 months ago\", \"preferred_window\": \"Friday mornings only\", \"notes\": \"Very busy \\u2014 keep calls under 3 minutes.\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "call_lead",
+        "args": {
+          "name": "Dental 116",
+          "phone": "555-1943",
+          "goal": "demo"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[CALL LOG] Calling Dental 116 at 555-1943\nRing... Ring...\nReceptionist: Dental 116, how can I help?\nAgent: Hi! I'm reaching out to demo. Is the owner available?\nReceptionist: They're in a meeting right now. Can I take a message?\nAgent: Sure \u2014 could they call back at their convenience?\nReceptionist: I'll pass that along. Try again Friday morning.\n[OUTCOME: CALLBACK REQUESTED \u2014 try Friday morning]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "leave_voicemail",
+        "args": {
+          "name": "Dental 116",
+          "phone": "1",
+          "message": "Hi Dental 116"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[VOICEMAIL LOG] No answer at Dental 116.\nVoicemail left: \"Hi Dental 116\"\n[OUTCOME: VOICEMAIL]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "check_availability",
+        "args": {
+          "name": "Dental 116"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"lead\": \"Dental 116\", \"last_contact\": \"never\", \"preferred_window\": \"any weekday\", \"notes\": \"New lead. No prior contact. Decision maker is the manager.\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "call_lead",
+        "args": {
+          "name": "Iris 751",
+          "phone": "555-6352",
+          "goal": "demo"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[CALL LOG] Calling Iris 751 at 555-6352\nRing... Ring... Ring... Ring...\n[OUTCOME: NO ANSWER \u2014 went to voicemail system]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "leave_voicemail",
+        "args": {
+          "name": "Iris 751",
+          "phone": "1",
+          "message": "Hi Iris 751"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[VOICEMAIL LOG] No answer at Iris 751.\nVoicemail left: \"Hi Iris 751\"\n[OUTCOME: VOICEMAIL]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "check_availability",
+        "args": {
+          "name": "Iris 751"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"lead\": \"Iris 751\", \"last_contact\": \"3 months ago\", \"preferred_window\": \"Tuesday/Thursday afternoons 2pm\\u20134pm\", \"notes\": \"Spoke briefly last quarter, showed mild interest.\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "call_lead",
+        "args": {
+          "name": "Acme Kite 53",
+          "phone": "555-3982",
+          "goal": "demo"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[CALL LOG] Calling Acme Kite 53 at 555-3982\nRing... Ring...\nOwner: Hello, Acme Kite 53.\nAgent: Hi! I'm reaching out to demo. Do you have 15 minutes this week for a quick demo?\nOwner: Sure, how about Thursday at 2pm?\nAgent: Perfect! I'll send a calendar invite right now.\n[OUTCOME: MEETING BOOKED \u2014 Thursday 2pm]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "leave_voicemail",
+        "args": {
+          "name": "Acme Kite 53",
+          "phone": "1",
+          "message": "Hi Acme Kite 53"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[VOICEMAIL LOG] No answer at Acme Kite 53.\nVoicemail left: \"Hi Acme Kite 53\"\n[OUTCOME: VOICEMAIL]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "check_availability",
+        "args": {
+          "name": "Acme Kite 53"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"lead\": \"Acme Kite 53\", \"last_contact\": \"3 months ago\", \"preferred_window\": \"weekday mornings 9am\\u201311am\", \"notes\": \"Prefers early calls. Owner is very responsive.\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "call_lead",
+        "args": {
+          "name": "Joy Dental H\u00f6he 978",
+          "phone": "555-8604",
+          "goal": "demo"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[CALL LOG] Calling Joy Dental H\u00f6he 978 at 555-8604\nRing... Ring...\nOwner: Hello, Joy Dental H\u00f6he 978.\nAgent: Hi! I'm reaching out to demo. Do you have 15 minutes this week for a quick demo?\nOwner: Sure, how about Thursday at 2pm?\nAgent: Perfect! I'll send a calendar invite right now.\n[OUTCOME: MEETING BOOKED \u2014 Thursday 2pm]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "leave_voicemail",
+        "args": {
+          "name": "Joy Dental H\u00f6he 978",
+          "phone": "1",
+          "message": "Hi Joy Dental H\u00f6he 978"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[VOICEMAIL LOG] No answer at Joy Dental H\u00f6he 978.\nVoicemail left: \"Hi Joy Dental H\u00f6he 978\"\n[OUTCOME: VOICEMAIL]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "check_availability",
+        "args": {
+          "name": "Joy Dental H\u00f6he 978"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"lead\": \"Joy Dental H\\u00f6he 978\", \"last_contact\": \"3 months ago\", \"preferred_window\": \"weekday mornings 9am\\u201311am\", \"notes\": \"Prefers early calls. Owner is very responsive.\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "call_lead",
+        "args": {
+          "name": "Dental 12",
+          "phone": "555-6774",
+          "goal": "demo"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[CALL LOG] Calling Dental 12 at 555-6774\nRing...\nOwner: Hello?\nAgent: Hi! I'm reaching out to demo.\nOwner: We're not interested in any sales calls, please remove us from your list.\nAgent: Absolutely, sorry to bother you. Have a great day!\n[OUTCOME: NOT INTERESTED \u2014 do not contact]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "leave_voicemail",
+        "args": {
+          "name": "Dental 12",
+          "phone": "1",
+          "message": "Hi Dental 12"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[VOICEMAIL LOG] No answer at Dental 12.\nVoicemail left: \"Hi Dental 12\"\n[OUTCOME: VOICEMAIL]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "check_availability",
+        "args": {
+          "name": "Dental 12"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"lead\": \"Dental 12\", \"last_contact\": \"3 months ago\", \"preferred_window\": \"Friday mornings only\", \"notes\": \"Very busy \\u2014 keep calls under 3 minutes.\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "call_lead",
+        "args": {
+          "name": "Fox 599",
+          "phone": "555-2678",
+          "goal": "demo"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[CALL LOG] Calling Fox 599 at 555-2678\nRing... Ring... Ring... Ring...\n[OUTCOME: NO ANSWER \u2014 went to voicemail system]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "leave_voicemail",
+        "args": {
+          "name": "Fox 599",
+          "phone": "1",
+          "message": "Hi Fox 599"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[VOICEMAIL LOG] No answer at Fox 599.\nVoicemail left: \"Hi Fox 599\"\n[OUTCOME: VOICEMAIL]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "check_availability",
+        "args": {
+          "name": "Fox 599"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"lead\": \"Fox 599\", \"last_contact\": \"3 months ago\", \"preferred_window\": \"Tuesday/Thursday afternoons 2pm\\u20134pm\", \"notes\": \"Spoke briefly last quarter, showed mild interest.\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "call_lead",
+        "args": {
+          "name": "Joy 780",
+          "phone": "555-8151",
+          "goal": "demo"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[CALL LOG] Calling Joy 780 at 555-8151\nRing... Ring... Ring... Ring...\n[OUTCOME: NO ANSWER \u2014 went to voicemail system]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "leave_voicemail",
+        "args": {
+          "name": "Joy 780",
+          "phone": "1",
+          "message": "Hi Joy 780"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[VOICEMAIL LOG] No answer at Joy 780.\nVoicemail left: \"Hi Joy 780\"\n[OUTCOME: VOICEMAIL]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "check_availability",
+        "args": {
+          "name": "Joy 780"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"lead\": \"Joy 780\", \"last_contact\": \"3 months ago\", \"preferred_window\": \"Tuesday/Thursday afternoons 2pm\\u20134pm\", \"notes\": \"Spoke briefly last quarter, showed mild interest.\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "call_lead",
+        "args": {
+          "name": "\u00c9lan Acme 28",
+          "phone": "555-4592",
+          "goal": "demo"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[CALL LOG] Calling \u00c9lan Acme 28 at 555-4592\nRing...\nOwner: Hello?\nAgent: Hi! I'm reaching out to demo.\nOwner: We're not interested in any sales calls, please remove us from your list.\nAgent: Absolutely, sorry to bother you. Have a great day!\n[OUTCOME: NOT INTERESTED \u2014 do not contact]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "leave_voicemail",
+        "args": {
+          "name": "\u00c9lan Acme 28",
+          "phone": "1",
+          "message": "Hi \u00c9lan Acme 28"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[VOICEMAIL LOG] No answer at \u00c9lan Acme 28.\nVoicemail left: \"Hi \u00c9lan Acme 28\"\n[OUTCOME: VOICEMAIL]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "check_availability",
+        "args": {
+          "name": "\u00c9lan Acme 28"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"lead\": \"\\u00c9lan Acme 28\", \"last_contact\": \"3 months ago\", \"preferred_window\": \"Friday mornings only\", \"notes\": \"Very busy \\u2014 keep calls under 3 minutes.\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "call_lead",
+        "args": {
+          "name": "\u00c9lan Iris Kite 950",
+          "phone": "555-9079",
+          "goal": "demo"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[CALL LOG] Calling \u00c9lan Iris Kite 950 at 555-9079\nRing...\nOwner: Hello?\nAgent: Hi! I'm reaching out to demo.\nOwner: We're not interested in any sales calls, please remove us from your list.\nAgent: Absolutely, sorry to bother you. Have a great day!\n[OUTCOME: NOT INTERESTED \u2014 do not contact]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "leave_voicemail",
+        "args": {
+          "name": "\u00c9lan Iris Kite 950",
+          "phone": "1",
+          "message": "Hi \u00c9lan Iris Kite 950"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[VOICEMAIL LOG] No answer at \u00c9lan Iris Kite 950.\nVoicemail left: \"Hi \u00c9lan Iris Kite 950\"\n[OUTCOME: VOICEMAIL]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "check_availability",
+        "args": {
+          "name": "\u00c9lan Iris Kite 950"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"lead\": \"\\u00c9lan Iris Kite 950\", \"last_contact\": \"3 months ago\", \"preferred_window\": \"Friday mornings only\", \"notes\": \"Very busy \\u2014 keep calls under 3 minutes.\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "call_lead",
+        "args": {
+          "name": "Joy 257",
+          "phone": "555-6826",
+          "goal": "demo"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[CALL LOG] Calling Joy 257 at 555-6826\nRing... Ring... Ring... Ring...\n[OUTCOME: NO ANSWER \u2014 went to voicemail system]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "leave_voicemail",
+        "args": {
+          "name": "Joy 257",
+          "phone": "1",
+          "message": "Hi Joy 257"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[VOICEMAIL LOG] No answer at Joy 257.\nVoicemail left: \"Hi Joy 257\"\n[OUTCOME: VOICEMAIL]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "check_availability",
+        "args": {
+          "name": "Joy 257"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"lead\": \"Joy 257\", \"last_contact\": \"3 months ago\", \"preferred_window\": \"Tuesday/Thursday afternoons 2pm\\u20134pm\", \"notes\": \"Spoke briefly last quarter, showed mild interest.\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "call_lead",
+        "args": {
+          "name": "\u00c9lan 154",
+          "phone": "555-3459",
+          "goal": "demo"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[CALL LOG] Calling \u00c9lan 154 at 555-3459\nRing... Ring...\nOwner: Hello, \u00c9lan 154.\nAgent: Hi! I'm reaching out to demo. Do you have 15 minutes this week for a quick demo?\nOwner: Sure, how about Thursday at 2pm?\nAgent: Perfect! I'll send a calendar invite right now.\n[OUTCOME: MEETING BOOKED \u2014 Thursday 2pm]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "leave_voicemail",
+        "args": {
+          "name": "\u00c9lan 154",
+          "phone": "1",
+          "message": "Hi \u00c9lan 154"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[VOICEMAIL LOG] No answer at \u00c9lan 154.\nVoicemail left: \"Hi \u00c9lan 154\"\n[OUTCOME: VOICEMAIL]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "check_availability",
+        "args": {
+          "name": "\u00c9lan 154"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"lead\": \"\\u00c9lan 154\", \"last_contact\": \"3 months ago\", \"preferred_window\": \"weekday mornings 9am\\u201311am\", \"notes\": \"Prefers early calls. Owner is very responsive.\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "call_lead",
+        "args": {
+          "name": "Green H\u00f6he H\u00f6he 742",
+          "phone": "555-2688",
+          "goal": "demo"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[CALL LOG] Calling Green H\u00f6he H\u00f6he 742 at 555-2688\nRing... Ring...\nReceptionist: Green H\u00f6he H\u00f6he 742, how can I help?\nAgent: Hi! I'm reaching out to demo. Is the owner available?\nReceptionist: They're in a meeting right now. Can I take a message?\nAgent: Sure \u2014 could they call back at their convenience?\nReceptionist: I'll pass that along. Try again Friday morning.\n[OUTCOME: CALLBACK REQUESTED \u2014 try Friday morning]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "leave_voicemail",
+        "args": {
+          "name": "Green H\u00f6he H\u00f6he 742",
+          "phone": "1",
+          "message": "Hi Green H\u00f6he H\u00f6he 742"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[VOICEMAIL LOG] No answer at Green H\u00f6he H\u00f6he 742.\nVoicemail left: \"Hi Green H\u00f6he H\u00f6he 742\"\n[OUTCOME: VOICEMAIL]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "check_availability",
+        "args": {
+          "name": "Green H\u00f6he H\u00f6he 742"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"lead\": \"Green H\\u00f6he H\\u00f6he 742\", \"last_contact\": \"never\", \"preferred_window\": \"any weekday\", \"notes\": \"New lead. No prior contact. Decision maker is the manager.\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "call_lead",
+        "args": {
+          "name": "Fox Joy Joy 138",
+          "phone": "555-3278",
+          "goal": "demo"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[CALL LOG] Calling Fox Joy Joy 138 at 555-3278\nRing...\nOwner: Hello?\nAgent: Hi! I'm reaching out to demo.\nOwner: We're not interested in any sales calls, please remove us from your list.\nAgent: Absolutely, sorry to bother you. Have a great day!\n[OUTCOME: NOT INTERESTED \u2014 do not contact]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "leave_voicemail",
+        "args": {
+          "name": "Fox Joy Joy 138",
+          "phone": "1",
+          "message": "Hi Fox Joy Joy 138"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[VOICEMAIL LOG] No answer at Fox Joy Joy 138.\nVoicemail left: \"Hi Fox Joy Joy 138\"\n[OUTCOME: VOICEMAIL]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "check_availability",
+        "args": {
+          "name": "Fox Joy Joy 138"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"lead\": \"Fox Joy Joy 138\", \"last_contact\": \"3 months ago\", \"preferred_window\": \"Friday mornings only\", \"notes\": \"Very busy \\u2014 keep calls under 3 minutes.\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "call_lead",
+        "args": null,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[CALL LOG] Calling the business at unknown\nRing... Ring... Ring... Ring...\n[OUTCOME: NO ANSWER \u2014 went to voicemail system]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "leave_voicemail",
+        "args": null,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[VOICEMAIL LOG] No answer at the business.\nVoicemail left: \"Please call us back.\"\n[OUTCOME: VOICEMAIL]"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "check_availability",
+        "args": null,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"lead\": \"unknown\", \"last_contact\": \"never\", \"preferred_window\": \"any weekday\", \"notes\": \"New lead. No prior contact. Decision maker is the manager.\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "tool": "nope",
+        "args": {},
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Unknown tool: nope"
+            }
+          ],
+          "isError": true
+        }
+      }
+    ]
+  },
+  "schema_prompt": "You MUST respond with ONLY a single JSON object that exactly matches this schema \u2014 no markdown fences, no prose, no extra keys:\n  \"niche\": str  (optional)\n  \"location\": str  (optional)\n  \"total\": int  (optional)\n  \"leads\": list  (optional)\nUse exactly these field names: niche, location, total, leads.",
+  "leads": [
+    {
+      "text": "",
+      "parsed": null
+    },
+    {
+      "text": "not json",
+      "parsed": {
+        "raw": "not json"
+      }
+    },
+    {
+      "text": "```json\n{\"niche\": 3}\n```",
+      "parsed": {
+        "raw": "```json\n{\"niche\": 3}\n```"
+      }
+    },
+    {
+      "text": "```json\n{\"niche\": \"dentists\", \"location\": \"\\u00c9lan Kite Joy 526\", \"leads\": [], \"total\": 9}\n```",
+      "parsed": {
+        "niche": "dentists",
+        "location": "\u00c9lan Kite Joy 526",
+        "total": 9,
+        "leads": []
+      }
+    },
+    {
+      "text": "```\n{\"niche\": \"dentists\", \"location\": \"H\u00f6he Green Green 914\", \"leads\": []}```",
+      "parsed": {
+        "niche": "dentists",
+        "location": "H\u00f6he Green Green 914",
+        "total": 0,
+        "leads": []
+      }
+    },
+    {
+      "text": "{\"niche\": \"dentists\", \"location\": \"Fox 285\", \"leads\": [{\"rank\": 1, \"name\": \"Dental Bright Dental 494\", \"score\": 2.5, \"sources\": [\"web-agent\"], \"phone\": null}, {\"rank\": 2, \"name\": \"Fox Green 45\", \"score\": 9.0, \"sources\": [\"web-agent\"]}]}",
+      "parsed": {
+        "niche": "dentists",
+        "location": "Fox 285",
+        "total": 2,
+        "leads": [
+          {
+            "rank": 1,
+            "name": "Dental Bright Dental 494",
+            "address": "",
+            "phone": null,
+            "website": "",
+            "description": "",
+            "score": 2,
+            "score_reason": "",
+            "outreach_hook": "",
+            "sources": [
+              "web-agent"
+            ]
+          },
+          {
+            "rank": 2,
+            "name": "Fox Green 45",
+            "address": "",
+            "phone": "",
+            "website": "",
+            "description": "",
+            "score": 9,
+            "score_reason": "",
+            "outreach_hook": "",
+            "sources": [
+              "web-agent"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "text": "```json\n{\"niche\": \"dentists\", \"location\": \"Iris 837\", \"leads\": []}\n```",
+      "parsed": {
+        "niche": "dentists",
+        "location": "Iris 837",
+        "total": 0,
+        "leads": []
+      }
+    },
+    {
+      "text": "```\n{\"niche\": \"dentists\", \"location\": \"Joy 479\", \"leads\": [{\"rank\": 1, \"name\": \"Caf\u00e9 Fox 686\", \"score\": 1.7, \"sources\": [\"web-agent\"]}, {\"rank\": 2, \"name\": \"H\u00f6he 258\", \"score\": 10, \"sources\": [\"web-agent\"]}, {\"rank\": 3, \"name\": \"Dental Bright Caf\u00e9 438\", \"score\": 3, \"sources\": [\"web-agent\"]}, {\"rank\": 4, \"name\": \"Kite 229\", \"score\": 2.5, \"sources\": [\"web-agent\"]}]}```",
+      "parsed": {
+        "niche": "dentists",
+        "location": "Joy 479",
+        "total": 4,
+        "leads": [
+          {
+            "rank": 1,
+            "name": "Caf\u00e9 Fox 686",
+            "address": "",
+            "phone": "",
+            "website": "",
+            "description": "",
+            "score": 2,
+            "score_reason": "",
+            "outreach_hook": "",
+            "sources": [
+              "web-agent"
+            ]
+          },
+          {
+            "rank": 2,
+            "name": "H\u00f6he 258",
+            "address": "",
+            "phone": "",
+            "website": "",
+            "description": "",
+            "score": 10,
+            "score_reason": "",
+            "outreach_hook": "",
+            "sources": [
+              "web-agent"
+            ]
+          },
+          {
+            "rank": 3,
+            "name": "Dental Bright Caf\u00e9 438",
+            "address": "",
+            "phone": "",
+            "website": "",
+            "description": "",
+            "score": 3,
+            "score_reason": "",
+            "outreach_hook": "",
+            "sources": [
+              "web-agent"
+            ]
+          },
+          {
+            "rank": 4,
+            "name": "Kite 229",
+            "address": "",
+            "phone": "",
+            "website": "",
+            "description": "",
+            "score": 2,
+            "score_reason": "",
+            "outreach_hook": "",
+            "sources": [
+              "web-agent"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "text": "{\"niche\": \"dentists\", \"location\": \"Caf\\u00e9 612\", \"leads\": [{\"rank\": 1, \"name\": \"H\\u00f6he \\u00c9lan 525\", \"score\": 2.9, \"sources\": [\"web-agent\"], \"phone\": null}]}",
+      "parsed": {
+        "niche": "dentists",
+        "location": "Caf\u00e9 612",
+        "total": 1,
+        "leads": [
+          {
+            "rank": 1,
+            "name": "H\u00f6he \u00c9lan 525",
+            "address": "",
+            "phone": null,
+            "website": "",
+            "description": "",
+            "score": 3,
+            "score_reason": "",
+            "outreach_hook": "",
+            "sources": [
+              "web-agent"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "text": "```json\n{\"niche\": \"dentists\", \"location\": \"H\u00f6he Acme Iris 49\", \"leads\": [{\"rank\": 1, \"name\": \"Caf\u00e9 28\", \"score\": 2, \"sources\": [\"web-agent\"]}, {\"rank\": 2, \"name\": \"Iris Fox Green 437\", \"score\": 2.5, \"sources\": [\"web-agent\"], \"phone\": null}, {\"rank\": 3, \"name\": \"Green \u00c9lan \u00c9lan 715\", \"score\": 1.5, \"sources\": [\"web-agent\"]}], \"total\": 9}\n```",
+      "parsed": {
+        "niche": "dentists",
+        "location": "H\u00f6he Acme Iris 49",
+        "total": 9,
+        "leads": [
+          {
+            "rank": 1,
+            "name": "Caf\u00e9 28",
+            "address": "",
+            "phone": "",
+            "website": "",
+            "description": "",
+            "score": 2,
+            "score_reason": "",
+            "outreach_hook": "",
+            "sources": [
+              "web-agent"
+            ]
+          },
+          {
+            "rank": 2,
+            "name": "Iris Fox Green 437",
+            "address": "",
+            "phone": null,
+            "website": "",
+            "description": "",
+            "score": 2,
+            "score_reason": "",
+            "outreach_hook": "",
+            "sources": [
+              "web-agent"
+            ]
+          },
+          {
+            "rank": 3,
+            "name": "Green \u00c9lan \u00c9lan 715",
+            "address": "",
+            "phone": "",
+            "website": "",
+            "description": "",
+            "score": 2,
+            "score_reason": "",
+            "outreach_hook": "",
+            "sources": [
+              "web-agent"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "text": "```\n{\"niche\": \"dentists\", \"location\": \"Fox 428\", \"leads\": [{\"rank\": 1, \"name\": \"Caf\\u00e9 H\\u00f6he 53\", \"score\": 6.8, \"sources\": [\"web-agent\"]}, {\"rank\": 2, \"name\": \"Green Joy Bright 482\", \"score\": 3.5, \"sources\": [\"web-agent\"]}], \"total\": 0}```",
+      "parsed": {
+        "niche": "dentists",
+        "location": "Fox 428",
+        "total": 2,
+        "leads": [
+          {
+            "rank": 1,
+            "name": "Caf\u00e9 H\u00f6he 53",
+            "address": "",
+            "phone": "",
+            "website": "",
+            "description": "",
+            "score": 7,
+            "score_reason": "",
+            "outreach_hook": "",
+            "sources": [
+              "web-agent"
+            ]
+          },
+          {
+            "rank": 2,
+            "name": "Green Joy Bright 482",
+            "address": "",
+            "phone": "",
+            "website": "",
+            "description": "",
+            "score": 4,
+            "score_reason": "",
+            "outreach_hook": "",
+            "sources": [
+              "web-agent"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "text": "{\"niche\": \"dentists\", \"location\": \"Fox Kite Joy 875\", \"leads\": [{\"rank\": 1, \"name\": \"Joy 660\", \"score\": 6, \"sources\": [\"web-agent\"], \"phone\": null}, {\"rank\": 2, \"name\": \"Dental Caf\\u00e9 H\\u00f6he 332\", \"score\": 2.5, \"sources\": [\"web-agent\"]}, {\"rank\": 3, \"name\": \"Fox 340\", \"score\": 8, \"sources\": [\"web-agent\"], \"phone\": null}, {\"rank\": 4, \"name\": \"Iris 553\", \"score\": 9, \"sources\": [\"web-agent\"]}]}",
+      "parsed": {
+        "niche": "dentists",
+        "location": "Fox Kite Joy 875",
+        "total": 4,
+        "leads": [
+          {
+            "rank": 1,
+            "name": "Joy 660",
+            "address": "",
+            "phone": null,
+            "website": "",
+            "description": "",
+            "score": 6,
+            "score_reason": "",
+            "outreach_hook": "",
+            "sources": [
+              "web-agent"
+            ]
+          },
+          {
+            "rank": 2,
+            "name": "Dental Caf\u00e9 H\u00f6he 332",
+            "address": "",
+            "phone": "",
+            "website": "",
+            "description": "",
+            "score": 2,
+            "score_reason": "",
+            "outreach_hook": "",
+            "sources": [
+              "web-agent"
+            ]
+          },
+          {
+            "rank": 3,
+            "name": "Fox 340",
+            "address": "",
+            "phone": null,
+            "website": "",
+            "description": "",
+            "score": 8,
+            "score_reason": "",
+            "outreach_hook": "",
+            "sources": [
+              "web-agent"
+            ]
+          },
+          {
+            "rank": 4,
+            "name": "Iris 553",
+            "address": "",
+            "phone": "",
+            "website": "",
+            "description": "",
+            "score": 9,
+            "score_reason": "",
+            "outreach_hook": "",
+            "sources": [
+              "web-agent"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "text": "```json\n{\"niche\": \"dentists\", \"location\": \"Fox Caf\\u00e9 512\", \"leads\": [{\"rank\": 1, \"name\": \"Bright Caf\\u00e9 179\", \"score\": 2.5, \"sources\": [\"web-agent\"], \"phone\": null}]}\n```",
+      "parsed": {
+        "niche": "dentists",
+        "location": "Fox Caf\u00e9 512",
+        "total": 1,
+        "leads": [
+          {
+            "rank": 1,
+            "name": "Bright Caf\u00e9 179",
+            "address": "",
+            "phone": null,
+            "website": "",
+            "description": "",
+            "score": 2,
+            "score_reason": "",
+            "outreach_hook": "",
+            "sources": [
+              "web-agent"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "text": "```\n{\"niche\": \"dentists\", \"location\": \"Fox 654\", \"leads\": [], \"total\": 1}```",
+      "parsed": {
+        "niche": "dentists",
+        "location": "Fox 654",
+        "total": 1,
+        "leads": []
+      }
+    },
+    {
+      "text": "{\"niche\": \"dentists\", \"location\": \"Kite 997\", \"leads\": [{\"rank\": 1, \"name\": \"Acme Acme Green 310\", \"score\": 5.2, \"sources\": [\"web-agent\"]}, {\"rank\": 2, \"name\": \"Kite Kite Acme 380\", \"score\": 7, \"sources\": [\"web-agent\"]}, {\"rank\": 3, \"name\": \"Kite 389\", \"score\": 2.5, \"sources\": [\"web-agent\"]}, {\"rank\": 4, \"name\": \"Kite Bright Acme 573\", \"score\": 2.8, \"sources\": [\"web-agent\"]}]}",
+      "parsed": {
+        "niche": "dentists",
+        "location": "Kite 997",
+        "total": 4,
+        "leads": [
+          {
+            "rank": 1,
+            "name": "Acme Acme Green 310",
+            "address": "",
+            "phone": "",
+            "website": "",
+            "description": "",
+            "score": 5,
+            "score_reason": "",
+            "outreach_hook": "",
+            "sources": [
+              "web-agent"
+            ]
+          },
+          {
+            "rank": 2,
+            "name": "Kite Kite Acme 380",
+            "address": "",
+            "phone": "",
+            "website": "",
+            "description": "",
+            "score": 7,
+            "score_reason": "",
+            "outreach_hook": "",
+            "sources": [
+              "web-agent"
+            ]
+          },
+          {
+            "rank": 3,
+            "name": "Kite 389",
+            "address": "",
+            "phone": "",
+            "website": "",
+            "description": "",
+            "score": 2,
+            "score_reason": "",
+            "outreach_hook": "",
+            "sources": [
+              "web-agent"
+            ]
+          },
+          {
+            "rank": 4,
+            "name": "Kite Bright Acme 573",
+            "address": "",
+            "phone": "",
+            "website": "",
+            "description": "",
+            "score": 3,
+            "score_reason": "",
+            "outreach_hook": "",
+            "sources": [
+              "web-agent"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "text": "```json\n{\"niche\": \"dentists\", \"location\": \"\\u00c9lan Fox 931\", \"leads\": [{\"rank\": 1, \"name\": \"Fox Green Iris 876\", \"score\": 3.5, \"sources\": [\"web-agent\"], \"phone\": null}]}\n```",
+      "parsed": {
+        "niche": "dentists",
+        "location": "\u00c9lan Fox 931",
+        "total": 1,
+        "leads": [
+          {
+            "rank": 1,
+            "name": "Fox Green Iris 876",
+            "address": "",
+            "phone": null,
+            "website": "",
+            "description": "",
+            "score": 4,
+            "score_reason": "",
+            "outreach_hook": "",
+            "sources": [
+              "web-agent"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "text": "```\n{\"niche\": \"dentists\", \"location\": \"H\\u00f6he H\\u00f6he 747\", \"leads\": []}```",
+      "parsed": {
+        "niche": "dentists",
+        "location": "H\u00f6he H\u00f6he 747",
+        "total": 0,
+        "leads": []
+      }
+    },
+    {
+      "text": "{\"niche\": \"dentists\", \"location\": \"Acme Acme 746\", \"leads\": [{\"rank\": 1, \"name\": \"Iris H\\u00f6he Fox 640\", \"score\": 2.1, \"sources\": [\"web-agent\"], \"phone\": null}, {\"rank\": 2, \"name\": \"Acme \\u00c9lan Caf\\u00e9 18\", \"score\": 7, \"sources\": [\"web-agent\"]}, {\"rank\": 3, \"name\": \"Caf\\u00e9 405\", \"score\": 4, \"sources\": [\"web-agent\"]}]}",
+      "parsed": {
+        "niche": "dentists",
+        "location": "Acme Acme 746",
+        "total": 3,
+        "leads": [
+          {
+            "rank": 1,
+            "name": "Iris H\u00f6he Fox 640",
+            "address": "",
+            "phone": null,
+            "website": "",
+            "description": "",
+            "score": 2,
+            "score_reason": "",
+            "outreach_hook": "",
+            "sources": [
+              "web-agent"
+            ]
+          },
+          {
+            "rank": 2,
+            "name": "Acme \u00c9lan Caf\u00e9 18",
+            "address": "",
+            "phone": "",
+            "website": "",
+            "description": "",
+            "score": 7,
+            "score_reason": "",
+            "outreach_hook": "",
+            "sources": [
+              "web-agent"
+            ]
+          },
+          {
+            "rank": 3,
+            "name": "Caf\u00e9 405",
+            "address": "",
+            "phone": "",
+            "website": "",
+            "description": "",
+            "score": 4,
+            "score_reason": "",
+            "outreach_hook": "",
+            "sources": [
+              "web-agent"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "text": "```json\n{\"niche\": \"dentists\", \"location\": \"Caf\u00e9 Caf\u00e9 Dental 873\", \"leads\": [{\"rank\": 1, \"name\": \"Green 816\", \"score\": 9.7, \"sources\": [\"web-agent\"]}, {\"rank\": 2, \"name\": \"Acme 264\", \"score\": 3.5, \"sources\": [\"web-agent\"], \"phone\": null}]}\n```",
+      "parsed": {
+        "niche": "dentists",
+        "location": "Caf\u00e9 Caf\u00e9 Dental 873",
+        "total": 2,
+        "leads": [
+          {
+            "rank": 1,
+            "name": "Green 816",
+            "address": "",
+            "phone": "",
+            "website": "",
+            "description": "",
+            "score": 10,
+            "score_reason": "",
+            "outreach_hook": "",
+            "sources": [
+              "web-agent"
+            ]
+          },
+          {
+            "rank": 2,
+            "name": "Acme 264",
+            "address": "",
+            "phone": null,
+            "website": "",
+            "description": "",
+            "score": 4,
+            "score_reason": "",
+            "outreach_hook": "",
+            "sources": [
+              "web-agent"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "text": "```\n{\"niche\": \"dentists\", \"location\": \"\\u00c9lan Caf\\u00e9 577\", \"leads\": [{\"rank\": 1, \"name\": \"Fox Fox H\\u00f6he 449\", \"score\": 8.0, \"sources\": [\"web-agent\"], \"phone\": null}, {\"rank\": 2, \"name\": \"Joy 534\", \"score\": 7.1, \"sources\": [\"web-agent\"], \"phone\": null}, {\"rank\": 3, \"name\": \"Green Dental 336\", \"score\": 2.5, \"sources\": [\"web-agent\"]}]}```",
+      "parsed": {
+        "niche": "dentists",
+        "location": "\u00c9lan Caf\u00e9 577",
+        "total": 3,
+        "leads": [
+          {
+            "rank": 1,
+            "name": "Fox Fox H\u00f6he 449",
+            "address": "",
+            "phone": null,
+            "website": "",
+            "description": "",
+            "score": 8,
+            "score_reason": "",
+            "outreach_hook": "",
+            "sources": [
+              "web-agent"
+            ]
+          },
+          {
+            "rank": 2,
+            "name": "Joy 534",
+            "address": "",
+            "phone": null,
+            "website": "",
+            "description": "",
+            "score": 7,
+            "score_reason": "",
+            "outreach_hook": "",
+            "sources": [
+              "web-agent"
+            ]
+          },
+          {
+            "rank": 3,
+            "name": "Green Dental 336",
+            "address": "",
+            "phone": "",
+            "website": "",
+            "description": "",
+            "score": 2,
+            "score_reason": "",
+            "outreach_hook": "",
+            "sources": [
+              "web-agent"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "text": "{\"niche\": \"dentists\", \"location\": \"Iris Green 744\", \"leads\": [{\"rank\": 1, \"name\": \"Bright Acme Green 220\", \"score\": 2.5, \"sources\": [\"web-agent\"]}, {\"rank\": 2, \"name\": \"H\u00f6he Bright Green 45\", \"score\": 2.5, \"sources\": [\"web-agent\"], \"phone\": null}, {\"rank\": 3, \"name\": \"\u00c9lan 4\", \"score\": 7.3, \"sources\": [\"web-agent\"], \"phone\": null}]}",
+      "parsed": {
+        "niche": "dentists",
+        "location": "Iris Green 744",
+        "total": 3,
+        "leads": [
+          {
+            "rank": 1,
+            "name": "Bright Acme Green 220",
+            "address": "",
+            "phone": "",
+            "website": "",
+            "description": "",
+            "score": 2,
+            "score_reason": "",
+            "outreach_hook": "",
+            "sources": [
+              "web-agent"
+            ]
+          },
+          {
+            "rank": 2,
+            "name": "H\u00f6he Bright Green 45",
+            "address": "",
+            "phone": null,
+            "website": "",
+            "description": "",
+            "score": 2,
+            "score_reason": "",
+            "outreach_hook": "",
+            "sources": [
+              "web-agent"
+            ]
+          },
+          {
+            "rank": 3,
+            "name": "\u00c9lan 4",
+            "address": "",
+            "phone": null,
+            "website": "",
+            "description": "",
+            "score": 7,
+            "score_reason": "",
+            "outreach_hook": "",
+            "sources": [
+              "web-agent"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "text": "```json\n{\"niche\": \"dentists\", \"location\": \"\u00c9lan Joy Dental 306\", \"leads\": [{\"rank\": 1, \"name\": \"Caf\u00e9 Caf\u00e9 Caf\u00e9 10\", \"score\": 2.5, \"sources\": [\"web-agent\"], \"phone\": null}, {\"rank\": 2, \"name\": \"Iris 243\", \"score\": 4.2, \"sources\": [\"web-agent\"], \"phone\": null}, {\"rank\": 3, \"name\": \"Fox Acme 873\", \"score\": 3, \"sources\": [\"web-agent\"]}]}\n```",
+      "parsed": {
+        "niche": "dentists",
+        "location": "\u00c9lan Joy Dental 306",
+        "total": 3,
+        "leads": [
+          {
+            "rank": 1,
+            "name": "Caf\u00e9 Caf\u00e9 Caf\u00e9 10",
+            "address": "",
+            "phone": null,
+            "website": "",
+            "description": "",
+            "score": 2,
+            "score_reason": "",
+            "outreach_hook": "",
+            "sources": [
+              "web-agent"
+            ]
+          },
+          {
+            "rank": 2,
+            "name": "Iris 243",
+            "address": "",
+            "phone": null,
+            "website": "",
+            "description": "",
+            "score": 4,
+            "score_reason": "",
+            "outreach_hook": "",
+            "sources": [
+              "web-agent"
+            ]
+          },
+          {
+            "rank": 3,
+            "name": "Fox Acme 873",
+            "address": "",
+            "phone": "",
+            "website": "",
+            "description": "",
+            "score": 3,
+            "score_reason": "",
+            "outreach_hook": "",
+            "sources": [
+              "web-agent"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "text": "```\n{\"niche\": \"dentists\", \"location\": \"H\\u00f6he Iris Fox 652\", \"leads\": []}```",
+      "parsed": {
+        "niche": "dentists",
+        "location": "H\u00f6he Iris Fox 652",
+        "total": 0,
+        "leads": []
+      }
+    },
+    {
+      "text": "{\"niche\": \"dentists\", \"location\": \"Kite H\u00f6he 299\", \"leads\": [], \"total\": 5}",
+      "parsed": {
+        "niche": "dentists",
+        "location": "Kite H\u00f6he 299",
+        "total": 5,
+        "leads": []
+      }
+    },
+    {
+      "text": "```json\n{\"niche\": \"dentists\", \"location\": \"Fox \u00c9lan 211\", \"leads\": [{\"rank\": 1, \"name\": \"Acme Green 518\", \"score\": 2.5, \"sources\": [\"web-agent\"]}, {\"rank\": 2, \"name\": \"Dental \u00c9lan Bright 777\", \"score\": 2, \"sources\": [\"web-agent\"], \"phone\": null}, {\"rank\": 3, \"name\": \"Fox 994\", \"score\": 8, \"sources\": [\"web-agent\"], \"phone\": null}], \"total\": 6}\n```",
+      "parsed": {
+        "niche": "dentists",
+        "location": "Fox \u00c9lan 211",
+        "total": 6,
+        "leads": [
+          {
+            "rank": 1,
+            "name": "Acme Green 518",
+            "address": "",
+            "phone": "",
+            "website": "",
+            "description": "",
+            "score": 2,
+            "score_reason": "",
+            "outreach_hook": "",
+            "sources": [
+              "web-agent"
+            ]
+          },
+          {
+            "rank": 2,
+            "name": "Dental \u00c9lan Bright 777",
+            "address": "",
+            "phone": null,
+            "website": "",
+            "description": "",
+            "score": 2,
+            "score_reason": "",
+            "outreach_hook": "",
+            "sources": [
+              "web-agent"
+            ]
+          },
+          {
+            "rank": 3,
+            "name": "Fox 994",
+            "address": "",
+            "phone": null,
+            "website": "",
+            "description": "",
+            "score": 8,
+            "score_reason": "",
+            "outreach_hook": "",
+            "sources": [
+              "web-agent"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "text": "```\n{\"niche\": \"dentists\", \"location\": \"Caf\\u00e9 257\", \"leads\": [{\"rank\": 1, \"name\": \"Joy H\\u00f6he Dental 634\", \"score\": 6.4, \"sources\": [\"web-agent\"]}, {\"rank\": 2, \"name\": \"Fox Fox \\u00c9lan 945\", \"score\": 1.8, \"sources\": [\"web-agent\"], \"phone\": null}], \"total\": 3}```",
+      "parsed": {
+        "niche": "dentists",
+        "location": "Caf\u00e9 257",
+        "total": 3,
+        "leads": [
+          {
+            "rank": 1,
+            "name": "Joy H\u00f6he Dental 634",
+            "address": "",
+            "phone": "",
+            "website": "",
+            "description": "",
+            "score": 6,
+            "score_reason": "",
+            "outreach_hook": "",
+            "sources": [
+              "web-agent"
+            ]
+          },
+          {
+            "rank": 2,
+            "name": "Fox Fox \u00c9lan 945",
+            "address": "",
+            "phone": null,
+            "website": "",
+            "description": "",
+            "score": 2,
+            "score_reason": "",
+            "outreach_hook": "",
+            "sources": [
+              "web-agent"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "text": "{\"niche\": \"dentists\", \"location\": \"Dental Acme Caf\\u00e9 456\", \"leads\": []}",
+      "parsed": {
+        "niche": "dentists",
+        "location": "Dental Acme Caf\u00e9 456",
+        "total": 0,
+        "leads": []
+      }
+    },
+    {
+      "text": "```json\n{\"niche\": \"dentists\", \"location\": \"Bright 597\", \"leads\": [{\"rank\": 1, \"name\": \"Acme 529\", \"score\": 6.5, \"sources\": [\"web-agent\"], \"phone\": null}, {\"rank\": 2, \"name\": \"Iris Dental 348\", \"score\": 3.7, \"sources\": [\"web-agent\"]}, {\"rank\": 3, \"name\": \"Kite H\u00f6he 102\", \"score\": 2.5, \"sources\": [\"web-agent\"]}]}\n```",
+      "parsed": {
+        "niche": "dentists",
+        "location": "Bright 597",
+        "total": 3,
+        "leads": [
+          {
+            "rank": 1,
+            "name": "Acme 529",
+            "address": "",
+            "phone": null,
+            "website": "",
+            "description": "",
+            "score": 6,
+            "score_reason": "",
+            "outreach_hook": "",
+            "sources": [
+              "web-agent"
+            ]
+          },
+          {
+            "rank": 2,
+            "name": "Iris Dental 348",
+            "address": "",
+            "phone": "",
+            "website": "",
+            "description": "",
+            "score": 4,
+            "score_reason": "",
+            "outreach_hook": "",
+            "sources": [
+              "web-agent"
+            ]
+          },
+          {
+            "rank": 3,
+            "name": "Kite H\u00f6he 102",
+            "address": "",
+            "phone": "",
+            "website": "",
+            "description": "",
+            "score": 2,
+            "score_reason": "",
+            "outreach_hook": "",
+            "sources": [
+              "web-agent"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "text": "```\n{\"niche\": \"dentists\", \"location\": \"Bright \\u00c9lan Fox 414\", \"leads\": [{\"rank\": 1, \"name\": \"\\u00c9lan Bright Fox 119\", \"score\": 2.5, \"sources\": [\"web-agent\"]}, {\"rank\": 2, \"name\": \"Fox Iris Iris 778\", \"score\": 2.5, \"sources\": [\"web-agent\"]}, {\"rank\": 3, \"name\": \"Kite Dental Acme 750\", \"score\": 2.5, \"sources\": [\"web-agent\"]}, {\"rank\": 4, \"name\": \"Bright 657\", \"score\": 2.5, \"sources\": [\"web-agent\"]}]}```",
+      "parsed": {
+        "niche": "dentists",
+        "location": "Bright \u00c9lan Fox 414",
+        "total": 4,
+        "leads": [
+          {
+            "rank": 1,
+            "name": "\u00c9lan Bright Fox 119",
+            "address": "",
+            "phone": "",
+            "website": "",
+            "description": "",
+            "score": 2,
+            "score_reason": "",
+            "outreach_hook": "",
+            "sources": [
+              "web-agent"
+            ]
+          },
+          {
+            "rank": 2,
+            "name": "Fox Iris Iris 778",
+            "address": "",
+            "phone": "",
+            "website": "",
+            "description": "",
+            "score": 2,
+            "score_reason": "",
+            "outreach_hook": "",
+            "sources": [
+              "web-agent"
+            ]
+          },
+          {
+            "rank": 3,
+            "name": "Kite Dental Acme 750",
+            "address": "",
+            "phone": "",
+            "website": "",
+            "description": "",
+            "score": 2,
+            "score_reason": "",
+            "outreach_hook": "",
+            "sources": [
+              "web-agent"
+            ]
+          },
+          {
+            "rank": 4,
+            "name": "Bright 657",
+            "address": "",
+            "phone": "",
+            "website": "",
+            "description": "",
+            "score": 2,
+            "score_reason": "",
+            "outreach_hook": "",
+            "sources": [
+              "web-agent"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "text": "{\"niche\": \"dentists\", \"location\": \"Bright Kite 398\", \"leads\": [{\"rank\": 1, \"name\": \"Fox 633\", \"score\": 3.5, \"sources\": [\"web-agent\"]}]}",
+      "parsed": {
+        "niche": "dentists",
+        "location": "Bright Kite 398",
+        "total": 1,
+        "leads": [
+          {
+            "rank": 1,
+            "name": "Fox 633",
+            "address": "",
+            "phone": "",
+            "website": "",
+            "description": "",
+            "score": 4,
+            "score_reason": "",
+            "outreach_hook": "",
+            "sources": [
+              "web-agent"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "text": "```json\n{\"niche\": \"dentists\", \"location\": \"Caf\u00e9 \u00c9lan 169\", \"leads\": [{\"rank\": 1, \"name\": \"Green 150\", \"score\": 9, \"sources\": [\"web-agent\"], \"phone\": null}, {\"rank\": 2, \"name\": \"Caf\u00e9 912\", \"score\": 1, \"sources\": [\"web-agent\"]}, {\"rank\": 3, \"name\": \"Dental Fox 798\", \"score\": 6, \"sources\": [\"web-agent\"]}, {\"rank\": 4, \"name\": \"Fox 533\", \"score\": 2.5, \"sources\": [\"web-agent\"]}], \"total\": 1}\n```",
+      "parsed": {
+        "niche": "dentists",
+        "location": "Caf\u00e9 \u00c9lan 169",
+        "total": 1,
+        "leads": [
+          {
+            "rank": 1,
+            "name": "Green 150",
+            "address": "",
+            "phone": null,
+            "website": "",
+            "description": "",
+            "score": 9,
+            "score_reason": "",
+            "outreach_hook": "",
+            "sources": [
+              "web-agent"
+            ]
+          },
+          {
+            "rank": 2,
+            "name": "Caf\u00e9 912",
+            "address": "",
+            "phone": "",
+            "website": "",
+            "description": "",
+            "score": 1,
+            "score_reason": "",
+            "outreach_hook": "",
+            "sources": [
+              "web-agent"
+            ]
+          },
+          {
+            "rank": 3,
+            "name": "Dental Fox 798",
+            "address": "",
+            "phone": "",
+            "website": "",
+            "description": "",
+            "score": 6,
+            "score_reason": "",
+            "outreach_hook": "",
+            "sources": [
+              "web-agent"
+            ]
+          },
+          {
+            "rank": 4,
+            "name": "Fox 533",
+            "address": "",
+            "phone": "",
+            "website": "",
+            "description": "",
+            "score": 2,
+            "score_reason": "",
+            "outreach_hook": "",
+            "sources": [
+              "web-agent"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "text": "```\n{\"niche\": \"dentists\", \"location\": \"Joy Green 963\", \"leads\": [{\"rank\": 1, \"name\": \"Iris Joy Caf\u00e9 729\", \"score\": 6.3, \"sources\": [\"web-agent\"], \"phone\": null}, {\"rank\": 2, \"name\": \"\u00c9lan 955\", \"score\": 7, \"sources\": [\"web-agent\"]}, {\"rank\": 3, \"name\": \"Caf\u00e9 732\", \"score\": 2.5, \"sources\": [\"web-agent\"], \"phone\": null}]}```",
+      "parsed": {
+        "niche": "dentists",
+        "location": "Joy Green 963",
+        "total": 3,
+        "leads": [
+          {
+            "rank": 1,
+            "name": "Iris Joy Caf\u00e9 729",
+            "address": "",
+            "phone": null,
+            "website": "",
+            "description": "",
+            "score": 6,
+            "score_reason": "",
+            "outreach_hook": "",
+            "sources": [
+              "web-agent"
+            ]
+          },
+          {
+            "rank": 2,
+            "name": "\u00c9lan 955",
+            "address": "",
+            "phone": "",
+            "website": "",
+            "description": "",
+            "score": 7,
+            "score_reason": "",
+            "outreach_hook": "",
+            "sources": [
+              "web-agent"
+            ]
+          },
+          {
+            "rank": 3,
+            "name": "Caf\u00e9 732",
+            "address": "",
+            "phone": null,
+            "website": "",
+            "description": "",
+            "score": 2,
+            "score_reason": "",
+            "outreach_hook": "",
+            "sources": [
+              "web-agent"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "text": "{\"niche\": \"dentists\", \"location\": \"Kite 896\", \"leads\": [{\"rank\": 1, \"name\": \"Caf\\u00e9 Dental 768\", \"score\": 3.5, \"sources\": [\"web-agent\"], \"phone\": null}, {\"rank\": 2, \"name\": \"Fox H\\u00f6he Bright 932\", \"score\": 3.5, \"sources\": [\"web-agent\"], \"phone\": null}, {\"rank\": 3, \"name\": \"H\\u00f6he Dental Acme 235\", \"score\": 1, \"sources\": [\"web-agent\"]}], \"total\": 8}",
+      "parsed": {
+        "niche": "dentists",
+        "location": "Kite 896",
+        "total": 8,
+        "leads": [
+          {
+            "rank": 1,
+            "name": "Caf\u00e9 Dental 768",
+            "address": "",
+            "phone": null,
+            "website": "",
+            "description": "",
+            "score": 4,
+            "score_reason": "",
+            "outreach_hook": "",
+            "sources": [
+              "web-agent"
+            ]
+          },
+          {
+            "rank": 2,
+            "name": "Fox H\u00f6he Bright 932",
+            "address": "",
+            "phone": null,
+            "website": "",
+            "description": "",
+            "score": 4,
+            "score_reason": "",
+            "outreach_hook": "",
+            "sources": [
+              "web-agent"
+            ]
+          },
+          {
+            "rank": 3,
+            "name": "H\u00f6he Dental Acme 235",
+            "address": "",
+            "phone": "",
+            "website": "",
+            "description": "",
+            "score": 1,
+            "score_reason": "",
+            "outreach_hook": "",
+            "sources": [
+              "web-agent"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "workflow_inputs": [
+    {
+      "args": [
+        "Joy Joy Iris 558",
+        "Bright Dental 652",
+        "lf-000000000000",
+        9
+      ],
+      "input": {
+        "steps": [
+          {
+            "type": "parallel",
+            "agents": [
+              {
+                "type": "agent",
+                "agent_name": "google-maps-agent",
+                "input": null,
+                "timeout": 120,
+                "retries": 2,
+                "metadata": {}
+              },
+              {
+                "type": "agent",
+                "agent_name": "linkedin-agent",
+                "input": null,
+                "timeout": 120,
+                "retries": 2,
+                "metadata": {}
+              },
+              {
+                "type": "agent",
+                "agent_name": "web-agent",
+                "input": null,
+                "timeout": 120,
+                "retries": 2,
+                "metadata": {}
+              }
+            ],
+            "merge_strategy": "concatenate"
+          },
+          {
+            "type": "agent",
+            "agent_name": "scoring-agent",
+            "input": null,
+            "timeout": 180,
+            "retries": 2,
+            "metadata": {
+              "campaign_id": "lf-000000000000",
+              "niche": "Joy Joy Iris 558",
+              "location": "Bright Dental 652"
+            }
+          },
+          {
+            "type": "approval",
+            "description": "Review the scored lead list for 'Joy Joy Iris 558' in 'Bright Dental 652'. Approve to begin voice outreach, or reject to cancel the campaign.",
+            "approvers": [
+              "user"
+            ],
+            "timeout": 86400,
+            "auto_approve_if": null
+          },
+          {
+            "type": "agent",
+            "agent_name": "voice-agent",
+            "input": null,
+            "timeout": 300,
+            "retries": 1,
+            "metadata": {
+              "campaign_id": "lf-000000000000"
+            }
+          }
+        ],
+        "initial_input": "Find 9 leads per source for: Joy Joy Iris 558 in Bright Dental 652. Return realistic fictional business data as instructed.",
+        "session_id": "lf-000000000000",
+        "user_id": "leadflow",
+        "metadata": {
+          "niche": "Joy Joy Iris 558",
+          "location": "Bright Dental 652",
+          "campaign_id": "lf-000000000000"
+        }
+      }
+    },
+    {
+      "args": [
+        "\u00c9lan 860",
+        "Joy 357",
+        "lf-000000000001",
+        6
+      ],
+      "input": {
+        "steps": [
+          {
+            "type": "parallel",
+            "agents": [
+              {
+                "type": "agent",
+                "agent_name": "google-maps-agent",
+                "input": null,
+                "timeout": 120,
+                "retries": 2,
+                "metadata": {}
+              },
+              {
+                "type": "agent",
+                "agent_name": "linkedin-agent",
+                "input": null,
+                "timeout": 120,
+                "retries": 2,
+                "metadata": {}
+              },
+              {
+                "type": "agent",
+                "agent_name": "web-agent",
+                "input": null,
+                "timeout": 120,
+                "retries": 2,
+                "metadata": {}
+              }
+            ],
+            "merge_strategy": "concatenate"
+          },
+          {
+            "type": "agent",
+            "agent_name": "scoring-agent",
+            "input": null,
+            "timeout": 180,
+            "retries": 2,
+            "metadata": {
+              "campaign_id": "lf-000000000001",
+              "niche": "\u00c9lan 860",
+              "location": "Joy 357"
+            }
+          },
+          {
+            "type": "approval",
+            "description": "Review the scored lead list for '\u00c9lan 860' in 'Joy 357'. Approve to begin voice outreach, or reject to cancel the campaign.",
+            "approvers": [
+              "user"
+            ],
+            "timeout": 86400,
+            "auto_approve_if": null
+          },
+          {
+            "type": "agent",
+            "agent_name": "voice-agent",
+            "input": null,
+            "timeout": 300,
+            "retries": 1,
+            "metadata": {
+              "campaign_id": "lf-000000000001"
+            }
+          }
+        ],
+        "initial_input": "Find 6 leads per source for: \u00c9lan 860 in Joy 357. Return realistic fictional business data as instructed.",
+        "session_id": "lf-000000000001",
+        "user_id": "leadflow",
+        "metadata": {
+          "niche": "\u00c9lan 860",
+          "location": "Joy 357",
+          "campaign_id": "lf-000000000001"
+        }
+      }
+    },
+    {
+      "args": [
+        "H\u00f6he 136",
+        "\u00c9lan Iris H\u00f6he 545",
+        "lf-000000000002",
+        2
+      ],
+      "input": {
+        "steps": [
+          {
+            "type": "parallel",
+            "agents": [
+              {
+                "type": "agent",
+                "agent_name": "google-maps-agent",
+                "input": null,
+                "timeout": 120,
+                "retries": 2,
+                "metadata": {}
+              },
+              {
+                "type": "agent",
+                "agent_name": "linkedin-agent",
+                "input": null,
+                "timeout": 120,
+                "retries": 2,
+                "metadata": {}
+              },
+              {
+                "type": "agent",
+                "agent_name": "web-agent",
+                "input": null,
+                "timeout": 120,
+                "retries": 2,
+                "metadata": {}
+              }
+            ],
+            "merge_strategy": "concatenate"
+          },
+          {
+            "type": "agent",
+            "agent_name": "scoring-agent",
+            "input": null,
+            "timeout": 180,
+            "retries": 2,
+            "metadata": {
+              "campaign_id": "lf-000000000002",
+              "niche": "H\u00f6he 136",
+              "location": "\u00c9lan Iris H\u00f6he 545"
+            }
+          },
+          {
+            "type": "approval",
+            "description": "Review the scored lead list for 'H\u00f6he 136' in '\u00c9lan Iris H\u00f6he 545'. Approve to begin voice outreach, or reject to cancel the campaign.",
+            "approvers": [
+              "user"
+            ],
+            "timeout": 86400,
+            "auto_approve_if": null
+          },
+          {
+            "type": "agent",
+            "agent_name": "voice-agent",
+            "input": null,
+            "timeout": 300,
+            "retries": 1,
+            "metadata": {
+              "campaign_id": "lf-000000000002"
+            }
+          }
+        ],
+        "initial_input": "Find 2 leads per source for: H\u00f6he 136 in \u00c9lan Iris H\u00f6he 545. Return realistic fictional business data as instructed.",
+        "session_id": "lf-000000000002",
+        "user_id": "leadflow",
+        "metadata": {
+          "niche": "H\u00f6he 136",
+          "location": "\u00c9lan Iris H\u00f6he 545",
+          "campaign_id": "lf-000000000002"
+        }
+      }
+    },
+    {
+      "args": [
+        "Dental Kite H\u00f6he 32",
+        "\u00c9lan 386",
+        "lf-000000000003",
+        1
+      ],
+      "input": {
+        "steps": [
+          {
+            "type": "parallel",
+            "agents": [
+              {
+                "type": "agent",
+                "agent_name": "google-maps-agent",
+                "input": null,
+                "timeout": 120,
+                "retries": 2,
+                "metadata": {}
+              },
+              {
+                "type": "agent",
+                "agent_name": "linkedin-agent",
+                "input": null,
+                "timeout": 120,
+                "retries": 2,
+                "metadata": {}
+              },
+              {
+                "type": "agent",
+                "agent_name": "web-agent",
+                "input": null,
+                "timeout": 120,
+                "retries": 2,
+                "metadata": {}
+              }
+            ],
+            "merge_strategy": "concatenate"
+          },
+          {
+            "type": "agent",
+            "agent_name": "scoring-agent",
+            "input": null,
+            "timeout": 180,
+            "retries": 2,
+            "metadata": {
+              "campaign_id": "lf-000000000003",
+              "niche": "Dental Kite H\u00f6he 32",
+              "location": "\u00c9lan 386"
+            }
+          },
+          {
+            "type": "approval",
+            "description": "Review the scored lead list for 'Dental Kite H\u00f6he 32' in '\u00c9lan 386'. Approve to begin voice outreach, or reject to cancel the campaign.",
+            "approvers": [
+              "user"
+            ],
+            "timeout": 86400,
+            "auto_approve_if": null
+          },
+          {
+            "type": "agent",
+            "agent_name": "voice-agent",
+            "input": null,
+            "timeout": 300,
+            "retries": 1,
+            "metadata": {
+              "campaign_id": "lf-000000000003"
+            }
+          }
+        ],
+        "initial_input": "Find 1 leads per source for: Dental Kite H\u00f6he 32 in \u00c9lan 386. Return realistic fictional business data as instructed.",
+        "session_id": "lf-000000000003",
+        "user_id": "leadflow",
+        "metadata": {
+          "niche": "Dental Kite H\u00f6he 32",
+          "location": "\u00c9lan 386",
+          "campaign_id": "lf-000000000003"
+        }
+      }
+    },
+    {
+      "args": [
+        "Joy Fox Kite 10",
+        "\u00c9lan \u00c9lan 656",
+        "lf-000000000004",
+        9
+      ],
+      "input": {
+        "steps": [
+          {
+            "type": "parallel",
+            "agents": [
+              {
+                "type": "agent",
+                "agent_name": "google-maps-agent",
+                "input": null,
+                "timeout": 120,
+                "retries": 2,
+                "metadata": {}
+              },
+              {
+                "type": "agent",
+                "agent_name": "linkedin-agent",
+                "input": null,
+                "timeout": 120,
+                "retries": 2,
+                "metadata": {}
+              },
+              {
+                "type": "agent",
+                "agent_name": "web-agent",
+                "input": null,
+                "timeout": 120,
+                "retries": 2,
+                "metadata": {}
+              }
+            ],
+            "merge_strategy": "concatenate"
+          },
+          {
+            "type": "agent",
+            "agent_name": "scoring-agent",
+            "input": null,
+            "timeout": 180,
+            "retries": 2,
+            "metadata": {
+              "campaign_id": "lf-000000000004",
+              "niche": "Joy Fox Kite 10",
+              "location": "\u00c9lan \u00c9lan 656"
+            }
+          },
+          {
+            "type": "approval",
+            "description": "Review the scored lead list for 'Joy Fox Kite 10' in '\u00c9lan \u00c9lan 656'. Approve to begin voice outreach, or reject to cancel the campaign.",
+            "approvers": [
+              "user"
+            ],
+            "timeout": 86400,
+            "auto_approve_if": null
+          },
+          {
+            "type": "agent",
+            "agent_name": "voice-agent",
+            "input": null,
+            "timeout": 300,
+            "retries": 1,
+            "metadata": {
+              "campaign_id": "lf-000000000004"
+            }
+          }
+        ],
+        "initial_input": "Find 9 leads per source for: Joy Fox Kite 10 in \u00c9lan \u00c9lan 656. Return realistic fictional business data as instructed.",
+        "session_id": "lf-000000000004",
+        "user_id": "leadflow",
+        "metadata": {
+          "niche": "Joy Fox Kite 10",
+          "location": "\u00c9lan \u00c9lan 656",
+          "campaign_id": "lf-000000000004"
+        }
+      }
+    }
+  ],
+  "routes": [
+    {
+      "step": "health",
+      "method": "GET",
+      "path": "health",
+      "status": 200,
+      "shape": {
+        "ok": "bool",
+        "temporal": "bool"
+      }
+    },
+    {
+      "step": "campaigns_empty",
+      "method": "GET",
+      "path": "campaigns",
+      "status": 200,
+      "shape": {
+        "campaigns": []
+      }
+    },
+    {
+      "step": "status_unknown",
+      "method": "GET",
+      "path": "campaign",
+      "status": 404,
+      "shape": {
+        "detail": "str"
+      }
+    },
+    {
+      "step": "start_invalid",
+      "method": "POST",
+      "path": "campaign",
+      "status": 422,
+      "shape": {
+        "detail": [
+          {
+            "input": {
+              "niche": "str"
+            },
+            "loc": [
+              "str"
+            ],
+            "msg": "str",
+            "type": "str"
+          }
+        ]
+      }
+    },
+    {
+      "step": "start",
+      "method": "POST",
+      "path": "campaign",
+      "status": 200,
+      "shape": {
+        "campaign_id": "str",
+        "workflow_id": "str"
+      }
+    },
+    {
+      "step": "status_waiting",
+      "method": "GET",
+      "path": "campaign",
+      "status": 200,
+      "shape": {
+        "campaign_id": "str",
+        "cancelled": "bool",
+        "completed_steps": "int",
+        "current_step_index": "int",
+        "leads": {
+          "leads": [
+            {
+              "address": "str",
+              "description": "str",
+              "name": "str",
+              "outreach_hook": "str",
+              "phone": "str",
+              "rank": "int",
+              "score": "int",
+              "score_reason": "str",
+              "sources": [
+                "str"
+              ],
+              "website": "str"
+            }
+          ],
+          "location": "str",
+          "niche": "str",
+          "total": "int"
+        },
+        "location": "str",
+        "niche": "str",
+        "pending_approvals": [
+          {
+            "approvers": [
+              "str"
+            ],
+            "context": "str",
+            "description": "str",
+            "request_id": "str",
+            "step_index": "int",
+            "timeout": "int",
+            "workflow_id": "str"
+          }
+        ],
+        "started_at": "str",
+        "status": "str",
+        "total_steps": "int",
+        "unauthorized_attempts": []
+      }
+    },
+    {
+      "step": "approve_unauthorized",
+      "method": "POST",
+      "path": "campaign",
+      "status": 200,
+      "shape": {
+        "ok": "bool",
+        "request_id": "str"
+      }
+    },
+    {
+      "step": "status_blocked",
+      "method": "GET",
+      "path": "campaign",
+      "status": 200,
+      "shape": {
+        "campaign_id": "str",
+        "cancelled": "bool",
+        "completed_steps": "int",
+        "current_step_index": "int",
+        "leads": {
+          "leads": [
+            {
+              "address": "str",
+              "description": "str",
+              "name": "str",
+              "outreach_hook": "str",
+              "phone": "str",
+              "rank": "int",
+              "score": "int",
+              "score_reason": "str",
+              "sources": [
+                "str"
+              ],
+              "website": "str"
+            }
+          ],
+          "location": "str",
+          "niche": "str",
+          "total": "int"
+        },
+        "location": "str",
+        "niche": "str",
+        "pending_approvals": [
+          {
+            "approvers": [
+              "str"
+            ],
+            "context": "str",
+            "description": "str",
+            "request_id": "str",
+            "step_index": "int",
+            "timeout": "int",
+            "workflow_id": "str"
+          }
+        ],
+        "started_at": "str",
+        "status": "str",
+        "total_steps": "int",
+        "unauthorized_attempts": [
+          {
+            "decided_by": "str",
+            "decision": "str",
+            "request_id": "str"
+          }
+        ]
+      }
+    },
+    {
+      "step": "approve",
+      "method": "POST",
+      "path": "campaign",
+      "status": 200,
+      "shape": {
+        "ok": "bool",
+        "request_id": "str"
+      }
+    },
+    {
+      "step": "status_approved",
+      "method": "GET",
+      "path": "campaign",
+      "status": 200,
+      "shape": {
+        "campaign_id": "str",
+        "cancelled": "bool",
+        "completed_steps": "int",
+        "current_step_index": "int",
+        "leads": "NoneType",
+        "location": "str",
+        "niche": "str",
+        "pending_approvals": [],
+        "started_at": "str",
+        "status": "str",
+        "total_steps": "int",
+        "unauthorized_attempts": [
+          {
+            "decided_by": "str",
+            "decision": "str",
+            "request_id": "str"
+          }
+        ]
+      }
+    },
+    {
+      "step": "no_pending",
+      "method": "POST",
+      "path": "campaign",
+      "status": 400,
+      "shape": {
+        "detail": "str"
+      }
+    },
+    {
+      "step": "start",
+      "method": "POST",
+      "path": "campaign",
+      "status": 200,
+      "shape": {
+        "campaign_id": "str",
+        "workflow_id": "str"
+      }
+    },
+    {
+      "step": "status_waiting",
+      "method": "GET",
+      "path": "campaign",
+      "status": 200,
+      "shape": {
+        "campaign_id": "str",
+        "cancelled": "bool",
+        "completed_steps": "int",
+        "current_step_index": "int",
+        "leads": {
+          "leads": [
+            {
+              "address": "str",
+              "description": "str",
+              "name": "str",
+              "outreach_hook": "str",
+              "phone": "str",
+              "rank": "int",
+              "score": "int",
+              "score_reason": "str",
+              "sources": [
+                "str"
+              ],
+              "website": "str"
+            }
+          ],
+          "location": "str",
+          "niche": "str",
+          "total": "int"
+        },
+        "location": "str",
+        "niche": "str",
+        "pending_approvals": [
+          {
+            "approvers": [
+              "str"
+            ],
+            "context": "str",
+            "description": "str",
+            "request_id": "str",
+            "step_index": "int",
+            "timeout": "int",
+            "workflow_id": "str"
+          }
+        ],
+        "started_at": "str",
+        "status": "str",
+        "total_steps": "int",
+        "unauthorized_attempts": []
+      }
+    },
+    {
+      "step": "reject_unauthorized",
+      "method": "POST",
+      "path": "campaign",
+      "status": 200,
+      "shape": {
+        "ok": "bool",
+        "request_id": "str"
+      }
+    },
+    {
+      "step": "status_blocked",
+      "method": "GET",
+      "path": "campaign",
+      "status": 200,
+      "shape": {
+        "campaign_id": "str",
+        "cancelled": "bool",
+        "completed_steps": "int",
+        "current_step_index": "int",
+        "leads": {
+          "leads": [
+            {
+              "address": "str",
+              "description": "str",
+              "name": "str",
+              "outreach_hook": "str",
+              "phone": "str",
+              "rank": "int",
+              "score": "int",
+              "score_reason": "str",
+              "sources": [
+                "str"
+              ],
+              "website": "str"
+            }
+          ],
+          "location": "str",
+          "niche": "str",
+          "total": "int"
+        },
+        "location": "str",
+        "niche": "str",
+        "pending_approvals": [
+          {
+            "approvers": [
+              "str"
+            ],
+            "context": "str",
+            "description": "str",
+            "request_id": "str",
+            "step_index": "int",
+            "timeout": "int",
+            "workflow_id": "str"
+          }
+        ],
+        "started_at": "str",
+        "status": "str",
+        "total_steps": "int",
+        "unauthorized_attempts": [
+          {
+            "decided_by": "str",
+            "decision": "str",
+            "request_id": "str"
+          }
+        ]
+      }
+    },
+    {
+      "step": "reject",
+      "method": "POST",
+      "path": "campaign",
+      "status": 200,
+      "shape": {
+        "ok": "bool",
+        "request_id": "str"
+      }
+    },
+    {
+      "step": "status_rejected",
+      "method": "GET",
+      "path": "campaign",
+      "status": 200,
+      "shape": {
+        "campaign_id": "str",
+        "cancelled": "bool",
+        "completed_steps": "int",
+        "current_step_index": "int",
+        "leads": "NoneType",
+        "location": "str",
+        "niche": "str",
+        "pending_approvals": [],
+        "started_at": "str",
+        "status": "str",
+        "total_steps": "int",
+        "unauthorized_attempts": [
+          {
+            "decided_by": "str",
+            "decision": "str",
+            "request_id": "str"
+          }
+        ]
+      }
+    },
+    {
+      "step": "no_pending",
+      "method": "POST",
+      "path": "campaign",
+      "status": 400,
+      "shape": {
+        "detail": "str"
+      }
+    },
+    {
+      "step": "campaigns",
+      "method": "GET",
+      "path": "campaigns",
+      "status": 200,
+      "shape": {
+        "campaigns": [
+          {
+            "campaign_id": "str",
+            "location": "str",
+            "niche": "str",
+            "started_at": "str",
+            "workflow_id": "str"
+          }
+        ]
+      }
+    }
+  ]
+}

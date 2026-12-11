@@ -4,7 +4,7 @@ Native TypeScript port of the Continuum Python agent framework (`shyftlabs/conti
 PyPI `shyftlabs-continuum==2.1.0`), at full feature parity, published as small npm packages and executed by
 coding agents. Read this file first in every session; it is the project brief and the record of decisions.
 
-Status (2026-12-11): **Phases 0-5 done** (see status log). Phase 6 (playground) next; no npm publish until the verification pass.
+Status (2026-12-11): **Phases 0-6 done** (see status log). Next: the owner's live-key pass and human security review; no npm publish before them.
 
 ## Folder layout
 
@@ -169,7 +169,7 @@ whose dependencies are not merged.
    fallback `@shyftlabs/*`]
 2. Repo [this folder becomes `shyftlabs/continuum-ts` when pushed]
 3. Conformance suite home [`conformance/` here; Python CI checks it out]
-4. Playground frontends [move commerce-chat; drop assortment]
+4. Playground frontends [move commerce-chat; drop assortment; default taken in 08-WP8g, owner may reverse]
 5. Docs site [one per SDK]
 6. JSR for Deno [no; Deno uses `npm:` specifiers]
 7. Upstream Python PRs: conformance runner, cassette replay, mypy + integration in Python CI, drop unused dev
@@ -289,3 +289,22 @@ whose dependencies are not merged.
   - hygiene (reference/ clean at the pinned HEAD, no attribution, no secrets, no .env): **pass**.
   - follow-ups fixed after the gate: a stale pending parity entry removed; the settings env-casing test no
     longer breaks when `SESSION_REDIS_HOST` is set in the host env.
+- 2026-12-11: **Phase 6 (Playground) done, plus verification (a) and (c)**, 39 workflow agents, about 1 h 45 min.
+  The 6 apps (08-WP8a-f) are private `@continuum/playground-*` packages (Hono + MCP SDK); commerce-chat moved
+  into the workspace as-is (08-WP8g). Defaults taken (owner may reverse): assortment frontend dropped (spec
+  recommendation), commerce-chat not re-wired to a backend. All 7 lanes passed review.
+  - `pnpm parity:check`: 3,432 of 3,509 ported + 77 exceptions, **0 pending (100%)**: **pass**.
+  - apps: `public/index.html` equals the Python HTML; MCP `tools/list` matches Python-generated fixtures;
+    routes and JSON keys checked by each app's tests; `*.live.ts` scripts type-check (not run: no keys): **pass**.
+  - verification (c), adversarial audit in 6 areas: 14 findings confirmed with a repro (3 high: principal leak
+    across keep-alive requests on Node 22, raw error message with secrets in Langfuse tracebacks and in logged
+    stacks; 4 medium: non-string approval patterns skipped the gate, ints above 2^53 changed in tool args,
+    tool digests differed from Python for `1.0`/big ints, remote MILVUS_URI treated as local; 7 low). All
+    fixed with regression tests. The hand-ported fnmatch matched CPython on 740,000 generated cases.
+  - verification (a): integration on Node 24 and Node 22 against throwaway Redis (password + TLS) and Qdrant:
+    103 passed, 3 expected-fail, 108 skipped (keys, Milvus SDK, compose) on each: **pass**.
+  - conformance both languages (Python 19,040 passed), drift, docs:check: **pass**.
+  - Node 24 / Node 22 (32,106 tests + playground), Bun, Deno; build, publint, attw: **pass**.
+  - GitHub CI: the first run on the pushed repo failed on clean-checkout issues (no `dist/` before typecheck,
+    docs and interop; weak CI Redis password; Python deps for drift; a statsd mock); fixed in two `ci:` commits.
+  - hygiene: **pass**. Not done (owner): live-key tests and cassette re-recording, human security review.

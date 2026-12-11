@@ -1,0 +1,37 @@
+{
+  "name": "@continuum/playground-headroom-compression-incident-desk",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Incident Desk: an on-call copilot that exercises every Headroom compression and CCR retrieval path.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "scripts": {
+    "server": "node src/server.ts",
+    "web": "node --import ./src/env.ts src/web.ts",
+    "benchmark": "node --import ./src/env.ts scripts/benchmark.live.ts",
+    "e2e": "node --import ./src/env.ts scripts/e2e.live.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "cd ../.. && vitest run --project playground playground/headroom-compression-incident-desk/"
+  },
+  "dependencies": {
+    "@continuum/agent": "workspace:*",
+    "@continuum/core": "workspace:*",
+    "@continuum/headroom": "workspace:*",
+    "@continuum/llm": "workspace:*",
+    "@continuum/llm-openai": "workspace:*",
+    "@continuum/runtime": "workspace:*",
+    "@continuum/tools": "workspace:*",
+    "@hono/node-server": "catalog:playground",
+    "@hono/zod-validator": "catalog:playground",
+    "@modelcontextprotocol/sdk": "catalog:playground",
+    "hono": "catalog:playground",
+    "openai": "4.77.4",
+    "zod": "catalog:playground"
+  },
+  "devDependencies": {
+    "@continuum/test-utils": "workspace:*",
+    "@types/node": "22.20.7",
+    "fast-check": "4.11.0",
+    "vitest": "5.1.2"
+  }
+}

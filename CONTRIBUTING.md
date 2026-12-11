@@ -156,7 +156,8 @@ Other test projects: `pnpm test:integration`, `pnpm test:e2e`, `pnpm coverage`, 
 `docker/dev/Dockerfile` builds an image with Node 22 and Node 24, pnpm, Bun, Deno, Python 3.13 with uv,
 and pre-commit, so you can run the checks on every supported runtime without installing them. The image
 holds only toolchains: the repo is mounted at `/repo`, `reference/` read-only, and `node_modules` lives in
-a named volume so host and container installs do not clash.
+a named volume so host and container installs do not clash. Node 22 and 24 can share that volume: the entrypoint
+rebuilds `better-sqlite3` when it was built for the other Node, so do not run both at once on one volume.
 
 ```bash
 docker build -t continuum-dev:local docker/dev

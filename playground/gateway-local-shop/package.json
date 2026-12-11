@@ -1,0 +1,48 @@
+{
+  "name": "@continuum/playground-gateway-local-shop",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Single shop agent over a local MCP shop server, through the Smart Gateway or a direct provider.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "scripts": {
+    "server": "node --import ./src/env.ts src/server.ts",
+    "server:sse": "node --import ./src/env.ts src/server-sse.ts",
+    "web": "node --import ./src/env.ts src/web.ts",
+    "context-demo": "node --import ./src/env.ts src/context-demo.ts",
+    "cli": "node --import ./src/env.ts src/cli.ts",
+    "timing-report": "node scripts/timing-report.live.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "cd ../.. && vitest run --project playground playground/gateway-local-shop/"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "0.36.3",
+    "@continuum/agent": "workspace:*",
+    "@continuum/connectors": "workspace:*",
+    "@continuum/core": "workspace:*",
+    "@continuum/llm": "workspace:*",
+    "@continuum/llm-anthropic": "workspace:*",
+    "@continuum/llm-openai": "workspace:*",
+    "@continuum/memory": "workspace:*",
+    "@continuum/memory-mem0": "workspace:*",
+    "@continuum/observability": "workspace:*",
+    "@continuum/runtime": "workspace:*",
+    "@continuum/session": "workspace:*",
+    "@continuum/session-redis": "workspace:*",
+    "@continuum/tools": "workspace:*",
+    "@hono/node-server": "catalog:playground",
+    "@hono/zod-validator": "catalog:playground",
+    "@modelcontextprotocol/sdk": "catalog:playground",
+    "hono": "catalog:playground",
+    "ioredis": "5.11.1",
+    "mem0ai": "3.3.1",
+    "openai": "4.77.4",
+    "zod": "catalog:playground"
+  },
+  "devDependencies": {
+    "@continuum/test-utils": "workspace:*",
+    "@types/node": "22.20.7",
+    "fast-check": "4.11.0",
+    "vitest": "5.1.2"
+  }
+}

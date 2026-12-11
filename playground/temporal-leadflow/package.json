@@ -1,0 +1,37 @@
+{
+  "name": "@continuum/playground-temporal-leadflow",
+  "version": "0.0.0",
+  "private": true,
+  "description": "LeadFlow: AI lead discovery and outreach on Temporal (port of playground/temporal-leadflow).",
+  "type": "module",
+  "license": "Apache-2.0",
+  "scripts": {
+    "web": "node --import ../_shared/load-env.ts src/web.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "cd ../.. && vitest run --project playground playground/temporal-leadflow/"
+  },
+  "dependencies": {
+    "@continuum/agent": "workspace:*",
+    "@continuum/connectors": "workspace:*",
+    "@continuum/core": "workspace:*",
+    "@continuum/llm": "workspace:*",
+    "@continuum/llm-openai": "workspace:*",
+    "@continuum/runtime": "workspace:*",
+    "@continuum/temporal": "workspace:*",
+    "@continuum/tools": "workspace:*",
+    "@hono/node-server": "catalog:playground",
+    "@hono/zod-validator": "catalog:playground",
+    "@temporalio/activity": "1.27.0",
+    "@temporalio/client": "1.27.0",
+    "@temporalio/worker": "1.27.0",
+    "@temporalio/workflow": "1.27.0",
+    "hono": "catalog:playground",
+    "openai": "4.77.4",
+    "zod": "catalog:playground"
+  },
+  "devDependencies": {
+    "@temporalio/testing": "1.27.0",
+    "@types/node": "22.20.7",
+    "vitest": "5.1.2"
+  }
+}
