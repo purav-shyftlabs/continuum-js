@@ -391,6 +391,49 @@ const streamChunkSchema = z.object({
   is_finished: z.boolean().default(false),
 });
 
+const CHUNK_STRING_KEYS = ["id", "model", "content", "role", "finish_reason"] as const;
+const CHUNK_KEYS: ReadonlySet<string> = new Set([
+  ...CHUNK_STRING_KEYS,
+  "tool_calls",
+  "is_finished",
+]);
+
+/**
+ * `streamChunkSchema.parse(data)`, without zod for the common chunk (a plain object of the chunk's
+ * own keys, strings or null, no tool calls): the same object zod builds (keys in schema order,
+ * defaults filled in). Anything else goes through zod, so errors and tool-call parsing are zod's.
+ * Every streamed token makes a chunk, so this is on the per-token path.
+ */
+function parseStreamChunk(data: unknown): StreamChunk {
+  if (
+    data !== null &&
+    typeof data === "object" &&
+    Object.getPrototypeOf(data) === Object.prototype
+  ) {
+    const d = data as Record<string, unknown>;
+    let plain =
+      d.tool_calls == null && (d.is_finished === undefined || typeof d.is_finished === "boolean");
+    for (const k of CHUNK_STRING_KEYS) {
+      const v = d[k];
+      if (!plain) break;
+      if (v != null && typeof v !== "string") plain = false;
+    }
+    if (plain) for (const k in d) if (!CHUNK_KEYS.has(k)) plain = false;
+    if (plain) {
+      return {
+        id: (d.id as string | null | undefined) ?? null,
+        model: (d.model as string | null | undefined) ?? null,
+        content: (d.content as string | null | undefined) ?? null,
+        role: (d.role as string | null | undefined) ?? null,
+        tool_calls: null,
+        finish_reason: (d.finish_reason as string | null | undefined) ?? null,
+        is_finished: (d.is_finished as boolean | undefined) ?? false,
+      };
+    }
+  }
+  return streamChunkSchema.parse(data);
+}
+
 export const StreamChunk: {
   readonly schema: Schema<StreamChunk>;
   parse(data: unknown): StreamChunk;
@@ -400,7 +443,7 @@ export const StreamChunk: {
   fromAnthropicResponse(response: AnthropicMessageLike, model: string): StreamChunk;
 } = {
   schema: streamChunkSchema,
-  parse: (data) => streamChunkSchema.parse(data),
+  parse: (data) => parseStreamChunk(data),
   fromOpenaiChunk(chunk) {
     const choice = chunk.choices?.length ? chunk.choices[0] : null;
     const delta = choice ? choice.delta : null;
@@ -417,7 +460,7 @@ export const StreamChunk: {
             },
           }))
       : null;
-    return streamChunkSchema.parse({
+    return parseStreamChunk({
       id: chunk.id,
       model: chunk.model,
       content: delta ? delta.content : null,
