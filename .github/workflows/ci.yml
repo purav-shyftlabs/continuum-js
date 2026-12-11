@@ -100,7 +100,9 @@ jobs:
       - run: bunx --bun vitest run --project unit
       - name: Runtime smoke
         if: hashFiles('tests/runtime-smoke/run.ts') != ''
-        run: bun tests/runtime-smoke/run.ts
+        # Bun applies each package's tsconfig "paths" (src aliases) even to dist/ files; the root
+        # tsconfig has none, so the smoke loads dist/ the way an installed package resolves.
+        run: bun --tsconfig-override=tsconfig.json tests/runtime-smoke/run.ts
 
   test-deno:
     name: Tests (Deno)
@@ -309,8 +311,6 @@ jobs:
       CERTS: packages/session/test/integration/redis_tls/gen_certs.sh
       # Memory tests skip without it, as in Python.
       OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-      # redis-sdk requires the password live.ts uses (the Python test Redis).
-      SESSION_REDIS_PASSWORD: sdk123456789
       PYTHONDONTWRITEBYTECODE: "1"
       MEM0_TELEMETRY: "false"
     steps:
@@ -328,11 +328,15 @@ jobs:
         if: hashFiles('packages/cli/assets/docker-compose.yml') != ''
         run: |
           bash "$CERTS"
-          # Compose requires a strong MINIO_ROOT_PASSWORD (continuum up generates one); `down` reads it too.
-          minio="$(openssl rand -hex 32)"
-          echo "::add-mask::$minio"
-          echo "MINIO_ROOT_PASSWORD=$minio" >> "$GITHUB_ENV"
-          export MINIO_ROOT_PASSWORD="$minio"
+          # Strong per-run secrets, as `continuum up` generates: compose requires MINIO_ROOT_PASSWORD, and
+          # the secrets guard refuses the Python test Redis password (sdk123456789, a known-weak value).
+          # Later steps (the tests, `down`) read both from GITHUB_ENV.
+          for var in MINIO_ROOT_PASSWORD SESSION_REDIS_PASSWORD; do
+            secret="$(openssl rand -hex 32)"
+            echo "::add-mask::$secret"
+            echo "$var=$secret" >> "$GITHUB_ENV"
+            export "$var=$secret"
+          done
           docker compose -f "$COMPOSE" --profile minimal --profile tls-test up -d --wait
       # Python 2.1.0 for the cross-runtime suites (05-WP8): session-redis and memory-mem0
       # cross-runtime.test.ts drive conformance/interop/py-session.py and py-mem0.py.
