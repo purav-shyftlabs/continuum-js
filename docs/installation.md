@@ -79,8 +79,9 @@ import { AgentRunner, BaseAgent } from "@continuum/continuum";
 // or: import { AgentRunner, BaseAgent } from "@continuum/agent";
 ```
 
-Direct dependencies are kept small: `zod` (settings and schemas), `@noble/hashes` (HMAC session ids,
-digests), `js-tiktoken` (token counting), `zod-to-json-schema` and `commander` (CLI). Everything that
+Direct dependencies are kept small: `@noble/hashes` (HMAC session ids,
+digests), `js-tiktoken` (token counting), `zod-to-json-schema` and `commander` (CLI). `zod` 3 (settings and schemas) is a
+peer dependency, so the SDK and your own schemas share one copy. Everything that
 talks to a service is an **optional peer dependency**, installed only when you use it:
 
 | Package | Optional peers | Python extra / dependency it replaces |
