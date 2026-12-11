@@ -15,11 +15,12 @@ repos:
     rev: v5.0.0
     hooks:
       # Byte copies of the Python SDK (scripts/sync-infra.ts, spec 08 §5.9) keep Python's whitespace;
-      # ContinuumDocs.tsx is generated (pnpm docs:framer) and stamped with its source hash.
+      # ContinuumDocs.tsx is generated (pnpm docs:framer) and stamped with its source hash. Playground
+      # pages, docs and the commerce-chat frontend are verbatim moves from the Python repo (spec 08 §7).
       - id: trailing-whitespace
-        exclude: ^(\.env\.template|packages/cli/assets/.*|docs/framer/ContinuumDocs\.tsx)$
+        exclude: ^(\.env\.template|packages/cli/assets/.*|docs/framer/ContinuumDocs\.tsx|playground/(frontend/.*|[^/]+/public/.*|data-label-clinic/docs/.*))$
       - id: end-of-file-fixer
-        exclude: ^(\.env\.template|packages/cli/assets/.*)$
+        exclude: ^(\.env\.template|packages/cli/assets/.*|playground/(frontend/.*|[^/]+/public/.*|data-label-clinic/docs/.*))$
       - id: check-yaml
       - id: check-toml
       - id: check-json

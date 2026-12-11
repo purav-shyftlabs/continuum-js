@@ -83,7 +83,8 @@ export class Token<T> {
     readonly variable: ContextVar<T>,
     /** @internal */ readonly ctx: object,
     /** @internal */ readonly prev: unknown,
-    /** @internal */ readonly store: Store,
+    // Structural type, not `Store`: typedoc still documents this member and would need `Store` exported.
+    /** @internal */ readonly store: { readonly values: Map<symbol, unknown> },
   ) {}
 }
 

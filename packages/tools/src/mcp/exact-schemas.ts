@@ -6,7 +6,8 @@ import { isPlainObject, pyDeepEqual, pyJsonLoads } from "@continuum/core";
 import { setExactInputSchema } from "../hardening.js";
 import type { MCPTool } from "../types.js";
 
-type FetchLike = (url: string | URL, init?: RequestInit) => Promise<Response>;
+/** The `fetch` signature the HTTP transports call. */
+export type FetchLike = (url: string | URL, init?: RequestInit) => Promise<Response>;
 
 /** Records the exact inputSchema of each tool a server's tools/list responses carried, by name. */
 export class ExactSchemaTap {

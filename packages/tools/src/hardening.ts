@@ -39,7 +39,7 @@ export function exactInputSchema(tool: Pick<MCPTool, "inputSchema">): unknown {
  * Identity of a tool's *instructional surface* (description and inputSchema, not the name): the
  * sha256 hex of `json.dumps({...}, sort_keys=True, ensure_ascii=False)`, byte-identical to Python so
  * pin files are shared. Computed over the RAW tool, before {@link cleanTool}, using the exact
- * wire schema ({@link exactInputSchema}) so integral floats and big ints digest as in Python.
+ * wire schema (`exactInputSchema`) so integral floats and big ints digest as in Python.
  */
 export function toolDigest(tool: Pick<MCPTool, "description" | "inputSchema">): string {
   const schema = exactInputSchema(tool);
