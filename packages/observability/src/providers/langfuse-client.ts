@@ -1,10 +1,10 @@
 // Port of continuum/observability/providers/langfuse_client.py: a safe wrapper over the Langfuse SDK.
 //
 // The SDK is the `langfuse` npm v3 package (the low-level client that mirrors Python v2), an optional
-// peer. It is imported asynchronously once (`ensureLangfuseLoaded`, started when this module loads);
+// peer. It is imported asynchronously once (`ensureLangfuseLoaded`) or loaded on first initialize;
 // `initialize()` stays sync and reads the loaded module (spec 06 §4.2). snake_case options are
 // renamed to the SDK's camelCase only here, at the boundary.
-import { getLogger, logOpts } from "@shyftlabs/continuum-core";
+import { env, getLogger, logOpts } from "@shyftlabs/continuum-core";
 import { ObservabilityConfig } from "../config.js";
 import type {
   CreateDatasetItemOptions,
@@ -69,7 +69,12 @@ export function _resetLangfuseLoader(): void {
   loading = undefined;
 }
 
-void ensureLangfuseLoaded();
+// TS-only: the SDK (and node:crypto, which it loads) is imported when this module loads only if the
+// environment configures Langfuse, as the default config does; a client configured otherwise starts
+// the import on its first initialize(), which then reports "still loading" like any initialize()
+// before the import settles (initializeObservability defers, observabilityReady() finishes it). A
+// process without Langfuse does not pay for the SDK.
+if (env("LANGFUSE_PUBLIC_KEY") && env("LANGFUSE_SECRET_KEY")) void ensureLangfuseLoaded();
 
 /** Drop null/undefined keys (Python passes None; the JS SDK would send null). */
 function compact(body: Record<string, unknown>): Record<string, unknown> {
@@ -175,6 +180,7 @@ export class LangfuseClient {
       return false;
     }
     if (sdkCtor === undefined) {
+      void ensureLangfuseLoaded();
       // initializeObservability defers and retries once the import settles (observabilityReady).
       logger.debug("Langfuse package still loading; await ensureLangfuseLoaded() first");
       return false;
