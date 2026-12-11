@@ -19,6 +19,7 @@ import {
   type MemoryUpdateOptions,
 } from "@continuum/memory";
 import { type ObserveOptions, observe, reportError } from "@continuum/observability";
+import { assertMem0Credentials } from "./credentials.js";
 import { buildFilteredMemoryClass, usePreStoreFilter } from "./filtered-memory.js";
 import { toMem0TsConfig } from "./mem0-config.js";
 import { type Mem0Memory, type Mem0MemoryClass, Memory } from "./mem0-module.js";
@@ -153,6 +154,7 @@ export class Mem0Provider extends BaseMemoryProvider {
       // Only the credentials go, whatever LOG_PROMPT_CONTENT says (to_mem0_config embeds live keys).
       logger.debug("Initializing mem0 with config: %s", _loggableConfig(this._mem0Config));
       // `new`, not Memory.fromConfig(): mem0-TS's fromConfig returns a plain Memory, dropping the gate.
+      assertMem0Credentials(this._mem0Config); // Python mem0's clients raise here; mem0ai/oss's do not
       const GatedMemory = buildFilteredMemoryClass(this._memoryClass);
       this._memory = new GatedMemory(toMem0TsConfig(this._mem0Config));
       this._initialized = true;

@@ -8,6 +8,11 @@ import { Mem0Provider } from "./mem0-provider.js";
 if (MEM0_AVAILABLE) registerProvider("mem0", Mem0Provider);
 
 export {
+  assertMem0Credentials,
+  GEMINI_MISSING_CREDENTIALS,
+  OPENAI_MISSING_CREDENTIALS,
+} from "./credentials.js";
+export {
   _allowed,
   _EXPECTED,
   type ActivePreStoreFilter,

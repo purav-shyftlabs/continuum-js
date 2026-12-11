@@ -68,6 +68,9 @@ export function fakeMemoryClass(): {
 
 /** A MemoryConfig that is_configured() (Python `_make_mem0_provider`'s config). */
 export function mem0Config(init: MemoryConfigInit = {}): MemoryConfig {
+  // Python mem0 builds real OpenAI clients at init, so the provider requires a key (restored after
+  // each test by unstubEnvs). Tests that check the missing-credential path unset it themselves.
+  vi.stubEnv("OPENAI_API_KEY", "test-openai-key");
   return new MemoryConfig({
     enabled: true,
     vector_store_provider: "qdrant",

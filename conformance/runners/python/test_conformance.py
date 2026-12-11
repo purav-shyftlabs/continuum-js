@@ -352,7 +352,8 @@ def _memory():
             for k, v in saved.items():
                 setattr(settings, k, v)
 
-    return {"scopes/build": scope_build, "scopes/registry": registry, "config/to-mem0-config": to_mem0_config}
+    return {"scopes/build": scope_build, "scopes/registry": registry, "config/to-mem0-config": to_mem0_config,
+            **_generator_adapters("generate_memory")}  # provider/init-credentials
 
 
 ADAPTERS["memory"] = _memory

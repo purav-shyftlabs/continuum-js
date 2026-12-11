@@ -248,12 +248,125 @@ def gen_to_mem0(r):
     return out
 
 
-GENERATORS = {"scopes/build": gen_build, "scopes/registry": gen_registry, "config/to-mem0-config": gen_to_mem0}
+# --- provider/init-credentials: Mem0Provider init without provider credentials -------------------
+
+# The credential env vars the mem0 clients built at init read. Empty strings are generated too: mem0
+# reads `key or os.getenv(...)`, so "" counts as unset.
+CRED_ENV = ["OPENAI_API_KEY", "OPENROUTER_API_KEY", "GEMINI_API_KEY", "GOOGLE_API_KEY", "ANTHROPIC_API_KEY"]
+# Embedders and memory LLMs whose clients are built offline with the reference venv's packages.
+# Not generated: azure_openai/vertexai/ollama/huggingface/cohere (their packages are not installed,
+# or ollama and huggingface reach the network at init).
+CRED_EMBEDDERS = ["openai", "OpenAI", "gemini"]
+CRED_LLMS = ["gpt-4o-mini", "openai/gpt-4o", "llama3", "gemini/gemini-2.5-flash", "gemini-2.0-flash",
+             "claude-3-5-haiku"]
+
+
+class _OfflineVectorStore:
+    def __getattr__(self, _name):
+        return lambda *a, **k: None
+
+
+def init_credentials(i):
+    """Mem0Provider(MemoryConfig(**config)) under the case's env and gateway settings, the real mem0
+    building its embedder and LLM clients; only the vector store (a network client) is stubbed. The
+    result is the init outcome and the provider's log records."""
+    import logging
+
+    import mem0.memory.main as mm
+
+    from continuum.config import settings
+    from continuum.memory.config import MemoryConfig
+    from continuum.memory.providers.mem0 import Mem0Provider
+
+    records = []
+
+    class Grab(logging.Handler):
+        def emit(self, record):
+            if record.levelno >= logging.WARNING:
+                records.append([record.levelname, record.getMessage()])
+
+    log = logging.getLogger("continuum.memory.providers.mem0")
+    handler = Grab()
+    saved_env = {k: os.environ.get(k) for k in [*i["env"], "OPENAI_ADMIN_KEY", "OPENAI_BASE_URL", "OPENAI_API_BASE"]}
+    saved = {k: getattr(settings, k) for k in i["settings"]}
+    saved_mm = (mm.VectorStoreFactory.create, mm.MEM0_TELEMETRY, mm.capture_event)
+    try:
+        for k in ("OPENAI_ADMIN_KEY", "OPENAI_BASE_URL", "OPENAI_API_BASE"):
+            os.environ.pop(k, None)
+        for k, v in i["env"].items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+        for k, v in i["settings"].items():
+            setattr(settings, k, v)
+        mm.VectorStoreFactory.create = staticmethod(lambda *a, **k: _OfflineVectorStore())
+        mm.MEM0_TELEMETRY = False
+        mm.capture_event = lambda *a, **k: None
+        log.addHandler(handler)
+        try:
+            Mem0Provider(MemoryConfig(**i["config"]))
+            outcome = {"initialized": True}
+        except Exception as e:  # MemoryConfigurationError
+            outcome = error(e)
+        return {"outcome": outcome, "logs": records}
+    finally:
+        log.removeHandler(handler)
+        mm.VectorStoreFactory.create, mm.MEM0_TELEMETRY, mm.capture_event = saved_mm
+        for k, v in saved.items():
+            setattr(settings, k, v)
+        for k, v in saved_env.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+
+
+def gen_init_credentials(r):
+    out = []
+    for n in range(80):
+        gateway = r.random() < 0.25
+        env = {k: r.choice([None, None, "", fake(r, k.lower())]) for k in CRED_ENV}
+        env["HOME"] = HOME
+        inp = {
+            "config": {
+                "enabled": True,
+                "provider": "mem0",
+                "vector_store_provider": "qdrant",
+                "qdrant_host": "localhost",
+                "memory_llm_model": r.choice(CRED_LLMS),
+                "embedder_provider": r.choice(CRED_EMBEDDERS),
+                "embedder_model": "text-embedding-3-small",
+                "embedding_dims": 1536,
+                "embedder_api_key": r.choice([None, None, "", fake(r, "embed")]),
+                "embedder_api_base": r.choice([None, None, "https://gw.example/v1"]),
+                "history_db_path": f"{HOME}/creds/h.db",
+            },
+            "env": env,
+            "settings": {
+                "smart_gateway_url": "https://gateway.example/v1" if gateway or r.random() < 0.15 else None,
+                "smart_gateway_api_key": fake(r, "gw") if gateway or r.random() < 0.3 else None,
+            },
+        }
+        out.append(case("memory", "provider-init-credentials", n, "derive", "json", inp, init_credentials(inp)))
+    return out
+
+
+GENERATORS = {
+    "scopes/build": gen_build,
+    "scopes/registry": gen_registry,
+    "config/to-mem0-config": gen_to_mem0,
+    "provider/init-credentials": gen_init_credentials,
+}
+
+# The Python conformance runner replays these cases through the same function.
+ADAPTERS = {"provider/init-credentials": init_credentials}
 
 
 def main() -> None:
     (OUT / "memory" / "scopes").mkdir(parents=True, exist_ok=True)
     (OUT / "memory" / "config").mkdir(parents=True, exist_ok=True)
+    (OUT / "memory" / "provider").mkdir(parents=True, exist_ok=True)
     run(GENERATORS, OUT, "memory")
 
 

@@ -1,6 +1,7 @@
 // memory conformance: fixtures/memory/scopes against @continuum/memory's scope registry (05-WP2),
-// fixtures/memory/config against MemoryConfig.to_mem0_config() (05-WP3).
-import { settings } from "@continuum/core";
+// fixtures/memory/config against MemoryConfig.to_mem0_config() (05-WP3), fixtures/memory/provider
+// against Mem0Provider's init (the credentials Python mem0's clients require).
+import { getLogger, Handler, type LogRecord, settings } from "@continuum/core";
 import {
   getScopeDefinition,
   isScopeRegistered,
@@ -9,6 +10,7 @@ import {
   MemoryScope,
   registerScope,
 } from "../../../packages/memory/src/index.js"; // from src: the package exports point at dist
+import { Mem0Provider } from "../../../packages/memory-mem0/src/index.js";
 import { defineArea } from "./cases.js";
 import { intelligenceAdapters } from "./memory-intelligence.js";
 
@@ -102,7 +104,48 @@ function withEnv<T>(
   }
 }
 
+/** WARNING-and-above records of the mem0 provider's logger, as `[levelname, message]`. */
+class Grab extends Handler {
+  readonly records: [string, string][] = [];
+  emit(record: LogRecord): void {
+    if (record.levelno >= 30) this.records.push([record.levelname, record.getMessage()]);
+  }
+}
+
+/** The mem0 Memory seam the provider gates (createMemory/updateMemory); never reaches a network. */
+class StandInMemory {
+  async createMemory(data: string): Promise<string> {
+    return data;
+  }
+  async updateMemory(memoryId: string, data: string): Promise<string> {
+    return memoryId + data;
+  }
+}
+
+/** Mem0Provider init over a stand-in mem0 Memory: only the credential check can fail it. */
+// biome-ignore lint/suspicious/noExplicitAny: case input is arbitrary JSON
+function initCredentials(i: any): unknown {
+  const log = getLogger("continuum.memory.providers.mem0");
+  const grab = new Grab();
+  log.addHandler(grab);
+  try {
+    const outcome = withEnv(i.env, i.settings, () => {
+      try {
+        new Mem0Provider(new MemoryConfig(i.config), { memoryClass: StandInMemory as never });
+        return { initialized: true };
+      } catch (e) {
+        // Python's str() leaves out the chained cause that TS's toString() appends.
+        return { error: (e as Error).name, message: String(e).split(" | Caused by: ")[0] };
+      }
+    });
+    return { outcome, logs: grab.records };
+  } finally {
+    log.removeHandler(grab);
+  }
+}
+
 defineArea("memory", {
+  "provider/init-credentials": initCredentials,
   ...intelligenceAdapters,
   "config/to-mem0-config": (i) =>
     withEnv(i.env, i.settings, () => new MemoryConfig(i.config).to_mem0_config()),
