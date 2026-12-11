@@ -379,4 +379,7 @@ function logPrompt(
 MessageBuilder.prototype.prepareMessages = observe({
   name: "prepare_messages",
   captureOutput: true,
+  // Python's parameter names, so the span input is keyed like the Python trace.
+  argNames: ["agent", "input", "context", "tool_context_state", "tool_executor"],
+  defaults: { tool_context_state: null, tool_executor: null },
 })(MessageBuilder.prototype.prepareMessages);

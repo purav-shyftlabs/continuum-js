@@ -21,6 +21,7 @@ import {
   type ChatOptions,
   type ChatStreamOptions,
   chatInput,
+  chatStreamInput,
   type Dict,
   type LLMClientOptions,
   LLMRateLimiter,
@@ -116,7 +117,7 @@ export class LLMClient {
     this.chatStream = observe({
       name: "llm_chat_stream",
       captureOutput: false,
-      inputMapper: chatInput,
+      inputMapper: chatStreamInput,
     })(this.chatStream);
     this.getModelInfo = observe({
       name: "llm_get_model_info",

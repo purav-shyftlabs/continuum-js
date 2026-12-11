@@ -18,7 +18,7 @@ import { Executor, type ExecutorLLMClient } from "../execution/executor.js";
 import { HandoffExecutor } from "../execution/handoff-executor.js";
 import { MessageBuilder } from "../execution/message-builder.js";
 import { RunFinalizer } from "../execution/run-finalizer.js";
-import { RunLifecycle } from "../execution/run-lifecycle.js";
+import { bindTraceContext, RunLifecycle } from "../execution/run-lifecycle.js";
 import { StreamExecutor, type StreamExecutorLLMClient } from "../execution/stream-executor.js";
 import { ToolHandler } from "../execution/tool-handler.js";
 import { HandoffManager } from "../handoff/manager.js";
@@ -330,6 +330,7 @@ export class AgentRunner {
     if (!result.success) return result.errorResponse as AgentResponse;
     const ctx = result.context as RunContext;
     const runState = result.runState as RunState;
+    bindTraceContext(agent, ctx);
     const finish = (response: AgentResponse, messages: Dict[]): Promise<void> =>
       this._finalizer.finalize(
         agent,

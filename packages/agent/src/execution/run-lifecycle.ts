@@ -11,6 +11,8 @@ import {
   redactForTelemetry,
   reportError,
   setTraceContext,
+  Trace,
+  TraceData,
   TracingManager,
   truncateData,
 } from "@continuum/observability";
@@ -27,6 +29,22 @@ type Dict = Record<string, unknown>;
 /** The Langfuse trace client a run reports to. */
 const traceOf = (context: RunContext): ObservationClient | null =>
   (context.langfuseTrace as ObservationClient | null | undefined) ?? null;
+
+/**
+ * Set the run's trace context in the caller's async context. A context var set inside an awaited
+ * async function (startTrace inside prepareRun) does not flow back to the awaiting caller in JS as
+ * it does for a Python coroutine, so run()/runStream() re-bind it after prepareRun.
+ */
+export function bindTraceContext(agent: BaseAgent, context: RunContext): void {
+  setTraceContext({
+    trace_id: context.traceId,
+    trace_client: traceOf(context),
+    user_id: context.userId,
+    session_id: context.sessionId,
+    agent_name: agent.name,
+    run_id: context.runId,
+  });
+}
 
 /** Manages the lifecycle of an agent run (trace start/end, metrics). */
 export class RunLifecycle {
@@ -73,14 +91,7 @@ export class RunLifecycle {
           ownsTrace = true;
         }
       }
-      setTraceContext({
-        trace_id: context.traceId,
-        trace_client: traceOf(context),
-        user_id: context.userId,
-        session_id: context.sessionId,
-        agent_name: agent.name,
-        run_id: context.runId,
-      });
+      bindTraceContext(agent, context);
       logger.debug("Trace context set: trace_id=%s (owns=%s)", context.traceId, ownsTrace);
     } catch (e) {
       logger.warning("Failed to set trace context: %s", e);
@@ -210,7 +221,9 @@ export class RunLifecycle {
     try {
       const trace = traceOf(context);
       if (trace) {
-        metrics.reportToTrace(trace as unknown as Parameters<MetricsCollector["reportToTrace"]>[0]);
+        // Python passes the raw Langfuse v2 client (keyword args); the JS SDK takes one body object,
+        // so the positional `score(name, value)` / `event(name, opts)` calls go through `Trace`.
+        metrics.reportToTrace(new Trace(trace, TraceData({ name: "context-trace" })));
         logger.debug("Metrics reported to trace: %s", context.traceId);
       }
     } catch (e) {
@@ -225,12 +238,21 @@ function errorTypeName(e: unknown): string {
   return (e as object | null)?.constructor?.name ?? "NoneType";
 }
 
-RunLifecycle.prototype.endTrace = observe({ name: "trace_run_end", captureOutput: false })(
-  RunLifecycle.prototype.endTrace,
-);
-RunLifecycle.prototype.reportError = observe({ name: "trace_run_error", captureOutput: false })(
-  RunLifecycle.prototype.reportError,
-);
-RunLifecycle.prototype.reportMetrics = observe({ name: "report_metrics", captureOutput: false })(
-  RunLifecycle.prototype.reportMetrics,
-);
+// argNames/defaults: Python's parameter names, so span inputs are keyed like the Python trace.
+RunLifecycle.prototype.endTrace = observe({
+  name: "trace_run_end",
+  captureOutput: false,
+  argNames: ["agent", "context", "response", "owns_trace"],
+  defaults: { owns_trace: true },
+})(RunLifecycle.prototype.endTrace);
+RunLifecycle.prototype.reportError = observe({
+  name: "trace_run_error",
+  captureOutput: false,
+  argNames: ["agent", "context", "error", "run_state", "owns_trace"],
+  defaults: { run_state: null, owns_trace: true },
+})(RunLifecycle.prototype.reportError);
+RunLifecycle.prototype.reportMetrics = observe({
+  name: "report_metrics",
+  captureOutput: false,
+  argNames: ["context", "metrics"],
+})(RunLifecycle.prototype.reportMetrics);

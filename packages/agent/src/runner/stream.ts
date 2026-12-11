@@ -6,6 +6,7 @@ import { useRunCompressorIfEnabled } from "@continuum/headroom";
 import { StepKind, type TraceRecorder } from "@continuum/trace";
 import type { BaseAgent } from "../base.js";
 import { pyTruthy } from "../execution/format.js";
+import { bindTraceContext } from "../execution/run-lifecycle.js";
 import { captureSnapshot, latestStepPayload, recordLlmTurn } from "../execution/trace-capture.js";
 import {
   extractLastUserText,
@@ -97,6 +98,7 @@ async function produce(
   const ctx = result.context as RunContext;
   const runState = result.runState as RunState;
   if (!ctx) throw new Error("assertion: _prepareRun succeeded without a context");
+  bindTraceContext(agent, ctx);
   const s: StreamRun = {
     runner,
     agent,

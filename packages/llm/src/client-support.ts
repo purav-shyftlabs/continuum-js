@@ -118,6 +118,12 @@ export function chatInput(messages: unknown, o: ChatOptions = {}): Dict {
   };
 }
 
+/** {@link chatInput} for `chatStream`: Python's `chat_stream` has no session or priority params. */
+export function chatStreamInput(messages: unknown, o: ChatStreamOptions = {}): Dict {
+  const { session_id, auto_session, priority, stage_priority, ...rest } = chatInput(messages, o);
+  return rest;
+}
+
 export const SUPPORTED_MODELS: readonly string[] = [
   "gpt-4o",
   "gpt-4o-mini",
