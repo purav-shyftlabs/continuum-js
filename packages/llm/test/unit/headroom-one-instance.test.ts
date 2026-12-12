@@ -11,6 +11,8 @@ import { beforeAll, describe, expect, it } from "vitest";
 
 const pkgDir = fileURLToPath(new URL("../../", import.meta.url));
 const child = (file: string) => fileURLToPath(new URL(`./headroom-child/${file}`, import.meta.url));
+// Bun applies each package's tsconfig "paths" (src/) at run time; the children must load dist/.
+const runtimeArgs = process.versions.bun ? [`--tsconfig-override=${child("tsconfig.json")}`] : [];
 
 describe("one Headroom instance for CommonJS and ESM", () => {
   beforeAll(() => {
@@ -29,7 +31,10 @@ describe("one Headroom instance for CommonJS and ESM", () => {
       fc.assert(
         fc.property(fc.stringMatching(/^[0-9a-f]{24}$/), (hash) => {
           const out = JSON.parse(
-            execFileSync(process.execPath, [child(file), hash], { cwd: pkgDir, encoding: "utf8" })
+            execFileSync(process.execPath, [...runtimeArgs, child(file), hash], {
+              cwd: pkgDir,
+              encoding: "utf8",
+            })
               .trim()
               .split("\n")
               .at(-1) as string,
