@@ -5,11 +5,11 @@
 // remembers the model. Mock-first: the SDK client is stubbed. Python's sync `complete`/`stream` are
 // dropped in TS (spec 03 section 4.2), so those cases run through `acomplete`/`astream`.
 
-import Anthropic from "@anthropic-ai/sdk";
 import { LLMConfig, LLMContextLengthError, type StreamChunk } from "@shyftlabs/continuum-llm";
 import fc from "fast-check";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { AnthropicProvider } from "../../src/index.js";
+import { anthropicSdk } from "../../src/sdk.js";
 
 const MESSAGES = [{ role: "user", content: "Reply with exactly one word: hello" }];
 
@@ -17,7 +17,8 @@ const MESSAGES = [{ role: "user", content: "Reply with exactly one word: hello" 
 beforeEach(() => AnthropicProvider.tempUnsupported.clear());
 
 const badRequest = (message: string): Error =>
-  new Anthropic.BadRequestError(400, undefined, message, {});
+  // The SDK copy the provider loaded, so its instanceof checks see the error as the SDK's own.
+  new (anthropicSdk().BadRequestError)(400, undefined, message, {});
 const temperature400 = (): Error =>
   badRequest("temperature: unexpected parameter; temperature is not supported");
 const context400 = (): Error => badRequest("prompt is too long: 300000 tokens > 200000 maximum");

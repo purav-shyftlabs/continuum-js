@@ -2,7 +2,7 @@
 // Converts between the OpenAI-style messages used throughout Continuum and Anthropic's native
 // format. The sync `complete`/`stream` pair is dropped (spec 03 section 4.2).
 
-import Anthropic from "@anthropic-ai/sdk";
+import type Anthropic from "@anthropic-ai/sdk";
 import { getLogger, pyStrip } from "@shyftlabs/continuum-core";
 import {
   BaseProvider,
@@ -27,6 +27,7 @@ import {
   schemaFromResponseFormat,
   unwrapStructuredToolCall,
 } from "@shyftlabs/continuum-llm";
+import { anthropicSdk, loadedAnthropicSdk } from "./sdk.js";
 import { flushSseOn } from "./sse-flush.js";
 
 const logger = getLogger("continuum.llm.providers.anthropic_provider");
@@ -100,7 +101,7 @@ export class AnthropicProvider extends BaseProvider {
     // Wire the configured retry budget into the SDK; without it llm_max_retries did nothing.
     if (options.maxRetries != null) opts.maxRetries = options.maxRetries;
     if (options.fetch) opts.fetch = options.fetch as never;
-    this.client = new Anthropic(opts);
+    this.client = new (anthropicSdk())(opts);
     flushSseOn(this.client);
   }
 
@@ -116,8 +117,11 @@ export class AnthropicProvider extends BaseProvider {
 
   /** True if `e` is a 400 specifically about the temperature parameter. */
   static isTemperatureRejection(e: unknown): boolean {
+    const sdk = loadedAnthropicSdk();
     return (
-      e instanceof Anthropic.BadRequestError && e.message.toLowerCase().includes("temperature")
+      sdk !== undefined &&
+      e instanceof sdk.BadRequestError &&
+      e.message.toLowerCase().includes("temperature")
     );
   }
 
@@ -312,18 +316,20 @@ export class AnthropicProvider extends BaseProvider {
       context: { model, provider: PROVIDER },
     };
     const msg = err.message;
-    if (e instanceof Anthropic.AuthenticationError) return new LLMAuthenticationError(msg, opts);
-    if (e instanceof Anthropic.RateLimitError) return new LLMRateLimitError(msg, opts);
+    const sdk = loadedAnthropicSdk();
+    if (!sdk) return new LLMError(msg, opts);
+    if (e instanceof sdk.AuthenticationError) return new LLMAuthenticationError(msg, opts);
+    if (e instanceof sdk.RateLimitError) return new LLMRateLimitError(msg, opts);
     // Before the connection check: APIConnectionTimeoutError extends APIConnectionError.
-    if (e instanceof Anthropic.APIConnectionTimeoutError) return new LLMTimeoutError(msg, opts);
-    if (e instanceof Anthropic.BadRequestError) {
+    if (e instanceof sdk.APIConnectionTimeoutError) return new LLMTimeoutError(msg, opts);
+    if (e instanceof sdk.BadRequestError) {
       const lower = msg.toLowerCase();
       if (lower.includes("context") || lower.includes("token")) {
         return new LLMContextLengthError(msg, opts);
       }
       return new LLMInvalidRequestError(msg, opts);
     }
-    if (e instanceof Anthropic.APIConnectionError || e instanceof Anthropic.InternalServerError) {
+    if (e instanceof sdk.APIConnectionError || e instanceof sdk.InternalServerError) {
       return new LLMServiceUnavailableError(msg, opts);
     }
     return new LLMError(msg, opts);

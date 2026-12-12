@@ -1,6 +1,7 @@
 // Same fix as @shyftlabs/continuum-llm-openai openai-common.ts (the SDKs share the Stainless core and its bugs).
-import Anthropic from "@anthropic-ai/sdk";
+import type Anthropic from "@anthropic-ai/sdk";
 import { flushSseEvents, patchSdkTransport } from "@shyftlabs/continuum-llm";
+import { anthropicSdk } from "./sdk.js";
 
 /** Re-exported for the SSE tests; the fix lives in `@shyftlabs/continuum-llm`. */
 export { flushSseEvents };
@@ -11,8 +12,9 @@ export { flushSseEvents };
  * APIConnectionError / APIConnectionTimeoutError (Python's httpx semantics).
  */
 export function flushSseOn(client: Anthropic): void {
+  const sdk = anthropicSdk();
   patchSdkTransport(client, {
-    connection: (cause) => new Anthropic.APIConnectionError({ cause: cause as Error }),
-    timeout: () => new Anthropic.APIConnectionTimeoutError(),
+    connection: (cause) => new sdk.APIConnectionError({ cause: cause as Error }),
+    timeout: () => new sdk.APIConnectionTimeoutError(),
   });
 }
