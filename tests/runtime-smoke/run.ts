@@ -18,7 +18,7 @@ const runtime =
 // Entry points whose CJS build cannot be required by design: the documented default runner is
 // vitest, and vitest throws when it is loaded through require().
 const ESM_ONLY: Record<string, string> = {
-  "@shyftlabs/continuum-system-one/testing": "imports vitest, which refuses require()",
+  "shyftlabs-continuum-ts/system-one/testing": "imports vitest, which refuses require()",
 };
 const packages = fileURLToPath(new URL("../../packages", import.meta.url));
 const failures: string[] = [];
