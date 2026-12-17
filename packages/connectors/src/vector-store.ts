@@ -19,6 +19,8 @@ const logger = getLogger("continuum.connectors.vector_store");
 
 // Loaded by a non-literal specifier: the optional peer is not a dev dependency (its transitive
 // dependencies require Node >= 25), so tsc must not try to resolve it.
+// webpackIgnore (Turbopack honors it too): a bundler fails the app's build when an optional peer it
+// sees is not installed; Node still resolves it at run time.
 const MILVUS_SDK: string = "@zilliz/milvus2-sdk-node";
 
 /** The connection fields the connector reads; the memory group's `MemoryConfig` satisfies it. */
@@ -247,7 +249,7 @@ export class VectorStoreConnector extends BaseConnector<VectorStoreProbeClient> 
   /** A standalone client for health probing (not the client mem0 uses). */
   async connect(): Promise<VectorStoreProbeClient> {
     if (this.provider === "milvus") {
-      const { MilvusClient } = await import(MILVUS_SDK);
+      const { MilvusClient } = await import(/* webpackIgnore: true */ MILVUS_SDK);
       return new MilvusClient({ address: this.milvusUri(), token: this.config.milvus_token || "" });
     }
     const { QdrantClient } = await import("@qdrant/js-client-rest");

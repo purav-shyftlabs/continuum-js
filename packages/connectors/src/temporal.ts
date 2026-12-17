@@ -65,7 +65,8 @@ export class TemporalConnector extends BaseConnector<Client> {
   async connect(host?: string | null, namespace?: string | null): Promise<Client> {
     const targetHost = host || this.config.host;
     const targetNs = namespace || this.config.namespace;
-    const { Client, Connection } = await import("@temporalio/client");
+    // webpackIgnore: bundlers (webpack, Turbopack) fail the build when this optional peer is missing.
+    const { Client, Connection } = await import(/* webpackIgnore: true */ "@temporalio/client");
     try {
       const connection = await Connection.connect({
         address: targetHost,

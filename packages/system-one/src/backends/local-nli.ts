@@ -37,6 +37,8 @@ const logger = getLogger("continuum.system_one.backends.local_nli");
 export const DEFAULT_MODEL = "cross-encoder/nli-deberta-v3-small";
 
 // A variable specifier: the optional peer stays out of the bundle and the type graph.
+// webpackIgnore (Turbopack honors it too): a bundler fails the app's build when an optional peer it
+// sees is not installed; Node still resolves it at run time.
 const TRANSFORMERS: string = "@huggingface/transformers";
 
 // The reported model stays the HF id (trace parity); transformers.js loads an ONNX mirror of it.
@@ -109,7 +111,7 @@ export class LocalNLIClassifier implements SystemOneClassifier {
   async _load(): Promise<CrossEncoderLike> {
     let tf: TransformersModule;
     try {
-      tf = (await import(TRANSFORMERS)) as TransformersModule;
+      tf = (await import(/* webpackIgnore: true */ TRANSFORMERS)) as TransformersModule;
     } catch (e) {
       throw new SystemOneNotConfiguredError(
         "The local System One backend needs @huggingface/transformers: npm install @huggingface/transformers.",

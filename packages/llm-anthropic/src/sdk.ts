@@ -39,3 +39,19 @@ export function anthropicSdk(): AnthropicSdk {
 export function loadedAnthropicSdk(): AnthropicSdk | undefined {
   return sdk;
 }
+
+/**
+ * The SDK, loading it now if needed. Where the synchronous load cannot reach it (a bundled app, such
+ * as Next.js, or a deploy that ships only the files an import names) this imports it by name, which
+ * bundlers and deploy tracers follow. Rejects if `@anthropic-ai/sdk` is not installed.
+ */
+export async function loadAnthropicSdk(): Promise<AnthropicSdk> {
+  if (sdk) return sdk;
+  try {
+    return anthropicSdk();
+  } catch {
+    const m = await import("@anthropic-ai/sdk");
+    sdk ??= m.default;
+    return sdk;
+  }
+}

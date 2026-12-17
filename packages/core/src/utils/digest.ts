@@ -1,61 +1,67 @@
-// SHA-256 and HMAC-SHA256 hex digests of strings (@noble/hashes), the only digests the SDK takes.
-// TS-only: @noble/hashes is loaded on the first digest, not when the SDK loads. Its utils module
-// imports node:crypto (for randomBytes, which the SDK never calls), and node:crypto costs every
-// process about 15 ms at startup, while no digest is taken before the first tool registration,
-// session or logged content. Where the runtime cannot load it synchronously (no
-// process.getBuiltinModule), the import starts when this module loads, as a static import would.
-import { canRequireSync, requireSync } from "./require-sync.js";
+// SHA-256 and HMAC-SHA256 hex digests of strings, the only digests the SDK takes.
+// TS-only: on Node, Bun and Deno the runtime's own crypto is used, reached through
+// `process.getBuiltinModule` on the first digest (a built-in needs no file in a deploy or bundle, and
+// loading node:crypto costs about 15 ms, which a process that never takes a digest does not pay).
+// Elsewhere (edge, browser) @noble/hashes is imported when this module loads, by name, so bundlers
+// and deploy tracers include it.
 
-interface Noble {
-  sha256: ((data: Uint8Array) => Uint8Array) & object;
-  hmac: (hash: never, key: Uint8Array, data: Uint8Array) => Uint8Array;
-  bytesToHex: (bytes: Uint8Array) => string;
-  utf8ToBytes: (text: string) => Uint8Array;
+interface Digests {
+  sha256(text: string): string;
+  hmac(key: string, text: string): string;
 }
 
-let noble: Noble | undefined;
-
-function loadSync(): Noble | undefined {
-  const sha = requireSync<Pick<Noble, "sha256">>("@noble/hashes/sha256", import.meta.url);
-  const mac = requireSync<Pick<Noble, "hmac">>("@noble/hashes/hmac", import.meta.url);
-  const utils = requireSync<Pick<Noble, "bytesToHex" | "utf8ToBytes">>(
-    "@noble/hashes/utils",
-    import.meta.url,
-  );
-  if (!sha || !mac || !utils) return undefined;
-  return { sha256: sha.sha256, hmac: mac.hmac, ...utils };
+interface NodeCrypto {
+  createHash(alg: string): { update(s: string, enc: "utf8"): { digest(enc: "hex"): string } };
+  createHmac(
+    alg: string,
+    key: string,
+  ): { update(s: string, enc: "utf8"): { digest(enc: "hex"): string } };
 }
 
-if (!canRequireSync(import.meta.url)) {
-  // No synchronous loader on this runtime: import now, as a static import would have.
+let digests: Digests | undefined;
+
+function builtin(): Digests | undefined {
+  const proc = (globalThis as { process?: { getBuiltinModule?: (id: string) => unknown } }).process;
+  if (typeof proc?.getBuiltinModule !== "function") return undefined;
+  const c = proc.getBuiltinModule("node:crypto") as NodeCrypto | undefined;
+  if (!c) return undefined;
+  return {
+    sha256: (text) => c.createHash("sha256").update(text, "utf8").digest("hex"),
+    hmac: (key, text) => c.createHmac("sha256", key).update(text, "utf8").digest("hex"),
+  };
+}
+
+const hasBuiltin =
+  typeof (globalThis as { process?: { getBuiltinModule?: unknown } }).process?.getBuiltinModule ===
+  "function";
+if (!hasBuiltin) {
   void Promise.all([
     import("@noble/hashes/sha256"),
     import("@noble/hashes/hmac"),
     import("@noble/hashes/utils"),
-  ]).then(([s, h, u]) => {
-    noble ??= {
-      sha256: s.sha256,
-      hmac: h.hmac as Noble["hmac"],
-      bytesToHex: u.bytesToHex,
-      utf8ToBytes: u.utf8ToBytes,
-    };
-  });
+  ]).then(
+    ([{ sha256 }, { hmac }, { bytesToHex, utf8ToBytes }]) => {
+      digests ??= {
+        sha256: (text) => bytesToHex(sha256(utf8ToBytes(text))),
+        hmac: (key, text) => bytesToHex(hmac(sha256, utf8ToBytes(key), utf8ToBytes(text))),
+      };
+    },
+    () => undefined,
+  );
 }
 
-function lib(): Noble {
-  noble ??= loadSync();
-  if (!noble) throw new Error("@noble/hashes is not loaded yet");
-  return noble;
+function lib(): Digests {
+  digests ??= builtin();
+  if (!digests) throw new Error("@noble/hashes is not loaded yet");
+  return digests;
 }
 
 /** Hex SHA-256 of the UTF-8 bytes of `text`. */
 export function sha256Hex(text: string): string {
-  const n = lib();
-  return n.bytesToHex(n.sha256(n.utf8ToBytes(text)));
+  return lib().sha256(text);
 }
 
 /** Hex HMAC-SHA256 of the UTF-8 bytes of `text` under the UTF-8 bytes of `key`. */
 export function hmacSha256Hex(key: string, text: string): string {
-  const n = lib();
-  return n.bytesToHex(n.hmac(n.sha256 as never, n.utf8ToBytes(key), n.utf8ToBytes(text)));
+  return lib().hmac(key, text);
 }

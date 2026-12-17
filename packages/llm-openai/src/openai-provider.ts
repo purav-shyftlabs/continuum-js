@@ -25,7 +25,7 @@ import {
   streamChunks,
   toSdkCall,
 } from "./openai-common.js";
-import { openaiSdk } from "./sdk.js";
+import { loadOpenaiSdk, openaiSdk } from "./sdk.js";
 import { buildProbeFetch } from "./timing-probe.js";
 
 const logger = getLogger("continuum.llm.providers.openai_provider");
@@ -89,8 +89,25 @@ export class OpenAIProvider extends BaseProvider {
   /** Set by GatewayProvider; added to error context when present. */
   protected gatewayUrl: string | null = null;
 
-  /** The SDK client (Python `_async_client`). Public so tests can stub `chat.completions.create`. */
-  client: OpenAI;
+  private _client: OpenAI | undefined;
+  private readonly _clientOptions: ConstructorParameters<typeof OpenAI>[0];
+
+  /**
+   * The SDK client (Python `_async_client`), built on first use so it can come from the SDK loaded
+   * by name (loadOpenaiSdk) where the synchronous load cannot reach it. Public so tests can stub
+   * `chat.completions.create`.
+   */
+  get client(): OpenAI {
+    if (!this._client) {
+      this._client = new (openaiSdk())(this._clientOptions);
+      flushSseOn(this._client);
+    }
+    return this._client;
+  }
+
+  set client(client: OpenAI) {
+    this._client = client;
+  }
 
   constructor(options: OpenAIProviderOptions = {}) {
     super();
@@ -108,8 +125,7 @@ export class OpenAIProvider extends BaseProvider {
     const fetch = buildProbeFetch(options.fetch) ?? options.fetch;
     if (fetch) opts.fetch = fetch as never;
     if (sharedHttpAgent) opts.httpAgent = sharedHttpAgent as never;
-    this.client = new (openaiSdk())(opts);
-    flushSseOn(this.client);
+    this._clientOptions = opts;
   }
 
   /** Yes: response_format json_schema constrains decoding natively. */
@@ -269,12 +285,13 @@ export class OpenAIProvider extends BaseProvider {
     return mapOpenAIError(e, model, this.providerLabel, ctx, true);
   }
 
-  private create(
+  private async create(
     messages: ProviderMessage[],
     kwargs: OpenAIKwargs,
     signal: AbortSignal | undefined,
   ): Promise<unknown> {
     const { params, options } = toSdkCall(messages, kwargs, signal);
+    await loadOpenaiSdk();
     return this.client.chat.completions.create(params as never, options) as Promise<unknown>;
   }
 

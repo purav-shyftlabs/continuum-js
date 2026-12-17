@@ -16,6 +16,21 @@ changelog starts with the port of Python Continuum 2.1.0.
 
 ## [Unreleased]
 
+### Fixed
+
+- Next.js and Vercel: the package now works when bundled by webpack or Turbopack and when deployed
+  with only the files the build traced. The OpenAI and Anthropic SDKs, `ioredis` and the token
+  counter's rank tables fall back to an import bundlers and deploy tracers follow, while plain Node
+  keeps loading them on demand. Digests use the runtime's own crypto (`@noble/hashes` on edge).
+- Bundlers no longer drop the container start-up and provider registration on the root import.
+- A missing optional peer (Temporal client, Milvus, transformers.js) no longer fails a Turbopack build.
+- Types resolve under TypeScript's `"moduleResolution": "node"` (the default in many Next.js apps).
+
+### Added
+
+- `prepareTokenizer(model)` (`shyftlabs-continuum-ts/llm`): await it before a synchronous
+  `countTokens` in a bundled app; the LLM client already does.
+
 ## [0.1.0] — 2026-12-17
 
 First public release, published as one package: `npm install shyftlabs-continuum-ts`.

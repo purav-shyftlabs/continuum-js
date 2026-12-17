@@ -6,6 +6,8 @@ import type { ToolAttentionConfig } from "./config.js";
 const logger = getLogger("continuum.tools.tool_attention.registry");
 
 // Optional peers, loaded on initialize() so the package imports without them.
+// webpackIgnore (Turbopack honors it too): a bundler fails the app's build when an optional peer it
+// sees is not installed; Node still resolves it at run time.
 const MILVUS_SDK: string = "@zilliz/milvus2-sdk-node";
 const TRANSFORMERS: string = "@huggingface/transformers";
 
@@ -97,11 +99,11 @@ export class ToolSummaryRegistry {
   }
 
   async _init(toolDefs: ToolLike[]): Promise<void> {
-    const { DataType, MilvusClient } = await import(MILVUS_SDK);
+    const { DataType, MilvusClient } = await import(/* webpackIgnore: true */ MILVUS_SDK);
     const s = getSettings();
     const uri = resolveMilvusUri(s.milvusUri, s.milvusHost, s.milvusPort);
     this._client = new MilvusClient({ address: uri, token: s.milvusToken || "" });
-    const { pipeline } = await import(TRANSFORMERS);
+    const { pipeline } = await import(/* webpackIgnore: true */ TRANSFORMERS);
     const extractor = await pipeline(
       "feature-extraction",
       onnxModelId(this._config.embeddingModel),

@@ -23,6 +23,7 @@ import {
 import {
   type ContextWindowManager,
   getContextWindowManager,
+  prepareTokenizer,
   TruncationStrategy,
 } from "./context-window.js";
 import type { LLMResponse } from "./types.js";
@@ -99,6 +100,7 @@ export class ProgressiveContextManager {
     const start = performance.now();
     const originalCount = messages.length;
     const limits = await this.cwm.getModelLimitsAsync(model);
+    await prepareTokenizer(model);
     const currentTokens = this.cwm.countTokens(messages, model);
     // With Headroom on, this is a rare last-resort net: raise (never lower) the trigger.
     let ratio = cfg.compressionThreshold;

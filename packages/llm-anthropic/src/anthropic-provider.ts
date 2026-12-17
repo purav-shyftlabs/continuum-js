@@ -27,7 +27,7 @@ import {
   schemaFromResponseFormat,
   unwrapStructuredToolCall,
 } from "@shyftlabs/continuum-llm";
-import { anthropicSdk, loadedAnthropicSdk } from "./sdk.js";
+import { anthropicSdk, loadAnthropicSdk, loadedAnthropicSdk } from "./sdk.js";
 import { flushSseOn } from "./sse-flush.js";
 
 const logger = getLogger("continuum.llm.providers.anthropic_provider");
@@ -90,8 +90,25 @@ export class AnthropicProvider extends BaseProvider {
    */
   static readonly tempUnsupported: Set<string> = new Set();
 
-  /** The SDK client (Python `_client` / `_async_client`). Public so tests can stub `messages`. */
-  client: Anthropic;
+  private _client: Anthropic | undefined;
+  private readonly _clientOptions: ConstructorParameters<typeof Anthropic>[0];
+
+  /**
+   * The SDK client (Python `_client` / `_async_client`), built on first use so it can come from the
+   * SDK loaded by name (loadAnthropicSdk) where the synchronous load cannot reach it. Public so tests
+   * can stub `messages`.
+   */
+  get client(): Anthropic {
+    if (!this._client) {
+      this._client = new (anthropicSdk())(this._clientOptions);
+      flushSseOn(this._client);
+    }
+    return this._client;
+  }
+
+  set client(client: Anthropic) {
+    this._client = client;
+  }
 
   constructor(options: AnthropicProviderOptions = {}) {
     super();
@@ -101,8 +118,7 @@ export class AnthropicProvider extends BaseProvider {
     // Wire the configured retry budget into the SDK; without it llm_max_retries did nothing.
     if (options.maxRetries != null) opts.maxRetries = options.maxRetries;
     if (options.fetch) opts.fetch = options.fetch as never;
-    this.client = new (anthropicSdk())(opts);
-    flushSseOn(this.client);
+    this._clientOptions = opts;
   }
 
   /** Yes: via forced tool use (see {@link schemaToolKwargs}). */
@@ -349,6 +365,7 @@ export class AnthropicProvider extends BaseProvider {
 
   private async create(kwargs: AnthropicKwargs, signal: AbortSignal | undefined): Promise<unknown> {
     const { params, options } = AnthropicProvider.sdkCall(kwargs, signal);
+    await loadAnthropicSdk();
     return this.client.messages.create(params as never, options);
   }
 
@@ -384,6 +401,7 @@ export class AnthropicProvider extends BaseProvider {
     signal: AbortSignal | undefined,
   ): AsyncGenerator<StreamChunk> {
     const { params, options } = AnthropicProvider.sdkCall(kwargs, signal);
+    await loadAnthropicSdk();
     const stream = this.client.messages.stream(params as never, options);
     for await (const event of stream) {
       if (event.type === "content_block_delta" && event.delta.type === "text_delta") {

@@ -16,7 +16,7 @@
 import type { Tiktoken } from "js-tiktoken/lite";
 import { BpeTable, LeanTiktoken } from "./bpe-table.js";
 import { type EncoderForModel, setTokenizer } from "./context-window.js";
-import { loadRanks } from "./tokenizer-ranks.js";
+import { ensureRanks, loadRanks } from "./tokenizer-ranks.js";
 
 const S = "\\p{White_Space}";
 const NS = "\\P{White_Space}";
@@ -187,4 +187,10 @@ export function encodingByName(name: string): Tiktoken {
 export const encoderForModel: EncoderForModel = (model) =>
   encodingByName(encodingNameForModel(model) ?? "cl100k_base");
 
-setTokenizer(encoderForModel);
+/** Make the rank table behind `model`'s encoding ready (see `ensureRanks`). */
+export const preloadForModel: (model: string) => Promise<void> = (model) => {
+  const entry = RANKS[encodingNameForModel(model) ?? "cl100k_base"];
+  return entry ? ensureRanks(entry[0]) : Promise.resolve();
+};
+
+setTokenizer(encoderForModel, preloadForModel);

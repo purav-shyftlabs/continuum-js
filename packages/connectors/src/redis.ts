@@ -42,13 +42,14 @@ let loading: Promise<boolean> | undefined;
 
 /**
  * Load `ioredis` synchronously now if this runtime can (see `requireSync`); true when that settled
- * `redisCtor` (to the class, or null when it is not installed).
+ * `redisCtor` to the class. A failed synchronous load settles nothing: in a bundled app, or a deploy
+ * that ships only the files an import names, the dynamic import below still finds it.
  */
 function loadIoredisSync(): boolean {
   if (redisCtor !== undefined) return true;
   const m = requireSync<{ Redis: RedisCtor }>("ioredis", import.meta.url);
-  if (m === undefined) return false;
-  redisCtor = m?.Redis ?? null;
+  if (!m?.Redis) return false;
+  redisCtor = m.Redis;
   return true;
 }
 
@@ -68,9 +69,9 @@ export function ensureIoredisLoaded(): Promise<boolean> {
   return loading;
 }
 
-/** Whether `ioredis` can be used synchronously now (loaded, or loadable on demand). */
+/** Whether `ioredis` can be used synchronously now (loaded, or loaded now on demand). */
 export function ioredisReady(): boolean {
-  return redisCtor !== undefined || canRequireSync(import.meta.url);
+  return loadIoredisSync();
 }
 
 // TS-only: where `ioredis` loads synchronously (Node, Bun, Deno) it is loaded when a client is first

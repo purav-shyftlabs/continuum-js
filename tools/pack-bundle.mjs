@@ -15,7 +15,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join, relative, resolve } from "node:path";
 
 const ROOT = join(dirname(new URL(import.meta.url).pathname), "..");
 const PREFIX = "@shyftlabs/continuum-";
@@ -75,7 +75,11 @@ try {
   const peers = { ...umbrella.peerDependencies };
   const optional = { ...umbrella.peerDependenciesMeta };
   const imports = {};
+  const sideEffects = [...(umbrella.sideEffects ?? [])];
   const specs = new Map(); // "@shyftlabs/continuum-x/sub" -> "#continuum/x/sub"
+  // Declaration files name each other by relative path instead: TypeScript's "node" (node10)
+  // resolution, which Next.js and many apps use, does not read the "imports" map.
+  const decls = new Map(); // "@shyftlabs/continuum-x/sub" -> { esm, cjs } JS paths in the stage
 
   for (const dir of internal) {
     const pkg = readJson(join(dir, "package.json"));
@@ -87,6 +91,10 @@ try {
       const sub = key === "." ? "" : key.slice(1);
       imports[`#continuum/${short}${sub}`] = rebase(value, `packages/${short}`);
       specs.set(`${pkg.name}${sub}`, `#continuum/${short}${sub}`);
+      decls.set(`${pkg.name}${sub}`, {
+        esm: join(stage, "packages", short, value.import.default),
+        cjs: join(stage, "packages", short, value.require.default),
+      });
     }
     // Third-party dependencies resolve from the app's node_modules, so the umbrella declares them.
     for (const [name, range] of Object.entries(pkg.dependencies ?? {})) {
@@ -96,6 +104,12 @@ try {
       if (name.startsWith(PREFIX) || name in peers) continue;
       peers[name] = range;
       if (pkg.peerDependenciesMeta?.[name]?.optional) optional[name] = { optional: true };
+    }
+    // The umbrella's "sideEffects" now governs these files: carry over the ones that have side
+    // effects (a register or runtime entry), or bundlers drop those imports.
+    if (pkg.sideEffects !== false) {
+      const own = Array.isArray(pkg.sideEffects) ? pkg.sideEffects : ["./**"];
+      sideEffects.push(...own.map((f) => `./packages/${short}/${f.replace(/^\.\//, "")}`));
     }
     // Without its own package.json the folder belongs to the umbrella, so `#continuum/*` resolves.
     rmSync(join(target, "package.json"));
@@ -112,8 +126,14 @@ try {
   const quoted = /(["'`])(@shyftlabs\/continuum-[a-z0-9-]+(?:\/[a-z0-9-/]+)?)\1/g;
   for (const file of codeFiles(stage)) {
     const src = readFileSync(file, "utf8");
+    const decl = /\.d\.(c|m)?ts$/.exec(file);
+    const target = (spec) => {
+      if (!decl) return specs.get(spec);
+      const rel = relative(dirname(file), decls.get(spec)[decl[1] === "c" ? "cjs" : "esm"]);
+      return rel.startsWith(".") ? rel : `./${rel}`;
+    };
     const next = src
-      .replace(quoted, (m, q, spec) => (specs.has(spec) ? `${q}${specs.get(spec)}${q}` : m))
+      .replace(quoted, (m, q, spec) => (specs.has(spec) ? `${q}${target(spec)}${q}` : m))
       .replace(/@shyftlabs\/continuum-([a-z0-9-]+)/g, "shyftlabs-continuum-ts/$1");
     if (next !== src) writeFileSync(file, next);
   }
@@ -124,6 +144,7 @@ try {
   umbrella.peerDependencies = peers;
   umbrella.peerDependenciesMeta = optional;
   umbrella.imports = imports;
+  umbrella.sideEffects = sideEffects;
   umbrella.files = [...new Set([...(umbrella.files ?? []), "packages"])];
   delete umbrella.devDependencies;
   writeFileSync(join(stage, "package.json"), `${JSON.stringify(umbrella, null, 2)}\n`);

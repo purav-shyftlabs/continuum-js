@@ -1,6 +1,6 @@
-// TS-only: the digest helpers return exactly the SHA-256 / HMAC-SHA256 hex that node:crypto and the
-// previous direct @noble/hashes calls return, for generated text and keys, and @noble/hashes (with the
-// node:crypto it pulls in) is loaded on the first digest, not when core loads.
+// TS-only: the digest helpers return exactly the SHA-256 / HMAC-SHA256 hex that node:crypto and
+// @noble/hashes return, for generated text and keys. On Node they use the built-in crypto, so
+// @noble/hashes (the edge fallback) is never loaded here.
 import { createHash, createHmac } from "node:crypto";
 import { createRequire } from "node:module";
 import fc from "fast-check";
@@ -11,12 +11,10 @@ const nobleLoaded = (): boolean =>
   Object.keys(require.cache).some((k) => /[\\/]@noble[\\/]hashes[\\/]/.test(k));
 
 describe("sha256Hex / hmacSha256Hex", () => {
-  it("load @noble/hashes on the first digest only", async () => {
-    expect(nobleLoaded()).toBe(false);
+  it("use the built-in crypto on Node, not @noble/hashes", async () => {
     const core = await import("../../src/index.js");
-    expect(nobleLoaded()).toBe(false);
     expect(core.sha256Hex("")).toBe(createHash("sha256").update("").digest("hex"));
-    expect(nobleLoaded()).toBe(true);
+    expect(nobleLoaded()).toBe(false);
   });
 
   it("match node:crypto and @noble/hashes on generated input", async () => {

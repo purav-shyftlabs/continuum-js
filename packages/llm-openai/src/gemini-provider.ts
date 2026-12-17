@@ -24,7 +24,7 @@ import {
   toSdkCall,
 } from "./openai-common.js";
 import { removePrefix } from "./openai-provider.js";
-import { openaiSdk } from "./sdk.js";
+import { loadOpenaiSdk, openaiSdk } from "./sdk.js";
 
 /** The OpenAI-compatible Gemini endpoint. */
 export const GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai/";
@@ -43,8 +43,25 @@ export interface GeminiProviderOptions {
 export class GeminiProvider extends BaseProvider {
   static override readonly providerName: string = "GeminiProvider";
 
-  /** The SDK client (Python `_async_client`). Public so tests can stub `chat.completions.create`. */
-  client: OpenAI;
+  private _client: OpenAI | undefined;
+  private readonly _clientOptions: ConstructorParameters<typeof OpenAI>[0];
+
+  /**
+   * The SDK client (Python `_async_client`), built on first use so it can come from the SDK loaded
+   * by name (loadOpenaiSdk) where the synchronous load cannot reach it. Public so tests can stub
+   * `chat.completions.create`.
+   */
+  get client(): OpenAI {
+    if (!this._client) {
+      this._client = new (openaiSdk())(this._clientOptions);
+      flushSseOn(this._client);
+    }
+    return this._client;
+  }
+
+  set client(client: OpenAI) {
+    this._client = client;
+  }
 
   constructor(options: GeminiProviderOptions = {}) {
     super();
@@ -55,8 +72,7 @@ export class GeminiProvider extends BaseProvider {
     if (options.maxRetries != null) opts.maxRetries = options.maxRetries;
     if (options.fetch) opts.fetch = options.fetch as never;
     if (sharedHttpAgent) opts.httpAgent = sharedHttpAgent as never;
-    this.client = new (openaiSdk())(opts);
-    flushSseOn(this.client);
+    this._clientOptions = opts;
   }
 
   /** Yes: the OpenAI-compatible endpoint accepts a json_schema format. */
@@ -96,12 +112,13 @@ export class GeminiProvider extends BaseProvider {
     return mapOpenAIError(e, model, PROVIDER, { model, provider: PROVIDER }, false);
   }
 
-  private create(
+  private async create(
     messages: ProviderMessage[],
     kwargs: Record<string, unknown>,
     signal: AbortSignal | undefined,
   ): Promise<unknown> {
     const { params, options } = toSdkCall(messages, kwargs, signal);
+    await loadOpenaiSdk();
     return this.client.chat.completions.create(params as never, options) as Promise<unknown>;
   }
 
