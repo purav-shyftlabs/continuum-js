@@ -153,6 +153,9 @@ describe("umbrella exports", () => {
 
   it("the evaluation names are exported", () => {
     for (const name of EVALUATION) expect(root[name], name).toBeDefined();
+    for (const name of ["functionTool", "FunctionTool", "MCPServerFunction"]) {
+      expect(root[name], name).toBeDefined();
+    }
   });
 
   it("AgentMemoryScope is the agent MemoryScope; MemoryScope is the memory one", () => {

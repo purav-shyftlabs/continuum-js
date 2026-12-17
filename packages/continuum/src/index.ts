@@ -191,10 +191,16 @@ export {
   WorkflowInput,
   WorkflowResult,
 } from "@shyftlabs/continuum-temporal/types";
+// Local function tools: TS-only additions to the Python root, so a pnpm app (which cannot import the
+// transitive @shyftlabs/continuum-tools) can define its own tools from this one package.
 // Tools (MCP)
 export {
   createStaticToolFilter,
+  FunctionTool,
+  type FunctionToolOptions,
+  functionTool,
   MCPServer,
+  MCPServerFunction,
   MCPServerSse,
   type MCPServerSseParams,
   MCPServerStdio,
