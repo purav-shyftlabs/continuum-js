@@ -87,6 +87,11 @@ jobs:
           node-version: 24
           registry-url: https://registry.npmjs.org
       - name: Publish
+        env:
+          # Only for the first publish: npm cannot link a trusted publisher to a package that does not
+          # exist yet. Once it is set on npmjs.com, delete the NPM_TOKEN secret and this falls back to
+          # OIDC.
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           for t in dist/*.tgz; do
             version="$(tar -xOzf "$t" package/package.json | node -p 'JSON.parse(require("fs").readFileSync(0)).version')"

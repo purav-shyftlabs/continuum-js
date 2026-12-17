@@ -16,6 +16,22 @@ changelog starts with the port of Python Continuum 2.1.0.
 
 ## [Unreleased]
 
+## [0.1.0] — 2026-12-17
+
+First public release, published as one package: `npm install shyftlabs-continuum-ts`.
+
+- Agents and workflows: `BaseAgent` and `AgentRunner` with hooks, zod structured outputs, streaming,
+  handoffs and nine multi-agent patterns.
+- Models: OpenAI, Anthropic and Gemini, routed by model name, with fallback and Smart Inference.
+- Memory and sessions: mem0 on Qdrant or Milvus, Redis sessions, multi-tenant scopes.
+- Tools: MCP over stdio, SSE and streamable HTTP, local function tools, tool approval.
+- Durable workflows on Temporal with approval gates (`shyftlabs-continuum-ts/temporal`).
+- Observability and evaluation: Langfuse tracing, metrics, decision traces, golden datasets.
+- Every part is also importable on its own (`shyftlabs-continuum-ts/agent`, `/tools`, ...), and the
+  package installs the `continuum` command.
+
+### Development history
+
 ### Added
 - Monorepo skeleton: pnpm workspace, strict TypeScript, Biome, tsup (ESM + CJS), Vitest, changesets
   (pre mode `alpha`), typedoc, and an empty `@shyftlabs/continuum-core` package.
