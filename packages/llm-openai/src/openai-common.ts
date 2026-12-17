@@ -16,7 +16,8 @@ import {
   StreamChunk,
   type ToolCall,
 } from "@shyftlabs/continuum-llm";
-import OpenAI from "openai";
+import type OpenAI from "openai";
+import { loadedOpenaiSdk, openaiSdk } from "./sdk.js";
 
 /**
  * The HTTP(S) agents every OpenAI SDK client in the process shares (providers are built per call),
@@ -54,9 +55,10 @@ export { flushSseEvents };
  * APIConnectionError / APIConnectionTimeoutError (Python's httpx semantics).
  */
 export function flushSseOn(client: OpenAI): void {
+  const sdk = openaiSdk();
   patchSdkTransport(client, {
-    connection: (cause) => new OpenAI.APIConnectionError({ cause: cause as Error }),
-    timeout: () => new OpenAI.APIConnectionTimeoutError(),
+    connection: (cause) => new sdk.APIConnectionError({ cause: cause as Error }),
+    timeout: () => new sdk.APIConnectionTimeoutError(),
   });
 }
 
@@ -69,7 +71,8 @@ const UNSUPPORTED_PARAM_CODES = new Set(["unsupported_parameter", "unsupported_v
  * body instead of pattern-matching the message.
  */
 export function rejectedParam(e: unknown): string | null {
-  if (!(e instanceof OpenAI.BadRequestError)) return null;
+  const sdk = loadedOpenaiSdk();
+  if (!sdk || !(e instanceof sdk.BadRequestError)) return null;
   if (!UNSUPPORTED_PARAM_CODES.has(e.code as string)) return null;
   return typeof e.param === "string" && e.param ? e.param : null;
 }
@@ -90,11 +93,13 @@ export function mapOpenAIError(
   const err = e instanceof Error ? e : new Error(String(e));
   const opts: LLMErrorOptions = { model, provider, originalError: err, context: ctx };
   const msg = err.message;
-  if (e instanceof OpenAI.AuthenticationError) return new LLMAuthenticationError(msg, opts);
-  if (e instanceof OpenAI.RateLimitError) return new LLMRateLimitError(msg, opts);
+  const sdk = loadedOpenaiSdk();
+  if (!sdk) return new LLMError(msg, opts);
+  if (e instanceof sdk.AuthenticationError) return new LLMAuthenticationError(msg, opts);
+  if (e instanceof sdk.RateLimitError) return new LLMRateLimitError(msg, opts);
   // Before the connection check: APIConnectionTimeoutError extends APIConnectionError.
-  if (e instanceof OpenAI.APIConnectionTimeoutError) return new LLMTimeoutError(msg, opts);
-  if (e instanceof OpenAI.BadRequestError) {
+  if (e instanceof sdk.APIConnectionTimeoutError) return new LLMTimeoutError(msg, opts);
+  if (e instanceof sdk.BadRequestError) {
     const lower = msg.toLowerCase();
     const contextLike = lower.includes("context") || lower.includes("token");
     if (contextLike && !(excludeRejectedParam && rejectedParam(e) !== null)) {
@@ -102,7 +107,7 @@ export function mapOpenAIError(
     }
     return new LLMInvalidRequestError(msg, opts);
   }
-  if (e instanceof OpenAI.APIConnectionError || e instanceof OpenAI.InternalServerError) {
+  if (e instanceof sdk.APIConnectionError || e instanceof sdk.InternalServerError) {
     return new LLMServiceUnavailableError(msg, opts);
   }
   return new LLMError(msg, opts);

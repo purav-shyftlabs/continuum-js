@@ -15,7 +15,7 @@ import {
   type StreamChunk,
   unwrapStructuredToolCall,
 } from "@shyftlabs/continuum-llm";
-import OpenAI from "openai";
+import type OpenAI from "openai";
 import {
   type FetchLike,
   flushSseOn,
@@ -25,6 +25,7 @@ import {
   streamChunks,
   toSdkCall,
 } from "./openai-common.js";
+import { openaiSdk } from "./sdk.js";
 import { buildProbeFetch } from "./timing-probe.js";
 
 const logger = getLogger("continuum.llm.providers.openai_provider");
@@ -107,7 +108,7 @@ export class OpenAIProvider extends BaseProvider {
     const fetch = buildProbeFetch(options.fetch) ?? options.fetch;
     if (fetch) opts.fetch = fetch as never;
     if (sharedHttpAgent) opts.httpAgent = sharedHttpAgent as never;
-    this.client = new OpenAI(opts);
+    this.client = new (openaiSdk())(opts);
     flushSseOn(this.client);
   }
 

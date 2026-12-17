@@ -15,9 +15,12 @@ import {
 } from "@shyftlabs/continuum-llm";
 import { captureLogs } from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
-import OpenAI from "openai";
 import { beforeEach, describe, expect, it, type MockInstance, vi } from "vitest";
 import { GatewayProvider, isReasoningModel, OpenAIProvider } from "../../src/index.js";
+import { openaiSdk } from "../../src/sdk.js";
+
+// The SDK copy the providers load, so their instanceof checks see these errors as the SDK's own.
+const OpenAI = openaiSdk();
 
 const MESSAGES = [{ role: "user", content: "Reply with exactly one word: hello" }];
 

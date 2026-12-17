@@ -19,7 +19,6 @@ import {
 } from "@shyftlabs/continuum-llm";
 import { captureLogs, overrideSettings } from "@shyftlabs/continuum-test-utils";
 import fc from "fast-check";
-import OpenAI from "openai";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
   GatewayProvider,
@@ -29,6 +28,10 @@ import {
   OpenAIProvider,
 } from "../../src/index.js";
 import "../../src/register.js";
+import { openaiSdk } from "../../src/sdk.js";
+
+// The SDK copy the providers load, so their instanceof checks see these errors as the SDK's own.
+const OpenAI = openaiSdk();
 
 /** A do-nothing provider tagged with which registration produced it. */
 class Sentinel extends BaseProvider {

@@ -14,7 +14,7 @@ import {
   type ProviderToolChoice,
   type StreamChunk,
 } from "@shyftlabs/continuum-llm";
-import OpenAI from "openai";
+import type OpenAI from "openai";
 import {
   type FetchLike,
   flushSseOn,
@@ -24,6 +24,7 @@ import {
   toSdkCall,
 } from "./openai-common.js";
 import { removePrefix } from "./openai-provider.js";
+import { openaiSdk } from "./sdk.js";
 
 /** The OpenAI-compatible Gemini endpoint. */
 export const GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai/";
@@ -54,7 +55,7 @@ export class GeminiProvider extends BaseProvider {
     if (options.maxRetries != null) opts.maxRetries = options.maxRetries;
     if (options.fetch) opts.fetch = options.fetch as never;
     if (sharedHttpAgent) opts.httpAgent = sharedHttpAgent as never;
-    this.client = new OpenAI(opts);
+    this.client = new (openaiSdk())(opts);
     flushSseOn(this.client);
   }
 
