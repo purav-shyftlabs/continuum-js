@@ -16,6 +16,8 @@ changelog starts with the port of Python Continuum 2.1.0.
 
 ## [Unreleased]
 
+## [0.1.1] — 2026-12-17
+
 ### Fixed
 
 - Next.js and Vercel: the package now works when bundled by webpack or Turbopack and when deployed
