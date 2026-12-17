@@ -28,7 +28,9 @@ export function definePackageConfig(overrides: Options = {}): Options {
     entry: entriesFromExports(pkg.exports ?? { ".": "./dist/index.js" }),
     format: ["esm", "cjs"],
     dts: true,
-    sourcemap: true,
+    // No source maps: they were 59% of every tarball (sourcesContent included) and only map
+    // readable, unminified dist/ back to src/, which is not published.
+    sourcemap: false,
     clean: true,
     target: "node22",
     platform: "neutral",
