@@ -1,7 +1,7 @@
 // Ported from tests/unit/test_docs_agent_imports.py @ continuum 2.1.0 (fa2f7de)
 //
 // Every import docs/agent.md shows must work. The Python test regex-parses `from continuum… import …`;
-// this one parses `import {…} from "@shyftlabs/continuum-…"` and checks each value name exists in the module
+// this one parses `import {…} from "shyftlabs-continuum-ts/…"` and checks each value name exists in the module
 // namespace (type-only names are checked by the compiler in snippets.test.ts). Skipped until the
 // page exists.
 import { existsSync, readFileSync } from "node:fs";
@@ -14,7 +14,11 @@ import { ROOT } from "./snippet-check.ts";
 const DOC = join(ROOT, "docs", "agent.md");
 
 const IMPORT =
-  /^\s*import\s+(type\s+)?\{([^}]*)\}\s*from\s*["'](@shyftlabs\/continuum-[^"']+)["']/gm;
+  /^\s*import\s+(type\s+)?\{([^}]*)\}\s*from\s*["'](shyftlabs-continuum-ts\/[^"']+)["']/gm;
+
+/** `shyftlabs-continuum-ts/<pkg>[/<sub>]` re-exports `@shyftlabs/continuum-<pkg>[/<sub>]`. */
+const internalModule = (spec: string): string =>
+  spec.replace(/^shyftlabs-continuum-ts\//, "@shyftlabs/continuum-");
 
 /** `[module, name]` for every value name a ts import in the page brings in. */
 function documentedImports(text: string): [string, string][] {
@@ -40,9 +44,9 @@ describe("documentedImports", () => {
     const ident = fc.stringMatching(/^[A-Za-z][A-Za-z0-9]{0,10}$/);
     const imp = fc.record({
       mod: fc.constantFrom(
-        "@shyftlabs/continuum-agent",
-        "@shyftlabs/continuum-session",
-        "@shyftlabs/continuum-agent/workflow",
+        "shyftlabs-continuum-ts/agent",
+        "shyftlabs-continuum-ts/session",
+        "shyftlabs-continuum-ts/agent/workflow",
       ),
       names: fc.array(fc.record({ n: ident, type: fc.boolean(), alias: fc.boolean() }), {
         minLength: 1,
@@ -79,7 +83,7 @@ describe.skipIf(!existsSync(DOC))("test_docs_agent_imports", () => {
 
   for (const [module, name] of imports) {
     it(`test_documented_import_resolves[${module}-${name}]`, async () => {
-      const ns = (await import(module)) as Record<string, unknown>;
+      const ns = (await import(internalModule(module))) as Record<string, unknown>;
       expect(ns[name], `import { ${name} } from "${module}"`).toBeDefined();
     });
   }

@@ -11,8 +11,8 @@ the Temporal infrastructure, and running your first agent workflow.
 > **TS difference.** The TypeScript SDK splits Temporal code in two. **Workflow code** is bundled
 > separately (the worker's `workflowsPath`) and runs in a deterministic V8 sandbox, so it may import
 > only `@temporalio/workflow` and pure helpers. **Activities, the client and the worker** run as normal
-> Node code. `@shyftlabs/continuum-temporal` follows that split: `@shyftlabs/continuum-temporal/types` (payload models,
-> config, errors, registry) works on any runtime, `@shyftlabs/continuum-temporal/workflows` is the workflow
+> Node code. `shyftlabs-continuum-ts/temporal` follows that split: `shyftlabs-continuum-ts/temporal/types` (payload models,
+> config, errors, registry) works on any runtime, `shyftlabs-continuum-ts/temporal/workflows` is the workflow
 > bundle, and the root entry adds the client, worker, activities and human-in-the-loop manager
 > (Node only).
 
@@ -21,14 +21,14 @@ the Temporal infrastructure, and running your first agent workflow.
 ## 1 · Install the optional peers
 
 ```bash
-pnpm add shyftlabs-continuum @temporalio/client @temporalio/worker @temporalio/workflow @temporalio/activity
+pnpm add shyftlabs-continuum-ts @temporalio/client @temporalio/worker @temporalio/workflow @temporalio/activity
 ```
 
 The `@temporalio/*` packages are optional peer dependencies (Python: the `temporal` extra, which adds
 `temporalio >= 1.23.0`). The SDK is built and tested against `1.27.0`; any `>=1.27.0 <2` works.
 The umbrella exports the pure names (`WorkflowInput`, `getAgentRegistry`, ...) from
-`shyftlabs-continuum` and every Temporal name, runtime included, from `shyftlabs-continuum/temporal`.
-If you install the subpackages instead, use `@shyftlabs/continuum-temporal` plus `@shyftlabs/continuum-connectors`, which
+`shyftlabs-continuum-ts` and every Temporal name, runtime included, from `shyftlabs-continuum-ts/temporal`.
+If you install the subpackages instead, use `shyftlabs-continuum-ts/temporal` plus `shyftlabs-continuum-ts/connectors`, which
 `TemporalClient.connect()` loads at call time.
 
 > **TS difference.** The worker runs on Temporal's native Rust core, so it needs **Node ≥ 22.12**.
@@ -100,14 +100,14 @@ caller ──▶ Temporal server ──▶ worker ──▶ AgentRunner ──�
 ## 5 · Hello, durable workflow
 
 ```ts
-import { AgentRunner, BaseAgent } from "shyftlabs-continuum";
+import { AgentRunner, BaseAgent } from "shyftlabs-continuum-ts";
 import {
   getAgentRegistry,
   getTemporalClient,
   getWorkerManager,
   WorkflowInput,
   WorkflowResult,
-} from "shyftlabs-continuum/temporal";
+} from "shyftlabs-continuum-ts/temporal";
 
 // 5.1  Register at least one agent, and say how activities build their runner
 const registry = getAgentRegistry();
@@ -152,7 +152,7 @@ Open http://localhost:8233 — your workflow shows up there with full
 event history.
 
 > **TS difference.** Python's `AgentRegistry.get_runner()` falls back to a default `AgentRunner()`.
-> The TS registry cannot import `@shyftlabs/continuum-agent` (that would make the pure `types` entry depend on
+> The TS registry cannot import `shyftlabs-continuum-ts/agent` (that would make the pure `types` entry depend on
 > the whole agent stack), so the worker process must call `registry.setRunnerFactory(...)` once.
 > Without it every agent activity returns `status: "error"` with *"No runner factory set"*.
 
@@ -161,7 +161,7 @@ event history.
 ## 6 · Anatomy of `WorkflowInput`
 
 ```ts
-import { WorkflowInput } from "shyftlabs-continuum";
+import { WorkflowInput } from "shyftlabs-continuum-ts";
 
 WorkflowInput.parse({
   steps: [                                   // Record<string, unknown>[], parsed via parseStep()
@@ -194,12 +194,12 @@ In production, run the worker as its own process:
 
 ```ts
 // worker-main.ts
-import { AgentRunner, BaseAgent } from "shyftlabs-continuum";
+import { AgentRunner, BaseAgent } from "shyftlabs-continuum-ts";
 import {
   getAgentRegistry,
   getTemporalClient,
   getWorkerManager,
-} from "shyftlabs-continuum/temporal";
+} from "shyftlabs-continuum-ts/temporal";
 
 declare function allAgents(): BaseAgent[]; // your app's agents
 
@@ -220,7 +220,7 @@ for (const signal of ["SIGINT", "SIGTERM"] as const) {
 Your API process is the **caller**:
 
 ```ts
-import { getTemporalClient, WorkflowInput } from "shyftlabs-continuum/temporal";
+import { getTemporalClient, WorkflowInput } from "shyftlabs-continuum-ts/temporal";
 
 export async function submit(requestId: string, steps: Record<string, unknown>[], text: string) {
   const client = getTemporalClient();
@@ -252,7 +252,7 @@ export async function submit(requestId: string, steps: Record<string, unknown>[]
 ## Gotchas
 
 - **The worker is Node only.** `@temporalio/worker` loads a native module, so host workers on Node.
-  The pure `@shyftlabs/continuum-temporal/types` entry (payload models, registry) works on every runtime.
+  The pure `shyftlabs-continuum-ts/temporal/types` entry (payload models, registry) works on every runtime.
 - **Set a runner factory in the worker process** (§5). Python builds a default runner; TS does not.
 - **Activities read the global registry.** `run_agent_activity` calls `getAgentRegistry()`, as in
   Python, so register agents on the global registry, not on a `new AgentRegistry()`.

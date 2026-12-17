@@ -12,13 +12,13 @@ unreachable: see [§10](#10--lazy-initialization--in-memory-fallback).
 Install:
 
 ```bash
-pnpm add @shyftlabs/continuum-session @shyftlabs/continuum-session-redis ioredis
+pnpm add shyftlabs-continuum-ts
 ```
 
 > **TS difference:** the Redis provider is its own package,
-> `@shyftlabs/continuum-session-redis` (`ioredis` is its optional peer). Importing it
+> `shyftlabs-continuum-ts/session-redis` (`ioredis` is its optional peer). Importing it
 > registers the `"redis"` provider; without it a session client falls back to
-> the in-memory store (§10). For edge runtimes, `@shyftlabs/continuum-session-redis/upstash`
+> the in-memory store (§10). For edge runtimes, `shyftlabs-continuum-ts/session-redis/upstash`
 > registers an `"upstash"` provider over Upstash's REST API.
 
 > **Interop with Python.** The TS and Python SDKs share sessions. Redis keys
@@ -34,8 +34,8 @@ pnpm add @shyftlabs/continuum-session @shyftlabs/continuum-session-redis ioredis
 ## 1 · Quick start
 
 ```ts
-import "@shyftlabs/continuum-session-redis";
-import { bindPrincipal, type ChatMessage, SessionClient } from "@shyftlabs/continuum-session";
+import "shyftlabs-continuum-ts/session-redis";
+import { bindPrincipal, type ChatMessage, SessionClient } from "shyftlabs-continuum-ts/session";
 
 const client = new SessionClient(); // uses env defaults
 
@@ -68,10 +68,10 @@ await bindPrincipal("user-123", async () => {
 
 ## 2 · `SessionClient`
 
-`import { SessionClient } from "@shyftlabs/continuum-session"`
+`import { SessionClient } from "shyftlabs-continuum-ts/session"`
 
 ```ts
-import { SessionClient } from "@shyftlabs/continuum-session";
+import { SessionClient } from "shyftlabs-continuum-ts/session";
 
 new SessionClient({
   sessionConfig: null,   // SessionConfig; default new SessionConfig()
@@ -123,7 +123,7 @@ import {
   getGlobalSessionClient,
   initializeGlobalSessionClient,
   resetGlobalSession,
-} from "@shyftlabs/continuum-session";
+} from "shyftlabs-continuum-ts/session";
 
 initializeGlobalSessionClient();          // boolean
 const client = getGlobalSessionClient();  // singleton, lazy
@@ -134,14 +134,14 @@ resetGlobalSession();                     // for tests
 
 ## 3 · `SessionConfig`
 
-`import { SessionConfig } from "@shyftlabs/continuum-session"`
+`import { SessionConfig } from "shyftlabs-continuum-ts/session"`
 
 Field names are the Python ones (snake_case); unset fields default from
 `settings`, read from the same env vars.
 
 | Field | Type | Default | Description |
 |---|---|---|---|
-| `provider` | `string` | `"redis"` | Built-in: `"redis"` (durable) and `"memory"` (in-process, non-durable); `"upstash"` with `@shyftlabs/continuum-session-redis/upstash` |
+| `provider` | `string` | `"redis"` | Built-in: `"redis"` (durable) and `"memory"` (in-process, non-durable); `"upstash"` with `shyftlabs-continuum-ts/session-redis/upstash` |
 | `enabled` | `boolean` | `settings.sessionEnabled` | Master switch |
 | `redis_host` | `string` | `settings.sessionRedisHost` | |
 | `redis_port` | `number` | `settings.sessionRedisPort` | **Default `6380`**, not `6379` |
@@ -161,7 +161,7 @@ Field names are the Python ones (snake_case); unset fields default from
 | `session_id_secret` | `string \| null` | `settings.sessionIdSecret` | HMAC key; required when `hash_session_ids` is on |
 
 ```ts
-import { SessionConfig } from "@shyftlabs/continuum-session";
+import { SessionConfig } from "shyftlabs-continuum-ts/session";
 
 const config = new SessionConfig({ provider: "memory", ttl_seconds: 3600 });
 ```
@@ -174,7 +174,7 @@ Methods:
 
 ## 4 · Types
 
-`import { generateSessionId, Session, SessionMessage, SessionMetadata } from "@shyftlabs/continuum-session"`
+`import { generateSessionId, Session, SessionMessage, SessionMetadata } from "shyftlabs-continuum-ts/session"`
 
 ### `Session`
 - `sessionId: string`
@@ -226,13 +226,13 @@ a vector store.
 
 ## 6 · Provider system
 
-`import { BaseSessionProvider, createProvider, getProviderClass, listProviders, registerProvider } from "@shyftlabs/continuum-session"`
+`import { BaseSessionProvider, createProvider, getProviderClass, listProviders, registerProvider } from "shyftlabs-continuum-ts/session"`
 
 `BaseSessionProvider` defines the abstract async API:
 `getOrCreateSession`, `addMessage`, `getMessages`,
 `getSessionMetadata`, `updateSessionMetadata`, `clearSession`,
 `deleteSession`, `close`. The built-in `RedisSessionProvider`
-(`@shyftlabs/continuum-session-redis`) implements this with:
+(`shyftlabs-continuum-ts/session-redis`) implements this with:
 
 - Redis Lists for messages (chronological ordering)
 - JSON-encoded metadata
@@ -242,7 +242,7 @@ a vector store.
   `getOrCreateSession`
 
 `isRedisAvailable()` returns `false` until the `"redis"` provider is
-registered (import `@shyftlabs/continuum-session-redis`, with `ioredis` installed).
+registered (import `shyftlabs-continuum-ts/session-redis`, with `ioredis` installed).
 
 The second built-in is `MemorySessionProvider` (`provider: "memory"`): an
 in-process store that mirrors the same semantics (deterministic session ids,
@@ -263,7 +263,7 @@ import {
   SessionClient,
   SessionConfig,
   type SessionProviderClass,
-} from "@shyftlabs/continuum-session";
+} from "shyftlabs-continuum-ts/session";
 
 declare const MyProvider: SessionProviderClass; // class MyProvider extends BaseSessionProvider { ... }
 
@@ -275,7 +275,7 @@ const client = new SessionClient({ sessionConfig: new SessionConfig({ provider: 
 
 ## 7 · Exceptions
 
-`import { SessionConfigurationError, SessionConnectionError, SessionError, SessionMessageLimitError, SessionNotEnabledError, SessionNotFoundError, SessionOwnershipError } from "@shyftlabs/continuum-session"`
+`import { SessionConfigurationError, SessionConnectionError, SessionError, SessionMessageLimitError, SessionNotEnabledError, SessionNotFoundError, SessionOwnershipError } from "shyftlabs-continuum-ts/session"`
 
 `SessionOwnershipError` is raised when the caller does not own the session they
 named: see §11. It is the one exception `AgentRunner` does **not** swallow: a
@@ -285,7 +285,7 @@ Constructors share a common shape `(message, { sessionId, originalError })`.
 `SessionMessageLimitError` adds `currentCount` and `maxMessages`.
 
 ```ts
-import { SessionClient, SessionOwnershipError } from "@shyftlabs/continuum-session";
+import { SessionClient, SessionOwnershipError } from "shyftlabs-continuum-ts/session";
 
 const client = new SessionClient();
 try {
@@ -306,7 +306,7 @@ try {
 ### Add a system event without a user message
 
 ```ts
-import { SessionClient } from "@shyftlabs/continuum-session";
+import { SessionClient } from "shyftlabs-continuum-ts/session";
 
 const client = new SessionClient();
 const sid = await client.getOrCreateSession();
@@ -321,8 +321,8 @@ await client.addMessage(
 ### Resume an existing conversation
 
 ```ts
-import { AgentRunner, BaseAgent } from "@shyftlabs/continuum-agent";
-import { bindPrincipal, SessionClient } from "@shyftlabs/continuum-session";
+import { AgentRunner, BaseAgent } from "shyftlabs-continuum-ts/agent";
+import { bindPrincipal, SessionClient } from "shyftlabs-continuum-ts/session";
 
 const client = new SessionClient();
 const runner = new AgentRunner();
@@ -340,7 +340,7 @@ await bindPrincipal("u1", async () => {
 ### Manual cleanup
 
 ```ts
-import { bindPrincipal, SessionClient } from "@shyftlabs/continuum-session";
+import { bindPrincipal, SessionClient } from "shyftlabs-continuum-ts/session";
 
 const client = new SessionClient();
 const sid = "u:u1";
@@ -366,7 +366,7 @@ await bindPrincipal("u1", () => client.deleteSession(sid));
 - **Sliding-window trim drops 100 oldest messages by default** when
   `max_messages` is hit. If you'd rather error out, set
   `message_limit_strategy: "error"` and catch `SessionMessageLimitError`.
-- **Forgot `import "@shyftlabs/continuum-session-redis"`?** Then no `"redis"` provider is
+- **Forgot `import "shyftlabs-continuum-ts/session-redis"`?** Then no `"redis"` provider is
   registered, and with the default `fallback_mode: "degrade"` every session
   silently lives in process memory (one warning is logged,
   `persistenceDegraded` is `true`). Import it once at startup.
@@ -413,7 +413,7 @@ operators two ways (see [observability.md](observability.md)):
   `0.0` when healthy.
 
 ```ts
-import { SessionClient, SessionConfig } from "@shyftlabs/continuum-session";
+import { SessionClient, SessionConfig } from "shyftlabs-continuum-ts/session";
 
 const client = new SessionClient({
   sessionConfig: new SessionConfig({ fallback_mode: "degrade" }),
@@ -451,8 +451,8 @@ of its values came out of a credential it checked.
 So you bind it, once, at that boundary:
 
 ```ts
-import { AgentRunner, BaseAgent } from "@shyftlabs/continuum-agent";
-import { bindPrincipal } from "@shyftlabs/continuum-session";
+import { AgentRunner, BaseAgent } from "shyftlabs-continuum-ts/agent";
+import { bindPrincipal } from "shyftlabs-continuum-ts/session";
 
 declare function verifyJwt(header: string | undefined): { id: string }; // your own auth
 declare const request: { headers: Record<string, string | undefined> };
@@ -471,7 +471,7 @@ Everything inside inherits it (`AgentRunner`, `LLMClient`, and any direct
 > ⚠️ Bind an id you **verified**, not one the caller supplied. Binding
 > `request.body.user_id` compares an attacker-controlled value against itself
 > and protects nothing. For the same reason, do not reuse the `userId` of
-> `@shyftlabs/continuum-core`'s execution context: that one is populated by tracing from
+> `shyftlabs-continuum-ts/core`'s execution context: that one is populated by tracing from
 > a caller-supplied argument.
 
 Streaming needs the binding *around the iteration*: `runStream()` returns
@@ -479,8 +479,8 @@ before any event is produced, so binding only that call protects nothing.
 Consume the stream inside the callback:
 
 ```ts
-import { AgentRunner, BaseAgent } from "@shyftlabs/continuum-agent";
-import { bindPrincipal } from "@shyftlabs/continuum-session";
+import { AgentRunner, BaseAgent } from "shyftlabs-continuum-ts/agent";
+import { bindPrincipal } from "shyftlabs-continuum-ts/session";
 
 declare const user: { id: string };
 declare const sid: string;

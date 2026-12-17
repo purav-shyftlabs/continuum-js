@@ -7,8 +7,8 @@ Scatter/SupervisedSequential), agent-to-agent **handoffs** with
 history summarization, durable run state, and the lifecycle hooks that
 let you observe or extend everything.
 
-Package: `@shyftlabs/continuum-agent` (`pnpm add @shyftlabs/continuum-agent`). The umbrella
-`shyftlabs-continuum` re-exports the common names (`BaseAgent`, `AgentRunner`,
+Package: `shyftlabs-continuum-ts/agent` (`pnpm add shyftlabs-continuum-ts`). The umbrella
+`shyftlabs-continuum-ts` re-exports the common names (`BaseAgent`, `AgentRunner`,
 the workflow factories, `Handoff`, `EventType`, ...). Names follow the
 snake→camel rule of [`migration-from-python.md`](migration-from-python.md):
 `max_turns` is `maxTurns`, `create_sequential_agent` is `createSequentialAgent`.
@@ -20,7 +20,7 @@ identical to Python.
 ## 1 · Quick start
 
 ```ts
-import { AgentRunner, BaseAgent } from "shyftlabs-continuum";
+import { AgentRunner, BaseAgent } from "shyftlabs-continuum-ts";
 
 const agent = new BaseAgent({
   name: "hello-agent",
@@ -44,7 +44,7 @@ console.log(response.content);
 
 ## 2 · `BaseAgent`
 
-`import { BaseAgent } from "@shyftlabs/continuum-agent";`
+`import { BaseAgent } from "shyftlabs-continuum-ts/agent";`
 
 A class describing an agent (a `@dataclass` in Python). Every field has a
 sensible default; only `name` is required.
@@ -104,7 +104,7 @@ override); both exist in Python 2.1.0 too, the Python page just does not list th
 Sugar for the common case:
 
 ```ts
-import { createAgent, MemoryScope } from "@shyftlabs/continuum-agent";
+import { createAgent, MemoryScope } from "shyftlabs-continuum-ts/agent";
 
 const agent = createAgent("support", "Help the customer.", {
   model: "gpt-4o-mini",
@@ -126,7 +126,7 @@ Wrap one agent as a callable tool for another agent (multi-agent
 delegation without explicit handoffs):
 
 ```ts
-import { agentAsTool, BaseAgent } from "@shyftlabs/continuum-agent";
+import { agentAsTool, BaseAgent } from "shyftlabs-continuum-ts/agent";
 
 declare const researcher: BaseAgent;
 
@@ -138,10 +138,10 @@ const writer = new BaseAgent({ name: "writer", tools: [researcherTool], instruct
 
 ## 3 · `AgentRunner`
 
-`import { AgentRunner } from "@shyftlabs/continuum-agent";`
+`import { AgentRunner } from "shyftlabs-continuum-ts/agent";`
 
 ```ts
-import { AgentRunner } from "@shyftlabs/continuum-agent";
+import { AgentRunner } from "shyftlabs-continuum-ts/agent";
 
 const runner = new AgentRunner({
   container: null, //       DI container; defaults to global
@@ -159,7 +159,7 @@ const runner = new AgentRunner({
 ### `run()` (non-streaming)
 
 ```ts
-import { type AgentResponse, AgentRunner, BaseAgent } from "@shyftlabs/continuum-agent";
+import { type AgentResponse, AgentRunner, BaseAgent } from "shyftlabs-continuum-ts/agent";
 
 declare const runner: AgentRunner;
 declare const agent: BaseAgent;
@@ -181,7 +181,7 @@ const response: AgentResponse = await runner.run(agent, input, {
 ### `runStream()`
 
 ```ts
-import { AgentRunner, BaseAgent, EventType } from "@shyftlabs/continuum-agent";
+import { AgentRunner, BaseAgent, EventType } from "shyftlabs-continuum-ts/agent";
 
 declare const runner: AgentRunner;
 declare const agent: BaseAgent;
@@ -241,7 +241,7 @@ A circuit breaker guards the loop (`circuitBreakerThreshold` /
 
 ## 4 · Configuration dataclasses
 
-All importable from `@shyftlabs/continuum-agent`. Each is a class constructed with one
+All importable from `shyftlabs-continuum-ts/agent`. Each is a class constructed with one
 options object (`new AgentConfig({ maxTurns: 10 })`); omitted fields take the
 defaults below.
 
@@ -351,9 +351,9 @@ that warning into an `AgentConfigurationError`; recommended for production.
 `defaultDeny()` constructor so anything not explicitly allowed is blocked:
 
 ```ts
-import { AgentConfig, BaseAgent } from "@shyftlabs/continuum-agent";
-import { AccessPolicy, PolicyStore } from "@shyftlabs/continuum-core";
-import type { ToolDefinition } from "@shyftlabs/continuum-llm";
+import { AgentConfig, BaseAgent } from "shyftlabs-continuum-ts/agent";
+import { AccessPolicy, PolicyStore } from "shyftlabs-continuum-ts/core";
+import type { ToolDefinition } from "shyftlabs-continuum-ts/llm";
 
 declare const getOrder: ToolDefinition;
 declare const refundOrder: ToolDefinition;
@@ -383,14 +383,14 @@ Resource prefixes: `tool:<name>`, `memory:<scope>`, `data:<label>`. Deny always 
 allow. `RunContext.dataLabels` (e.g. `"pii"`) are passed as extra subjects, so a policy can
 gate access based on data tainting the run.
 
-> **TS difference:** `PolicyStore` and `AccessPolicy` live in `@shyftlabs/continuum-core`
+> **TS difference:** `PolicyStore` and `AccessPolicy` live in `shyftlabs-continuum-ts/core`
 > (Python `continuum.security.policy`).
 
 ---
 
 ## 5 · Types
 
-All importable from `@shyftlabs/continuum-agent`.
+All importable from `shyftlabs-continuum-ts/agent`.
 
 ### Enums
 
@@ -417,9 +417,9 @@ RunStatus
     PENDING / RUNNING / WAITING_FOR_INPUT / WAITING_FOR_TOOL
     HANDOFF_PENDING / PAUSED / COMPLETED / FAILED / CANCELLED
 
-MemoryScope          NB: this is the enum exported from @shyftlabs/continuum-agent
+MemoryScope          NB: this is the enum exported from shyftlabs-continuum-ts/agent
     SHARED / USER / AGENT / CONVERSATION
-                     @shyftlabs/continuum-memory's MemoryScope is a class: a different type
+                     shyftlabs-continuum-ts/memory's MemoryScope is a class: a different type
 
 MergeStrategy
     CONCATENATE / LLM_SUMMARIZE / STRUCTURED / FIRST_SUCCESS
@@ -434,14 +434,14 @@ HistorySummarizationMode
     FULL / SUMMARY / RECENT_N / HYBRID
 ```
 
-The umbrella `shyftlabs-continuum` exports the agent enum as `AgentMemoryScope`
+The umbrella `shyftlabs-continuum-ts` exports the agent enum as `AgentMemoryScope`
 (its `MemoryScope` is the memory one), as the Python package root does.
 
 ### Key dataclasses
 
 #### `Handoff`
 ```ts
-import { Handoff, HistorySummarizationMode } from "@shyftlabs/continuum-agent";
+import { Handoff, HistorySummarizationMode } from "shyftlabs-continuum-ts/agent";
 
 new Handoff({
   targetAgent: "billing",
@@ -457,7 +457,7 @@ new Handoff({
 
 #### `Route` (used by `RouterAgent`)
 ```ts
-import { Route } from "@shyftlabs/continuum-agent";
+import { Route } from "shyftlabs-continuum-ts/agent";
 
 new Route({ agentName: "billing-agent", description: "Billing", condition: null, priority: 0 });
 ```
@@ -506,7 +506,7 @@ snake_case keys, so a Python process can resume a TS run and back.
 ### ID generators
 
 ```ts
-import { generateHandoffId, generateRunId } from "@shyftlabs/continuum-agent";
+import { generateHandoffId, generateRunId } from "shyftlabs-continuum-ts/agent";
 
 generateRunId(); //     "run_<16-hex>"
 generateHandoffId(); // "handoff_<12-hex>"
@@ -526,7 +526,7 @@ object.
 Pipe agents: each one's output feeds the next.
 
 ```ts
-import { type BaseAgent, createSequentialAgent, FailStrategy } from "@shyftlabs/continuum-agent";
+import { type BaseAgent, createSequentialAgent, FailStrategy } from "shyftlabs-continuum-ts/agent";
 
 declare const researcher: BaseAgent;
 declare const writer: BaseAgent;
@@ -548,7 +548,7 @@ import {
   createParallelAgent,
   FailStrategy,
   MergeStrategy,
-} from "@shyftlabs/continuum-agent";
+} from "shyftlabs-continuum-ts/agent";
 
 declare const a: BaseAgent;
 declare const b: BaseAgent;
@@ -566,7 +566,7 @@ const fanout = createParallelAgent("fanout", [a, b, c], {
 Run an inner agent in a loop until a termination condition fires.
 
 ```ts
-import { type BaseAgent, createLoopAgent, TerminationType } from "@shyftlabs/continuum-agent";
+import { type BaseAgent, createLoopAgent, TerminationType } from "shyftlabs-continuum-ts/agent";
 
 declare const worker: BaseAgent;
 
@@ -585,7 +585,7 @@ with the word `COMPLETE` (markdown or a bullet before it is fine);
 to `maxIterations`. Its `maxTokens` is set on `TerminationConfig`:
 
 ```ts
-import { type BaseAgent, LoopAgent, TerminationConfig, TerminationType } from "@shyftlabs/continuum-agent";
+import { type BaseAgent, LoopAgent, TerminationConfig, TerminationType } from "shyftlabs-continuum-ts/agent";
 
 declare const worker: BaseAgent;
 
@@ -621,7 +621,7 @@ P(complete) ≥ `systemOneThreshold` (default 0.5). See
 Run, critique, retry, until a critic agent passes the output.
 
 ```ts
-import { type BaseAgent, createReflectionAgent } from "@shyftlabs/continuum-agent";
+import { type BaseAgent, createReflectionAgent } from "shyftlabs-continuum-ts/agent";
 
 declare const writer: BaseAgent;
 
@@ -641,7 +641,7 @@ unverified, with a `WARNING`, and not retried.
 The critique call's `maxTokens` is set on `ReflectionConfig`:
 
 ```ts
-import { type BaseAgent, ReflectionAgent, ReflectionConfig } from "@shyftlabs/continuum-agent";
+import { type BaseAgent, ReflectionAgent, ReflectionConfig } from "shyftlabs-continuum-ts/agent";
 
 declare const writer: BaseAgent;
 
@@ -669,7 +669,7 @@ uses `DEFAULT_LLM_MAX_TOKENS`.
 LLM-driven routing to one of several specialists.
 
 ```ts
-import { createRouterAgent } from "@shyftlabs/continuum-agent";
+import { createRouterAgent } from "shyftlabs-continuum-ts/agent";
 
 const router = createRouterAgent(
   "triage",
@@ -696,7 +696,7 @@ route, the request goes to `fallback`.
 The routing call's `maxTokens` is set on `RouterConfig`:
 
 ```ts
-import { Route, RouterAgent, RouterConfig } from "@shyftlabs/continuum-agent";
+import { Route, RouterAgent, RouterConfig } from "shyftlabs-continuum-ts/agent";
 
 const router = new RouterAgent({
   name: "triage",
@@ -729,7 +729,7 @@ Decompose a goal into steps and execute them. Two modes:
 - **Agent-pool**: an LLM picks a specialist from `agents: [...]` for each step
 
 ```ts
-import { type BaseAgent, createPlannerAgent, FailStrategy } from "@shyftlabs/continuum-agent";
+import { type BaseAgent, createPlannerAgent, FailStrategy } from "shyftlabs-continuum-ts/agent";
 
 declare const researcher: BaseAgent;
 declare const coder: BaseAgent;
@@ -752,7 +752,7 @@ const planner = createPlannerAgent("planner", {
 Pro / con / judge synthesis pattern.
 
 ```ts
-import { createDebateAgent } from "@shyftlabs/continuum-agent";
+import { createDebateAgent } from "shyftlabs-continuum-ts/agent";
 
 const debate = createDebateAgent("debate", {
   topicDescription: "...",
@@ -809,7 +809,7 @@ import {
   createScatterAgent,
   FailStrategy,
   MergeStrategy,
-} from "@shyftlabs/continuum-agent";
+} from "shyftlabs-continuum-ts/agent";
 
 declare const a: BaseAgent;
 declare const b: BaseAgent;
@@ -830,7 +830,7 @@ Sequential pipeline with an LLM quality gate per step. If a step scores
 below `qualityThreshold` it retries up to `maxRetries`.
 
 ```ts
-import { type BaseAgent, createSupervisedAgent } from "@shyftlabs/continuum-agent";
+import { type BaseAgent, createSupervisedAgent } from "shyftlabs-continuum-ts/agent";
 
 declare const step1: BaseAgent;
 declare const step2: BaseAgent;
@@ -853,8 +853,8 @@ formats are all read.
 The scoring call's `maxTokens` is set on `SupervisedConfig`:
 
 ```ts
-import type { BaseAgent } from "@shyftlabs/continuum-agent";
-import { SupervisedConfig, SupervisedSequentialAgent } from "@shyftlabs/continuum-agent/workflow";
+import type { BaseAgent } from "shyftlabs-continuum-ts/agent";
+import { SupervisedConfig, SupervisedSequentialAgent } from "shyftlabs-continuum-ts/agent/workflow";
 
 declare const step1: BaseAgent;
 declare const step2: BaseAgent;
@@ -878,8 +878,8 @@ and scored by the supervisor otherwise.
 
 > **TS difference:** the `DebateAgent`, `ScatterAgent` and
 > `SupervisedSequentialAgent` classes and their config classes are exported from
-> `@shyftlabs/continuum-agent/workflow` (Python `continuum.agent.workflow`); all nine
-> `create*` factories are exported from `@shyftlabs/continuum-agent`. The subpath also
+> `shyftlabs-continuum-ts/agent/workflow` (Python `continuum.agent.workflow`); all nine
+> `create*` factories are exported from `shyftlabs-continuum-ts/agent`. The subpath also
 > has the DAG workflow (`createDagAgent`, `DAGAgent`).
 
 ---
@@ -889,7 +889,7 @@ and scored by the supervisor otherwise.
 Define them on the source agent:
 
 ```ts
-import { BaseAgent, Handoff, HistorySummarizationMode } from "@shyftlabs/continuum-agent";
+import { BaseAgent, Handoff, HistorySummarizationMode } from "shyftlabs-continuum-ts/agent";
 
 const triage = new BaseAgent({
   name: "triage",
@@ -912,7 +912,7 @@ const triage = new BaseAgent({
 Then **register both source and target** with the runner:
 
 ```ts
-import { AgentRunner, type BaseAgent } from "@shyftlabs/continuum-agent";
+import { AgentRunner, type BaseAgent } from "shyftlabs-continuum-ts/agent";
 
 declare const triage: BaseAgent;
 declare const billing: BaseAgent;
@@ -929,7 +929,7 @@ detects when the LLM invokes it, summarizes history per the
 overflow, missing targets, and disallowed handoffs all throw typed
 errors (see Section 9).
 
-`HandoffManager` (`import { HandoffManager } from "@shyftlabs/continuum-agent"`)
+`HandoffManager` (`import { HandoffManager } from "shyftlabs-continuum-ts/agent"`)
 exposes `validateHandoff()`, `detectCycle()`, and `prepareHandoff()`
 if you want to drive handoffs manually.
 
@@ -937,7 +937,7 @@ if you want to drive handoffs manually.
 
 ## 8 · State persistence
 
-`import { getGlobalStateManager, initializeGlobalStateManager, RunStateManager } from "@shyftlabs/continuum-agent";`
+`import { getGlobalStateManager, initializeGlobalStateManager, RunStateManager } from "shyftlabs-continuum-ts/agent";`
 
 If `RunnerConfig.persistState` is `true`, `RunState` is written to Redis with
 TTL `stateTtl`. This is intended to support pause/resume of long runs
@@ -956,8 +956,8 @@ be loaded by the other (see [`interop.md`](interop.md)).
 
 ## 9 · Exception hierarchy
 
-All extend `OrchestratorError` (from `@shyftlabs/continuum-core`). Importable from
-`@shyftlabs/continuum-agent`. Constructors take the Python positional arguments and then
+All extend `OrchestratorError` (from `shyftlabs-continuum-ts/core`). Importable from
+`shyftlabs-continuum-ts/agent`. Constructors take the Python positional arguments and then
 one options object (`{ agentName, runId, traceId, context, originalError }`); a class whose
 Python arguments are all named takes only the options object;
 `error.name` is the Python class name.
@@ -991,7 +991,7 @@ RunStateError
 ```
 
 > **TS difference:** `HandoffCycleDetectedError` is exported from
-> `@shyftlabs/continuum-agent` too (Python only has it in `continuum.agent.exceptions`).
+> `shyftlabs-continuum-ts/agent` too (Python only has it in `continuum.agent.exceptions`).
 > Check a class with `instanceof`; `error.toDict()` gives the Python error
 > payload, including `error_code`.
 
@@ -1000,7 +1000,7 @@ RunStateError
 ## 10 · Hooks & lifecycle
 
 ```ts
-import { BaseAgent } from "@shyftlabs/continuum-agent";
+import { BaseAgent } from "shyftlabs-continuum-ts/agent";
 
 const agent = new BaseAgent({
   name: "my-agent",
@@ -1024,8 +1024,8 @@ to a queue.
 **Structured output**
 
 ```ts
-import { AgentRunner, BaseAgent } from "@shyftlabs/continuum-agent";
-import { defineOutputSchema } from "@shyftlabs/continuum-llm";
+import { AgentRunner, BaseAgent } from "shyftlabs-continuum-ts/agent";
+import { defineOutputSchema } from "shyftlabs-continuum-ts/llm";
 import { z } from "zod";
 
 const Plan = defineOutputSchema(
@@ -1055,7 +1055,7 @@ failure to produce a valid instance into a `StructuredOutputError` instead of a
 **RAG injection**
 
 ```ts
-import { AgentConfig, BaseAgent } from "@shyftlabs/continuum-agent";
+import { AgentConfig, BaseAgent } from "shyftlabs-continuum-ts/agent";
 
 declare const retrievedDocs: string;
 
@@ -1074,7 +1074,7 @@ The runner resolves the system prompt without a `RunContext`, as Python does: mo
 reach modifiers or templates, so take per-run values from a closure (or build the agent per request).
 
 ```ts
-import { AgentRunner, BaseAgent } from "@shyftlabs/continuum-agent";
+import { AgentRunner, BaseAgent } from "shyftlabs-continuum-ts/agent";
 
 function adaptiveAgent(tier: string): BaseAgent {
   return new BaseAgent({
@@ -1092,7 +1092,7 @@ await new AgentRunner().run(adaptiveAgent("enterprise"), "...");
 **Streaming with tool events**
 
 ```ts
-import { AgentRunner, BaseAgent, EventType } from "@shyftlabs/continuum-agent";
+import { AgentRunner, BaseAgent, EventType } from "shyftlabs-continuum-ts/agent";
 
 declare const runner: AgentRunner;
 declare const agent: BaseAgent;
@@ -1114,8 +1114,8 @@ for await (const ev of runner.runStream(agent, "...")) {
   (`runner.registerAgent(target)` or via `agentRegistry: {...}`),
   otherwise you get `HandoffTargetNotFoundError`.
 - **`MemoryScope` namespace**: the enum exported from
-  `@shyftlabs/continuum-agent` is the one you pass to `AgentMemoryConfig`. The
-  *class* `MemoryScope` in `@shyftlabs/continuum-memory` (re-exported by the umbrella
+  `shyftlabs-continuum-ts/agent` is the one you pass to `AgentMemoryConfig`. The
+  *class* `MemoryScope` in `shyftlabs-continuum-ts/memory` (re-exported by the umbrella
   as `MemoryScope`; the agent enum is `AgentMemoryScope` there) isn't
   interchangeable.
 - **Hook signatures**: hooks are typed `(...) => void` and called without

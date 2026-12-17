@@ -1210,7 +1210,7 @@
     <h1 class="landing-title grad-text">Continuum</h1>
     <p class="landing-sub">The agent platform. Build production AI agents on the open <strong>Framework</strong>, route every call through <strong>Aura</strong>, and govern the whole system with <strong>Provenance</strong>.</p>
     <div class="ph-meta">
-      <span class="badge badge-blue badge-cmd">npm i shyftlabs-continuum</span>
+ <span class="badge badge-blue badge-cmd">npm i shyftlabs-continuum-ts</span>
       <a class="pr-cta" onclick="showSection('framework')">Explore the Framework &#8594;</a>
       <a class="pr-cta pr-cta-ghost" href="https://github.com/shyftlabs/continuum" target="_blank" rel="noopener">View on GitHub</a>
     </div>
@@ -1274,8 +1274,8 @@
   <a class="anchor" id="home-start"></a>
   <h2>Up and running in minutes</h2>
   <p>Install the open-source framework and ship your first agent in a few lines. Aura and Provenance plug in when you need them.</p>
-  <div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="cm">// npm install shyftlabs-continuum</span>
-<span class="kw">import</span> { <span class="cls">AgentRunner</span>, <span class="cls">BaseAgent</span> } <span class="kw">from</span> <span class="str">"shyftlabs-continuum"</span>;
+ <div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="cm">// npm install shyftlabs-continuum-ts</span>
+<span class="kw">import</span> { <span class="cls">AgentRunner</span>, <span class="cls">BaseAgent</span> } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts"</span>;
 
 <span class="kw">const</span> agent = <span class="kw">new</span> <span class="cls">BaseAgent</span>({ name: <span class="str">"assistant"</span>, instructions: <span class="str">"You are helpful."</span>, model: <span class="str">"gpt-4o-mini"</span> });
 <span class="kw">const</span> response = <span class="kw">await</span> <span class="kw">new</span> <span class="cls">AgentRunner</span>().<span class="fn">run</span>(agent, <span class="str">"Hello!"</span>);
@@ -1286,7 +1286,7 @@ console.<span class="fn">log</span>(response.content);</pre></div>
     <h2>Build on Continuum</h2>
     <p>Open-source framework today. Proprietary inference and governance when you scale.</p>
     <div class="cta-actions">
-      <span class="badge badge-cmd" style="background:rgba(255,255,255,.1); border-color:rgba(255,255,255,.28); color:#fff;">npm i shyftlabs-continuum</span>
+ <span class="badge badge-cmd" style="background:rgba(255,255,255,.1); border-color:rgba(255,255,255,.28); color:#fff;">npm i shyftlabs-continuum-ts</span>
       <a class="cta-btn" onclick="showSection('framework')">Explore the Framework &#8594;</a>
       <a class="cta-btn cta-btn-ghost" href="https://github.com/shyftlabs/continuum" target="_blank" rel="noopener">GitHub</a>
     </div>
@@ -1302,7 +1302,7 @@ console.<span class="fn">log</span>(response.content);</pre></div>
     <h1 class="ph-title grad-text">Continuum Framework</h1>
     <p class="ph-sub">The open-source agent runtime for builders who ship. Production-grade reasoning, durable multi-agent workflows, two-tier memory, and full observability, out of the box.</p>
     <div class="ph-meta">
-      <span class="badge badge-blue badge-cmd">npm i shyftlabs-continuum</span>
+ <span class="badge badge-blue badge-cmd">npm i shyftlabs-continuum-ts</span>
       <span class="badge badge-green">Node 22+ · Bun · Deno</span>
       <span class="badge badge-purple">250+ models via Aura</span>
       <span class="badge badge-blue">Temporal · durable workflows</span>
@@ -1365,7 +1365,7 @@ console.<span class="fn">log</span>(response.content);</pre></div>
   <h2>Get started</h2>
   <p class="section-intro" style="margin-bottom:14px;">Install the open-source framework from npm and have your first agent running in a few lines. Full setup, the environment reference, and the end-to-end walkthrough live under <a onclick="showSection('build')">Build Agents</a>.</p>
   <div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="cm"># Node.js 22.12+ (or Bun / Deno)</span>
-pnpm add shyftlabs-continuum</pre></div>
+pnpm add shyftlabs-continuum-ts</pre></div>
   <div class="ph-meta" style="margin-top:16px;">
     <a class="pr-cta" onclick="showSection('build')">Build your first agent &#8594;</a>
     <a class="pr-cta" href="https://github.com/shyftlabs/continuum" target="_blank" rel="noopener" style="background:var(--bg); color:var(--text); border:1px solid var(--border-strong);">View on GitHub</a>
@@ -1397,7 +1397,7 @@ pnpm add shyftlabs-continuum</pre></div>
       <strong>Install</strong><br>
       The fastest path, install the released packages straight from npm:
 <div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="cm"># Node.js 22.12+ required (Bun 1.2+ and Deno 2.1+ also work)</span>
-npm install shyftlabs-continuum        <span class="cm"># or: pnpm add / bun add / deno add npm:...; providers, Redis, mem0 included</span>
+npm install shyftlabs-continuum-ts <span class="cm"># or: pnpm add / bun add / deno add npm:...; providers, Redis, mem0 included</span>
 npm install @temporalio/client @temporalio/worker @temporalio/workflow @temporalio/activity   <span class="cm"># optional extras</span></pre></div>
       <p style="margin:12px 0 6px;">Prefer to work from source? Clone <a href="https://github.com/purav-shyftlabs/continuum-js" target="_blank" rel="noopener">the repository</a> and build the workspace:</p>
 <div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre>git clone https://github.com/purav-shyftlabs/continuum-js.git
@@ -1520,7 +1520,7 @@ TOKENIZERS_PARALLELISM=false</pre></div>
     </li>
     <li>
       <strong>Create and run your first agent</strong>
-<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">AgentRunner</span>, <span class="cls">BaseAgent</span> } <span class="kw">from</span> <span class="str">"shyftlabs-continuum"</span>;
+<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">AgentRunner</span>, <span class="cls">BaseAgent</span> } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts"</span>;
 
 <span class="kw">const</span> agent = <span class="kw">new</span> <span class="cls">BaseAgent</span>({
   name: <span class="str">"assistant"</span>,
@@ -1536,7 +1536,7 @@ console.<span class="fn">log</span>(response.content);</pre></div>
 
   <a class="anchor" id="build-baseagent"></a>
   <h2>Base Agent</h2>
-<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">BaseAgent</span> } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-agent"</span>;
+<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">BaseAgent</span> } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/agent"</span>;
 
 <span class="kw">const</span> agent = <span class="kw">new</span> <span class="cls">BaseAgent</span>({
   name: <span class="str">"support-bot"</span>,
@@ -1666,7 +1666,7 @@ console.<span class="fn">log</span>(response.content);</pre></div>
 
   <a class="anchor" id="build-structured"></a>
   <h2>Structured Output</h2>
-<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { defineOutputSchema } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-llm"</span>;
+<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { defineOutputSchema } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/llm"</span>;
 <span class="kw">import</span> { z } <span class="kw">from</span> <span class="str">"zod"</span>;
 
 <span class="kw">const</span> <span class="cls">Review</span> = <span class="fn">defineOutputSchema</span>(
@@ -1736,7 +1736,7 @@ console.<span class="fn">log</span>(review.score); <span class="cm">// e.g. 0.75
 
   <h4>Sequential Workflow</h4>
   <p>Executes agents as a pipeline — each agent receives the previous agent's output.</p>
-<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">SequentialAgent</span> } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-agent"</span>;
+<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">SequentialAgent</span> } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/agent"</span>;
 
 <span class="kw">const</span> pipeline = <span class="kw">new</span> <span class="cls">SequentialAgent</span>({
   name: <span class="str">"research-pipeline"</span>,
@@ -1745,7 +1745,7 @@ console.<span class="fn">log</span>(review.score); <span class="cm">// e.g. 0.75
 });</pre></div>
 
   <p>Or use the factory shorthand:</p>
-<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">AgentRunner</span>, <span class="cls">BaseAgent</span>, createSequentialAgent } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-agent"</span>;
+<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">AgentRunner</span>, <span class="cls">BaseAgent</span>, createSequentialAgent } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/agent"</span>;
 
 <span class="kw">const</span> researcher = <span class="kw">new</span> <span class="cls">BaseAgent</span>({ name: <span class="str">"researcher"</span>, instructions: <span class="str">"Research the topic. Output key facts."</span>, model: <span class="str">"gpt-4o-mini"</span> });
 <span class="kw">const</span> writer     = <span class="kw">new</span> <span class="cls">BaseAgent</span>({ name: <span class="str">"writer"</span>,     instructions: <span class="str">"Write a short report from the facts."</span>,  model: <span class="str">"gpt-4o-mini"</span> });
@@ -1758,7 +1758,7 @@ console.<span class="fn">log</span>(response.content); <span class="cm">// edito
   <a class="anchor" id="build-parallel"></a>
   <h4>Parallel Workflow</h4>
   <p>All agents receive the same input and run concurrently. Results are merged by strategy.</p>
-<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">MergeStrategy</span>, <span class="cls">ParallelAgent</span>, <span class="cls">ParallelConfig</span> } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-agent"</span>;
+<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">MergeStrategy</span>, <span class="cls">ParallelAgent</span>, <span class="cls">ParallelConfig</span> } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/agent"</span>;
 
 <span class="kw">const</span> fanOut = <span class="kw">new</span> <span class="cls">ParallelAgent</span>({
   name: <span class="str">"multi-analyst"</span>,
@@ -1778,7 +1778,7 @@ console.<span class="fn">log</span>(response.content); <span class="cm">// edito
   </table>
 
   <p>Factory shorthand:</p>
-<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { createParallelAgent, <span class="cls">MergeStrategy</span> } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-agent"</span>;
+<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { createParallelAgent, <span class="cls">MergeStrategy</span> } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/agent"</span>;
 
 <span class="kw">const</span> parallel = <span class="fn">createParallelAgent</span>(<span class="str">"parallel-analysts"</span>, [analystA, analystB, analystC], {
   mergeStrategy: <span class="cls">MergeStrategy</span>.<span class="cls">CONCATENATE</span>,
@@ -1787,7 +1787,7 @@ console.<span class="fn">log</span>(response.content); <span class="cm">// edito
   <a class="anchor" id="build-loop"></a>
   <h4>Loop Workflow</h4>
   <p>Iterates an agent until a termination condition is satisfied.</p>
-<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">LoopAgent</span>, <span class="cls">TerminationConfig</span>, <span class="cls">TerminationType</span> } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-agent"</span>;
+<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">LoopAgent</span>, <span class="cls">TerminationConfig</span>, <span class="cls">TerminationType</span> } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/agent"</span>;
 
 <span class="kw">const</span> loop = <span class="kw">new</span> <span class="cls">LoopAgent</span>({
   name: <span class="str">"refinement-loop"</span>,
@@ -1814,7 +1814,7 @@ console.<span class="fn">log</span>(response.content); <span class="cm">// edito
   </div>
 
   <p>Factory shorthand with <code>OUTPUT_MATCH</code>:</p>
-<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { createLoopAgent, <span class="cls">TerminationType</span> } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-agent"</span>;
+<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { createLoopAgent, <span class="cls">TerminationType</span> } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/agent"</span>;
 
 <span class="kw">const</span> loop = <span class="fn">createLoopAgent</span>(<span class="str">"refinement-loop"</span>, refiner, {
   terminationType: <span class="cls">TerminationType</span>.<span class="cls">OUTPUT_MATCH</span>,
@@ -1825,7 +1825,7 @@ console.<span class="fn">log</span>(response.content); <span class="cm">// edito
   <a class="anchor" id="build-reflection"></a>
   <h4>Reflection Workflow</h4>
   <p>The agent runs, a critic evaluates the output, and the agent retries if the critique is <code>NEEDS IMPROVEMENT</code>.</p>
-<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">ReflectionAgent</span>, <span class="cls">ReflectionConfig</span> } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-agent"</span>;
+<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">ReflectionAgent</span>, <span class="cls">ReflectionConfig</span> } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/agent"</span>;
 
 <span class="kw">const</span> reflective = <span class="kw">new</span> <span class="cls">ReflectionAgent</span>({
   name: <span class="str">"quality-writer"</span>,
@@ -1845,7 +1845,7 @@ console.<span class="fn">log</span>(response.content); <span class="cm">// edito
   <a class="anchor" id="build-router"></a>
   <h4>Router Workflow</h4>
   <p>Routes requests to specialist agents based on content. Strategies: LLM, rule-based, hybrid, or a System One classifier.</p>
-<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">Route</span>, <span class="cls">RouterAgent</span>, <span class="cls">RouterConfig</span> } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-agent"</span>;
+<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">Route</span>, <span class="cls">RouterAgent</span>, <span class="cls">RouterConfig</span> } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/agent"</span>;
 
 <span class="kw">const</span> router = <span class="kw">new</span> <span class="cls">RouterAgent</span>({
   name: <span class="str">"triage"</span>,
@@ -1867,7 +1867,7 @@ console.<span class="fn">log</span>(response.content); <span class="cm">// edito
   <p>With <code>routingStrategy: "system_one_classifier"</code>, a System One classifier picks the route instead of the LLM; <code>systemOneMinConfidence</code> sends a low-confidence route to <code>fallbackAgentName</code>. See <a onclick="showSection('run'); setTimeout(()=>scrollToAnchor('run-system-one-seams'), 80)" style="cursor:pointer;text-decoration:underline">System One</a>.</p>
 
   <p>Or use the factory with tuple-based routes (recommended — the old <code>Route(target: ...)</code> API is removed):</p>
-<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">AgentRunner</span>, <span class="cls">BaseAgent</span>, createRouterAgent } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-agent"</span>;
+<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">AgentRunner</span>, <span class="cls">BaseAgent</span>, createRouterAgent } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/agent"</span>;
 
 <span class="kw">const</span> billing   = <span class="kw">new</span> <span class="cls">BaseAgent</span>({ name: <span class="str">"billing-agent"</span>,   instructions: <span class="str">"Handle billing questions."</span> });
 <span class="kw">const</span> technical = <span class="kw">new</span> <span class="cls">BaseAgent</span>({ name: <span class="str">"technical-agent"</span>, instructions: <span class="str">"Handle technical support."</span> });
@@ -1890,7 +1890,7 @@ console.<span class="fn">log</span>(response.content); <span class="cm">// edito
   <a class="anchor" id="build-planner"></a>
   <h4>Planner Workflow</h4>
   <p>Decomposes a goal into sub-tasks and executes them — either with a single agent or by routing each step to a specialist from a pool.</p>
-<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">PlannerAgent</span>, <span class="cls">PlanningConfig</span> } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-agent"</span>;
+<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">PlannerAgent</span>, <span class="cls">PlanningConfig</span> } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/agent"</span>;
 
 <span class="cm">// Agent-pool mode: LLM routes each step to a specialist</span>
 <span class="kw">const</span> planner = <span class="kw">new</span> <span class="cls">PlannerAgent</span>({
@@ -1930,7 +1930,7 @@ console.<span class="fn">log</span>(response.content); <span class="cm">// edito
   <a class="anchor" id="build-handoffs"></a>
   <h3>Handoffs</h3>
   <p>An agent can delegate to another agent mid-conversation. Handoffs appear to the LLM as callable tools.</p>
-<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">BaseAgent</span>, <span class="cls">Handoff</span> } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-agent"</span>;
+<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">BaseAgent</span>, <span class="cls">Handoff</span> } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/agent"</span>;
 
 <span class="kw">const</span> triage = <span class="kw">new</span> <span class="cls">BaseAgent</span>({
   name: <span class="str">"triage"</span>,
@@ -1958,7 +1958,7 @@ console.<span class="fn">log</span>(response.content); <span class="cm">// edito
     <tr><td><code>RECENT_N</code></td><td>Last N turns only</td><td>When only recent context matters</td></tr>
     <tr><td><code>HYBRID</code></td><td>Summary of older messages + full recent N turns</td><td>Best of both — default recommendation</td></tr>
   </table>
-<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">Handoff</span>, <span class="cls">HistorySummarizationMode</span> } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-agent"</span>;
+<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">Handoff</span>, <span class="cls">HistorySummarizationMode</span> } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/agent"</span>;
 
 <span class="kw">new</span> <span class="cls">Handoff</span>({
   targetAgent: <span class="str">"specialist"</span>,
@@ -1989,7 +1989,7 @@ console.<span class="fn">log</span>(response.content); <span class="cm">// edito
   <a class="anchor" id="run-runner"></a>
   <h2>AgentRunner</h2>
   <p>Create one <code>AgentRunner</code> instance per application. It manages internal service clients and can be shared across concurrent runs.</p>
-<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">AgentRunner</span>, <span class="cls">RunnerConfig</span> } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-agent"</span>;
+<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">AgentRunner</span>, <span class="cls">RunnerConfig</span> } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/agent"</span>;
 
 <span class="kw">const</span> runner = <span class="kw">new</span> <span class="cls">AgentRunner</span>({
   config: <span class="kw">new</span> <span class="cls">RunnerConfig</span>({
@@ -2020,7 +2020,7 @@ console.<span class="fn">log</span>(response.traceId); <span class="cm">// Langf
   <a class="anchor" id="run-stream"></a>
   <h2>Streaming</h2>
   <p>Use <code>runStream()</code> to yield tokens and events as they occur. Ideal for WebSocket or SSE endpoints.</p>
-<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">EventType</span> } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-agent"</span>;
+<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">EventType</span> } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/agent"</span>;
 
 <span class="kw">for</span> <span class="kw">await</span> (<span class="kw">const</span> event <span class="kw">of</span> runner.<span class="fn">runStream</span>(agent, <span class="str">"Explain quantum entanglement."</span>, { userId: <span class="str">"u-1"</span> })) {
   <span class="kw">if</span> (event.<span class="kw">type</span> === <span class="cls">EventType</span>.<span class="cls">CONTENT_DELTA</span>) {
@@ -2055,7 +2055,7 @@ console.<span class="fn">log</span>(response.traceId); <span class="cm">// Langf
   <a class="anchor" id="run-session"></a>
   <h2>Session History</h2>
   <p>Pass a <code>session_id</code> to automatically load and save conversation history from Redis. Bind the caller's verified identity around the run: a session that records an owner is not readable or writable without it — see <a onclick="showSection('components'); scrollToAnchor('comp-session')">Sessions</a>.</p>
-<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { bindPrincipal } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-session"</span>;
+<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { bindPrincipal } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/session"</span>;
 
 <span class="kw">await</span> <span class="fn">bindPrincipal</span>(<span class="str">"u-1"</span>, <span class="kw">async</span> () =&gt; { <span class="cm">// an id you verified, not one the caller sent</span>
   <span class="cm">// Turn 1 — user's first message</span>
@@ -2071,7 +2071,7 @@ console.<span class="fn">log</span>(response.traceId); <span class="cm">// Langf
   <a class="anchor" id="run-session-create"></a>
   <h3>Creating sessions with getOrCreateSession()</h3>
   <p>If you want session history to persist across requests, create a session <em>before</em> calling <code>runner.run()</code>. Passing a <code>session_id</code> that was never created will silently fail to save or load history — set <code>SessionConfig.strict_sessions: true</code> to raise instead. Passing one that <em>was</em> created, and is owned by a user, fails differently: without a bound principal it raises <code>SessionOwnershipError</code> rather than failing quietly.</p>
-<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { bindPrincipal } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-session"</span>;
+<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { bindPrincipal } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/session"</span>;
 
 <span class="cm">// Step 0: bind the identity you just authenticated</span>
 <span class="kw">await</span> <span class="fn">bindPrincipal</span>(<span class="str">"user-123"</span>, <span class="kw">async</span> () =&gt; {
@@ -2151,8 +2151,8 @@ console.<span class="fn">log</span>(response.traceId); <span class="cm">// Langf
   <a class="anchor" id="run-context"></a>
   <h2>Context Management</h2>
   <p>When a conversation approaches the model's context window, Continuum automatically compresses older messages.</p>
-<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">AgentConfig</span> } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-agent"</span>;
-<span class="kw">import</span> { <span class="cls">CompressionStrategy</span>, <span class="cls">ContextManagementConfig</span> } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-llm"</span>;
+<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">AgentConfig</span> } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/agent"</span>;
+<span class="kw">import</span> { <span class="cls">CompressionStrategy</span>, <span class="cls">ContextManagementConfig</span> } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/llm"</span>;
 
 <span class="kw">const</span> agent = <span class="kw">new</span> <span class="cls">BaseAgent</span>({
   name: <span class="str">"long-conv"</span>,
@@ -2191,7 +2191,7 @@ console.<span class="fn">log</span>(response.traceId); <span class="cm">// Langf
     <tr><th>You want</th><th><code>SYSTEM_ONE_BACKEND</code></th><th>Install</th></tr>
     <tr><td>Jev, hosted (best results in our tests)</td><td><code>openrouter:typesafe/jev-1.13</code>, or <code>jev:jev-latest</code> direct from TypeSafe</td><td>nothing extra</td></tr>
         <tr><td>Laya (<code>laya:</code>, <code>laya-mlx:</code>)</td><td>not available in the TypeScript SDK</td><td>use the Python SDK, or a remote backend</td></tr>
-    <tr><td>a small local model</td><td><code>local:cross-encoder/nli-deberta-v3-small</code></td><td><code>pnpm add @huggingface/transformers</code> (optional peer of <code>@shyftlabs/continuum-system-one</code>)</td></tr>
+    <tr><td>a small local model</td><td><code>local:cross-encoder/nli-deberta-v3-small</code></td><td><code>pnpm add @huggingface/transformers</code> (optional peer of <code>shyftlabs-continuum-ts/system-one</code>)</td></tr>
   </table>
 
   <h4>2 · Set it in <code>.env</code></h4>
@@ -2215,9 +2215,9 @@ OPENROUTER_API_KEY=sk-or-...          <span class="cm"># openrouter:...</span>
 <div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> {
   <span class="cls">AgentConfig</span>, <span class="cls">LoopAgent</span>, <span class="cls">ReflectionConfig</span>, <span class="cls">Route</span>, <span class="cls">RouterAgent</span>,
   <span class="cls">RouterConfig</span>, <span class="cls">TerminationConfig</span>, <span class="cls">TerminationType</span>,
-} <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-agent"</span>;
-<span class="kw">import</span> { systemOneApprovalHandler } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-agent/system-one-approval"</span>;
-<span class="kw">import</span> { <span class="cls">SupervisedConfig</span> } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-agent/workflow"</span>;
+} <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/agent"</span>;
+<span class="kw">import</span> { systemOneApprovalHandler } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/agent/system-one-approval"</span>;
+<span class="kw">import</span> { <span class="cls">SupervisedConfig</span> } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/agent/workflow"</span>;
 
 <span class="cm">// Router: the classifier picks the route. Below the floor, the request goes to the fallback,</span>
 <span class="cm">// so make the fallback an agent that asks the user what they meant.</span>
@@ -2284,12 +2284,12 @@ OPENROUTER_API_KEY=sk-or-...          <span class="cm"># openrouter:...</span>
     <li>Each seam takes its own spec (<code>systemOneBackend: </code> / <code>backend=</code>); <code>null</code> uses the container's backend, built from <code>SYSTEM_ONE_BACKEND</code> on first use.</li>
     <li>Remote backends retry once on 408, 429, 500, 502–504, 524 and 529, never past the call's timeout. Local backends load lazily, once.</li>
     <li>A question type a backend lacks is filled in by the layer (a score as a choice, a choice as one binary per label) and flagged <code>filled_in: true</code>.</li>
-    <li>Third-party backends register with <code>registerBackend()</code> (TS difference: there are no entry points) and should pass <code>defineSystemOneContract()</code> from <code>@shyftlabs/continuum-system-one/testing</code>. There is deliberately no <code>llm:</code> prefix: with a seam's switch off, it already uses the LLM.</li>
+    <li>Third-party backends register with <code>registerBackend()</code> (TS difference: there are no entry points) and should pass <code>defineSystemOneContract()</code> from <code>shyftlabs-continuum-ts/system-one/testing</code>. There is deliberately no <code>llm:</code> prefix: with a seam's switch off, it already uses the LLM.</li>
   </ul>
 
   <a class="anchor" id="run-system-one-classify"></a>
   <h3>classify() &amp; confidence</h3>
-<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">BinaryQuestion</span>, <span class="cls">ChoiceQuestion</span>, classify, <span class="cls">ScoreQuestion</span> } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-system-one"</span>;
+<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">BinaryQuestion</span>, <span class="cls">ChoiceQuestion</span>, classify, <span class="cls">ScoreQuestion</span> } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/system-one"</span>;
 
 <span class="kw">const</span> resp = <span class="kw">await</span> <span class="fn">classify</span>(
   <span class="str">"I was charged twice for my subscription, please refund me."</span>,
@@ -2376,7 +2376,7 @@ resp.<span class="fn">score</span>(<span class="str">"frustration"</span>).expec
   <span class="cls">SystemOneCapabilities</span>,
   <span class="cls">SystemOneCapabilityError</span>,
   <span class="cls">SystemOneRawResult</span>,
-} <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-system-one"</span>;
+} <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/system-one"</span>;
 
 <span class="kw">export</span> <span class="kw">class</span> <span class="cls">CoinFlipClassifier</span> <span class="kw">implements</span> <span class="cls">ISystemOneClassifier</span> {
   <span class="kw">readonly</span> name = <span class="str">"coinflip"</span>; <span class="cm">// the spec prefix: coinflip:&lt;model&gt;</span>
@@ -2410,13 +2410,13 @@ resp.<span class="fn">score</span>(<span class="str">"frustration"</span>).expec
 }</pre></div>
   <p><strong>Register it</strong> with <code>registerBackend("coinflip", factory)</code> once at startup (TS difference: no entry points, so installing the package alone registers nothing) — then use it like any built-in backend: <code>SYSTEM_ONE_BACKEND=coinflip:v1</code>. A policy store that denies by default must allow <code>system_one:&lt;egress&gt;:coinflip:&lt;model&gt;</code>.</p>
 <div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="cm">// Register the backend once at startup (TS has no entry points; this replaces them)</span>
-<span class="kw">import</span> { registerBackend } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-system-one"</span>;
+<span class="kw">import</span> { registerBackend } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/system-one"</span>;
 <span class="kw">import</span> { <span class="cls">CoinFlipClassifier</span> } <span class="kw">from</span> <span class="str">"./coinflip.js"</span>;
 
 <span class="fn">registerBackend</span>(<span class="str">"coinflip"</span>, (model) =&gt; <span class="kw">new</span> <span class="cls">CoinFlipClassifier</span>(model)); <span class="cm">// SYSTEM_ONE_BACKEND=coinflip:v1</span></pre></div>
   <p><strong>Test it with the contract suite</strong>, which checks capabilities, answer keys, probabilities in range, refusal of undeclared kinds, error types, and a latency budget (500 ms at p95, <code>latencyBudgetMs</code>). Run it with Vitest, and pass <code>makeFailingClassifier</code> — without it the failure test is skipped silently.</p>
 <div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="cm">// coinflip.test.ts (Vitest)</span>
-<span class="kw">import</span> { defineSystemOneContract } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-system-one/testing"</span>;
+<span class="kw">import</span> { defineSystemOneContract } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/system-one/testing"</span>;
 <span class="kw">import</span> { describe } <span class="kw">from</span> <span class="str">"vitest"</span>;
 <span class="kw">import</span> { <span class="cls">CoinFlipClassifier</span> } <span class="kw">from</span> <span class="str">"./coinflip.js"</span>;
 
@@ -2465,7 +2465,7 @@ DECISION_TRACE_STORE=redis         <span class="cm"># redis | memory | null</spa
 DECISION_TRACE_CHECKPOINT=true     <span class="cm"># per-step snapshots → enables fork/rewind</span>
 DECISION_TRACE_TTL_DAYS=14         <span class="cm"># auto-expiry of persisted traces</span></pre></div>
   <p>…or flip the same switches programmatically before the first run — which is what the <code>decision-trace-timetravel</code> playground does:</p>
-<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { settings } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-core"</span>;
+<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { settings } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/core"</span>;
 
 settings.decisionTraceEnabled = <span class="kw">true</span>;
 settings.decisionTraceCheckpoint = <span class="kw">true</span>; <span class="cm">// only if you want fork/rewind</span>
@@ -2487,7 +2487,7 @@ settings.decisionTraceStore = <span class="str">"redis"</span>;</pre></div>
   <a class="anchor" id="run-trace-inspect"></a>
   <h3>Inspect a trace</h3>
   <p>When enabled, the trace is attached to the response. You can also reload any past run by id from the configured store.</p>
-<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { getTraceStore, <span class="cls">TraceDetail</span> } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-trace"</span>;
+<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { getTraceStore, <span class="cls">TraceDetail</span> } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/trace"</span>;
 
 <span class="kw">const</span> response = <span class="kw">await</span> runner.<span class="fn">run</span>(agent, <span class="str">"Run the month-end close."</span>);
 
@@ -2530,7 +2530,7 @@ console.<span class="fn">log</span>(forked.decisionTrace?.parent_run_id); <span 
   <a class="anchor" id="run-trace-branch"></a>
   <h3>Branch &amp; diff</h3>
   <p>Because upstream replays from cache, forking the same step at several values is cheap — run them concurrently and compare. <code>diffTraces()</code> reports what changed between two runs.</p>
-<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { diffTraces, getTraceStore } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-trace"</span>;
+<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { diffTraces, getTraceStore } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/trace"</span>;
 
 <span class="cm">// Branch the same step at three values, concurrently</span>
 <span class="kw">const</span> forks = <span class="kw">await</span> <span class="cls">Promise</span>.<span class="fn">all</span>(
@@ -2584,14 +2584,14 @@ console.<span class="fn">log</span>(forked.decisionTrace?.parent_run_id); <span 
     <tr><td>Endpoint</td><td><code>endpoint</code></td><td>HTTP to a running <code>headroom proxy</code> sidecar. One engine serves many workers, fault-isolated from the app.</td><td>Multi-worker / production</td></tr>
   </table>
   <h4>Configuring local mode</h4>
-  <p>Local mode is built into <code>@shyftlabs/continuum-headroom</code> (endpoint mode needs nothing extra — you run the sidecar separately):</p>
+  <p>Local mode is built into <code>shyftlabs-continuum-ts/headroom</code> (endpoint mode needs nothing extra — you run the sidecar separately):</p>
   <table>
     <tr><th>Package</th><th>Pulls in</th><th>For</th></tr>
-    <tr><td><code>@shyftlabs/continuum-headroom</code></td><td><code>js-tiktoken</code></td><td>Local mode — logs / tables / search (the big wins). No ML.</td></tr>
+    <tr><td><code>shyftlabs-continuum-ts/headroom</code></td><td><code>js-tiktoken</code></td><td>Local mode — logs / tables / search (the big wins). No ML.</td></tr>
     <tr><td>(not available in TS)</td><td>—</td><td>In-process <strong>prose</strong> compression (Kompress) is Python-only; use endpoint mode with a sidecar for it.</td></tr>
   </table>
 <div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="cm"># Local (default): the built-in transforms (JSON, logs, code, search results)</span>
-pnpm add @shyftlabs/continuum-headroom
+pnpm add shyftlabs-continuum-ts
 HEADROOM_ENABLED=true            <span class="cm"># HEADROOM_MODE defaults to local</span>
 
 <span class="cm"># Prose compression with the 'Kompress' model is not available in the TS SDK:</span>
@@ -2684,7 +2684,7 @@ HEADROOM_API_BASE=http://127.0.0.1:8787</pre></div>
   <a class="anchor" id="run-lifecycle"></a>
   <h2>App Lifecycle</h2>
   <p>Use <code>OrchestratorLifecycle</code> to initialise and cleanly shut down all shared services (Redis, Langfuse, vector store). Use <code>Container</code> to inject custom clients — useful in tests and multi-tenant setups.</p>
-<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">OrchestratorLifecycle</span> } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-runtime"</span>;
+<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">OrchestratorLifecycle</span> } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/runtime"</span>;
 
 <span class="kw">const</span> lifecycle = <span class="kw">new</span> <span class="cls">OrchestratorLifecycle</span>();
 <span class="kw">await</span> lifecycle.<span class="fn">initialize</span>(); <span class="cm">// connects Redis, Langfuse, vector store</span>
@@ -2696,7 +2696,7 @@ HEADROOM_API_BASE=http://127.0.0.1:8787</pre></div>
 <span class="kw">await</span> lifecycle.<span class="fn">shutdown</span>(); <span class="cm">// flushes Langfuse, closes Redis connections</span></pre></div>
 
 <div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="cm">// Inject custom clients (e.g. in tests or multi-tenant setups)</span>
-<span class="kw">import</span> { <span class="cls">Container</span> } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-runtime"</span>;
+<span class="kw">import</span> { <span class="cls">Container</span> } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/runtime"</span>;
 
 <span class="kw">const</span> container = <span class="kw">new</span> <span class="cls">Container</span>();
 container.<span class="fn">setLlmClient</span>(myLlmClient);
@@ -2707,9 +2707,9 @@ container.<span class="fn">setSessionClient</span>(mySessionClient);
 
   <a class="anchor" id="run-fastapi"></a>
   <h2>HTTP Server</h2>
-<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> <span class="str">"@shyftlabs/continuum-runtime"</span>;
+<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> <span class="str">"shyftlabs-continuum-ts/runtime"</span>;
 <span class="kw">import</span> { createServer } <span class="kw">from</span> <span class="str">"node:http"</span>;
-<span class="kw">import</span> { <span class="cls">AgentRunner</span>, <span class="cls">BaseAgent</span> } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-agent"</span>;
+<span class="kw">import</span> { <span class="cls">AgentRunner</span>, <span class="cls">BaseAgent</span> } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/agent"</span>;
 
 <span class="kw">const</span> runner = <span class="kw">new</span> <span class="cls">AgentRunner</span>();
 <span class="kw">const</span> agent = <span class="kw">new</span> <span class="cls">BaseAgent</span>({ name: <span class="str">"api-agent"</span>, instructions: <span class="str">"You are an API assistant."</span> });
@@ -2729,7 +2729,7 @@ container.<span class="fn">setSessionClient</span>(mySessionClient);
 
   <a class="anchor" id="run-temporal-deploy"></a>
   <h2>Temporal Workers</h2>
-<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">AgentRegistry</span>, <span class="cls">TemporalClient</span>, <span class="cls">WorkerManager</span> } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-temporal"</span>;
+<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">AgentRegistry</span>, <span class="cls">TemporalClient</span>, <span class="cls">WorkerManager</span> } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/temporal"</span>;
 
 <span class="kw">const</span> registry = <span class="kw">new</span> <span class="cls">AgentRegistry</span>();
 registry.<span class="fn">register</span>(myAgent);
@@ -2820,7 +2820,7 @@ LOG_PROMPT_CONTENT=false</pre></div>
 
   <h3>Enable it in three steps</h3>
   <p><strong>1 · Define policies.</strong> Subjects are matched against <code>[agent.name, *sorted(labels)]</code>, so a rule whose subject is a label fires for <em>any</em> run carrying that label. Resources support fnmatch globs.</p>
-  <div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">AccessPolicy</span>, <span class="cls">PolicyStore</span> } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-core"</span>;
+  <div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">AccessPolicy</span>, <span class="cls">PolicyStore</span> } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/core"</span>;
 
 <span class="kw">const</span> store = <span class="kw">new</span> <span class="cls">PolicyStore</span>();
 store.<span class="fn">addPolicy</span>(<span class="kw">new</span> <span class="cls">AccessPolicy</span>({
@@ -2916,8 +2916,8 @@ ctx.<span class="fn">taint</span>(<span class="str">"confidential"</span>);
   </table>
 
   <h3>End-to-end</h3>
-  <div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">AgentConfig</span>, <span class="cls">AgentRunner</span>, <span class="cls">BaseAgent</span>, <span class="cls">ModelAccessDeniedError</span> } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-agent"</span>;
-<span class="kw">import</span> { <span class="cls">AccessPolicy</span>, <span class="cls">PolicyStore</span> } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-core"</span>;
+  <div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">AgentConfig</span>, <span class="cls">AgentRunner</span>, <span class="cls">BaseAgent</span>, <span class="cls">ModelAccessDeniedError</span> } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/agent"</span>;
+<span class="kw">import</span> { <span class="cls">AccessPolicy</span>, <span class="cls">PolicyStore</span> } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/core"</span>;
 
 <span class="kw">const</span> store = <span class="kw">new</span> <span class="cls">PolicyStore</span>();
 store.<span class="fn">addPolicy</span>(<span class="kw">new</span> <span class="cls">AccessPolicy</span>({ name: <span class="str">"pii-no-cloud"</span>, subjects: [<span class="str">"pii"</span>],
@@ -3077,7 +3077,7 @@ store.<span class="fn">addPolicy</span>(<span class="kw">new</span> <span class=
     <li><strong>rule 1</strong> — the run carries no data label matching <code>noAutoApproveWithLabels</code> (default: any label);</li>
     <li>the classifier scores P(risky) strictly below <code>autoApproveBelow</code> (default 0.1).</li>
   </ol>
-<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { systemOneApprovalHandler } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-agent/system-one-approval"</span>;
+<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { systemOneApprovalHandler } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/agent/system-one-approval"</span>;
 
 <span class="kw">new</span> <span class="cls">AgentConfig</span>({
   toolApproval: <span class="kw">new</span> <span class="cls">Set</span>([<span class="str">"get_*"</span>, <span class="str">"transfer_*"</span>, <span class="str">"send_*"</span>]),
@@ -3091,7 +3091,7 @@ store.<span class="fn">addPolicy</span>(<span class="kw">new</span> <span class=
 
   <h3>A reviewer who answers in an hour</h3>
   <p>A blocking handler holds the caller's connection open, so it is bounded by whatever a browser or proxy tolerates. For a reviewer who is not watching, Continuum ships a Temporal handler:</p>
-  <div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { temporalToolApproval } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-temporal"</span>;
+  <div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { temporalToolApproval } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/temporal"</span>;
 
 <span class="kw">new</span> <span class="cls">AgentConfig</span>({
   toolApproval: <span class="kw">new</span> <span class="cls">Set</span>([<span class="str">"*transfer_funds"</span>]),
@@ -3109,8 +3109,8 @@ store.<span class="fn">addPolicy</span>(<span class="kw">new</span> <span class=
   <h2>Testing Guide</h2>
   <p>Continuum favors integration tests over mocks. Tests run on Vitest; the in-memory session provider and <code>ioredis-mock</code> stand in for Redis.</p>
 <div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="cm">// test/setup.ts — a container whose session client runs in memory (no Redis)</span>
-<span class="kw">import</span> { <span class="cls">Container</span> } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-runtime"</span>;
-<span class="kw">import</span> { <span class="cls">MemorySessionProvider</span>, <span class="cls">SessionClient</span>, <span class="cls">SessionConfig</span> } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-session"</span>;
+<span class="kw">import</span> { <span class="cls">Container</span> } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/runtime"</span>;
+<span class="kw">import</span> { <span class="cls">MemorySessionProvider</span>, <span class="cls">SessionClient</span>, <span class="cls">SessionConfig</span> } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/session"</span>;
 
 <span class="kw">export</span> <span class="kw">function</span> <span class="fn">makeContainer</span>(): <span class="cls">Container</span> {
   <span class="kw">const</span> container = <span class="kw">new</span> <span class="cls">Container</span>();
@@ -3143,7 +3143,7 @@ store.<span class="fn">addPolicy</span>(<span class="kw">new</span> <span class=
   <a class="anchor" id="comp-mcp"></a>
   <h2>MCP Servers</h2>
   <p>Every tool is exposed via the Model Context Protocol. Three transport types are supported:</p>
-<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">MCPServerSse</span>, <span class="cls">MCPServerStdio</span>, <span class="cls">MCPServerStreamableHttp</span> } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-tools"</span>;
+<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">MCPServerSse</span>, <span class="cls">MCPServerStdio</span>, <span class="cls">MCPServerStreamableHttp</span> } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/tools"</span>;
 
 <span class="cm">// Spawn a subprocess (local script or shell command)</span>
 <span class="kw">const</span> fsServer = <span class="kw">new</span> <span class="cls">MCPServerStdio</span>(
@@ -3178,13 +3178,13 @@ store.<span class="fn">addPolicy</span>(<span class="kw">new</span> <span class=
 <span class="cm">//       --write-pins .continuum/tool-pins.json</span>
 
 <span class="cm">// stdio (no URL), SSE (other protocol), or any server needing headers (401)</span>
-<span class="kw">import</span> { reviewServer } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-tools"</span>;
+<span class="kw">import</span> { reviewServer } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/tools"</span>;
 <span class="kw">await</span> <span class="fn">reviewServer</span>(server, { writePins: <span class="str">".continuum/tool-pins.json"</span> });</pre></div>
   <p>Both print every tool <em>and parameter</em> description in full, flag hidden characters rather than removing them, and show the <code>tool:&lt;server&gt;__&lt;tool&gt;</code> string for <code>PolicyStore</code> rules. <code>reviewServer()</code> takes the server object because it already carries the right transport, headers, env and cwd — a retyped URL is how you review one server and run another. Build your servers in a function your review script imports, and the two cannot diverge.</p>
 
   <h4>2 · Wire it up</h4>
   <p><code>ToolExecutor</code> is what fetches catalogues, so it is where trust is applied:</p>
-<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">MCPServerStdio</span>, <span class="cls">MCPServerStreamableHttp</span>, <span class="cls">ToolExecutor</span>, <span class="cls">ToolTrustConfig</span> } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-tools"</span>;
+<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">MCPServerStdio</span>, <span class="cls">MCPServerStreamableHttp</span>, <span class="cls">ToolExecutor</span>, <span class="cls">ToolTrustConfig</span> } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/tools"</span>;
 
 <span class="kw">const</span> <span class="cls">PINS</span> = <span class="str">".continuum/tool-pins.json"</span>;
 
@@ -3263,7 +3263,7 @@ continuum mcp rename  OLD NEW --pins PATH                  <span class="cm"># re
 
   <h3>Passing tools explicitly with MCPUtil</h3>
   <p>If you need the tool definitions as plain objects (e.g. to inspect, filter, or pass them manually), use <code>MCPUtil.getFunctionTools()</code>. Tool names are <strong>namespaced by default</strong> — the LLM sees <code>&lt;server&gt;__&lt;tool&gt;</code>, so two servers can expose the same tool name. Keep <code>namespaceTools</code> consistent between this call and <code>ToolExecutor</code> (both default <code>true</code>), or the model will call names the registry cannot resolve.</p>
-<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">MCPUtil</span>, <span class="cls">ToolExecutor</span> } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-tools"</span>;
+<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">MCPUtil</span>, <span class="cls">ToolExecutor</span> } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/tools"</span>;
 
 <span class="cm">// Get tool definitions from a connected server</span>
 <span class="kw">const</span> toolDefs = <span class="kw">await</span> <span class="cls">MCPUtil</span>.<span class="fn">getFunctionTools</span>(server);
@@ -3281,8 +3281,8 @@ continuum mcp rename  OLD NEW --pins PATH                  <span class="cm"># re
   <a class="anchor" id="comp-tool-filtering"></a>
   <h2>Tool Filtering</h2>
   <p>When you have many MCP tools, semantic tool filtering sends only the relevant subset to the LLM each turn — reducing token cost and noise.</p>
-<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">AgentConfig</span> } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-agent"</span>;
-<span class="kw">import</span> { <span class="cls">ToolAttentionConfig</span> } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-tools/attention"</span>;
+<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">AgentConfig</span> } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/agent"</span>;
+<span class="kw">import</span> { <span class="cls">ToolAttentionConfig</span> } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/tools/attention"</span>;
 
 <span class="kw">const</span> agent = <span class="kw">new</span> <span class="cls">BaseAgent</span>({
   name: <span class="str">"commerce-agent"</span>,
@@ -3298,7 +3298,7 @@ continuum mcp rename  OLD NEW --pins PATH                  <span class="cm"># re
   <a class="anchor" id="comp-tool-context"></a>
   <h2>Tool Context Injection</h2>
   <p>Some tools return a value (e.g. <code>session_id</code>, <code>cart_token</code>) that subsequent tool calls need as input. <code>ToolContextState</code> captures these values automatically and injects them into later calls — no agent prompt changes required.</p>
-<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">MCPServerStreamableHttp</span>, <span class="cls">ToolContextConfig</span>, <span class="cls">ToolContextVariable</span> } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-tools"</span>;
+<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">MCPServerStreamableHttp</span>, <span class="cls">ToolContextConfig</span>, <span class="cls">ToolContextVariable</span> } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/tools"</span>;
 
 <span class="cm">// Capture session_id from the login tool result, inject into every subsequent call</span>
 <span class="kw">const</span> shopServer = <span class="kw">new</span> <span class="cls">MCPServerStreamableHttp</span>({ url: <span class="str">"https://shop.example.com/mcp"</span> }, {
@@ -3329,7 +3329,7 @@ continuum mcp rename  OLD NEW --pins PATH                  <span class="cm"># re
   <a class="anchor" id="comp-memory"></a>
   <h2>Long-term Memory</h2>
   <p>Continuum uses <a href="#int-langfuse">mem0</a> + Milvus(default) or Qdrant  for persistent semantic memory. Facts are automatically extracted from conversations and stored as embeddings.</p>
-<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">AgentMemoryConfig</span>, <span class="cls">MemoryScope</span> } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-agent"</span>;
+<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">AgentMemoryConfig</span>, <span class="cls">MemoryScope</span> } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/agent"</span>;
 
 <span class="kw">const</span> agent = <span class="kw">new</span> <span class="cls">BaseAgent</span>({
   name: <span class="str">"memory-agent"</span>,
@@ -3360,7 +3360,7 @@ continuum mcp rename  OLD NEW --pins PATH                  <span class="cm"># re
 <span class="kw">new</span> <span class="cls">AgentMemoryConfig</span>({ storeMemories: <span class="kw">true</span>, preStoreFilter: removePii });</pre></div>
 
   <h3>Memory management API</h3>
-<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { getContainer } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-runtime"</span>;
+<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { getContainer } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/runtime"</span>;
 
 <span class="kw">const</span> memoryClient = <span class="fn">getContainer</span>().memoryClient!;
 
@@ -3394,7 +3394,7 @@ continuum mcp rename  OLD NEW --pins PATH                  <span class="cm"># re
   <a class="anchor" id="comp-intelligent-memory"></a>
   <h2>IntelligentMemoryClient</h2>
   <p>A drop-in replacement for <code>MemoryClient</code> that adds <strong>importance scoring</strong>, <strong>time-based decay</strong>, entity extraction, and user profiles. Low-relevance or stale memories are down-weighted before being injected into the prompt.</p>
-<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">IntelligenceConfig</span>, <span class="cls">IntelligentMemoryClient</span> } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-memory"</span>;
+<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">IntelligenceConfig</span>, <span class="cls">IntelligentMemoryClient</span> } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/memory"</span>;
 
 <span class="kw">const</span> memory = <span class="kw">new</span> <span class="cls">IntelligentMemoryClient</span>({
   intelligenceConfig: <span class="kw">new</span> <span class="cls">IntelligenceConfig</span>({
@@ -3427,7 +3427,7 @@ continuum mcp rename  OLD NEW --pins PATH                  <span class="cm"># re
   <p><strong>Ownership.</strong> A session id names storage — it is not proof of who is calling. When a session records a <code>user_id</code>, the caller must have bound a matching principal or the read is refused with <code>SessionOwnershipError</code>. Bind it once where you authenticate, using <code>bindPrincipal()</code>; <code>AgentRunner</code>, <code>LLMClient</code> and <code>SessionClient</code> all inherit it without an argument being threaded through. Bind an id you <em>verified</em> — one the caller supplied compares an attacker-controlled value against itself. Sessions created without a <code>user_id</code> have no owner and need no principal, so anonymous and single-user apps are unaffected. Upgrading an app that does not bind one yet? <code>SESSION_OWNERSHIP=audit</code> lets you measure the impact before taking it.</p>
   <p><strong>What the defaults do not stop.</strong> <code>SESSION_REQUIRE_PRINCIPAL</code> ships <em>off</em>, so a caller who names nobody is let through — the compatibility choice, since every application written before <code>bindPrincipal()</code> existed is in that position. <code>enforce</code> does not cover it: that refuses a caller who gives the <em>wrong</em> identity, not one who gives <em>none</em>. Combined with plaintext ids (below), anyone who knows a user id can construct their session id and present it while naming nobody. Before running multi-tenant, turn on either <code>SESSION_REQUIRE_PRINCIPAL=true</code> or <code>SESSION_HASH_IDS=true</code> — either one closes that path.</p>
   <p><strong>Opaque ids.</strong> By default a session id is built in plaintext from the identifiers it scopes, so anyone who knows a user id can <em>construct</em> it. Ownership checking is what stops them using it; hashing stops them naming it at all. Recommended for multi-tenant deployments, and doing real work if you have relaxed <code>SESSION_REQUIRE_PRINCIPAL</code> while migrating. It needs <code>SESSION_ID_SECRET</code> (<code>openssl rand -hex 32</code>) — startup fails without one rather than falling back to plaintext, and weak or placeholder values are refused. The secret is a derivation parameter, not a per-process random: it must be <em>identical in every process</em> (a per-worker value splits one user's history across workers) and <em>stable across restarts</em> (changing it re-derives every id). Determinism is preserved — the same identifiers still resolve to the same session — and existing plaintext sessions migrate to their new keys on first access.</p>
-<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">SessionClient</span>, bindPrincipal } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-session"</span>;
+<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">SessionClient</span>, bindPrincipal } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/session"</span>;
 
 <span class="kw">const</span> session = <span class="kw">new</span> <span class="cls">SessionClient</span>();
 
@@ -3472,7 +3472,7 @@ SESSION_ID_SECRET=…</pre></div>
   <a class="anchor" id="comp-temporal"></a>
   <h2>Temporal Integration</h2>
   <p>Build durable workflows that survive process restarts, with automatic retries and audit trails.</p>
-<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">AgentStep</span>, <span class="cls">ApprovalStep</span>, <span class="cls">TemporalClient</span> } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-temporal"</span>;
+<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">AgentStep</span>, <span class="cls">ApprovalStep</span>, <span class="cls">TemporalClient</span> } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/temporal"</span>;
 
 <span class="kw">const</span> steps = [
   <span class="cls">AgentStep</span>.<span class="fn">parse</span>({ agent_name: <span class="str">"researcher"</span>, input: <span class="str">"Analyze market trends"</span> }),
@@ -3522,7 +3522,7 @@ SESSION_ID_SECRET=…</pre></div>
   <div class="callout callout-info">
     <strong>HITL approver authorization (<code>decided_by ∈ approvers</code>).</strong> When <code>approvers</code> is non-empty, a decision is honored only if its <code>decided_by</code> is in the list — gating both approvals <em>and</em> rejections. Unauthorized decisions are recorded and ignored; the workflow stays paused until a listed approver resolves it (or it auto-expires at <code>timeout</code>). An empty <code>approvers</code> list means anyone may decide; <code>escalated</code> always routes through. A full workflow with this approval gate lives at <code>playground/temporal-leadflow/</code>.
   </div>
-<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">HumanInLoopManager</span> } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-temporal"</span>;
+<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">HumanInLoopManager</span> } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/temporal"</span>;
 
 <span class="kw">const</span> mgr = <span class="kw">new</span> <span class="cls">HumanInLoopManager</span>(temporalClient);
 
@@ -3546,7 +3546,7 @@ SESSION_ID_SECRET=…</pre></div>
   </table>
 
   <h3>Inspect &amp; probe</h3>
-<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { getConnector, healthCheckAll, listConnectors } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-connectors"</span>;
+<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { getConnector, healthCheckAll, listConnectors } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/connectors"</span>;
 
 <span class="fn">listConnectors</span>(); <span class="cm">// ['langfuse', 'redis', 'temporal', 'vector_store']</span>
 
@@ -3564,8 +3564,8 @@ redis.<span class="fn">describe</span>(); <span class="cm">// { name: 'redis', m
 <span class="cm">//     s3_enabled (false), s3_endpoint ("http://localhost:9000", local docker minio), s3_access_key (api key → cloud)</span>
 
 <span class="cm">// 2 — The connector (packages/connectors/src/s3.ts)</span>
-<span class="kw">import</span> { <span class="cls">BaseConnector</span>, <span class="cls">ConnectionMode</span>, <span class="kw">type</span> <span class="cls">ConnectorDescription</span>, registerConnector } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-connectors"</span>;
-<span class="kw">import</span> { maskValue, settings } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-core"</span>;
+<span class="kw">import</span> { <span class="cls">BaseConnector</span>, <span class="cls">ConnectionMode</span>, <span class="kw">type</span> <span class="cls">ConnectorDescription</span>, registerConnector } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/connectors"</span>;
+<span class="kw">import</span> { maskValue, settings } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/core"</span>;
 <span class="kw">import</span> { <span class="cls">ListBucketsCommand</span>, <span class="cls">S3Client</span> } <span class="kw">from</span> <span class="str">"@aws-sdk/client-s3"</span>;
 
 <span class="kw">const</span> s3Settings = settings <span class="kw">as</span> unknown <span class="kw">as</span> { s3_enabled: boolean; s3_endpoint: string; s3_access_key: string | <span class="kw">null</span>; s3_secret_key: string | <span class="kw">null</span> };
@@ -3606,7 +3606,7 @@ redis.<span class="fn">describe</span>(); <span class="cm">// { name: 'redis', m
 <span class="fn">registerConnector</span>(<span class="str">"s3"</span>, <span class="kw">new</span> <span class="cls">S3Connector</span>(), { replace: <span class="kw">true</span> });
 
 <span class="cm">// 4 — Use it</span>
-<span class="kw">import</span> { getContainer } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-runtime"</span>;
+<span class="kw">import</span> { getContainer } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/runtime"</span>;
 <span class="kw">const</span> s3 = <span class="fn">getContainer</span>().connectors.s3; <span class="cm">// or getConnector("s3")</span>
 <span class="kw">const</span> client = <span class="kw">await</span> s3.<span class="fn">connect</span>(); <span class="cm">// live client (you own it)</span></pre></div>
   <p>It's now automatically in <code>healthCheckAll()</code>, gets uniform mode/describe/secret-masking, and is configurable via env. Override <code>aping</code> / <code>describe</code> when a cheaper probe or richer masked diagnostics exist.</p>
@@ -3673,8 +3673,8 @@ redis.<span class="fn">describe</span>(); <span class="cm">// { name: 'redis', m
 
   <a class="anchor" id="int-azure"></a>
   <h2>Azure OpenAI</h2>
-<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">AgentRunner</span>, <span class="cls">BaseAgent</span> } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-agent"</span>;
-<span class="kw">import</span> { <span class="cls">LLMClient</span>, <span class="cls">LLMConfig</span> } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-llm"</span>;
+<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">AgentRunner</span>, <span class="cls">BaseAgent</span> } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/agent"</span>;
+<span class="kw">import</span> { <span class="cls">LLMClient</span>, <span class="cls">LLMConfig</span> } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/llm"</span>;
 
 <span class="kw">const</span> config = <span class="kw">new</span> <span class="cls">LLMConfig</span>({
   model: <span class="str">"azure/gpt-4o"</span>,
@@ -3707,10 +3707,10 @@ LANGFUSE_HOST=http://localhost:3000</pre></div>
 
   <a class="anchor" id="int-observe"></a>
   <h2>Tracing wrappers</h2>
-  <p>Three wrappers create Langfuse spans for custom functions (TS difference: Python uses decorators; TS functions cannot be decorated, so each returns a wrapper) — all imported from <code>@shyftlabs/continuum-observability</code>.</p>
+  <p>Three wrappers create Langfuse spans for custom functions (TS difference: Python uses decorators; TS functions cannot be decorated, so each returns a wrapper) — all imported from <code>shyftlabs-continuum-ts/observability</code>.</p>
   <h3>observe() — generic span</h3>
   <p>Add custom spans to any async function:</p>
-<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { observe } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-observability"</span>;
+<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { observe } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/observability"</span>;
 
 <span class="cm">// TS difference: no function decorators, so observe() returns a wrapper</span>
 <span class="kw">const</span> preprocess = <span class="fn">observe</span>({ name: <span class="str">"preprocess_input"</span> })(<span class="kw">async</span> (text: string) =&gt;
@@ -3718,7 +3718,7 @@ LANGFUSE_HOST=http://localhost:3000</pre></div>
 );</pre></div>
 
   <h3>traceTool() — for tool / API functions</h3>
-<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { traceTool } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-observability"</span>;
+<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { traceTool } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/observability"</span>;
 
 <span class="cm">// creates a tool-type span with input/output captured</span>
 <span class="kw">const</span> searchProducts = <span class="fn">traceTool</span>({ name: <span class="str">"search_products"</span> })(<span class="kw">async</span> (query: string) =&gt;
@@ -3726,7 +3726,7 @@ LANGFUSE_HOST=http://localhost:3000</pre></div>
 );</pre></div>
 
   <h3>traceAgent() — for custom agent wrappers</h3>
-<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { traceAgent } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-observability"</span>;
+<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { traceAgent } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/observability"</span>;
 
 <span class="cm">// span tagged as agent-type in Langfuse</span>
 <span class="kw">const</span> runSpecialist = <span class="fn">traceAgent</span>({ name: <span class="str">"my-specialist"</span> })(<span class="kw">async</span> (input: string) =&gt; {
@@ -3873,7 +3873,7 @@ SMART_GATEWAY_DEFAULT_MODE=modest              <span class="cm"># strict | modes
   <a class="anchor" id="smart-code"></a>
   <h2>Agent code</h2>
   <p>From the agent's perspective, nothing changes. Set <code>agent_model</code> to a routing intent and optionally pick a mode.</p>
-<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">AgentRunner</span>, <span class="cls">BaseAgent</span> } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-agent"</span>;
+<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">AgentRunner</span>, <span class="cls">BaseAgent</span> } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/agent"</span>;
 
 <span class="cm">// Auto-routing, gateway picks the model per turn.</span>
 <span class="kw">const</span> agent = <span class="kw">new</span> <span class="cls">BaseAgent</span>({
@@ -3979,7 +3979,7 @@ console.<span class="fn">log</span>(response.content);</pre></div>
     <strong>Optional dependency.</strong> Tool Attention needs an embedding model (<code>embeddingModel</code>, default <code>all-MiniLM-L6-v2</code>), which is not installed by default. If not installed, tool-attention is silently disabled and all tools are loaded instead.
   </div>
 
-<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">ToolAttentionConfig</span> } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-tools/attention"</span>;
+<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">ToolAttentionConfig</span> } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/tools/attention"</span>;
 
 <span class="kw">const</span> agent = <span class="kw">new</span> <span class="cls">BaseAgent</span>({
   name: <span class="str">"ops"</span>,
@@ -4080,7 +4080,7 @@ console.<span class="fn">log</span>(response.content);</pre></div>
   <h2>PII filtering on memory writes</h2>
   <p>Continuum does not ship a built-in PII scrubber — you supply your own logic via <code>preStoreFilter</code>, which is offered each extracted fact before it is written. Return the fact to keep it; anything else drops it, and the row is never inserted. Note it is a <em>gate</em>, not a transformer: returning a rewritten string counts as a rejection rather than storing the rewrite. With no filter configured, facts are stored unmodified — the SDK ships no detector and will not guess.</p>
   <p>It fails closed. A filter that raises has said nothing about the fact, so the fact is not written; a broken detector therefore drops the harmless facts in that turn too, which is the trade against keeping everything when the thing meant to exclude content is unavailable. And it filters <em>facts</em>, not <em>inputs</em> — the text still reaches the model and the session transcript. For content that must never get that far, sanitise the message with an input scanner or set <code>infer=false</code>.</p>
-<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">AgentMemoryConfig</span> } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-agent"</span>;
+<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { <span class="cls">AgentMemoryConfig</span> } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/agent"</span>;
 
 <span class="cm">// preStoreFilter — runs over extracted facts; mask or drop PII before storage</span>
 <span class="kw">const</span> redactPii = (facts: string[]): string[] =&gt; facts.<span class="fn">map</span>((f) =&gt; f.<span class="fn">replace</span>(/\d{<span class="num">3</span>}-\d{<span class="num">2</span>}-\d{<span class="num">4</span>}/g, <span class="str">"[SSN]"</span>));
@@ -4099,7 +4099,7 @@ console.<span class="fn">log</span>(response.content);</pre></div>
 
   <a class="anchor" id="rs-eval"></a>
   <h2>Evaluation framework</h2>
-  <p>Continuum ships with two opt-in eval stacks (<code>pnpm add @shyftlabs/continuum-evaluation</code>):</p>
+ <p>Continuum ships with two opt-in eval stacks (<code>pnpm add shyftlabs-continuum-ts</code>):</p>
   <ul>
     <li><strong>DeepEval</strong> — criterion-based evaluation with customisable metrics (faithfulness, correctness, toxicity).</li>
     <li><strong>RAGAS</strong> — RAG-specific metrics (context precision, recall, answer relevance).</li>
@@ -4108,8 +4108,8 @@ console.<span class="fn">log</span>(response.content);</pre></div>
 
   <a class="anchor" id="rs-golden"></a>
   <h2>Golden datasets from Langfuse</h2>
-  <p>Build regression test sets directly from production traces. The <code>@shyftlabs/continuum-evaluation</code> module reads a Langfuse dataset (e.g. traces tagged <code>good_response</code> in the Langfuse UI, added to a dataset) as <code>EvalCase</code>s for a Vitest or CI gate.</p>
-<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { createEvaluatorAgent, <span class="cls">LangfuseDatasetClient</span> } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-evaluation"</span>;
+  <p>Build regression test sets directly from production traces. The <code>shyftlabs-continuum-ts/evaluation</code> module reads a Langfuse dataset (e.g. traces tagged <code>good_response</code> in the Langfuse UI, added to a dataset) as <code>EvalCase</code>s for a Vitest or CI gate.</p>
+<div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="kw">import</span> { createEvaluatorAgent, <span class="cls">LangfuseDatasetClient</span> } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/evaluation"</span>;
 
 <span class="cm">// Cases curated in Langfuse (e.g. traces tagged good_response, added to a dataset)</span>
 <span class="kw">const</span> cases = <span class="kw">await</span> <span class="kw">new</span> <span class="cls">LangfuseDatasetClient</span>(<span class="str">"shop-assistant-golden"</span>).<span class="fn">fetchCases</span>();
@@ -4263,9 +4263,9 @@ mcp.<span class="fn">registerTool</span>(
   <h2>5 · Agent + config</h2>
   <p>The agent connects to the MCP server, defines memory + session policy, and uses Smart Inference auto-routing.</p>
 <div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="cm">// playground/gateway-local-shop/agent.ts (excerpt)</span>
-<span class="kw">import</span> { <span class="cls">AgentConfig</span>, <span class="cls">AgentMemoryConfig</span>, <span class="cls">AgentMemoryScope</span>, <span class="cls">BaseAgent</span> } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-agent"</span>;
-<span class="kw">import</span> { <span class="cls">MCPServerStreamableHttp</span>, <span class="cls">ToolContextConfig</span>, <span class="cls">ToolContextVariable</span>, <span class="cls">ToolExecutor</span> } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-tools"</span>;
-<span class="kw">import</span> { <span class="cls">ToolAttentionConfig</span> } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-tools/attention"</span>;
+<span class="kw">import</span> { <span class="cls">AgentConfig</span>, <span class="cls">AgentMemoryConfig</span>, <span class="cls">AgentMemoryScope</span>, <span class="cls">BaseAgent</span> } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/agent"</span>;
+<span class="kw">import</span> { <span class="cls">MCPServerStreamableHttp</span>, <span class="cls">ToolContextConfig</span>, <span class="cls">ToolContextVariable</span>, <span class="cls">ToolExecutor</span> } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/tools"</span>;
+<span class="kw">import</span> { <span class="cls">ToolAttentionConfig</span> } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/tools/attention"</span>;
 
 <span class="kw">const</span> mcpServer = <span class="kw">new</span> <span class="cls">MCPServerStreamableHttp</span>({ url: <span class="str">"http://localhost:8888/mcp"</span> }, {
   contextConfig: <span class="kw">new</span> <span class="cls">ToolContextConfig</span>({
@@ -4304,7 +4304,7 @@ mcp.<span class="fn">registerTool</span>(
   <h3>CLI loop</h3>
 <div class="code-wrapper"><button class="copy-btn" onclick="copyCode(this)">copy</button><pre><span class="cm">// cli.ts</span>
 <span class="kw">import</span> { createInterface } <span class="kw">from</span> <span class="str">"node:readline/promises"</span>;
-<span class="kw">import</span> { <span class="cls">AgentRunner</span> } <span class="kw">from</span> <span class="str">"@shyftlabs/continuum-agent"</span>;
+<span class="kw">import</span> { <span class="cls">AgentRunner</span> } <span class="kw">from</span> <span class="str">"shyftlabs-continuum-ts/agent"</span>;
 <span class="kw">import</span> { agent, executor } <span class="kw">from</span> <span class="str">"./agent.js"</span>;
 
 <span class="kw">const</span> runner = <span class="kw">new</span> <span class="cls">AgentRunner</span>({ toolExecutor: executor });

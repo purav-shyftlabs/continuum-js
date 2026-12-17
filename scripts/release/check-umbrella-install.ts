@@ -1,7 +1,7 @@
-// Install check for the umbrella (no network to an LLM, nothing published): packs every published
-// package, installs the `shyftlabs-continuum` tarball with npm into an empty app (overrides point every
-// `@shyftlabs/continuum-*` dependency at its tarball), then runs a script that imports only
-// `shyftlabs-continuum` and runs one OpenAI and one Anthropic agent against a local HTTP stub.
+// Install check for the umbrella (no network to an LLM, nothing published): packs the one published
+// tarball (tools/pack-bundle.mjs, the internal packages inside it), installs it with npm into an empty
+// app, then runs a script that imports only
+// `shyftlabs-continuum-ts` and runs one OpenAI and one Anthropic agent against a local HTTP stub.
 // Prints the install size and package count. Needs `pnpm build` first.
 //   node scripts/release/check-umbrella-install.ts [dir with .tgz files]     (KEEP=1 keeps the app)
 import { execFileSync } from "node:child_process";
@@ -11,7 +11,7 @@ import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = fileURLToPath(new URL("../..", import.meta.url));
-const UMBRELLA = "shyftlabs-continuum";
+const UMBRELLA = "shyftlabs-continuum-ts";
 
 // The app's only import is the umbrella. Both vendor SDKs read their base URL from the environment,
 // so the stub answers the OpenAI chat-completions and the Anthropic messages calls.
@@ -60,7 +60,7 @@ try {
   let packDir = process.argv[2] ? resolve(process.argv[2]) : join(work, "pack");
   if (!process.argv[2]) {
     mkdirSync(packDir);
-    run("pnpm", ["-r", "--filter", "./packages/*", "pack", "--pack-destination", packDir], ROOT);
+    run("node", ["tools/pack-bundle.mjs", packDir], ROOT);
   }
   packDir = resolve(packDir);
   const tarballs = new Map<string, string>();

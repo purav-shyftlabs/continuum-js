@@ -1,5 +1,5 @@
 {
-  "name": "shyftlabs-continuum",
+  "name": "shyftlabs-continuum-ts",
   "version": "0.0.0",
   "description": "Continuum agent framework for JavaScript and TypeScript in one install: agents, workflows, OpenAI, Anthropic and Gemini providers, memory, sessions, MCP tools and observability, registered on import. Temporal runtime names live in ./temporal.",
   "keywords": [
@@ -46,6 +46,416 @@
         "default": "./dist/index.cjs"
       }
     },
+    "./agent": {
+      "import": {
+        "types": "./dist/agent.d.ts",
+        "default": "./dist/agent.js"
+      },
+      "require": {
+        "types": "./dist/agent.d.cts",
+        "default": "./dist/agent.cjs"
+      }
+    },
+    "./agent/smart-layer": {
+      "import": {
+        "types": "./dist/agent/smart-layer.d.ts",
+        "default": "./dist/agent/smart-layer.js"
+      },
+      "require": {
+        "types": "./dist/agent/smart-layer.d.cts",
+        "default": "./dist/agent/smart-layer.cjs"
+      }
+    },
+    "./agent/persistence": {
+      "import": {
+        "types": "./dist/agent/persistence.d.ts",
+        "default": "./dist/agent/persistence.js"
+      },
+      "require": {
+        "types": "./dist/agent/persistence.d.cts",
+        "default": "./dist/agent/persistence.cjs"
+      }
+    },
+    "./agent/handoff": {
+      "import": {
+        "types": "./dist/agent/handoff.d.ts",
+        "default": "./dist/agent/handoff.js"
+      },
+      "require": {
+        "types": "./dist/agent/handoff.d.cts",
+        "default": "./dist/agent/handoff.cjs"
+      }
+    },
+    "./agent/system-one-approval": {
+      "import": {
+        "types": "./dist/agent/system-one-approval.d.ts",
+        "default": "./dist/agent/system-one-approval.js"
+      },
+      "require": {
+        "types": "./dist/agent/system-one-approval.d.cts",
+        "default": "./dist/agent/system-one-approval.cjs"
+      }
+    },
+    "./agent/workflow": {
+      "import": {
+        "types": "./dist/agent/workflow.d.ts",
+        "default": "./dist/agent/workflow.js"
+      },
+      "require": {
+        "types": "./dist/agent/workflow.d.cts",
+        "default": "./dist/agent/workflow.cjs"
+      }
+    },
+    "./cli": {
+      "import": {
+        "types": "./dist/cli.d.ts",
+        "default": "./dist/cli.js"
+      },
+      "require": {
+        "types": "./dist/cli.d.cts",
+        "default": "./dist/cli.cjs"
+      }
+    },
+    "./connectors": {
+      "import": {
+        "types": "./dist/connectors.d.ts",
+        "default": "./dist/connectors.js"
+      },
+      "require": {
+        "types": "./dist/connectors.d.cts",
+        "default": "./dist/connectors.cjs"
+      }
+    },
+    "./connectors/redis": {
+      "import": {
+        "types": "./dist/connectors/redis.d.ts",
+        "default": "./dist/connectors/redis.js"
+      },
+      "require": {
+        "types": "./dist/connectors/redis.d.cts",
+        "default": "./dist/connectors/redis.cjs"
+      }
+    },
+    "./connectors/vector-store": {
+      "import": {
+        "types": "./dist/connectors/vector-store.d.ts",
+        "default": "./dist/connectors/vector-store.js"
+      },
+      "require": {
+        "types": "./dist/connectors/vector-store.d.cts",
+        "default": "./dist/connectors/vector-store.cjs"
+      }
+    },
+    "./connectors/temporal": {
+      "import": {
+        "types": "./dist/connectors/temporal.d.ts",
+        "default": "./dist/connectors/temporal.js"
+      },
+      "require": {
+        "types": "./dist/connectors/temporal.d.cts",
+        "default": "./dist/connectors/temporal.cjs"
+      }
+    },
+    "./connectors/langfuse": {
+      "import": {
+        "types": "./dist/connectors/langfuse.d.ts",
+        "default": "./dist/connectors/langfuse.js"
+      },
+      "require": {
+        "types": "./dist/connectors/langfuse.d.cts",
+        "default": "./dist/connectors/langfuse.cjs"
+      }
+    },
+    "./core": {
+      "import": {
+        "types": "./dist/core.d.ts",
+        "default": "./dist/core.js"
+      },
+      "require": {
+        "types": "./dist/core.d.cts",
+        "default": "./dist/core.cjs"
+      }
+    },
+    "./evaluation": {
+      "import": {
+        "types": "./dist/evaluation.d.ts",
+        "default": "./dist/evaluation.js"
+      },
+      "require": {
+        "types": "./dist/evaluation.d.cts",
+        "default": "./dist/evaluation.cjs"
+      }
+    },
+    "./evaluation/deepeval": {
+      "import": {
+        "types": "./dist/evaluation/deepeval.d.ts",
+        "default": "./dist/evaluation/deepeval.js"
+      },
+      "require": {
+        "types": "./dist/evaluation/deepeval.d.cts",
+        "default": "./dist/evaluation/deepeval.cjs"
+      }
+    },
+    "./evaluation/ragas": {
+      "import": {
+        "types": "./dist/evaluation/ragas.d.ts",
+        "default": "./dist/evaluation/ragas.js"
+      },
+      "require": {
+        "types": "./dist/evaluation/ragas.d.cts",
+        "default": "./dist/evaluation/ragas.cjs"
+      }
+    },
+    "./headroom": {
+      "import": {
+        "types": "./dist/headroom.d.ts",
+        "default": "./dist/headroom.js"
+      },
+      "require": {
+        "types": "./dist/headroom.d.cts",
+        "default": "./dist/headroom.cjs"
+      }
+    },
+    "./llm": {
+      "import": {
+        "types": "./dist/llm.d.ts",
+        "default": "./dist/llm.js"
+      },
+      "require": {
+        "types": "./dist/llm.d.cts",
+        "default": "./dist/llm.cjs"
+      }
+    },
+    "./llm/tokenizer": {
+      "import": {
+        "types": "./dist/llm/tokenizer.d.ts",
+        "default": "./dist/llm/tokenizer.js"
+      },
+      "require": {
+        "types": "./dist/llm/tokenizer.d.cts",
+        "default": "./dist/llm/tokenizer.cjs"
+      }
+    },
+    "./llm-anthropic": {
+      "import": {
+        "types": "./dist/llm-anthropic.d.ts",
+        "default": "./dist/llm-anthropic.js"
+      },
+      "require": {
+        "types": "./dist/llm-anthropic.d.cts",
+        "default": "./dist/llm-anthropic.cjs"
+      }
+    },
+    "./llm-anthropic/register": {
+      "import": {
+        "types": "./dist/llm-anthropic/register.d.ts",
+        "default": "./dist/llm-anthropic/register.js"
+      },
+      "require": {
+        "types": "./dist/llm-anthropic/register.d.cts",
+        "default": "./dist/llm-anthropic/register.cjs"
+      }
+    },
+    "./llm-openai": {
+      "import": {
+        "types": "./dist/llm-openai.d.ts",
+        "default": "./dist/llm-openai.js"
+      },
+      "require": {
+        "types": "./dist/llm-openai.d.cts",
+        "default": "./dist/llm-openai.cjs"
+      }
+    },
+    "./llm-openai/register": {
+      "import": {
+        "types": "./dist/llm-openai/register.d.ts",
+        "default": "./dist/llm-openai/register.js"
+      },
+      "require": {
+        "types": "./dist/llm-openai/register.d.cts",
+        "default": "./dist/llm-openai/register.cjs"
+      }
+    },
+    "./memory": {
+      "import": {
+        "types": "./dist/memory.d.ts",
+        "default": "./dist/memory.js"
+      },
+      "require": {
+        "types": "./dist/memory.d.cts",
+        "default": "./dist/memory.cjs"
+      }
+    },
+    "./memory-mem0": {
+      "import": {
+        "types": "./dist/memory-mem0.d.ts",
+        "default": "./dist/memory-mem0.js"
+      },
+      "require": {
+        "types": "./dist/memory-mem0.d.cts",
+        "default": "./dist/memory-mem0.cjs"
+      }
+    },
+    "./observability": {
+      "import": {
+        "types": "./dist/observability.d.ts",
+        "default": "./dist/observability.js"
+      },
+      "require": {
+        "types": "./dist/observability.d.cts",
+        "default": "./dist/observability.cjs"
+      }
+    },
+    "./observability/providers": {
+      "import": {
+        "types": "./dist/observability/providers.d.ts",
+        "default": "./dist/observability/providers.js"
+      },
+      "require": {
+        "types": "./dist/observability/providers.d.cts",
+        "default": "./dist/observability/providers.cjs"
+      }
+    },
+    "./observability/data-redaction": {
+      "import": {
+        "types": "./dist/observability/data-redaction.d.ts",
+        "default": "./dist/observability/data-redaction.js"
+      },
+      "require": {
+        "types": "./dist/observability/data-redaction.d.cts",
+        "default": "./dist/observability/data-redaction.cjs"
+      }
+    },
+    "./observability/metrics": {
+      "import": {
+        "types": "./dist/observability/metrics.d.ts",
+        "default": "./dist/observability/metrics.js"
+      },
+      "require": {
+        "types": "./dist/observability/metrics.d.cts",
+        "default": "./dist/observability/metrics.cjs"
+      }
+    },
+    "./observability/compat": {
+      "import": {
+        "types": "./dist/observability/compat.d.ts",
+        "default": "./dist/observability/compat.js"
+      },
+      "require": {
+        "types": "./dist/observability/compat.d.cts",
+        "default": "./dist/observability/compat.cjs"
+      }
+    },
+    "./runtime": {
+      "import": {
+        "types": "./dist/runtime.d.ts",
+        "default": "./dist/runtime.js"
+      },
+      "require": {
+        "types": "./dist/runtime.d.cts",
+        "default": "./dist/runtime.cjs"
+      }
+    },
+    "./runtime/core": {
+      "import": {
+        "types": "./dist/runtime/core.d.ts",
+        "default": "./dist/runtime/core.js"
+      },
+      "require": {
+        "types": "./dist/runtime/core.d.cts",
+        "default": "./dist/runtime/core.cjs"
+      }
+    },
+    "./runtime/compat": {
+      "import": {
+        "types": "./dist/runtime/compat.d.ts",
+        "default": "./dist/runtime/compat.js"
+      },
+      "require": {
+        "types": "./dist/runtime/compat.d.cts",
+        "default": "./dist/runtime/compat.cjs"
+      }
+    },
+    "./session": {
+      "import": {
+        "types": "./dist/session.d.ts",
+        "default": "./dist/session.js"
+      },
+      "require": {
+        "types": "./dist/session.d.cts",
+        "default": "./dist/session.cjs"
+      }
+    },
+    "./session-redis": {
+      "import": {
+        "types": "./dist/session-redis.d.ts",
+        "default": "./dist/session-redis.js"
+      },
+      "require": {
+        "types": "./dist/session-redis.d.cts",
+        "default": "./dist/session-redis.cjs"
+      }
+    },
+    "./session-redis/upstash": {
+      "import": {
+        "types": "./dist/session-redis/upstash.d.ts",
+        "default": "./dist/session-redis/upstash.js"
+      },
+      "require": {
+        "types": "./dist/session-redis/upstash.d.cts",
+        "default": "./dist/session-redis/upstash.cjs"
+      }
+    },
+    "./system-one": {
+      "import": {
+        "types": "./dist/system-one.d.ts",
+        "default": "./dist/system-one.js"
+      },
+      "require": {
+        "types": "./dist/system-one.d.cts",
+        "default": "./dist/system-one.cjs"
+      }
+    },
+    "./system-one/backends/jev": {
+      "import": {
+        "types": "./dist/system-one/backends/jev.d.ts",
+        "default": "./dist/system-one/backends/jev.js"
+      },
+      "require": {
+        "types": "./dist/system-one/backends/jev.d.cts",
+        "default": "./dist/system-one/backends/jev.cjs"
+      }
+    },
+    "./system-one/backends/local-nli": {
+      "import": {
+        "types": "./dist/system-one/backends/local-nli.d.ts",
+        "default": "./dist/system-one/backends/local-nli.js"
+      },
+      "require": {
+        "types": "./dist/system-one/backends/local-nli.d.cts",
+        "default": "./dist/system-one/backends/local-nli.cjs"
+      }
+    },
+    "./system-one/backends/typed-wire": {
+      "import": {
+        "types": "./dist/system-one/backends/typed-wire.d.ts",
+        "default": "./dist/system-one/backends/typed-wire.js"
+      },
+      "require": {
+        "types": "./dist/system-one/backends/typed-wire.d.cts",
+        "default": "./dist/system-one/backends/typed-wire.cjs"
+      }
+    },
+    "./system-one/testing": {
+      "import": {
+        "types": "./dist/system-one/testing.d.ts",
+        "default": "./dist/system-one/testing.js"
+      },
+      "require": {
+        "types": "./dist/system-one/testing.d.cts",
+        "default": "./dist/system-one/testing.cjs"
+      }
+    },
     "./temporal": {
       "import": {
         "types": "./dist/temporal.d.ts",
@@ -56,6 +466,186 @@
         "default": "./dist/temporal.cjs"
       }
     },
+    "./temporal/types": {
+      "import": {
+        "types": "./dist/temporal/types.d.ts",
+        "default": "./dist/temporal/types.js"
+      },
+      "require": {
+        "types": "./dist/temporal/types.d.cts",
+        "default": "./dist/temporal/types.cjs"
+      }
+    },
+    "./temporal/workflows": {
+      "import": {
+        "types": "./dist/temporal/workflows.d.ts",
+        "default": "./dist/temporal/workflows.js"
+      },
+      "require": {
+        "types": "./dist/temporal/workflows.d.cts",
+        "default": "./dist/temporal/workflows.cjs"
+      }
+    },
+    "./tools": {
+      "import": {
+        "types": "./dist/tools.d.ts",
+        "default": "./dist/tools.js"
+      },
+      "require": {
+        "types": "./dist/tools.d.cts",
+        "default": "./dist/tools.cjs"
+      }
+    },
+    "./tools/exceptions": {
+      "import": {
+        "types": "./dist/tools/exceptions.d.ts",
+        "default": "./dist/tools/exceptions.js"
+      },
+      "require": {
+        "types": "./dist/tools/exceptions.d.cts",
+        "default": "./dist/tools/exceptions.cjs"
+      }
+    },
+    "./tools/types": {
+      "import": {
+        "types": "./dist/tools/types.d.ts",
+        "default": "./dist/tools/types.js"
+      },
+      "require": {
+        "types": "./dist/tools/types.d.cts",
+        "default": "./dist/tools/types.cjs"
+      }
+    },
+    "./tools/schema": {
+      "import": {
+        "types": "./dist/tools/schema.d.ts",
+        "default": "./dist/tools/schema.js"
+      },
+      "require": {
+        "types": "./dist/tools/schema.d.cts",
+        "default": "./dist/tools/schema.cjs"
+      }
+    },
+    "./tools/naming": {
+      "import": {
+        "types": "./dist/tools/naming.d.ts",
+        "default": "./dist/tools/naming.js"
+      },
+      "require": {
+        "types": "./dist/tools/naming.d.cts",
+        "default": "./dist/tools/naming.cjs"
+      }
+    },
+    "./tools/hardening": {
+      "import": {
+        "types": "./dist/tools/hardening.d.ts",
+        "default": "./dist/tools/hardening.js"
+      },
+      "require": {
+        "types": "./dist/tools/hardening.d.cts",
+        "default": "./dist/tools/hardening.cjs"
+      }
+    },
+    "./tools/pinning": {
+      "import": {
+        "types": "./dist/tools/pinning.d.ts",
+        "default": "./dist/tools/pinning.js"
+      },
+      "require": {
+        "types": "./dist/tools/pinning.d.cts",
+        "default": "./dist/tools/pinning.cjs"
+      }
+    },
+    "./tools/pinning-fs": {
+      "import": {
+        "types": "./dist/tools/pinning-fs.d.ts",
+        "default": "./dist/tools/pinning-fs.js"
+      },
+      "require": {
+        "types": "./dist/tools/pinning-fs.d.cts",
+        "default": "./dist/tools/pinning-fs.cjs"
+      }
+    },
+    "./tools/mcp": {
+      "import": {
+        "types": "./dist/tools/mcp.d.ts",
+        "default": "./dist/tools/mcp.js"
+      },
+      "require": {
+        "types": "./dist/tools/mcp.d.cts",
+        "default": "./dist/tools/mcp.cjs"
+      }
+    },
+    "./tools/util": {
+      "import": {
+        "types": "./dist/tools/util.d.ts",
+        "default": "./dist/tools/util.js"
+      },
+      "require": {
+        "types": "./dist/tools/util.d.cts",
+        "default": "./dist/tools/util.cjs"
+      }
+    },
+    "./tools/executor": {
+      "import": {
+        "types": "./dist/tools/executor.d.ts",
+        "default": "./dist/tools/executor.js"
+      },
+      "require": {
+        "types": "./dist/tools/executor.d.cts",
+        "default": "./dist/tools/executor.cjs"
+      }
+    },
+    "./tools/attention": {
+      "import": {
+        "types": "./dist/tools/attention.d.ts",
+        "default": "./dist/tools/attention.js"
+      },
+      "require": {
+        "types": "./dist/tools/attention.d.cts",
+        "default": "./dist/tools/attention.cjs"
+      }
+    },
+    "./trace": {
+      "import": {
+        "types": "./dist/trace.d.ts",
+        "default": "./dist/trace.js"
+      },
+      "require": {
+        "types": "./dist/trace.d.cts",
+        "default": "./dist/trace.cjs"
+      }
+    },
+    "./trace/recorder": {
+      "import": {
+        "types": "./dist/trace/recorder.d.ts",
+        "default": "./dist/trace/recorder.js"
+      },
+      "require": {
+        "types": "./dist/trace/recorder.d.cts",
+        "default": "./dist/trace/recorder.cjs"
+      }
+    },
+    "./trace/store": {
+      "import": {
+        "types": "./dist/trace/store.d.ts",
+        "default": "./dist/trace/store.js"
+      },
+      "require": {
+        "types": "./dist/trace/store.d.cts",
+        "default": "./dist/trace/store.cjs"
+      }
+    },
+    "./trace/config": {
+      "import": {
+        "types": "./dist/trace/config.d.ts",
+        "default": "./dist/trace/config.js"
+      },
+      "require": {
+        "types": "./dist/trace/config.d.cts",
+        "default": "./dist/trace/config.cjs"
+      }
+    },
     "./package.json": "./package.json"
   },
   "main": "./dist/index.cjs",
@@ -63,8 +653,185 @@
   "types": "./dist/index.d.ts",
   "typesVersions": {
     "*": {
+      "agent": [
+        "./dist/agent.d.cts"
+      ],
+      "agent/smart-layer": [
+        "./dist/agent/smart-layer.d.cts"
+      ],
+      "agent/persistence": [
+        "./dist/agent/persistence.d.cts"
+      ],
+      "agent/handoff": [
+        "./dist/agent/handoff.d.cts"
+      ],
+      "agent/system-one-approval": [
+        "./dist/agent/system-one-approval.d.cts"
+      ],
+      "agent/workflow": [
+        "./dist/agent/workflow.d.cts"
+      ],
+      "cli": [
+        "./dist/cli.d.cts"
+      ],
+      "connectors": [
+        "./dist/connectors.d.cts"
+      ],
+      "connectors/redis": [
+        "./dist/connectors/redis.d.cts"
+      ],
+      "connectors/vector-store": [
+        "./dist/connectors/vector-store.d.cts"
+      ],
+      "connectors/temporal": [
+        "./dist/connectors/temporal.d.cts"
+      ],
+      "connectors/langfuse": [
+        "./dist/connectors/langfuse.d.cts"
+      ],
+      "core": [
+        "./dist/core.d.cts"
+      ],
+      "evaluation": [
+        "./dist/evaluation.d.cts"
+      ],
+      "evaluation/deepeval": [
+        "./dist/evaluation/deepeval.d.cts"
+      ],
+      "evaluation/ragas": [
+        "./dist/evaluation/ragas.d.cts"
+      ],
+      "headroom": [
+        "./dist/headroom.d.cts"
+      ],
+      "llm": [
+        "./dist/llm.d.cts"
+      ],
+      "llm/tokenizer": [
+        "./dist/llm/tokenizer.d.cts"
+      ],
+      "llm-anthropic": [
+        "./dist/llm-anthropic.d.cts"
+      ],
+      "llm-anthropic/register": [
+        "./dist/llm-anthropic/register.d.cts"
+      ],
+      "llm-openai": [
+        "./dist/llm-openai.d.cts"
+      ],
+      "llm-openai/register": [
+        "./dist/llm-openai/register.d.cts"
+      ],
+      "memory": [
+        "./dist/memory.d.cts"
+      ],
+      "memory-mem0": [
+        "./dist/memory-mem0.d.cts"
+      ],
+      "observability": [
+        "./dist/observability.d.cts"
+      ],
+      "observability/providers": [
+        "./dist/observability/providers.d.cts"
+      ],
+      "observability/data-redaction": [
+        "./dist/observability/data-redaction.d.cts"
+      ],
+      "observability/metrics": [
+        "./dist/observability/metrics.d.cts"
+      ],
+      "observability/compat": [
+        "./dist/observability/compat.d.cts"
+      ],
+      "runtime": [
+        "./dist/runtime.d.cts"
+      ],
+      "runtime/core": [
+        "./dist/runtime/core.d.cts"
+      ],
+      "runtime/compat": [
+        "./dist/runtime/compat.d.cts"
+      ],
+      "session": [
+        "./dist/session.d.cts"
+      ],
+      "session-redis": [
+        "./dist/session-redis.d.cts"
+      ],
+      "session-redis/upstash": [
+        "./dist/session-redis/upstash.d.cts"
+      ],
+      "system-one": [
+        "./dist/system-one.d.cts"
+      ],
+      "system-one/backends/jev": [
+        "./dist/system-one/backends/jev.d.cts"
+      ],
+      "system-one/backends/local-nli": [
+        "./dist/system-one/backends/local-nli.d.cts"
+      ],
+      "system-one/backends/typed-wire": [
+        "./dist/system-one/backends/typed-wire.d.cts"
+      ],
+      "system-one/testing": [
+        "./dist/system-one/testing.d.cts"
+      ],
       "temporal": [
         "./dist/temporal.d.cts"
+      ],
+      "temporal/types": [
+        "./dist/temporal/types.d.cts"
+      ],
+      "temporal/workflows": [
+        "./dist/temporal/workflows.d.cts"
+      ],
+      "tools": [
+        "./dist/tools.d.cts"
+      ],
+      "tools/exceptions": [
+        "./dist/tools/exceptions.d.cts"
+      ],
+      "tools/types": [
+        "./dist/tools/types.d.cts"
+      ],
+      "tools/schema": [
+        "./dist/tools/schema.d.cts"
+      ],
+      "tools/naming": [
+        "./dist/tools/naming.d.cts"
+      ],
+      "tools/hardening": [
+        "./dist/tools/hardening.d.cts"
+      ],
+      "tools/pinning": [
+        "./dist/tools/pinning.d.cts"
+      ],
+      "tools/pinning-fs": [
+        "./dist/tools/pinning-fs.d.cts"
+      ],
+      "tools/mcp": [
+        "./dist/tools/mcp.d.cts"
+      ],
+      "tools/util": [
+        "./dist/tools/util.d.cts"
+      ],
+      "tools/executor": [
+        "./dist/tools/executor.d.cts"
+      ],
+      "tools/attention": [
+        "./dist/tools/attention.d.cts"
+      ],
+      "trace": [
+        "./dist/trace.d.cts"
+      ],
+      "trace/recorder": [
+        "./dist/trace/recorder.d.cts"
+      ],
+      "trace/store": [
+        "./dist/trace/store.d.cts"
+      ],
+      "trace/config": [
+        "./dist/trace/config.d.cts"
       ]
     }
   },
@@ -76,7 +843,7 @@
     "README.md"
   ],
   "scripts": {
-    "build": "tsup",
+    "build": "tsup && node scripts/write-dts.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run --project unit --dir test"
   },
@@ -85,8 +852,11 @@
     "@modelcontextprotocol/sdk": ">=1.32.2 <2",
     "@qdrant/js-client-rest": ">=1.18.0 <2",
     "@shyftlabs/continuum-agent": "workspace:*",
+    "@shyftlabs/continuum-cli": "workspace:*",
+    "@shyftlabs/continuum-connectors": "workspace:*",
     "@shyftlabs/continuum-core": "workspace:*",
     "@shyftlabs/continuum-evaluation": "workspace:*",
+    "@shyftlabs/continuum-headroom": "workspace:*",
     "@shyftlabs/continuum-llm": "workspace:*",
     "@shyftlabs/continuum-llm-anthropic": "workspace:*",
     "@shyftlabs/continuum-llm-openai": "workspace:*",
@@ -96,8 +866,10 @@
     "@shyftlabs/continuum-runtime": "workspace:*",
     "@shyftlabs/continuum-session": "workspace:*",
     "@shyftlabs/continuum-session-redis": "workspace:*",
+    "@shyftlabs/continuum-system-one": "workspace:*",
     "@shyftlabs/continuum-temporal": "workspace:*",
     "@shyftlabs/continuum-tools": "workspace:*",
+    "@shyftlabs/continuum-trace": "workspace:*",
     "ioredis": ">=5.11.1 <6",
     "langfuse": ">=3.39.2 <4",
     "mem0ai": "3.3.1",
@@ -129,5 +901,8 @@
   "publishConfig": {
     "access": "public",
     "provenance": true
+  },
+  "bin": {
+    "continuum": "dist/cli/bin.js"
   }
 }

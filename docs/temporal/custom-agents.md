@@ -6,7 +6,7 @@ execution time. Any `BaseAgent` works — including workflow agents like
 the worker spins up an activity.
 
 ```ts
-import { AgentRegistry, getAgentRegistry, resetAgentRegistry } from "shyftlabs-continuum/temporal";
+import { AgentRegistry, getAgentRegistry, resetAgentRegistry } from "shyftlabs-continuum-ts/temporal";
 ```
 
 The registry lives **in the worker process**: activities run there and read the process-global
@@ -17,8 +17,8 @@ registry. Callers that only submit workflows do not need to register anything.
 ## 1 · Register agents
 
 ```ts
-import { BaseAgent } from "shyftlabs-continuum";
-import { getAgentRegistry } from "shyftlabs-continuum/temporal";
+import { BaseAgent } from "shyftlabs-continuum-ts";
+import { getAgentRegistry } from "shyftlabs-continuum-ts/temporal";
 
 const registry = getAgentRegistry();               // process-wide singleton
 
@@ -40,8 +40,8 @@ registry.register(
 Or batch:
 
 ```ts
-import type { BaseAgent } from "shyftlabs-continuum";
-import { getAgentRegistry } from "shyftlabs-continuum/temporal";
+import type { BaseAgent } from "shyftlabs-continuum-ts";
+import { getAgentRegistry } from "shyftlabs-continuum-ts/temporal";
 
 declare const summarizer: BaseAgent, translator: BaseAgent, reviewer: BaseAgent;
 getAgentRegistry().registerMany([summarizer, translator, reviewer]);
@@ -72,7 +72,7 @@ unique across all registered agents.
 
 > **TS difference.** `getRunner()` without a factory throws *"No runner factory set"* instead of
 > building a default `AgentRunner()`: the registry is part of the dependency-free
-> `@shyftlabs/continuum-temporal/types` entry and cannot import `@shyftlabs/continuum-agent`. Every worker sets a
+> `shyftlabs-continuum-ts/temporal/types` entry and cannot import `shyftlabs-continuum-ts/agent`. Every worker sets a
 > factory (§3).
 
 ---
@@ -83,8 +83,8 @@ Activities build their runner through the registry's `runnerFactory`. To share a
 session client, or custom container, build the runner with it:
 
 ```ts
-import { AgentRunner, Container, ContainerConfig } from "shyftlabs-continuum";
-import { getAgentRegistry } from "shyftlabs-continuum/temporal";
+import { AgentRunner, Container, ContainerConfig } from "shyftlabs-continuum-ts";
+import { getAgentRegistry } from "shyftlabs-continuum-ts/temporal";
 
 const container = new Container(new ContainerConfig({ enableMemory: true, enableSession: true }));
 
@@ -102,8 +102,8 @@ Workflow agents (`SequentialAgent`, `RouterAgent`, etc.) are themselves
 `BaseAgent` subclasses, so they register the same way:
 
 ```ts
-import { BaseAgent, createSequentialAgent } from "shyftlabs-continuum";
-import { getAgentRegistry, WorkflowInput } from "shyftlabs-continuum/temporal";
+import { BaseAgent, createSequentialAgent } from "shyftlabs-continuum-ts";
+import { getAgentRegistry, WorkflowInput } from "shyftlabs-continuum-ts/temporal";
 
 const researcher = new BaseAgent({ name: "researcher", instructions: "…" });
 const writer = new BaseAgent({ name: "writer", instructions: "…" });
@@ -144,7 +144,7 @@ error result; the workflow then decides what to do based on its step config.
 ## 6 · Exception: `AgentNotRegisteredError`
 
 ```ts
-import { AgentNotRegisteredError } from "shyftlabs-continuum/temporal";
+import { AgentNotRegisteredError } from "shyftlabs-continuum-ts/temporal";
 ```
 
 Thrown when a workflow references an unknown `agent_name`. Carries
@@ -158,8 +158,8 @@ debugging (snake_case keys, the same as Python's context dict).
 ### Per-environment agents
 
 ```ts
-import { BaseAgent } from "shyftlabs-continuum";
-import { getAgentRegistry } from "shyftlabs-continuum/temporal";
+import { BaseAgent } from "shyftlabs-continuum-ts";
+import { getAgentRegistry } from "shyftlabs-continuum-ts/temporal";
 
 const productionAgents = (): BaseAgent[] => [
   new BaseAgent({ name: "summarizer", model: "gpt-4o", instructions: "…" }),
@@ -177,8 +177,8 @@ getAgentRegistry().registerMany(process.env.NODE_ENV === "production" ? producti
 ### Hot-replacing an agent
 
 ```ts
-import { BaseAgent } from "shyftlabs-continuum";
-import { getAgentRegistry } from "shyftlabs-continuum/temporal";
+import { BaseAgent } from "shyftlabs-continuum-ts";
+import { getAgentRegistry } from "shyftlabs-continuum-ts/temporal";
 
 getAgentRegistry().register(new BaseAgent({ name: "summarizer", instructions: "<v2 prompt>" }));
 ```
@@ -190,7 +190,7 @@ history deterministically.
 ### Tests
 
 ```ts
-import { resetAgentRegistry } from "shyftlabs-continuum/temporal";
+import { resetAgentRegistry } from "shyftlabs-continuum-ts/temporal";
 import { beforeEach } from "vitest";
 
 beforeEach(() => {

@@ -15,15 +15,15 @@ This doc covers:
 Install:
 
 ```bash
-pnpm add @shyftlabs/continuum-memory @shyftlabs/continuum-memory-mem0 mem0ai
+pnpm add shyftlabs-continuum-ts
 ```
 
 > **TS difference:** the mem0 provider is the npm `mem0ai` package (mem0's own
-> TypeScript SDK), wrapped by `@shyftlabs/continuum-memory-mem0`. It is an optional peer:
-> `@shyftlabs/continuum-memory` holds the client, config, scopes and types, and importing
-> `@shyftlabs/continuum-memory-mem0` registers the `"mem0"` provider.
+> TypeScript SDK), wrapped by `shyftlabs-continuum-ts/memory-mem0`. It is an optional peer:
+> `shyftlabs-continuum-ts/memory` holds the client, config, scopes and types, and importing
+> `shyftlabs-continuum-ts/memory-mem0` registers the `"mem0"` provider.
 > `MemoryClient.create()` does that import for you. The Python config dict
-> (`to_mem0_config()`) is kept byte-for-byte; `@shyftlabs/continuum-memory-mem0` converts it to
+> (`to_mem0_config()`) is kept byte-for-byte; `shyftlabs-continuum-ts/memory-mem0` converts it to
 > mem0ai's camelCase options, and memories written by either SDK are readable by the other.
 
 ---
@@ -31,9 +31,9 @@ pnpm add @shyftlabs/continuum-memory @shyftlabs/continuum-memory-mem0 mem0ai
 ## 1 · Quick start
 
 ```ts
-import { MemoryClient, MemoryConfig } from "@shyftlabs/continuum-memory";
+import { MemoryClient, MemoryConfig } from "shyftlabs-continuum-ts/memory";
 
-// create() loads @shyftlabs/continuum-memory-mem0 (registers "mem0") before building the client.
+// create() loads shyftlabs-continuum-ts/memory-mem0 (registers "mem0") before building the client.
 const client = await MemoryClient.create({ config: new MemoryConfig() }); // uses env defaults
 
 // Add memories from a conversation (mem0 extracts facts via LLM)
@@ -55,7 +55,7 @@ for (const entry of result.results) {
 In an agent:
 
 ```ts
-import { AgentMemoryConfig, BaseAgent, MemoryScope } from "@shyftlabs/continuum-agent";
+import { AgentMemoryConfig, BaseAgent, MemoryScope } from "shyftlabs-continuum-ts/agent";
 
 const agent = new BaseAgent({
   name: "assistant",
@@ -79,10 +79,10 @@ facts back.
 
 ## 2 · `MemoryClient`
 
-`import { MemoryClient } from "@shyftlabs/continuum-memory"`
+`import { MemoryClient } from "shyftlabs-continuum-ts/memory"`
 
 ```ts
-import { MemoryClient } from "@shyftlabs/continuum-memory";
+import { MemoryClient } from "shyftlabs-continuum-ts/memory";
 
 new MemoryClient({
   config: null,          // MemoryConfig; default new MemoryConfig()
@@ -92,7 +92,7 @@ new MemoryClient({
 ```
 
 `new MemoryClient()` builds the provider from the registry, so
-`@shyftlabs/continuum-memory-mem0` must have been imported first;
+`shyftlabs-continuum-ts/memory-mem0` must have been imported first;
 `await MemoryClient.create(options)` imports it for you.
 
 ### Properties
@@ -134,7 +134,7 @@ Python mem0's keys (`old_memory`, `new_memory`, `event`, boolean `is_deleted`,
 ### Context manager
 
 ```ts
-import { MemoryClient } from "@shyftlabs/continuum-memory";
+import { MemoryClient } from "shyftlabs-continuum-ts/memory";
 
 {
   await using client = await MemoryClient.create();
@@ -154,7 +154,7 @@ import {
   getGlobalMemoryClient,
   initializeGlobalMemory,
   resetGlobalMemory,
-} from "@shyftlabs/continuum-memory";
+} from "shyftlabs-continuum-ts/memory";
 
 initializeGlobalMemory();                 // uses env defaults; returns boolean
 const client = getGlobalMemoryClient();   // auto-inits on first call
@@ -165,7 +165,7 @@ resetGlobalMemory();                      // for tests
 
 ## 3 · `MemoryConfig`
 
-`import { MemoryConfig } from "@shyftlabs/continuum-memory"`
+`import { MemoryConfig } from "shyftlabs-continuum-ts/memory"`
 
 A class whose fields default from `settings`. The field names are the Python
 ones (snake_case), because the config is serialised to mem0's config dict and
@@ -198,7 +198,7 @@ compared across SDKs.
 | `custom_config` | `Record<string, unknown>` | `{}` | Advanced mem0 overrides |
 
 ```ts
-import { MemoryConfig } from "@shyftlabs/continuum-memory";
+import { MemoryConfig } from "shyftlabs-continuum-ts/memory";
 
 const config = new MemoryConfig({ vector_store_provider: "qdrant", search_limit: 10 });
 config.is_configured();
@@ -218,7 +218,7 @@ package you import from.
 
 ### 4.1 The enum used by agents
 
-`import { MemoryScope } from "@shyftlabs/continuum-agent"` (re-exported by `shyftlabs-continuum` as `AgentMemoryScope`)
+`import { MemoryScope } from "shyftlabs-continuum-ts/agent"` (re-exported by `shyftlabs-continuum-ts` as `AgentMemoryScope`)
 
 ```ts nocheck
 const MemoryScope = {
@@ -240,7 +240,7 @@ This is what you pass to `new AgentMemoryConfig({ searchScope: MemoryScope.USER 
 
 ### 4.2 The class used at the memory layer
 
-`import { MemoryIsolationLevel, MemoryScope } from "@shyftlabs/continuum-memory"`
+`import { MemoryIsolationLevel, MemoryScope } from "shyftlabs-continuum-ts/memory"`
 
 The memory package's `MemoryScope` is a **class** carrying real
 identifiers, not an enum.
@@ -257,7 +257,7 @@ class MemoryScope {
 Factories:
 
 ```ts
-import { MemoryScope } from "@shyftlabs/continuum-memory";
+import { MemoryScope } from "shyftlabs-continuum-ts/memory";
 
 MemoryScope.shared();                     // agent_id = "shared"
 MemoryScope.user("user-123");
@@ -285,7 +285,7 @@ they are what mem0 stores.
 ### Custom scope registry
 
 ```ts
-import { registerScope } from "@shyftlabs/continuum-memory";
+import { registerScope } from "shyftlabs-continuum-ts/memory";
 
 registerScope("organization", {
   requiredField: "org_id",
@@ -300,7 +300,7 @@ registerScope("organization", {
 
 ## 5 · Types
 
-`import { MemoryAddResult, MemoryEntry, MemoryFilter, MemoryMetadata, MemorySearchResult } from "@shyftlabs/continuum-memory"`
+`import { MemoryAddResult, MemoryEntry, MemoryFilter, MemoryMetadata, MemorySearchResult } from "shyftlabs-continuum-ts/memory"`
 
 ### `MemoryEntry`
 - `id: string`
@@ -336,7 +336,7 @@ For `search(query, { filters })`: `userId`, `agentId`, `conversationId`, `catego
 
 ## 6 · Intelligent memory layer
 
-`import { IntelligenceConfig, IntelligentMemoryClient } from "@shyftlabs/continuum-memory"`
+`import { IntelligenceConfig, IntelligentMemoryClient } from "shyftlabs-continuum-ts/memory"`
 
 Adds four behaviours on top of mem0:
 
@@ -349,7 +349,7 @@ Adds four behaviours on top of mem0:
 ### Config
 
 ```ts
-import { IntelligenceConfig } from "@shyftlabs/continuum-memory";
+import { IntelligenceConfig } from "shyftlabs-continuum-ts/memory";
 
 new IntelligenceConfig({
   enable_entity_memory: true,
@@ -387,7 +387,7 @@ without `importance` and a `WARNING` is logged. Search re-ranking and
 ### Use it
 
 ```ts
-import { IntelligenceConfig, IntelligentMemoryClient, MemoryConfig } from "@shyftlabs/continuum-memory";
+import { IntelligenceConfig, IntelligentMemoryClient, MemoryConfig } from "shyftlabs-continuum-ts/memory";
 
 const client = await IntelligentMemoryClient.create({
   config: new MemoryConfig(),
@@ -398,8 +398,8 @@ const client = await IntelligentMemoryClient.create({
 You can wire it into the container in place of the default `MemoryClient`:
 
 ```ts
-import { IntelligentMemoryClient } from "@shyftlabs/continuum-memory";
-import { getContainer } from "@shyftlabs/continuum-runtime";
+import { IntelligentMemoryClient } from "shyftlabs-continuum-ts/memory";
+import { getContainer } from "shyftlabs-continuum-ts/runtime";
 
 getContainer().setMemoryClient(await IntelligentMemoryClient.create());
 ```
@@ -408,13 +408,13 @@ getContainer().setMemoryClient(await IntelligentMemoryClient.create());
 
 ## 7 · Provider system
 
-`import { BaseMemoryProvider, createProvider, getProviderClass, listProviders, registerProvider } from "@shyftlabs/continuum-memory"`
+`import { BaseMemoryProvider, createProvider, getProviderClass, listProviders, registerProvider } from "shyftlabs-continuum-ts/memory"`
 
 ```ts
-import "@shyftlabs/continuum-memory-mem0";
-import { createProvider, listProviders, MemoryConfig } from "@shyftlabs/continuum-memory";
+import "shyftlabs-continuum-ts/memory-mem0";
+import { createProvider, listProviders, MemoryConfig } from "shyftlabs-continuum-ts/memory";
 
-console.log(listProviders()); // ["mem0"] once @shyftlabs/continuum-memory-mem0 is loaded and mem0ai is installed
+console.log(listProviders()); // ["mem0"] once shyftlabs-continuum-ts/memory-mem0 is loaded and mem0ai is installed
 const provider = createProvider("mem0", new MemoryConfig());
 ```
 
@@ -430,7 +430,7 @@ import {
   MemoryConfig,
   type MemoryProviderClass,
   registerProvider,
-} from "@shyftlabs/continuum-memory";
+} from "shyftlabs-continuum-ts/memory";
 
 declare const MyProvider: MemoryProviderClass; // class MyProvider extends BaseMemoryProvider { ... }
 
@@ -446,7 +446,7 @@ const client = new MemoryClient({ config: new MemoryConfig({ provider: "my" }) }
 
 ## 8 · Exceptions
 
-`import { MemoryAddError, MemoryConfigurationError, MemoryConnectionError, MemoryDeleteError, MemoryError, MemoryIdentifierError, MemoryNotEnabledError, MemorySearchError, MemoryUpdateError } from "@shyftlabs/continuum-memory"`
+`import { MemoryAddError, MemoryConfigurationError, MemoryConnectionError, MemoryDeleteError, MemoryError, MemoryIdentifierError, MemoryNotEnabledError, MemorySearchError, MemoryUpdateError } from "shyftlabs-continuum-ts/memory"`
 
 All inherit from `OrchestratorError`. The most common one you'll see in
 local development is `MemoryConfigurationError: Failed to initialize
@@ -471,8 +471,8 @@ MEMORY_ENABLED=false
 ```
 
 ```ts
-import { AgentRunner } from "@shyftlabs/continuum-agent";
-import { Container, ContainerConfig } from "@shyftlabs/continuum-runtime";
+import { AgentRunner } from "shyftlabs-continuum-ts/agent";
+import { Container, ContainerConfig } from "shyftlabs-continuum-ts/runtime";
 
 const container = new Container(new ContainerConfig({ enableMemory: false }));
 const runner = new AgentRunner({ container });
@@ -481,7 +481,7 @@ const runner = new AgentRunner({ container });
 ### Cross-agent shared knowledge
 
 ```ts
-import { AgentMemoryConfig, BaseAgent, MemoryScope } from "@shyftlabs/continuum-agent";
+import { AgentMemoryConfig, BaseAgent, MemoryScope } from "shyftlabs-continuum-ts/agent";
 
 const sharedAgent = new BaseAgent({
   name: "globals",
@@ -496,7 +496,7 @@ const sharedAgent = new BaseAgent({
 ### PII-aware storage
 
 ```ts
-import { AgentMemoryConfig, BaseAgent } from "@shyftlabs/continuum-agent";
+import { AgentMemoryConfig, BaseAgent } from "shyftlabs-continuum-ts/agent";
 
 const redactPii = (facts: string[]): string[] =>
   facts.map((f) => f.replace(/\d{3}-\d{2}-\d{4}/g, "[SSN]"));
@@ -529,7 +529,7 @@ closed: a filter that throws rejects them.
 - **`embedding_dims` must match the embedder's output**. `text-embedding-3-small` → 1536; `text-embedding-3-large` → 3072.
   Mismatch → Qdrant insert errors.
 - **Two `MemoryScope` types** exist with the same name (the agent enum
-  in `@shyftlabs/continuum-agent` vs the memory class in `@shyftlabs/continuum-memory`). Make sure
+  in `shyftlabs-continuum-ts/agent` vs the memory class in `shyftlabs-continuum-ts/memory`). Make sure
   your import matches the expected type at the call site.
 - **Wiping memory**: `client.reset()` is destructive: there is no
   per-collection reset, it nukes everything. For per-user wipes use
@@ -538,6 +538,6 @@ closed: a filter that throws rejects them.
   expect a noticeable latency hit on chatty agents. Set `infer: false` to
   store raw text without extraction.
 - **No provider, no memory.** `new MemoryClient()` without
-  `@shyftlabs/continuum-memory-mem0` loaded logs "No memory providers available" and
+  `shyftlabs-continuum-ts/memory-mem0` loaded logs "No memory providers available" and
   stays disabled (`isEnabled` is `false`). Use `await MemoryClient.create()` or
-  `import "@shyftlabs/continuum-memory-mem0"` at startup, and install `mem0ai`.
+  `import "shyftlabs-continuum-ts/memory-mem0"` at startup, and install `mem0ai`.

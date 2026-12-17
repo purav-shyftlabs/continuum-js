@@ -19,11 +19,11 @@ export default defineConfig({
     alias: [
       {
         // The unscoped umbrella package (packages/continuum) and its ./temporal subpath.
-        find: /^shyftlabs-continuum$/,
+        find: /^shyftlabs-continuum-ts$/,
         replacement: `${import.meta.dirname}/packages/continuum/src/index.ts`,
       },
       {
-        find: /^shyftlabs-continuum\/temporal$/,
+        find: /^shyftlabs-continuum-ts\/temporal$/,
         replacement: `${import.meta.dirname}/packages/continuum/src/temporal.ts`,
       },
       {

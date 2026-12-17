@@ -142,13 +142,10 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
-      - name: publint, attw, pack (published packages)
+      - name: publint, attw, pack (the published package, internal packages inside it)
         run: |
-          mkdir -p "$RUNNER_TEMP/pack"
-          for d in packages/*/; do
-            node -e 'process.exit(require("./" + process.argv[1] + "package.json").private ? 1 : 0)' "$d" || continue
-            (cd "$d" && pnpm exec publint --strict && pnpm exec attw --pack . && pnpm pack --pack-destination "$RUNNER_TEMP/pack")
-          done
+          (cd packages/continuum && pnpm exec publint --strict && pnpm exec attw --pack .)
+          node tools/pack-bundle.mjs "$RUNNER_TEMP/pack"
       - name: Pack assertions
         run: |
           for t in "$RUNNER_TEMP"/pack/*.tgz; do
@@ -158,23 +155,28 @@ jobs:
             done
             if grep -E '^package/(src|test)/' <<<"$files"; then echo "::error::$(basename "$t") ships src/ or test/"; exit 1; fi
           done
-      - name: ESM and CJS smoke (installed from the tarballs)
+      - name: ESM and CJS smoke (every entry, installed from the tarball)
         run: |
-          # The provider packages import their vendor SDK eagerly (as Python's providers do), and
-          # npm skips optional peers: install them at the versions the repo tests against.
+          # The temporal and session-redis/upstash entries import optional peers: install them at the
+          # versions the repo tests against. system-one/testing needs vitest and is skipped.
           dev() { node -p 'require("./packages/" + process.argv[1] + "/package.json").devDependencies[process.argv[2]]' "$1" "$2"; }
-          sdks="@anthropic-ai/sdk@$(dev llm-anthropic @anthropic-ai/sdk) openai@$(dev llm-openai openai)"
-          # @shyftlabs/continuum-temporal's main entry imports the (optional) @temporalio/* peers.
-          for p in activity client worker workflow; do sdks="$sdks @temporalio/$p@$(dev temporal @temporalio/$p)"; done
+          extras="@upstash/redis@$(dev session-redis @upstash/redis)"
+          for p in activity client worker workflow; do extras="$extras @temporalio/$p@$(dev temporal @temporalio/$p)"; done
           cd "$RUNNER_TEMP" && mkdir smoke && cd smoke && npm init -y >/dev/null
-          npm install --no-audit --no-fund "$RUNNER_TEMP"/pack/*.tgz $sdks
-          for t in "$RUNNER_TEMP"/pack/*.tgz; do
-            name="$(tar -xOzf "$t" package/package.json | node -p 'JSON.parse(require("fs").readFileSync(0)).name')"
-            node -e 'const m = require(process.argv[1]); if (!m.VERSION) process.exit(1)' "$name"
-            node --input-type=module -e 'const m = await import(process.argv[1]); if (!m.VERSION) process.exit(1)' "$name"
-            echo "$name: ESM and CJS load"
-          done
-      - name: Umbrella install (shyftlabs-continuum alone, local LLM stub)
+          npm install --no-audit --no-fund "$RUNNER_TEMP"/pack/*.tgz $extras
+          node -e '
+            const pkg = require("shyftlabs-continuum-ts/package.json");
+            (async () => {
+              for (const key of Object.keys(pkg.exports)) {
+                if (key === "./package.json" || key === "./system-one/testing") continue;
+                const spec = "shyftlabs-continuum-ts" + key.slice(1);
+                require(spec);
+                await import(spec);
+                console.log(spec + ": ESM and CJS load");
+              }
+            })().catch((e) => { console.error(e); process.exit(1); });'
+          ./node_modules/.bin/continuum --help >/dev/null
+      - name: Umbrella install (shyftlabs-continuum-ts alone, local LLM stub)
         run: node scripts/release/check-umbrella-install.ts "$RUNNER_TEMP/pack"
 
   conformance:

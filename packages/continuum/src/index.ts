@@ -1,4 +1,4 @@
-// `shyftlabs-continuum`: port of the `continuum` package root (`continuum/__init__.py`). Re-exports
+// `shyftlabs-continuum-ts`: port of the `continuum` package root (`continuum/__init__.py`). Re-exports
 // every name of the Python root `__all__` (functions in camelCase, classes unchanged), plus the
 // evaluation names Python imports at the root without listing them in `__all__`.
 //
@@ -6,7 +6,7 @@
 // static re-exports. The MCP tools are always available. The pure Temporal names come from
 // `@shyftlabs/continuum-temporal/types` (no `@temporalio/*`); the Temporal runtime names (`TemporalClient`,
 // `WorkerManager`, `HumanInLoopManager`, `AgentWorkflow`, `runAgentActivity`, `getTemporalClient`,
-// `getWorkerManager`) are exported only from `shyftlabs-continuum/temporal`.
+// `getWorkerManager`) are exported only from `shyftlabs-continuum-ts/temporal`.
 //
 // Importing this module sets everything up as `import continuum` does in Python: the runtime
 // container (via the `@shyftlabs/continuum-runtime` re-exports below), the LLM providers (OpenAI
@@ -178,7 +178,7 @@ export {
   SessionClient,
   SessionConfig,
 } from "@shyftlabs/continuum-session";
-// Temporal: the pure names only (runtime names: `shyftlabs-continuum/temporal`)
+// Temporal: the pure names only (runtime names: `shyftlabs-continuum-ts/temporal`)
 export {
   AgentRegistry,
   AgentStep,

@@ -29,26 +29,26 @@ builds with type declarations.
 
 | Package | Node | Bun | Deno | Edge | Optional peers | Notes |
 |---|---|---|---|---|---|---|
-| `@shyftlabs/continuum-core` | ✅ | ✅ | ✅ | edge? | — | Platform-neutral by rule. Without `AsyncLocalStorage` (browsers) the context variables fall back to a synchronous stack that is not safe across concurrent awaits |
-| `@shyftlabs/continuum-observability` | ✅ | ✅ | ✅ | edge? | `langfuse` | The JSON-file and StatsD metrics exporters load `node:fs` / `node:dgram` on first use (Node, Bun, Deno only) |
-| `@shyftlabs/continuum-llm` | ✅ | ✅ | ✅ | edge? | `@shyftlabs/continuum-headroom` | `./tokenizer` (js-tiktoken) is a separate lazy entry |
-| `@shyftlabs/continuum-llm-openai` | ✅ | ✅ | ✅ | edge? | `openai` | OpenAI, Azure, Gemini (OpenAI-compatible endpoint), Smart Gateway. The timing probe needs a file system and turns itself off without one |
-| `@shyftlabs/continuum-llm-anthropic` | ✅ | ✅ | ✅ | edge? | `@anthropic-ai/sdk` | |
-| `@shyftlabs/continuum-headroom` | ✅ | ✅ | ✅ | edge? | — | Talks to the Headroom **sidecar** over HTTP only |
-| `@shyftlabs/continuum-session` | ✅ | ✅ | ✅ | edge? | `@temporalio/activity` | In-memory provider included |
-| `@shyftlabs/continuum-session-redis` | ✅ | ✅ | ✅ | `./upstash`: edge? · root: ❌ | `ioredis`, `@upstash/redis` | The root (ioredis) entry reads TLS files through `@shyftlabs/continuum-connectors`; use `./upstash` (Redis over HTTPS) on edge |
-| `@shyftlabs/continuum-trace` | ✅ | ✅ | ✅ | edge? | `ioredis` | Null and in-memory stores need no peer |
-| `@shyftlabs/continuum-system-one` | ✅ | ✅ | ✅ | edge? (root, `./backends/jev`) | `@huggingface/transformers`, `vitest` | `./backends/local-nli` runs transformers.js (ONNX) and is exercised on Node only. `./testing` needs a test runner |
-| `@shyftlabs/continuum-tools` | ✅ | ✅ | ✅ | ❌ | `@modelcontextprotocol/sdk` | The root re-exports the pin-file store (`node:fs`). Stdio MCP servers spawn processes, which Deno allows only with `--allow-run` |
-| `@shyftlabs/continuum-memory` | ✅ | ✅ | ✅ | ❌ | — | Its config creates the local history directory with `node:fs` |
-| `@shyftlabs/continuum-memory-mem0` | ✅ | ⚠️ | ⚠️ | ❌ | `mem0ai` | Unit tests pass on Bun and Deno; live mem0 + Qdrant/Milvus runs are Node only |
-| `@shyftlabs/continuum-connectors` | ✅ | ✅ | ✅ | ❌ | `ioredis`, `@qdrant/js-client-rest`, `@temporalio/client`, `langfuse` | |
-| `@shyftlabs/continuum-runtime` | ✅ | ✅ | ✅ | ❌ | `ioredis`, `@qdrant/js-client-rest`, `@temporalio/client`, `@shyftlabs/continuum-temporal` | Signal handlers use `process.on` when it exists (Node, Bun) and Deno's own API otherwise |
-| `@shyftlabs/continuum-agent` | ✅ | ✅ | ✅ | ❌ | `ioredis` | Depends on tools and memory |
-| `@shyftlabs/continuum-temporal` | ✅ | ⚠️ | ⚠️ | `./types`: edge? · root: ❌ | `@temporalio/client`, `@temporalio/worker`, `@temporalio/workflow`, `@temporalio/activity` | **The worker is Node only** (Temporal's native core). `./types` (models, config, registry) works everywhere |
-| `@shyftlabs/continuum-evaluation` | ✅ | ⚠️ | ⚠️ | ❌ | `deepeval`, `openai` | DeepEval TS needs Node ≥ 22; the report and Postgres helpers use `node:fs` |
-| `@shyftlabs/continuum-cli` | ✅ | ⚠️ | ⚠️ | ❌ | `@modelcontextprotocol/sdk` | Drives `docker compose`; run it with Node (`npx continuum`) |
-| `shyftlabs-continuum` | ✅ | ✅ | ✅ | ❌ | `@temporalio/*` for `./temporal` | The umbrella; import subpackages directly for edge builds |
+| `shyftlabs-continuum-ts/core` | ✅ | ✅ | ✅ | edge? | — | Platform-neutral by rule. Without `AsyncLocalStorage` (browsers) the context variables fall back to a synchronous stack that is not safe across concurrent awaits |
+| `shyftlabs-continuum-ts/observability` | ✅ | ✅ | ✅ | edge? | `langfuse` | The JSON-file and StatsD metrics exporters load `node:fs` / `node:dgram` on first use (Node, Bun, Deno only) |
+| `shyftlabs-continuum-ts/llm` | ✅ | ✅ | ✅ | edge? | `shyftlabs-continuum-ts/headroom` | `./tokenizer` (js-tiktoken) is a separate lazy entry |
+| `shyftlabs-continuum-ts/llm-openai` | ✅ | ✅ | ✅ | edge? | `openai` | OpenAI, Azure, Gemini (OpenAI-compatible endpoint), Smart Gateway. The timing probe needs a file system and turns itself off without one |
+| `shyftlabs-continuum-ts/llm-anthropic` | ✅ | ✅ | ✅ | edge? | `@anthropic-ai/sdk` | |
+| `shyftlabs-continuum-ts/headroom` | ✅ | ✅ | ✅ | edge? | — | Talks to the Headroom **sidecar** over HTTP only |
+| `shyftlabs-continuum-ts/session` | ✅ | ✅ | ✅ | edge? | `@temporalio/activity` | In-memory provider included |
+| `shyftlabs-continuum-ts/session-redis` | ✅ | ✅ | ✅ | `./upstash`: edge? · root: ❌ | `ioredis`, `@upstash/redis` | The root (ioredis) entry reads TLS files through `shyftlabs-continuum-ts/connectors`; use `./upstash` (Redis over HTTPS) on edge |
+| `shyftlabs-continuum-ts/trace` | ✅ | ✅ | ✅ | edge? | `ioredis` | Null and in-memory stores need no peer |
+| `shyftlabs-continuum-ts/system-one` | ✅ | ✅ | ✅ | edge? (root, `./backends/jev`) | `@huggingface/transformers`, `vitest` | `./backends/local-nli` runs transformers.js (ONNX) and is exercised on Node only. `./testing` needs a test runner |
+| `shyftlabs-continuum-ts/tools` | ✅ | ✅ | ✅ | ❌ | `@modelcontextprotocol/sdk` | The root re-exports the pin-file store (`node:fs`). Stdio MCP servers spawn processes, which Deno allows only with `--allow-run` |
+| `shyftlabs-continuum-ts/memory` | ✅ | ✅ | ✅ | ❌ | — | Its config creates the local history directory with `node:fs` |
+| `shyftlabs-continuum-ts/memory-mem0` | ✅ | ⚠️ | ⚠️ | ❌ | `mem0ai` | Unit tests pass on Bun and Deno; live mem0 + Qdrant/Milvus runs are Node only |
+| `shyftlabs-continuum-ts/connectors` | ✅ | ✅ | ✅ | ❌ | `ioredis`, `@qdrant/js-client-rest`, `@temporalio/client`, `langfuse` | |
+| `shyftlabs-continuum-ts/runtime` | ✅ | ✅ | ✅ | ❌ | `ioredis`, `@qdrant/js-client-rest`, `@temporalio/client`, `shyftlabs-continuum-ts/temporal` | Signal handlers use `process.on` when it exists (Node, Bun) and Deno's own API otherwise |
+| `shyftlabs-continuum-ts/agent` | ✅ | ✅ | ✅ | ❌ | `ioredis` | Depends on tools and memory |
+| `shyftlabs-continuum-ts/temporal` | ✅ | ⚠️ | ⚠️ | `./types`: edge? · root: ❌ | `@temporalio/client`, `@temporalio/worker`, `@temporalio/workflow`, `@temporalio/activity` | **The worker is Node only** (Temporal's native core). `./types` (models, config, registry) works everywhere |
+| `shyftlabs-continuum-ts/evaluation` | ✅ | ⚠️ | ⚠️ | ❌ | `deepeval`, `openai` | DeepEval TS needs Node ≥ 22; the report and Postgres helpers use `node:fs` |
+| `shyftlabs-continuum-ts/cli` | ✅ | ⚠️ | ⚠️ | ❌ | `@modelcontextprotocol/sdk` | Drives `docker compose`; run it with Node (`npx continuum`) |
+| `shyftlabs-continuum-ts` | ✅ | ✅ | ✅ | ❌ | `@temporalio/*` for `./temporal` | The umbrella; import subpackages directly for edge builds |
 
 ⚠️ rows load on Bun and Deno (runtime smoke passes), but the feature's live path is only run on Node.
 
@@ -61,16 +61,16 @@ what you use:
 
 | Feature | Python extra | Install |
 |---|---|---|
-| OpenAI / Azure / Gemini / Smart Gateway | (core) | `pnpm add @shyftlabs/continuum-llm-openai openai` |
-| Anthropic | (core) | `pnpm add @shyftlabs/continuum-llm-anthropic @anthropic-ai/sdk` |
-| Redis sessions | (core) | `pnpm add @shyftlabs/continuum-session-redis ioredis` |
-| Redis sessions on edge | — | `pnpm add @shyftlabs/continuum-session-redis @upstash/redis` |
-| mem0 long-term memory | (core) | `pnpm add @shyftlabs/continuum-memory-mem0 mem0ai` |
+| OpenAI / Azure / Gemini / Smart Gateway | (core) | `pnpm add shyftlabs-continuum-ts ` |
+| Anthropic | (core) | `pnpm add shyftlabs-continuum-ts ` |
+| Redis sessions | (core) | `pnpm add shyftlabs-continuum-ts ` |
+| Redis sessions on edge | — | `pnpm add shyftlabs-continuum-ts @upstash/redis` |
+| mem0 long-term memory | (core) | `pnpm add shyftlabs-continuum-ts ` |
 | Langfuse tracing | (core) | `pnpm add langfuse` |
 | MCP tools | (core) | `pnpm add @modelcontextprotocol/sdk` |
 | Temporal | `[temporal]` | `pnpm add @temporalio/client @temporalio/worker @temporalio/workflow @temporalio/activity` |
 | Local NLI System One backend | `[embeddings]` | `pnpm add @huggingface/transformers` |
-| Evaluation (DeepEval metrics) | `[eval]` | `pnpm add @shyftlabs/continuum-evaluation deepeval` |
+| Evaluation (DeepEval metrics) | `[eval]` | `pnpm add shyftlabs-continuum-ts deepeval` |
 
 Python lists mem0, Redis, Langfuse and MCP as core dependencies; in TS they are optional peers too,
 so an app that does not use them does not install them. Packages that use an integration only on some
@@ -104,6 +104,6 @@ there with a message that names the package. Integration packages (`llm-openai`,
   `--allow-read` for `.env`, `--allow-run` for stdio MCP servers and the CLI.
 - **`.env` loading differs per runtime.** Node uses `process.loadEnvFile` (never overrides variables
   already set, no `${VAR}` interpolation), Bun loads `.env` itself, Deno needs `--env-file`.
-- **Edge builds: import the narrow entries.** `shyftlabs-continuum` pulls in the Node-only packages;
-  edge code imports `@shyftlabs/continuum-core`, `@shyftlabs/continuum-llm`, `@shyftlabs/continuum-session`,
-  `@shyftlabs/continuum-session-redis/upstash` and so on directly.
+- **Edge builds: import the narrow entries.** `shyftlabs-continuum-ts` pulls in the Node-only packages;
+  edge code imports `shyftlabs-continuum-ts/core`, `shyftlabs-continuum-ts/llm`, `shyftlabs-continuum-ts/session`,
+  `shyftlabs-continuum-ts/session-redis/upstash` and so on directly.

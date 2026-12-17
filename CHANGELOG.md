@@ -22,8 +22,8 @@ changelog starts with the port of Python Continuum 2.1.0.
 - Port of Python Continuum 2.1.0, wire-compatible with it: `@shyftlabs/continuum-` `core`, `runtime`,
   `llm`, `llm-openai`, `llm-anthropic`, `headroom`, `memory`, `memory-mem0`, `session`, `session-redis`,
   `observability`, `trace`, `tools`, `connectors`, `system-one`, `temporal`, `agent`, `cli`,
-  `evaluation`, and the umbrella `shyftlabs-continuum`.
-- `shyftlabs-continuum` is the one-install package (as `pip install shyftlabs-continuum`): it brings the
+  `evaluation`, and the umbrella `shyftlabs-continuum-ts`.
+- `shyftlabs-continuum-ts` is the one-install package (as `pip install shyftlabs-continuum`): it brings the
   providers, Redis sessions, mem0 and the SDKs of Python's base install, and importing it registers them.
 - Docs: root README, `docs/` index, developer guide, installation, core, features and versioning pages.
 

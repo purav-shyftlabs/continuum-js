@@ -93,7 +93,7 @@ function htmlText(html: string): string {
 }
 
 const SESSIONS_IMPORT =
-  'import { SessionClient, bindPrincipal } from "@shyftlabs/continuum-session";';
+  'import { SessionClient, bindPrincipal } from "shyftlabs-continuum-ts/session";';
 
 /** The landing page's Sessions sample (the block that starts with the SessionClient import). */
 function indexSessionSample(): string {

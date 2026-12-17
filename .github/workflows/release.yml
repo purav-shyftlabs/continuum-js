@@ -5,7 +5,8 @@ name: Release
 # Trigger: publishing a GitHub Release tagged `vX.Y.Z` (or a manual run, which builds and validates
 # but skips the tag check). npm versions are immutable: never reuse a number.
 #
-# One-time setup per package on npmjs.com (package settings -> Trusted Publisher):
+# Only shyftlabs-continuum-ts is published (tools/pack-bundle.mjs puts the internal packages inside it).
+# One-time setup on npmjs.com (package settings -> Trusted Publisher):
 #   Repository:   purav-shyftlabs/continuum-js
 #   Workflow:     release.yml
 #   Environment:  npm
@@ -54,13 +55,10 @@ jobs:
         env:
           CONTINUUM_RELEASE: "1"
 
-      - name: publint, attw, pack
+      - name: publint, attw, pack (the published package, internal packages inside it)
         run: |
-          mkdir -p dist
-          for d in packages/*/; do
-            node -e 'process.exit(require("./" + process.argv[1] + "package.json").private ? 1 : 0)' "$d" || continue
-            (cd "$d" && pnpm exec publint --strict && pnpm exec attw --pack . && pnpm pack --pack-destination "$GITHUB_WORKSPACE/dist")
-          done
+          (cd packages/continuum && pnpm exec publint --strict && pnpm exec attw --pack .)
+          node tools/pack-bundle.mjs "$GITHUB_WORKSPACE/dist"
           ls -l dist
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -75,7 +73,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: npm
-      url: https://www.npmjs.com/package/shyftlabs-continuum
+      url: https://www.npmjs.com/package/shyftlabs-continuum-ts
     permissions:
       id-token: write # mints the short-lived OIDC token for npm trusted publishing and provenance
     steps:

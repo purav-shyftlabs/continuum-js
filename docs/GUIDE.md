@@ -7,7 +7,7 @@
 ### Default configuration (`AgentConfig` and `AgentMemoryConfig`)
 
 ```ts
-import { AgentConfig, AgentMemoryConfig, BaseAgent } from "shyftlabs-continuum";
+import { AgentConfig, AgentMemoryConfig, BaseAgent } from "shyftlabs-continuum-ts";
 
 const agent = new BaseAgent({
   name: "my-agent",
@@ -48,9 +48,9 @@ If you want session history to work (load prior turns, save new ones), you must 
 first. Without it, the agent runs statelessly: messages silently fail to save and history is not loaded.
 
 ```ts
-import "@shyftlabs/continuum-session-redis"; // registers the "redis" session provider
-import { AgentRunner, BaseAgent, getContainer } from "shyftlabs-continuum";
-import { bindPrincipal } from "@shyftlabs/continuum-session";
+import "shyftlabs-continuum-ts/session-redis"; // registers the "redis" session provider
+import { AgentRunner, BaseAgent, getContainer } from "shyftlabs-continuum-ts";
+import { bindPrincipal } from "shyftlabs-continuum-ts/session";
 
 const agent = new BaseAgent({ name: "my-agent", instructions: "Be helpful." });
 const runner = new AgentRunner();
@@ -141,8 +141,8 @@ To prevent this, every workflow agent must:
 **1. Set** `context.suppressSessionLog = true` **at the start of** `execute()`
 
 ```ts
-import { type AgentResponse, BaseAgent, type RunContext } from "@shyftlabs/continuum-agent";
-import type { WorkflowRunner } from "@shyftlabs/continuum-agent/workflow";
+import { type AgentResponse, BaseAgent, type RunContext } from "shyftlabs-continuum-ts/agent";
+import type { WorkflowRunner } from "shyftlabs-continuum-ts/agent/workflow";
 
 class MyWorkflow extends BaseAgent {
   worker = new BaseAgent({ name: "worker", instructions: "Do the work." });
@@ -164,7 +164,7 @@ checks `context.suppressSessionLog` and skips saving if it is `true`.
 **2. Call `saveTurn()` once at the end**
 
 ```ts
-import type { AgentRunner, RunContext } from "@shyftlabs/continuum-agent";
+import type { AgentRunner, RunContext } from "shyftlabs-continuum-ts/agent";
 
 declare const runner: AgentRunner, context: RunContext, inputText: string, finalOutput: string;
 
@@ -194,7 +194,7 @@ Two common patterns:
 *last* agent produces the final response:
 
 ```ts
-import type { AgentResponse, AgentRunner } from "@shyftlabs/continuum-agent";
+import type { AgentResponse, AgentRunner } from "shyftlabs-continuum-ts/agent";
 
 declare const runner: AgentRunner, sessionId: string, userInput: string;
 declare const lastAgentResponse: AgentResponse;
@@ -207,7 +207,7 @@ agent's message list. The top-level agent then synthesizes its own final respons
 agent's* output is what to save, not the sub-agents' intermediate results:
 
 ```ts
-import type { AgentResponse, AgentRunner } from "@shyftlabs/continuum-agent";
+import type { AgentResponse, AgentRunner } from "shyftlabs-continuum-ts/agent";
 
 declare const runner: AgentRunner, sessionId: string, userInput: string;
 declare const topLevelAgentResponse: AgentResponse;
@@ -227,8 +227,8 @@ sequential.ts  parallel.ts  loop.ts  reflection.ts
 planner.ts     router.ts    scatter.ts  supervised.ts  debate.ts  dag.ts
 ```
 
-The classes and `create*Agent` factories are exported from `@shyftlabs/continuum-agent` (and
-`@shyftlabs/continuum-agent/workflow`). `playground/gateway-multi-agent-shop/` shows them in use.
+The classes and `create*Agent` factories are exported from `shyftlabs-continuum-ts/agent` (and
+`shyftlabs-continuum-ts/agent/workflow`). `playground/gateway-multi-agent-shop/` shows them in use.
 
 ### Build your own workflow instead of using built-ins
 
@@ -251,8 +251,8 @@ import {
   createRunContext,
   type ParallelAgent,
   type RunContext,
-} from "@shyftlabs/continuum-agent";
-import type { WorkflowRunner } from "@shyftlabs/continuum-agent/workflow";
+} from "shyftlabs-continuum-ts/agent";
+import type { WorkflowRunner } from "shyftlabs-continuum-ts/agent/workflow";
 
 class ParallelCoordinatorAgent extends BaseAgent {
   constructor(
@@ -306,7 +306,7 @@ something the built-in `ParallelAgent` cannot do out of the box.
 decides. Override it to be specific:
 
 ```ts
-import { AgentMemoryConfig } from "shyftlabs-continuum";
+import { AgentMemoryConfig } from "shyftlabs-continuum-ts";
 
 const memoryConfig = new AgentMemoryConfig({
   storeMemories: true,
@@ -320,7 +320,7 @@ const memoryConfig = new AgentMemoryConfig({
 return are **never stored**. Use it to remove PII or irrelevant facts that slipped through extraction:
 
 ```ts
-import { AgentMemoryConfig } from "shyftlabs-continuum";
+import { AgentMemoryConfig } from "shyftlabs-continuum-ts";
 
 const myFilter = (facts: string[]): string[] => facts.filter((f) => !f.includes("credit card"));
 
@@ -335,7 +335,7 @@ conversation → extractionPrompt extracts facts → preStoreFilter keeps or dro
 ```
 
 > **TS difference:** in Python the filter runs after mem0 stores the facts and blocked facts are then
-> deleted. `@shyftlabs/continuum-memory-mem0` puts the gate in front of mem0's writes, so a rejected fact is never
+> deleted. `shyftlabs-continuum-ts/memory-mem0` puts the gate in front of mem0's writes, so a rejected fact is never
 > written (no delete afterwards, no race with the vector store). A filter that throws rejects the batch
 > (fails closed).
 
@@ -344,8 +344,8 @@ conversation → extractionPrompt extracts facts → preStoreFilter keeps or dro
 Get the memory client from the container:
 
 ```ts
-import "@shyftlabs/continuum-memory-mem0"; // registers the "mem0" provider
-import { getContainer } from "shyftlabs-continuum";
+import "shyftlabs-continuum-ts/memory-mem0"; // registers the "mem0" provider
+import { getContainer } from "shyftlabs-continuum-ts";
 
 const memoryClient = getContainer().memoryClient;
 ```
@@ -353,7 +353,7 @@ const memoryClient = getContainer().memoryClient;
 **View memories:**
 
 ```ts
-import type { MemoryClient } from "@shyftlabs/continuum-memory";
+import type { MemoryClient } from "shyftlabs-continuum-ts/memory";
 
 declare const memoryClient: MemoryClient;
 
@@ -369,7 +369,7 @@ console.log(found.results.length);
 **Delete memories:**
 
 ```ts
-import type { MemoryClient } from "@shyftlabs/continuum-memory";
+import type { MemoryClient } from "shyftlabs-continuum-ts/memory";
 
 declare const memoryClient: MemoryClient;
 
@@ -384,7 +384,7 @@ await memoryClient.deleteAll({ userId: "user-123" });
 > about them. This matters for privacy compliance (GDPR "right to be forgotten") and for user trust.
 
 > **TS difference:** `memoryClient` is `null` when memory is disabled (`MEMORY_ENABLED=false`). Import
-> `@shyftlabs/continuum-memory-mem0` (Node only) before first use, or build the client with
+> `shyftlabs-continuum-ts/memory-mem0` (Node only) before first use, or build the client with
 > `await MemoryClient.create()`, which loads it for you.
 
 ---

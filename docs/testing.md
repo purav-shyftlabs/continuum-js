@@ -1,7 +1,7 @@
 # Testing Continuum apps
 
 How to test code built on Continuum without live LLM calls, Redis, or a Temporal server. This is the
-user-facing testing story; the SDK's own test helpers (in the private `@shyftlabs/continuum-test-utils`
+user-facing testing story; the SDK's own test helpers (in the private `shyftlabs-continuum-ts/test-utils`
 package) follow the same patterns. The examples use [vitest](https://vitest.dev); `node:test`,
 `bun:test` and Jest work the same way. This page has no Python counterpart; it replaces the
 `continuum-testing` guide of the Python repo.
@@ -24,7 +24,7 @@ Continuum's test-friendly seams:
 ## 1 · A mock LLM through the container
 
 ```ts
-import { AgentRunner, BaseAgent, Container, ContainerConfig } from "shyftlabs-continuum";
+import { AgentRunner, BaseAgent, Container, ContainerConfig } from "shyftlabs-continuum-ts";
 import { expect, it } from "vitest";
 
 /** Satisfies ILLMClient: returns scripted replies in order. */
@@ -83,10 +83,10 @@ LLM responses use the snake_case wire shape of `LLMResponse` (`tool_calls`, `fin
 ## 2 · Clean globals between tests
 
 ```ts
-import { resetContainer } from "shyftlabs-continuum";
-import { resetAgentRegistry } from "shyftlabs-continuum/temporal";
-import { resetGlobalMemory } from "@shyftlabs/continuum-memory";
-import { resetGlobalSession } from "@shyftlabs/continuum-session";
+import { resetContainer } from "shyftlabs-continuum-ts";
+import { resetAgentRegistry } from "shyftlabs-continuum-ts/temporal";
+import { resetGlobalMemory } from "shyftlabs-continuum-ts/memory";
+import { resetGlobalSession } from "shyftlabs-continuum-ts/session";
 import { afterEach, beforeEach } from "vitest";
 
 beforeEach(() => {
@@ -108,8 +108,8 @@ Settings are read from the environment when first used; set test values with `vi
 For logic that only needs *a* session store, use the in-process provider:
 
 ```ts
-import { ChatMessage } from "@shyftlabs/continuum-llm";
-import { MemorySessionProvider, SessionClient, SessionConfig } from "@shyftlabs/continuum-session";
+import { ChatMessage } from "shyftlabs-continuum-ts/llm";
+import { MemorySessionProvider, SessionClient, SessionConfig } from "shyftlabs-continuum-ts/session";
 import { expect, it } from "vitest";
 
 it("round-trips a message", async () => {
@@ -127,8 +127,8 @@ To test the **Redis** provider itself (key layout, TTLs, the sliding window), gi
 `ioredis-mock` client, the TS counterpart of `fakeredis`:
 
 ```ts
-import { SessionClient, SessionConfig } from "@shyftlabs/continuum-session";
-import { fromIoredis, RedisSessionProvider } from "@shyftlabs/continuum-session-redis";
+import { SessionClient, SessionConfig } from "shyftlabs-continuum-ts/session";
+import { fromIoredis, RedisSessionProvider } from "shyftlabs-continuum-ts/session-redis";
 import type { Redis } from "ioredis";
 // @ts-ignore: ioredis-mock ships no type declarations
 import RedisMock from "ioredis-mock";
@@ -151,8 +151,8 @@ recorded responses, and the whole stack (LLM client, runner, workflows) runs off
 
 ```ts
 import { readFileSync } from "node:fs";
-import { registerDefaultProvider } from "@shyftlabs/continuum-llm";
-import { OpenAIProvider } from "@shyftlabs/continuum-llm-openai";
+import { registerDefaultProvider } from "shyftlabs-continuum-ts/llm";
+import { OpenAIProvider } from "shyftlabs-continuum-ts/llm-openai";
 
 // One recorded response body per call, in order (your own recording format).
 const recorded: unknown[] = JSON.parse(readFileSync("test/cassettes/greeting.json", "utf8"));
@@ -166,7 +166,7 @@ const replayFetch = async (_url: string | URL | Request, _init?: RequestInit): P
 registerDefaultProvider(() => new OpenAIProvider({ apiKey: "test-key", fetch: replayFetch }));
 ```
 
-`registerProvider("anthropic/", ...)` with `AnthropicProvider` from `@shyftlabs/continuum-llm-anthropic`
+`registerProvider("anthropic/", ...)` with `AnthropicProvider` from `shyftlabs-continuum-ts/llm-anthropic`
 works the same way for prefixed models. To record, wrap the real `fetch` the same way and save each
 response body. Scrub `Authorization`, `x-api-key` and any key-shaped value before committing a
 recording.
@@ -180,11 +180,11 @@ languages can read.
 ## 5 · Testing a System One backend: the contract kit
 
 A custom System One classifier should pass the same contract suite as the built-in backends. It
-ships publicly as `@shyftlabs/continuum-system-one/testing` (Python: `continuum.system_one.testing.SystemOneContract`):
+ships publicly as `shyftlabs-continuum-ts/system-one/testing` (Python: `continuum.system_one.testing.SystemOneContract`):
 
 ```ts
-import type { SystemOneClassifier } from "@shyftlabs/continuum-system-one";
-import { defineSystemOneContract } from "@shyftlabs/continuum-system-one/testing";
+import type { SystemOneClassifier } from "shyftlabs-continuum-ts/system-one";
+import { defineSystemOneContract } from "shyftlabs-continuum-ts/system-one/testing";
 import { describe } from "vitest";
 
 declare function makeMyBackend(options?: { failing?: boolean }): SystemOneClassifier;
@@ -216,7 +216,7 @@ instantly. Run the built-in workflows with stub activities:
 
 ```ts
 import { createRequire } from "node:module";
-import { WorkflowInput, WorkflowResult, type AgentActivityParams } from "@shyftlabs/continuum-temporal";
+import { WorkflowInput, WorkflowResult, type AgentActivityParams } from "shyftlabs-continuum-ts/temporal";
 import { TestWorkflowEnvironment } from "@temporalio/testing";
 import { Worker } from "@temporalio/worker";
 import { expect, it } from "vitest";
@@ -227,7 +227,7 @@ it("runs two agent steps", async () => {
     const worker = await Worker.create({
       connection: env.nativeConnection,
       taskQueue: "test",
-      workflowsPath: createRequire(import.meta.url).resolve("@shyftlabs/continuum-temporal/workflows"),
+      workflowsPath: createRequire(import.meta.url).resolve("shyftlabs-continuum-ts/temporal/workflows"),
       activities: {
         run_agent_activity: async (p: AgentActivityParams) => ({
           content: `${p.agent_name}(${p.input})`,

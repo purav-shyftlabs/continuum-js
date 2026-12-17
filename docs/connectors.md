@@ -15,13 +15,13 @@ package to **inspect** how each service is configured, **probe** liveness, or
 Install:
 
 ```bash
-pnpm add @shyftlabs/continuum-connectors
+pnpm add shyftlabs-continuum-ts
 # plus the client of each service you probe (all optional peers):
 pnpm add ioredis @zilliz/milvus2-sdk-node @qdrant/js-client-rest @temporalio/client langfuse
 ```
 
 > **TS difference:** the concrete connector classes are on subpaths
-> (`@shyftlabs/continuum-connectors/redis`, `/vector-store`, `/temporal`, `/langfuse`), and
+> (`shyftlabs-continuum-ts/connectors/redis`, `/vector-store`, `/temporal`, `/langfuse`), and
 > each service client is an optional peer dependency loaded on first
 > `connect()`. A connector whose client is not installed reports `false` from
 > `aping()` and throws from `connect()`; the registry and `describe()` work
@@ -37,7 +37,7 @@ import {
   healthCheckAll,
   listConnectors,
   registerDefaultConnectors,
-} from "@shyftlabs/continuum-connectors";
+} from "shyftlabs-continuum-ts/connectors";
 
 registerDefaultConnectors();      // the four built-ins; idempotent
 
@@ -54,7 +54,7 @@ From inside an app you can also reach the registry through the container, which
 registers the built-ins on first access:
 
 ```ts
-import { getContainer } from "@shyftlabs/continuum-runtime";
+import { getContainer } from "shyftlabs-continuum-ts/runtime";
 
 const connectors = getContainer().connectors; // Record<string, BaseConnector>
 ```
@@ -73,7 +73,7 @@ manual flag needed:
 | `CUSTOM` | An explicit non-default host with no cloud credential | Host is set but matches neither of the above |
 | `DISABLED` | Turned off | The service's `enabled` flag is `false` |
 
-`import { ConnectionMode } from "@shyftlabs/continuum-connectors"`
+`import { ConnectionMode } from "shyftlabs-continuum-ts/connectors"`
 
 The values are the Python strings (`"local_docker"`, `"cloud"`, `"custom"`,
 `"disabled"`), so health JSON is identical across SDKs.
@@ -88,7 +88,7 @@ relevant env vars and the connector picks the right mode. For example, Redis is
 
 ## 3 · The `BaseConnector` interface
 
-`import { BaseConnector } from "@shyftlabs/continuum-connectors"`
+`import { BaseConnector } from "shyftlabs-continuum-ts/connectors"`
 
 ```ts nocheck
 abstract class BaseConnector<T = unknown> {
@@ -129,7 +129,7 @@ built-in to add masked, service-specific fields.
 | `langfuse` | yes | local host hint → local-docker; else cloud | `host`, `public_key` / `secret_key` (masked) |
 
 ### `redis`
-`import { RedisConnector } from "@shyftlabs/continuum-connectors/redis"`
+`import { RedisConnector } from "shyftlabs-continuum-ts/connectors/redis"`
 
 The single place that builds the Redis client. `aping()` issues a real `PING`.
 Backed by `SessionConfig`.
@@ -144,7 +144,7 @@ Backed by `SessionConfig`.
 > your own client.
 
 ### `vector_store`
-`import { VectorStoreConnector } from "@shyftlabs/continuum-connectors/vector-store"`
+`import { VectorStoreConnector } from "shyftlabs-continuum-ts/connectors/vector-store"`
 
 Wraps the Milvus (default) or Qdrant configuration from `MemoryConfig`.
 `toMem0Block()` is the **single source of truth** for the mem0 `vector_store`
@@ -154,14 +154,14 @@ the camelCase keys of the `mem0ai` npm package). `connect()` returns a
 standalone probe client (not the one mem0 uses); `aping()` lists collections.
 
 ### `temporal`
-`import { TemporalConnector } from "@shyftlabs/continuum-connectors/temporal"`
+`import { TemporalConnector } from "shyftlabs-continuum-ts/connectors/temporal"`
 
 Opens a Temporal client (`@temporalio/client`) with optional TLS and API key
 (Temporal Cloud). `connect(host?, namespace?)` accepts optional overrides.
 Backed by `TemporalConfig`.
 
 ### `langfuse`
-`import { LangfuseConnector } from "@shyftlabs/continuum-connectors/langfuse"`
+`import { LangfuseConnector } from "shyftlabs-continuum-ts/connectors/langfuse"`
 
 Brings observability under the same interface. Authenticates with a
 public/secret key pair; `aping()` checks the keys with one
@@ -177,7 +177,7 @@ needs only `fetch` and runs on edge runtimes.
 
 ## 5 · The registry
 
-`import { allConnectors, getConnector, healthCheckAll, listConnectors, registerConnector, registerDefaultConnectors, unregisterConnector } from "@shyftlabs/continuum-connectors"`
+`import { allConnectors, getConnector, healthCheckAll, listConnectors, registerConnector, registerDefaultConnectors, unregisterConnector } from "shyftlabs-continuum-ts/connectors"`
 
 | Function | Returns | Notes |
 |---|---|---|
@@ -251,8 +251,8 @@ Create one file with a `BaseConnector` subclass. Set `name` and implement
 
 ```ts
 // src/connectors/s3.ts
-import { maskValue } from "@shyftlabs/continuum-core";
-import { BaseConnector, ConnectionMode, type ConnectorDescription } from "@shyftlabs/continuum-connectors";
+import { maskValue } from "shyftlabs-continuum-ts/core";
+import { BaseConnector, ConnectionMode, type ConnectorDescription } from "shyftlabs-continuum-ts/connectors";
 
 interface S3Config {
   enabled: boolean;
@@ -316,7 +316,7 @@ export class S3Connector extends BaseConnector<S3Client> {
 ### Step 3: Register it (one line)
 
 ```ts
-import { type BaseConnector, registerConnector } from "@shyftlabs/continuum-connectors";
+import { type BaseConnector, registerConnector } from "shyftlabs-continuum-ts/connectors";
 
 declare const s3: BaseConnector; // new S3Connector(s3ConfigFromEnv()), from steps 1 and 2
 
@@ -330,8 +330,8 @@ registerConnector("s3", s3, { replace: true });
 ### Step 4: Use it
 
 ```ts
-import { getConnector } from "@shyftlabs/continuum-connectors";
-import { getContainer } from "@shyftlabs/continuum-runtime";
+import { getConnector } from "shyftlabs-continuum-ts/connectors";
+import { getContainer } from "shyftlabs-continuum-ts/runtime";
 
 const s3 = getContainer().connectors.s3 ?? getConnector("s3");
 const client = await s3.connect(); // live client (you own it)

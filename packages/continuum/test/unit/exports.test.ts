@@ -43,7 +43,7 @@ const TYPE_ONLY: ReadonlySet<string> = new Set([
 ]);
 
 // Python's optional Temporal block: these need the @temporalio/* peers, so they live only in
-// `shyftlabs-continuum/temporal` (spec 07 §4 decision 23).
+// `shyftlabs-continuum-ts/temporal` (spec 07 §4 decision 23).
 const TEMPORAL_RUNTIME: ReadonlySet<string> = new Set([
   "TemporalClient",
   "WorkerManager",

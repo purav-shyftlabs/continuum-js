@@ -1,4 +1,4 @@
-# shyftlabs-continuum
+# shyftlabs-continuum-ts
 
 **The agent runtime for builders who ship, for JavaScript and TypeScript.** Build, run and deploy AI agents with
 multi-LLM routing, persistent memory, MCP tools, durable workflows and observability, from one package.
@@ -6,8 +6,8 @@ multi-LLM routing, persistent memory, MCP tools, durable workflows and observabi
 By [ShyftLabs](https://shyftlabs.io/), Apache-2.0.
 
 ```bash
-npm install shyftlabs-continuum
-# pnpm add shyftlabs-continuum · yarn add shyftlabs-continuum · bun add shyftlabs-continuum
+npm install shyftlabs-continuum-ts
+# pnpm add shyftlabs-continuum-ts · yarn add shyftlabs-continuum-ts · bun add shyftlabs-continuum-ts
 ```
 
 Node.js 22.12+, Bun 1.2+ or Deno 2.1+. ESM and CommonJS, with type declarations.
@@ -15,7 +15,7 @@ Node.js 22.12+, Bun 1.2+ or Deno 2.1+. ESM and CommonJS, with type declarations.
 ## Quick start
 
 ```ts
-import { AgentRunner, BaseAgent } from "shyftlabs-continuum";
+import { AgentRunner, BaseAgent } from "shyftlabs-continuum-ts";
 
 const agent = new BaseAgent({
   name: "hello-agent",
@@ -28,13 +28,13 @@ console.log(response.content);
 ```
 
 Set `OPENAI_API_KEY` (or `ANTHROPIC_API_KEY` / `GEMINI_API_KEY`). Long-term memory, sessions and
-tracing use local Redis, Qdrant and Langfuse: start them with `npx @shyftlabs/continuum-cli up`, or set
+tracing use local Redis, Qdrant and Langfuse: start them with `npx continuum up`, or set
 `MEMORY_ENABLED=false` to run with only a provider key.
 
 ### Streaming
 
 ```ts
-import { AgentRunner, BaseAgent, EventType } from "shyftlabs-continuum";
+import { AgentRunner, BaseAgent, EventType } from "shyftlabs-continuum-ts";
 
 const agent = new BaseAgent({ name: "joker", instructions: "Tell short jokes.", model: "gpt-4o-mini" });
 const runner = new AgentRunner();
@@ -52,8 +52,8 @@ import {
   functionTool,
   MCPServerFunction,
   ToolExecutor,
-} from "shyftlabs-continuum";
-import { z } from "zod"; // zod 3, the version the SDK uses
+} from "shyftlabs-continuum-ts";
+import { z } from "zod"; // npm install zod@3
 
 const getWeather = functionTool(async ({ city }) => `It is sunny in ${city}.`, {
   name: "get_weather",
@@ -86,7 +86,7 @@ MCP servers (`MCPServerStdio`, `MCPServerSse`, `MCPServerStreamableHttp`) plug i
 - **Memory**: mem0 long-term memory on Qdrant or Milvus, Redis sessions, multi-tenant scopes, PII
   redaction.
 - **Tools**: MCP over stdio, SSE and streamable HTTP, local function tools, tool approval.
-- **Durable workflows**: Temporal with human-in-the-loop approval gates (`shyftlabs-continuum/temporal`).
+- **Durable workflows**: Temporal with human-in-the-loop approval gates (`shyftlabs-continuum-ts/temporal`).
 - **Observability and evaluation**: Langfuse tracing, metrics, decision traces, golden datasets.
 
 Importing the package starts the runtime and registers every provider, Redis sessions and mem0, so no
@@ -99,20 +99,21 @@ of 10 runs): **1,102 answers per second**, **630 ms** to the first token, **786 
 10,000 answers in a row the heap stays flat. Full results:
 [continuum-js.vercel.app](https://continuum-js.vercel.app).
 
-## Temporal (`shyftlabs-continuum/temporal`)
+## Temporal (`shyftlabs-continuum-ts/temporal`)
 
 The root entry imports no `@temporalio/*` package and exports the pure Temporal names
 (`TemporalConfig`, `AgentRegistry`, `getAgentRegistry`, the workflow step and payload models). The
 runtime names (`TemporalClient`, `WorkerManager`, `HumanInLoopManager`, `AgentWorkflow`,
-`runAgentActivity`, `getTemporalClient`, `getWorkerManager`) live in `shyftlabs-continuum/temporal`,
+`runAgentActivity`, `getTemporalClient`, `getWorkerManager`) live in `shyftlabs-continuum-ts/temporal`,
 which needs the optional `@temporalio/*` peers.
 
-## Smaller installs
+## Subpath imports
 
-Every part is also published on its own as `@shyftlabs/continuum-*` (agent, llm, llm-openai,
-llm-anthropic, memory, session, tools, temporal, observability, runtime, cli and more). Install
-`@shyftlabs/continuum-agent @shyftlabs/continuum-runtime` plus one provider package, and import the
-provider's `/register` entry once.
+Every part is also importable on its own: `shyftlabs-continuum-ts/agent`, `/llm`, `/llm-openai`,
+`/llm-anthropic`, `/memory`, `/session`, `/tools`, `/temporal`, `/observability`, `/runtime` and more.
+These entries start nothing on import, so import `shyftlabs-continuum-ts/runtime` and the providers'
+`/register` entries yourself when you use them instead of the root. The package also installs the
+`continuum` command (`npx continuum up` starts the local Redis, Qdrant and Langfuse).
 
 ## Links
 

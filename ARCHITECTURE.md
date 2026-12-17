@@ -1,7 +1,7 @@
 # continuum-js
 
 Native TypeScript port of the Continuum Python agent framework (`shyftlabs/continuum` v2.1.0, Apache-2.0,
-PyPI `shyftlabs-continuum==2.1.0`), at full feature parity, published as small npm packages and executed by
+PyPI `shyftlabs-continuum-ts==2.1.0`), at full feature parity, published as small npm packages and executed by
 coding agents. Read this file first in every session; it is the project brief and the record of decisions.
 
 Status (2026-12-11): **Phases 0-6 done** (see status log). Next: the owner's live-key pass and human security review; no npm publish before them.
@@ -166,7 +166,7 @@ whose dependencies are not merged.
 ## Decisions still open (defaults in brackets; plan/index.html §9)
 
 1. npm names: decided 2026-12-11 (owner). The `@continuum` scope belongs to an unrelated org, so the
-   umbrella is the unscoped `shyftlabs-continuum` (as on PyPI) and the other packages are `@shyftlabs/continuum-<name>`
+   umbrella is the unscoped `shyftlabs-continuum-ts` (as on PyPI) and the other packages are `@shyftlabs/continuum-<name>`
 2. Repo [this folder becomes `purav-shyftlabs/continuum-js` when pushed]
 3. Conformance suite home [`conformance/` here; Python CI checks it out]
 4. Playground frontends [move commerce-chat; drop assortment; default taken in 08-WP8g, owner may reverse]
@@ -309,7 +309,7 @@ whose dependencies are not merged.
     docs and interop; weak CI Redis password; Python deps for drift; a statsd mock); fixed in two `ci:` commits.
   - hygiene: **pass**. Not done (owner): live-key tests and cassette re-recording, human security review.
 - 2026-12-11: npm rename (owner decision; `@continuum` on npm belongs to an unrelated org). The umbrella
-  `@continuum/continuum` is now `shyftlabs-continuum` and every other `@continuum/<name>` is
+  `@continuum/continuum` is now `shyftlabs-continuum-ts` and every other `@continuum/<name>` is
   `@shyftlabs/continuum-<name>` (names in older log lines above are the pre-rename ones). The umbrella is the
   one-install package: it depends on the provider, Redis-session and mem0 packages and on the SDKs of
   Python's base install (`openai`, `@anthropic-ai/sdk` ^0.40.1 shared with mem0ai, `ioredis`, `mem0ai`,

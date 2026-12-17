@@ -101,7 +101,7 @@ Releases are cut from `main` and published to npm by GitHub Actions with **npm t
 
 1. Land changes on `dev` with changesets, then open a `dev` → `main` release PR.
 2. Run `pnpm version-packages` (`changeset version` plus the root `CHANGELOG.md` aggregation). Every
-   `shyftlabs-continuum` / `@shyftlabs/continuum-*` package carries **one version** (the changesets `fixed` group); the version lives only in
+   `shyftlabs-continuum-ts` / `@shyftlabs/continuum-*` package carries **one version** (the changesets `fixed` group); the version lives only in
    each `package.json`, and `VERSION` is injected at build time, never hardcoded. SemVer: feature → MINOR,
    bug fix → PATCH, breaking change → MAJOR.
 3. Tag the merged commit `vX.Y.Z` (matching the package version) and publish a GitHub Release from it.

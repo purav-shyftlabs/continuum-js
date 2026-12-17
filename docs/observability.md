@@ -14,18 +14,18 @@ What you get:
 - Async-safe context propagation via AsyncLocalStorage
 - A provider registry pattern for plugging in additional backends
 
-`import { ErrorReporter, GenerationSpan, getErrorReporter, getMetricsCollector, getProvider, getProviderManager, getProviderRegistry, initializeObservability, isInitialized, MetricsCollector, ObservabilityConfig, ObservabilityProvider, ObservationContext, observe, ProviderManager, ProviderRegistry, registerProvider, reportError, reportException, resetInitialization, Span, SpanLevel, Trace, TracingManager, traceAgent, traceTool } from "@shyftlabs/continuum-observability"`
+`import { ErrorReporter, GenerationSpan, getErrorReporter, getMetricsCollector, getProvider, getProviderManager, getProviderRegistry, initializeObservability, isInitialized, MetricsCollector, ObservabilityConfig, ObservabilityProvider, ObservationContext, observe, ProviderManager, ProviderRegistry, registerProvider, reportError, reportException, resetInitialization, Span, SpanLevel, Trace, TracingManager, traceAgent, traceTool } from "shyftlabs-continuum-ts/observability"`
 (…plus the trace context helpers of §5)
 
 Install:
 
 ```bash
-pnpm add @shyftlabs/continuum-observability langfuse   # langfuse is an optional peer
+pnpm add shyftlabs-continuum-ts   # includes langfuse
 ```
 
 > **TS difference:** every name is camelCase (`trace_tool` → `traceTool`,
 > `report_error` → `reportError`). For mechanically ported code,
-> `@shyftlabs/continuum-observability/compat` exports the snake_case aliases. Option and
+> `shyftlabs-continuum-ts/observability/compat` exports the snake_case aliases. Option and
 > payload objects that mirror Langfuse / Python keyword arguments keep their
 > snake_case keys (`user_id`, `session_id`, `status_message`), so they read the
 > same as the wire format.
@@ -41,7 +41,7 @@ run is traced automatically.
 To trace your own functions:
 
 ```ts
-import { observe } from "@shyftlabs/continuum-observability";
+import { observe } from "shyftlabs-continuum-ts/observability";
 
 const runPipeline = observe({ name: "my-pipeline", captureOutput: true })(
   async (data: unknown) => {
@@ -63,7 +63,7 @@ tracing call no-ops.
 
 ## 2 · `ObservabilityConfig`
 
-`import { ObservabilityConfig } from "@shyftlabs/continuum-observability"`
+`import { ObservabilityConfig } from "shyftlabs-continuum-ts/observability"`
 
 A class validated with zod. Defaults read from the global `settings`; the field
 names are the Python ones.
@@ -89,7 +89,7 @@ Methods: `isConfigured()`, `getProviderConfig(name)`,
 `toLangfuseKwargs()`, `toDict()`.
 
 ```ts
-import { ObservabilityConfig } from "@shyftlabs/continuum-observability";
+import { ObservabilityConfig } from "shyftlabs-continuum-ts/observability";
 
 const config = new ObservabilityConfig({ providers: ["langfuse"], sample_rate: 0.25 });
 ```
@@ -99,8 +99,8 @@ const config = new ObservabilityConfig({ providers: ["langfuse"], sample_rate: 0
 ## 3 · `TracingManager`, `Trace`, `Span`, `GenerationSpan`
 
 ```ts
-import "@shyftlabs/continuum-runtime";
-import { getContainer } from "@shyftlabs/continuum-runtime";
+import "shyftlabs-continuum-ts/runtime";
+import { getContainer } from "shyftlabs-continuum-ts/runtime";
 
 const mgr = getContainer().tracingManager;
 
@@ -151,12 +151,12 @@ await mgr?.traceScope(
 
 ## 4 · Decorators
 
-`import { ObservationContext, observe, traceAgent, traceTool } from "@shyftlabs/continuum-observability"`
+`import { ObservationContext, observe, traceAgent, traceTool } from "shyftlabs-continuum-ts/observability"`
 
 ### `observe`
 
 ```ts
-import { observe, SpanLevel } from "@shyftlabs/continuum-observability";
+import { observe, SpanLevel } from "shyftlabs-continuum-ts/observability";
 
 const myFunc = observe({
   name: null,                  // defaults to the function name
@@ -189,7 +189,7 @@ exceptions, and timing. Nests under any active span via `SpanScope`.
 ### `traceTool`
 
 ```ts
-import { traceTool } from "@shyftlabs/continuum-observability";
+import { traceTool } from "shyftlabs-continuum-ts/observability";
 
 const myTool = traceTool({
   name: null,
@@ -212,7 +212,7 @@ manual observation. Use `run(fn)` (sync), or `enter()` / `exit(error?)` around
 async work:
 
 ```ts
-import { ObservationContext } from "@shyftlabs/continuum-observability";
+import { ObservationContext } from "shyftlabs-continuum-ts/observability";
 
 declare function doWork(): Promise<unknown>;
 
@@ -240,13 +240,13 @@ Methods: `setInput(value)`, `setOutput(value)`, `addMetadata(obj)`,
 
 ## 5 · Trace context (async-safe)
 
-`import { buildLangfuseMetadata, clearTraceContext, getCurrentAgentName, getCurrentRunId, getCurrentSessionId, getCurrentSpanClient, getCurrentSpanId, getCurrentTraceClient, getCurrentTraceId, getCurrentUserId, getParentClient, getParentObservationId, getTraceMetadata, restoreTraceContext, setTraceContext, SpanScope, type TraceContextToken, tracedOperation, TraceScope, truncateData } from "@shyftlabs/continuum-observability"`
+`import { buildLangfuseMetadata, clearTraceContext, getCurrentAgentName, getCurrentRunId, getCurrentSessionId, getCurrentSpanClient, getCurrentSpanId, getCurrentTraceClient, getCurrentTraceId, getCurrentUserId, getParentClient, getParentObservationId, getTraceMetadata, restoreTraceContext, setTraceContext, SpanScope, type TraceContextToken, tracedOperation, TraceScope, truncateData } from "shyftlabs-continuum-ts/observability"`
 
 Everything is built on AsyncLocalStorage (see [core.md §5](core.md#5--execution-context)), so contexts propagate
 naturally across `await` and `Promise.all()`.
 
 ```ts
-import { restoreTraceContext, setTraceContext } from "@shyftlabs/continuum-observability";
+import { restoreTraceContext, setTraceContext } from "shyftlabs-continuum-ts/observability";
 
 const token = setTraceContext({ trace_id: "abc", user_id: "u1" });
 try {
@@ -291,7 +291,7 @@ is **10 KB** per field.
 
 ## 6 · Metrics
 
-`import { getMetricsCollector, getMetricsSummary, initializeMetricsCollector, MetricsCollector, resetMetrics } from "@shyftlabs/continuum-observability"`
+`import { getMetricsCollector, getMetricsSummary, initializeMetricsCollector, MetricsCollector, resetMetrics } from "shyftlabs-continuum-ts/observability"`
 
 Each collector keeps the most recent 1000 latency, token, error and per-name custom entries (Python keeps
 them all, which grows without bound because every agent run records into the global collector), so stats
@@ -300,7 +300,7 @@ and reports cover the latest entries.
 ### Latency
 
 ```ts
-import { getMetricsCollector } from "@shyftlabs/continuum-observability";
+import { getMetricsCollector } from "shyftlabs-continuum-ts/observability";
 
 declare const db: { fetchAll(sql: string): Promise<unknown[]> };
 const mc = getMetricsCollector();
@@ -315,7 +315,7 @@ const rows = await mc.trackLatency(
 Or:
 
 ```ts
-import { getMetricsCollector } from "@shyftlabs/continuum-observability";
+import { getMetricsCollector } from "shyftlabs-continuum-ts/observability";
 
 getMetricsCollector().recordLatency("db.query", 12.4, { table: "users" });
 ```
@@ -340,7 +340,7 @@ returns a USD estimate based on a hardcoded pricing table.
 ### Summary
 
 ```ts
-import { getMetricsSummary, resetMetrics } from "@shyftlabs/continuum-observability";
+import { getMetricsSummary, resetMetrics } from "shyftlabs-continuum-ts/observability";
 
 const summary = getMetricsSummary();
 // { latency: {...}, tokens: {...}, errors: {...} }
@@ -365,11 +365,11 @@ for what triggers it.
 
 ## 6b · Health checks
 
-Health checks live in `@shyftlabs/continuum-runtime` (Python `continuum.core.health`),
+Health checks live in `shyftlabs-continuum-ts/runtime` (Python `continuum.core.health`),
 alongside metrics because they serve the same operational dashboards.
 
 ```ts
-import { HealthCheck, HealthStatus } from "@shyftlabs/continuum-runtime";
+import { HealthCheck, HealthStatus } from "shyftlabs-continuum-ts/runtime";
 
 const report = await new HealthCheck().checkAll(); // all registered checks
 ```
@@ -399,13 +399,13 @@ store, risking a startup hang). It reads the client only if it already exists.
 
 ## 7 · Error reporting
 
-`import { disableErrorReporting, enableErrorReporting, ErrorReporter, ErrorReportingContext, flushErrors, getErrorReporter, reportError, reportException } from "@shyftlabs/continuum-observability"`
+`import { disableErrorReporting, enableErrorReporting, ErrorReporter, ErrorReportingContext, flushErrors, getErrorReporter, reportError, reportException } from "shyftlabs-continuum-ts/observability"`
 
 Every `OrchestratorError` with `shouldReport` set is auto-reported.
 Manual:
 
 ```ts
-import { reportError } from "@shyftlabs/continuum-observability";
+import { reportError } from "shyftlabs-continuum-ts/observability";
 
 try {
   // ...
@@ -433,7 +433,7 @@ The reporter has a bounded queue (1000 entries; the oldest is dropped) and an
 
 ## 8 · Provider system
 
-`import { getProvider, getProviderManager, getProviderRegistry, initializeObservability, isInitialized, LangfuseProvider, ObservabilityProvider, ProviderCapabilities, ProviderManager, ProviderRegistry, registerProvider, resetInitialization } from "@shyftlabs/continuum-observability"`
+`import { getProvider, getProviderManager, getProviderRegistry, initializeObservability, isInitialized, LangfuseProvider, ObservabilityProvider, ProviderCapabilities, ProviderManager, ProviderRegistry, registerProvider, resetInitialization } from "shyftlabs-continuum-ts/observability"`
 
 ### `ProviderCapabilities`
 ```
@@ -454,7 +454,7 @@ Subclass `ObservabilityProvider` and implement its abstract members:
 `shutdown()`. Then register an instance:
 
 ```ts
-import { type ObservabilityProvider, registerProvider } from "@shyftlabs/continuum-observability";
+import { type ObservabilityProvider, registerProvider } from "shyftlabs-continuum-ts/observability";
 
 declare const myProvider: ObservabilityProvider; // new MyProvider("my", {}) where MyProvider extends ObservabilityProvider
 
@@ -475,7 +475,7 @@ import {
   isInitialized,
   ObservabilityConfig,
   resetInitialization,
-} from "@shyftlabs/continuum-observability";
+} from "shyftlabs-continuum-ts/observability";
 
 const mgr = initializeObservability(new ObservabilityConfig({ providers: ["langfuse"] }));
 console.log(isInitialized()); // true
@@ -485,7 +485,7 @@ resetInitialization();        // tests
 The lifecycle manager calls `initializeObservability()` for you.
 
 > **TS difference:** the optional `langfuse` package is loaded with a dynamic
-> `import()` when `@shyftlabs/continuum-observability` loads. An `initializeObservability()`
+> `import()` when `shyftlabs-continuum-ts/observability` loads. An `initializeObservability()`
 > that runs before that import has finished (static imports, then an
 > `LLMClient` or `AgentRunner` built right away) is deferred instead of being
 > dropped: `observabilityReady()` awaits the import and finishes it, and the
@@ -501,8 +501,8 @@ The lifecycle manager calls `initializeObservability()` for you.
 ### Trace a custom flow that spans multiple agents
 
 ```ts
-import { AgentRunner, BaseAgent } from "@shyftlabs/continuum-agent";
-import { getContainer } from "@shyftlabs/continuum-runtime";
+import { AgentRunner, BaseAgent } from "shyftlabs-continuum-ts/agent";
+import { getContainer } from "shyftlabs-continuum-ts/runtime";
 
 const runner = new AgentRunner();
 const intakeAgent = new BaseAgent({ name: "intake" });
@@ -519,7 +519,7 @@ await mgr?.traceScope("onboarding", { user_id: "u1", session_id: "s1" }, async (
 ### Score an LLM output
 
 ```ts
-import { getContainer } from "@shyftlabs/continuum-runtime";
+import { getContainer } from "shyftlabs-continuum-ts/runtime";
 
 getContainer()
   .tracingManager?.getCurrentTrace()
@@ -529,7 +529,7 @@ getContainer()
 ### Capture latency
 
 ```ts
-import { getMetricsCollector } from "@shyftlabs/continuum-observability";
+import { getMetricsCollector } from "shyftlabs-continuum-ts/observability";
 
 declare const retriever: { search(query: string): Promise<string[]> };
 
@@ -541,8 +541,8 @@ const docs = await getMetricsCollector().trackLatency("rag.retrieve", () =>
 ### Scope a block to specific trace context
 
 ```ts
-import { LLMClient } from "@shyftlabs/continuum-llm";
-import { restoreTraceContext, setTraceContext } from "@shyftlabs/continuum-observability";
+import { LLMClient } from "shyftlabs-continuum-ts/llm";
+import { restoreTraceContext, setTraceContext } from "shyftlabs-continuum-ts/observability";
 
 const client = new LLMClient();
 const tid = "trace-123";
@@ -576,19 +576,19 @@ try {
 - **No traces in the UI?** Three usual culprits:
   `LANGFUSE_ENABLED=false`, missing public/secret keys, or the process
   exited without flushing. Short-lived scripts and serverless handlers should
-  `await` the lifecycle shutdown (or `flushLangfuse()` from `@shyftlabs/continuum-llm`)
+  `await` the lifecycle shutdown (or `flushLangfuse()` from `shyftlabs-continuum-ts/llm`)
   before returning.
 - **Flushing on exit.** Events are batched and sent in the background. A
   process that ends by itself (the event loop drains) flushes them through a
   `beforeExit` hook. Nothing flushes on `process.exit()`, `SIGINT`/`SIGTERM`
   or when a serverless platform freezes the handler after it returns, so
-  flush first: `await shutdownOrchestrator()` (from `@shyftlabs/continuum-runtime`) when
+  flush first: `await shutdownOrchestrator()` (from `shyftlabs-continuum-ts/runtime`) when
   you started with `initializeOrchestrator()`, otherwise
-  `await flushLangfuse()` (from `@shyftlabs/continuum-llm`) or
+  `await flushLangfuse()` (from `shyftlabs-continuum-ts/llm`) or
   `await getProviderManager().flush()`.
 
   ```ts
-  import { flushLangfuse } from "@shyftlabs/continuum-llm";
+  import { flushLangfuse } from "shyftlabs-continuum-ts/llm";
 
   process.once("SIGTERM", async () => {
     await flushLangfuse(); // send buffered traces before exiting

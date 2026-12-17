@@ -2,7 +2,7 @@
 
 Add a changeset for every user-facing change: `pnpm changeset`.
 
-`shyftlabs-continuum` and all `@shyftlabs/continuum-*` packages are released together with one version (the `fixed` group in
+`shyftlabs-continuum-ts` and all `@shyftlabs/continuum-*` packages are released together with one version (the `fixed` group in
 `config.json`). Start the summary with a section tag so the release script can group it in the
 root `CHANGELOG.md`: `[Security]`, `[Added]`, `[Changed]`, `[Fixed]`, `[Deprecated]`, `[Removed]`
 or `[Known limits]`. Prefix breaking changes with `BREAKING:`.

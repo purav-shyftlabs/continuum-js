@@ -1,7 +1,7 @@
 // The optional `mem0ai` peer, as Python's `try: from mem0 import Memory`: the package imports (and
 // reports MEM0_AVAILABLE = false) when mem0ai is not installed. TS difference: importing this module
 // only resolves mem0ai; loading it (about 250 ms, with its native better-sqlite3) waits for the first
-// Mem0Provider, so `import "shyftlabs-continuum"` stays fast when memory is off or not used yet.
+// Mem0Provider, so `import "shyftlabs-continuum-ts"` stays fast when memory is off or not used yet.
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);

@@ -1,4 +1,4 @@
-// TS-only: importing `shyftlabs-continuum` alone sets everything up, as `import continuum` does in
+// TS-only: importing `shyftlabs-continuum-ts` alone sets everything up, as `import continuum` does in
 // Python: the LLM providers, the "redis" session provider and the "mem0" memory provider are
 // registered, and `new AgentRunner().run(...)` works with no other import. The LLM is a local HTTP
 // stub (OPENAI_BASE_URL), so nothing leaves the machine.
@@ -50,7 +50,7 @@ async function freshUmbrella() {
   vi.stubEnv("SMART_GATEWAY_URL", "");
   vi.stubEnv("MEMORY_ENABLED", "false");
   vi.stubEnv("LANGFUSE_ENABLED", "false");
-  const umbrella = await import("shyftlabs-continuum");
+  const umbrella = await import("shyftlabs-continuum-ts");
   // Same module graph as the umbrella's, so these see its registrations.
   const llm = await import("@shyftlabs/continuum-llm");
   const session = await import("@shyftlabs/continuum-session");
@@ -58,7 +58,7 @@ async function freshUmbrella() {
   return { umbrella, llm, session, memory };
 }
 
-describe("shyftlabs-continuum auto-registration", () => {
+describe("shyftlabs-continuum-ts auto-registration", () => {
   it("registers the OpenAI, Gemini, Gateway and Anthropic providers and the storage backends", async () => {
     const { llm, session, memory } = await freshUmbrella();
     const reg = llm.__registryForTests;
