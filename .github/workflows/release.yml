@@ -93,10 +93,11 @@ jobs:
           # OIDC.
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
+          # "./": npm 11 reads a bare dist/x.tgz as a GitHub user/repo shorthand.
           for t in dist/*.tgz; do
             version="$(tar -xOzf "$t" package/package.json | node -p 'JSON.parse(require("fs").readFileSync(0)).version')"
             # A prerelease (2.1.0-alpha.3) goes to its own dist-tag so `latest` stays on the last stable.
             tag=latest
             case "$version" in *-*) tag="${version#*-}"; tag="${tag%%.*}" ;; esac
-            npm publish "$t" --provenance --access public --tag "$tag"
+            npm publish "./$t" --provenance --access public --tag "$tag"
           done
