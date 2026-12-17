@@ -1,7 +1,6 @@
 # @shyftlabs/continuum-llm-openai
 
-The OpenAI-family LLM providers of Continuum (port of `continuum.llm.providers.openai_provider`,
-`gateway_provider`, `gemini_provider` and `continuum.llm.timing_probe`):
+The OpenAI-family LLM providers of Continuum:
 
 - `OpenAIProvider`: OpenAI and Azure OpenAI, with GPT-5 / o-series parameter handling (static
   detection plus the learned drop-back after an `unsupported_parameter` 400).
@@ -26,10 +25,11 @@ const res = await llm.chat([{ role: "user", content: "Say hi" }]);
 console.log(res.content, res.usage);
 ```
 
-Every provider takes an optional `fetch`, which the SDK uses for all requests (recorded cassettes
-replay through it). Differences from Python: the sync `complete`/`stream` methods are gone
-(`acomplete`/`astream` remain), the per-call options accept an `AbortSignal`, and the timing probe
-is disabled on runtimes without `node:fs`.
+Notes:
 
+- Every provider takes an optional `fetch`, which the SDK uses for all requests (recorded cassettes
+  replay through it).
+- `acomplete` and `astream` accept an `AbortSignal` in their per-call options.
+- The timing probe is disabled on runtimes without `node:fs`.
 
 Docs: [llm.md](https://github.com/shyftlabs/continuum-ts/blob/main/docs/llm.md). Licensed under the Apache License, Version 2.0.

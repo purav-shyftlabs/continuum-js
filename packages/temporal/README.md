@@ -1,6 +1,7 @@
 # @shyftlabs/continuum-temporal
 
-Temporal integration for Continuum agents (port of `continuum.temporal`).
+Durable Temporal workflows for Continuum agents: workflows, activities, client, worker and
+human-in-the-loop approval gates.
 
 ```bash
 npm install @shyftlabs/continuum-temporal @temporalio/client @temporalio/worker @temporalio/workflow @temporalio/activity
@@ -16,9 +17,8 @@ const input = WorkflowInput.parse({
   user_id: "user-123",
   metadata: {},
 });
-console.log(JSON.stringify(input)); // the same payload JSON a Python worker accepts
+console.log(JSON.stringify(input)); // the workflow payload JSON (snake_case wire keys)
 ```
-
 
 - `@shyftlabs/continuum-temporal/types` — pure, works anywhere: the workflow payload models (`AgentStep`,
   `ApprovalStep`, `WorkflowInput`, `WorkflowResult`, ...; `X.parse(data)` validates and fills
@@ -28,6 +28,5 @@ console.log(JSON.stringify(input)); // the same payload JSON a Python worker acc
   human-in-the-loop), which is Node only and needs the `@temporalio/*` peers.
 
 The agent registry is per module instance: each `worker_threads` thread has its own registry.
-
 
 Docs: [temporal/getting-started.md](https://github.com/shyftlabs/continuum-ts/blob/main/docs/temporal/getting-started.md). Licensed under the Apache License, Version 2.0.

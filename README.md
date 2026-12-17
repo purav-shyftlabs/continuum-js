@@ -7,7 +7,7 @@
 
 ##### by **[ShyftLabs](https://shyftlabs.io/)**
 
-### The agent runtime for builders who ship, now in TypeScript.
+### The agent runtime for builders who ship, for JavaScript and TypeScript.
 
 Build, run, and deploy reliable AI agents at enterprise scale: multi-LLM routing, persistent memory, MCP-native tools, durable workflows, and full observability, out of the box.
 
@@ -17,7 +17,6 @@ Build, run, and deploy reliable AI agents at enterprise scale: multi-LLM routing
 [![License](https://img.shields.io/badge/license-Apache_2.0-0a0a0a.svg?style=for-the-badge)](LICENSE)
 [![npm version](https://img.shields.io/npm/v/shyftlabs-continuum?style=for-the-badge&color=0a0a0a&label=npm)](https://www.npmjs.com/package/shyftlabs-continuum)
 
-[![Wire-compatible with Python continuum 2.1](https://img.shields.io/badge/wire--compatible-python%20continuum%202.1-blue)](docs/versioning.md)
 [![CI](https://img.shields.io/github/actions/workflow/status/shyftlabs/continuum-ts/ci.yml?branch=main&label=CI&logo=github)](https://github.com/shyftlabs/continuum-ts/actions/workflows/ci.yml)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![Code of Conduct](https://img.shields.io/badge/code%20of%20conduct-v2.1-ff69b4.svg)](CODE_OF_CONDUCT.md)
@@ -28,11 +27,9 @@ Build, run, and deploy reliable AI agents at enterprise scale: multi-LLM routing
 
 ---
 
-**Continuum for TypeScript** is the native TypeScript port of [Continuum for Python](https://github.com/shyftlabs/continuum) **v2.1.0**, at full feature parity. It unifies a typed agent core with cost-aware multi-model inference, stateful long- and short-term memory, standards-based tool calling, durable execution, and end-to-end observability, all behind one small, composable, type-safe API.
+**Continuum** is an agent framework for JavaScript and TypeScript. It unifies a typed agent core with cost-aware multi-model inference, stateful long- and short-term memory, standards-based tool calling, durable execution, and end-to-end observability, all behind one small, composable, type-safe API.
 
-> **Status: pre-release (`2.1.0-alpha.N`).** Packages are published as `2.1.0-alpha.N` until the parity
-> check and the conformance drift job are both green; then the line moves to `2.1.0`
-> ([versioning](docs/versioning.md)).
+> **Status: pre-release.** APIs can still change between alpha releases ([versioning](docs/versioning.md)).
 
 ## Features
 
@@ -47,16 +44,21 @@ Build, run, and deploy reliable AI agents at enterprise scale: multi-LLM routing
 - **Real-time streaming**: token, tool, handoff and memory events streamed as they happen.
 - **Built-in evaluation**: turn production traces into golden datasets and regression-test agent quality.
 
-## Wire compatibility with Python
+## Performance
 
-The TypeScript and Python SDKs are interchangeable on the wire. Redis session keys and JSON, decision-trace
-JSON, run-state format, streamed event types and payloads, tool schemas, error codes and messages, and
-environment variable names and defaults are identical, so Python and JavaScript processes can share
-sessions, traces and one `.env`. A shared conformance suite (`conformance/`) runs against both SDKs in CI.
+A streaming agent with one tool, 1,024 requests at once against a stand-in AI server (Node 24, average
+of 10 runs):
 
-| TypeScript version | Wire-compatible with Python continuum |
+| | |
 |---|---|
-| `2.1.0-alpha.N` | `2.1.0` |
+| Answers per second | **1,102** |
+| Time to first token | **630 ms** |
+| CPU per answer | **1.2 ms** |
+| Peak memory | **786 MB** |
+
+Over 10,000 answers in a row the heap stays flat (19.2 MB → 19.4 MB). Provider SDKs load on first use,
+so `import "shyftlabs-continuum"` takes about 60 ms. Full results:
+[continuum-js.vercel.app](https://continuum-js.vercel.app).
 
 ## Runtimes
 
@@ -84,8 +86,7 @@ npx @shyftlabs/continuum-cli up                  # start local infra (Redis + Qd
 echo "OPENAI_API_KEY=sk-…" >> .env     # add your provider key(s), see Configuration below
 ```
 
-`continuum up` ships with `@shyftlabs/continuum-cli`: it locates the bundled Docker stack (the same files as the
-Python SDK) and starts it, so there is no compose file to find or copy. It defaults to the **minimal**
+`continuum up` ships with `@shyftlabs/continuum-cli`: it locates the bundled Docker stack and starts it, so there is no compose file to find or copy. It defaults to the **minimal**
 profile (Redis + Qdrant); pick a bigger one with `continuum up standard` / `continuum up full`.
 
 > **Contributors** working from a clone: `git clone https://github.com/shyftlabs/continuum-ts.git && cd continuum-ts`,
@@ -122,27 +123,78 @@ const agent = new BaseAgent({
   model: "gpt-4o-mini",
 });
 const runner = new AgentRunner();
-const response = await runner.run(agent, "Hi!");
+// Memory is per user, so pass who is talking; add sessionId to keep the conversation in Redis.
+const response = await runner.run(agent, "Hi!", { userId: "user-1" });
 console.log(response.content);
 ```
 
-`runner.run()` returns an `AgentResponse` with `content`, `structuredOutput`, `usage`, `toolCalls`,
-`runArtifacts`, `latencyMs` and the full `handoffChain`. See the [docs](docs/README.md) for streaming,
-tools/MCP, memory, handoffs and workflows.
+> **No Docker yet?** Set `MEMORY_ENABLED=false` in `.env` and the agent runs with only a provider key;
+> start the infrastructure later for memory, sessions and tracing.
 
-> `shyftlabs-continuum` is the whole SDK in one install, like `pip install shyftlabs-continuum`: importing
-> it starts the runtime container and registers the OpenAI (default, `gemini/`, `google/`, Smart Gateway)
-> and Anthropic providers, Redis sessions and mem0 memory. It brings the SDKs of Python's base install
-> (`openai`, `@anthropic-ai/sdk`, `ioredis`, `mem0ai`, `@qdrant/js-client-rest`, `langfuse`,
-> `@modelcontextprotocol/sdk`). Temporal (`shyftlabs-continuum/temporal` plus the `@temporalio/*` peers),
-> Milvus, Upstash, deepeval and local Hugging Face models stay optional installs, as Python's extras.
+`runner.run()` returns an `AgentResponse` with `content`, `structuredOutput`, `usage`, `toolCalls`,
+`runArtifacts`, `latencyMs` and the full `handoffChain`.
+
+Stream the answer as it is generated:
+
+```ts
+import { AgentRunner, BaseAgent, EventType } from "shyftlabs-continuum";
+
+const agent = new BaseAgent({ name: "joker", instructions: "Tell short jokes.", model: "gpt-4o-mini" });
+const runner = new AgentRunner();
+for await (const event of runner.runStream(agent, "Tell me a joke", { userId: "user-1" })) {
+  if (event.type === EventType.CONTENT_DELTA) process.stdout.write(String(event.data.content));
+}
+```
+
+Give it a tool:
+
+```ts
+import {
+  AgentRunner,
+  BaseAgent,
+  functionTool,
+  MCPServerFunction,
+  ToolExecutor,
+} from "shyftlabs-continuum";
+import { z } from "zod"; // zod 3, the version the SDK uses
+
+const getWeather = functionTool(async ({ city }) => `It is sunny in ${city}.`, {
+  name: "get_weather",
+  description: "Current weather for a city",
+  schema: z.object({ city: z.string() }),
+});
+const executor = new ToolExecutor({
+  toolRegistry: new Map([[new MCPServerFunction("local", [getWeather]), null]]),
+});
+await executor.initialize();
+
+const weatherAgent = new BaseAgent({
+  name: "weather",
+  instructions: "Answer weather questions with the tool.",
+  model: "gpt-4o-mini",
+  tools: executor.getToolDefinitions(),
+  toolExecutor: executor,
+});
+const reply = await new AgentRunner().run(weatherAgent, "Weather in Paris?", { userId: "user-1" });
+console.log(reply.content);
+```
+
+MCP servers (stdio, SSE, streamable HTTP) plug into the same `ToolExecutor`. See the
+[docs](docs/README.md) for memory, handoffs and workflows.
+
+> `shyftlabs-continuum` is the whole SDK in one install: importing it starts the runtime container and
+> registers the OpenAI (default, `gemini/`, `google/`, Smart Gateway) and Anthropic providers, Redis
+> sessions and mem0 memory. It brings `openai`, `@anthropic-ai/sdk`, `ioredis`, `mem0ai`,
+> `@qdrant/js-client-rest`, `langfuse` and `@modelcontextprotocol/sdk`. Temporal
+> (`shyftlabs-continuum/temporal` plus the `@temporalio/*` peers), Milvus, Upstash, deepeval and local
+> Hugging Face models are optional installs.
 > For a smaller install, use the scoped `@shyftlabs/continuum-*` packages and import each provider's
 > `/register` entry (`@shyftlabs/continuum-llm-openai/register`, `@shyftlabs/continuum-llm-anthropic/register`).
 
 ## Configuring Continuum
 
-Continuum is configured through environment variables, with the same names and defaults as the Python
-SDK (copy [`.env.template`](.env.template) to `.env`). `.env` is read once from the working directory
+Continuum is configured through environment variables (copy [`.env.template`](.env.template) to
+`.env`). `.env` is read once from the working directory
 and never overrides a variable that is already set. Set keys only for the providers and components you
 use. The most common settings:
 
@@ -191,18 +243,17 @@ use. The most common settings:
 | `TEMPORAL_ENABLED` | Enable durable workflow orchestration | `false` |
 | `TEMPORAL_HOST` | Temporal frontend | `localhost:7233` |
 
-> Optional packages instead of Python extras: `@shyftlabs/continuum-temporal` + `@temporalio/*` for Temporal,
+> Optional packages: `@shyftlabs/continuum-temporal` + `@temporalio/*` for Temporal,
 > `@shyftlabs/continuum-evaluation` + `deepeval` for evaluation, `@shyftlabs/continuum-memory-mem0` + `mem0ai` for long-term
-> memory, and `@huggingface/transformers` for the `local:` System One backend. Headroom compression uses
-> the sidecar (`HEADROOM_MODE=endpoint`); its in-process mode is Python-only. The Laya System One backend
-> is not part of the TypeScript port. See [`installation.md`](docs/installation.md) and
+> memory, and `@huggingface/transformers` for the `local:` System One backend. Headroom compression runs
+> through its sidecar (`HEADROOM_MODE=endpoint`). See [`installation.md`](docs/installation.md) and
 > [`.env.template`](.env.template) for the complete, annotated reference.
 
 ## Components
 
 | Component | Package | What it does |
 |---|---|---|
-| **Everything** | `shyftlabs-continuum` | The whole public API in one import (Python `continuum`) |
+| **Everything** | `shyftlabs-continuum` | The whole public API in one import |
 | **Agents** | `@shyftlabs/continuum-agent` | `BaseAgent` + `AgentRunner`: config, hooks, structured outputs, ReAct, handoffs |
 | **Workflows** | `@shyftlabs/continuum-agent` | Nine multi-agent patterns plus DAG for chaining, branching, looping and self-improvement |
 | **Smart Inference** | `@shyftlabs/continuum-agent/smart-layer`, `@shyftlabs/continuum-llm-openai` | Request classifier + cost-aware model routing with fallback, Smart Gateway |
@@ -215,19 +266,18 @@ use. The most common settings:
 | **System One** | `@shyftlabs/continuum-system-one` | Typed-decision classifiers (Jev, OpenRouter, local NLI) |
 | **Evaluation** | `@shyftlabs/continuum-evaluation` | Golden datasets + DeepEval metrics |
 | **Runtime** | `@shyftlabs/continuum-runtime`, `@shyftlabs/continuum-connectors` | DI container, lifecycle, health checks, service connectors |
-| **Primitives** | `@shyftlabs/continuum-core`, `@shyftlabs/continuum-headroom` | Settings, logging, errors, async context, Python-compatible helpers; Headroom compression |
+| **Primitives** | `@shyftlabs/continuum-core`, `@shyftlabs/continuum-headroom` | Settings, logging, errors, async context; Headroom compression |
 | **CLI** | `@shyftlabs/continuum-cli` | `continuum up/down/status/logs`, MCP catalogue review |
 
 ## Documentation
 
-Markdown docs live in [`docs/`](docs/README.md), with the same file names and section numbers as the
-Python docs so cross-links such as `docs/tools.md §6.5` work in both repos. Start with
+Markdown docs live in [`docs/`](docs/README.md). Start with
 [`installation.md`](docs/installation.md), then [`GUIDE.md`](docs/GUIDE.md) and
 [`features.md`](docs/features.md). The API reference is generated with `pnpm docs:api`.
 
 ## Examples
 
-Runnable demos live under `playground/` (ported from the Python repo with the same routes and JSON):
+Runnable demos live under `playground/`:
 
 - **`gateway-local-shop`**: an MCP server + agent + chat UI for a pet-shop assistant (server → agent → UI).
 - **`gateway-multi-agent-shop`**: the multi-agent variant with routing and handoffs.

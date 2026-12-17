@@ -1,21 +1,19 @@
 # @shyftlabs/continuum-session-redis
 
-Redis session providers for `@shyftlabs/continuum-session`, byte-compatible with the Python SDK
-(`continuum.session.providers.redis`): Python and TypeScript processes share one session store.
+Redis session providers for `@shyftlabs/continuum-session`: every process that points at the same
+Redis shares one session store.
 
 ```bash
 npm install @shyftlabs/continuum-session @shyftlabs/continuum-session-redis ioredis     # or @upstash/redis on edge
 ```
-
 
 | Entry | Provider | Name | Transport |
 |---|---|---|---|
 | `@shyftlabs/continuum-session-redis` | `RedisSessionProvider` | `"redis"` | ioredis (Node, Bun), optional peer `ioredis` |
 | `@shyftlabs/continuum-session-redis/upstash` | `UpstashRedisSessionProvider` | `"upstash"` | Upstash REST (edge), optional peer `@upstash/redis` |
 
-Importing an entry registers its provider name with `registerProvider`, the way Python registers
-`redis` when the `redis` package imports. The in-memory fallback (`MemorySessionProvider`, `"memory"`)
-lives in `@shyftlabs/continuum-session`.
+Importing an entry registers its provider name with `registerProvider`. The in-memory fallback
+(`MemorySessionProvider`, `"memory"`) lives in `@shyftlabs/continuum-session`.
 
 ```ts
 import { SessionConfig } from "@shyftlabs/continuum-session";
@@ -43,30 +41,21 @@ const client = new Redis({ url, token, automaticDeserialization: false });
 const provider = new UpstashRedisSessionProvider(new SessionConfig({ provider: "upstash" }), { client });
 ```
 
-## Storage (shared with Python)
+## Storage
 
-- `{key_prefix}:{session_id}:metadata`: STRING, `json.dumps(SessionMetadata.to_dict())`, TTL `ttl_seconds`
-- `{key_prefix}:{session_id}:messages`: LIST of `json.dumps(SessionMessage.to_dict())`, RPUSH order, TTL `ttl_seconds`
+- `{key_prefix}:{session_id}:metadata`: STRING, JSON of `SessionMetadata.toDict()`, TTL `ttl_seconds`
+- `{key_prefix}:{session_id}:messages`: LIST of JSON `SessionMessage.toDict()` entries, RPUSH order, TTL `ttl_seconds`
 
-Command order and MULTI grouping follow spec 05 §3.3. Timestamps written by TS have millisecond
-precision (`...123000+00:00`); both languages read either.
+Timestamps are written with millisecond precision (`...123000+00:00`); readers accept millisecond or
+microsecond precision.
 
-## Python → TypeScript names
-
-| Python | TypeScript |
-|---|---|
-| `RedisSessionProvider(config, auto_initialize=True)` | `new RedisSessionProvider(config, { autoInitialize, client })` |
-| `get_or_create_session(session_id, user_id, conversation_id)` | `getOrCreateSession(sessionId, userId, conversationId)` |
-| `add_message(session_id, message, metadata=...)` | `addMessage(sessionId, message, { metadata })` |
-| `get_messages(session_id, limit)` | `getMessages(sessionId, limit)` |
-| `get_session_metadata` / `update_session_metadata` | `getSessionMetadata` / `updateSessionMetadata` |
-| `clear_session` / `delete_session` / `close` | `clearSession` / `deleteSession` / `close` |
-| `aping()` / `last_probe_error` | `aping()` / `lastProbeError` |
-| `provider_name` / `is_initialized` | `providerName` / `isInitialized` |
+Provider methods: `new RedisSessionProvider(config, { autoInitialize, client })`,
+`getOrCreateSession(sessionId, userId, conversationId)`, `addMessage(sessionId, message, { metadata })`,
+`getMessages(sessionId, limit)`, `getSessionMetadata`, `updateSessionMetadata`, `clearSession`,
+`deleteSession`, `close`, `aping()`, `lastProbeError`, `providerName`, `isInitialized`.
 
 ioredis is loaded lazily: until the import settles, `initialize()` returns false without giving up,
 and `aping()` (which the session client calls first) awaits it and initializes. `close()` keeps the
-connection open while `SHARED_SERVICES_ENABLED` is true (the default), as in Python.
-
+connection open while `SHARED_SERVICES_ENABLED` is true (the default).
 
 Docs: [session.md](https://github.com/shyftlabs/continuum-ts/blob/main/docs/session.md). Licensed under the Apache License, Version 2.0.

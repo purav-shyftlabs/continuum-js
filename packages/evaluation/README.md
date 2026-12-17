@@ -1,15 +1,14 @@
 # @shyftlabs/continuum-evaluation
 
-Evaluation for Continuum agents (port of `continuum.evaluation`).
+Evaluation for Continuum agents.
 
 ```bash
 npm install @shyftlabs/continuum-evaluation          # + deepeval for the optional metrics
 ```
 
-
-- `EvalCase`, `CriterionScore`, `EvalResult`, `EvalStatus`: the evaluation data model. Fields keep
-  their snake_case names (`case_id`, `overall_score`, ...) because results are shared with Python
-  and Langfuse.
+- `EvalCase`, `CriterionScore`, `EvalResult`, `EvalStatus`: the evaluation data model. Fields use
+  snake_case names (`case_id`, `overall_score`, ...) because results are stored and sent to Langfuse
+  as-is.
 - `EvaluatorAgent` / `createEvaluatorAgent`: an LLM-as-judge agent that makes one LLM call per
   criterion. Call `evaluate(case, responseText)` directly, or run it as a workflow agent through
   `AgentRunner` with a JSON input `{"case": ..., "agent_response": ...}`.
@@ -27,14 +26,13 @@ const result = await judge.evaluate(
 console.log(result.overall_score, result.overall_passed);
 ```
 
-One known difference from Python: a whole-number score serialises as `1` in JSON, where Python
-writes `1.0`.
+A whole-number score serialises as `1` in JSON, not `1.0`.
 
 ## Optional evaluators (`deepeval` peer)
 
 `DeepEvalEvaluator` (`@shyftlabs/continuum-evaluation/deepeval`) and `RagasEvaluator`
-(`@shyftlabs/continuum-evaluation/ragas`) need `npm install deepeval` (0.9.x). The package root never imports
-it. Set `DEEPEVAL_TELEMETRY_OPT_OUT=1` to turn off deepeval's telemetry.
+(`@shyftlabs/continuum-evaluation/ragas`) need `npm install deepeval` (0.9.x). The package root never
+imports it. Set `DEEPEVAL_TELEMETRY_OPT_OUT=1` to turn off deepeval's telemetry.
 
 ```ts
 import { AnswerRelevancyMetric, GEval } from "deepeval/metrics";
@@ -52,20 +50,17 @@ const evaluator = await DeepEvalEvaluator.create({
     }),
   ],
 });
-const result = await evaluator.evaluate(new EvalCase({ input_text: "What is Python?" }), "...");
+const result = await evaluator.evaluate(new EvalCase({ input_text: "What is AI?" }), "...");
 ```
 
-Differences from Python:
+Notes:
 
 - `DeepEvalEvaluator` runs each metric's `measure()` in turn and sets `showIndicator = false` on
   it first. Any failure makes the whole result `error`.
-- The criterion is the metric's display name (`"Answer Relevancy"`, `"Conciseness [GEval]"`) and
-  the score is the real one. Python looks results up by the class name, misses, and reports 0.
-- RAGAS has no JS port: `RagasEvaluator` maps `faithfulness`, `answer_relevancy`,
-  `context_precision` and `context_recall` to the deepeval Faithfulness, Answer Relevancy,
-  Contextual Precision and Contextual Recall metrics (judge `gpt-4o-mini`). Criterion names stay
-  the RAGAS names, but the numbers differ from Python RAGAS. `ragasLlm` and `ragasEmbeddings` are
-  accepted and ignored.
-
+- The criterion is the metric's display name (`"Answer Relevancy"`, `"Conciseness [GEval]"`).
+- `RagasEvaluator` maps `faithfulness`, `answer_relevancy`, `context_precision` and
+  `context_recall` to the deepeval Faithfulness, Answer Relevancy, Contextual Precision and
+  Contextual Recall metrics (judge `gpt-4o-mini`). Criterion names are the RAGAS names; the scores
+  come from deepeval. `ragasLlm` and `ragasEmbeddings` are accepted and ignored.
 
 Docs: [features.md](https://github.com/shyftlabs/continuum-ts/blob/main/docs/features.md). Licensed under the Apache License, Version 2.0.

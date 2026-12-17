@@ -1,7 +1,7 @@
 # @shyftlabs/continuum-cli
 
-The `continuum` command (port of `continuum.cli`): one command to bring up the bundled
-docker-compose infra stack, and offline review of MCP tool catalogues.
+The `continuum` command: one command to bring up the bundled docker-compose infrastructure stack,
+and offline review of MCP tool catalogues.
 
 ```bash
 npm install -D @shyftlabs/continuum-cli     # or run it with npx @shyftlabs/continuum-cli
@@ -16,9 +16,8 @@ continuum mcp approve SERVER (--tool NAME ... | --all) [--pins PATH] [--record P
 continuum mcp rename OLD NEW [--pins PATH]
 ```
 
-`assets/` holds byte copies of the Python SDK's `continuum/infra` files (`node scripts/sync-infra.ts`
-keeps them in sync), so the Python and TS CLIs start the same stack (project `continuum`) and write
-the same managed `.env` block. `mcp inspect` needs the optional peer `@modelcontextprotocol/sdk`.
-
+`assets/` holds the bundled infrastructure files (docker-compose stacks and config). `up` starts them
+as the docker-compose project `continuum` and writes a managed block into your `.env`.
+`mcp inspect` needs the optional peer `@modelcontextprotocol/sdk`.
 
 Docs: [installation.md](https://github.com/shyftlabs/continuum-ts/blob/main/docs/installation.md) · [tools.md](https://github.com/shyftlabs/continuum-ts/blob/main/docs/tools.md). Licensed under the Apache License, Version 2.0.
