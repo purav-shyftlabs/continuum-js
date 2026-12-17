@@ -37,4 +37,4 @@ Notes:
 - `getModelLimits` never calls the Gemini model-info API; `getModelLimitsAsync` does, with the key in
   the `x-goog-api-key` header.
 
-Docs: [llm.md](https://github.com/shyftlabs/continuum-ts/blob/main/docs/llm.md). Licensed under the Apache License, Version 2.0.
+Docs: [llm.md](https://github.com/purav-shyftlabs/continuum-js/blob/main/docs/llm.md). Licensed under the Apache License, Version 2.0.

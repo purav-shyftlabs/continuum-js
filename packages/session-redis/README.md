@@ -58,4 +58,4 @@ ioredis is loaded lazily: until the import settles, `initialize()` returns false
 and `aping()` (which the session client calls first) awaits it and initializes. `close()` keeps the
 connection open while `SHARED_SERVICES_ENABLED` is true (the default).
 
-Docs: [session.md](https://github.com/shyftlabs/continuum-ts/blob/main/docs/session.md). Licensed under the Apache License, Version 2.0.
+Docs: [session.md](https://github.com/purav-shyftlabs/continuum-js/blob/main/docs/session.md). Licensed under the Apache License, Version 2.0.

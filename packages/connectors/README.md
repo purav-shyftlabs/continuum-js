@@ -41,4 +41,4 @@ Notes:
 - `@zilliz/milvus2-sdk-node` is declared only in `peerDependenciesMeta`. Its dependencies need
   Node 25 or later, so pnpm would otherwise auto-install it and fail on Node 22/24.
 
-Docs: [connectors.md](https://github.com/shyftlabs/continuum-ts/blob/main/docs/connectors.md). Licensed under the Apache License, Version 2.0.
+Docs: [connectors.md](https://github.com/purav-shyftlabs/continuum-js/blob/main/docs/connectors.md). Licensed under the Apache License, Version 2.0.

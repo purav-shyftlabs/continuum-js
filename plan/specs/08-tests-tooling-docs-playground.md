@@ -633,7 +633,7 @@ The per-package `package.json` template:
   8. upload the artifact.
 - Job `publish`:
   - `needs: build`, `environment: npm` (optional required reviewers, mirrors `pypi`), `permissions: id-token: write`;
-  - download the artifact, then `npm publish dist/*.tgz --provenance --access public` through **npm trusted publishing** (no stored token; one-time setup per package on npmjs.com: repo `shyftlabs/continuum-ts`, workflow `release.yml`, environment `npm`).
+  - download the artifact, then `npm publish dist/*.tgz --provenance --access public` through **npm trusted publishing** (no stored token; one-time setup per package on npmjs.com: repo `purav-shyftlabs/continuum-js`, workflow `release.yml`, environment `npm`).
 - npm versions are immutable, the same rule as PyPI: never reuse a number.
 - Flow: changesets' `changesets/action` opens the "Version Packages" PR on `dev`. A maintainer merges `dev` → `main` through a release PR, tags `vX.Y.Z` and publishes the GitHub Release, which triggers the publish.
 

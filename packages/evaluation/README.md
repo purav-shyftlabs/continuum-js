@@ -63,4 +63,4 @@ Notes:
   Contextual Recall metrics (judge `gpt-4o-mini`). Criterion names are the RAGAS names; the scores
   come from deepeval. `ragasLlm` and `ragasEmbeddings` are accepted and ignored.
 
-Docs: [features.md](https://github.com/shyftlabs/continuum-ts/blob/main/docs/features.md). Licensed under the Apache License, Version 2.0.
+Docs: [features.md](https://github.com/purav-shyftlabs/continuum-js/blob/main/docs/features.md). Licensed under the Apache License, Version 2.0.

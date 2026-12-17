@@ -17,7 +17,7 @@ Build, run, and deploy reliable AI agents at enterprise scale: multi-LLM routing
 [![License](https://img.shields.io/badge/license-Apache_2.0-0a0a0a.svg?style=for-the-badge)](LICENSE)
 [![npm version](https://img.shields.io/npm/v/shyftlabs-continuum?style=for-the-badge&color=0a0a0a&label=npm)](https://www.npmjs.com/package/shyftlabs-continuum)
 
-[![CI](https://img.shields.io/github/actions/workflow/status/shyftlabs/continuum-ts/ci.yml?branch=main&label=CI&logo=github)](https://github.com/shyftlabs/continuum-ts/actions/workflows/ci.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/purav-shyftlabs/continuum-js/ci.yml?branch=main&label=CI&logo=github)](https://github.com/purav-shyftlabs/continuum-js/actions/workflows/ci.yml)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![Code of Conduct](https://img.shields.io/badge/code%20of%20conduct-v2.1-ff69b4.svg)](CODE_OF_CONDUCT.md)
 
@@ -89,7 +89,7 @@ echo "OPENAI_API_KEY=sk-…" >> .env     # add your provider key(s), see Configu
 `continuum up` ships with `@shyftlabs/continuum-cli`: it locates the bundled Docker stack and starts it, so there is no compose file to find or copy. It defaults to the **minimal**
 profile (Redis + Qdrant); pick a bigger one with `continuum up standard` / `continuum up full`.
 
-> **Contributors** working from a clone: `git clone https://github.com/shyftlabs/continuum-ts.git && cd continuum-ts`,
+> **Contributors** working from a clone: `git clone https://github.com/purav-shyftlabs/continuum-js.git && cd continuum-js`,
 > then `corepack enable && pnpm install`, `cp .env.template .env`, and see [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 #### Infrastructure profiles
@@ -292,7 +292,7 @@ Conventional Commits, DCO sign-off, changesets and local setup (including the Do
 participating you agree to our [Code of Conduct](CODE_OF_CONDUCT.md).
 
 - **Bugs and features**: use the [issue templates](.github/ISSUE_TEMPLATE)
-- **Questions and ideas**: [GitHub Discussions](https://github.com/shyftlabs/continuum-ts/discussions)
+- **Questions and ideas**: [GitHub Discussions](https://github.com/purav-shyftlabs/continuum-js/discussions)
 - **Security**: report privately via [`SECURITY.md`](SECURITY.md), never a public issue
 
 ## License

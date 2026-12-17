@@ -29,4 +29,4 @@ console.log(JSON.stringify(input)); // the workflow payload JSON (snake_case wir
 
 The agent registry is per module instance: each `worker_threads` thread has its own registry.
 
-Docs: [temporal/getting-started.md](https://github.com/shyftlabs/continuum-ts/blob/main/docs/temporal/getting-started.md). Licensed under the Apache License, Version 2.0.
+Docs: [temporal/getting-started.md](https://github.com/purav-shyftlabs/continuum-js/blob/main/docs/temporal/getting-started.md). Licensed under the Apache License, Version 2.0.

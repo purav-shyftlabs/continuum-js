@@ -62,8 +62,8 @@ While the port is in pre-release, `latest` may not exist yet: install the `alpha
 ### From source (contributor / development)
 
 ```bash
-git clone https://github.com/shyftlabs/continuum-ts.git
-cd continuum-ts
+git clone https://github.com/purav-shyftlabs/continuum-js.git
+cd continuum-js
 
 corepack enable
 pnpm install

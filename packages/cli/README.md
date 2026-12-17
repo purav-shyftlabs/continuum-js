@@ -20,4 +20,4 @@ continuum mcp rename OLD NEW [--pins PATH]
 as the docker-compose project `continuum` and writes a managed block into your `.env`.
 `mcp inspect` needs the optional peer `@modelcontextprotocol/sdk`.
 
-Docs: [installation.md](https://github.com/shyftlabs/continuum-ts/blob/main/docs/installation.md) · [tools.md](https://github.com/shyftlabs/continuum-ts/blob/main/docs/tools.md). Licensed under the Apache License, Version 2.0.
+Docs: [installation.md](https://github.com/purav-shyftlabs/continuum-js/blob/main/docs/installation.md) · [tools.md](https://github.com/purav-shyftlabs/continuum-js/blob/main/docs/tools.md). Licensed under the Apache License, Version 2.0.

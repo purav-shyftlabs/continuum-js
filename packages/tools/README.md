@@ -56,4 +56,4 @@ Notes:
 - Pin files have a stable byte layout, and `loadPins` keeps their numbers exact. `reviewServer`
   prints through an `out` option (default `console.log`).
 
-Docs: [tools.md](https://github.com/shyftlabs/continuum-ts/blob/main/docs/tools.md). Licensed under the Apache License, Version 2.0.
+Docs: [tools.md](https://github.com/purav-shyftlabs/continuum-js/blob/main/docs/tools.md). Licensed under the Apache License, Version 2.0.

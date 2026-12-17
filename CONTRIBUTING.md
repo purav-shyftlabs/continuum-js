@@ -117,8 +117,8 @@ Requirements: Node.js 22.12+ (see `.nvmrc`), pnpm 10 (via `corepack enable`), an
 [pre-commit](https://pre-commit.com) for the hooks. Docker is optional (see below).
 
 ```bash
-git clone https://github.com/shyftlabs/continuum-ts.git
-cd continuum-ts
+git clone https://github.com/purav-shyftlabs/continuum-js.git
+cd continuum-js
 
 corepack enable
 pnpm install
@@ -181,7 +181,7 @@ Use [`.github/ISSUE_TEMPLATE/bug.yml`](.github/ISSUE_TEMPLATE/bug.yml) — inclu
 
 ## Requesting features
 
-Use [`.github/ISSUE_TEMPLATE/feature.yml`](.github/ISSUE_TEMPLATE/feature.yml) — describe the problem first, then the proposed solution. For larger proposals, open a [GitHub Discussion](https://github.com/shyftlabs/continuum-ts/discussions) before writing code.
+Use [`.github/ISSUE_TEMPLATE/feature.yml`](.github/ISSUE_TEMPLATE/feature.yml) — describe the problem first, then the proposed solution. For larger proposals, open a [GitHub Discussion](https://github.com/purav-shyftlabs/continuum-js/discussions) before writing code.
 
 ## Issue labels
 
@@ -201,4 +201,4 @@ Triage convention (maintainers): replace `needs-triage` with the right `area:*` 
 
 ## Questions
 
-Use [GitHub Discussions](https://github.com/shyftlabs/continuum-ts/discussions) for usage questions. For commercial / enterprise inquiries: **continuum@shyftlabs.io**.
+Use [GitHub Discussions](https://github.com/purav-shyftlabs/continuum-js/discussions) for usage questions. For commercial / enterprise inquiries: **continuum@shyftlabs.io**.

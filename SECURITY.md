@@ -18,7 +18,7 @@ Use one of the two private channels below:
 
 | Channel | When to use | Who sees it |
 |---|---|---|
-| [GitHub Security Advisory](https://github.com/shyftlabs/continuum-ts/security/advisories/new) **(preferred)** | Default for all reports | Repository maintainers only |
+| [GitHub Security Advisory](https://github.com/purav-shyftlabs/continuum-js/security/advisories/new) **(preferred)** | Default for all reports | Repository maintainers only |
 | Email `continuum@shyftlabs.io` | If you cannot use GitHub, or you want PGP encryption | Security lead only |
 
 Include in your report:
@@ -98,7 +98,7 @@ If you are running Continuum in production, please also:
 
 ## Questions
 
-Non-vulnerability security questions (e.g. "how do I configure X safely") belong in [GitHub Discussions](https://github.com/shyftlabs/continuum-ts/discussions). Commercial / enterprise security inquiries (SOC 2, indemnification, custom hardening) go to **continuum@shyftlabs.io**.
+Non-vulnerability security questions (e.g. "how do I configure X safely") belong in [GitHub Discussions](https://github.com/purav-shyftlabs/continuum-js/discussions). Commercial / enterprise security inquiries (SOC 2, indemnification, custom hardening) go to **continuum@shyftlabs.io**.
 
 ---
 

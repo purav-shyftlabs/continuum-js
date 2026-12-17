@@ -48,4 +48,4 @@ The local NLI backend (`local:`, `@shyftlabs/continuum-system-one/backends/local
 through the optional peer `@huggingface/transformers`. Laya backends are not included:
 the `laya:` and `laya-mlx:` prefixes throw `SystemOneNotConfiguredError`.
 
-Docs: [system-one.md](https://github.com/shyftlabs/continuum-ts/blob/main/docs/system-one.md). Licensed under the Apache License, Version 2.0.
+Docs: [system-one.md](https://github.com/purav-shyftlabs/continuum-js/blob/main/docs/system-one.md). Licensed under the Apache License, Version 2.0.

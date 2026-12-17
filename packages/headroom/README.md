@@ -27,4 +27,4 @@ Notes:
   `HeadroomHTTPError {status, url}`; wrap a run in `useRunCompressorIfEnabled(fn)` to scope a
   compressor to it.
 
-Docs: [llm.md](https://github.com/shyftlabs/continuum-ts/blob/main/docs/llm.md) · [installation.md](https://github.com/shyftlabs/continuum-ts/blob/main/docs/installation.md). Licensed under the Apache License, Version 2.0.
+Docs: [llm.md](https://github.com/purav-shyftlabs/continuum-js/blob/main/docs/llm.md) · [installation.md](https://github.com/purav-shyftlabs/continuum-js/blob/main/docs/installation.md). Licensed under the Apache License, Version 2.0.

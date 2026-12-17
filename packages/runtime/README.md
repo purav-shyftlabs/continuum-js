@@ -25,4 +25,4 @@ Health probes load their clients as optional peers: `ioredis`, `@qdrant/js-clien
 `@zilliz/milvus2-sdk-node` and `@temporalio/client`. The lifecycle's signal handlers use `process.on`
 (Node, Bun) or `Deno.addSignalListener`.
 
-Docs: [core.md](https://github.com/shyftlabs/continuum-ts/blob/main/docs/core.md). Licensed under the Apache License, Version 2.0.
+Docs: [core.md](https://github.com/purav-shyftlabs/continuum-js/blob/main/docs/core.md). Licensed under the Apache License, Version 2.0.

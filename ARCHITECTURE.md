@@ -167,7 +167,7 @@ whose dependencies are not merged.
 
 1. npm names: decided 2026-12-11 (owner). The `@continuum` scope belongs to an unrelated org, so the
    umbrella is the unscoped `shyftlabs-continuum` (as on PyPI) and the other packages are `@shyftlabs/continuum-<name>`
-2. Repo [this folder becomes `shyftlabs/continuum-ts` when pushed]
+2. Repo [this folder becomes `purav-shyftlabs/continuum-js` when pushed]
 3. Conformance suite home [`conformance/` here; Python CI checks it out]
 4. Playground frontends [move commerce-chat; drop assortment; default taken in 08-WP8g, owner may reverse]
 5. Docs site [one per SDK]

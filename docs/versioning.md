@@ -88,7 +88,7 @@ GitHub mints a short-lived OIDC token at publish time, and every package is publ
 | Field | Value |
 |-------|-------|
 | Owner | `shyftlabs` |
-| Repository | `continuum-ts` |
+| Repository | `continuum-js` |
 | Workflow name | `release.yml` |
 | Environment | `npm` |
 

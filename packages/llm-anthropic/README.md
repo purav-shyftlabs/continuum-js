@@ -33,4 +33,4 @@ Notes:
 - Tool-call arguments decode with `JSON.parse`: arguments containing `NaN`/`Infinity` become `{}`
   and integers above 2^53 lose precision.
 
-Docs: [llm.md](https://github.com/shyftlabs/continuum-ts/blob/main/docs/llm.md). Licensed under the Apache License, Version 2.0.
+Docs: [llm.md](https://github.com/purav-shyftlabs/continuum-js/blob/main/docs/llm.md). Licensed under the Apache License, Version 2.0.

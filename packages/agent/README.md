@@ -1,6 +1,6 @@
 # @shyftlabs/continuum-agent
 
-The agent core of [Continuum for TypeScript](https://github.com/shyftlabs/continuum-ts): `BaseAgent` and
+The agent core of [Continuum for TypeScript](https://github.com/purav-shyftlabs/continuum-js): `BaseAgent` and
 `AgentRunner` (`run`, `runStream`, `fork`, `saveTurn`), agent and runner config, lifecycle hooks,
 structured outputs, ReAct and reasoning modes, handoffs, tool approval, run-state persistence, the
 smart layer (tier routing), and the workflow agents (Sequential, Parallel, Loop, Reflection, Router,
@@ -40,6 +40,6 @@ Notes:
 - `error_type` of a non-SDK error is its JS name (`TypeError`).
 - `CircuitBreaker` takes `{ threshold, cooldown, now }`; `now` is an injectable monotonic clock.
 
-Docs: [agent.md](https://github.com/shyftlabs/continuum-ts/blob/main/docs/agent.md) ·
-[GUIDE.md](https://github.com/shyftlabs/continuum-ts/blob/main/docs/GUIDE.md). Licensed under the
+Docs: [agent.md](https://github.com/purav-shyftlabs/continuum-js/blob/main/docs/agent.md) ·
+[GUIDE.md](https://github.com/purav-shyftlabs/continuum-js/blob/main/docs/GUIDE.md). Licensed under the
 Apache License, Version 2.0.

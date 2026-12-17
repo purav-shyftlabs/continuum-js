@@ -33,4 +33,4 @@ Notes:
   deduplicated by its JSON text, message `content` that is not a string is skipped when building the
   LLM text, and `_extractJson` parses with `JSON.parse`, so `NaN` and `Infinity` tokens are rejected.
 
-Docs: [memory.md](https://github.com/shyftlabs/continuum-ts/blob/main/docs/memory.md). Licensed under the Apache License, Version 2.0.
+Docs: [memory.md](https://github.com/purav-shyftlabs/continuum-js/blob/main/docs/memory.md). Licensed under the Apache License, Version 2.0.

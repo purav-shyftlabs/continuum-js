@@ -32,4 +32,4 @@ Notes:
 - `acomplete` and `astream` accept an `AbortSignal` in their per-call options.
 - The timing probe is disabled on runtimes without `node:fs`.
 
-Docs: [llm.md](https://github.com/shyftlabs/continuum-ts/blob/main/docs/llm.md). Licensed under the Apache License, Version 2.0.
+Docs: [llm.md](https://github.com/purav-shyftlabs/continuum-js/blob/main/docs/llm.md). Licensed under the Apache License, Version 2.0.

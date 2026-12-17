@@ -27,4 +27,4 @@ Notes:
 - When `ioredis` is missing, `getTraceStore()` still returns a `RedisTraceStore` whose calls log the
   failure (the import is asynchronous) instead of falling back to `NullTraceStore`.
 
-Docs: [agent.md](https://github.com/shyftlabs/continuum-ts/blob/main/docs/agent.md). Licensed under the Apache License, Version 2.0.
+Docs: [agent.md](https://github.com/purav-shyftlabs/continuum-js/blob/main/docs/agent.md). Licensed under the Apache License, Version 2.0.

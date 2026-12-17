@@ -32,4 +32,4 @@ Notes:
 - `authCheck()` is async and calls `GET /api/public/projects` directly.
 - The config does not coerce strings (`"true"`, `"3"`): pass booleans and numbers.
 
-Docs: [observability.md](https://github.com/shyftlabs/continuum-ts/blob/main/docs/observability.md). Licensed under the Apache License, Version 2.0.
+Docs: [observability.md](https://github.com/purav-shyftlabs/continuum-js/blob/main/docs/observability.md). Licensed under the Apache License, Version 2.0.

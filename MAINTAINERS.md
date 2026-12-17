@@ -13,7 +13,7 @@ If you are reporting a **security issue**, see [`SECURITY.md`](SECURITY.md) — 
 |---|---|---|---|
 | Bhavik Ardeshna | [@bhavik-shyftlabs](https://github.com/bhavik-shyftlabs) | Lead maintainer | All areas — core agents, runner, memory, workflows, releases |
 
-> Additional maintainers will be listed here as they are added. To propose a new maintainer, open a discussion in [Discussions → Governance](https://github.com/shyftlabs/continuum-ts/discussions).
+> Additional maintainers will be listed here as they are added. To propose a new maintainer, open a discussion in [Discussions → Governance](https://github.com/purav-shyftlabs/continuum-js/discussions).
 
 ## Steering committee
 

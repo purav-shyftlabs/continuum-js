@@ -64,4 +64,4 @@ Notes:
 - Inside a Temporal activity (`@temporalio/activity`, an optional peer) memory writes are always
   synchronous. Without a registered runtime container there is no implicit memory client.
 
-Docs: [session.md](https://github.com/shyftlabs/continuum-ts/blob/main/docs/session.md) · [GUIDE.md](https://github.com/shyftlabs/continuum-ts/blob/main/docs/GUIDE.md). Licensed under the Apache License, Version 2.0.
+Docs: [session.md](https://github.com/purav-shyftlabs/continuum-js/blob/main/docs/session.md) · [GUIDE.md](https://github.com/purav-shyftlabs/continuum-js/blob/main/docs/GUIDE.md). Licensed under the Apache License, Version 2.0.

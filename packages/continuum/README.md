@@ -116,10 +116,10 @@ provider's `/register` entry once.
 
 ## Links
 
-[Documentation](https://github.com/shyftlabs/continuum-ts/blob/main/docs/README.md) ·
-[Installation and configuration](https://github.com/shyftlabs/continuum-ts/blob/main/docs/installation.md) ·
-[Examples](https://github.com/shyftlabs/continuum-ts/tree/main/playground) ·
-[Issues](https://github.com/shyftlabs/continuum-ts/issues) ·
-[Security](https://github.com/shyftlabs/continuum-ts/blob/main/SECURITY.md)
+[Documentation](https://github.com/purav-shyftlabs/continuum-js/blob/main/docs/README.md) ·
+[Installation and configuration](https://github.com/purav-shyftlabs/continuum-js/blob/main/docs/installation.md) ·
+[Examples](https://github.com/purav-shyftlabs/continuum-js/tree/main/playground) ·
+[Issues](https://github.com/purav-shyftlabs/continuum-js/issues) ·
+[Security](https://github.com/purav-shyftlabs/continuum-js/blob/main/SECURITY.md)
 
 Licensed under the Apache License, Version 2.0. Copyright © 2025–2026 ShyftLabs Inc.

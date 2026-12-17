@@ -37,4 +37,4 @@ Notes:
 - mem0ai 3.3.1 calls `QdrantClient.search()`, which `@qdrant/js-client-rest` removed in 1.19: install
   `@qdrant/js-client-rest@1.18.x` next to mem0ai, or every Qdrant search fails.
 
-Docs: [memory.md](https://github.com/shyftlabs/continuum-ts/blob/main/docs/memory.md). Licensed under the Apache License, Version 2.0.
+Docs: [memory.md](https://github.com/purav-shyftlabs/continuum-js/blob/main/docs/memory.md). Licensed under the Apache License, Version 2.0.
