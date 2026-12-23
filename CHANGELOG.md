@@ -14,7 +14,7 @@ History before the TS port: see the Python
 [CHANGELOG](https://github.com/shyftlabs/continuum/blob/main/CHANGELOG.md) (0.2.0 → 2.1.0). This
 changelog starts with the port of Python Continuum 2.1.0.
 
-## [Unreleased]
+## [0.1.2] — 2026-12-23
 
 ### Added
 
