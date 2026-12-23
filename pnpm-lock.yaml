@@ -258,8 +258,8 @@ importers:
         specifier: '>=1.32.2 <2'
         version: 1.32.2(zod@4.6.7)
       '@qdrant/js-client-rest':
-        specifier: '>=1.18.0 <2'
-        version: 1.20.0(typescript@6.0.3)
+        specifier: ~1.18.0
+        version: 1.18.0(typescript@6.0.3)
       '@shyftlabs/continuum-agent':
         specifier: workspace:*
         version: link:../agent
@@ -296,6 +296,9 @@ importers:
       '@shyftlabs/continuum-observability':
         specifier: workspace:*
         version: link:../observability
+      '@shyftlabs/continuum-react':
+        specifier: workspace:*
+        version: link:../react
       '@shyftlabs/continuum-runtime':
         specifier: workspace:*
         version: link:../runtime
@@ -337,7 +340,7 @@ importers:
         version: 3.39.2
       mem0ai:
         specifier: 3.3.1
-        version: 3.3.1(@anthropic-ai/sdk@0.40.1)(@cloudflare/workers-types@4.20260702.1)(@huggingface/transformers@4.3.2(@types/node@22.20.7))(@qdrant/js-client-rest@1.20.0(typescript@6.0.3))(better-sqlite3@12.11.1)(compromise@14.21.0)(ws@8.23.2)
+        version: 3.3.1(@anthropic-ai/sdk@0.40.1)(@cloudflare/workers-types@4.20260702.1)(@huggingface/transformers@4.3.2(@types/node@22.20.7))(@qdrant/js-client-rest@1.18.0(typescript@6.0.3))(better-sqlite3@12.11.1)(compromise@14.21.0)(ws@8.23.2)
       openai:
         specifier: '>=4.77.4 <5'
         version: 4.77.4(zod@4.6.7)
@@ -531,6 +534,27 @@ importers:
       langfuse:
         specifier: 3.39.2
         version: 3.39.2
+      zod:
+        specifier: 3.23.8
+        version: 3.23.8
+
+  packages/react:
+    devDependencies:
+      '@types/react':
+        specifier: 19.2.7
+        version: 19.2.7
+      '@types/react-dom':
+        specifier: 19.2.3
+        version: 19.2.3(@types/react@19.2.7)
+      fast-check:
+        specifier: 4.11.0
+        version: 4.11.0
+      react:
+        specifier: 19.2.3
+        version: 19.2.3
+      react-dom:
+        specifier: 19.2.3
+        version: 19.2.3(react@19.2.3)
       zod:
         specifier: 3.23.8
         version: 3.23.8

@@ -9,6 +9,7 @@ import {
   observabilityReady,
 } from "@shyftlabs/continuum-observability";
 import { StepKind, type TraceRecorder } from "@shyftlabs/continuum-trace";
+import { allowInterrupts, type ResumeDecisions } from "../approval-interrupt.js";
 import type { BaseAgent } from "../base.js";
 import { pyTruthy } from "../execution/format.js";
 import { bindTraceContext } from "../execution/run-lifecycle.js";
@@ -26,6 +27,7 @@ import type { RunState } from "../types/run-state.js";
 import { applyOutputScanners, lastUserPrompt } from "../utils/validation-utils.js";
 import type { AgentRunner } from "./index.js";
 import type { RunInput, RunOptions } from "./prepare.js";
+import { answerPausedCalls, planResume, type ResumePlan, withClaim } from "./resume.js";
 import { channel, type Emit, StreamClosed } from "./stream-channel.js";
 import { finishLoop, finishStream, type StreamRun, streamLoop } from "./stream-loop.js";
 import { isModelTierRouter, isWorkflowAgent, type RouterLike, wrapRunError } from "./support.js";
@@ -53,12 +55,32 @@ export function runStream(
   );
 }
 
+/**
+ * TS-only: the event stream of a resumed paused run (see `AgentRunner.resumeStream`). The state is
+ * checked and claimed on the first pull, as `resume` does when called.
+ */
+export function resumeStream(
+  runner: AgentRunner,
+  agent: BaseAgent,
+  state: Dict,
+  decisions: ResumeDecisions,
+): AsyncGenerator<AgentEvent, void, undefined> {
+  return channel<AgentEvent>((emit) =>
+    forkTraceContext(async () => {
+      const plan = planResume(agent, state, decisions);
+      const contexts = runner._config.persistState ? runner._contextService : null;
+      await withClaim(plan, contexts, () => produce(runner, agent, "", {}, emit, plan));
+    }),
+  );
+}
+
 async function produce(
   runner: AgentRunner,
   agent: BaseAgent,
   input: RunInput,
   o: RunStreamOptions,
   emit: Emit<AgentEvent>,
+  plan: ResumePlan | null = null,
 ): Promise<void> {
   const event = (type: EventType, runId: string, traceId: string | null, data?: Dict) =>
     emit(new AgentEvent({ type, agentName: agent.name, runId, data: data ?? {}, traceId }));
@@ -71,6 +93,7 @@ async function produce(
     traceId: o.traceId ?? null,
     metadata: o.metadata ?? null,
     requireSession: o.requireSession ?? null,
+    ...(plan ? { context: plan.context } : {}),
   };
 
   // Workflow agents have no token stream: run to completion, then surface the result through the
@@ -97,7 +120,7 @@ async function produce(
   const startTime = Date.now();
   // TS-only: settle a pending `langfuse` import before prepare, so its spans are traced too.
   if (isObservabilityDeferred()) await observabilityReady();
-  const result = await runner._prepareRun(agent, input, options);
+  const result = await runner._prepareRun(agent, input, options, plan?.seed ?? null);
   if (!result.success) {
     const runId = generateRunId();
     const error = result.errorResponse?.error || "Input validation failed";
@@ -110,6 +133,7 @@ async function produce(
   const runState = result.runState as RunState;
   if (!ctx) throw new Error("assertion: _prepareRun succeeded without a context");
   bindTraceContext(agent, ctx);
+  allowInterrupts(ctx);
   const s: StreamRun = {
     runner,
     agent,
@@ -130,15 +154,20 @@ async function produce(
   // compressor for the producer's lifetime; both scopes end with it.
   const store = (agent.policyStore ?? null) as PolicyStore;
   await useActivePolicy(store, agent.name, ctx, () =>
-    useRunCompressorIfEnabled(() => streamBody(s, input)),
+    useRunCompressorIfEnabled(() => streamBody(s, input, plan)),
   );
 }
 
-async function streamBody(s: StreamRun, input: RunInput): Promise<void> {
+async function streamBody(s: StreamRun, input: RunInput, plan: ResumePlan | null): Promise<void> {
   const { agent, ctx, runner } = s;
   try {
     s.messages = s.runState.messages ? [...s.runState.messages] : [];
     await s.ev(EventType.AGENT_START);
+    if (plan) {
+      s.runState.handoffChain = plan.paused.handoffChain;
+      s.messages.push(...(await answerPausedCalls(runner._toolHandler, agent, plan)));
+      s.turn = plan.paused.turnCount;
+    }
     if (isModelTierRouter(agent)) {
       await streamModelTier(s, input);
       return;

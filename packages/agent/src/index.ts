@@ -3,6 +3,11 @@
 // publishActivePolicy and the tool-call accessors.
 // Types that public signatures reference are exported too, so typedoc's notExported check passes.
 export * from "./approval.js";
+export type {
+  PendingToolCall,
+  ResumeDecisions,
+  ToolCallDecision,
+} from "./approval-interrupt.js";
 export * from "./base.js";
 export type * from "./base-types.js";
 export * from "./config.js";
@@ -35,6 +40,7 @@ export {
 export type { RunStateManagerOptions, RunStateRedis } from "./persistence/state.js";
 export * from "./runner/index.js";
 export type { PreflightSessionClient, RunnerToolExecutorHooks } from "./runner/prepare.js";
+export * from "./runner/sse.js";
 export * from "./services/index.js";
 export type { SmartLayerLlmClient } from "./smart-layer/classifier.js";
 // The root package re-exports MemoryScope under this alias (continuum/__init__.py).

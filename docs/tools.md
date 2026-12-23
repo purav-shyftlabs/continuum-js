@@ -1343,6 +1343,75 @@ A blocking handler holds the caller's connection open. For a reviewer who is not
 watching, use the Temporal handler: see
 [Human-in-the-loop](temporal/human-in-loop.md#9--ad-hoc-tool-approvals).
 
+### Pause and resume without Temporal (TS-only)
+
+With `interruptOnDefer: true`, a `deferred` decision ends `runner.run()` instead
+of telling the model `APPROVAL PENDING`. The response has `interrupted === true`,
+`interruptions` (each `{ id, toolName, arguments }`) and `runState`: plain JSON
+(the `RunState.toDict()` shape, status `waiting_for_tool`) holding the agent
+name, messages, pending calls, turn count and the run, trace, session and user
+ids. Store it anywhere; later, any runner continues the run:
+
+```ts
+import {
+  AgentConfig,
+  AgentRunner,
+  BaseAgent,
+  ToolApprovalDecision,
+} from "shyftlabs-continuum-ts/agent";
+
+const agent = new BaseAgent({
+  name: "payments",
+  instructions: "Help with payments.",
+  config: new AgentConfig({
+    toolApproval: new Set(["*transfer_funds"]),
+    approvalHandler: async () => new ToolApprovalDecision({ approved: false, deferred: true }),
+    interruptOnDefer: true,
+  }),
+});
+
+const first = await new AgentRunner().run(agent, "Pay invoice 42", { userId: "u1" });
+if (first.interrupted && first.runState) {
+  const saved = JSON.stringify(first.runState); // e.g. into your database
+  // ... a person reviews first.interruptions ...
+  const decisions = Object.fromEntries(
+    first.interruptions.map((call) => [call.id, { approved: true, reviewer: "alice" }]),
+  );
+  const done = await new AgentRunner().resume(agent, JSON.parse(saved), decisions);
+  console.log(done.content);
+}
+```
+
+- `resume(agent, state, decisions)` answers every pending call, then the loop
+  goes on from the paused turn. A call runs only on `approved: true`; a missing,
+  malformed or `approved: false` decision gives the model `APPROVAL DENIED`
+  (with `reason` if given). Approved calls still pass the policy gate.
+- The resumed run gets a new run id; its decision trace names the paused run as
+  parent. The session turn is saved once, when the run completes.
+- `runStream()` pauses the same way: the stream ends with AGENT_END and a
+  RUN_END whose data adds `interruptions` (`{ id, tool_name, arguments }`) and
+  `run_state`. `runner.resumeStream(agent, state, decisions)` continues it as a
+  stream, and a state paused by either entry point resumes through either.
+  `toResponse` and `pipeToNodeResponse` keep `run_state` off the wire and hand
+  it to their `onPause` option (see [frontend-streaming.md](frontend-streaming.md#approvals-pause-and-resume)).
+- Calls inside a handoff target, workflow steps and a `run()` given a `context`
+  keep the `APPROVAL PENDING` behaviour. Workflow agents cannot be resumed;
+  resume the agent that paused. A handoff the model asked for in the paused
+  turn is not run.
+- A state is answered once: resuming the same state again (or concurrently) in
+  one process throws `ValueError`. Across processes this holds only with
+  `RunnerConfig.persistState`, which marks the stored run `completed`; that
+  check is not atomic, so delete or lock the state you stored once you resume it.
+  A resume that fails before answering any call can be retried.
+- `resume` checks the state (types, turn counts, pending calls against the
+  paused turn) and throws `ValueError` on anything malformed, before any tool
+  runs. It cannot tell an edited state from a real one: keep the state on the
+  server (or sign it), never round-trip it through an untrusted client.
+- A run paused on its last turn (`turn_count === max_turns`) runs the approved
+  calls on resume, then throws `MaxTurnsExceededError`, as a run that was never
+  paused would.
+- Without `interruptOnDefer` nothing changes.
+
 ## 7 · `MCPUtil`
 
 `import { MCPUtil } from "shyftlabs-continuum-ts/tools";`

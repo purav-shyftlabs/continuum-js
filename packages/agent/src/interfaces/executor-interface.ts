@@ -23,6 +23,7 @@ export interface IExecutor {
     messages: Record<string, unknown>[],
     context: RunContext,
     runState: RunState,
+    startTurn?: number,
   ): Promise<AgentResponse>;
 }
 

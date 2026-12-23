@@ -117,18 +117,22 @@ export class Executor implements IExecutor {
   /**
    * Execute the main conversation loop. Publishes the agent's policy context (for the data-label
    * model-routing gate) and a per-run Headroom compressor for the loop's duration, so every nested
-   * `llmClient.chat()` is gated; a handoff re-enters this for the new agent.
+   * `llmClient.chat()` is gated; a handoff re-enters this for the new agent. `startTurn` (TS-only)
+   * continues a resumed run's turn count and skips the reasoning pass it already made.
    */
   executeLoop(
     agent: BaseAgent,
     messages: Dict[],
     context: RunContext,
     runState: RunState,
+    startTurn = 0,
   ): Promise<AgentResponse> {
     // Python passes `getattr(agent, "policy_store", None)` through, None included.
     const store = (agent.policyStore ?? null) as PolicyStore;
     return useActivePolicy(store, agent.name, context, () =>
-      useRunCompressorIfEnabled(() => this._executeLoopImpl(agent, messages, context, runState)),
+      useRunCompressorIfEnabled(() =>
+        this._executeLoopImpl(agent, messages, context, runState, startTurn),
+      ),
     );
   }
 
@@ -138,17 +142,18 @@ export class Executor implements IExecutor {
     messages: Dict[],
     context: RunContext,
     runState: RunState,
+    startTurn = 0,
   ): Promise<AgentResponse> {
     // Summaries are capped to max_turns to prevent unbounded growth in long-running agents.
     const st: LoopState = {
-      turn: 0,
+      turn: startTurn,
       totalUsage: new TokenUsage(),
       summaries: [],
       maxSummaries: context.maxTurns,
     };
 
     // Two-pass reasoning: a silent think-first call before the main loop.
-    if (agent.config?.reasoningMode) {
+    if (agent.config?.reasoningMode && startTurn === 0) {
       const [text, usage] = await this._runReasoningPass(messages, agent, context);
       messages.push({ role: "system", content: `<reasoning>\n${text}\n</reasoning>` });
       st.totalUsage = st.totalUsage.add(usage);

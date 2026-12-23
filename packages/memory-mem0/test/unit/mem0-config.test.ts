@@ -5,8 +5,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { MemoryConfig, MemoryConfigurationError } from "@shyftlabs/continuum-memory";
 import fc from "fast-check";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { toMem0TsConfig } from "../../src/index.js";
+import { withRuntimeHistoryStore } from "../../src/mem0-config.js";
 
 const word = fc.stringMatching(/^[a-z][a-z0-9-]{1,12}$/);
 const settings = fc.record({
@@ -142,5 +143,76 @@ describe("toMem0TsConfig", () => {
         pyConfig({ embedder_provider: "cohere", embedder_model: "m", embedding_dims: 8 }),
       ),
     ).toThrow("Unsupported embedder provider in the TypeScript mem0 provider: cohere");
+  });
+});
+
+describe("toMem0TsConfig: the OpenAI LLM base URL (TS-only)", () => {
+  afterEach(() => vi.unstubAllEnvs());
+  const llm = (config: Record<string, unknown>) =>
+    (
+      toMem0TsConfig({ llm: { provider: "openai", config } }).llm as {
+        config: Record<string, unknown>;
+      }
+    ).config;
+
+  it("takes OPENAI_BASE_URL, else OPENAI_API_BASE, only when the block has none", () => {
+    fc.assert(
+      fc.property(
+        fc.option(
+          word.map((w) => `http://${w}`),
+          { nil: "" },
+        ),
+        fc.option(
+          word.map((w) => `http://${w}`),
+          { nil: "" },
+        ),
+        fc.option(
+          word.map((w) => `http://${w}`),
+          { nil: undefined },
+        ),
+        (baseUrl, apiBase, own) => {
+          vi.stubEnv("OPENAI_BASE_URL", baseUrl);
+          vi.stubEnv("OPENAI_API_BASE", apiBase);
+          const got = llm(own === undefined ? { model: "gpt-4o-mini" } : { openai_base_url: own });
+          expect(got.baseURL).toBe(own ?? (baseUrl || apiBase || undefined));
+        },
+      ),
+    );
+  });
+
+  it("leaves other providers alone", () => {
+    vi.stubEnv("OPENAI_BASE_URL", "http://proxy");
+    const out = toMem0TsConfig({ llm: { provider: "gemini", config: { model: "m" } } }).llm as {
+      config: Record<string, unknown>;
+    };
+    expect(out.config.baseURL).toBeUndefined();
+  });
+});
+
+describe("withRuntimeHistoryStore (TS-only)", () => {
+  afterEach(() => vi.unstubAllGlobals());
+  const base = { vectorStore: { provider: "qdrant", config: {} }, historyDbPath: "/tmp/h.db" };
+
+  it("keeps the SQLite history on Node; uses the in-memory store on Bun and Deno", () => {
+    // This suite also runs on Bun and Deno (CI): the Node case only holds on Node.
+    const g = globalThis as { Bun?: unknown; Deno?: unknown };
+    if (g.Bun === undefined && g.Deno === undefined)
+      expect(withRuntimeHistoryStore(base)).toBe(base);
+    for (const runtime of ["Bun", "Deno"]) {
+      vi.stubGlobal(runtime, {});
+      const out = withRuntimeHistoryStore(base);
+      expect(out.historyStore).toEqual({ provider: "memory", config: {} });
+      expect({ ...out, historyStore: undefined }).toEqual({ ...base, historyStore: undefined });
+      expect(base).not.toHaveProperty("historyStore");
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it("never overrides a history store the config sets, or a disabled history", () => {
+    vi.stubGlobal("Bun", {});
+    const own = { ...base, historyStore: { provider: "supabase", config: {} } };
+    expect(withRuntimeHistoryStore(own)).toBe(own);
+    const off = { ...base, disableHistory: true };
+    expect(withRuntimeHistoryStore(off)).toBe(off);
   });
 });

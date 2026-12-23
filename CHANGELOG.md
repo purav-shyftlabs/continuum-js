@@ -16,6 +16,51 @@ changelog starts with the port of Python Continuum 2.1.0.
 
 ## [Unreleased]
 
+### Added
+
+- Images and files in messages (TS-only): a user message's `content` can be a list of `text`,
+  `image` (https URL, data URL or base64) and `file` (PDF) parts, and `runner.run` takes a part
+  list as input. OpenAI, Gemini and Anthropic each get their own wire form. Parts are validated
+  before any request (`InvalidContentPartError`), their text goes through prompt-injection
+  screening and input scanners, token counts use a fixed estimate per image or file, and media is
+  replaced by a placeholder in logs, Langfuse spans, handoff summaries and long-term memory.
+  String content is unchanged on the wire.
+- `reasoningEffort` (`"minimal" | "low" | "medium" | "high"`) on `BaseAgent` and `LLMConfig`: sent
+  as `reasoning_effort` to OpenAI, Gemini and the Smart Gateway (one retry without it for a model
+  that rejects it), and as extended thinking to Anthropic. Invalid values throw `ConfigurationError`.
+- Pause and resume without Temporal (TS-only): with `AgentConfig({ interruptOnDefer: true })` a
+  deferred tool approval ends `run()` with `response.interrupted`, the pending calls and a plain
+  JSON `response.runState`; `runner.resume(agent, state, decisions)` continues it later, in any
+  process. `runStream()` pauses the same way (RUN_END `interruptions`) and
+  `runner.resumeStream(...)` continues it as a stream. Only an explicit `approved: true` runs a
+  call; a state is resumed at most once.
+- Frontend streaming (TS-only): `toResponse(runner.runStream(...))` returns a web-standard
+  Server-Sent Events response; `shyftlabs-continuum-ts/react/client` has `readAgentStream` and
+  `partialObjects` (typed partial structured output while it streams), and
+  `shyftlabs-continuum-ts/react` has the `useAgent` hook (`react` is an optional peer). The hook
+  works in any React app (no Next.js needed): `send()` takes text or image and file parts, and
+  `resume(decisions)` answers a run paused for approval. `pipeToNodeResponse` serves the stream
+  from Express or `node:http`; `onPause` keeps a paused run's state on the server.
+
+### Fixed
+
+- Long-term memory on a fresh install: `@qdrant/js-client-rest` is pinned to `~1.18.0`. Versions
+  1.19 and later removed the `search()` call mem0ai 3.3.1 uses, so every memory read and write
+  failed with `this.client.search is not a function`.
+- mem0 starts on Bun and Deno: its SQLite history store (`better-sqlite3`, a Node addon) failed to
+  load there, so memory was unavailable. Those runtimes keep the history in memory instead
+  (`history()` is not persisted across restarts).
+- mem0's memory extraction now honors `OPENAI_BASE_URL` (else `OPENAI_API_BASE`), as Python's mem0
+  does, instead of always calling api.openai.com.
+
+### Known limits
+
+- Workflow steps and calls inside a handoff target do not pause for approval; they keep the
+  APPROVAL PENDING reply. A resumed state is checked against its own transcript but not
+  signed: keep it on the server.
+- Streamed partial objects re-parse the text on each delta (fine up to tens of KB).
+- Image and file token counts are flat estimates; sessions store media as sent.
+
 ## [0.1.1] — 2026-12-17
 
 ### Fixed

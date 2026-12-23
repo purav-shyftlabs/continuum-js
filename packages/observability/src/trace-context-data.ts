@@ -7,6 +7,8 @@ import {
   pyRepr,
   pySlice,
   pyStr,
+  redactMedia,
+  redactMediaString,
 } from "@shyftlabs/continuum-core";
 
 /** Maximum size for trace data (bytes). */
@@ -52,6 +54,10 @@ function pyJsonLoads(s: string): unknown {
   );
 }
 
+// Cheap pre-check for redactMedia: a media block type, a data URL, or a long base64 run.
+const MEDIA_HINT =
+  /"type": "(?:image|file|image_url|document|input_audio)"|;base64,|[A-Za-z0-9+/]{256}/;
+
 /**
  * Truncate data to fit within size limits for Langfuse. Returns what was measured (the
  * `json.dumps(default=str)` round trip), never the original, so no live object reaches telemetry.
@@ -59,7 +65,11 @@ function pyJsonLoads(s: string): unknown {
 export function truncateData(data: unknown, maxSize: number = MAX_TRACE_DATA_SIZE): unknown {
   if (data == null) return data;
   try {
-    const jsonStr = pyJsonDumps(data, { default: strDefault });
+    let jsonStr = pyJsonDumps(data, { default: strDefault });
+    // TS-only: base64 media (multimodal content parts) never reaches telemetry, only a placeholder.
+    if (MEDIA_HINT.test(jsonStr)) {
+      jsonStr = pyJsonDumps(redactMedia(pyJsonLoads(jsonStr)), { default: strDefault });
+    }
     // ensure_ascii output is ASCII, so code units equal Python's code points here.
     if (jsonStr.length <= maxSize) return pyJsonLoads(jsonStr);
     return {
@@ -70,7 +80,7 @@ export function truncateData(data: unknown, maxSize: number = MAX_TRACE_DATA_SIZ
   } catch (e) {
     // Python catches TypeError/ValueError; a circular reference is a RangeError in pyJsonDumps.
     if (!(e instanceof TypeError || e instanceof RangeError)) throw e;
-    const strData = pyStr(data);
+    const strData = redactMediaString(pyStr(data));
     if (pyLen(strData) <= maxSize) return strData;
     return `${pySlice(strData, 0, Math.max(0, maxSize - 20))}...[TRUNCATED]`;
   }

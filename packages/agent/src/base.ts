@@ -13,7 +13,12 @@ import {
   settings,
 } from "@shyftlabs/continuum-core";
 import { RETRIEVE_TOOL } from "@shyftlabs/continuum-headroom";
-import { isOutputSchema, type OutputSchema } from "@shyftlabs/continuum-llm";
+import {
+  checkReasoningEffort,
+  isOutputSchema,
+  type OutputSchema,
+  type ReasoningEffort,
+} from "@shyftlabs/continuum-llm";
 import type { MCPServer, ToolExecutor } from "@shyftlabs/continuum-tools";
 import type {
   AgentErrorHook,
@@ -89,6 +94,8 @@ export class BaseAgent {
   model: string;
   temperature: number | null;
   maxTokens: number | null;
+  /** TS-only: reasoning depth for reasoning models; `null` sends nothing. */
+  reasoningEffort: ReasoningEffort | null;
   extraBody: Record<string, unknown> | null;
   gatewayMode: string | null;
   tools: AgentTool[];
@@ -122,6 +129,7 @@ export class BaseAgent {
     this.model = init.model ?? settings.defaultLlmModel;
     this.temperature = init.temperature === undefined ? 0.7 : init.temperature;
     this.maxTokens = init.maxTokens ?? null;
+    this.reasoningEffort = checkReasoningEffort(init.reasoningEffort);
     this.extraBody = init.extraBody ?? null;
     this.gatewayMode = init.gatewayMode ?? null;
     this.tools = init.tools ?? [];
@@ -327,6 +335,7 @@ export class BaseAgent {
       model: this.model,
       temperature: this.temperature,
       maxTokens: this.maxTokens,
+      reasoningEffort: this.reasoningEffort,
       extraBody: pyDeepCopy(this.extraBody),
       tools: pyDeepCopy(this.tools),
       toolExecutor: this.toolExecutor,
@@ -364,6 +373,8 @@ export class BaseAgent {
       model: this.model,
       temperature: this.temperature,
       max_tokens: this.maxTokens,
+      // TS-only key, emitted only when set so the Python-shaped dict is unchanged by default.
+      ...(this.reasoningEffort != null && { reasoning_effort: this.reasoningEffort }),
       extra_body: pyDeepCopy(this.extraBody),
       tools: this.tools.map((t) => (isPlainObject(t) ? t : pyStr(t))),
       handoffs: this.handoffs.map((h) => ({

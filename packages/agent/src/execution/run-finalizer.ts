@@ -103,12 +103,22 @@ export class RunFinalizer {
       response.content = applyOutputScanners(agent, lastUserPrompt(messages), response.content);
     }
 
-    runState.status = RunStatus.COMPLETED;
+    // TS-only: a paused run keeps what resume needs, and saves no session turn until it completes.
+    const paused = response.interrupted === true;
+    runState.status = paused ? RunStatus.WAITING_FOR_TOOL : RunStatus.COMPLETED;
+    if (paused) {
+      runState.metadata.resume = {
+        user_message_index: userMessageIndex,
+        conversation_id: context.conversationId,
+        data_labels: [...context.dataLabels].sort(compareCodePoints),
+      };
+    }
     await this._contextService.saveRunState(runState);
+    if (paused) response.runState = JSON.parse(JSON.stringify(runState.toDict())) as Dict;
 
     const [, updatedContextState] = this.trackMcpSession(agent, context);
 
-    if (response.status !== ResponseStatus.MAX_TURNS_REACHED) {
+    if (!paused && response.status !== ResponseStatus.MAX_TURNS_REACHED) {
       await this.saveSessionData(
         agent,
         context,

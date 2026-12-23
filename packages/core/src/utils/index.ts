@@ -1,4 +1,5 @@
 export { hmacSha256Hex, sha256Hex } from "./digest.js";
+export { mediaPlaceholder, redactMedia, redactMediaString } from "./media-redaction.js";
 export { canRequireSync, type RequireSyncResult, requireSync } from "./require-sync.js";
 export {
   detectInjectionPatterns,

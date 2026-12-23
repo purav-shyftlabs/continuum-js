@@ -1,9 +1,11 @@
 // Small AgentRunner helpers (continuum/agent/runner.py): agent-kind checks, the circuit-open
 // response, error wrapping and the max-turns partial response.
 import { AgentError, getLogger, pyStr, settings } from "@shyftlabs/continuum-core";
+import { checkpointEnabled, isTraceEnabled, TraceRecorder } from "@shyftlabs/continuum-trace";
 import type { BaseAgent } from "../base.js";
 import type { RouterConfig } from "../config-workflow.js";
 import { AgentExecutionError, type MaxTurnsExceededError } from "../exceptions.js";
+import type { SessionServiceClient } from "../services/session-service.js";
 import { ResponseStatus } from "../types/enums.js";
 import { AgentResponse } from "../types/response.js";
 import type { RunContext } from "../types/run-context.js";
@@ -80,4 +82,42 @@ export function maxTurnsPartial(
     runArtifacts: { stopped_reason: "max_turns", turns_used: e.currentTurn },
     traceId: ctx.traceId,
   });
+}
+
+/** `AgentRunner.saveTurn`: one user + assistant turn into an existing session. */
+export async function saveTurn(
+  sc: SessionServiceClient | null,
+  sessionId: string,
+  userMessage: string,
+  assistantMessage: string,
+  agent: BaseAgent | null = null,
+): Promise<void> {
+  if (!sc?.isEnabled) return;
+  const mc = agent?.memoryConfig ?? null;
+  for (const [role, content] of [
+    ["user", userMessage],
+    ["assistant", assistantMessage],
+  ] as const) {
+    await sc.addMessage(
+      sessionId,
+      { role, content },
+      {
+        agentId: agent ? agent.name : null,
+        storeInMemory: Boolean(mc?.storeMemories),
+        extractionPrompt: mc?.extractionPrompt ?? null,
+        preStoreFilter: (mc?.preStoreFilter ?? null) as never,
+        onStored: (mc?.onStored ?? null) as never,
+      },
+    );
+  }
+}
+
+/** {@link AgentRunner.ensureRecorder}: create the run's decision-trace recorder if tracing is on. */
+export function ensureRecorder(context: RunContext, rootAgent: string, query: string): boolean {
+  if ((context.recorder ?? null) !== null) return false;
+  if (!isTraceEnabled()) return false;
+  context.recorder = new TraceRecorder(context.runId, rootAgent, query, {
+    checkpoint: checkpointEnabled(),
+  });
+  return true;
 }

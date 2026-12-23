@@ -15,11 +15,11 @@ import {
   observabilityReady,
 } from "@shyftlabs/continuum-observability";
 import type { ToolContextState } from "@shyftlabs/continuum-tools";
-import { checkpointEnabled, isTraceEnabled, TraceRecorder } from "@shyftlabs/continuum-trace";
+import { allowInterrupts, type ResumeDecisions } from "../approval-interrupt.js";
 import type { BaseAgent } from "../base.js";
 import { RunnerConfig } from "../config.js";
 import { MaxTurnsExceededError } from "../exceptions.js";
-import { Executor, type ExecutorLLMClient } from "../execution/executor.js";
+import { Executor } from "../execution/executor.js";
 import { HandoffExecutor } from "../execution/handoff-executor.js";
 import { MessageBuilder } from "../execution/message-builder.js";
 import { RunFinalizer } from "../execution/run-finalizer.js";
@@ -30,8 +30,8 @@ import { HandoffManager } from "../handoff/manager.js";
 import type { RunStateManager } from "../persistence/state.js";
 import { ContextService } from "../services/context-service.js";
 import { MemoryService, type MemoryServiceClient } from "../services/memory-service.js";
-import { SessionService, type SessionServiceClient } from "../services/session-service.js";
-import { ToolService, type ToolServiceExecutor } from "../services/tool-service.js";
+import { SessionService } from "../services/session-service.js";
+import { ToolService } from "../services/tool-service.js";
 import {
   extractLastUserText,
   type ModelTierLlmClient,
@@ -47,58 +47,49 @@ import { type AgentEvent, AgentResponse } from "../types/response.js";
 import type { PrepareRunResult, RunContext } from "../types/run-context.js";
 import type { RunState } from "../types/run-state.js";
 import { CircuitBreaker } from "../utils/circuit-breaker.js";
+import { normalizeRunInput } from "../utils/message-utils.js";
 import { type ForkOptions, forkRun } from "./fork.js";
 import {
   type PreflightSessionClient,
   prepareRun,
   type RunInput,
-  type RunnerToolExecutorHooks,
   type RunOptions,
   type RunScopeOptions,
 } from "./prepare.js";
-import { type RunStreamOptions, runStream } from "./stream.js";
+import {
+  answerPausedCalls,
+  planResume,
+  type ResumePlan,
+  type ResumeSeed,
+  withClaim,
+} from "./resume.js";
+import { type RunStreamOptions, resumeStream, runStream } from "./stream.js";
 import { resolveStructuredOutputStream } from "./stream-loop.js";
 import {
   checkCircuit,
+  ensureRecorder,
   isModelTierRouter,
   isWorkflowAgent,
   maxTurnsPartial,
   type RouterLike,
+  saveTurn,
   wrapRunError,
 } from "./support.js";
+import type {
+  AgentRunnerOptions,
+  RunnerLLMClient,
+  RunnerSessionClient,
+  RunnerToolExecutor,
+  SaveTurnOptions,
+} from "./types.js";
 import { runWorkflowAgent } from "./workflow-dispatch.js";
 
 export type { ForkOptions } from "./fork.js";
 export type { RunInput, RunOptions, RunScopeOptions } from "./prepare.js";
 export type { RunStreamOptions } from "./stream.js";
+export type * from "./types.js";
 
 type Dict = Record<string, unknown>;
-
-/** The LLM client a runner drives (an `LLMClient`). */
-export type RunnerLLMClient = ExecutorLLMClient;
-/** The session client a runner uses (a `SessionClient`). */
-export type RunnerSessionClient = SessionServiceClient & Partial<PreflightSessionClient>;
-/** The global tool executor a runner uses (a `ToolExecutor`). */
-export type RunnerToolExecutor = ToolServiceExecutor & RunnerToolExecutorHooks;
-
-/** Constructor options of {@link AgentRunner}; missing clients come from the global container. */
-export interface AgentRunnerOptions {
-  container?: IContainer | null;
-  llmClient?: RunnerLLMClient | null;
-  memoryClient?: MemoryServiceClient | null;
-  sessionClient?: RunnerSessionClient | null;
-  toolExecutor?: RunnerToolExecutor | null;
-  tracingManager?: unknown;
-  stateManager?: RunStateManager | null;
-  config?: RunnerConfig | null;
-  agentRegistry?: Record<string, BaseAgent> | null;
-}
-
-/** Options of {@link AgentRunner.saveTurn}. */
-export interface SaveTurnOptions {
-  /** Agent whose memory config governs fact extraction; without one memory storage is skipped. */
-  agent?: BaseAgent | null;
-}
 
 /** Executes agents with full observability: `await new AgentRunner().run(agent, "Hello!")`. */
 export class AgentRunner {
@@ -215,32 +206,13 @@ export class AgentRunner {
    * pipelines whose intermediate agents run without a session. The session must already exist
    * (created via `sessionClient.getOrCreateSession`); this never creates one.
    */
-  async saveTurn(
+  saveTurn(
     sessionId: string,
     userMessage: string,
     assistantMessage: string,
     options: SaveTurnOptions = {},
   ): Promise<void> {
-    const sc = this._sessionClient;
-    if (!sc?.isEnabled) return;
-    const agent = options.agent ?? null;
-    const mc = agent?.memoryConfig ?? null;
-    for (const [role, content] of [
-      ["user", userMessage],
-      ["assistant", assistantMessage],
-    ] as const) {
-      await sc.addMessage(
-        sessionId,
-        { role, content },
-        {
-          agentId: agent ? agent.name : null,
-          storeInMemory: Boolean(mc?.storeMemories),
-          extractionPrompt: mc?.extractionPrompt ?? null,
-          preStoreFilter: (mc?.preStoreFilter ?? null) as never,
-          onStored: (mc?.onStored ?? null) as never,
-        },
-      );
-    }
+    return saveTurn(this._sessionClient, sessionId, userMessage, assistantMessage, options.agent);
   }
 
   /** The LLM client. */
@@ -268,6 +240,7 @@ export class AgentRunner {
     agent: BaseAgent,
     input: RunInput,
     options: RunOptions = {},
+    seed: ResumeSeed | null = null,
   ): Promise<PrepareRunResult> {
     return prepareRun(
       {
@@ -284,6 +257,7 @@ export class AgentRunner {
       agent,
       input,
       options,
+      seed,
     );
   }
 
@@ -324,16 +298,34 @@ export class AgentRunner {
    * the session guardrail (see {@link RunOptions}).
    */
   run(agent: BaseAgent, input: RunInput, options: RunOptions = {}): Promise<AgentResponse> {
-    // TS-only: each run gets its own trace context, so a top-level run owns a fresh trace and
-    // leaves nothing behind for the caller's next run (Python leaks it); a nested run still
-    // inherits the parent trace.
-    return forkTraceContext(() => this._runInContext(agent, input, options));
+    // TS-only: a top-level run owns a fresh trace context (Python leaks it); nested runs inherit.
+    // normalizeRunInput may throw InvalidContentPartError: inside the async callback it rejects.
+    return forkTraceContext(async () =>
+      this._runInContext(agent, normalizeRunInput(input), options),
+    );
+  }
+
+  /**
+   * TS-only: continue a run paused for approval (`AgentConfig.interruptOnDefer`) from its plain
+   * JSON `runState`. `decisions` maps pending tool call ids to `{ approved, reason?, reviewer? }`:
+   * approved calls run, all others are denied; the loop goes on under a new run id. A state is
+   * answered once per process (once overall with `persistState`). Not for workflow agents.
+   */
+  resume(agent: BaseAgent, state: Dict, decisions: ResumeDecisions = {}): Promise<AgentResponse> {
+    return forkTraceContext(async () => {
+      const plan = planResume(agent, state, decisions);
+      const contexts = this._config.persistState ? this._contextService : null;
+      return withClaim(plan, contexts, () =>
+        this._runInContext(agent, "", { context: plan.context }, plan),
+      );
+    });
   }
 
   private async _runInContext(
     agent: BaseAgent,
     input: RunInput,
     options: RunOptions,
+    plan: ResumePlan | null = null,
   ): Promise<AgentResponse> {
     // TS-only: settle a pending `langfuse` import before prepare, so its spans are traced too.
     if (isObservabilityDeferred()) await observabilityReady();
@@ -344,11 +336,13 @@ export class AgentRunner {
     }
 
     const startTime = Date.now();
-    const result = await this._prepareRun(agent, input, options);
+    const result = await this._prepareRun(agent, input, options, plan?.seed ?? null);
     if (!result.success) return result.errorResponse as AgentResponse;
     const ctx = result.context as RunContext;
     const runState = result.runState as RunState;
     bindTraceContext(agent, ctx);
+    // A run given a context (a workflow step) keeps APPROVAL PENDING: a pause would end the step.
+    if (plan !== null || !options.context) allowInterrupts(ctx);
     const finish = (response: AgentResponse, messages: Dict[]): Promise<void> =>
       this._finalizer.finalize(
         agent,
@@ -402,7 +396,12 @@ export class AgentRunner {
         return response;
       }
 
-      const response = await this._executor.executeLoop(agent, messages, ctx, runState);
+      if (plan) {
+        runState.handoffChain = plan.paused.handoffChain;
+        messages.push(...(await answerPausedCalls(this._toolHandler, agent, plan)));
+      }
+      const startTurn = plan?.paused.turnCount ?? 0;
+      const response = await this._executor.executeLoop(agent, messages, ctx, runState, startTurn);
       if (agent.onEnd) agent.onEnd(agent, { context: ctx, response });
       await finish(response, response.messages);
       this._circuitBreaker.recordSuccess();
@@ -435,7 +434,20 @@ export class AgentRunner {
     input: RunInput,
     options: RunStreamOptions = {},
   ): AsyncGenerator<AgentEvent, void, undefined> {
-    return runStream(this, agent, input, options);
+    // Lazy like the stream itself: an invalid part list throws on the first pull, not here.
+    const runner = this;
+    return (async function* () {
+      yield* runStream(runner, agent, normalizeRunInput(input), options);
+    })();
+  }
+
+  /** TS-only: {@link AgentRunner.resume} as a stream (a new pause: RUN_END `interruptions`). */
+  resumeStream(
+    agent: BaseAgent,
+    state: Dict,
+    decisions: ResumeDecisions = {},
+  ): AsyncGenerator<AgentEvent, void, undefined> {
+    return resumeStream(this, agent, state, decisions);
   }
 
   /** @internal Streaming counterpart of the executor's structured-output resolution. */
@@ -474,12 +486,7 @@ export class AgentRunner {
    * false when tracing is off or a recorder already exists.
    */
   ensureRecorder(context: RunContext, rootAgent: string, query = ""): boolean {
-    if ((context.recorder ?? null) !== null) return false;
-    if (!isTraceEnabled()) return false;
-    context.recorder = new TraceRecorder(context.runId, rootAgent, query, {
-      checkpoint: checkpointEnabled(),
-    });
-    return true;
+    return ensureRecorder(context, rootAgent, query);
   }
 
   /**

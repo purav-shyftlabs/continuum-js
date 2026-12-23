@@ -180,6 +180,8 @@ jobs:
         run: node scripts/release/check-umbrella-install.ts "$RUNNER_TEMP/pack"
       - name: Next.js deploy (webpack, Turbopack, external; run with only the traced files)
         run: node tests/next-smoke/run.ts "$RUNNER_TEMP/pack"
+      - name: Plain React (Vite page; Express, NestJS, Bun and Deno servers; browser)
+        run: node tests/react-smoke/run.ts "$RUNNER_TEMP/pack"
 
   conformance:
     name: Conformance

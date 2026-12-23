@@ -21,7 +21,7 @@ import {
 import { type ObserveOptions, observe, reportError } from "@shyftlabs/continuum-observability";
 import { assertMem0Credentials } from "./credentials.js";
 import { buildFilteredMemoryClass, usePreStoreFilter } from "./filtered-memory.js";
-import { toMem0TsConfig } from "./mem0-config.js";
+import { toMem0TsConfig, withRuntimeHistoryStore } from "./mem0-config.js";
 import { loadMem0Memory, type Mem0Memory, type Mem0MemoryClass } from "./mem0-module.js";
 import { normalizeTimestampPayloads, replacingPayload } from "./timestamp-payload.js";
 
@@ -156,7 +156,7 @@ export class Mem0Provider extends BaseMemoryProvider {
       // `new`, not Memory.fromConfig(): mem0-TS's fromConfig returns a plain Memory, dropping the gate.
       assertMem0Credentials(this._mem0Config); // Python mem0's clients raise here; mem0ai/oss's do not
       const GatedMemory = buildFilteredMemoryClass(this._memoryClass);
-      this._memory = new GatedMemory(toMem0TsConfig(this._mem0Config));
+      this._memory = new GatedMemory(withRuntimeHistoryStore(toMem0TsConfig(this._mem0Config)));
       this._initialized = true;
       this._patchMilvusStrongConsistency();
       // After the Milvus patch, so it wraps the patched list() (spec 05 §4.6 item 6).

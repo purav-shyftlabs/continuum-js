@@ -1,6 +1,7 @@
 // AgentResponse, AgentEvent and StepResult of continuum/agent/types.py.
 import { PyDateTime, pyStr } from "@shyftlabs/continuum-core";
 import type { ToolCallInput } from "@shyftlabs/continuum-llm";
+import type { PendingToolCall } from "../approval-interrupt.js";
 import { orDefault } from "../utils/py-compat.js";
 import { tcToDict } from "../utils/tool-call.js";
 import { type EventType, ResponseStatus } from "./enums.js";
@@ -36,6 +37,8 @@ export interface AgentResponseInit {
   errorType?: string | null;
   createdAt?: PyDateTime;
   completedAt?: PyDateTime | null;
+  interruptions?: PendingToolCall[];
+  runState?: Dict | null;
 }
 
 /** Options of {@link AgentResponse.errorResponse}. */
@@ -83,6 +86,13 @@ export class AgentResponse {
   errorType: string | null;
   createdAt: PyDateTime;
   completedAt: PyDateTime | null;
+  /** TS-only: the tool calls a paused run waits on (empty unless the run paused); not in `toDict`. */
+  interruptions: PendingToolCall[];
+  /**
+   * TS-only: the paused run as plain JSON (`RunState.toDict()` shape), to pass to
+   * `AgentRunner.resume`; `null` unless the run paused. Not part of `toDict`.
+   */
+  runState: Dict | null;
 
   constructor(init: AgentResponseInit) {
     this.content = init.content;
@@ -109,6 +119,13 @@ export class AgentResponse {
     this.errorType = init.errorType ?? null;
     this.createdAt = init.createdAt ?? PyDateTime.now();
     this.completedAt = init.completedAt ?? null;
+    this.interruptions = init.interruptions ?? [];
+    this.runState = init.runState ?? null;
+  }
+
+  /** TS-only: true when the run paused for approval (see {@link AgentResponse.interruptions}). */
+  get interrupted(): boolean {
+    return this.interruptions.length > 0;
   }
 
   /** Factory for consistent error responses across the codebase. */

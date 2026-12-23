@@ -5,6 +5,7 @@ import {
   detectInjectionPatterns,
   getLogger,
   InputBlockedError,
+  isPlainObject,
   logContent,
   logId,
   logOpts,
@@ -12,7 +13,11 @@ import {
   pyStr,
   sanitizeUserInput,
 } from "@shyftlabs/continuum-core";
-import { ContextManagementConfig, getProgressiveContextManager } from "@shyftlabs/continuum-llm";
+import {
+  ContextManagementConfig,
+  contentText,
+  getProgressiveContextManager,
+} from "@shyftlabs/continuum-llm";
 import { observe } from "@shyftlabs/continuum-observability";
 import { SessionNotFoundError } from "@shyftlabs/continuum-session";
 import type { ToolContextState, ToolExecutor } from "@shyftlabs/continuum-tools";
@@ -22,7 +27,7 @@ import { MemoryReviewRequiredError } from "../exceptions.js";
 import type { IMessageBuilder } from "../interfaces/handler-interface.js";
 import type { IMemoryService, ISessionService } from "../interfaces/service-interface.js";
 import type { RunContext } from "../types/run-context.js";
-import { messageToDict } from "../utils/message-utils.js";
+import { messageToDict, runInputText } from "../utils/message-utils.js";
 import { scannerFailureReason } from "../utils/validation-utils.js";
 import { formatMessages, formatTools, pyTruthy } from "./format.js";
 import { buildReactTemplate, CACHE_BREAKPOINT_KEY, renderMemoryContext } from "./prompt-blocks.js";
@@ -102,7 +107,7 @@ export class MessageBuilder implements IMessageBuilder {
     // goes before it.
     if (mc?.searchMemories && this._memoryService) {
       try {
-        const query = typeof input === "string" ? input : pyStr(input);
+        const query = runInputText(input, false);
         const memories = await this._memoryService.retrieveMemories(agent, query, context);
         if (memories.length > 0) {
           const memoryContent = renderMemoryContext(memories);
@@ -168,7 +173,12 @@ export class MessageBuilder implements IMessageBuilder {
       for (const item of input) {
         let msg = messageToDict(item);
         if (shouldSanitize && msg.role === "user" && pyTruthy(msg.content)) {
-          msg = { ...msg, content: sanitizeUserInput(msg.content as string) };
+          msg = { ...msg, content: sanitizeContent(msg.content) };
+        }
+        // TS-only: the text parts of a user content-part list get the same detection and scanners
+        // as string input (Python has no part lists, so its message-list path is unchanged).
+        if (msg.role === "user" && Array.isArray(msg.content)) {
+          msg = { ...msg, content: screenParts(agent, msg.content, Boolean(shouldDetect)) };
         }
         messages.push(msg);
       }
@@ -304,6 +314,37 @@ export class MessageBuilder implements IMessageBuilder {
 /** Python `dict.setdefault(key, value)`. */
 function setDefault(d: Dict | null | undefined, key: string, value: unknown): void {
   if (d && !Object.hasOwn(d, key)) d[key] = value;
+}
+
+const isTextPart = (p: unknown): p is { type: "text"; text: string } =>
+  isPlainObject(p) && p.type === "text" && typeof p.text === "string";
+
+/** Sanitize string content, or the text parts of a (TS-only) content-part list. */
+function sanitizeContent(content: unknown): unknown {
+  if (!Array.isArray(content)) return sanitizeUserInput(content as string);
+  return content.map((p) => (isTextPart(p) ? { ...p, text: sanitizeUserInput(p.text) } : p));
+}
+
+/**
+ * Injection detection and input scanners over a content-part list: each text part is scanned (and
+ * may be rewritten) on its own, then, when there are several, their joined text is scanned once
+ * more (verdict only), so a phrase split across parts cannot slip past. Media parts pass as is.
+ */
+function screenParts(agent: BaseAgent, parts: unknown[], detect: boolean): unknown[] {
+  if (detect) {
+    const detected = detectInjectionPatterns(contentText(parts));
+    if (detected.length > 0) {
+      logger.warning(
+        "Potential prompt injection detected in input to agent '%s': %s",
+        agent.name,
+        detected,
+      );
+    }
+  }
+  if (!agent.config?.inputScanners?.length) return parts;
+  const out = parts.map((p) => (isTextPart(p) ? { ...p, text: scanInput(agent, p.text) } : p));
+  if (out.filter(isTextPart).length > 1) scanInput(agent, contentText(out));
+  return out;
 }
 
 /**

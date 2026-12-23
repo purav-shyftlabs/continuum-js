@@ -11,6 +11,7 @@ import {
 // Circular with client.ts (Python's `from continuum.llm import LLMClient`): only used at call time.
 import { LLMClient } from "./client.js";
 import { LLMConfig } from "./config.js";
+import { contentPreview, hasContentParts } from "./content-parts.js";
 import {
   CompressionResult,
   CompressionStrategy,
@@ -396,7 +397,11 @@ SUMMARY:`;
     const lines: string[] = [];
     for (const msg of messages) {
       const role = (msg.role ?? "unknown") as string;
-      const content = msg.content || "";
+      // TS-only: media in a part list is summarised as a placeholder line, so the summary records
+      // that an image or file was there; its bytes are not sent to the summarizer.
+      const content = hasContentParts(msg.content)
+        ? contentPreview(msg.content)
+        : msg.content || "";
       if (content) lines.push(`${role.toUpperCase()}: ${head(content, 500)}`);
     }
     return lines.join("\n");
@@ -408,9 +413,10 @@ SUMMARY:`;
     messages.slice(0, 10).forEach((msg, i) => {
       const role = msg.role ?? "unknown";
       const raw = "content" in msg ? msg.content : "";
+      const text = hasContentParts(raw) ? contentPreview(raw) : raw;
       // Python slices None and raises TypeError; the caller then falls back to truncation.
       if (raw === null) throw new TypeError("'NoneType' object is not subscriptable");
-      const content = head(raw, 100);
+      const content = head(text, 100);
       if (content) lines.push(`${i + 1}. ${pyStr(role)}: ${content}...`);
     });
     if (messages.length > 10) lines.push(`... and ${messages.length - 10} more messages`);

@@ -41,7 +41,7 @@ builds with type declarations.
 | `shyftlabs-continuum-ts/system-one` | ✅ | ✅ | ✅ | edge? (root, `./backends/jev`) | `@huggingface/transformers`, `vitest` | `./backends/local-nli` runs transformers.js (ONNX) and is exercised on Node only. `./testing` needs a test runner |
 | `shyftlabs-continuum-ts/tools` | ✅ | ✅ | ✅ | ❌ | `@modelcontextprotocol/sdk` | The root re-exports the pin-file store (`node:fs`). Stdio MCP servers spawn processes, which Deno allows only with `--allow-run` |
 | `shyftlabs-continuum-ts/memory` | ✅ | ✅ | ✅ | ❌ | — | Its config creates the local history directory with `node:fs` |
-| `shyftlabs-continuum-ts/memory-mem0` | ✅ | ⚠️ | ⚠️ | ❌ | `mem0ai` | Unit tests pass on Bun and Deno; live mem0 + Qdrant/Milvus runs are Node only |
+| `shyftlabs-continuum-ts/memory-mem0` | ✅ | ✅ | ✅ | ❌ | `mem0ai` | Live mem0 + Qdrant runs on Node, Bun and Deno. On Bun and Deno the memory history (`history()`) is kept in memory, not in SQLite: `better-sqlite3` is a Node addon |
 | `shyftlabs-continuum-ts/connectors` | ✅ | ✅ | ✅ | ❌ | `ioredis`, `@qdrant/js-client-rest`, `@temporalio/client`, `langfuse` | |
 | `shyftlabs-continuum-ts/runtime` | ✅ | ✅ | ✅ | ❌ | `ioredis`, `@qdrant/js-client-rest`, `@temporalio/client`, `shyftlabs-continuum-ts/temporal` | Signal handlers use `process.on` when it exists (Node, Bun) and Deno's own API otherwise |
 | `shyftlabs-continuum-ts/agent` | ✅ | ✅ | ✅ | ❌ | `ioredis` | Depends on tools and memory |

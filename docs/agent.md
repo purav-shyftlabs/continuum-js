@@ -206,6 +206,10 @@ for await (const event of runner.runStream(agent, "Tell me a story")) {
 > `for await` loop stops the run without finalizing it. A run error arrives
 > (thrown) after its `RUN_ERROR` and `RUN_END` events.
 
+> To serve the stream to a browser, return `toResponse(runner.runStream(...))` from a route handler
+> and read it with `readAgentStream` or the React `useAgent` hook: see
+> [frontend-streaming.md](frontend-streaming.md).
+
 ### Runner methods
 
 - `registerAgent(agent)`: required for handoff targets

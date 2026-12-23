@@ -48,6 +48,7 @@ import { tcArgs, tcId, tcName, tcToDict } from "../utils/tool-call.js";
 import { applyOutputScanners, lastUserPrompt } from "../utils/validation-utils.js";
 import type { AgentRunner } from "./index.js";
 import { StreamClosed } from "./stream-channel.js";
+import { maybePause, pausing, skippedHandoff } from "./stream-pause.js";
 
 const logger = getLogger("continuum.agent.runner");
 
@@ -191,7 +192,7 @@ async function turnCall(s: StreamRun, llmMessages: Dict[]): Promise<[string, unk
   return [content, toolCalls, llmMessages];
 }
 
-/** The streaming turn loop; returns false when a failed handoff already ended the stream. */
+/** The streaming turn loop; returns false when a failed handoff or a pause already ended the stream. */
 export async function streamLoop(s: StreamRun): Promise<boolean> {
   const { agent, ctx } = s;
   const messages = s.messages;
@@ -248,10 +249,16 @@ export async function streamLoop(s: StreamRun): Promise<boolean> {
       tool_calls: toolCalls.map((tc) => tcToDict(tc)),
     });
     for (const tc of toolCalls) {
+      const [isHandoff, target] = agent.isHandoffToolCall(tcName(tc));
+      if (isHandoff && target && pausing(s)) {
+        messages.push(skippedHandoff(tc, target));
+        continue;
+      }
       const next = await streamToolCall(s, tc, toolCalls.length, llmStepId, agentStack);
       if (next === "stop") return false;
       if (next === "break") break;
     }
+    if (await maybePause(s, toolCalls)) return false;
   }
   return true;
 }

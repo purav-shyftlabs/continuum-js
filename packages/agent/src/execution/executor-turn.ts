@@ -7,17 +7,19 @@ import {
   logContent,
   pyJsonLoads,
   pyStr,
+  redactMedia,
 } from "@shyftlabs/continuum-core";
 import { getHeadroomCompressor, RETRIEVE_TOOL_NAME } from "@shyftlabs/continuum-headroom";
+import { type PendingToolCall, takeDeferred } from "../approval-interrupt.js";
 import type { BaseAgent } from "../base.js";
 import { HandoffLoopError } from "../exceptions.js";
-import { ResponseStatus } from "../types/enums.js";
+import { ResponseStatus, RunStatus } from "../types/enums.js";
 import { AgentResponse } from "../types/response.js";
 import type { RunContext } from "../types/run-context.js";
 import type { RunState } from "../types/run-state.js";
 import { ToolExecutionSummary } from "../types/tool-summary.js";
 import { messageToDict } from "../utils/message-utils.js";
-import { tcArgs, tcId, tcName } from "../utils/tool-call.js";
+import { tcArgs, tcId, tcName, tcToDict } from "../utils/tool-call.js";
 import type { Executor } from "./executor.js";
 import {
   handoffArgs,
@@ -132,10 +134,13 @@ export async function handleToolCalls(ex: Executor, t: TurnInput): Promise<Agent
   }
 
   // Regular tools (dangling tool_calls when there is no tool handler, as in Python).
+  let paused: PendingToolCall[] = [];
   if (regular.length > 0 && ex._toolHandler) {
     const turnSummary = new ToolExecutionSummary();
     const results = await ex._toolHandler.executeToolsBatch(agent, regular, context, turnSummary);
-    messages.push(...results);
+    paused = pausedCalls(takeDeferred(context), regular, runState);
+    const pausedIds = new Set(paused.map((p) => p.id));
+    messages.push(...results.filter((r) => !pausedIds.has(r.tool_call_id as string)));
     if (recorder != null) {
       recordToolSteps(recorder, agent.name, st.turn, regular, results, llmStepId, agentStack);
     }
@@ -151,6 +156,8 @@ export async function handleToolCalls(ex: Executor, t: TurnInput): Promise<Agent
       st.summaries.push(turnSummary);
     }
   }
+
+  if (paused.length > 0) return pauseTurn(t, regular, handoffCalls, paused);
 
   // Handoffs run sequentially, after regular tools (they may end the run).
   const handoffExecutor = ex._handoffExecutor;
@@ -258,9 +265,59 @@ export async function handleToolCalls(ex: Executor, t: TurnInput): Promise<Agent
   return null;
 }
 
+/**
+ * TS-only: the deferred calls this turn pauses on, in call order; none (the model is told APPROVAL
+ * PENDING, as without interrupts) inside a handoff target or when tool call ids cannot key decisions.
+ */
+export function pausedCalls(
+  deferred: PendingToolCall[],
+  calls: unknown[],
+  runState: RunState,
+): PendingToolCall[] {
+  if (deferred.length === 0 || runState.agentStack.length > 1) return [];
+  const ids = calls.map((tc) => tcId(tc));
+  if (ids.some((id) => !id) || new Set(ids).size !== ids.length) return [];
+  return ids.flatMap((id) => deferred.filter((p) => p.id === id).slice(0, 1));
+}
+
+/** TS-only: end the run paused, with the deferred calls recorded on the run state. */
+function pauseTurn(
+  t: TurnInput,
+  regular: unknown[],
+  handoffCalls: [unknown, string][],
+  paused: PendingToolCall[],
+): AgentResponse {
+  const { agent, messages, runState, st, turnSpan } = t;
+  const ids = new Set(paused.map((p) => p.id));
+  // A handoff asked for in the same turn is not run: answered so no tool call dangles.
+  for (const [tc, target] of handoffCalls) {
+    messages.push({
+      role: "tool",
+      tool_call_id: tcId(tc),
+      content: `Handoff to '${target}' was not performed: the run paused for approval. Request it again if still needed.`,
+    });
+  }
+  runState.pendingToolCalls = regular
+    .filter((tc) => ids.has(tcId(tc)))
+    .map((tc) => JSON.parse(JSON.stringify(tcToDict(tc))) as Dict);
+  runState.status = RunStatus.WAITING_FOR_TOOL;
+  runState.messages = messages.map((m) => messageToDict(m));
+  logger.info("⏸️ Run paused for approval of %s tool call(s)", paused.length);
+  turnSpan.setOutput({ paused_for_approval: [...ids] });
+  return new AgentResponse({
+    content: "",
+    agentName: agent.name,
+    status: ResponseStatus.TOOL_CALL,
+    usage: st.totalUsage,
+    turnCount: st.turn,
+    messages,
+    interruptions: paused,
+  });
+}
+
 /** `f"[{m.get('role', '?')}] {str(m.get('content', '') or '')}"`. */
-function promptLine(m: Dict): string {
+export function promptLine(m: Dict): string {
   const role = Object.hasOwn(m, "role") ? m.role : "?";
   const content = Object.hasOwn(m, "content") ? m.content : "";
-  return `[${pyStr(role)}] ${content ? pyStr(content) : ""}`;
+  return `[${pyStr(role)}] ${content ? pyStr(redactMedia(content)) : ""}`;
 }

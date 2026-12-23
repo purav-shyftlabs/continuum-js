@@ -286,6 +286,7 @@ export interface AgentConfigInit {
   toolApproval?: Iterable<string>;
   approvalHandler?: ToolApprovalHandler | null;
   approvalTimeout?: number;
+  interruptOnDefer?: boolean;
   stagePriority?: number;
   traceAllTurns?: boolean;
   logToSession?: boolean;
@@ -340,6 +341,11 @@ export class AgentConfig {
   approvalHandler: ToolApprovalHandler | null;
   /** Seconds to wait for a person; fails closed. */
   approvalTimeout: number;
+  /**
+   * TS-only: a deferred approval pauses a top-level `run()` (resume with `AgentRunner.resume`)
+   * instead of telling the model APPROVAL PENDING. Default false.
+   */
+  interruptOnDefer: boolean;
   /** Dispatch priority of this agent's LLM calls (1 lowest, 10 highest). */
   stagePriority: number;
   traceAllTurns: boolean;
@@ -374,6 +380,7 @@ export class AgentConfig {
     this.toolApproval = new Set(init.toolApproval ?? []);
     this.approvalHandler = init.approvalHandler ?? null;
     this.approvalTimeout = init.approvalTimeout ?? 30.0;
+    this.interruptOnDefer = init.interruptOnDefer ?? false;
     this.stagePriority = init.stagePriority ?? 5;
     this.traceAllTurns = init.traceAllTurns ?? true;
     this.logToSession = init.logToSession ?? true;

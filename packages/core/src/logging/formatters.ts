@@ -4,6 +4,7 @@ import { pyJsonDumps } from "../compat/py-json.js";
 import { pySlice } from "../compat/py-len.js";
 import { pyStr } from "../compat/py-repr.js";
 import { settings } from "../config/settings.js";
+import { redactMedia } from "../utils/media-redaction.js";
 import { _Content, _Id } from "./content.js";
 import { _contextForOutput } from "./context.js";
 import { Formatter, type LogRecord } from "./logger.js";
@@ -19,7 +20,8 @@ export class PromptContentFilter {
     // A mapping (for %(name)s interpolation) is left alone.
     if (Array.isArray(record.args) && record.args.length > 0) {
       record.args = record.args.map((a) =>
-        a instanceof _Content || a instanceof _Id ? a.value : a,
+        // Revealed content still never carries base64 media (TS-only multimodal parts).
+        a instanceof _Content ? redactMedia(a.value) : a instanceof _Id ? a.value : a,
       );
     }
     return true;

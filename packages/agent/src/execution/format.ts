@@ -1,6 +1,6 @@
 // Python formatting shared by the message builder and the handoff executor: truthiness, type
 // names, and the FINAL PROMPT / TOOLS log blocks.
-import { isPlainObject, pyStr } from "@shyftlabs/continuum-core";
+import { isPlainObject, pyStr, redactMedia } from "@shyftlabs/continuum-core";
 
 type Dict = Record<string, unknown>;
 
@@ -26,10 +26,13 @@ export function pyTypeName(v: unknown): string {
 const get = (m: unknown, key: string, fallback: unknown): unknown =>
   m !== null && typeof m === "object" && Object.hasOwn(m, key) ? (m as Dict)[key] : fallback;
 
-/** `"\n".join(f"[{m.get('role', '?')}] {str(m.get('content', ''))}" for m in messages)`. */
+/**
+ * `"\n".join(f"[{m.get('role', '?')}] {str(m.get('content', ''))}" for m in messages)`. TS-only:
+ * media in content-part lists shows as a placeholder, never as base64.
+ */
 export function formatMessages(messages: readonly unknown[]): string {
   return messages
-    .map((m) => `[${pyStr(get(m, "role", "?"))}] ${pyStr(get(m, "content", ""))}`)
+    .map((m) => `[${pyStr(get(m, "role", "?"))}] ${pyStr(redactMedia(get(m, "content", "")))}`)
     .join("\n");
 }
 

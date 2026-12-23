@@ -1,7 +1,7 @@
 // Port of continuum/agent/smart_layer/runner_facade.py: classify + complete for a model_tier
 // RouterAgent turn (golden cases in conformance/fixtures/workflow/model-tier.json).
 import { env, getLogger, pyRound, pyStrip, settings } from "@shyftlabs/continuum-core";
-import { LLMConfig } from "@shyftlabs/continuum-llm";
+import { contentText, LLMConfig } from "@shyftlabs/continuum-llm";
 import type { RouterConfig } from "../config-workflow.js";
 import { enrichConfigForGateway } from "../execution/executor-helpers.js";
 import type { RunContext } from "../types/run-context.js";
@@ -37,7 +37,8 @@ export function extractLastUserText(inputData: string | Dict[], messages?: Dict[
     const m = src[i] as Dict;
     if (m.role === "user") {
       const c = m.content;
-      return pyStrip(c ? String(c) : "");
+      // A part list (TS-only) routes on its text parts.
+      return pyStrip(Array.isArray(c) ? contentText(c) : c ? String(c) : "");
     }
   }
   return "";

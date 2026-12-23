@@ -1,6 +1,28 @@
 // Port of continuum/llm/config.py: per-request LLM configuration (camelCase API object).
-import { isPlainObject, settings } from "@shyftlabs/continuum-core";
+import { ConfigurationError, isPlainObject, settings } from "@shyftlabs/continuum-core";
 import { isOutputSchema, type OutputSchema, toOpenaiResponseFormat } from "./structured-output.js";
+
+/**
+ * How hard a reasoning model thinks (TS-only). OpenAI and Gemini get it as `reasoning_effort`;
+ * Anthropic maps it to extended thinking (see the Anthropic provider and docs/llm.md).
+ */
+export type ReasoningEffort = "minimal" | "low" | "medium" | "high";
+
+/** Every {@link ReasoningEffort} value. */
+export const REASONING_EFFORTS: readonly ReasoningEffort[] = ["minimal", "low", "medium", "high"];
+
+/**
+ * `value` as a reasoning effort: null/undefined become null, a valid effort is returned, anything
+ * else throws a `ConfigurationError` naming the allowed values.
+ */
+export function checkReasoningEffort(value: unknown): ReasoningEffort | null {
+  if (value == null) return null;
+  if (REASONING_EFFORTS.includes(value as ReasoningEffort)) return value as ReasoningEffort;
+  const got = typeof value === "string" ? `'${value.slice(0, 40)}'` : typeof value;
+  throw new ConfigurationError(
+    `reasoningEffort must be one of ${REASONING_EFFORTS.join(", ")} or null, got ${got}`,
+  );
+}
 
 /** Every LLMConfig field; `null` means "omit" where Python's None does. */
 export interface LLMConfigFields {
@@ -8,6 +30,8 @@ export interface LLMConfigFields {
   fallbackModels: string[];
   temperature: number | null;
   maxTokens: number | null;
+  /** `null` (the default) sends nothing, so non-reasoning requests are unchanged. */
+  reasoningEffort: ReasoningEffort | null;
   topP: number | null;
   frequencyPenalty: number | null;
   presencePenalty: number | null;
@@ -44,6 +68,7 @@ export interface LLMConfigAgent {
   model: string;
   temperature?: number | null;
   maxTokens?: number | null;
+  reasoningEffort?: ReasoningEffort | null;
   gatewayMode?: string | null;
   extraBody?: Record<string, unknown> | null;
   enableJsonMode?: boolean;
@@ -78,6 +103,7 @@ export class LLMConfig implements LLMConfigFields {
   fallbackModels: string[];
   temperature: number | null;
   maxTokens: number | null;
+  reasoningEffort: ReasoningEffort | null;
   topP: number | null;
   frequencyPenalty: number | null;
   presencePenalty: number | null;
@@ -109,6 +135,7 @@ export class LLMConfig implements LLMConfigFields {
     );
     this.temperature = pick(init.temperature, () => settings.defaultLlmTemperature);
     this.maxTokens = pick(init.maxTokens, () => settings.defaultLlmMaxTokens);
+    this.reasoningEffort = checkReasoningEffort(init.reasoningEffort);
     this.topP = init.topP ?? null;
     this.frequencyPenalty = init.frequencyPenalty ?? null;
     this.presencePenalty = init.presencePenalty ?? null;
@@ -151,6 +178,7 @@ export class LLMConfig implements LLMConfigFields {
       model: agent.model,
       temperature: agent.temperature,
       maxTokens: agent.maxTokens,
+      reasoningEffort: agent.reasoningEffort ?? null,
       gatewayRouterMode: agent.gatewayMode ?? null,
       extraBody: agent.extraBody ?? null,
     });
