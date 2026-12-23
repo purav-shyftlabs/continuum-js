@@ -13,7 +13,7 @@ import {
 import type { ToolCall, ToolCallInput } from "@shyftlabs/continuum-llm";
 import { getMetricsCollector, SpanScope, truncateData } from "@shyftlabs/continuum-observability";
 import { AgentToolError, type ToolExecutor } from "@shyftlabs/continuum-tools";
-import { buildApprovalSettings } from "../approval.js";
+import { approvalForCall } from "../approval-interrupt.js";
 import type { BaseAgent } from "../base.js";
 import type { RunnerConfig } from "../config.js";
 import type { IToolService } from "../interfaces/service-interface.js";
@@ -205,7 +205,7 @@ export class ToolService implements IToolService {
           subject: policyStore ? agent.name : null,
           // Always passed: the approval request reads them even without a policy store.
           dataLabels: context.dataLabels,
-          approval: buildApprovalSettings(agent),
+          approval: approvalForCall(agent, context, toolCallId),
         });
         if (!results || results.length === 0) return null;
         const result = messageToDict(results[0]);

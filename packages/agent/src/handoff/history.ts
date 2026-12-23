@@ -15,7 +15,9 @@ import {
 } from "@shyftlabs/continuum-core";
 import {
   type ChatMessage,
+  contentPreview,
   fenceUntrusted,
+  hasContentParts,
   LLMConfig,
   stripHiddenChars,
 } from "@shyftlabs/continuum-llm";
@@ -260,6 +262,8 @@ export function formatMessageForSummary(message: HistoryMessage, includeToolCall
 function stringifyContent(content: unknown): string {
   if (content === null || content === undefined) return "";
   if (typeof content === "string") return content;
+  // TS-only: a part list with media is summarised as its text plus placeholders, never base64.
+  if (hasContentParts(content)) return contentPreview(content);
   try {
     return pyJsonDumps(content, { ensureAscii: false, default: pyStr });
   } catch {

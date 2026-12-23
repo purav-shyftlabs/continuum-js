@@ -2,7 +2,7 @@
 // configuration. Workflow and router configs are in config-workflow.ts. Plain classes, as Python's
 // dataclasses: no type validation beyond what Python checks. Wire keys stay snake_case (toDict).
 
-import { compareCodePoints, pyFloatRepr, pyRepr, settings } from "@shyftlabs/continuum-core";
+import { compareCodePoints, env, pyFloatRepr, pyRepr, settings } from "@shyftlabs/continuum-core";
 import type { ContextManagementConfig } from "@shyftlabs/continuum-llm";
 import type { ToolApprovalHandler } from "@shyftlabs/continuum-tools";
 import { HistorySummarizationMode, MemoryScope } from "./types/enums.js";
@@ -286,6 +286,7 @@ export interface AgentConfigInit {
   toolApproval?: Iterable<string>;
   approvalHandler?: ToolApprovalHandler | null;
   approvalTimeout?: number;
+  interruptOnDefer?: boolean;
   stagePriority?: number;
   traceAllTurns?: boolean;
   logToSession?: boolean;
@@ -340,6 +341,12 @@ export class AgentConfig {
   approvalHandler: ToolApprovalHandler | null;
   /** Seconds to wait for a person; fails closed. */
   approvalTimeout: number;
+  /**
+   * TS-only: a deferred approval pauses the run (`run()`, `runStream()`, inside a handoff target
+   * or a Sequential step; resume with `AgentRunner.resume` / `resumeStream`) instead of telling
+   * the model APPROVAL PENDING. Default false.
+   */
+  interruptOnDefer: boolean;
   /** Dispatch priority of this agent's LLM calls (1 lowest, 10 highest). */
   stagePriority: number;
   traceAllTurns: boolean;
@@ -374,6 +381,7 @@ export class AgentConfig {
     this.toolApproval = new Set(init.toolApproval ?? []);
     this.approvalHandler = init.approvalHandler ?? null;
     this.approvalTimeout = init.approvalTimeout ?? 30.0;
+    this.interruptOnDefer = init.interruptOnDefer ?? false;
     this.stagePriority = init.stagePriority ?? 5;
     this.traceAllTurns = init.traceAllTurns ?? true;
     this.logToSession = init.logToSession ?? true;
@@ -429,6 +437,7 @@ export interface RunnerConfigInit {
   circuitBreakerThreshold?: number;
   circuitBreakerCooldown?: number;
   traceEnabled?: boolean;
+  runStateSecret?: string | null;
 }
 
 /** Configuration for the agent runner. */
@@ -448,6 +457,8 @@ export class RunnerConfig {
   circuitBreakerThreshold: number;
   circuitBreakerCooldown: number;
   traceEnabled: boolean;
+  /** TS-only: signs paused run states (env CONTINUUM_RUN_STATE_SECRET); never in `toDict()`. */
+  runStateSecret: string | null;
 
   constructor(init: RunnerConfigInit = {}) {
     this.defaultMaxTurns = init.defaultMaxTurns ?? 25;
@@ -462,6 +473,7 @@ export class RunnerConfig {
     this.circuitBreakerThreshold = init.circuitBreakerThreshold ?? 5;
     this.circuitBreakerCooldown = init.circuitBreakerCooldown ?? 60;
     this.traceEnabled = init.traceEnabled ?? true;
+    this.runStateSecret = init.runStateSecret || env("CONTINUUM_RUN_STATE_SECRET") || null;
   }
 
   /** Convert to dictionary. */

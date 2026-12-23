@@ -1,14 +1,37 @@
 // TS-only: connection reuse for the OpenAI SDK clients (no Python counterpart; httpx pools itself).
 import http from "node:http";
 import https from "node:https";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { GeminiProvider } from "../../src/gemini-provider.js";
 import { sharedHttpAgent } from "../../src/openai-common.js";
 import { OpenAIProvider } from "../../src/openai-provider.js";
 
 type AgentWithOptions = { options: Record<string, unknown> };
 
+/** Next.js's edge sandbox: `EdgeRuntime` is set and `process.getBuiltinModule` throws when called. */
+async function inNextEdgeSandbox<T>(load: () => Promise<T>): Promise<T> {
+  const g = globalThis as { EdgeRuntime?: string };
+  const original = process.getBuiltinModule;
+  g.EdgeRuntime = "edge-runtime";
+  process.getBuiltinModule = (() => {
+    throw new Error("A Node.js API is used (process.getBuiltinModule)");
+  }) as typeof process.getBuiltinModule;
+  vi.resetModules();
+  try {
+    return await load();
+  } finally {
+    process.getBuiltinModule = original;
+    delete g.EdgeRuntime;
+    vi.resetModules();
+  }
+}
+
 describe("shared http agent", () => {
+  it("is undefined, without throwing on load, in Next.js's edge sandbox", async () => {
+    const mod = await inNextEdgeSandbox(() => import("../../src/openai-common.js"));
+    expect(mod.sharedHttpAgent).toBeUndefined();
+  });
+
   it("picks a keep-alive agent per protocol that gives each address 1 s to connect", () => {
     const secure = sharedHttpAgent?.(new URL("https://gateway.example/v1")) as https.Agent &
       AgentWithOptions;

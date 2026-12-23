@@ -28,15 +28,19 @@ import { ResponseStatus } from "../types/enums.js";
 import { AgentResponse } from "../types/response.js";
 import { PrepareRunResult, type RunContext } from "../types/run-context.js";
 import { createRunContext } from "../utils/context-utils.js";
-import { messageToDict } from "../utils/message-utils.js";
+import { messageToDict, runInputText } from "../utils/message-utils.js";
 import { validateInput } from "../utils/validation-utils.js";
+import type { ResumeSeed } from "./resume.js";
 
 // Python logs these from the runner module, so they share its logger name.
 const logger = getLogger("continuum.agent.runner");
 
 type Dict = Record<string, unknown>;
 
-/** Run input: a string or a list of chat messages. */
+/**
+ * Run input: a string, a list of chat messages, or (TS-only) a list of content parts, which runs as
+ * one user message holding them.
+ */
 export type RunInput = string | Dict[] | readonly unknown[];
 
 /** Identity and scope options shared by `run`, `runStream` and the workflow dispatch. */
@@ -119,12 +123,16 @@ const MCP_WITHOUT_EXECUTOR = (name: string): string =>
   "  await executor.initialize()\n" +
   "  agent = BaseAgent(..., tool_executor=executor, tools=executor.get_tool_definitions())";
 
-/** Prepare for an agent run: the setup shared by run() and runStream(). */
+/**
+ * Prepare for an agent run: the setup shared by run() and runStream(). A `seed` (TS-only, from
+ * `AgentRunner.resume`) supplies the paused run's messages instead of building them from `input`.
+ */
 export async function prepareRun(
   deps: PrepareDeps,
   agent: BaseAgent,
   input: RunInput,
   o: RunOptions = {},
+  seed: ResumeSeed | null = null,
 ): Promise<PrepareRunResult> {
   if (agent.mcpServers.length > 0 && !agent.toolExecutor) {
     throw new AgentConfigurationError(MCP_WITHOUT_EXECUTOR(agent.name), {
@@ -162,7 +170,7 @@ export async function prepareRun(
     );
   }
 
-  if (agent.inputSchema !== null && agent.inputSchema !== undefined) {
+  if (seed === null && agent.inputSchema !== null && agent.inputSchema !== undefined) {
     // The detailed validation response is discarded: callers get one generic message.
     if ((await validateInput(agent, input as string | readonly unknown[], context)) !== null) {
       return new PrepareRunResult({
@@ -179,14 +187,16 @@ export async function prepareRun(
 
   // One decision-trace recorder per run; handoffs and workflow branches reuse it.
   if ((context.recorder ?? null) === null && isTraceEnabled()) {
-    const query = typeof input === "string" ? input : pyStr(input);
-    context.recorder = new TraceRecorder(context.runId, agent.name, query, {
+    const query = runInputText(input);
+    const recorder = new TraceRecorder(context.runId, agent.name, query, {
       checkpoint: checkpointEnabled(),
     });
+    if (seed) recorder.trace.parentRunId = seed.parentRunId;
+    context.recorder = recorder;
   }
 
   const runState = await deps.contextService.createRunState(agent, context);
-  const inputPreview = typeof input === "string" ? input : pySlice(pyStr(input), 0, 500);
+  const inputPreview = typeof input === "string" ? input : pySlice(runInputText(input), 0, 500);
   runState.ownsTrace = await deps.lifecycle.startTrace(agent, context, runState, inputPreview);
 
   let toolContextState: ToolContextState | null = null;
@@ -234,19 +244,17 @@ export async function prepareRun(
 
   // Message preparation can compress context with its own llm call; publish the policy around it so
   // that call is model-routing gated too.
-  const [messages, userMessageIndex] = await useActivePolicy(
-    (agent.policyStore ?? null) as PolicyStore,
-    agent.name,
-    context,
-    () =>
-      deps.messageBuilder.prepareMessages(
-        agent,
-        input as string | Dict[],
-        context,
-        toolContextState,
-        (agent.toolExecutor ?? deps.toolExecutor ?? null) as ToolExecutor | null,
-      ),
-  );
+  const [messages, userMessageIndex] = seed
+    ? [seed.messages, seed.userMessageIndex]
+    : await useActivePolicy((agent.policyStore ?? null) as PolicyStore, agent.name, context, () =>
+        deps.messageBuilder.prepareMessages(
+          agent,
+          input as string | Dict[],
+          context,
+          toolContextState,
+          (agent.toolExecutor ?? deps.toolExecutor ?? null) as ToolExecutor | null,
+        ),
+      );
   runState.messages = messages.map((m) => messageToDict(m) as Dict);
 
   return new PrepareRunResult({

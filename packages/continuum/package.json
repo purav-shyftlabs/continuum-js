@@ -360,6 +360,26 @@
         "default": "./dist/observability/compat.cjs"
       }
     },
+    "./react": {
+      "import": {
+        "types": "./dist/react.d.ts",
+        "default": "./dist/react.js"
+      },
+      "require": {
+        "types": "./dist/react.d.cts",
+        "default": "./dist/react.cjs"
+      }
+    },
+    "./react/client": {
+      "import": {
+        "types": "./dist/react/client.d.ts",
+        "default": "./dist/react/client.js"
+      },
+      "require": {
+        "types": "./dist/react/client.d.cts",
+        "default": "./dist/react/client.cjs"
+      }
+    },
     "./runtime": {
       "import": {
         "types": "./dist/runtime.d.ts",
@@ -757,6 +777,12 @@
       "observability/compat": [
         "./dist/observability/compat.d.cts"
       ],
+      "react": [
+        "./dist/react.d.cts"
+      ],
+      "react/client": [
+        "./dist/react/client.d.cts"
+      ],
       "runtime": [
         "./dist/runtime.d.cts"
       ],
@@ -864,7 +890,7 @@
   "dependencies": {
     "@anthropic-ai/sdk": "^0.40.1",
     "@modelcontextprotocol/sdk": ">=1.32.2 <2",
-    "@qdrant/js-client-rest": ">=1.18.0 <2",
+    "@qdrant/js-client-rest": "~1.18.0",
     "@shyftlabs/continuum-agent": "workspace:*",
     "@shyftlabs/continuum-cli": "workspace:*",
     "@shyftlabs/continuum-connectors": "workspace:*",
@@ -877,6 +903,7 @@
     "@shyftlabs/continuum-memory": "workspace:*",
     "@shyftlabs/continuum-memory-mem0": "workspace:*",
     "@shyftlabs/continuum-observability": "workspace:*",
+    "@shyftlabs/continuum-react": "workspace:*",
     "@shyftlabs/continuum-runtime": "workspace:*",
     "@shyftlabs/continuum-session": "workspace:*",
     "@shyftlabs/continuum-session-redis": "workspace:*",

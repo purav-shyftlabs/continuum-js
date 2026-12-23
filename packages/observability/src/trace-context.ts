@@ -11,6 +11,7 @@ import {
   pyRound,
   pySlice,
   pyStr,
+  redactMedia,
   type Token,
 } from "@shyftlabs/continuum-core";
 import { redactForTelemetry } from "./data-redaction.js";
@@ -460,7 +461,7 @@ export function tracedOperation(
   return <A extends unknown[], R>(fn: (...args: A) => R) => {
     const operationName = name || fn.name;
     const input = (args: unknown[]) =>
-      captureInput ? { args: pySlice(pyArgsStr(args), 0, 500), kwargs: {} } : null;
+      captureInput ? { args: pySlice(pyArgsStr(redactMedia(args)), 0, 500), kwargs: {} } : null;
     const wrapper =
       fn.constructor.name === "AsyncFunction"
         ? function (this: unknown, ...args: A): R {

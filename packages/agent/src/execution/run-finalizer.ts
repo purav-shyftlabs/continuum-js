@@ -17,6 +17,7 @@ import {
   traceDetail,
 } from "@shyftlabs/continuum-trace";
 import type { BaseAgent } from "../base.js";
+import { signRunState } from "../runner/state-signature.js";
 import type { ContextService } from "../services/context-service.js";
 import type { SessionService } from "../services/session-service.js";
 import { ResponseStatus, RunStatus } from "../types/enums.js";
@@ -103,12 +104,26 @@ export class RunFinalizer {
       response.content = applyOutputScanners(agent, lastUserPrompt(messages), response.content);
     }
 
-    runState.status = RunStatus.COMPLETED;
+    // TS-only: a paused run keeps what resume needs, and saves no session turn until it completes.
+    const paused = response.interrupted === true;
+    runState.status = paused ? RunStatus.WAITING_FOR_TOOL : RunStatus.COMPLETED;
+    if (paused) {
+      runState.metadata.resume = {
+        user_message_index: userMessageIndex,
+        conversation_id: context.conversationId,
+        data_labels: [...context.dataLabels].sort(compareCodePoints),
+      };
+    }
     await this._contextService.saveRunState(runState);
+    if (paused) {
+      const state = JSON.parse(JSON.stringify(runState.toDict())) as Dict;
+      const secret = this._contextService.runStateSecret;
+      response.runState = secret ? signRunState(state, secret) : state;
+    }
 
     const [, updatedContextState] = this.trackMcpSession(agent, context);
 
-    if (response.status !== ResponseStatus.MAX_TURNS_REACHED) {
+    if (!paused && response.status !== ResponseStatus.MAX_TURNS_REACHED) {
       await this.saveSessionData(
         agent,
         context,

@@ -1,6 +1,6 @@
 // Constructor and hook types of BaseAgent (continuum/agent/base.py dataclass fields).
 import type { PolicyStore } from "@shyftlabs/continuum-core";
-import type { OutputSchema, ToolDefinition } from "@shyftlabs/continuum-llm";
+import type { OutputSchema, ReasoningEffort, ToolDefinition } from "@shyftlabs/continuum-llm";
 import type { MCPServer, ToolExecutor } from "@shyftlabs/continuum-tools";
 import type { BaseAgent } from "./base.js";
 import type { AgentConfig, AgentMemoryConfig } from "./config.js";
@@ -40,6 +40,8 @@ export interface BaseAgentInit {
   /** `null` omits temperature from LLM calls. */
   temperature?: number | null;
   maxTokens?: number | null;
+  /** TS-only: reasoning depth for reasoning models; `null` sends nothing. See docs/llm.md. */
+  reasoningEffort?: ReasoningEffort | null;
   /** Provider body params passed through verbatim (e.g. `{reasoning_effort: "high"}`). */
   extraBody?: Record<string, unknown> | null;
   /** "strict" | "modest" | "quality": overrides SMART_GATEWAY_DEFAULT_MODE. */

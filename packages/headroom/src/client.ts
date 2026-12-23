@@ -16,6 +16,7 @@ import {
   pyLen,
   pySlice,
   pyStr,
+  redactMedia,
 } from "@shyftlabs/continuum-core";
 
 const logger = getLogger("continuum.llm.headroom.client");
@@ -45,7 +46,7 @@ export function _compactMessages(messages: readonly HeadroomMessage[]): string {
       if (m.tool_call_id) parts.push(`tcid=${pyStr(m.tool_call_id)}`);
       const content = m.content;
       if (content !== null && content !== undefined) {
-        const s = pyStr(content);
+        const s = pyStr(redactMedia(content)); // TS-only: no base64 media in the preview
         const n = pyLen(s);
         if (n > DEBUG_CONTENT_PREVIEW) {
           const preview = pySlice(s, 0, DEBUG_CONTENT_PREVIEW).replaceAll("\n", "⏎");

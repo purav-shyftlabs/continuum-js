@@ -185,6 +185,8 @@ export class OpenAIProvider extends BaseProvider {
     put("stop", config.stop);
     put("seed", config.seed);
     put("user", config.user);
+    // A model that rejects it gets a 400 naming it; callAdapting then drops it and remembers.
+    put("reasoning_effort", config.reasoningEffort);
     if (config.maxTokens != null) {
       kwargs[skip.has("max_tokens") ? (RENAMED_PARAMS.max_tokens as string) : "max_tokens"] =
         config.maxTokens;

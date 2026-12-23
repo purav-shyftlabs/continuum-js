@@ -1,7 +1,10 @@
 // Pieces OpenAIProvider and GeminiProvider share (Python duplicates them in both modules):
 // the SDK error mapping, the streaming tool-call accumulator and the stream loop.
 import {
+  type ContentPartProvider,
   flushSseEvents,
+  hasContentParts,
+  InvalidContentPartError,
   LLMAuthenticationError,
   LLMContextLengthError,
   LLMError,
@@ -15,6 +18,7 @@ import {
   providerExtras,
   StreamChunk,
   type ToolCall,
+  toProviderContent,
 } from "@shyftlabs/continuum-llm";
 import type OpenAI from "openai";
 import { loadedOpenaiSdk, openaiSdk } from "./sdk.js";
@@ -31,8 +35,15 @@ export const sharedHttpAgent: ((url: URL) => unknown) | undefined = makeHttpAgen
 
 function makeHttpAgent(): ((url: URL) => unknown) | undefined {
   const proc = (globalThis as { process?: { getBuiltinModule?: (id: string) => unknown } }).process;
-  const http = proc?.getBuiltinModule?.("node:http") as typeof import("node:http") | undefined;
-  const https = proc?.getBuiltinModule?.("node:https") as typeof import("node:https") | undefined;
+  let http: typeof import("node:http") | undefined;
+  let https: typeof import("node:https") | undefined;
+  try {
+    http = proc?.getBuiltinModule?.("node:http") as typeof import("node:http") | undefined;
+    https = proc?.getBuiltinModule?.("node:https") as typeof import("node:https") | undefined;
+  } catch {
+    // Next.js's edge sandbox: getBuiltinModule exists but throws; the SDK's own fetch is used.
+    return undefined;
+  }
   if (!http || !https) return undefined;
   const options = {
     keepAlive: true,
@@ -90,6 +101,8 @@ export function mapOpenAIError(
   ctx: Record<string, unknown>,
   excludeRejectedParam: boolean,
 ): LLMError {
+  // A content-part error is ours, raised before the request: it surfaces as is.
+  if (e instanceof InvalidContentPartError) return e;
   const err = e instanceof Error ? e : new Error(String(e));
   const opts: LLMErrorOptions = { model, provider, originalError: err, context: ctx };
   const msg = err.message;
@@ -212,9 +225,21 @@ export function toSdkCall(
   messages: unknown[],
   kwargs: Record<string, unknown>,
   signal?: AbortSignal,
+  provider: ContentPartProvider = "openai",
 ): { params: Record<string, unknown>; options: { timeout?: number; signal?: AbortSignal } } {
   const { timeout, extra_body: extraBody, ...rest } = kwargs;
-  const params = { messages, ...rest, ...(extraBody as Record<string, unknown> | undefined) };
+  // Multimodal parts are validated and become image_url / file parts (InvalidContentPartError
+  // before any request); every other message, string content included, passes as the same object.
+  const media = (m: unknown): boolean =>
+    hasContentParts((m as { content?: unknown } | null)?.content);
+  const wire = messages.some(media)
+    ? messages.map((m) => {
+        if (!media(m)) return m;
+        const msg = m as Record<string, unknown>;
+        return { ...msg, content: toProviderContent(msg.role, msg.content, provider) };
+      })
+    : messages;
+  const params = { messages: wire, ...rest, ...(extraBody as Record<string, unknown> | undefined) };
   const options: { timeout?: number; signal?: AbortSignal } = {};
   if (typeof timeout === "number") options.timeout = timeout * 1000;
   if (signal) options.signal = signal;

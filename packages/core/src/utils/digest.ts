@@ -31,9 +31,10 @@ function builtin(): Digests | undefined {
   };
 }
 
+// Next.js's edge sandbox (it defines `EdgeRuntime`) has a getBuiltinModule that throws when called.
 const hasBuiltin =
   typeof (globalThis as { process?: { getBuiltinModule?: unknown } }).process?.getBuiltinModule ===
-  "function";
+    "function" && typeof (globalThis as { EdgeRuntime?: unknown }).EdgeRuntime === "undefined";
 if (!hasBuiltin) {
   void Promise.all([
     import("@noble/hashes/sha256"),
@@ -51,7 +52,7 @@ if (!hasBuiltin) {
 }
 
 function lib(): Digests {
-  digests ??= builtin();
+  if (hasBuiltin) digests ??= builtin();
   if (!digests) throw new Error("@noble/hashes is not loaded yet");
   return digests;
 }

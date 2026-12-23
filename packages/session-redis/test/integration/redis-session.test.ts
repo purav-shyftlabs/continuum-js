@@ -68,7 +68,7 @@ describe("TestRedisSessionIntegration", () => {
     for (let i = 0; i < 7; i++) await p.addMessage(sid, { role: "user", content: `Message ${i}` });
     const messages = await p.getMessages(sid);
     expect(messages.length).toBeLessThanOrEqual(7);
-    expect(messages.some((m) => m.content?.includes("Message 6"))).toBe(true);
+    expect(messages.some((m) => String(m.content).includes("Message 6"))).toBe(true);
     await p.deleteSession(sid);
   });
 });

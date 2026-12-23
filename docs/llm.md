@@ -195,6 +195,7 @@ from `settings` (the same env vars as Python).
 | `fallbackModels` | `string[]` | `[]` | Tried in order if primary fails (when `enableFallback` is true) |
 | `temperature` | `number \| null` | `settings.defaultLlmTemperature` | |
 | `maxTokens` | `number \| null` | `settings.defaultLlmMaxTokens` | |
+| `reasoningEffort` | `"minimal" \| "low" \| "medium" \| "high" \| null` | `null` | TS-only; see [Reasoning effort](#reasoning-effort) |
 | `topP` | `number \| null` | `null` | |
 | `frequencyPenalty` | `number \| null` | `null` | OpenAI-only |
 | `presencePenalty` | `number \| null` | `null` | OpenAI-only |
@@ -219,6 +220,28 @@ from `settings` (the same env vars as Python).
 
 - `withOverrides(overrides): LLMConfig`: copy with patches
 - `LLMConfig.fromAgentConfig(agent): LLMConfig`: derive from a `BaseAgent`, including JSON-mode setup
+
+### Reasoning effort
+
+`reasoningEffort` (on `LLMConfig` or `BaseAgent`, TS-only) sets how hard a reasoning
+model thinks. `null` (the default) sends nothing. Any value other than `minimal`, `low`,
+`medium`, `high` or `null` throws a `ConfigurationError` when the config or agent is built.
+
+- OpenAI and the Smart Gateway get it as `reasoning_effort`. A model that rejects it
+  (a 400 naming `reasoning_effort`) gets a retry without it, remembered for that model only.
+- Gemini gets it as `reasoning_effort` too. Gemini's 400 does not name the parameter, so
+  any 400 while it is set gets one retry without it; the model is remembered as not taking
+  it only when that retry succeeds (otherwise the original error is thrown).
+- Anthropic maps it to extended thinking. Models that take a fixed budget (`claude-3-7-sonnet`
+  and `claude-{opus,sonnet,haiku}-4`, `-4-0`, `-4-1`, `-4-5`, dated snapshots included) get
+  `thinking.budget_tokens`: `minimal` 1024, `low` 2048, `medium` 8192, `high` 16384. If
+  `maxTokens` is not above the budget, it is raised to budget + `maxTokens`, capped at the
+  model's output limit (32000 for Opus 4 / 4.1, 64000 otherwise). Every other model id,
+  future releases included, gets adaptive thinking with `output_config.effort` (`minimal`
+  becomes `low`). `temperature` and `top_p` are dropped. Thinking is skipped, with a warning,
+  on models without it (Claude 2, Instant and every 3.x but 3.7 Sonnet) and when the request
+  forces a tool (Anthropic structured output does); it is skipped silently on budget models in
+  the middle of a tool loop (the replayed `tool_use` turn has no thinking block).
 
 ### Rate limiting
 
@@ -246,13 +269,81 @@ exactly as Python's.
 ```ts nocheck
 interface ChatMessage {
   role: "system" | "user" | "assistant" | "tool" | "function";
-  content?: string | null;
+  content?: string | ContentPart[] | null; // parts are TS-only, see below
   name?: string | null;
   tool_calls?: ToolCall[] | null;
   tool_call_id?: string | null;
   function_call?: FunctionCall | null;
 }
 ```
+
+### Multimodal content (TS-only)
+
+A user message's `content` can be a list of parts instead of a string:
+
+```ts
+import type { ChatMessage } from "shyftlabs-continuum-ts/llm";
+
+const pdfBase64 = "JVBERi0x"; // base64 file bytes
+const msg: ChatMessage = {
+  role: "user",
+  content: [
+    { type: "text", text: "Compare the chart with the report." },
+    { type: "image", url: "https://example.com/chart.png", detail: "high" },
+    { type: "image", data: "iVBORw0K", media_type: "image/png" }, // base64 (or a data: URL)
+    { type: "file", data: pdfBase64, media_type: "application/pdf", filename: "report.pdf" },
+  ],
+};
+```
+
+`runner.run(agent, parts)` and `runner.runStream(agent, parts)` take a bare part list too
+and wrap it into one user message.
+
+**Validation.** Parts are checked before anything is sent (in `run`/`runStream`, in
+`ChatMessage.parse`, and in each provider), and a bad list throws `InvalidContentPartError`
+(an `LLMInvalidRequestError`, code `INVALID_CONTENT_PART`). The message names the part
+(`content[1].url`) and never quotes base64. The rules:
+
+- The list is non-empty, every entry is an object with `type` `text`, `image` or `file`, and
+  at least one part is media or non-blank text.
+- An image has exactly one of `url` or `data`. `url` is `https:`, `http:` or a base64
+  `data:` URL (`file:`, `javascript:`, relative paths and the rest are refused). `data` is
+  standard padded base64 with no whitespace, or a data URL.
+- Image media types: `image/png`, `image/jpeg`, `image/gif`, `image/webp`. File media type:
+  `application/pdf`. A data URL's type must match `media_type` when both are given.
+- Image and file parts go on user messages only. A list of text parts alone, on any role, is
+  passed through as Python passes it.
+- Gemini's OpenAI-compatible API documents neither file parts nor remote image URLs, so a
+  file part or an http(s) image URL sent to Gemini is refused (send the image as `data`).
+
+**Wire forms.**
+
+- OpenAI and Smart Gateway: `image_url` and `file` parts (`file_data` as a data URL;
+  `filename` defaults to `document.pdf`, which OpenAI requires). Gemini uses `image_url`.
+- Anthropic: `image` and `document` blocks (base64, or a `url` source for an http(s) image).
+  Blank text parts are dropped, since Anthropic rejects an empty text block.
+
+**Where parts go.**
+
+- Token counting counts text parts and charges a flat `IMAGE_TOKEN_ESTIMATE` (765) per
+  image and `FILE_TOKEN_ESTIMATE` (1500) per file.
+- Context compression keeps the recent messages verbatim, media included. Older messages it
+  summarizes reach the summarizer as their text plus one placeholder line per media part
+  (`[image image/png 12KB]`), so the summary records that the media was there; the media
+  itself is not kept. Truncation drops whole messages, media with them.
+- Handoff history summaries and decision-trace queries show media as placeholders. Memory
+  extraction and memory search use the text parts only.
+- Input sanitization, injection detection and `inputScanners` run on every text part of a
+  user part list. Each part is scanned (and may be rewritten) on its own, then the joined
+  text once more, so a phrase split across parts is still caught.
+- Logs (even with `LOG_PROMPT_CONTENT=true`), headroom previews and Langfuse span inputs and
+  outputs show media as placeholders, never base64. Data URLs and base64 runs of 256+
+  characters inside logged strings are replaced too.
+- Sessions store the message as is, parts included, and load it back through
+  `ChatMessage.parse`. Decision-trace checkpoints (`messagesSnapshot`) keep the media too,
+  since `fork()` replays them. The Headroom sidecar receives part lists as they are.
+- String content never goes through this path: Redis session JSON, traces and events
+  stay byte-identical to Python.
 
 ### `LLMResponse`
 - `id`, `model`, `content`, `role`

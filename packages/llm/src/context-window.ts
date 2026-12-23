@@ -7,12 +7,14 @@
 // (getModelLimitsAsync): the sync getModelLimits skips it and uses the family defaults (spec 03
 // section 4.5).
 import { getLogger, pyFloatRepr, pyLen, pyStr, settings } from "@shyftlabs/continuum-core";
+import { isMediaPart, mediaPartTokens } from "./content-parts.js";
 import {
   ModelLimits,
   TruncationResult,
   TruncationStrategy,
   ValueError,
 } from "./context-window-types.js";
+import { registeredEncoder } from "./tokenizer-registry.js";
 
 export { ModelLimits, TruncationResult, TruncationStrategy, ValueError };
 
@@ -55,40 +57,13 @@ function isOrphanedToolContinuation(msg: Message): boolean {
   return Array.isArray(content) && content.some((b) => isDict(b) && b.type === "tool_result");
 }
 
-/** A tiktoken-style encoder. */
-export interface TokenEncoder {
-  encode(text: string): ArrayLike<number>;
-}
-
-/** `tiktoken.encoding_for_model(model)`, falling back to `cl100k_base` for unknown models. */
-export type EncoderForModel = (model: string) => TokenEncoder;
-
-/** Makes the tokenizer's tables for a model ready, where they load asynchronously. Never rejects. */
-export type TokenizerPreload = (model: string) => Promise<void>;
-
-let encoderForModel: EncoderForModel | null = null;
-let preloadEncoder: TokenizerPreload | null = null;
-
-/**
- * Set the tokenizer used by `countTokens` (`@shyftlabs/continuum-llm/tokenizer` registers js-tiktoken),
- * and optionally how to make its tables ready ({@link prepareTokenizer}).
- */
-export function setTokenizer(
-  fn: EncoderForModel | null,
-  preload: TokenizerPreload | null = null,
-): void {
-  encoderForModel = fn;
-  preloadEncoder = preload;
-}
-
-/**
- * Make the registered tokenizer ready to count for `model`. Its tables load synchronously on Node,
- * Bun and Deno; in a bundled app or a traced deploy they are imported instead, and a count taken
- * before that import settles is the chars // 4 estimate. Async callers await this before counting.
- */
-export async function prepareTokenizer(model: string): Promise<void> {
-  await preloadEncoder?.(model.split("/").at(-1) as string);
-}
+export {
+  type EncoderForModel,
+  prepareTokenizer,
+  setTokenizer,
+  type TokenEncoder,
+  type TokenizerPreload,
+} from "./tokenizer-registry.js";
 
 /** The fetch used for the Gemini model-info lookup. */
 export type FetchLike = (input: string, init?: RequestInit) => Promise<Response>;
@@ -298,6 +273,7 @@ export class ContextWindowManager {
    */
   countTokens(messages: readonly Message[], model: string): number {
     try {
+      const encoderForModel = registeredEncoder();
       if (!encoderForModel) throw new Error("No module named 'tiktoken'");
       const enc = encoderForModel(model.split("/").at(-1) as string);
       const n = (text: unknown): number => {
@@ -311,7 +287,12 @@ export class ContextWindowManager {
         total += 4; // per-message overhead
         const content = truthy(msg.content) ? msg.content : "";
         if (typeof content === "string") total += n(content);
-        else if (Array.isArray(content)) for (const block of content) total += n(blockText(block));
+        else if (Array.isArray(content)) {
+          // Images and files get a fixed estimate; their base64 is not text the model reads.
+          for (const block of content) {
+            total += isMediaPart(block) ? mediaPartTokens(block) : n(blockText(block));
+          }
+        }
         // OpenAI tool calls live outside `content`; their arguments can be large.
         if (truthy(msg.tool_calls)) total += n(pyStr(msg.tool_calls));
         total += n(Object.hasOwn(msg, "role") ? msg.role : "");
@@ -322,9 +303,15 @@ export class ContextWindowManager {
       let chars = 0;
       for (const msg of messages) {
         const content = msg.content;
-        chars += pyLen(
-          typeof content === "string" ? content : pyStr(truthy(content) ? content : ""),
-        );
+        if (Array.isArray(content) && content.some(isMediaPart)) {
+          for (const block of content) {
+            chars += isMediaPart(block) ? mediaPartTokens(block) * 4 : pyLen(blockText(block));
+          }
+        } else {
+          chars += pyLen(
+            typeof content === "string" ? content : pyStr(truthy(content) ? content : ""),
+          );
+        }
         chars += pyLen(pyStr(Object.hasOwn(msg, "role") ? msg.role : ""));
         if (truthy(msg.tool_calls)) chars += pyLen(pyStr(msg.tool_calls));
       }

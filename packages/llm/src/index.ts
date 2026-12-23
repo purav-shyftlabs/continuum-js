@@ -29,11 +29,15 @@ export {
 } from "./client-support.js";
 export {
   __resetDeprecationWarningForTests,
+  checkReasoningEffort,
   LLMConfig,
   type LLMConfigAgent,
   type LLMConfigFields,
   type LLMConfigInit,
+  REASONING_EFFORTS,
+  type ReasoningEffort,
 } from "./config.js";
+export * from "./content-parts.js";
 export {
   getProgressiveContextManager,
   ProgressiveContextManager,

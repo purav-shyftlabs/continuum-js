@@ -17,7 +17,7 @@ import {
   pyStr,
   resolveActivePolicy,
 } from "@shyftlabs/continuum-core";
-import { stripHiddenChars } from "@shyftlabs/continuum-llm";
+import { contentText, hasContentParts, stripHiddenChars } from "@shyftlabs/continuum-llm";
 import type {
   BaseMemoryProvider,
   MemoryAddOptions,
@@ -48,18 +48,19 @@ const logger = getLogger("continuum.memory.client");
 const MEM0_PACKAGE: string = "@shyftlabs/continuum-memory-mem0";
 
 /**
- * Remove invisible codepoints from anything on its way into long-term memory (a stored payload is
- * replayed into every future session). Copy, never mutate: the session save loop reuses its
- * message dicts. Strings are cleaned; in a list, strings and the string `content` of plain objects
- * are cleaned; anything else passes through.
+ * Remove invisible codepoints from anything going into long-term memory (replayed into every future
+ * session). Copies, never mutates. Strings, and the string `content` of plain objects in a list, are
+ * cleaned; a TS-only content-part list is reduced to its text (no media reaches extraction or the
+ * embedder); anything else passes through.
  */
 export function _stripHiddenFromMessages<T>(messages: T): T {
   if (typeof messages === "string") return stripHiddenChars(messages) as T;
   if (!Array.isArray(messages)) return messages;
   return messages.map((item: unknown) => {
     if (typeof item === "string") return stripHiddenChars(item);
-    if (isPlainObject(item) && typeof item.content === "string") {
-      return { ...item, content: stripHiddenChars(item.content) };
+    const c = isPlainObject(item) ? item.content : undefined;
+    if (typeof c === "string" || hasContentParts(c)) {
+      return { ...(item as object), content: stripHiddenChars(contentText(c)) };
     }
     return item; // structured content: left as is
   }) as T;

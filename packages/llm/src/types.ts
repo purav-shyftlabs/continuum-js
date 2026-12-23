@@ -6,6 +6,7 @@
 // keys that are null or undefined exactly where Python omits None.
 import { pyJsonDumps } from "@shyftlabs/continuum-core";
 import { z } from "zod";
+import { contentPartSchema, type MessageContent, validateContentParts } from "./content-parts.js";
 
 /** A tool call as a raw dictionary. */
 export type ToolCallDict = Record<string, unknown>;
@@ -78,21 +79,36 @@ export type ChatRole = "system" | "user" | "assistant" | "tool" | "function";
 /** A chat message in a conversation. */
 export interface ChatMessage {
   role: ChatRole;
-  content?: string | null;
+  /** A string, or (TS-only) a list of text/image/file parts; see `content-parts.ts`. */
+  content?: MessageContent | null;
   name?: string | null;
   tool_calls?: ToolCall[] | null;
   tool_call_id?: string | null;
   function_call?: FunctionCall | null;
 }
 
-const chatMessageSchema = z.object({
-  role: z.enum(["system", "user", "assistant", "tool", "function"]),
-  content: z.string().nullish(),
-  name: z.string().nullish(),
-  tool_calls: z.array(toolCallSchema).nullish(),
-  tool_call_id: z.string().nullish(),
-  function_call: functionCallSchema.nullish(),
-});
+const chatMessageSchema = z
+  .object({
+    role: z.enum(["system", "user", "assistant", "tool", "function"]),
+    content: z.union([z.string(), z.array(contentPartSchema)]).nullish(),
+    name: z.string().nullish(),
+    tool_calls: z.array(toolCallSchema).nullish(),
+    tool_call_id: z.string().nullish(),
+    function_call: functionCallSchema.nullish(),
+  })
+  .superRefine((m, ctx) => {
+    // TS-only part lists: the whole-list rules (non-empty, media on user messages only).
+    if (!Array.isArray(m.content)) return;
+    try {
+      validateContentParts(m.content, m.role);
+    } catch (e) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["content"],
+        message: (e as Error).message,
+      });
+    }
+  });
 
 export const ChatMessage: {
   readonly schema: Schema<ChatMessage>;

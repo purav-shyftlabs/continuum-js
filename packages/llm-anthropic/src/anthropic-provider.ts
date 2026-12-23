@@ -25,10 +25,12 @@ import {
   STRUCTURED_OUTPUT_TOOL_DESCRIPTION,
   StreamChunk,
   schemaFromResponseFormat,
+  toProviderContent,
   unwrapStructuredToolCall,
 } from "@shyftlabs/continuum-llm";
 import { anthropicSdk, loadAnthropicSdk, loadedAnthropicSdk } from "./sdk.js";
 import { flushSseOn } from "./sse-flush.js";
+import { applyReasoningEffort } from "./thinking.js";
 
 const logger = getLogger("continuum.llm.providers.anthropic_provider");
 
@@ -168,7 +170,9 @@ export class AnthropicProvider extends BaseProvider {
     const out: Dict[] = [];
     for (const msg of messages) {
       const role = get(msg, "role", "");
-      const content = msg.content;
+      // TS-only multimodal parts are validated and become image / document blocks (user messages
+      // only); any other content, strings and text-block lists included, passes unchanged.
+      const content = toProviderContent(role, msg.content, "anthropic");
       if (role === "system") {
         if (truthy(content)) {
           const block: Dict = { type: "text", text: content };
@@ -313,6 +317,7 @@ export class AnthropicProvider extends BaseProvider {
       const tc = this.convertToolChoice(toolChoice);
       if (truthy(tc)) kwargs.tool_choice = tc;
     }
+    applyReasoningEffort(kwargs, config.reasoningEffort ?? null);
     return kwargs;
   }
 

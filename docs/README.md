@@ -56,6 +56,8 @@ Temporal and Langfuse).
 
 TS-only pages: [`runtime-support.md`](runtime-support.md) (Node/Bun/Deno/edge per package),
 [`migration-from-python.md`](migration-from-python.md), [`interop.md`](interop.md),
+[`frontend-streaming.md`](frontend-streaming.md) (SSE route handlers, `readAgentStream`, the React
+`useAgent` hook, streamed structured output),
 [`testing.md`](testing.md) (container injection, `shyftlabs-continuum-ts/system-one/testing`, cassettes), and
 [`versioning.md`](versioning.md).
 

@@ -56,16 +56,33 @@ export class SequentialAgent extends BaseAgent {
   protected override checkSecurityPosture(): void {}
 
   /** Execute the sequential pipeline and return the final AgentResponse. */
-  async execute(
+  execute(inputText: string, runner: WorkflowRunner, context: RunContext): Promise<AgentResponse> {
+    return this.start(inputText, runner, context, null);
+  }
+
+  /**
+   * @internal TS-only: go on from the step a paused run stopped at (AgentRunner.resume hands that
+   * step its resume plan); the steps before it are not re-run.
+   */
+  resumePaused(
+    step: PausedStep,
+    runner: WorkflowRunner,
+    context: RunContext,
+  ): Promise<AgentResponse> {
+    return this.start(step.input, runner, context, step);
+  }
+
+  private async start(
     inputText: string,
     runner: WorkflowRunner,
     context: RunContext,
+    from: PausedStep | null,
   ): Promise<AgentResponse> {
     // Own the one decision trace spanning all pipeline sub-agents; sub-runs share the recorder.
     const traceCreated = runner.ensureRecorder(context, this.name, inputText);
     context.suppressSessionLog = true;
     try {
-      return await this.runPipeline(inputText, runner, context, traceCreated);
+      return await this.runPipeline(inputText, runner, context, traceCreated, from);
     } finally {
       if (context.metadata != null) delete context.metadata.pipeline_context;
     }
@@ -76,6 +93,7 @@ export class SequentialAgent extends BaseAgent {
     runner: WorkflowRunner,
     context: RunContext,
     traceCreated: boolean,
+    from: PausedStep | null,
   ): Promise<AgentResponse> {
     const cfg = this.sequentialConfig;
     const allResponses: AgentResponse[] = [];
@@ -83,6 +101,30 @@ export class SequentialAgent extends BaseAgent {
     const pipelineHistory: string[] = [];
     let totalUsage = new TokenUsage();
     let currentInput = inputText;
+    let paused = null as AgentResponse | null;
+    const record = (agentName: string, response: AgentResponse): void => {
+      allResponses.push(response);
+      agentsUsed.push(agentName);
+      totalUsage = totalUsage.add(response.usage);
+      const content = response.content || "";
+      const maxChars = cfg.pipelineContextMaxChars;
+      pipelineHistory.push(
+        `${agentName}: ${maxChars !== null ? pySlice(content, 0, maxChars) : content}`,
+      );
+      if (cfg.passFullHistory) {
+        const parts = [`Original request: ${inputText}`];
+        // Indexes agents by response index, as Python does (off after a skipped failure).
+        allResponses.forEach((r, j) => {
+          parts.push(`Step ${j + 1} (${this.agents[j]?.name}): ${pyStr(r.content)}`);
+        });
+        currentInput = parts.join("\n\n");
+      } else {
+        currentInput = response.content || "";
+      }
+    };
+    // Resumed: what the steps before the paused one returned (their input is not needed again).
+    for (const r of from?.responses ?? [])
+      record(r.agent, new AgentResponse({ content: r.content }));
 
     const workflowSpan = new SpanScope(`workflow.sequential.${this.name}`, {
       input: {
@@ -98,6 +140,8 @@ export class SequentialAgent extends BaseAgent {
     });
     const [result, finalResponse] = await workflowSpan.runAsync(async (wfSpan) => {
       for (const [i, agent] of this.agents.entries()) {
+        if (paused !== null) break;
+        if (from !== null && i < from.step) continue;
         const stepNum = i + 1;
         logger.info(
           "Sequential step %s/%s: %s",
@@ -130,29 +174,18 @@ export class SequentialAgent extends BaseAgent {
               context.metadata.pipeline_context = `Prior pipeline steps in this request:\n${background.join("\n")}`;
             }
             const response = await runner.run(agent, currentInput, { context });
-            allResponses.push(response);
-            agentsUsed.push(agent.name);
-            totalUsage = totalUsage.add(response.usage);
-            const content = response.content || "";
-            const maxChars = cfg.pipelineContextMaxChars;
-            pipelineHistory.push(
-              `${agent.name}: ${maxChars !== null ? pySlice(content, 0, maxChars) : content}`,
-            );
+            if (response.interrupted) {
+              // TS-only: the step paused for approval; the workflow ends paused at this step.
+              paused = pausedAt(this.name, i, inputText, agentsUsed, allResponses, response);
+              span.setOutput({ success: true, paused_for_approval: true });
+              return;
+            }
+            record(agent.name, response);
             span.setOutput({
               success: true,
               response_preview: pySlice(response.content || "", 0, 200),
               turn_count: response.turnCount,
             });
-            if (cfg.passFullHistory) {
-              const parts = [`Original request: ${inputText}`];
-              // Indexes agents by response index, as Python does (off after a skipped failure).
-              allResponses.forEach((r, j) => {
-                parts.push(`Step ${j + 1} (${this.agents[j]?.name}): ${pyStr(r.content)}`);
-              });
-              currentInput = parts.join("\n\n");
-            } else {
-              currentInput = response.content || "";
-            }
           } catch (e) {
             logger.error("Sequential step %s failed: %s", stepNum, e);
             span.setError(pyStr(e));
@@ -174,6 +207,10 @@ export class SequentialAgent extends BaseAgent {
         });
       }
 
+      if (paused !== null) {
+        wfSpan.setOutput({ success: true, paused_for_approval: true, agents_used: agentsUsed });
+        return [paused, paused] as const;
+      }
       const final =
         allResponses.at(-1) ??
         new AgentResponse({ content: "No agents executed", status: ResponseStatus.ERROR });
@@ -196,7 +233,7 @@ export class SequentialAgent extends BaseAgent {
       return [res, final] as const;
     });
 
-    if (context.sessionId && allResponses.length > 0) {
+    if (context.sessionId && allResponses.length > 0 && !result.interrupted) {
       await runner.saveTurn(context.sessionId, inputText, finalResponse.content || "", {
         agent: this.memoryAgent,
       });
@@ -252,6 +289,48 @@ export class SequentialAgent extends BaseAgent {
 }
 
 SequentialAgent.prototype.execute = publishActivePolicy(SequentialAgent.prototype.execute);
+SequentialAgent.prototype.resumePaused = publishActivePolicy(
+  SequentialAgent.prototype.resumePaused,
+);
+
+/** TS-only: the step a paused pipeline stopped at (the `metadata.workflow` block of its state). */
+export interface PausedStep {
+  step: number;
+  input: string;
+  responses: { agent: string; content: string }[];
+}
+
+/** The workflow's paused response: the step's pause, its state marked with this step. */
+function pausedAt(
+  name: string,
+  step: number,
+  input: string,
+  agentsUsed: string[],
+  done: AgentResponse[],
+  response: AgentResponse,
+): AgentResponse {
+  const state = JSON.parse(JSON.stringify(response.runState)) as Record<string, unknown>;
+  const metadata = state.metadata as Record<string, unknown>;
+  // TS-only metadata (the paused step's resume block is there already), so Python keys are unchanged.
+  metadata.workflow = {
+    agent: name,
+    step,
+    input,
+    responses: done.map((r, j) => ({ agent: agentsUsed[j], content: r.content })),
+  };
+  state.metadata = metadata;
+  return new AgentResponse({
+    content: "",
+    agentName: response.agentName,
+    status: ResponseStatus.TOOL_CALL,
+    usage: done.reduce((u, r) => u.add(r.usage), response.usage),
+    turnCount: done.reduce((n, r) => n + r.turnCount, response.turnCount),
+    agentsUsed: [...agentsUsed, ...response.agentsUsed],
+    messages: response.messages,
+    interruptions: response.interruptions,
+    runState: state,
+  });
+}
 
 /** Options of {@link createSequentialAgent}. */
 export interface CreateSequentialAgentOptions {

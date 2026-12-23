@@ -109,7 +109,7 @@ describe("TestMessageLimitStrategies", () => {
     for (let i = 0; i < 3; i++) await p.addMessage(sid, msg(`refill-${i}`));
     const contents = (await p.getMessages(sid)).map((m) => m.content);
     expect(contents).toHaveLength(3);
-    expect(contents.every((c) => c?.includes("refill"))).toBe(true);
+    expect(contents.every((c) => String(c).includes("refill"))).toBe(true);
     await p.deleteSession(sid);
   });
 

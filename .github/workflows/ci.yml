@@ -157,11 +157,12 @@ jobs:
           done
       - name: ESM and CJS smoke (every entry, installed from the tarball)
         run: |
-          # The temporal and session-redis/upstash entries import optional peers: install them at the
-          # versions the repo tests against. system-one/testing needs vitest and is skipped.
+          # The temporal, session-redis/upstash and react entries import optional peers: install them at
+          # the versions the repo tests against. system-one/testing needs vitest and is skipped.
           dev() { node -p 'require("./packages/" + process.argv[1] + "/package.json").devDependencies[process.argv[2]]' "$1" "$2"; }
           extras="@upstash/redis@$(dev session-redis @upstash/redis)"
           for p in activity client worker workflow; do extras="$extras @temporalio/$p@$(dev temporal @temporalio/$p)"; done
+          extras="$extras react@$(dev react react)"
           cd "$RUNNER_TEMP" && mkdir smoke && cd smoke && npm init -y >/dev/null
           npm install --no-audit --no-fund "$RUNNER_TEMP"/pack/*.tgz $extras
           node -e '
@@ -180,6 +181,8 @@ jobs:
         run: node scripts/release/check-umbrella-install.ts "$RUNNER_TEMP/pack"
       - name: Next.js deploy (webpack, Turbopack, external; run with only the traced files)
         run: node tests/next-smoke/run.ts "$RUNNER_TEMP/pack"
+      - name: Plain React (Vite page; Express, NestJS, Bun and Deno servers; browser)
+        run: node tests/react-smoke/run.ts "$RUNNER_TEMP/pack"
 
   conformance:
     name: Conformance

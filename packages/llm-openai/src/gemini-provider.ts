@@ -2,7 +2,7 @@
 // endpoint (https://generativelanguage.googleapis.com/v1beta/openai/), reusing the openai SDK.
 // Unlike OpenAIProvider: no parameter adaptation, no forced tool, no timing probe and no budget
 // warning, and seed/user/frequency_penalty/presence_penalty are not forwarded (preserved asymmetry).
-import { isPlainObject } from "@shyftlabs/continuum-core";
+import { getLogger, isPlainObject } from "@shyftlabs/continuum-core";
 import {
   BaseProvider,
   type LLMConfig,
@@ -26,6 +26,8 @@ import {
 import { removePrefix } from "./openai-provider.js";
 import { loadOpenaiSdk, openaiSdk } from "./sdk.js";
 
+const logger = getLogger("continuum.llm.providers.gemini_provider");
+
 /** The OpenAI-compatible Gemini endpoint. */
 export const GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai/";
 const PROVIDER = "gemini";
@@ -42,6 +44,11 @@ export interface GeminiProviderOptions {
 /** Calls Google Gemini via its OpenAI-compatible endpoint. */
 export class GeminiProvider extends BaseProvider {
   static override readonly providerName: string = "GeminiProvider";
+  /**
+   * TS-only: models (normalised ids) that answered `reasoning_effort` with a 400 and then accepted
+   * the same request without it. Per model, for the life of the process, like OpenAI's learned set.
+   */
+  static readonly reasoningUnsupported: Set<string> = new Set();
 
   private _client: OpenAI | undefined;
   private readonly _clientOptions: ConstructorParameters<typeof OpenAI>[0];
@@ -95,6 +102,12 @@ export class GeminiProvider extends BaseProvider {
     if (config.temperature != null) kwargs.temperature = config.temperature;
     if (config.maxTokens != null) kwargs.max_tokens = config.maxTokens;
     if (config.topP != null) kwargs.top_p = config.topP;
+    if (
+      config.reasoningEffort != null &&
+      !GeminiProvider.reasoningUnsupported.has(kwargs.model as string)
+    ) {
+      kwargs.reasoning_effort = config.reasoningEffort;
+    }
     if (config.stop != null) kwargs.stop = config.stop;
     if (config.timeout) kwargs.timeout = config.timeout;
     // The compat endpoint speaks OpenAI's response_format, so the json_schema form goes as-is.
@@ -107,6 +120,44 @@ export class GeminiProvider extends BaseProvider {
     return kwargs;
   }
 
+  /**
+   * TS-only: run `call`; if it fails with a 400 while `reasoning_effort` is set, retry once without
+   * it. Gemini's 400 does not name the parameter (no OpenAI `param`/`code`), so the model is only
+   * remembered as not taking it when the retry succeeds; otherwise the original error is thrown.
+   */
+  private async withoutReasoningOn400<T>(
+    kwargs: Record<string, unknown>,
+    call: () => Promise<T>,
+  ): Promise<T> {
+    try {
+      return await call();
+    } catch (e) {
+      // The SDK's BadRequestError carries status 400 (our own errors carry none).
+      if (
+        !Object.hasOwn(kwargs, "reasoning_effort") ||
+        (e as { status?: unknown }).status !== 400
+      ) {
+        throw e;
+      }
+      const effort = kwargs.reasoning_effort;
+      delete kwargs.reasoning_effort;
+      let response: T;
+      try {
+        response = await call();
+      } catch {
+        kwargs.reasoning_effort = effort;
+        throw e;
+      }
+      const model = kwargs.model as string;
+      GeminiProvider.reasoningUnsupported.add(model);
+      logger.warning(
+        "Model '%s' rejected reasoning_effort; retrying without it and omitting it for this model for the rest of this process.",
+        model,
+      );
+      return response;
+    }
+  }
+
   /** Python `_handle_exception`: the classified error to throw. */
   handleException(e: unknown, model: string): Error {
     return mapOpenAIError(e, model, PROVIDER, { model, provider: PROVIDER }, false);
@@ -117,7 +168,7 @@ export class GeminiProvider extends BaseProvider {
     kwargs: Record<string, unknown>,
     signal: AbortSignal | undefined,
   ): Promise<unknown> {
-    const { params, options } = toSdkCall(messages, kwargs, signal);
+    const { params, options } = toSdkCall(messages, kwargs, signal, "gemini");
     await loadOpenaiSdk();
     return this.client.chat.completions.create(params as never, options) as Promise<unknown>;
   }
@@ -131,7 +182,9 @@ export class GeminiProvider extends BaseProvider {
   ): Promise<LLMResponse> {
     const kwargs = this.buildKwargs(config, tools, toolChoice);
     try {
-      const response = await this.create(messages, kwargs, options.signal);
+      const response = await this.withoutReasoningOn400(kwargs, () =>
+        this.create(messages, kwargs, options.signal),
+      );
       return LLMResponse.fromOpenaiResponse(response as OpenAIResponseLike);
     } catch (e) {
       throw this.handleException(e, config.model);
@@ -148,7 +201,10 @@ export class GeminiProvider extends BaseProvider {
     const kwargs = this.buildKwargs(config, tools, toolChoice);
     kwargs.stream = true;
     try {
-      const response = await this.create(messages, kwargs, options.signal);
+      // Only the stream open is retried: nothing has been yielded yet.
+      const response = await this.withoutReasoningOn400(kwargs, () =>
+        this.create(messages, kwargs, options.signal),
+      );
       yield* streamChunks(response as AsyncIterable<unknown>);
     } catch (e) {
       throw this.handleException(e, config.model);

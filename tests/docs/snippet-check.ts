@@ -134,7 +134,9 @@ export function linkDependencies(workDir: string, root: string = ROOT): void {
     if (!existsSync(join(nm, name))) symlinkSync(target, join(nm, name), "dir");
   };
   link(join(root, "node_modules", "@types", "node"), "@types/node");
-  for (const dir of readdirSync(join(root, "packages"))) {
+  // Sorted: the first package that has a dependency wins, and readdir order differs by filesystem
+  // (Linux CI picked tools' newer zod over the one the other packages use).
+  for (const dir of readdirSync(join(root, "packages")).sort()) {
     const pkgNm = join(root, "packages", dir, "node_modules");
     if (!existsSync(pkgNm)) continue;
     for (const name of readdirSync(pkgNm)) {
