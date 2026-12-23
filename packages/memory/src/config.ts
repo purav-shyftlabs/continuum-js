@@ -3,11 +3,11 @@
 // to_mem0_config() returns the Python-shaped (snake_case) dict; @shyftlabs/continuum-memory-mem0 (05-WP4)
 // translates it for the mem0ai npm package. Defaults are read from settings at construction time,
 // as pydantic's default_factory does.
-import { lstatSync, mkdirSync } from "node:fs";
-import { homedir, tmpdir } from "node:os";
-import { dirname, join } from "node:path";
+import type * as Fs from "node:fs";
+import type * as Os from "node:os";
+import type * as Path from "node:path";
 import { VectorStoreConnector } from "@shyftlabs/continuum-connectors/vector-store";
-import { env, settings, ValidationError } from "@shyftlabs/continuum-core";
+import { env, nodeBuiltin, settings, ValidationError } from "@shyftlabs/continuum-core";
 import { MemoryConfigurationError } from "./exceptions.js";
 
 // OpenAI-family model-name prefixes. mem0's gateway fact-extraction call must pin to one of these:
@@ -26,9 +26,14 @@ export function _gatewayMemoryModel(model: string): string {
   return "openai/gpt-4o-mini";
 }
 
+// Loaded when the history path is resolved (Node, Bun, Deno), so edge bundles carry no node:* import.
+const fs = (): typeof Fs => nodeBuiltin<typeof Fs>("node:fs");
+const os = (): typeof Os => nodeBuiltin<typeof Os>("node:os");
+const path = (): typeof Path => nodeBuiltin<typeof Path>("node:path");
+
 /** Platform hooks the history fallback uses; tests replace them (Python patches tempfile/os). */
 export const internals: { tmpdir: () => string; getuid: () => number | undefined } = {
-  tmpdir,
+  tmpdir: () => os().tmpdir(),
   getuid: () => process.getuid?.(),
 };
 
@@ -40,13 +45,13 @@ export const internals: { tmpdir: () => string; getuid: () => number | undefined
  */
 export function _secureFallbackHistoryDir(): string {
   const uid = internals.getuid();
-  const base = join(internals.tmpdir(), `continuum-${uid}`);
+  const base = path().join(internals.tmpdir(), `continuum-${uid}`);
   try {
-    mkdirSync(base, { mode: 0o700 });
+    fs().mkdirSync(base, { mode: 0o700 });
   } catch (e) {
     if ((e as NodeJS.ErrnoException).code !== "EEXIST") throw e;
   }
-  const info = lstatSync(base);
+  const info = fs().lstatSync(base);
   if (info.isSymbolicLink() || !info.isDirectory() || info.uid !== uid || info.mode & 0o077) {
     throw new MemoryConfigurationError(
       `Refusing to use insecure memory-history fallback directory ${base}: ` +
@@ -325,9 +330,9 @@ export class MemoryConfig {
   to_mem0_config(): Mem0Config {
     let historyPath = expandUser(this.history_db_path);
     if (historyPath.startsWith("/nonexistent")) {
-      historyPath = join(_secureFallbackHistoryDir(), "orchestrator_memory_history.db");
+      historyPath = path().join(_secureFallbackHistoryDir(), "orchestrator_memory_history.db");
     }
-    mkdirSync(dirname(historyPath), { recursive: true });
+    fs().mkdirSync(path().dirname(historyPath), { recursive: true });
 
     const [embedderProvider, embedderConfig] = this._build_embedder_config();
     // The connector is the single source of truth for the vector-store connection.
@@ -350,6 +355,6 @@ export class MemoryConfig {
 // shortcut: "~user" is left as is; add a passwd lookup if a deployment needs it.
 function expandUser(path: string): string {
   if (path !== "~" && !path.startsWith("~/")) return path;
-  const home = env("HOME") || homedir();
+  const home = env("HOME") || os().homedir();
   return home.replace(/\/+$/, "") + path.slice(1) || "/";
 }

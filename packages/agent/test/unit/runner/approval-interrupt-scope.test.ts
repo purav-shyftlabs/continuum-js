@@ -1,7 +1,8 @@
-// TS-only: where a deferral may pause a run. Only a top-level run() or runStream() pauses (the
-// stream: approval-interrupt-stream.test.ts): handoff targets, workflow steps and runs given a
-// context keep APPROVAL PENDING, as does runStream without interruptOnDefer. A
-// handoff asked for in the paused turn is answered, not run. Plus the module-level helpers.
+// TS-only: where a deferral may pause a run. A top-level run() or runStream() pauses (the stream:
+// approval-interrupt-stream.test.ts), and so do its handoff targets and the steps of a top-level
+// Sequential workflow (approval-interrupt-handoff/-workflow.test.ts); runs given a context keep
+// APPROVAL PENDING, as does runStream without interruptOnDefer. A handoff asked for in the paused
+// turn is answered, not run. Plus the module-level helpers.
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import {
@@ -32,14 +33,14 @@ import {
   toolCalls,
   toolMessages,
 } from "./approval-interrupt-fakes.js";
-import { llmResponse, makeRunner } from "./runner-fakes.js";
+import { makeRunner } from "./runner-fakes.js";
 import { scriptedStream } from "./stream-fakes.js";
 
 type Dict = Record<string, unknown>;
 
 const PENDING = /PENDING|awaiting/i;
 
-describe("only a top-level run pauses", () => {
+describe("which runs pause", () => {
   it("a handoff asked for in the paused turn is answered, not run, and the state resumes", async () => {
     const billing = new BaseAgent({ name: "billing", instructions: "Bill." });
     const s = await ops({
@@ -74,7 +75,7 @@ describe("only a top-level run pauses", () => {
     expect(s.invoked).toEqual([{ text: "h" }]);
   });
 
-  it("a deferral inside a handoff target tells the model APPROVAL PENDING", async () => {
+  it("a deferral inside a handoff target pauses the whole run", async () => {
     const target = await ops();
     const root = new BaseAgent({
       name: "root",
@@ -83,15 +84,13 @@ describe("only a top-level run pauses", () => {
     });
     const llm = scripted((n) => {
       if (n === 0) return toolCalls([callOf("h1", "handoff_to_ops-agent", { reason: "r" })]);
-      if (n === 1) return toolCalls([callOf("call_0", target.toolName, { text: "t" })]);
-      return llmResponse("done");
+      return toolCalls([callOf("call_0", target.toolName, { text: "t" })]);
     });
     const runner = runnerOf(llm);
     runner.registerAgent(target.agent);
     const resp = await runner.run(root, "go");
-    expect(resp.interrupted).toBe(false);
-    expect(resp.runState).toBeNull();
-    expect(String(toolMessages(llm.seen[2] as Dict[]).at(-1)?.content)).toMatch(PENDING);
+    expect(resp.interrupted).toBe(true);
+    expect(llm.chat).toHaveBeenCalledTimes(2);
     expect(target.invoked).toEqual([]);
   });
 
@@ -111,7 +110,7 @@ describe("only a top-level run pauses", () => {
     expect(s.invoked).toEqual([]);
   });
 
-  it("a workflow step and a run given a context keep APPROVAL PENDING", async () => {
+  it("a top-level Sequential step pauses; a run given a context keeps APPROVAL PENDING", async () => {
     await fc.assert(
       fc.asyncProperty(fc.boolean(), async (asWorkflow) => {
         const s = await ops();
@@ -120,8 +119,10 @@ describe("only a top-level run pauses", () => {
         const resp = asWorkflow
           ? await runner.run(createSequentialAgent("pipe", [s.agent]), "go")
           : await runner.run(s.agent, "go", { context: createRunContext({ maxTurns: 5 }) });
-        expect(resp.interrupted).toBe(false);
-        expect(String(toolMessages(llm.seen[1] as Dict[]).at(-1)?.content)).toMatch(PENDING);
+        expect(resp.interrupted).toBe(asWorkflow);
+        if (!asWorkflow) {
+          expect(String(toolMessages(llm.seen[1] as Dict[]).at(-1)?.content)).toMatch(PENDING);
+        }
         expect(s.invoked).toEqual([]);
       }),
       { numRuns: 4 },

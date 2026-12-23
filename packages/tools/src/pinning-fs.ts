@@ -1,11 +1,12 @@
 // Port of continuum/tools/pinning.py (file half): the versioned pin file and the commands that
 // write it. Node/Bun/Deno only (node:fs); the pure review helpers are in pinning.ts.
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname } from "node:path";
+import type * as Fs from "node:fs";
+import type * as Path from "node:path";
 import {
   compareCodePoints,
   getLogger,
   isPlainObject,
+  nodeBuiltin,
   pyDeepEqual,
   pyJsonDumps,
   pyJsonLoads,
@@ -20,6 +21,9 @@ import {
   snapshotToolDigests,
 } from "./pinning.js";
 import type { MCPTool } from "./types.js";
+
+// Loaded when a pin file is read or written, so edge bundles carry no node:* import.
+const fs = (): typeof Fs => nodeBuiltin<typeof Fs>("node:fs");
 
 export * from "./pinning.js";
 
@@ -60,7 +64,7 @@ export function loadPins(path: string): Record<string, ServerPins> {
     // fatal: invalid UTF-8 is unreadable, as Python's read_text(encoding="utf-8") says; ignoreBOM
     // keeps a BOM for JSON to reject, as json.loads does. Exact numbers: stored schemas round-trip.
     const text = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(
-      readFileSync(path),
+      fs().readFileSync(path),
     );
     raw = pyJsonLoads(text, { exactFloats: true });
   } catch (e) {
@@ -114,8 +118,8 @@ export function loadPins(path: string): Record<string, ServerPins> {
  */
 export function savePins(path: string, servers: Record<string, ServerPins>): void {
   const payload = { version: PIN_FORMAT_VERSION, servers };
-  mkdirSync(dirname(path), { recursive: true });
-  writeFileSync(path, dumpsIndented(payload), "utf8");
+  fs().mkdirSync(nodeBuiltin<typeof Path>("node:path").dirname(path), { recursive: true });
+  fs().writeFileSync(path, dumpsIndented(payload), "utf8");
 }
 
 /**

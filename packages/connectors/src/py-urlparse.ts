@@ -2,7 +2,11 @@
 // hostname extraction, without WHATWG normalisation. The WHATWG URL parser treats "\" as a path
 // separator and rewrites "127.1" to "127.0.0.1", so it disagrees with Python about which host a URI
 // names, which would change the LOCAL_DOCKER / CUSTOM decision behind the credential check.
-import { isIPv4, isIPv6 } from "node:net";
+import type * as Net from "node:net";
+import { nodeBuiltin } from "@shyftlabs/continuum-core";
+
+// Loaded when a hostname is checked, so edge bundles carry no node:* import.
+const net = (): typeof Net => nodeBuiltin<typeof Net>("node:net");
 
 const SCHEME = /^[A-Za-z][A-Za-z0-9+.-]*$/;
 const IPV_FUTURE = /^v[a-fA-F0-9]+\.[^\n]+$/;
@@ -19,9 +23,9 @@ function partition(s: string, sep: string): [string, boolean, string] {
 function checkBracketedHost(hostname: string): void {
   if (hostname.startsWith("v")) {
     if (!IPV_FUTURE.test(hostname)) valueError("IPvFuture address is invalid");
-  } else if (isIPv4(hostname)) {
+  } else if (net().isIPv4(hostname)) {
     valueError("An IPv4 address cannot be in brackets");
-  } else if (!isIPv6(hostname)) {
+  } else if (!net().isIPv6(hostname)) {
     valueError(`'${hostname}' does not appear to be an IPv4 or IPv6 address`);
   }
 }

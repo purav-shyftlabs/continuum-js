@@ -1,4 +1,5 @@
-// Port of tests/unit/test_version.py: VERSION comes from package.json via the build, never hardcoded.
+// TS-only (the react package has no Python counterpart): as tests/unit/test_version.py, VERSION
+// comes from package.json via the build, never hardcoded.
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";

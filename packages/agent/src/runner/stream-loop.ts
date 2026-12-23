@@ -41,6 +41,7 @@ import {
   recordToolSteps,
 } from "../execution/trace-capture.js";
 import { EventType, ResponseStatus } from "../types/enums.js";
+import type { HandoffResult } from "../types/handoff.js";
 import { AgentResponse } from "../types/response.js";
 import type { PrepareRunResult, RunContext } from "../types/run-context.js";
 import type { RunState } from "../types/run-state.js";
@@ -48,7 +49,7 @@ import { tcArgs, tcId, tcName, tcToDict } from "../utils/tool-call.js";
 import { applyOutputScanners, lastUserPrompt } from "../utils/validation-utils.js";
 import type { AgentRunner } from "./index.js";
 import { StreamClosed } from "./stream-channel.js";
-import { maybePause, pausing, skippedHandoff } from "./stream-pause.js";
+import { maybePause, pauseOnChild, pausing, skippedHandoff } from "./stream-pause.js";
 
 const logger = getLogger("continuum.agent.runner");
 
@@ -346,20 +347,34 @@ async function streamHandoff(
     });
     await emitStep(s);
   }
-  const fail = async (error: unknown): Promise<"stop"> => {
-    await s.ev(EventType.HANDOFF_END, { target, success: false, error });
-    await s.ev(EventType.RUN_END, { content: "", turn_count: s.turn });
-    return "stop";
-  };
   const hx = s.runner._handoffExecutor as AgentRunner["_handoffExecutor"] | null;
-  if (!hx) return fail("HandoffExecutor not available in streaming mode");
-
+  if (!hx) return failHandoff(s, target, "HandoffExecutor not available in streaming mode");
   const result = await hx.executeHandoff(agent, target, tc, messages, ctx, s.runState);
-  if (!result.success) return fail(result.error);
+  return settleStreamHandoff(s, tc, target, result);
+}
 
+async function failHandoff(s: StreamRun, target: string, error: unknown): Promise<"stop"> {
+  await s.ev(EventType.HANDOFF_END, { target, success: false, error });
+  await s.ev(EventType.RUN_END, { content: "", turn_count: s.turn });
+  return "stop";
+}
+
+/** A streamed handoff's result: the content goes back as a tool result; a paused target pauses the run. */
+export async function settleStreamHandoff(
+  s: StreamRun,
+  tc: unknown,
+  target: string,
+  result: HandoffResult,
+): Promise<"break" | "stop"> {
+  const { messages } = s;
+  if (!result.success) return failHandoff(s, target, result.error);
+  if (result.response?.interrupted) {
+    await pauseOnChild(s, tc, target, result.response);
+    return "stop";
+  }
   let content = result.response ? result.response.content : "";
   if (content && s.scannersActive) {
-    content = applyOutputScanners(agent, lastUserPrompt(messages), content);
+    content = applyOutputScanners(s.agent, lastUserPrompt(messages), content);
   }
   messages.push({ role: "tool", tool_call_id: tcId(tc), content: content || "" });
   await s.ev(EventType.HANDOFF_END, { target, success: true });

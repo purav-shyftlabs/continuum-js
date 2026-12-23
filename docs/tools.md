@@ -1394,19 +1394,38 @@ if (first.interrupted && first.runState) {
   stream, and a state paused by either entry point resumes through either.
   `toResponse` and `pipeToNodeResponse` keep `run_state` off the wire and hand
   it to their `onPause` option (see [frontend-streaming.md](frontend-streaming.md#approvals-pause-and-resume)).
-- Calls inside a handoff target, workflow steps and a `run()` given a `context`
-  keep the `APPROVAL PENDING` behaviour. Workflow agents cannot be resumed;
-  resume the agent that paused. A handoff the model asked for in the paused
-  turn is not run.
+- A call inside a handoff target pauses the whole run. Resume it with the agent
+  the run was started with: the target goes on from its paused turn, then each
+  parent gets the target's answer as it would have without the pause (with
+  `returnToParent` its model runs again; without it the target's answer is the
+  run's answer; streamed, the root always goes on). The parents' messages travel
+  in `runState.metadata.handoff_frames` (TS-only); every target must be
+  registered on the resuming runner.
+- A step of a top-level `SequentialAgent` pauses the workflow: the response is
+  paused at that step and `runState.metadata.workflow` (TS-only) records the
+  step and what the earlier steps returned. `resume(pipeline, state, decisions)`
+  continues the step, then runs the remaining steps; the earlier steps are not
+  run again. A paused workflow in `runStream()` ends with the same RUN_END
+  `interruptions` and `run_state`.
+- Other workflow agents, a workflow inside a workflow and a `run()` given a
+  `context` keep the `APPROVAL PENDING` behaviour. A handoff (or, streamed, any
+  later call) the model asked for in the paused turn is not run.
 - A state is answered once: resuming the same state again (or concurrently) in
-  one process throws `ValueError`. Across processes this holds only with
-  `RunnerConfig.persistState`, which marks the stored run `completed`; that
-  check is not atomic, so delete or lock the state you stored once you resume it.
-  A resume that fails before answering any call can be retried.
+  one process throws `ValueError`. Across processes this holds with
+  `RunnerConfig.persistState`: the first resume takes an atomic Redis claim
+  (`SET NX` on `orchestrator:resume_claim:<run_id>`), so a concurrent resume in
+  another process throws too. A resume that fails before answering any call
+  releases the claim and can be retried.
+- Sign the state: with `new RunnerConfig({ runStateSecret })` (or env
+  `CONTINUUM_RUN_STATE_SECRET`) a paused state carries
+  `metadata.resume.signature`, an HMAC-SHA256 of the rest of the state, and
+  `resume` refuses a state that is unsigned or changed. Use the same secret on
+  every process that resumes.
 - `resume` checks the state (types, turn counts, pending calls against the
   paused turn) and throws `ValueError` on anything malformed, before any tool
-  runs. It cannot tell an edited state from a real one: keep the state on the
-  server (or sign it), never round-trip it through an untrusted client.
+  runs. Without `runStateSecret` it cannot tell an edited state from a real
+  one: set the secret, or keep the state on the server and never round-trip it
+  through an untrusted client.
 - A run paused on its last turn (`turn_count === max_turns`) runs the approved
   calls on resume, then throws `MaxTurnsExceededError`, as a run that was never
   paused would.

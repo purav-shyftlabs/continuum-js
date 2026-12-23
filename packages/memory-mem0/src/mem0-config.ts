@@ -90,11 +90,14 @@ export function toMem0TsConfig(pyConfig: Mem0Config): Record<string, unknown> {
  * Deno cannot load, so mem0 failed to start there. On those runtimes the history goes to mem0's
  * in-memory store instead: `history()` works for the life of the process and is not persisted.
  */
-export function withRuntimeHistoryStore(config: Record<string, unknown>): Record<string, unknown> {
-  const g = globalThis as { Bun?: unknown; Deno?: unknown };
+export function withRuntimeHistoryStore(
+  config: Record<string, unknown>,
+  g: { Bun?: unknown; Deno?: unknown } = globalThis as { Bun?: unknown; Deno?: unknown },
+): Record<string, unknown> {
   if (g.Bun === undefined && g.Deno === undefined) return config;
   if (config.historyStore !== undefined || config.disableHistory === true) return config;
-  logger.warning(
+  // Debug, not warning: Python logs nothing here (the golden log vectors stay identical).
+  logger.debug(
     "mem0 memory history is kept in memory on %s (better-sqlite3 is Node-only): history() is not persisted",
     g.Bun !== undefined ? "Bun" : "Deno",
   );

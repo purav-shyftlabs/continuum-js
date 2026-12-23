@@ -1,5 +1,6 @@
 export { hmacSha256Hex, sha256Hex } from "./digest.js";
 export { mediaPlaceholder, redactMedia, redactMediaString } from "./media-redaction.js";
+export { nodeBuiltin } from "./node-builtin.js";
 export { canRequireSync, type RequireSyncResult, requireSync } from "./require-sync.js";
 export {
   detectInjectionPatterns,

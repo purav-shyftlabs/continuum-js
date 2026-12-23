@@ -20,6 +20,13 @@ import type { RunContext } from "../types/run-context.js";
 import { RunState } from "../types/run-state.js";
 import { createRunContext } from "../utils/context-utils.js";
 import { tcArgs, tcId, tcName } from "../utils/tool-call.js";
+import {
+  type HandoffFrame,
+  handoffFrames,
+  pausedRoot,
+  type WorkflowStep,
+} from "./resume-frames.js";
+import { verifyRunState } from "./state-signature.js";
 import { isModelTierRouter, isWorkflowAgent } from "./support.js";
 
 const logger = getLogger("continuum.agent.runner");
@@ -41,6 +48,10 @@ export interface ResumePlan {
   decisions: Map<string, ToolApprovalDecision>;
   /** Set once the paused calls are being answered (a tool may have run from then on). */
   answered: boolean;
+  /** TS-only: the parents of the handoff target that paused, root first (none: paused in the root). */
+  frames: HandoffFrame[];
+  /** TS-only: the Sequential step that paused, when resuming a workflow (see resume-nested.ts). */
+  workflow?: WorkflowStep;
 }
 
 const bad = (why: string): ValueError => new ValueError(`resume: ${why}`);
@@ -87,12 +98,21 @@ function checkedPendingIds(paused: RunState): string[] {
   return ids;
 }
 
-/** Validate a paused run's JSON against `agent` and pair each paused call with its decision. */
-export function planResume(agent: BaseAgent, state: Dict, decisions: ResumeDecisions): ResumePlan {
+/**
+ * Validate a paused run's JSON against `agent` and pair each paused call with its decision. With a
+ * `secret` (RunnerConfig.runStateSecret) the state must carry a matching signature.
+ */
+export function planResume(
+  agent: BaseAgent,
+  state: Dict,
+  decisions: ResumeDecisions,
+  secret: string | null = null,
+): ResumePlan {
   if (isWorkflowAgent(agent) || isModelTierRouter(agent)) {
     throw bad("workflow agents do not pause; resume the agent that did");
   }
   if (!isPlainObject(state)) throw bad("state must be the plain object from response.runState");
+  if (secret) verifyRunState(state, secret);
   if (decisions != null && !isPlainObject(decisions)) {
     throw bad("decisions must be a plain object keyed by tool call id");
   }
@@ -106,10 +126,9 @@ export function planResume(agent: BaseAgent, state: Dict, decisions: ResumeDecis
   if (paused.status !== RunStatus.WAITING_FOR_TOOL) {
     throw bad(`run '${paused.runId}' is not paused for approval (status '${paused.status}')`);
   }
-  if (paused.currentAgent !== agent.name) {
-    throw bad(
-      `run '${paused.runId}' paused in agent ${pyRepr(paused.currentAgent)}, not '${agent.name}'`,
-    );
+  const root = pausedRoot(paused);
+  if (root !== agent.name) {
+    throw bad(`run '${paused.runId}' paused in agent ${pyRepr(root)}, not '${agent.name}'`);
   }
   if (!isCount(paused.maxTurns, 1) || !isCount(paused.turnCount, 1)) {
     throw bad("state turn_count and max_turns must be positive integers");
@@ -122,10 +141,16 @@ export function planResume(agent: BaseAgent, state: Dict, decisions: ResumeDecis
     throw bad("state handoff_chain must be a list of objects");
   }
   const ids = checkedPendingIds(paused);
+  // Paused inside a handoff target: each parent's one open call is the handoff into the next.
+  const frames = handoffFrames(paused);
+  for (const f of frames) {
+    checkedPendingIds({ messages: f.messages, pendingToolCalls: [f.call] } as RunState);
+  }
+  const rootMessages = frames[0]?.messages ?? paused.messages;
   const meta = isPlainObject(paused.metadata) ? paused.metadata.resume : undefined;
   const index = isPlainObject(meta) ? meta.user_message_index : undefined;
   // Saving the finished turn starts at this index: a wrong one would re-save history.
-  if (!isPlainObject(meta) || !isCount(index, 0) || index > paused.messages.length) {
+  if (!isPlainObject(meta) || !isCount(index, 0) || index > rootMessages.length) {
     throw bad("state metadata.resume.user_message_index is missing or invalid");
   }
   const labels = Array.isArray(meta.data_labels) ? meta.data_labels : [];
@@ -148,7 +173,7 @@ export function planResume(agent: BaseAgent, state: Dict, decisions: ResumeDecis
     (Object.hasOwn(given, id) ? given[id] : undefined) as ToolCallDecision | undefined;
   return {
     seed: {
-      messages: paused.messages.map((m) => ({ ...m })),
+      messages: rootMessages.map((m) => ({ ...m })),
       userMessageIndex: index,
       parentRunId: paused.runId,
     },
@@ -156,12 +181,13 @@ export function planResume(agent: BaseAgent, state: Dict, decisions: ResumeDecis
     paused,
     decisions: new Map(ids.map((id) => [id, toGateDecision(decisionOf(id))])),
     answered: false,
+    frames,
   };
 }
 
 // Paused run ids this process is resuming or has resumed, so one state answers its calls once.
-// shortcut: in-process and capped at MAX_CLAIMS (oldest dropped); across processes only the
-// persisted run state (RunnerConfig.persistState) is checked, and not atomically.
+// shortcut: in-process and capped at MAX_CLAIMS (oldest dropped); across processes the persisted
+// run state (RunnerConfig.persistState) takes an atomic Redis claim.
 const claimed = new Set<string>();
 const MAX_CLAIMS = 10_000;
 
@@ -189,7 +215,11 @@ export async function claimRun(plan: ResumePlan, contexts: ContextService | null
   claimed.add(runId);
   if (claimed.size > MAX_CLAIMS) claimed.delete(claimed.values().next().value as string);
   if (contexts === null) return;
+  let atomic: boolean | null = null;
   try {
+    // Atomic across processes (Redis SET NX) when the store supports it; the status check below is not.
+    atomic = await contexts.stateManager.claimResume(runId);
+    if (atomic === false) throw bad(`run '${runId}' was already resumed`);
     const stored = await contexts.stateManager.load(runId);
     if (stored !== null && stored.status !== RunStatus.WAITING_FOR_TOOL) {
       throw bad(`run '${runId}' was already resumed (stored status '${stored.status}')`);
@@ -197,6 +227,8 @@ export async function claimRun(plan: ResumePlan, contexts: ContextService | null
     await contexts.stateManager.updateStatus(runId, RunStatus.COMPLETED);
   } catch (e) {
     claimed.delete(runId);
+    // A claim this call took is given back, so a later resume can try again.
+    if (atomic === true) await contexts.stateManager.releaseResume(runId).catch(() => undefined);
     throw e;
   }
 }
@@ -210,6 +242,7 @@ export async function releaseRun(plan: ResumePlan, contexts: ContextService | nu
   claimed.delete(plan.paused.runId);
   if (contexts === null) return;
   try {
+    await contexts.stateManager.releaseResume(plan.paused.runId);
     await contexts.stateManager.updateStatus(plan.paused.runId, RunStatus.WAITING_FOR_TOOL);
   } catch (e) {
     // Runs in a finally: keep the run's own error, not this one.
@@ -226,15 +259,16 @@ function deniedContent(name: string, d: ToolApprovalDecision): string {
 }
 
 /**
- * Answer every paused call: approved ones run through the normal tool path (policy gate included;
+ * Answer every paused call (in `context`: the paused handoff target's own): approved ones run through the normal tool path (policy gate included;
  * the approval gate is answered by the decision), the rest get an APPROVAL DENIED tool message.
  */
 export async function answerPausedCalls(
   toolHandler: ExecutorToolHandler | null,
   agent: BaseAgent,
   plan: ResumePlan,
+  context: RunContext = plan.context,
 ): Promise<Dict[]> {
-  const { context, paused, decisions } = plan;
+  const { paused, decisions } = plan;
   plan.answered = true;
   const approved = new Map([...decisions].filter(([, d]) => d.approved));
   const toRun = paused.pendingToolCalls.filter((tc) => approved.has(tcId(tc)));

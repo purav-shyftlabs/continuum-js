@@ -1,3 +1,5 @@
+// TS-only: content parts are new in TS; validateContentParts accepts every valid part and rejects
+// every malformed one with InvalidContentPartError, on generated parts.
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { validateContentParts } from "../../src/index.js";

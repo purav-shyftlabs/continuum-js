@@ -4,13 +4,14 @@
 // Redis connections are constructed; the Redis session provider sources its client here.
 // redis-py's BlockingConnectionPool maps to one ioredis client (ioredis multiplexes one socket), so
 // `redis_max_connections` and the pool-slot wait timeout have no equivalent and are ignored.
-import { readFileSync } from "node:fs";
+import type * as Fs from "node:fs";
 import type { ConnectionOptions } from "node:tls";
 import {
   canRequireSync,
   enforceCredential,
   getLogger,
   maskValue,
+  nodeBuiltin,
   pyStr,
   requireSync,
 } from "@shyftlabs/continuum-core";
@@ -56,7 +57,12 @@ function loadIoredisSync(): boolean {
 /** Load the optional `ioredis` peer once; resolves to whether it is available. */
 export function ensureIoredisLoaded(): Promise<boolean> {
   if (loadIoredisSync()) return Promise.resolve(redisCtor !== null);
-  loading ??= import("ioredis").then(
+  // Next.js sets NEXT_RUNTIME at build time: its edge build drops this Node-only import.
+  loading ??= (
+    process.env.NEXT_RUNTIME === "edge"
+      ? Promise.reject(new Error("ioredis needs Node.js"))
+      : import("ioredis")
+  ).then(
     (m) => {
       redisCtor = m.Redis;
       return true;
@@ -98,7 +104,8 @@ export function buildRedisOptions(config: RedisConnectionSettings): RedisOptions
     // Only an explicit "none" turns verification off: Python's "optional" still verifies a client
     // connection (ssl.CERT_OPTIONAL means CERT_REQUIRED in client mode).
     if (config.redis_ssl_cert_reqs === "none") tls.rejectUnauthorized = false;
-    if (config.redis_ssl_ca_certs != null) tls.ca = readFileSync(config.redis_ssl_ca_certs);
+    if (config.redis_ssl_ca_certs != null)
+      tls.ca = nodeBuiltin<typeof Fs>("node:fs").readFileSync(config.redis_ssl_ca_certs);
     options.tls = tls;
   }
   return options;

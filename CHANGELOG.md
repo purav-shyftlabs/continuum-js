@@ -33,7 +33,9 @@ changelog starts with the port of Python Continuum 2.1.0.
   JSON `response.runState`; `runner.resume(agent, state, decisions)` continues it later, in any
   process. `runStream()` pauses the same way (RUN_END `interruptions`) and
   `runner.resumeStream(...)` continues it as a stream. Only an explicit `approved: true` runs a
-  call; a state is resumed at most once.
+  call; a state is resumed at most once. With `RunnerConfig.runStateSecret` (env
+  `CONTINUUM_RUN_STATE_SECRET`) the paused state is signed (HMAC-SHA256) and a changed or unsigned
+  state is refused; with `persistState`, a Redis claim makes "resumed once" atomic across processes.
 - Frontend streaming (TS-only): `toResponse(runner.runStream(...))` returns a web-standard
   Server-Sent Events response; `shyftlabs-continuum-ts/react/client` has `readAgentStream` and
   `partialObjects` (typed partial structured output while it streams), and
@@ -44,6 +46,10 @@ changelog starts with the port of Python Continuum 2.1.0.
 
 ### Fixed
 
+- Next.js edge runtime with webpack: the agent entry no longer pulls Node-only modules into the
+  edge bundle (the MCP stdio transport and `ioredis` are skipped on edge builds; `fs`, `os`, `path`
+  and `net` load on first use through `process.getBuiltinModule`), so an edge route builds with
+  webpack as well as Turbopack.
 - Long-term memory on a fresh install: `@qdrant/js-client-rest` is pinned to `~1.18.0`. Versions
   1.19 and later removed the `search()` call mem0ai 3.3.1 uses, so every memory read and write
   failed with `this.client.search is not a function`.
@@ -55,9 +61,8 @@ changelog starts with the port of Python Continuum 2.1.0.
 
 ### Known limits
 
-- Workflow steps and calls inside a handoff target do not pause for approval; they keep the
-  APPROVAL PENDING reply. A resumed state is checked against its own transcript but not
-  signed: keep it on the server.
+- Only `SequentialAgent` steps pause for approval; other workflow agents and nested workflows keep
+  the APPROVAL PENDING reply (calls inside a handoff target pause the whole run).
 - Streamed partial objects re-parse the text on each delta (fine up to tens of KB).
 - Image and file token counts are flat estimates; sessions store media as sent.
 

@@ -11,6 +11,7 @@ import {
   pyStr,
 } from "@shyftlabs/continuum-core";
 import { observe } from "@shyftlabs/continuum-observability";
+import { inheritInterrupts } from "../approval-interrupt.js";
 import type { BaseAgent } from "../base.js";
 import type { HandoffManager } from "../handoff/manager.js";
 import type { IExecutor } from "../interfaces/executor-interface.js";
@@ -36,20 +37,6 @@ export interface HandoffExecutorOptions {
   /** Executor for recursive execution of the target agent. */
   executor?: HandoffLoopExecutor | null;
 }
-
-/** The run context fields a handoff reads (a `RunContext`). */
-type SourceContext = Pick<
-  RunContext,
-  | "runId"
-  | "sessionId"
-  | "userId"
-  | "conversationId"
-  | "traceId"
-  | "maxTurns"
-  | "dataLabels"
-  | "recorder"
-  | "disableMemoryWrites"
->;
 
 /** Executor for agent handoffs: prepares and executes handoffs to other agents. */
 export class HandoffExecutor implements IHandoffExecutor {
@@ -356,9 +343,9 @@ function parseHandoffArgs(toolCall: unknown): Dict {
   return args as Dict;
 }
 
-/** The target's context: identity and taint carried over, everything else fresh. */
-function handoffContext(context: SourceContext, runState: RunState): RunContext {
-  return new RunContext({
+/** The target's context: identity, taint and pausability carried over, everything else fresh. */
+export function handoffContext(context: RunContext, runState: RunState): RunContext {
+  const child = new RunContext({
     runId: context.runId,
     sessionId: context.sessionId,
     userId: context.userId,
@@ -373,6 +360,8 @@ function handoffContext(context: SourceContext, runState: RunState): RunContext 
     // A forked run's handed-off sub-agents never write long-term memory either.
     disableMemoryWrites: context.disableMemoryWrites,
   });
+  inheritInterrupts(context, child);
+  return child;
 }
 
 /** Log the target's memory config, prompt (as content) and tool list (bare: system facts). */

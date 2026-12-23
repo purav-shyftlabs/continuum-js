@@ -17,6 +17,7 @@ import {
   traceDetail,
 } from "@shyftlabs/continuum-trace";
 import type { BaseAgent } from "../base.js";
+import { signRunState } from "../runner/state-signature.js";
 import type { ContextService } from "../services/context-service.js";
 import type { SessionService } from "../services/session-service.js";
 import { ResponseStatus, RunStatus } from "../types/enums.js";
@@ -114,7 +115,11 @@ export class RunFinalizer {
       };
     }
     await this._contextService.saveRunState(runState);
-    if (paused) response.runState = JSON.parse(JSON.stringify(runState.toDict())) as Dict;
+    if (paused) {
+      const state = JSON.parse(JSON.stringify(runState.toDict())) as Dict;
+      const secret = this._contextService.runStateSecret;
+      response.runState = secret ? signRunState(state, secret) : state;
+    }
 
     const [, updatedContextState] = this.trackMcpSession(agent, context);
 

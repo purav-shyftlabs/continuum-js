@@ -71,7 +71,11 @@ export interface RedisTraceStoreOptions {
 const message = (e: unknown): string => (e instanceof Error ? e.message : String(e));
 
 async function connect(o: RedisTraceStoreOptions): Promise<RedisLike> {
-  const { Redis } = await import("ioredis");
+  // Next.js sets NEXT_RUNTIME at build time: its edge build drops this Node-only import.
+  const mod = process.env.NEXT_RUNTIME === "edge" ? null : await import("ioredis");
+  if (!mod)
+    throw new Error("The Redis trace store needs Node.js: it cannot run on the edge runtime");
+  const { Redis } = mod;
   const password = o.password !== undefined ? o.password : settings.sessionRedisPassword;
   const client = new Redis({
     host: o.host || settings.sessionRedisHost,

@@ -29,6 +29,13 @@ async function inNextEdgeSandbox<T>(load: () => Promise<T>): Promise<T> {
 }
 
 describe("sha256Hex / hmacSha256Hex", () => {
+  // First: the edge test below loads @noble/hashes into the module cache (Bun counts it there).
+  it("use the built-in crypto on Node, not @noble/hashes", async () => {
+    const core = await import("../../src/index.js");
+    expect(core.sha256Hex("")).toBe(createHash("sha256").update("").digest("hex"));
+    expect(nobleLoaded()).toBe(false);
+  });
+
   it("fall back to @noble/hashes in Next.js's edge sandbox", async () => {
     const digest = await inNextEdgeSandbox(async () => {
       const mod = await import("../../src/utils/digest.js");
@@ -40,12 +47,6 @@ describe("sha256Hex / hmacSha256Hex", () => {
         expect(digest.sha256Hex(s)).toBe(createHash("sha256").update(s, "utf8").digest("hex"));
       }),
     );
-  });
-
-  it("use the built-in crypto on Node, not @noble/hashes", async () => {
-    const core = await import("../../src/index.js");
-    expect(core.sha256Hex("")).toBe(createHash("sha256").update("").digest("hex"));
-    expect(nobleLoaded()).toBe(false);
   });
 
   it("match node:crypto and @noble/hashes on generated input", async () => {

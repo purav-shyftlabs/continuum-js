@@ -27,9 +27,10 @@ import type { RunState } from "../types/run-state.js";
 import { applyOutputScanners, lastUserPrompt } from "../utils/validation-utils.js";
 import type { AgentRunner } from "./index.js";
 import type { RunInput, RunOptions } from "./prepare.js";
-import { answerPausedCalls, planResume, type ResumePlan, withClaim } from "./resume.js";
+import { planResume, type ResumePlan, withClaim } from "./resume.js";
 import { channel, type Emit, StreamClosed } from "./stream-channel.js";
 import { finishLoop, finishStream, type StreamRun, streamLoop } from "./stream-loop.js";
+import { pauseEndData, resumeInStream } from "./stream-pause.js";
 import { isModelTierRouter, isWorkflowAgent, type RouterLike, wrapRunError } from "./support.js";
 
 type Dict = Record<string, unknown>;
@@ -67,7 +68,12 @@ export function resumeStream(
 ): AsyncGenerator<AgentEvent, void, undefined> {
   return channel<AgentEvent>((emit) =>
     forkTraceContext(async () => {
-      const plan = planResume(agent, state, decisions);
+      // A workflow resumes through run(): one chunk of events, as a workflow's runStream.
+      if (isWorkflowAgent(agent)) {
+        await streamWorkflow(await runner.resume(agent, state, decisions), agent, "", emit);
+        return;
+      }
+      const plan = planResume(agent, state, decisions, runner._config.runStateSecret);
       const contexts = runner._config.persistState ? runner._contextService : null;
       await withClaim(plan, contexts, () => produce(runner, agent, "", {}, emit, plan));
     }),
@@ -99,21 +105,7 @@ async function produce(
   // Workflow agents have no token stream: run to completion, then surface the result through the
   // same event contract as one chunk. Exceptions from run() propagate with no events.
   if (isWorkflowAgent(agent)) {
-    const response = await runner.run(agent, input, options);
-    const runId = response.runId || generateRunId();
-    const content = response.content || "";
-    const ev = (type: EventType, data?: Dict) => event(type, runId, response.traceId, data);
-    await ev(EventType.RUN_START, { input: inputLabel });
-    await ev(EventType.AGENT_START);
-    if (content) {
-      await ev(EventType.CONTENT_DELTA, { content });
-      await ev(EventType.CONTENT_COMPLETE, { content });
-    }
-    if (response.status === ResponseStatus.ERROR) {
-      await ev(EventType.RUN_ERROR, { error: response.error || "", error_type: "AgentError" });
-    }
-    await ev(EventType.AGENT_END, { turn_count: response.turnCount });
-    await ev(EventType.RUN_END, { content, turn_count: response.turnCount });
+    await streamWorkflow(await runner.run(agent, input, options), agent, inputLabel, emit);
     return;
   }
 
@@ -163,11 +155,7 @@ async function streamBody(s: StreamRun, input: RunInput, plan: ResumePlan | null
   try {
     s.messages = s.runState.messages ? [...s.runState.messages] : [];
     await s.ev(EventType.AGENT_START);
-    if (plan) {
-      s.runState.handoffChain = plan.paused.handoffChain;
-      s.messages.push(...(await answerPausedCalls(runner._toolHandler, agent, plan)));
-      s.turn = plan.paused.turnCount;
-    }
+    if (plan && !(await resumeInStream(s, plan))) return;
     if (isModelTierRouter(agent)) {
       await streamModelTier(s, input);
       return;
@@ -180,6 +168,33 @@ async function streamBody(s: StreamRun, input: RunInput, plan: ResumePlan | null
     await s.ev(EventType.RUN_END, { content: "", turn_count: s.turn });
     throw wrapRunError(e, agent, ctx);
   }
+}
+
+/** A workflow's response as one chunk of events (a paused one: RUN_END `interruptions`, `run_state`). */
+async function streamWorkflow(
+  response: AgentResponse,
+  agent: BaseAgent,
+  inputLabel: string,
+  emit: Emit<AgentEvent>,
+): Promise<void> {
+  const runId = response.runId || generateRunId();
+  const content = response.content || "";
+  const ev = (type: EventType, data: Dict = {}) =>
+    emit(new AgentEvent({ type, agentName: agent.name, runId, data, traceId: response.traceId }));
+  await ev(EventType.RUN_START, { input: inputLabel });
+  await ev(EventType.AGENT_START);
+  if (content) {
+    await ev(EventType.CONTENT_DELTA, { content });
+    await ev(EventType.CONTENT_COMPLETE, { content });
+  }
+  if (response.status === ResponseStatus.ERROR) {
+    await ev(EventType.RUN_ERROR, { error: response.error || "", error_type: "AgentError" });
+  }
+  await ev(EventType.AGENT_END, { turn_count: response.turnCount });
+  const paused = response.interrupted
+    ? pauseEndData(response.interruptions, response.runState)
+    : {};
+  await ev(EventType.RUN_END, { content, turn_count: response.turnCount, ...paused });
 }
 
 /** Python `type(e).__name__` (ported errors set `name` to the Python class name). */

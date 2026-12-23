@@ -17,6 +17,8 @@ export interface RunStateRedis {
   del(key: string): Promise<number>;
   smembers(key: string): Promise<string[]>;
   keys(pattern: string): Promise<string[]>;
+  /** TS-only: ioredis `set(key, value, "EX", seconds, "NX")`, for the atomic resume claim. */
+  set?(key: string, value: string, ex: "EX", seconds: number, nx: "NX"): Promise<unknown>;
   disconnect?(): void;
 }
 
@@ -67,6 +69,26 @@ export class RunStateManager {
     this.ready = o.autoInitialize === false ? Promise.resolve(false) : this.initialize();
   }
 
+  /**
+   * TS-only: claim a paused run for resume, atomically across processes (Redis `SET NX`, outside
+   * the run-state keys). False when another resume holds the claim; null when no Redis client (or
+   * one without `set`) can take it.
+   */
+  async claimResume(runId: string): Promise<boolean | null> {
+    const redis = await this.client();
+    if (!redis?.set) return null;
+    return (
+      (await redis.set(`orchestrator:resume_claim:${runId}`, "1", "EX", this.stateTtl, "NX")) ===
+      "OK"
+    );
+  }
+
+  /** TS-only: drop a resume claim (a resume that failed before answering any call). */
+  async releaseResume(runId: string): Promise<void> {
+    const redis = await this.client();
+    if (redis) await redis.del(`orchestrator:resume_claim:${runId}`);
+  }
+
   /** Whether the manager is initialized and has a client (false until `ready` resolves true). */
   get isEnabled(): boolean {
     return this.initialized && this.redis !== null;
@@ -88,7 +110,10 @@ export class RunStateManager {
     } else {
       let Redis: typeof import("ioredis").Redis;
       try {
-        ({ Redis } = await import("ioredis"));
+        // Next.js sets NEXT_RUNTIME at build time: its edge build drops this Node-only import.
+        const mod = process.env.NEXT_RUNTIME === "edge" ? null : await import("ioredis");
+        if (!mod) throw new Error("ioredis needs Node.js");
+        ({ Redis } = mod);
       } catch {
         logger.warning("Redis not installed, state persistence disabled");
         return false;

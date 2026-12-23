@@ -47,7 +47,14 @@ export class MCPServerStdio extends MCPServerWithClientSession {
   }
 
   protected async createTransport(): Promise<MCPTransport> {
-    const { StdioClientTransport } = await import("@modelcontextprotocol/sdk/client/stdio.js");
+    // Next.js sets NEXT_RUNTIME at build time: its edge build drops this Node-only (child_process) import.
+    const stdio =
+      process.env.NEXT_RUNTIME === "edge"
+        ? null
+        : await import("@modelcontextprotocol/sdk/client/stdio.js");
+    if (!stdio)
+      throw new Error("MCP stdio servers need Node.js: they cannot run on the edge runtime");
+    const { StdioClientTransport } = stdio;
     const { command, args, env, cwd } = this.params;
     const transport = new StdioClientTransport({
       command,

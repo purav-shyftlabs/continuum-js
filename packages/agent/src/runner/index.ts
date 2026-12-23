@@ -56,13 +56,8 @@ import {
   type RunOptions,
   type RunScopeOptions,
 } from "./prepare.js";
-import {
-  answerPausedCalls,
-  planResume,
-  type ResumePlan,
-  type ResumeSeed,
-  withClaim,
-} from "./resume.js";
+import { type ResumePlan, type ResumeSeed, withClaim } from "./resume.js";
+import { planAnyResume, resumeLoop, takeStepResume } from "./resume-nested.js";
 import { type RunStreamOptions, resumeStream, runStream } from "./stream.js";
 import { resolveStructuredOutputStream } from "./stream-loop.js";
 import {
@@ -286,8 +281,9 @@ export class AgentRunner {
     agent: BaseAgent,
     input: RunInput,
     options: RunScopeOptions,
+    plan: ResumePlan | null = null,
   ): Promise<AgentResponse> {
-    return runWorkflowAgent(this, agent, input, options);
+    return runWorkflowAgent(this, agent, input, options, plan);
   }
 
   /**
@@ -309,11 +305,12 @@ export class AgentRunner {
    * TS-only: continue a run paused for approval (`AgentConfig.interruptOnDefer`) from its plain
    * JSON `runState`. `decisions` maps pending tool call ids to `{ approved, reason?, reviewer? }`:
    * approved calls run, all others are denied; the loop goes on under a new run id. A state is
-   * answered once per process (once overall with `persistState`). Not for workflow agents.
+   * answered once per process (once overall with `persistState`). A Sequential workflow resumes
+   * at the step that paused; other workflow agents do not pause.
    */
   resume(agent: BaseAgent, state: Dict, decisions: ResumeDecisions = {}): Promise<AgentResponse> {
     return forkTraceContext(async () => {
-      const plan = planResume(agent, state, decisions);
+      const plan = planAnyResume(agent, state, decisions, this._config.runStateSecret);
       const contexts = this._config.persistState ? this._contextService : null;
       return withClaim(plan, contexts, () =>
         this._runInContext(agent, "", { context: plan.context }, plan),
@@ -332,8 +329,9 @@ export class AgentRunner {
     // Workflow agents carry their orchestration in execute(); the plain loop would flatten them.
     if (AgentRunner._isWorkflowAgent(agent)) {
       const { requireSession: _ignored, ...scope } = options;
-      return this._runWorkflowAgent(agent, input, scope);
+      return this._runWorkflowAgent(agent, input, scope, plan);
     }
+    plan ??= takeStepResume(options.context, agent); // a resumed workflow's paused step
 
     const startTime = Date.now();
     const result = await this._prepareRun(agent, input, options, plan?.seed ?? null);
@@ -341,7 +339,7 @@ export class AgentRunner {
     const ctx = result.context as RunContext;
     const runState = result.runState as RunState;
     bindTraceContext(agent, ctx);
-    // A run given a context (a workflow step) keeps APPROVAL PENDING: a pause would end the step.
+    // A run given a context keeps APPROVAL PENDING unless that context may pause (a Sequential step).
     if (plan !== null || !options.context) allowInterrupts(ctx);
     const finish = (response: AgentResponse, messages: Dict[]): Promise<void> =>
       this._finalizer.finalize(
@@ -396,12 +394,9 @@ export class AgentRunner {
         return response;
       }
 
-      if (plan) {
-        runState.handoffChain = plan.paused.handoffChain;
-        messages.push(...(await answerPausedCalls(this._toolHandler, agent, plan)));
-      }
-      const startTurn = plan?.paused.turnCount ?? 0;
-      const response = await this._executor.executeLoop(agent, messages, ctx, runState, startTurn);
+      const response = plan
+        ? await resumeLoop(this, agent, messages, ctx, runState, plan)
+        : await this._executor.executeLoop(agent, messages, ctx, runState);
       if (agent.onEnd) agent.onEnd(agent, { context: ctx, response });
       await finish(response, response.messages);
       this._circuitBreaker.recordSuccess();

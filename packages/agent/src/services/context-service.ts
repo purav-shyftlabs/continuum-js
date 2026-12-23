@@ -31,6 +31,11 @@ export class ContextService implements IContextService {
     return this._stateManager;
   }
 
+  /** TS-only: the secret that signs paused run states, if any (RunnerConfig.runStateSecret). */
+  get runStateSecret(): string | null {
+    return this._config?.runStateSecret ?? null;
+  }
+
   /** Create the initial run state, persisting it when `config.persistState` is on. */
   async createRunState(agent: BaseAgent, context: RunContext): Promise<RunState> {
     const runState = new RunState({

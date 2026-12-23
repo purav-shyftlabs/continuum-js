@@ -189,10 +189,8 @@ try {
     // from it breaks pre-rendering: the useAgent page is built only when the package is bundled.
     const withPage = mode !== "external";
     if (!withPage) rmSync(join(app, "app/chat"), { recursive: true, force: true });
-    // The edge route only under Turbopack. webpack's edge compile fails: it bundles the dynamic
-    // imports of Node-only peers that the agent entry reaches (tools' MCP stdio transport ->
-    // cross-spawn -> child_process/fs/path, run-state persistence -> ioredis -> stream).
-    const withEdge = mode === "turbopack";
+    // The edge route under webpack and Turbopack (an external package does not apply to edge code).
+    const withEdge = mode !== "external";
     const edgeRoute = join(app, "app/api/stream-edge");
     rmSync(edgeRoute, { recursive: true, force: true });
     if (withEdge)

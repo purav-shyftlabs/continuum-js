@@ -190,29 +190,28 @@ describe("toMem0TsConfig: the OpenAI LLM base URL (TS-only)", () => {
 });
 
 describe("withRuntimeHistoryStore (TS-only)", () => {
-  afterEach(() => vi.unstubAllGlobals());
   const base = { vectorStore: { provider: "qdrant", config: {} }, historyDbPath: "/tmp/h.db" };
 
   it("keeps the SQLite history on Node; uses the in-memory store on Bun and Deno", () => {
-    // This suite also runs on Bun and Deno (CI): the Node case only holds on Node.
-    const g = globalThis as { Bun?: unknown; Deno?: unknown };
-    if (g.Bun === undefined && g.Deno === undefined)
-      expect(withRuntimeHistoryStore(base)).toBe(base);
-    for (const runtime of ["Bun", "Deno"]) {
-      vi.stubGlobal(runtime, {});
-      const out = withRuntimeHistoryStore(base);
+    expect(withRuntimeHistoryStore(base, {})).toBe(base);
+    for (const runtime of [{ Bun: {} }, { Deno: {} }]) {
+      const out = withRuntimeHistoryStore(base, runtime);
       expect(out.historyStore).toEqual({ provider: "memory", config: {} });
       expect({ ...out, historyStore: undefined }).toEqual({ ...base, historyStore: undefined });
       expect(base).not.toHaveProperty("historyStore");
-      vi.unstubAllGlobals();
     }
   });
 
   it("never overrides a history store the config sets, or a disabled history", () => {
-    vi.stubGlobal("Bun", {});
     const own = { ...base, historyStore: { provider: "supabase", config: {} } };
-    expect(withRuntimeHistoryStore(own)).toBe(own);
+    expect(withRuntimeHistoryStore(own, { Bun: {} })).toBe(own);
     const off = { ...base, disableHistory: true };
-    expect(withRuntimeHistoryStore(off)).toBe(off);
+    expect(withRuntimeHistoryStore(off, { Deno: {} })).toBe(off);
+  });
+
+  it("reads the runtime from globalThis by default", () => {
+    const g = globalThis as { Bun?: unknown; Deno?: unknown };
+    const onNode = g.Bun === undefined && g.Deno === undefined;
+    expect(withRuntimeHistoryStore(base) === base).toBe(onNode);
   });
 });

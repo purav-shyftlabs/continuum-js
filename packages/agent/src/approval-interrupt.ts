@@ -28,7 +28,8 @@ export interface ToolCallDecision {
 /** Decisions for a paused run, keyed by tool call id. A pending call with no entry is denied. */
 export type ResumeDecisions = Record<string, ToolCallDecision>;
 
-// Runs that may pause (run() and runStream(), not workflow steps) and the calls deferred so far.
+// Runs that may pause (run(), runStream(), their handoff targets and top-level Sequential steps)
+// and the calls deferred so far.
 const deferredByRun = new WeakMap<RunContext, PendingToolCall[]>();
 // Decisions given to resume(), consulted by the gate instead of the handler.
 const decidedByRun = new WeakMap<RunContext, Map<string, ToolApprovalDecision>>();
@@ -36,6 +37,34 @@ const decidedByRun = new WeakMap<RunContext, Map<string, ToolApprovalDecision>>(
 /** @internal Let this run pause on a deferred approval. */
 export function allowInterrupts(context: RunContext): void {
   deferredByRun.set(context, []);
+}
+
+// A handoff target's context -> its parent's, so a pause can carry the target's taint up.
+const parentByRun = new WeakMap<RunContext, RunContext>();
+
+/** @internal A handoff target's run may pause when its parent's may. */
+export function inheritInterrupts(parent: RunContext, child: RunContext): void {
+  if (!deferredByRun.has(parent)) return;
+  deferredByRun.set(child, []);
+  parentByRun.set(child, parent);
+}
+
+/** @internal Taint every parent of a pausing handoff target with what it read (resume restores the root's). */
+export function shareTaintUp(context: RunContext): void {
+  for (let p = parentByRun.get(context); p !== undefined; p = parentByRun.get(p)) {
+    p.taint(...context.dataLabels);
+  }
+}
+
+/** @internal Run `fn` with pauses off for this context (a nested workflow keeps APPROVAL PENDING). */
+export async function withoutInterrupts<T>(context: RunContext, fn: () => Promise<T>): Promise<T> {
+  const list = deferredByRun.get(context);
+  deferredByRun.delete(context);
+  try {
+    return await fn();
+  } finally {
+    if (list !== undefined) deferredByRun.set(context, list);
+  }
 }
 
 /** @internal True when a call was deferred since the last drain. */
