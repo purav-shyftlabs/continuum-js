@@ -33,7 +33,7 @@ const stubState: StubState = { slowAborted: false };
 const chunk = (delta: object, finish: string | null) =>
   `data: ${JSON.stringify({ id: "c", object: "chat.completion.chunk", created: 0, model: "gpt-4o-mini", choices: [{ index: 0, delta, finish_reason: finish }] })}\n\n`;
 const reply = (text: string) =>
-  chunk({ role: "assistant", content: text }, null) + chunk({}, "stop") + "data: [DONE]\n\n";
+  `${chunk({ role: "assistant", content: text }, null) + chunk({}, "stop")}data: [DONE]\n\n`;
 const stub = createServer((request, res) => {
   let raw = "";
   request.on("data", (c) => {
